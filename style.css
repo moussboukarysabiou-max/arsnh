@@ -43,3 +43,208 @@
     }
   });
 })();
+
+/* =========================================
+   ARSNH — ADAPTATION AUX TELEPHONES
+========================================= */
+
+img, video, iframe {
+  max-width: 100%;
+}
+
+.container {
+  min-width: 0;
+}
+
+.header-inner {
+  position: relative;
+}
+
+@media (max-width: 960px) {
+  .header-inner {
+    min-height: 72px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    min-width: 76px;
+    font-weight: 750;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    right: -16px;
+    z-index: 200;
+    padding: 18px 22px 22px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    align-items: stretch;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nav.is-open {
+    display: flex;
+  }
+
+  .nav a,
+  .nav a:nth-child(4),
+  .nav a:nth-child(5) {
+    display: block;
+    padding: 11px 4px;
+    font-size: .95rem;
+    white-space: normal;
+  }
+
+  .nav .nav-cta {
+    margin-top: 7px;
+    padding: 12px 17px;
+    text-align: center;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-panel {
+    max-width: 600px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1.05rem;
+  }
+
+  .brand-sub {
+    max-width: 190px;
+    font-size: .49rem;
+    letter-spacing: .07em;
+  }
+
+  .hero-grid {
+    padding-block: 55px 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 10vw, 3.2rem);
+  }
+
+  .hero-lead {
+    font-size: .98rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-panel {
+    padding: 23px;
+  }
+
+  .panel-title {
+    font-size: 1.55rem;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .section h2 {
+    font-size: 2rem;
+  }
+
+  .cards,
+  .module-grid,
+  .skill-list,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: auto;
+  }
+
+  .card,
+  .feature-box {
+    padding: 22px;
+  }
+
+  .callout {
+    padding: 24px;
+  }
+
+  .callout .btn {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    font-size: .72rem;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-sub {
+    max-width: 145px;
+    font-size: .44rem;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .container {
+    width: calc(100% - 24px);
+  }
+}
