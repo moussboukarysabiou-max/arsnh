@@ -1,21 +1,537 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Informations pour les demandes de collaboration et de contact auprès de l’ARSNH.">
+  <meta name="description" content="Contactez l'Académie de Recherche en Nutrition Humaine pour toute question, proposition ou collaboration scientifique.">
   <meta name="theme-color" content="#173b32">
-  <title>Contact | ARSNH — Nutrition humaine et recherche</title>
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="stylesheet" href="assets/style.css">
+  <title>Contact | ARSNH</title>
+
+  <style>
+    :root {
+      --green: #173b32;
+      --green2: #28634d;
+      --light: #edf5ef;
+      --gold: #d8a94e;
+      --ink: #24332d;
+      --muted: #65736b;
+      --line: #e1e9e3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f8faf8;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark { width: 43px; height: 43px; }
+
+    .brand-copy { display: flex; flex-direction: column; }
+
+    .brand-name {
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green2); }
+
+    .nav-cta {
+      background: var(--green);
+      color: white !important;
+      padding: 10px 14px;
+      border-radius: 7px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(216,169,78,.2), transparent 25%),
+        linear-gradient(125deg, #14392f, #28634d);
+      color: white;
+      padding: 75px 0;
+    }
+
+    .hero-content { max-width: 780px; }
+
+    .eyebrow {
+      color: #f2cf86;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(35px, 5vw, 55px);
+      line-height: 1.12;
+      margin: 17px 0;
+    }
+
+    .hero p {
+      color: #e3eee7;
+      font-size: 17px;
+      max-width: 690px;
+    }
+
+    main { padding: 55px 0; }
+
+    .section-heading { margin-bottom: 25px; }
+
+    .section-heading span {
+      color: var(--green2);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: var(--green);
+      font-size: clamp(25px, 3vw, 33px);
+      line-height: 1.2;
+      margin: 9px 0 12px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 29px;
+    }
+
+    .contact-card p { color: var(--muted); }
+
+    .contact-method {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-method:last-child { border-bottom: none; }
+
+    .contact-icon {
+      width: 43px;
+      height: 43px;
+      background: var(--light);
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .contact-method strong {
+      color: var(--green);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .contact-method a {
+      color: var(--green2);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-method small {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+    }
+
+    .message-card {
+      background: var(--green);
+      color: white;
+      border-radius: 15px;
+      padding: 29px;
+    }
+
+    .message-card h2 { color: white; }
+
+    .message-card p { color: #dce9df; }
+
+    .message-card ul {
+      padding-left: 20px;
+      color: #e3eee7;
+    }
+
+    .message-card li { margin: 10px 0; }
+
+    .email-button {
+      display: inline-block;
+      background: var(--gold);
+      color: #24352b;
+      padding: 13px 18px;
+      border-radius: 7px;
+      font-weight: 800;
+      margin-top: 12px;
+    }
+
+    .topics {
+      margin-top: 60px;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .topic-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .topic-card span { font-size: 23px; }
+
+    .topic-card h3 {
+      color: var(--green);
+      font-size: 16px;
+      margin: 9px 0 5px;
+    }
+
+    .topic-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .notice {
+      background: #fff8e9;
+      border-left: 4px solid var(--gold);
+      padding: 17px 20px;
+      border-radius: 7px;
+      margin-top: 35px;
+      color: #5b4b2c;
+      font-size: 13px;
+    }
+
+    .closing {
+      background: var(--light);
+      text-align: center;
+      border-radius: 15px;
+      padding: 35px 22px;
+      margin-top: 50px;
+    }
+
+    .closing p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    footer {
+      background: #102c24;
+      color: #dce8df;
+      padding: 30px 0;
+      font-size: 13px;
+      margin-top: 55px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    footer a { color: #f0cb7e; }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      .header-inner { flex-wrap: wrap; padding: 12px 0; }
+
+      .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav.open { display: flex; }
+      .nav a { padding: 11px 8px; }
+
+      .contact-layout { grid-template-columns: 1fr; }
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 53px 0; }
+      .topic-grid { grid-template-columns: 1fr; }
+      .contact-card, .message-card { padding: 22px; }
+      main { padding: 40px 0; }
+    }
+  </style>
 </head>
+
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="ARSNH, accueil"><img class="brand-mark" src="assets/logo.svg" alt="" width="43" height="43"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Nutrition humaine & recherche</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a><a href="ressources.html">Ressources</a><a class="nav-cta" href="contact.html">Nous contacter</a></nav></div></header>
-<main id="contenu">
-<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Accueil</a> / Contact</div><div class="section-kicker">Échanger avec l'ARSNH</div><h1>Construisons des passerelles entre formation et recherche.</h1><p>L'ARSNH souhaite développer des échanges avec les étudiants, chercheurs, professionnels, institutions et partenaires intéressés par la nutrition humaine.</p></div></section>
-<section class="section"><div class="container two-col"><div class="content"><h2>Quels sujets de contact ?</h2><ul><li>Propositions de collaboration scientifique.</li><li>Partenariats pédagogiques ou institutionnels.</li><li>Suggestions de ressources et contributions scientifiques.</li><li>Questions relatives au projet de plateforme.</li></ul><h2>Coordonnées de contact</h2><p>Pour toute demande de collaboration, de partenariat ou d'information, vous pouvez écrire à l'ARSNH à l'adresse suivante :</p><p><strong>Courriel :</strong> <a href="mailto:sabioub@gmail.com">sabioub@gmail.com</a></p><p class="caption">Adresse de contact provisoire de l'ARSNH, dans l'attente de la mise en place d'une adresse institutionnelle dédiée.</p><div class="notice">Le lien ouvre votre application de messagerie. Ce site prototype ne comporte pas encore de formulaire en ligne et ne collecte aucune donnée personnelle.</div></div><div class="feature-box"><div class="section-kicker">Collaborations</div><h2 style="font-family:Georgia,serif;font-size:2rem;line-height:1.25">Une science ouverte au dialogue et au partage.</h2><p>Les propositions seront examinées selon leur pertinence scientifique, leur faisabilité et les principes d'intégrité et de transparence de l'ARSNH.</p><span class="pill">Espace de contact à activer</span></div></div></section>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ARSNH, accueil">
+      <img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH" width="43" height="43">
+      <span class="brand-copy">
+        <span class="brand-name">ARSNH</span>
+        <span class="brand-sub">Nutrition humaine & recherche</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+
+    <nav class="nav" id="navigation" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+      <a href="skills.html">Nos 12 Skills</a>
+      <a href="ressources.html">Ressources</a>
+      <a class="nav-cta" href="contact.html">Nous contacter</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Échange · Collaboration · Partage</div>
+    <h1>Entrons en contact et faisons avancer la connaissance.</h1>
+    <p>
+      Une question sur nos ressources, une proposition scientifique,
+      une idée de collaboration ou une suggestion ?
+      L'ARSNH est ouverte aux échanges autour de la nutrition humaine et de la recherche.
+    </p>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+
+    <section class="contact-layout">
+
+      <div class="contact-card">
+        <div class="section-heading">
+          <span>Nos coordonnées</span>
+          <h2>Comment nous joindre ?</h2>
+          <p>
+            Pour toute demande d'information ou proposition en lien avec
+            les activités et les orientations scientifiques de l'ARSNH,
+            vous pouvez nous écrire.
+          </p>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Adresse électronique</strong>
+            <a href="mailto:sabioub@gmail.com">sabioub@gmail.com</a>
+            <small>Pour vos questions et correspondances.</small>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <strong>Plateforme ARSNH</strong>
+            <a href="https://moussboukarysabiou-max.github.io/arsnh/">Visiter notre site web</a>
+            <small>Accéder aux différents espaces de la plateforme.</small>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-icon">🔬</div>
+          <div>
+            <strong>Domaine d'activité</strong>
+            <span>Nutrition humaine et recherche scientifique</span>
+            <small>Formation, documentation et valorisation des connaissances.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <div class="eyebrow">Écrivons-nous</div>
+        <h2>Un projet ou une question ?</h2>
+        <p>
+          Nous sommes ouverts aux échanges avec les étudiants,
+          chercheurs, professionnels, organisations et partenaires
+          intéressés par les sciences de la nutrition.
+        </p>
+
+        <h3>Vous pouvez nous contacter pour :</h3>
+        <ul>
+          <li>Une demande d'information sur l'ARSNH.</li>
+          <li>Une proposition de collaboration scientifique.</li>
+          <li>Un partage de ressources ou de publications.</li>
+          <li>Une suggestion d'amélioration de la plateforme.</li>
+          <li>Une proposition de formation ou d'activité scientifique.</li>
+        </ul>
+
+        <a class="email-button" href="mailto:sabioub@gmail.com?subject=Contact%20-%20ARSNH">
+          Envoyer un courriel ↗
+        </a>
+      </div>
+
+    </section>
+
+    <section class="topics">
+      <div class="section-heading">
+        <span>Échanges scientifiques</span>
+        <h2>Les sujets qui nous rassemblent</h2>
+        <p>Quelques domaines autour desquels nous souhaitons encourager les échanges et les collaborations.</p>
+      </div>
+
+      <div class="topic-grid">
+        <article class="topic-card">
+          <span>🥗</span>
+          <h3>Nutrition humaine</h3>
+          <p>Alimentation, diététique et besoins nutritionnels.</p>
+        </article>
+
+        <article class="topic-card">
+          <span>📊</span>
+          <h3>Épidémiologie nutritionnelle</h3>
+          <p>Études, enquêtes et surveillance nutritionnelle.</p>
+        </article>
+
+        <article class="topic-card">
+          <span>🧪</span>
+          <h3>Toxicologie</h3>
+          <p>Contaminants, expositions et risques alimentaires.</p>
+        </article>
+
+        <article class="topic-card">
+          <span>📈</span>
+          <h3>Biostatistique</h3>
+          <p>Analyse, interprétation et visualisation des données.</p>
+        </article>
+
+        <article class="topic-card">
+          <span>📚</span>
+          <h3>Documentation scientifique</h3>
+          <p>Publications, références et recherche bibliographique.</p>
+        </article>
+
+        <article class="topic-card">
+          <span>🌍</span>
+          <h3>Nutrition en Afrique</h3>
+          <p>Enjeux locaux, connaissances et solutions adaptées aux contextes africains.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Information :</strong>
+      l'ARSNH est une initiative scientifique indépendante en développement.
+      Toute proposition de partenariat ou de collaboration fera l'objet
+      d'un échange préalable. L'envoi d'un courriel ne constitue pas
+      une inscription à une formation ni une demande de financement.
+    </div>
+
+    <section class="closing">
+      <div class="eyebrow">ARSNH · Nutrition humaine & recherche</div>
+      <h2>La connaissance progresse grâce au partage.</h2>
+      <p>
+        Construisons ensemble un espace d'apprentissage, de réflexion
+        et de valorisation scientifique au service de la nutrition humaine.
+      </p>
+    </section>
+
+  </div>
 </main>
-<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo.svg" alt="" width="43" height="43"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Académie et recherches scientifiques en Nutrition Humaine</span></span></a><p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p></div><div><h4>Découvrir</h4><div class="footer-links"><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a></div></div><div><h4>Ressources et échanges</h4><div class="footer-links"><a href="ressources.html">Bibliothèque</a><a href="contact.html">Contact</a><a href="brand-guide.md">Identité de marque (document de référence)</a></div></div></div><div class="footer-bottom"><span>© 2026 ARSNH — Prototype institutionnel V3 — moteur documentaire expérimental.</span><span>Académie scientifique indépendante en développement · Français</span></div></div></footer>
-<script src="assets/site.js"></script>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>ARSNH</strong> — Nutrition humaine & recherche
+      <div>Une initiative scientifique indépendante.</div>
+    </div>
+    <div>
+      <a href="index.html">Accueil</a> ·
+      <a href="a-propos.html">À propos</a> ·
+      <a href="formations.html">Formations</a>
+      <div>© 2026 ARSNH — Tous droits réservés.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('.nav');
+
+  if (menuButton && navigation) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+</script>
+
 </body>
 </html>
