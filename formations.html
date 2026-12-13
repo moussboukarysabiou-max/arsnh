@@ -1,38 +1,243 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Référentiel pédagogique de l’ARSNH : modules de formation en nutrition humaine, méthodes et recherche scientifique.">
-  <meta name="theme-color" content="#173b32">
-  <title>Formations | ARSNH — Nutrition humaine et recherche</title>
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Catalogue de formations ARSNH en nutrition humaine, diététique, sciences des aliments, toxicologie, épidémiologie et biostatistique.">
+<meta name="theme-color" content="#123c32">
+<title>Formations | ARSNH</title>
+<link rel="icon" type="image/svg+xml" href="logo_EwMO.svg">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--g:#123c32;--g2:#246849;--lime:#c6e58e;--bg:#f5f8f2;--ink:#23382e;--muted:#68786f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.container{width:min(1120px,92%);margin:auto}
+.site-header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px #123c3210}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g)}
+.brand-mark{width:44px;height:44px;object-fit:contain}
+.brand-copy{display:flex;flex-direction:column}
+.brand-name{font-weight:900;font-size:23px}
+.brand-sub{font-size:11px;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.nav a{font-size:13px;font-weight:700;text-decoration:none;color:#35483f}
+.nav a:hover{color:var(--g2)}
+.nav .nav-cta{background:var(--g);color:white;padding:11px 16px;border-radius:25px}
+.menu-toggle{display:none}
+.hero{background:linear-gradient(120deg,#10372d,#246849);color:white;padding:65px 0}
+.hero h1{font-size:clamp(35px,5vw,52px);line-height:1.12;margin:20px 0}
+.hero h1 span{color:var(--lime)}
+.hero p{max-width:760px;line-height:1.8;color:#e1eee5;font-size:16px}
+.eyebrow{display:inline-block;border:1px solid #ffffff50;background:#ffffff15;border-radius:30px;padding:8px 13px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
+.btn{display:inline-block;text-decoration:none;padding:13px 19px;border-radius:28px;font-size:13px;font-weight:800}
+.btn-light{background:white;color:var(--g)}
+.btn-green{background:var(--g);color:white}
+.section{padding:65px 0}
+.soft{background:var(--bg)}
+.heading{text-align:center;max-width:740px;margin:0 auto 35px}
+.kicker{color:#39845d;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.heading h2{font-size:clamp(27px,4vw,36px);color:var(--g);margin:12px 0}
+.heading p{color:var(--muted);font-size:14px;line-height:1.8}
+.course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.course{background:white;border:1px solid #e4ebe3;border-radius:17px;padding:24px;box-shadow:0 5px 20px #183b2410}
+.course-top{display:flex;justify-content:space-between;align-items:center}
+.course-icon{font-size:30px}
+.course-tag{background:#edf5e8;color:#28764e;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800}
+.course h3{font-size:19px;color:var(--g);margin:17px 0 9px}
+.course p{font-size:13px;color:var(--muted);line-height:1.75}
+.course ul{padding-left:19px;font-size:12px;color:#52655a;line-height:1.9}
+.course a{display:inline-block;margin-top:8px;color:#28764e;font-weight:800;font-size:12px;text-decoration:none}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.method{background:white;padding:22px;border-radius:16px;border:1px solid #e6ece5}
+.method span{font-size:28px}
+.method h3{font-size:16px;color:var(--g)}
+.method p{font-size:13px;line-height:1.7;color:var(--muted)}
+.info{background:var(--g);color:white;border-radius:20px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.info h2{font-size:25px;margin:0 0 10px}
+.info p{font-size:13px;line-height:1.7;color:#dce9df;max-width:690px;margin:0}
+.site-footer{background:#102f28;color:#dce8df;padding:35px 0 18px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
+.site-footer h3,.site-footer h4{color:white}
+.site-footer p,.site-footer a{font-size:13px;line-height:1.9;color:#c5d4ca}
+.footer-links{display:flex;flex-direction:column}
+.footer-bottom{border-top:1px solid #ffffff20;margin-top:25px;padding-top:15px;font-size:11px;color:#aebfb4}
+@media(max-width:850px){
+.header-inner{padding:12px 0;flex-wrap:wrap}
+.menu-toggle{display:block;background:white;border:1px solid #ddd;padding:9px 13px;border-radius:8px}
+.nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0}
+.nav.open{display:flex}.nav a{padding:8px}
+.method-grid{grid-template-columns:repeat(2,1fr)}
+.info{flex-direction:column;align-items:flex-start}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+.course-grid,.method-grid,.footer-grid{grid-template-columns:1fr}
+.section{padding:48px 0}
+.hero{padding:48px 0}
+}
+</style>
 </head>
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="ARSNH, accueil"><img class="brand-mark" src="assets/logo.svg" alt="" width="43" height="43"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Nutrition humaine & recherche</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html" aria-current="page">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a><a href="ressources.html">Ressources</a><a class="nav-cta" href="contact.html">Nous contacter</a></nav></div></header>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="index.html">
+<img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH">
+<span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Nutrition humaine & recherche</span></span>
+</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+<nav class="nav" id="navigation" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="a-propos.html">À propos</a>
+<a href="formations.html" aria-current="page">Formations</a>
+<a href="recherche.html">Recherche</a>
+<a href="recherche-scientifique.html">ARSNH Search</a>
+<a href="skills.html">Nos 12 Skills</a>
+<a href="ressources.html">Ressources</a>
+<a class="nav-cta" href="contact.html">Nous contacter</a>
+</nav>
+</div>
+</header>
+
 <main id="contenu">
-<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Accueil</a> / Formations</div><div class="section-kicker">Apprentissage et développement scientifique</div><h1>Construire des compétences pour mieux comprendre et étudier la nutrition.</h1><p>Le référentiel pédagogique de l'ARSNH organise des modules indépendants et complémentaires, avec des objectifs et des exigences adaptés aux niveaux Master et Doctorat.</p></div></section>
-<section class="section"><div class="container"><div class="notice">Le référentiel ci-dessous constitue une base pédagogique en développement. Il ne correspond pas à une session d'inscription ouverte ni à une formation accréditée. Les modalités, calendriers, intervenants et éventuels frais seront publiés après validation.</div><div class="section-head" style="margin-top:42px"><div><div class="section-kicker">Référentiel pédagogique</div><h2>Quinze domaines d'apprentissage.</h2></div><p class="section-intro">Les modules peuvent être mobilisés séparément ou dans un parcours cohérent, selon les objectifs de formation.</p></div><div class="module-grid">
-<div class="module"><span class="module-num">01</span><div><strong>Physiologie, biochimie et métabolisme nutritionnels</strong><small>Fondements biologiques de la nutrition.</small></div></div>
-<div class="module"><span class="module-num">02</span><div><strong>Nutrition maternelle, infantile et adolescente</strong><small>Besoins et pratiques aux étapes de la vie.</small></div></div>
-<div class="module"><span class="module-num">03</span><div><strong>Nutrition communautaire et santé publique</strong><small>Approches populationnelles et interventions.</small></div></div>
-<div class="module"><span class="module-num">04</span><div><strong>Méthodologie de recherche scientifique</strong><small>Question, protocole, échantillonnage et éthique.</small></div></div>
-<div class="module"><span class="module-num">05</span><div><strong>Épidémiologie nutritionnelle</strong><small>Mesure, fréquence et déterminants des phénomènes nutritionnels.</small></div></div>
-<div class="module"><span class="module-num">06</span><div><strong>Évaluation nutritionnelle et indicateurs</strong><small>Mesures anthropométriques, alimentaires et biologiques.</small></div></div>
-<div class="module"><span class="module-num">07</span><div><strong>Biostatistiques fondamentales et inférentielles</strong><small>Estimation, tests et interprétation.</small></div></div>
-<div class="module"><span class="module-num">08</span><div><strong>Modélisation statistique et méthodes avancées</strong><small>Modèles et analyses approfondies.</small></div></div>
-<div class="module"><span class="module-num">09</span><div><strong>Gestion, qualité et science des données</strong><small>Organisation, contrôle et traçabilité.</small></div></div>
-<div class="module"><span class="module-num">10</span><div><strong>Programmation et outils numériques</strong><small>Outils pour la recherche et l'analyse.</small></div></div>
-<div class="module"><span class="module-num">11</span><div><strong>Recherche bibliographique et synthèse</strong><small>Recherche documentaire et veille.</small></div></div>
-<div class="module"><span class="module-num">12</span><div><strong>Lecture critique et évaluation des preuves</strong><small>Qualité méthodologique et niveau de preuve.</small></div></div>
-<div class="module"><span class="module-num">13</span><div><strong>Sécurité alimentaire et systèmes alimentaires</strong><small>Déterminants des régimes et accès aux aliments.</small></div></div>
-<div class="module"><span class="module-num">14</span><div><strong>Toxicologie alimentaire et nutrition environnementale</strong><small>Expositions, risques et environnement.</small></div></div>
-<div class="module"><span class="module-num">15</span><div><strong>Rédaction, publication et communication scientifique</strong><small>Manuscrits, présentations et valorisation.</small></div></div>
-</div></div></section>
-<section class="section section-soft"><div class="container two-col"><div><div class="section-kicker">Progression pédagogique</div><h2>Deux niveaux d'exigence, une même exigence de rigueur.</h2><p class="section-intro">Au niveau Master, l'accent est mis sur la maîtrise des méthodes, l'application et l'interprétation. Au niveau Doctorat, l'approfondissement critique, l'autonomie méthodologique et la contribution originale prennent une place renforcée.</p></div><div class="cards" style="grid-template-columns:1fr"><article class="card"><span class="pill">Master</span><h3>Maîtriser et appliquer</h3><p>Comprendre les concepts, mettre en œuvre les méthodes, analyser des données et produire des travaux scientifiques structurés.</p></article><article class="card"><span class="pill">Doctorat</span><h3>Approfondir et contribuer</h3><p>Évaluer les limites des méthodes, concevoir des approches avancées et développer une contribution scientifique originale.</p></article></div></div></section>
+<section class="hero">
+<div class="container">
+<span class="eyebrow">Apprentissage · Sciences · Compétences</span>
+<h1>Se former pour <span>comprendre et agir.</span></h1>
+<p>Découvrez les domaines de formation de l'ARSNH : de la nutrition humaine à l'épidémiologie, des sciences des aliments à la biostatistique. Des parcours conçus pour renforcer les connaissances et les compétences scientifiques.</p>
+<a class="btn btn-light" href="#catalogue">Explorer le catalogue ↓</a>
+</div>
+</section>
+
+<section class="section" id="catalogue">
+<div class="container">
+<div class="heading">
+<span class="kicker">Catalogue pédagogique</span>
+<h2>Nos domaines de formation</h2>
+<p>Un catalogue thématique destiné aux étudiants, chercheurs et professionnels intéressés par les sciences de la nutrition humaine.</p>
+</div>
+<div class="course-grid">
+
+<article class="course">
+<div class="course-top"><span class="course-icon">🥗</span><span class="course-tag">Nutrition</span></div>
+<h3>Nutrition humaine et diététique</h3>
+<p>Comprendre les besoins nutritionnels, les nutriments, les régimes alimentaires et les relations entre nutrition et santé.</p>
+<ul><li>Bases de la nutrition humaine</li><li>Nutrition maternelle et infantile</li><li>Évaluation de l'état nutritionnel</li><li>Conseil et éducation nutritionnelle</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">🍎</span><span class="course-tag">Alimentation</span></div>
+<h3>Sciences des aliments et alimentation</h3>
+<p>Étudier les aliments, leur composition, leur qualité nutritionnelle et les comportements alimentaires.</p>
+<ul><li>Composition des aliments</li><li>Macronutriments et micronutriments</li><li>Diversité alimentaire</li><li>Qualité et sécurité sanitaire des aliments</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">🧪</span><span class="course-tag">Toxicologie</span></div>
+<h3>Toxicologie alimentaire et environnementale</h3>
+<p>Découvrir les substances dangereuses, les mécanismes de toxicité et les principes de l'évaluation des risques.</p>
+<ul><li>Contaminants et résidus alimentaires</li><li>Additifs et substances chimiques</li><li>Notions de dose et d'exposition</li><li>Évaluation du risque toxicologique</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">🌍</span><span class="course-tag">Épidémiologie</span></div>
+<h3>Épidémiologie nutritionnelle</h3>
+<p>Analyser les problèmes nutritionnels dans les populations et comprendre leurs déterminants.</p>
+<ul><li>Indicateurs épidémiologiques</li><li>Plans d'études et enquêtes</li><li>Facteurs associés</li><li>Surveillance nutritionnelle</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">📊</span><span class="course-tag">Statistiques</span></div>
+<h3>Biostatistique et analyse des données</h3>
+<p>Apprendre à organiser, analyser et interpréter des données issues des études en nutrition et santé.</p>
+<ul><li>Statistiques descriptives</li><li>Tests statistiques</li><li>Régression et analyse multivariée</li><li>Interprétation des résultats</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">🔬</span><span class="course-tag">Recherche</span></div>
+<h3>Méthodologie de recherche scientifique</h3>
+<p>Construire un projet de recherche rigoureux, depuis la question scientifique jusqu'à l'interprétation des résultats.</p>
+<ul><li>Problématique et objectifs</li><li>Hypothèses et variables</li><li>Échantillonnage et protocoles</li><li>Éthique de la recherche</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">💻</span><span class="course-tag">Numérique</span></div>
+<h3>Outils numériques et gestion des données</h3>
+<p>Maîtriser les outils utiles à la collecte, à la gestion et à l'analyse des données scientifiques.</p>
+<ul><li>KoboToolbox et collecte mobile</li><li>Excel et LibreOffice Calc</li><li>Initiation à R et Python</li><li>Introduction à PostgreSQL</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+<article class="course">
+<div class="course-top"><span class="course-icon">✍️</span><span class="course-tag">Publication</span></div>
+<h3>Rédaction et communication scientifique</h3>
+<p>Présenter les connaissances et les résultats de recherche avec précision et clarté.</p>
+<ul><li>Rédaction de mémoire et d'article</li><li>Gestion bibliographique avec Zotero</li><li>Lecture critique</li><li>Présentation scientifique</li></ul>
+<a href="contact.html">Se renseigner →</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="section soft">
+<div class="container">
+<div class="heading">
+<span class="kicker">Approche pédagogique</span>
+<h2>Apprendre par la pratique</h2>
+<p>Les formations peuvent intégrer des activités pratiques et des exercices adaptés aux objectifs pédagogiques.</p>
+</div>
+<div class="method-grid">
+<div class="method"><span>📖</span><h3>Apports théoriques</h3><p>Comprendre les concepts, les définitions et les fondements scientifiques.</p></div>
+<div class="method"><span>🧩</span><h3>Exercices pratiques</h3><p>Appliquer les connaissances à des situations et exemples concrets.</p></div>
+<div class="method"><span>💻</span><h3>Outils numériques</h3><p>Découvrir les logiciels et ressources utiles aux activités scientifiques.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="info">
+<div>
+<h2>Vous souhaitez en savoir plus ?</h2>
+<p>Contactez l'ARSNH pour obtenir des informations sur les contenus pédagogiques, les ressources disponibles et les activités de formation.</p>
+</div>
+<a class="btn btn-light" href="contact.html">Contacter l'ARSNH →</a>
+</div>
+</div>
+</section>
 </main>
-<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo.svg" alt="" width="43" height="43"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Académie et recherches scientifiques en Nutrition Humaine</span></span></a><p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p></div><div><h4>Découvrir</h4><div class="footer-links"><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a></div></div><div><h4>Ressources et échanges</h4><div class="footer-links"><a href="ressources.html">Bibliothèque</a><a href="contact.html">Contact</a><a href="brand-guide.md">Identité de marque (document de référence)</a></div></div></div><div class="footer-bottom"><span>© 2026 ARSNH — Prototype institutionnel V3 — moteur documentaire expérimental.</span><span>Académie scientifique indépendante en développement · Français</span></div></div></footer>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<div><h3>ARSNH</h3><p>Académie de Recherche en Nutrition Humaine. Un espace indépendant consacré à la formation, à la recherche et au partage des connaissances scientifiques.</p></div>
+<div><h4>Navigation</h4><div class="footer-links"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="recherche.html">Recherche</a><a href="skills.html">Nos 12 Skills</a></div></div>
+<div><h4>Explorer</h4><div class="footer-links"><a href="recherche-scientifique.html">ARSNH Search</a><a href="ressources.html">Ressources</a><a href="contact.html">Contact</a></div></div>
+</div>
+<div class="footer-bottom">© 2026 ARSNH — Nutrition humaine & recherche. Initiative scientifique indépendante en développement.</div>
+</div>
+</footer>
+
 <script src="assets/site.js"></script>
+<script>
+const menuButton=document.querySelector('.menu-toggle');
+const navigation=document.querySelector('#navigation');
+if(menuButton&&navigation){
+menuButton.addEventListener('click',()=>{
+const opened=navigation.classList.toggle('open');
+menuButton.setAttribute('aria-expanded',String(opened));
+});
+}
+</script>
 </body>
 </html>
