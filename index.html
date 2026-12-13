@@ -1,803 +1,538 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="description" content="ARSNH Search : plateforme de recherche documentaire scientifique en nutrition humaine, santé publique et sciences de la nutrition.">
-
+  <meta name="description" content="ARSNH : Académie de Recherche en Nutrition Humaine. Explorez les ressources scientifiques, formations, outils et publications en nutrition et santé publique.">
   <meta name="theme-color" content="#173b32">
-
-  <title>ARSNH Search | Recherche scientifique en nutrition humaine</title>
-
-  <link rel="icon" type="image/svg+xml" href="logo_EwMO.svg">
-  <link rel="stylesheet" href="assets/style.css">
+  <title>ARSNH | Académie de Recherche en Nutrition Humaine</title>
 
   <style>
     :root {
-      --arsnh-green: #173b32;
-      --arsnh-green-2: #245747;
-      --arsnh-light: #edf4ef;
-      --arsnh-gold: #d6a84f;
-      --arsnh-text: #263b34;
-      --arsnh-muted: #687a72;
-      --arsnh-white: #fff;
+      --green: #173b32;
+      --green2: #28634d;
+      --light: #edf5ef;
+      --gold: #d8a94e;
+      --ink: #24332d;
+      --muted: #65736b;
+      --white: #ffffff;
+      --line: #e1e9e3;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
-      background: #f8faf8;
-      color: var(--arsnh-text);
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #fbfdfb;
+      line-height: 1.65;
     }
 
-    .search-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 76px 0 65px;
-      color: white;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(214,168,79,.25), transparent 28%),
-        linear-gradient(125deg, #102c25 0%, #1d4b3d 60%, #28634d 100%);
-    }
+    a { text-decoration: none; color: inherit; }
 
-    .search-hero::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 50%;
-      right: -100px;
-      bottom: -210px;
-      box-shadow: 0 0 0 35px rgba(255,255,255,.025),
-                  0 0 0 70px rgba(255,255,255,.02);
-    }
-
-    .search-hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr .65fr;
-      gap: 45px;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .search-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 13px;
-      border: 1px solid rgba(255,255,255,.2);
-      border-radius: 30px;
-      background: rgba(255,255,255,.08);
-      font-size: 12px;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-    }
-
-    .search-eyebrow span {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--arsnh-gold);
-    }
-
-    .search-hero h1 {
-      max-width: 760px;
-      margin: 22px 0 18px;
-      color: white;
-      font-size: clamp(36px, 5vw, 58px);
-      line-height: 1.12;
-      letter-spacing: -1.8px;
-    }
-
-    .search-hero h1 em {
-      color: #e5c47e;
-      font-style: normal;
-    }
-
-    .search-hero p {
-      max-width: 690px;
-      color: rgba(255,255,255,.83);
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin-top: 25px;
-    }
-
-    .hero-tags span {
-      padding: 8px 12px;
-      border-radius: 30px;
-      background: rgba(255,255,255,.1);
-      color: white;
-      font-size: 12px;
-    }
-
-    .hero-illustration {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      max-width: 330px;
+    .container {
+      width: min(1120px, 92%);
       margin: auto;
-      transform: rotate(2deg);
     }
 
-    .hero-illustration div {
+    header {
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      min-height: 76px;
       display: flex;
-      min-height: 125px;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      gap: 9px;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 20px;
-      background: rgba(255,255,255,.09);
-      backdrop-filter: blur(8px);
-      text-align: center;
-      font-size: 13px;
-    }
-
-    .hero-illustration strong {
-      font-size: 35px;
-      font-weight: 400;
-    }
-
-    .platform-section {
-      padding: 55px 0;
-    }
-
-    .platform-heading {
-      max-width: 760px;
-      margin-bottom: 30px;
-    }
-
-    .platform-heading .section-kicker {
-      color: #a47b31;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .platform-heading h2 {
-      margin: 12px 0;
-      color: var(--arsnh-green);
-      font-size: clamp(27px, 4vw, 38px);
-      line-height: 1.2;
-    }
-
-    .platform-heading p {
-      color: var(--arsnh-muted);
-      line-height: 1.8;
-    }
-
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-      margin-top: 28px;
-    }
-
-    .topic-card {
-      padding: 23px;
-      border: 1px solid #e5ece7;
-      border-radius: 17px;
-      background: white;
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .topic-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(23,59,50,.08);
-    }
-
-    .topic-icon {
-      display: flex;
-      width: 46px;
-      height: 46px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 13px;
-      background: var(--arsnh-light);
-      font-size: 23px;
-    }
-
-    .topic-card h3 {
-      margin: 15px 0 8px;
-      color: var(--arsnh-green);
-      font-size: 17px;
-    }
-
-    .topic-card p {
-      margin: 0;
-      color: var(--arsnh-muted);
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    .research-section {
-      padding: 65px 0;
-      background: #edf3ef;
-    }
-
-    .research-card {
-      overflow: hidden;
-      border: 1px solid #e0e9e2;
-      border-radius: 23px;
-      background: white;
-      box-shadow: 0 15px 45px rgba(23,59,50,.07);
-    }
-
-    .research-top {
-      padding: 30px 32px;
-      color: white;
-      background: linear-gradient(110deg, #173b32, #28634d);
-    }
-
-    .research-top h2 {
-      margin: 0 0 8px;
-      color: white;
-      font-size: 29px;
-    }
-
-    .research-top p {
-      margin: 0;
-      color: rgba(255,255,255,.8);
-      line-height: 1.7;
-    }
-
-    .research-body {
-      padding: 30px 32px;
-    }
-
-    .search-form {
-      display: grid;
+      justify-content: space-between;
       gap: 20px;
     }
 
-    .search-form label,
-    .filter-label {
-      display: block;
-      margin-bottom: 8px;
-      color: var(--arsnh-green);
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .search-form input[type="text"],
-    .search-form input[type="number"],
-    .search-form select {
-      width: 100%;
-      min-height: 47px;
-      padding: 11px 13px;
-      border: 1px solid #d9e3dc;
-      border-radius: 9px;
-      background: white;
-      color: var(--arsnh-text);
-      font: inherit;
-    }
-
-    .search-form input:focus,
-    .search-form select:focus {
-      outline: 2px solid rgba(40,99,77,.2);
-      border-color: #28634d;
-    }
-
-    .search-sources {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .source-option {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 14px;
-      border: 1px solid #e0e9e2;
-      border-radius: 10px;
-      background: #fbfdfb;
-      font-size: 14px;
+      gap: 11px;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
       font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--muted);
     }
 
-    .source-option input {
-      accent-color: #245747;
-      width: 17px;
-      height: 17px;
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .filter-grid {
+    nav a:hover { color: var(--green2); }
+
+    .nav-cta {
+      background: var(--green);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(216,169,78,.22), transparent 28%),
+        linear-gradient(125deg, #173b32, #28634d);
+      color: white;
+      padding: 88px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #f5d99e;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.12;
+      margin: 23px 0 18px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 17px;
+      color: #e1eee6;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #26352d;
+    }
+
+    .btn-light {
+      border: 1px solid rgba(255,255,255,.6);
+      color: white;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .intro {
+      padding: 62px 0 35px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--green2);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      color: var(--green);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      margin: 10px 0 14px;
+    }
+
+    .intro p {
+      max-width: 760px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .areas { padding: 28px 0 70px; }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
+      gap: 19px;
     }
 
-    .search-submit {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      min-height: 53px;
-      padding: 14px 20px;
-      border: 0;
-      border-radius: 10px;
-      background: var(--arsnh-green);
-      color: white;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .2s;
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 7px 22px rgba(20,55,40,.045);
+      transition: .2s;
     }
 
-    .search-submit:hover {
-      background: #28634d;
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(20,55,40,.09);
     }
 
-    .search-submit:disabled {
-      opacity: .65;
-      cursor: wait;
-    }
-
-    .search-note {
-      margin: 0;
-      color: var(--arsnh-muted);
-      font-size: 12px;
-      line-height: 1.6;
-    }
-
-    .results-area {
-      margin-top: 28px;
-    }
-
-    #status {
-      margin: 12px 0;
-      color: var(--arsnh-green);
-      line-height: 1.6;
-    }
-
-    #result-count {
-      margin: 15px 0;
-      color: var(--arsnh-green);
-      font-weight: 700;
-    }
-
-    #results {
+    .card-icon {
+      width: 47px;
+      height: 47px;
       display: grid;
-      gap: 15px;
-    }
-
-    #results article,
-    #results .result-card {
-      padding: 19px;
-      border: 1px solid #e3eae5;
+      place-items: center;
+      background: var(--light);
       border-radius: 12px;
-      background: #fbfdfb;
+      font-size: 23px;
+      margin-bottom: 15px;
     }
 
-    .platform-note {
+    .card h3 {
+      color: var(--green);
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 15px;
+    }
+
+    .card a {
+      color: var(--green2);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .highlight {
+      background: var(--light);
+      padding: 65px 0;
+    }
+
+    .highlight-content {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .highlight p { color: var(--muted); }
+
+    .highlight-box {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .highlight-box ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .highlight-box li { margin: 9px 0; }
+
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      padding: 12px 15px;
+      margin-top: 22px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 65px 20px;
+      background: white;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #102b24;
+      color: #dce9e0;
+      padding: 35px 0 20px;
+    }
+
+    .footer-content {
       display: flex;
-      gap: 15px;
-      align-items: flex-start;
-      margin-top: 28px;
-      padding: 19px;
-      border-left: 4px solid var(--arsnh-gold);
-      border-radius: 8px;
-      background: #faf6ec;
-      color: #66532e;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    footer p, footer a {
+      color: #c3d4c9;
       font-size: 13px;
-      line-height: 1.7;
     }
 
-    .platform-note strong {
-      display: block;
-      margin-bottom: 4px;
+    footer a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.15);
+      margin-top: 25px;
+      padding-top: 15px;
+      font-size: 12px;
+      color: #a9beb0;
     }
 
-    .platform-footer {
-      padding: 35px 0;
-      background: #173b32;
-      color: white;
-    }
-
-    .platform-footer p {
-      margin: 0;
-      color: rgba(255,255,255,.75);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    @media (max-width: 800px) {
-      .search-hero-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 760px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
       }
 
-      .hero-illustration {
-        max-width: 100%;
-        grid-template-columns: repeat(4, 1fr);
-      }
+      nav { gap: 12px; }
 
-      .hero-illustration div {
-        min-height: 95px;
-      }
+      .grid { grid-template-columns: 1fr; }
 
-      .topic-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+      .highlight-content { grid-template-columns: 1fr; }
 
-    @media (max-width: 560px) {
-      .search-hero {
-        padding: 52px 0;
-      }
+      .hero { padding: 65px 0; }
 
-      .hero-illustration {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .topic-grid,
-      .filter-grid,
-      .search-sources {
-        grid-template-columns: 1fr;
-      }
-
-      .research-top,
-      .research-body {
-        padding: 22px 18px;
-      }
-
-      .platform-section,
-      .research-section {
-        padding: 42px 0;
-      }
+      .hero p { font-size: 15px; }
     }
   </style>
 </head>
 
 <body>
 
-<a class="skip-link" href="#contenu">Aller au contenu</a>
-
-<header class="site-header">
-  <div class="container header-inner">
-
-    <a class="brand" href="index.html" aria-label="ARSNH, accueil">
-      <img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH" width="43" height="43">
-      <span class="brand-copy">
-        <span class="brand-name">ARSNH</span>
-        <span class="brand-sub">Nutrition humaine & recherche</span>
-      </span>
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="logo_EwMO.svg" alt="Logo ARSNH">
+      <span>ARSNH<small>Nutrition humaine & recherche</small></span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
-      Menu
-    </button>
-
-    <nav class="nav" id="navigation" aria-label="Navigation principale">
+    <nav aria-label="Navigation principale">
       <a href="index.html">Accueil</a>
       <a href="a-propos.html">À propos</a>
       <a href="formations.html">Formations</a>
-      <a href="recherche.html">Recherche</a>
-      <a href="recherche-scientifique.html" aria-current="page">ARSNH Search</a>
-      <a href="skills.html">Nos 12 Skills</a>
+      <a href="skills.html">Compétences</a>
       <a href="ressources.html">Ressources</a>
-      <a class="nav-cta" href="contact.html">Nous contacter</a>
+      <a class="nav-cta" href="recherche-scientifique.html">Recherche scientifique</a>
     </nav>
-
   </div>
 </header>
 
-<main id="contenu">
+<main>
 
-  <section class="search-hero">
-    <div class="container search-hero-grid">
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">Académie de Recherche en Nutrition Humaine</span>
+      <h1>Comprendre la nutrition.<br>Faire avancer la science.</h1>
+      <p>
+        Un espace de ressources, d'apprentissage et d'exploration scientifique
+        consacré à la nutrition humaine, à l'alimentation et à la santé publique.
+        Des connaissances fiables pour renforcer les compétences et soutenir la recherche.
+      </p>
 
+      <div class="actions">
+        <a class="btn btn-primary" href="recherche-scientifique.html">
+          Explorer la recherche
+        </a>
+        <a class="btn btn-light" href="formations.html">
+          Découvrir les formations
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro container">
+    <span class="section-label">Explorer ARSNH</span>
+    <h2>La science au service de la nutrition humaine</h2>
+    <p>
+      Découvrez des domaines scientifiques complémentaires, des outils
+      méthodologiques et des ressources documentaires pour apprendre,
+      analyser et contribuer à l'amélioration des connaissances en nutrition.
+    </p>
+  </section>
+
+  <section class="areas container">
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-icon">🥗</div>
+        <h3>Nutrition humaine</h3>
+        <p>
+          Besoins nutritionnels, alimentation aux différents âges de la vie,
+          état nutritionnel et problématiques de santé publique.
+        </p>
+        <a href="skills.html">Explorer les compétences →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🍎</div>
+        <h3>Alimentation et diététique</h3>
+        <p>
+          Composition des aliments, qualité nutritionnelle, habitudes alimentaires
+          et principes de l'équilibre alimentaire.
+        </p>
+        <a href="module-03.html">Découvrir les sciences des aliments →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🧪</div>
+        <h3>Toxicologie alimentaire</h3>
+        <p>
+          Dangers chimiques, contaminants alimentaires, exposition et
+          évaluation des risques pour la sécurité sanitaire des aliments.
+        </p>
+        <a href="module-04.html">Explorer le module de toxicologie →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📊</div>
+        <h3>Épidémiologie nutritionnelle</h3>
+        <p>
+          Étude des déterminants nutritionnels, indicateurs, enquêtes
+          populationnelles et analyse des données en santé.
+        </p>
+        <a href="module-05.html">Explorer le module →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📈</div>
+        <h3>Biostatistique et données</h3>
+        <p>
+          Organisation des bases de données, statistiques descriptives,
+          analyses et interprétation des résultats.
+        </p>
+        <a href="module-07.html">Découvrir la biostatistique →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Recherche scientifique</h3>
+        <p>
+          Recherche documentaire, méthodologie scientifique, lecture critique
+          et accès aux publications scientifiques.
+        </p>
+        <a href="recherche-scientifique.html">Accéder à ARSNH Search →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="highlight">
+    <div class="container highlight-content">
       <div>
-        <div class="search-eyebrow">
-          <span></span>
-          Plateforme documentaire scientifique
-        </div>
-
-        <h1>Explorez la science de la <em>nutrition humaine.</em></h1>
-
+        <span class="section-label">Apprendre et progresser</span>
+        <h2>Développez vos compétences scientifiques</h2>
         <p>
-          Une interface de recherche documentaire pour explorer les publications scientifiques, découvrir les connaissances disponibles et accompagner vos travaux académiques en nutrition humaine et en santé publique.
+          ARSNH propose un parcours de formation organisé en modules
+          thématiques pour accompagner les étudiants, chercheurs et
+          professionnels intéressés par la nutrition humaine.
         </p>
+        <a class="btn btn-primary" href="formations.html">Voir les modules</a>
+      </div>
 
-        <div class="hero-tags">
-          <span>Recherche scientifique</span>
-          <span>Nutrition humaine</span>
-          <span>Santé publique</span>
-          <span>Afrique</span>
+      <div class="highlight-box">
+        <h3 style="color:#173b32;margin-top:0">Les ressources de la plateforme</h3>
+        <ul>
+          <li>Formations et modules pédagogiques</li>
+          <li>Outils de recherche bibliographique</li>
+          <li>Ressources scientifiques et documentaires</li>
+          <li>Compétences en collecte et analyse des données</li>
+          <li>Méthodes de rédaction scientifique</li>
+        </ul>
+        <div class="notice">
+          Les contenus ont une vocation pédagogique et documentaire.
+          Ils ne remplacent pas une formation diplômante ni les recommandations
+          des autorités sanitaires compétentes.
         </div>
       </div>
-
-      <div class="hero-illustration" aria-label="Domaines scientifiques">
-        <div><strong>🥗</strong> Alimentation</div>
-        <div><strong>🧬</strong> Nutrition</div>
-        <div><strong>📊</strong> Données</div>
-        <div><strong>🔬</strong> Recherche</div>
-      </div>
-
     </div>
   </section>
 
-  <section class="platform-section">
+  <section class="cta">
     <div class="container">
-
-      <div class="platform-heading">
-        <div class="section-kicker">Explorer les connaissances</div>
-        <h2>Un espace documentaire au service de vos recherches.</h2>
-        <p>
-          Accédez à une recherche transversale dans plusieurs sources scientifiques et explorez des thématiques essentielles de la nutrition humaine.
-        </p>
-      </div>
-
-      <div class="topic-grid">
-
-        <article class="topic-card">
-          <div class="topic-icon">👶</div>
-          <h3>Nutrition maternelle et infantile</h3>
-          <p>Allaitement, alimentation du nourrisson et du jeune enfant, croissance et développement.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">🍚</div>
-          <h3>Alimentation et diversité alimentaire</h3>
-          <p>Habitudes alimentaires, qualité des régimes, groupes alimentaires et comportements nutritionnels.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">🌍</div>
-          <h3>Sécurité alimentaire</h3>
-          <p>Disponibilité, accès aux aliments, vulnérabilité des ménages et systèmes alimentaires.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">📈</div>
-          <h3>Épidémiologie nutritionnelle</h3>
-          <p>Prévalences, facteurs associés, enquêtes nutritionnelles et analyse des populations.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">🧪</div>
-          <h3>Nutriments et métabolisme</h3>
-          <p>Macro et micronutriments, besoins nutritionnels, biochimie et physiologie nutritionnelle.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">📚</div>
-          <h3>Méthodes et biostatistiques</h3>
-          <p>Protocoles, méthodes d'analyse, gestion des données et interprétation des résultats.</p>
-        </article>
-
-      </div>
-
-    </div>
-  </section>
-
-  <section class="research-section" id="recherche-documentaire">
-    <div class="container">
-
-      <div class="research-card">
-
-        <div class="research-top">
-          <h2>🔎 Recherche documentaire scientifique</h2>
-          <p>
-            Formulez votre question ou votre sujet et explorez les références disponibles dans les bases documentaires sélectionnées.
-          </p>
-        </div>
-
-        <div class="research-body">
-
-          <form id="search-form" class="search-form">
-
-            <div>
-              <label for="query">Mot-clé ou sujet de recherche</label>
-              <input
-                type="text"
-                id="query"
-                name="query"
-                placeholder="Ex. : diversité alimentaire des enfants de 6 à 23 mois"
-                required
-              >
-            </div>
-
-            <div>
-              <span class="filter-label">Sources documentaires</span>
-
-              <div class="search-sources">
-
-                <label class="source-option">
-                  <input type="checkbox" id="europepmc" name="sources" value="europepmc" checked>
-                  Europe PMC
-                </label>
-
-                <label class="source-option">
-                  <input type="checkbox" id="pubmed" name="sources" value="pubmed" checked>
-                  PubMed
-                </label>
-
-                <label class="source-option">
-                  <input type="checkbox" id="openalex" name="sources" value="openalex" checked>
-                  OpenAlex
-                </label>
-
-              </div>
-            </div>
-
-            <div class="filter-grid">
-
-              <div>
-                <label for="year-start">Année de début</label>
-                <input type="number" id="year-start" name="year-start" min="1900" max="2100" placeholder="Ex. : 2018">
-              </div>
-
-              <div>
-                <label for="year-end">Année de fin</label>
-                <input type="number" id="year-end" name="year-end" min="1900" max="2100" placeholder="Ex. : 2026">
-              </div>
-
-              <div>
-                <label for="limit">Nombre de références</label>
-                <select id="limit" name="limit">
-                  <option value="10">10 références</option>
-                  <option value="20">20 références</option>
-                  <option value="50" selected>50 références</option>
-                  <option value="100">100 références</option>
-                </select>
-              </div>
-
-            </div>
-
-            <div>
-              <label for="geography">Zone géographique de recherche</label>
-              <select id="geography" name="geography">
-                <option value="">Toutes les zones géographiques</option>
-                <option value="Niger">Niger</option>
-                <option value="Burkina Faso">Burkina Faso</option>
-                <option value="Mali">Mali</option>
-                <option value="Niger Burkina Faso Mali">Sahel central</option>
-                <option value="West Africa">Afrique de l'Ouest</option>
-                <option value="Africa">Afrique</option>
-                <option value="Global">Études internationales</option>
-              </select>
-              <p class="search-note">
-                La zone géographique est intégrée à la requête documentaire. Vérifiez toujours le lieu réel de l'étude dans le texte de chaque publication.
-              </p>
-            </div>
-
-            <button type="submit" id="search-button" class="search-submit">
-              <span>Rechercher dans les sources scientifiques</span>
-              <span aria-hidden="true">→</span>
-            </button>
-
-          </form>
-
-          <div class="results-area" aria-live="polite">
-
-            <p id="status" role="status">
-              Saisissez un sujet de recherche pour commencer l'exploration documentaire.
-            </p>
-
-            <div id="result-count"></div>
-
-            <div id="results"></div>
-
-          </div>
-
-        </div>
-      </div>
-
-      <div class="platform-note">
-        <div>ℹ️</div>
-        <div>
-          <strong>À propos des résultats documentaires</strong>
-          ARSNH Search facilite l'exploration de références provenant de sources scientifiques externes. Les résultats doivent être vérifiés et évalués par le lecteur. La présence d'une publication ne constitue pas, à elle seule, une validation de sa qualité méthodologique.
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="platform-section">
-    <div class="container">
-
-      <div class="platform-heading">
-        <div class="section-kicker">Une plateforme au service de la recherche</div>
-        <h2>De la documentation à la production scientifique.</h2>
-        <p>
-          ARSNH Search s'inscrit dans une démarche plus large de renforcement des capacités scientifiques en nutrition humaine.
-        </p>
-      </div>
-
-      <div class="topic-grid">
-
-        <article class="topic-card">
-          <div class="topic-icon">📖</div>
-          <h3>Se documenter</h3>
-          <p>Identifier les publications utiles à une question scientifique et construire une revue de littérature.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">📝</div>
-          <h3>Construire un protocole</h3>
-          <p>Formuler des objectifs, définir des variables et choisir une méthodologie adaptée.</p>
-        </article>
-
-        <article class="topic-card">
-          <div class="topic-icon">📊</div>
-          <h3>Analyser les données</h3>
-          <p>Développer des compétences en gestion des données, biostatistiques et interprétation scientifique.</p>
-        </article>
-
-      </div>
-
+      <span class="section-label">Une initiative scientifique ouverte</span>
+      <h2>La connaissance progresse lorsqu'elle est partagée.</h2>
+      <p>
+        Explorez les ressources ARSNH, développez vos compétences et
+        participez à la diffusion des connaissances en nutrition humaine.
+      </p>
+      <a class="btn btn-primary" href="a-propos.html">En savoir plus sur ARSNH</a>
+      <a class="btn" style="border:1px solid #dce6df" href="contact.html">Nous contacter</a>
     </div>
   </section>
 
 </main>
 
-<footer class="footer">
+<footer>
   <div class="container">
-
-    <div class="footer-grid">
-
+    <div class="footer-content">
       <div>
-        <a class="brand" href="index.html">
-          <img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH" width="43" height="43">
-
-          <span class="brand-copy">
-            <span class="brand-name">ARSNH</span>
-            <span class="brand-sub">Académie et recherches scientifiques en Nutrition Humaine</span>
-          </span>
-        </a>
-
-        <p>
-          La rigueur scientifique au service de la nutrition et de la santé des populations.
-        </p>
+        <strong>ARSNH</strong>
+        <p>Académie de Recherche en Nutrition Humaine</p>
+        <p>Nutrition humaine & recherche</p>
       </div>
 
       <div>
-        <h4>Découvrir</h4>
-        <div class="footer-links">
-          <a href="a-propos.html">À propos</a>
-          <a href="formations.html">Formations</a>
-          <a href="recherche.html">Recherche</a>
-          <a href="recherche-scientifique.html">ARSNH Search</a>
-          <a href="skills.html">Nos 12 Skills</a>
-        </div>
+        <strong>Navigation</strong>
+        <p><a href="a-propos.html">À propos</a></p>
+        <p><a href="formations.html">Formations</a></p>
+        <p><a href="ressources.html">Ressources scientifiques</a></p>
+        <p><a href="contact.html">Contact</a></p>
       </div>
 
       <div>
-        <h4>Ressources et échanges</h4>
-        <div class="footer-links">
-          <a href="ressources.html">Bibliothèque</a>
-          <a href="contact.html">Contact</a>
-          <a href="brand-guide.md">Identité de marque</a>
-        </div>
+        <strong>Contact</strong>
+        <p><a href="mailto:sabioub@gmail.com">sabioub@gmail.com</a></p>
+        <p><a href="recherche-scientifique.html">ARSNH Search</a></p>
       </div>
-
     </div>
 
     <div class="footer-bottom">
-      <span>© 2026 ARSNH — Prototype institutionnel V3 — moteur documentaire expérimental.</span>
-      <span>Académie scientifique indépendante en développement · Français</span>
+      © <span id="year"></span> ARSNH — Académie de Recherche en Nutrition Humaine.
+      Initiative scientifique indépendante, non accréditée.
     </div>
-
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
-<script src="search.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
