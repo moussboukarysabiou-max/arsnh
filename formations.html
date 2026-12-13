@@ -1,243 +1,782 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Catalogue de formations ARSNH en nutrition humaine, diététique, sciences des aliments, toxicologie, épidémiologie et biostatistique.">
-<meta name="theme-color" content="#123c32">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bibliothèque de modules de formation en nutrition humaine, diététique, épidémiologie, toxicologie, biostatistique et recherche scientifique.">
 <title>Formations | ARSNH</title>
-<link rel="icon" type="image/svg+xml" href="logo_EwMO.svg">
-<link rel="stylesheet" href="assets/style.css">
+
 <style>
-:root{--g:#123c32;--g2:#246849;--lime:#c6e58e;--bg:#f5f8f2;--ink:#23382e;--muted:#68786f}
+:root {
+  --green:#173b32;
+  --green2:#245d4d;
+  --light:#eef5f0;
+  --gold:#d6a84f;
+  --ink:#20312c;
+  --muted:#65746e;
+  --white:#fff;
+  --border:#e1e9e4;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:#f7faf8;
+  line-height:1.65;
+}
+a{text-decoration:none;color:inherit}
 .container{width:min(1120px,92%);margin:auto}
-.site-header{background:white;position:sticky;top:0;z-index:20;box-shadow:0 2px 16px #123c3210}
-.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--g)}
-.brand-mark{width:44px;height:44px;object-fit:contain}
-.brand-copy{display:flex;flex-direction:column}
-.brand-name{font-weight:900;font-size:23px}
+.site-header{
+  background:white;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+}
+.header-inner{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand-copy{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-size:21px;font-weight:800;color:var(--green)}
 .brand-sub{font-size:11px;color:var(--muted)}
 .nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.nav a{font-size:13px;font-weight:700;text-decoration:none;color:#35483f}
-.nav a:hover{color:var(--g2)}
-.nav .nav-cta{background:var(--g);color:white;padding:11px 16px;border-radius:25px}
-.menu-toggle{display:none}
-.hero{background:linear-gradient(120deg,#10372d,#246849);color:white;padding:65px 0}
-.hero h1{font-size:clamp(35px,5vw,52px);line-height:1.12;margin:20px 0}
-.hero h1 span{color:var(--lime)}
-.hero p{max-width:760px;line-height:1.8;color:#e1eee5;font-size:16px}
-.eyebrow{display:inline-block;border:1px solid #ffffff50;background:#ffffff15;border-radius:30px;padding:8px 13px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase}
-.btn{display:inline-block;text-decoration:none;padding:13px 19px;border-radius:28px;font-size:13px;font-weight:800}
-.btn-light{background:white;color:var(--g)}
-.btn-green{background:var(--g);color:white}
-.section{padding:65px 0}
-.soft{background:var(--bg)}
-.heading{text-align:center;max-width:740px;margin:0 auto 35px}
-.kicker{color:#39845d;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
-.heading h2{font-size:clamp(27px,4vw,36px);color:var(--g);margin:12px 0}
-.heading p{color:var(--muted);font-size:14px;line-height:1.8}
-.course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.course{background:white;border:1px solid #e4ebe3;border-radius:17px;padding:24px;box-shadow:0 5px 20px #183b2410}
-.course-top{display:flex;justify-content:space-between;align-items:center}
-.course-icon{font-size:30px}
-.course-tag{background:#edf5e8;color:#28764e;padding:7px 10px;border-radius:20px;font-size:10px;font-weight:800}
-.course h3{font-size:19px;color:var(--g);margin:17px 0 9px}
-.course p{font-size:13px;color:var(--muted);line-height:1.75}
-.course ul{padding-left:19px;font-size:12px;color:#52655a;line-height:1.9}
-.course a{display:inline-block;margin-top:8px;color:#28764e;font-weight:800;font-size:12px;text-decoration:none}
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.method{background:white;padding:22px;border-radius:16px;border:1px solid #e6ece5}
-.method span{font-size:28px}
-.method h3{font-size:16px;color:var(--g)}
-.method p{font-size:13px;line-height:1.7;color:var(--muted)}
-.info{background:var(--g);color:white;border-radius:20px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.info h2{font-size:25px;margin:0 0 10px}
-.info p{font-size:13px;line-height:1.7;color:#dce9df;max-width:690px;margin:0}
-.site-footer{background:#102f28;color:#dce8df;padding:35px 0 18px}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:30px}
-.site-footer h3,.site-footer h4{color:white}
-.site-footer p,.site-footer a{font-size:13px;line-height:1.9;color:#c5d4ca}
-.footer-links{display:flex;flex-direction:column}
-.footer-bottom{border-top:1px solid #ffffff20;margin-top:25px;padding-top:15px;font-size:11px;color:#aebfb4}
+.nav a{font-size:13px;font-weight:600;color:#354b42}
+.nav a:hover,.nav a.active{color:#16805b}
+.nav-cta{
+  background:var(--green)!important;
+  color:white!important;
+  padding:10px 15px;border-radius:8px
+}
+.menu-toggle{
+  display:none;border:1px solid var(--border);
+  background:white;padding:9px 12px;border-radius:8px
+}
+.hero{
+  background:linear-gradient(125deg,#14382f,#28644f);
+  color:white;padding:65px 0 55px;
+}
+.hero-content{max-width:790px}
+.eyebrow{
+  color:#e7c77d;text-transform:uppercase;
+  letter-spacing:2px;font-size:12px;font-weight:700
+}
+.hero h1{font-size:clamp(32px,5vw,51px);line-height:1.13;margin:14px 0}
+.hero p{font-size:17px;color:#e4eee8;max-width:720px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+  display:inline-block;padding:12px 18px;border-radius:8px;
+  font-weight:700;font-size:14px
+}
+.btn-light{background:white;color:var(--green)}
+.btn-outline{border:1px solid #b7d0c2;color:white}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:35px;max-width:650px
+}
+.stat{
+  background:#ffffff14;border:1px solid #ffffff30;
+  border-radius:12px;padding:15px
+}
+.stat strong{display:block;font-size:25px;color:#f2d48e}
+.stat span{font-size:12px;color:#e3eee8}
+.section{padding:48px 0}
+.section-heading{max-width:750px;margin-bottom:25px}
+.section-heading h2{font-size:29px;color:var(--green);margin:0 0 8px}
+.section-heading p{color:var(--muted);margin:0}
+.intro-grid{
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:20px;margin-bottom:35px
+}
+.info-panel,.notice{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;padding:22px
+}
+.info-panel h3,.notice h3{margin-top:0;color:var(--green)}
+.notice{background:#fff9eb;border-color:#f0dfb8}
+.notice p{margin-bottom:0;color:#65573c}
+.filters{
+  display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 25px
+}
+.filter-btn{
+  border:1px solid var(--border);background:white;
+  padding:9px 13px;border-radius:30px;
+  color:#42574d;font-weight:600;cursor:pointer
+}
+.filter-btn.active{background:var(--green);color:white;border-color:var(--green)}
+.module-list{display:grid;gap:15px}
+.module{
+  background:white;border:1px solid var(--border);
+  border-radius:14px;overflow:hidden
+}
+.module[hidden]{display:none}
+.module summary{
+  list-style:none;cursor:pointer;padding:20px;
+  display:flex;align-items:center;gap:16px
+}
+.module summary::-webkit-details-marker{display:none}
+.module summary:hover{background:#f8fbf9}
+.module-code{
+  flex:0 0 54px;height:54px;border-radius:12px;
+  background:var(--light);color:var(--green);
+  display:grid;place-items:center;font-weight:800;font-size:14px
+}
+.module-title{flex:1}
+.module-title h3{margin:0;color:var(--green);font-size:18px}
+.module-title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.module-arrow{font-size:22px;color:var(--green)}
+.module[open] .module-arrow{transform:rotate(180deg)}
+.module-content{
+  padding:0 22px 24px 90px;
+  border-top:1px solid var(--border)
+}
+.module-content h4{color:var(--green);margin:20px 0 7px}
+.module-content ul{padding-left:20px;margin:7px 0}
+.module-content li{margin:4px 0}
+.module-meta{
+  display:flex;gap:9px;flex-wrap:wrap;margin-top:12px
+}
+.tag{
+  background:#eef5f0;color:#315c48;
+  padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700
+}
+.module-content .practice{
+  background:#f5f8f6;border-left:3px solid var(--gold);
+  padding:12px 15px;border-radius:0 8px 8px 0;margin-top:12px
+}
+.method-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px
+}
+.method-card{
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:20px
+}
+.method-card h3{font-size:16px;color:var(--green);margin-top:0}
+.method-card p{font-size:14px;color:var(--muted);margin-bottom:0}
+.cta{
+  background:var(--green);color:white;border-radius:16px;
+  padding:32px;margin:15px 0 45px
+}
+.cta h2{margin:0 0 8px;font-size:26px}
+.cta p{color:#e0ebe5;max-width:700px}
+.cta a{display:inline-block;background:white;color:var(--green);
+  padding:11px 17px;border-radius:8px;font-weight:700}
+footer{
+  background:#112e27;color:#dce9e2;padding:30px 0;
+  font-size:13px
+}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#f0d18c}
 @media(max-width:850px){
-.header-inner{padding:12px 0;flex-wrap:wrap}
-.menu-toggle{display:block;background:white;border:1px solid #ddd;padding:9px 13px;border-radius:8px}
-.nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0}
-.nav.open{display:flex}.nav a{padding:8px}
-.method-grid{grid-template-columns:repeat(2,1fr)}
-.info{flex-direction:column;align-items:flex-start}
-.footer-grid{grid-template-columns:1fr 1fr}
+  .menu-toggle{display:block}
+  .header-inner{flex-wrap:wrap;padding:12px 0}
+  .nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0}
+  .nav.open{display:flex}
+  .nav a{padding:8px}
+  .intro-grid{grid-template-columns:1fr}
+  .method-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
-.course-grid,.method-grid,.footer-grid{grid-template-columns:1fr}
-.section{padding:48px 0}
-.hero{padding:48px 0}
+  .hero{padding:45px 0}
+  .stats{grid-template-columns:1fr}
+  .module summary{padding:15px;gap:10px}
+  .module-code{flex-basis:44px;height:44px}
+  .module-title h3{font-size:15px}
+  .module-content{padding:0 16px 20px}
+  .method-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
+
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
-<div class="container header-inner">
-<a class="brand" href="index.html">
-<img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH">
-<span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Nutrition humaine & recherche</span></span>
-</a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-<nav class="nav" id="navigation" aria-label="Navigation principale">
-<a href="index.html">Accueil</a>
-<a href="a-propos.html">À propos</a>
-<a href="formations.html" aria-current="page">Formations</a>
-<a href="recherche.html">Recherche</a>
-<a href="recherche-scientifique.html">ARSNH Search</a>
-<a href="skills.html">Nos 12 Skills</a>
-<a href="ressources.html">Ressources</a>
-<a class="nav-cta" href="contact.html">Nous contacter</a>
-</nav>
-</div>
+ <div class="container header-inner">
+  <a class="brand" href="index.html" aria-label="ARSNH, accueil">
+   <img src="logo_EwMO.svg" alt="Logo ARSNH">
+   <span class="brand-copy">
+    <span class="brand-name">ARSNH</span>
+    <span class="brand-sub">Nutrition humaine & recherche</span>
+   </span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav class="nav" id="navigation" aria-label="Navigation principale">
+   <a href="index.html">Accueil</a>
+   <a href="a-propos.html">À propos</a>
+   <a class="active" href="formations.html">Formations</a>
+   <a href="recherche.html">Recherche</a>
+   <a href="recherche-scientifique.html">ARSNH Search</a>
+   <a href="skills.html">Nos 12 Skills</a>
+   <a href="ressources.html">Ressources</a>
+   <a class="nav-cta" href="contact.html">Nous contacter</a>
+  </nav>
+ </div>
 </header>
 
-<main id="contenu">
 <section class="hero">
-<div class="container">
-<span class="eyebrow">Apprentissage · Sciences · Compétences</span>
-<h1>Se former pour <span>comprendre et agir.</span></h1>
-<p>Découvrez les domaines de formation de l'ARSNH : de la nutrition humaine à l'épidémiologie, des sciences des aliments à la biostatistique. Des parcours conçus pour renforcer les connaissances et les compétences scientifiques.</p>
-<a class="btn btn-light" href="#catalogue">Explorer le catalogue ↓</a>
-</div>
+ <div class="container hero-content">
+  <div class="eyebrow">Académie de Recherche en Nutrition Humaine</div>
+  <h1>Développez vos compétences scientifiques.</h1>
+  <p>
+   Explorez une bibliothèque de modules consacrés à la nutrition humaine,
+   aux sciences des aliments, à l'épidémiologie, à la toxicologie,
+   à la biostatistique et à la recherche scientifique.
+  </p>
+  <div class="hero-actions">
+   <a class="btn btn-light" href="#catalogue">Explorer les modules</a>
+   <a class="btn btn-outline" href="ressources.html">Accéder aux ressources</a>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>12</strong><span>Modules thématiques</span></div>
+   <div class="stat"><strong>6</strong><span>Grands domaines scientifiques</span></div>
+   <div class="stat"><strong>100 %</strong><span>Orientation scientifique</span></div>
+  </div>
+ </div>
 </section>
 
-<section class="section" id="catalogue">
-<div class="container">
-<div class="heading">
-<span class="kicker">Catalogue pédagogique</span>
-<h2>Nos domaines de formation</h2>
-<p>Un catalogue thématique destiné aux étudiants, chercheurs et professionnels intéressés par les sciences de la nutrition humaine.</p>
-</div>
-<div class="course-grid">
-
-<article class="course">
-<div class="course-top"><span class="course-icon">🥗</span><span class="course-tag">Nutrition</span></div>
-<h3>Nutrition humaine et diététique</h3>
-<p>Comprendre les besoins nutritionnels, les nutriments, les régimes alimentaires et les relations entre nutrition et santé.</p>
-<ul><li>Bases de la nutrition humaine</li><li>Nutrition maternelle et infantile</li><li>Évaluation de l'état nutritionnel</li><li>Conseil et éducation nutritionnelle</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">🍎</span><span class="course-tag">Alimentation</span></div>
-<h3>Sciences des aliments et alimentation</h3>
-<p>Étudier les aliments, leur composition, leur qualité nutritionnelle et les comportements alimentaires.</p>
-<ul><li>Composition des aliments</li><li>Macronutriments et micronutriments</li><li>Diversité alimentaire</li><li>Qualité et sécurité sanitaire des aliments</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">🧪</span><span class="course-tag">Toxicologie</span></div>
-<h3>Toxicologie alimentaire et environnementale</h3>
-<p>Découvrir les substances dangereuses, les mécanismes de toxicité et les principes de l'évaluation des risques.</p>
-<ul><li>Contaminants et résidus alimentaires</li><li>Additifs et substances chimiques</li><li>Notions de dose et d'exposition</li><li>Évaluation du risque toxicologique</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">🌍</span><span class="course-tag">Épidémiologie</span></div>
-<h3>Épidémiologie nutritionnelle</h3>
-<p>Analyser les problèmes nutritionnels dans les populations et comprendre leurs déterminants.</p>
-<ul><li>Indicateurs épidémiologiques</li><li>Plans d'études et enquêtes</li><li>Facteurs associés</li><li>Surveillance nutritionnelle</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">📊</span><span class="course-tag">Statistiques</span></div>
-<h3>Biostatistique et analyse des données</h3>
-<p>Apprendre à organiser, analyser et interpréter des données issues des études en nutrition et santé.</p>
-<ul><li>Statistiques descriptives</li><li>Tests statistiques</li><li>Régression et analyse multivariée</li><li>Interprétation des résultats</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">🔬</span><span class="course-tag">Recherche</span></div>
-<h3>Méthodologie de recherche scientifique</h3>
-<p>Construire un projet de recherche rigoureux, depuis la question scientifique jusqu'à l'interprétation des résultats.</p>
-<ul><li>Problématique et objectifs</li><li>Hypothèses et variables</li><li>Échantillonnage et protocoles</li><li>Éthique de la recherche</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">💻</span><span class="course-tag">Numérique</span></div>
-<h3>Outils numériques et gestion des données</h3>
-<p>Maîtriser les outils utiles à la collecte, à la gestion et à l'analyse des données scientifiques.</p>
-<ul><li>KoboToolbox et collecte mobile</li><li>Excel et LibreOffice Calc</li><li>Initiation à R et Python</li><li>Introduction à PostgreSQL</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-<article class="course">
-<div class="course-top"><span class="course-icon">✍️</span><span class="course-tag">Publication</span></div>
-<h3>Rédaction et communication scientifique</h3>
-<p>Présenter les connaissances et les résultats de recherche avec précision et clarté.</p>
-<ul><li>Rédaction de mémoire et d'article</li><li>Gestion bibliographique avec Zotero</li><li>Lecture critique</li><li>Présentation scientifique</li></ul>
-<a href="contact.html">Se renseigner →</a>
-</article>
-
-</div>
-</div>
-</section>
-
-<section class="section soft">
-<div class="container">
-<div class="heading">
-<span class="kicker">Approche pédagogique</span>
-<h2>Apprendre par la pratique</h2>
-<p>Les formations peuvent intégrer des activités pratiques et des exercices adaptés aux objectifs pédagogiques.</p>
-</div>
-<div class="method-grid">
-<div class="method"><span>📖</span><h3>Apports théoriques</h3><p>Comprendre les concepts, les définitions et les fondements scientifiques.</p></div>
-<div class="method"><span>🧩</span><h3>Exercices pratiques</h3><p>Appliquer les connaissances à des situations et exemples concrets.</p></div>
-<div class="method"><span>💻</span><h3>Outils numériques</h3><p>Découvrir les logiciels et ressources utiles aux activités scientifiques.</p></div>
-</div>
-</div>
-</section>
-
+<main>
 <section class="section">
-<div class="container">
-<div class="info">
-<div>
-<h2>Vous souhaitez en savoir plus ?</h2>
-<p>Contactez l'ARSNH pour obtenir des informations sur les contenus pédagogiques, les ressources disponibles et les activités de formation.</p>
-</div>
-<a class="btn btn-light" href="contact.html">Contacter l'ARSNH →</a>
-</div>
-</div>
+ <div class="container">
+  <div class="intro-grid">
+   <div class="info-panel">
+    <h3>Une approche structurée de l'apprentissage</h3>
+    <p>
+     Chaque module est organisé autour de compétences, de notions
+     fondamentales, de chapitres progressifs et d'activités pratiques.
+     L'objectif est de relier les connaissances théoriques aux réalités
+     de la recherche et des interventions nutritionnelles.
+    </p>
+   </div>
+   <div class="notice">
+    <h3>Information pédagogique</h3>
+    <p>
+     Les modules présentés constituent le catalogue pédagogique de l'ARSNH.
+     Les contenus détaillés, supports de cours et activités seront développés
+     progressivement. Leur consultation ne vaut pas inscription à une
+     formation certifiante.
+    </p>
+   </div>
+  </div>
+
+  <div class="section-heading" id="catalogue">
+   <h2>Catalogue des modules</h2>
+   <p>Ouvrez un module pour découvrir ses objectifs, son programme et ses activités pratiques.</p>
+  </div>
+
+  <div class="filters" aria-label="Filtrer les modules">
+   <button class="filter-btn active" data-filter="all">Tous les modules</button>
+   <button class="filter-btn" data-filter="nutrition">Nutrition</button>
+   <button class="filter-btn" data-filter="aliments">Sciences des aliments</button>
+   <button class="filter-btn" data-filter="sante">Santé publique</button>
+   <button class="filter-btn" data-filter="donnees">Données et statistiques</button>
+   <button class="filter-btn" data-filter="recherche">Recherche scientifique</button>
+  </div>
+
+  <div class="module-list" id="module-list">
+
+   <details class="module" data-category="nutrition">
+    <summary>
+     <span class="module-code">M01</span>
+     <span class="module-title">
+      <h3>Fondements de la nutrition humaine</h3>
+      <p>Comprendre les nutriments, les besoins nutritionnels et le métabolisme.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Nutrition humaine</span><span class="tag">Niveau fondamental</span></div>
+     <h4>Objectif général</h4>
+     <p>Acquérir les connaissances fondamentales sur les nutriments, leurs fonctions et leur utilisation par l'organisme.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Identifier les macro- et micronutriments.</li>
+      <li>Expliquer les fonctions métaboliques des nutriments.</li>
+      <li>Comprendre les besoins nutritionnels selon l'âge et les situations physiologiques.</li>
+      <li>Interpréter les notions d'équilibre alimentaire.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Introduction à la nutrition humaine.</li>
+      <li>Glucides, lipides et protéines.</li>
+      <li>Vitamines, minéraux et oligoéléments.</li>
+      <li>Digestion, absorption et métabolisme.</li>
+      <li>Besoins nutritionnels et recommandations.</li>
+      <li>Équilibre alimentaire et déterminants de la nutrition.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> analyse de la composition nutritionnelle d'une ration alimentaire et estimation de ses apports.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Questions de connaissances, exercices de calcul et étude de cas nutritionnel.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="nutrition">
+    <summary>
+     <span class="module-code">M02</span>
+     <span class="module-title">
+      <h3>Alimentation et diététique</h3>
+      <p>Évaluer les habitudes alimentaires et construire des recommandations adaptées.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Diététique</span><span class="tag">Pratique professionnelle</span></div>
+     <h4>Objectif général</h4>
+     <p>Comprendre les principes de l'alimentation équilibrée et les méthodes d'évaluation des consommations alimentaires.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Analyser les habitudes et comportements alimentaires.</li>
+      <li>Utiliser les outils d'enquête alimentaire.</li>
+      <li>Comparer les apports aux besoins nutritionnels.</li>
+      <li>Formuler des conseils alimentaires contextualisés.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Principes de l'alimentation équilibrée.</li>
+      <li>Groupes alimentaires et portions.</li>
+      <li>Rappel des 24 heures et fréquence alimentaire.</li>
+      <li>Évaluation des apports alimentaires.</li>
+      <li>Planification des repas et ration alimentaire.</li>
+      <li>Conseils nutritionnels selon les groupes de population.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> réaliser une enquête alimentaire de 24 heures et analyser une journée de consommation.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Analyse d'un cas alimentaire et élaboration d'une proposition de menu équilibré.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="aliments">
+    <summary>
+     <span class="module-code">M03</span>
+     <span class="module-title">
+      <h3>Sciences des aliments</h3>
+      <p>Étudier la composition, la qualité et la transformation des aliments.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Sciences alimentaires</span><span class="tag">Qualité</span></div>
+     <h4>Objectif général</h4>
+     <p>Comprendre les propriétés nutritionnelles, physicochimiques et technologiques des aliments.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Décrire la composition des aliments.</li>
+      <li>Comprendre les transformations liées aux procédés alimentaires.</li>
+      <li>Identifier les facteurs de dégradation et de conservation.</li>
+      <li>Interpréter les informations d'une étiquette alimentaire.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Composition et classification des aliments.</li>
+      <li>Propriétés physicochimiques.</li>
+      <li>Transformations au cours de la cuisson.</li>
+      <li>Techniques de conservation.</li>
+      <li>Qualité nutritionnelle et organoleptique.</li>
+      <li>Étiquetage et information du consommateur.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> lecture critique d'étiquettes et comparaison de produits alimentaires.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Étude comparative de la qualité nutritionnelle de plusieurs aliments.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="aliments">
+    <summary>
+     <span class="module-code">M04</span>
+     <span class="module-title">
+      <h3>Toxicologie alimentaire et environnementale</h3>
+      <p>Identifier les dangers chimiques et comprendre les risques pour la santé.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Toxicologie</span><span class="tag">Santé environnementale</span></div>
+     <h4>Objectif général</h4>
+     <p>Comprendre les principes de la toxicologie et les méthodes d'évaluation des risques liés aux contaminants.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Distinguer danger, exposition et risque.</li>
+      <li>Identifier les principales familles de contaminants alimentaires.</li>
+      <li>Comprendre les relations dose-effet et dose-réponse.</li>
+      <li>Décrire les étapes de l'évaluation du risque.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Principes généraux de toxicologie.</li>
+      <li>Contaminants chimiques et résidus.</li>
+      <li>Mycotoxines et contaminants naturels.</li>
+      <li>Pesticides, métaux et polluants environnementaux.</li>
+      <li>Exposition, toxicocinétique et toxicodynamie.</li>
+      <li>Évaluation et gestion du risque toxicologique.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> analyse documentaire d'un contaminant et construction d'un schéma d'évaluation du risque.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Étude de cas sur un contaminant alimentaire et synthèse scientifique.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="sante">
+    <summary>
+     <span class="module-code">M05</span>
+     <span class="module-title">
+      <h3>Épidémiologie nutritionnelle</h3>
+      <p>Étudier les relations entre alimentation, état nutritionnel et santé des populations.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Épidémiologie</span><span class="tag">Santé publique</span></div>
+     <h4>Objectif général</h4>
+     <p>Maîtriser les concepts et outils permettant d'étudier les problèmes nutritionnels dans les populations.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Décrire les indicateurs de santé et de nutrition.</li>
+      <li>Comprendre les principaux plans d'étude épidémiologique.</li>
+      <li>Interpréter prévalence, incidence et associations statistiques.</li>
+      <li>Identifier les facteurs associés aux problèmes nutritionnels.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Concepts fondamentaux d'épidémiologie.</li>
+      <li>Indicateurs nutritionnels et sanitaires.</li>
+      <li>Études transversales, cohortes et cas-témoins.</li>
+      <li>Mesure de l'association et facteurs de confusion.</li>
+      <li>Évaluation de la diversité alimentaire.</li>
+      <li>Interprétation des résultats épidémiologiques.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> interprétation d'un tableau de prévalence et analyse d'une étude nutritionnelle.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Analyse critique d'un article d'épidémiologie nutritionnelle.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="recherche">
+    <summary>
+     <span class="module-code">M06</span>
+     <span class="module-title">
+      <h3>Méthodologie de recherche scientifique</h3>
+      <p>Construire un protocole de recherche rigoureux et cohérent.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Recherche</span><span class="tag">Méthodologie</span></div>
+     <h4>Objectif général</h4>
+     <p>Acquérir les compétences nécessaires à la conception et à la conduite d'une recherche scientifique.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Formuler une question de recherche pertinente.</li>
+      <li>Définir des objectifs et hypothèses cohérents.</li>
+      <li>Choisir un devis d'étude adapté.</li>
+      <li>Élaborer un protocole et un plan d'analyse.</li>
+      <li>Prendre en compte les principes éthiques.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Recherche documentaire et identification d'un problème.</li>
+      <li>Question de recherche et cadre conceptuel.</li>
+      <li>Objectifs, hypothèses et variables.</li>
+      <li>Population, échantillonnage et taille de l'échantillon.</li>
+      <li>Outils de collecte et contrôle de qualité.</li>
+      <li>Considérations éthiques et protocole de recherche.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> rédiger une question de recherche, un objectif général et trois objectifs spécifiques.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Élaboration d'une ébauche de protocole de recherche.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="donnees">
+    <summary>
+     <span class="module-code">M07</span>
+     <span class="module-title">
+      <h3>Biostatistique appliquée</h3>
+      <p>Décrire, comparer et interpréter des données de santé et de nutrition.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Biostatistique</span><span class="tag">Analyse quantitative</span></div>
+     <h4>Objectif général</h4>
+     <p>Maîtriser les méthodes statistiques de base utilisées dans les études en nutrition et santé publique.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Identifier les types de variables.</li>
+      <li>Calculer et interpréter les statistiques descriptives.</li>
+      <li>Choisir un test statistique selon la question et les données.</li>
+      <li>Interpréter les intervalles de confiance et les valeurs p.</li>
+      <li>Comprendre les principes de la régression.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Types de variables et organisation des données.</li>
+      <li>Statistiques descriptives et représentations graphiques.</li>
+      <li>Probabilités et distributions.</li>
+      <li>Échantillonnage et estimation.</li>
+      <li>Tests statistiques et comparaison de groupes.</li>
+      <li>Corrélation et régression.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> calculer une moyenne, une proportion, un intervalle de confiance et interpréter un test statistique.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Résolution d'exercices statistiques à partir d'un jeu de données pédagogique.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="donnees">
+    <summary>
+     <span class="module-code">M08</span>
+     <span class="module-title">
+      <h3>Collecte et gestion des données avec KoboToolbox</h3>
+      <p>Concevoir des questionnaires numériques et organiser la collecte sur le terrain.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">KoboToolbox</span><span class="tag">Collecte numérique</span></div>
+     <h4>Objectif général</h4>
+     <p>Apprendre à concevoir, déployer et contrôler des outils numériques de collecte de données.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Structurer un questionnaire de recherche.</li>
+      <li>Créer un formulaire dans KoboToolbox.</li>
+      <li>Utiliser les types de questions et les conditions de pertinence.</li>
+      <li>Déployer un formulaire et collecter hors connexion.</li>
+      <li>Exporter et contrôler les données recueillies.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Introduction à la collecte numérique.</li>
+      <li>Structure d'un questionnaire.</li>
+      <li>Création de formulaires et logique conditionnelle.</li>
+      <li>Déploiement et collecte avec KoboCollect.</li>
+      <li>Contrôle qualité et gestion des erreurs.</li>
+      <li>Exportation et documentation des données.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> construire un questionnaire d'enquête nutritionnelle et réaliser une simulation de collecte.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Présentation d'un formulaire fonctionnel et de son dictionnaire de variables.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="donnees">
+    <summary>
+     <span class="module-code">M09</span>
+     <span class="module-title">
+      <h3>Analyse des données avec R et Python</h3>
+      <p>Utiliser des outils libres pour traiter et analyser des données scientifiques.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">R</span><span class="tag">Python</span><span class="tag">Open source</span></div>
+     <h4>Objectif général</h4>
+     <p>Développer une capacité pratique d'importation, de nettoyage, d'analyse et de visualisation des données.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Importer des fichiers de données.</li>
+      <li>Nettoyer et transformer des bases.</li>
+      <li>Réaliser des analyses descriptives.</li>
+      <li>Produire des graphiques et tableaux.</li>
+      <li>Documenter et reproduire une analyse.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Présentation de R, RStudio et Python.</li>
+      <li>Importation et exploration des données.</li>
+      <li>Nettoyage et préparation des bases.</li>
+      <li>Statistiques descriptives avec R et Python.</li>
+      <li>Visualisation des données.</li>
+      <li>Exportation des résultats et reproductibilité.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> analyser une base pédagogique d'enquête nutritionnelle avec R ou Python.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Réalisation d'un mini-rapport d'analyse accompagné du script utilisé.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="recherche">
+    <summary>
+     <span class="module-code">M10</span>
+     <span class="module-title">
+      <h3>Rédaction scientifique et Zotero</h3>
+      <p>Rédiger un document scientifique et gérer correctement ses références.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Rédaction</span><span class="tag">Zotero</span></div>
+     <h4>Objectif général</h4>
+     <p>Maîtriser les principes de rédaction, de citation et de présentation des travaux scientifiques.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Structurer un mémoire ou un article scientifique.</li>
+      <li>Rédiger une introduction et une méthodologie.</li>
+      <li>Présenter des résultats sans les déformer.</li>
+      <li>Gérer les références avec Zotero.</li>
+      <li>Éviter le plagiat et respecter l'intégrité scientifique.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Structure d'un document scientifique.</li>
+      <li>Recherche et sélection des sources.</li>
+      <li>Rédaction des différentes sections.</li>
+      <li>Tableaux, figures et références bibliographiques.</li>
+      <li>Installation et utilisation de Zotero.</li>
+      <li>Éthique, citation et intégrité scientifique.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> créer une bibliothèque Zotero, insérer des citations et générer une bibliographie.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Production d'une courte synthèse scientifique avec références correctement citées.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="nutrition">
+    <summary>
+     <span class="module-code">M11</span>
+     <span class="module-title">
+      <h3>Évaluation de l'état nutritionnel</h3>
+      <p>Comprendre les indicateurs anthropométriques et les méthodes d'évaluation.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Anthropométrie</span><span class="tag">Évaluation nutritionnelle</span></div>
+     <h4>Objectif général</h4>
+     <p>Acquérir les connaissances nécessaires à la mesure et à l'interprétation des indicateurs de l'état nutritionnel.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Comprendre les méthodes anthropométriques.</li>
+      <li>Utiliser les indicateurs selon les groupes d'âge.</li>
+      <li>Interpréter les indices nutritionnels.</li>
+      <li>Identifier les limites des méthodes d'évaluation.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Principes de l'évaluation nutritionnelle.</li>
+      <li>Poids, taille et périmètres corporels.</li>
+      <li>Indices anthropométriques et références de croissance.</li>
+      <li>Évaluation des enfants et des adultes.</li>
+      <li>Indicateurs alimentaires et cliniques.</li>
+      <li>Qualité des mesures et interprétation.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> exercices de calcul et d'interprétation d'indicateurs anthropométriques sur des données fictives.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Interprétation d'un ensemble de mesures anthropométriques anonymisées ou fictives.</p>
+    </div>
+   </details>
+
+   <details class="module" data-category="sante">
+    <summary>
+     <span class="module-code">M12</span>
+     <span class="module-title">
+      <h3>Sécurité alimentaire et nutritionnelle</h3>
+      <p>Analyser la disponibilité, l'accès, l'utilisation et la stabilité alimentaires.</p>
+     </span>
+     <span class="module-arrow">⌄</span>
+    </summary>
+    <div class="module-content">
+     <div class="module-meta"><span class="tag">Sécurité alimentaire</span><span class="tag">Développement</span></div>
+     <h4>Objectif général</h4>
+     <p>Comprendre les dimensions de la sécurité alimentaire et leurs relations avec l'état nutritionnel des populations.</p>
+     <h4>Compétences visées</h4>
+     <ul>
+      <li>Décrire les quatre dimensions de la sécurité alimentaire.</li>
+      <li>Identifier les déterminants de l'insécurité alimentaire.</li>
+      <li>Comprendre les indicateurs de mesure des conditions alimentaires des ménages.</li>
+      <li>Analyser les liens entre alimentation, moyens d'existence et nutrition.</li>
+     </ul>
+     <h4>Programme des chapitres</h4>
+     <ol>
+      <li>Concepts et définitions de la sécurité alimentaire.</li>
+      <li>Disponibilité et accès aux aliments.</li>
+      <li>Utilisation alimentaire et nutritionnelle.</li>
+      <li>Stabilité et vulnérabilité des ménages.</li>
+      <li>Indicateurs et outils d'évaluation.</li>
+      <li>Stratégies d'amélioration de la sécurité alimentaire.</li>
+     </ol>
+     <div class="practice"><strong>Travaux pratiques :</strong> analyser une situation fictive d'insécurité alimentaire à partir d'indicateurs de ménages.</div>
+     <h4>Évaluation proposée</h4>
+     <p>Étude de cas sur les déterminants de l'insécurité alimentaire dans une communauté du Sahel.</p>
+    </div>
+   </details>
+
+  </div>
+ </div>
+</section>
+
+<section class="section" style="background:#eef5f0">
+ <div class="container">
+  <div class="section-heading">
+   <h2>Notre approche pédagogique</h2>
+   <p>Les modules privilégient la compréhension, l'application et l'esprit critique.</p>
+  </div>
+  <div class="method-grid">
+   <div class="method-card">
+    <h3>01. Comprendre</h3>
+    <p>Acquérir les notions fondamentales à travers des contenus structurés et des références scientifiques.</p>
+   </div>
+   <div class="method-card">
+    <h3>02. Pratiquer</h3>
+    <p>Appliquer les connaissances avec des exercices, des études de cas et des outils numériques.</p>
+   </div>
+   <div class="method-card">
+    <h3>03. Analyser</h3>
+    <p>Développer le raisonnement scientifique, l'interprétation des résultats et l'esprit critique.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="cta">
+  <h2>Approfondir vos connaissances scientifiques</h2>
+  <p>
+   Retrouvez des bases documentaires, des logiciels, des outils de collecte
+   et des ressources utiles pour accompagner votre apprentissage.
+  </p>
+  <a href="ressources.html">Explorer les ressources scientifiques</a>
+ </div>
 </section>
 </main>
 
-<footer class="site-footer">
-<div class="container">
-<div class="footer-grid">
-<div><h3>ARSNH</h3><p>Académie de Recherche en Nutrition Humaine. Un espace indépendant consacré à la formation, à la recherche et au partage des connaissances scientifiques.</p></div>
-<div><h4>Navigation</h4><div class="footer-links"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="recherche.html">Recherche</a><a href="skills.html">Nos 12 Skills</a></div></div>
-<div><h4>Explorer</h4><div class="footer-links"><a href="recherche-scientifique.html">ARSNH Search</a><a href="ressources.html">Ressources</a><a href="contact.html">Contact</a></div></div>
-</div>
-<div class="footer-bottom">© 2026 ARSNH — Nutrition humaine & recherche. Initiative scientifique indépendante en développement.</div>
-</div>
+<footer>
+ <div class="container footer-inner">
+  <div><strong>ARSNH</strong> — Nutrition humaine & recherche</div>
+  <div>Une initiative scientifique indépendante en développement.</div>
+  <div><a href="contact.html">Contact</a></div>
+ </div>
 </footer>
 
-<script src="assets/site.js"></script>
 <script>
-const menuButton=document.querySelector('.menu-toggle');
-const navigation=document.querySelector('#navigation');
-if(menuButton&&navigation){
-menuButton.addEventListener('click',()=>{
-const opened=navigation.classList.toggle('open');
-menuButton.setAttribute('aria-expanded',String(opened));
-});
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.nav');
+
+if(menuButton && navigation){
+ menuButton.addEventListener('click',()=>{
+  const isOpen=navigation.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(isOpen));
+ });
 }
+
+const filterButtons=document.querySelectorAll('.filter-btn');
+const modules=document.querySelectorAll('.module');
+
+filterButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  filterButtons.forEach(item=>item.classList.remove('active'));
+  button.classList.add('active');
+  const category=button.dataset.filter;
+
+  modules.forEach(module=>{
+   module.hidden=category!=='all' && module.dataset.category!==category;
+  });
+ });
+});
 </script>
+
 </body>
 </html>
