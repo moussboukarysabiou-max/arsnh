@@ -120,7 +120,17 @@ const DOMAIN_TERMS = {
 };
 
 function clean(value) {
- return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+ const decoder = document.createElement("textarea");
+ decoder.innerHTML = String(value || "");
+ let text = decoder.value;
+
+ decoder.innerHTML = text;
+ text = decoder.value;
+
+ return text
+  .replace(/<[^>]*>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
 }
 
 function yearOf(value) {
@@ -264,6 +274,40 @@ async function fetchCrossref(query) {
 function matchesFilters(item) {
  const from = Number($("yearFrom").value) || 0;
  const to = Number($("yearTo").value) || 9999;
+
+ if (item.year && (item.year < from || item.year > to)) return false;
+ if (!item.year && (from || to !== 9999)) return false;
+
+ const type = $("type").value;
+ if (type === "review" && !/review|meta-analysis/i.test(item.type + " " + item.title)) return false;
+ if (type === "research" && /review|meta-analysis/i.test(item.type + " " + item.title)) return false;
+
+ return true;
+}
+
+function relevanceScore(item, query) {
+ const words = query.toLowerCase()
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .split(/[^a-z0-9]+/)
+  .filter(word => word.length > 2);
+
+ const title = (item.title || "").toLowerCase();
+ const abstract = (item.abstract || "").toLowerCase();
+ const journal = (item.journal || "").toLowerCase();
+
+ let score = 0;
+
+ words.forEach(word => {
+  if (title.includes(word)) score += 5;
+  if (abstract.includes(word)) score += 1;
+  if (journal.includes(word)) score += 1;
+ });
+
+ return score;
+}
+ const from = Number($("yearFrom").value) || 0;
+ const to = Number($("yearTo").value) || 9999;
  if (item.year && (item.year < from || item.year > to)) return false;
  if (!item.year && (from || to !== 9999)) return false;
 
@@ -383,8 +427,17 @@ async function search() {
    }
   });
 
-  results = unique(results).filter(matchesFilters);
-  results.sort((a, b) => (b.year || 0) - (a.year || 0));
+  results = unique(results)
+ .filter(matchesFilters)
+ .map(item => ({
+  ...item,
+  relevance: relevanceScore(item, raw)
+ }))
+ .filter(item => item.relevance > 0);
+
+results.sort((a, b) =>
+ b.relevance - a.relevance || (b.year || 0) - (a.year || 0)
+);
 
   $("status").textContent =
    results.length + " publication(s) trouvée(s). Bases accessibles : " +
