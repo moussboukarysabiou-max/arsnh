@@ -4,29 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Découvrez les axes scientifiques, les domaines d'étude et les approches méthodologiques de l'ARSNH.">
+  <meta name="description" content="Ressources scientifiques en nutrition humaine, diététique, épidémiologie, toxicologie, biostatistique et sciences des aliments.">
   <meta name="theme-color" content="#173b32">
-  <title>Recherche scientifique | ARSNH</title>
+  <title>Ressources scientifiques | ARSNH</title>
 
   <style>
     :root {
       --green: #173b32;
-      --green2: #245b49;
+      --green2: #28634d;
       --light: #edf5ef;
       --gold: #d8a94e;
       --ink: #24332d;
       --muted: #65736b;
-      --white: #ffffff;
       --line: #e1e9e3;
+      --white: #fff;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
       background: #f8faf8;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
       line-height: 1.65;
     }
 
@@ -37,7 +37,7 @@
       margin: auto;
     }
 
-    .site-header {
+    header {
       background: white;
       border-bottom: 1px solid var(--line);
       position: sticky;
@@ -50,7 +50,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     .brand {
@@ -65,9 +65,9 @@
     .brand-copy { display: flex; flex-direction: column; }
 
     .brand-name {
+      color: var(--green);
       font-size: 21px;
       font-weight: 800;
-      color: var(--green);
       line-height: 1.2;
     }
 
@@ -76,7 +76,7 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 17px;
+      gap: 16px;
       font-size: 13px;
       font-weight: 600;
     }
@@ -86,28 +86,28 @@
     .nav-cta {
       background: var(--green);
       color: white !important;
-      padding: 10px 15px;
+      padding: 10px 14px;
       border-radius: 7px;
     }
 
     .menu-toggle {
       display: none;
-      border: 1px solid var(--line);
       background: white;
-      padding: 9px 13px;
+      border: 1px solid var(--line);
       border-radius: 7px;
+      padding: 9px 13px;
       cursor: pointer;
     }
 
     .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(216,169,78,.22), transparent 25%),
-        linear-gradient(125deg, #14392f, #28634d);
       color: white;
-      padding: 76px 0 70px;
+      padding: 72px 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(216,169,78,.2), transparent 25%),
+        linear-gradient(125deg, #14392f, #28634d);
     }
 
-    .hero-content { max-width: 790px; }
+    .hero-content { max-width: 800px; }
 
     .eyebrow {
       color: #f2cf86;
@@ -118,17 +118,16 @@
     }
 
     h1 {
-      font-size: clamp(34px, 5vw, 57px);
+      font-size: clamp(34px, 5vw, 55px);
       line-height: 1.12;
       margin: 17px 0;
-      letter-spacing: -1.5px;
+      letter-spacing: -1px;
     }
 
     .hero p {
       color: #e3eee7;
       font-size: 17px;
-      max-width: 690px;
-      margin-bottom: 27px;
+      max-width: 700px;
     }
 
     .button {
@@ -138,215 +137,239 @@
       font-weight: 800;
       padding: 13px 19px;
       border-radius: 7px;
-      margin: 5px 8px 5px 0;
+      margin: 8px 8px 0 0;
     }
 
     .button.secondary {
       background: transparent;
-      border: 1px solid rgba(255,255,255,.55);
       color: white;
+      border: 1px solid rgba(255,255,255,.55);
     }
 
-    main { padding: 58px 0; }
+    main { padding: 55px 0; }
 
-    .section-heading {
-      max-width: 720px;
-      margin-bottom: 28px;
-    }
+    .section-heading { margin-bottom: 25px; }
 
     .section-heading span {
       color: var(--green2);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
       font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
     h2 {
       color: var(--green);
-      font-size: clamp(25px, 3vw, 34px);
+      font-size: clamp(25px, 3vw, 33px);
       line-height: 1.2;
-      margin: 9px 0 12px;
+      margin: 8px 0 12px;
     }
 
     .section-heading p { color: var(--muted); }
 
-    .intro-grid {
-      display: grid;
-      grid-template-columns: 1.4fr .8fr;
-      gap: 25px;
-      align-items: stretch;
-      margin-bottom: 65px;
-    }
-
-    .intro-card, .principle-card {
+    .search-panel {
       background: white;
-      padding: 27px;
       border: 1px solid var(--line);
       border-radius: 15px;
+      padding: 24px;
+      margin-bottom: 45px;
+      box-shadow: 0 8px 25px rgba(20,55,40,.04);
     }
 
-    .intro-card p { color: var(--muted); }
+    .search-panel label {
+      display: block;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 9px;
+    }
 
-    .principle-card {
-      background: var(--light);
+    .search-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-controls input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 15px;
+      border: 1px solid #d5dfd7;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    .search-controls button {
+      background: var(--green);
+      color: white;
       border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .principle-card h3 { color: var(--green); margin-top: 0; }
-
-    .principle-card ul {
-      padding-left: 19px;
-      margin-bottom: 0;
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
     }
 
-    .principle-card li { margin: 8px 0; }
+    .filter-btn {
+      background: #f1f5f1;
+      color: var(--green);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-    .research-grid {
+    .filter-btn.active {
+      background: var(--green);
+      color: white;
+    }
+
+    .resource-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-bottom: 65px;
     }
 
-    .research-card {
+    .resource-card {
       background: white;
-      padding: 23px;
       border: 1px solid var(--line);
       border-radius: 13px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 245px;
       transition: transform .2s, box-shadow .2s;
     }
 
-    .research-card:hover {
+    .resource-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 28px rgba(20,55,40,.08);
     }
 
-    .card-icon {
-      width: 45px;
-      height: 45px;
+    .resource-card[hidden] { display: none; }
+
+    .resource-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--light);
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      background: var(--light);
-      border-radius: 12px;
       font-size: 22px;
-      margin-bottom: 15px;
+      margin-bottom: 13px;
     }
 
-    .research-card h3 {
+    .resource-tag {
+      color: #8a682d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .resource-card h3 {
       color: var(--green);
       font-size: 17px;
+      margin: 7px 0;
       line-height: 1.35;
-      margin: 0 0 9px;
     }
 
-    .research-card p {
+    .resource-card p {
       color: var(--muted);
-      font-size: 14px;
-      margin: 0;
+      font-size: 13px;
+      margin: 0 0 18px;
     }
 
-    .method-section {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 30px;
-      margin-bottom: 65px;
-    }
-
-    .method-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-top: 25px;
-    }
-
-    .method-item {
-      background: #f5f8f5;
-      padding: 18px;
-      border-radius: 10px;
-    }
-
-    .method-number {
-      color: #b48735;
+    .resource-card a {
+      color: var(--green2);
       font-size: 13px;
       font-weight: 800;
+      margin-top: auto;
     }
 
-    .method-item h3 {
-      color: var(--green);
-      font-size: 15px;
-      margin: 7px 0;
-    }
+    .resource-card a:hover { text-decoration: underline; }
 
-    .method-item p {
+    .result-count {
       color: var(--muted);
       font-size: 13px;
-      margin: 0;
+      margin: 0 0 15px;
     }
 
-    .ethics {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 25px;
-      margin-bottom: 65px;
-    }
-
-    .ethics-card {
-      background: var(--green);
-      color: white;
-      border-radius: 15px;
-      padding: 29px;
-    }
-
-    .ethics-card h2 { color: white; }
-
-    .ethics-card p { color: #dce9df; }
-
-    .ethics-list {
+    .empty {
+      display: none;
       background: white;
-      border: 1px solid var(--line);
-      border-radius: 15px;
+      border: 1px dashed #b9c9bd;
+      border-radius: 12px;
       padding: 25px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 15px;
     }
 
-    .ethics-list ul { padding-left: 20px; }
+    .quick-access {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 30px;
+      margin-top: 55px;
+    }
 
-    .ethics-list li { margin: 9px 0; }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 22px;
+    }
 
-    .notice {
+    .quick-item {
+      background: white;
+      border-radius: 10px;
+      padding: 17px;
+      text-align: center;
+    }
+
+    .quick-item strong {
+      display: block;
+      color: var(--green);
+      font-size: 14px;
+      margin: 6px 0;
+    }
+
+    .quick-item span { font-size: 12px; color: var(--muted); }
+
+    .guide-note {
       background: #fff8e9;
       border-left: 4px solid var(--gold);
-      border-radius: 7px;
       padding: 17px 20px;
+      border-radius: 7px;
+      margin-top: 35px;
       color: #5b4b2c;
-      font-size: 14px;
-      margin-bottom: 55px;
+      font-size: 13px;
     }
 
     .final-cta {
       text-align: center;
-      background: var(--light);
-      padding: 42px 25px;
-      border-radius: 17px;
-    }
-
-    .final-cta p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto 20px;
-    }
-
-    .final-cta .button {
       background: var(--green);
       color: white;
+      border-radius: 16px;
+      padding: 40px 22px;
+      margin-top: 55px;
     }
+
+    .final-cta h2 { color: white; }
+    .final-cta p { color: #dce9df; max-width: 650px; margin: 0 auto 18px; }
 
     footer {
       background: #102c24;
       color: #dce8df;
       padding: 30px 0;
       font-size: 13px;
+      margin-top: 55px;
     }
 
     .footer-inner {
@@ -360,7 +383,6 @@
 
     @media (max-width: 900px) {
       .menu-toggle { display: block; }
-
       .header-inner { flex-wrap: wrap; padding: 12px 0; }
 
       .nav {
@@ -369,32 +391,28 @@
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 8px 0;
       }
 
       .nav.open { display: flex; }
-
       .nav a { padding: 11px 8px; }
-
-      .intro-grid, .ethics { grid-template-columns: 1fr; }
-
-      .research-grid { grid-template-columns: repeat(2, 1fr); }
-
-      .method-grid { grid-template-columns: repeat(2, 1fr); }
+      .resource-grid { grid-template-columns: repeat(2, 1fr); }
+      .quick-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 560px) {
-      .hero { padding: 55px 0; }
-      .research-grid, .method-grid { grid-template-columns: 1fr; }
-      main { padding: 42px 0; }
-      .method-section { padding: 20px; }
+      .hero { padding: 52px 0; }
+      .resource-grid { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: 1fr 1fr; }
+      .search-controls { flex-direction: column; }
+      .search-controls button { width: 100%; }
+      main { padding: 40px 0; }
     }
   </style>
 </head>
 
 <body>
 
-<header class="site-header">
+<header>
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="ARSNH, accueil">
       <img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH" width="43" height="43">
@@ -421,225 +439,238 @@
 
 <section class="hero">
   <div class="container hero-content">
-    <div class="eyebrow">Science · Innovation · Santé publique</div>
-    <h1>La recherche pour mieux comprendre les enjeux nutritionnels.</h1>
+    <div class="eyebrow">Bibliothèque scientifique · Outils · Documentation</div>
+    <h1>Les ressources pour apprendre, analyser et faire avancer la science.</h1>
     <p>
-      Explorer les problématiques de nutrition humaine, produire des connaissances
-      fiables et contribuer à des réponses adaptées aux réalités des populations,
-      notamment en Afrique.
+      Retrouvez une sélection de plateformes documentaires, de guides,
+      de logiciels et d'outils utiles à la nutrition humaine, à la diététique
+      et à la recherche scientifique.
     </p>
-    <a class="button" href="recherche-scientifique.html">Explorer la littérature scientifique</a>
-    <a class="button secondary" href="skills.html">Développer ses compétences</a>
+    <a class="button" href="#bibliotheque">Explorer les ressources</a>
+    <a class="button secondary" href="recherche-scientifique.html">Rechercher des publications</a>
   </div>
 </section>
 
 <main>
   <div class="container">
 
-    <section class="intro-grid">
-      <div class="intro-card">
-        <div class="section-heading">
-          <span>Notre orientation scientifique</span>
-          <h2>Une recherche ancrée dans les réalités nutritionnelles</h2>
-        </div>
-        <p>
-          L'ARSNH encourage une approche scientifique multidisciplinaire de la
-          nutrition humaine. Elle s'intéresse aux relations entre alimentation,
-          état nutritionnel, santé, environnement et conditions de vie.
-        </p>
-        <p>
-          Son orientation accorde une attention particulière aux enjeux de santé
-          publique et aux contextes africains, en favorisant l'utilisation de
-          méthodes rigoureuses, de données de qualité et de ressources scientifiques
-          accessibles.
-        </p>
+    <section class="search-panel" id="bibliotheque">
+      <div class="section-heading">
+        <span>Bibliothèque numérique</span>
+        <h2>Explorer les ressources scientifiques</h2>
+        <p>Recherchez un outil ou filtrez les ressources par domaine.</p>
       </div>
 
-      <aside class="principle-card">
-        <h3>Notre ambition</h3>
-        <ul>
-          <li>Promouvoir la culture scientifique.</li>
-          <li>Encourager la recherche en nutrition humaine.</li>
-          <li>Renforcer les capacités méthodologiques.</li>
-          <li>Valoriser les données et les connaissances.</li>
-          <li>Faciliter l'accès à la littérature scientifique.</li>
-        </ul>
-      </aside>
+      <label for="resource-search">Mot-clé ou nom d'une ressource</label>
+
+      <div class="search-controls">
+        <input id="resource-search" type="search" placeholder="Ex. : PubMed, nutrition, statistiques...">
+        <button id="search-button" type="button">Rechercher</button>
+      </div>
+
+      <div class="filter-row" aria-label="Filtrer par domaine">
+        <button class="filter-btn active" data-filter="all" type="button">Toutes</button>
+        <button class="filter-btn" data-filter="documentation" type="button">Documentation</button>
+        <button class="filter-btn" data-filter="nutrition" type="button">Nutrition</button>
+        <button class="filter-btn" data-filter="statistiques" type="button">Statistiques</button>
+        <button class="filter-btn" data-filter="collecte" type="button">Collecte de données</button>
+        <button class="filter-btn" data-filter="redaction" type="button">Rédaction scientifique</button>
+        <button class="filter-btn" data-filter="toxicologie" type="button">Toxicologie</button>
+      </div>
     </section>
 
     <section>
       <div class="section-heading">
-        <span>Domaines scientifiques</span>
-        <h2>Nos axes de recherche</h2>
-        <p>
-          Des domaines complémentaires pour étudier les déterminants,
-          les pratiques et les conséquences de l'alimentation et de la nutrition.
-        </p>
+        <span>Ressources sélectionnées</span>
+        <h2>La boîte à outils du chercheur en nutrition</h2>
       </div>
 
-      <div class="research-grid">
+      <p class="result-count" id="result-count" aria-live="polite">Ressources disponibles</p>
 
-        <article class="research-card">
-          <div class="card-icon">🥗</div>
-          <h3>Nutrition humaine et diététique</h3>
-          <p>
-            Besoins nutritionnels, équilibre alimentaire, recommandations
-            nutritionnelles et comportements alimentaires aux différents âges de la vie.
-          </p>
+      <div class="resource-grid" id="resource-grid">
+
+        <article class="resource-card" data-category="documentation" data-search="pubmed medline articles publications biomédicales">
+          <div class="resource-icon">🔬</div>
+          <span class="resource-tag">Documentation scientifique</span>
+          <h3>PubMed</h3>
+          <p>Base documentaire spécialisée en biomédecine, nutrition, santé et sciences de la vie.</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">Accéder à PubMed ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">👩‍🍼</div>
-          <h3>Nutrition maternelle et infantile</h3>
-          <p>
-            Alimentation de la femme, allaitement, alimentation complémentaire,
-            croissance et état nutritionnel de la mère et de l'enfant.
-          </p>
+        <article class="resource-card" data-category="documentation" data-search="europe pmc publications articles recherche biomédicale">
+          <div class="resource-icon">📚</div>
+          <span class="resource-tag">Documentation scientifique</span>
+          <h3>Europe PMC</h3>
+          <p>Recherche de publications scientifiques et accès à de nombreux articles en texte intégral.</p>
+          <a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Accéder à Europe PMC ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">📊</div>
-          <h3>Épidémiologie nutritionnelle</h3>
-          <p>
-            Fréquence des problèmes nutritionnels, facteurs associés,
-            diversité alimentaire et inégalités nutritionnelles.
-          </p>
+        <article class="resource-card" data-category="documentation" data-search="openalex littérature scientifique auteurs institutions">
+          <div class="resource-icon">🌐</div>
+          <span class="resource-tag">Documentation scientifique</span>
+          <h3>OpenAlex</h3>
+          <p>Explorer les publications, les auteurs, les institutions et les relations entre travaux scientifiques.</p>
+          <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">Accéder à OpenAlex ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">🌾</div>
-          <h3>Sécurité alimentaire et qualité des aliments</h3>
-          <p>
-            Disponibilité et accès aux aliments, qualité sanitaire,
-            composition nutritionnelle et pratiques de transformation alimentaire.
-          </p>
+        <article class="resource-card" data-category="nutrition" data-search="fa o organisation alimentation agriculture nutrition statistiques">
+          <div class="resource-icon">🌾</div>
+          <span class="resource-tag">Nutrition et alimentation</span>
+          <h3>FAO</h3>
+          <p>Publications, données et documents sur l'alimentation, l'agriculture et la sécurité alimentaire.</p>
+          <a href="https://www.fao.org/" target="_blank" rel="noopener noreferrer">Accéder à la FAO ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">🧪</div>
-          <h3>Toxicologie alimentaire et environnementale</h3>
-          <p>
-            Contaminants, résidus, substances chimiques, expositions
-            environnementales et évaluation des risques.
-          </p>
+        <article class="resource-card" data-category="nutrition" data-search="oms who nutrition recommandations santé publique">
+          <div class="resource-icon">🏥</div>
+          <span class="resource-tag">Nutrition et santé publique</span>
+          <h3>Organisation mondiale de la Santé</h3>
+          <p>Recommandations, lignes directrices et données sur la nutrition et la santé publique.</p>
+          <a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">Accéder à l'OMS ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">📈</div>
-          <h3>Biostatistique et science des données</h3>
-          <p>
-            Gestion des bases de données, analyses statistiques,
-            modélisation, visualisation et interprétation des résultats.
-          </p>
+        <article class="resource-card" data-category="nutrition" data-search="unicef malnutrition enfant nutrition maternelle infantile">
+          <div class="resource-icon">👶</div>
+          <span class="resource-tag">Nutrition maternelle et infantile</span>
+          <h3>UNICEF</h3>
+          <p>Rapports, données et ressources sur la nutrition de la mère et de l'enfant.</p>
+          <a href="https://www.unicef.org/" target="_blank" rel="noopener noreferrer">Accéder à l'UNICEF ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">🏥</div>
-          <h3>Santé publique et interventions nutritionnelles</h3>
-          <p>
-            Surveillance nutritionnelle, prévention, évaluation des interventions
-            et analyse des programmes de nutrition.
-          </p>
+        <article class="resource-card" data-category="collecte" data-search="kobotoolbox collecte numérique questionnaires enquête données">
+          <div class="resource-icon">📱</div>
+          <span class="resource-tag">Collecte de données</span>
+          <h3>KoboToolbox</h3>
+          <p>Créer des questionnaires numériques et organiser la collecte de données sur le terrain.</p>
+          <a href="https://www.kobotoolbox.org/" target="_blank" rel="noopener noreferrer">Accéder à KoboToolbox ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">🔬</div>
-          <h3>Sciences des aliments</h3>
-          <p>
-            Composition des aliments, propriétés fonctionnelles,
-            procédés de transformation et conservation.
-          </p>
+        <article class="resource-card" data-category="statistiques" data-search="r project logiciel statistique programmation analyse données">
+          <div class="resource-icon">📊</div>
+          <span class="resource-tag">Statistiques et programmation</span>
+          <h3>R Project</h3>
+          <p>Environnement libre pour l'analyse statistique, la modélisation et la visualisation des données.</p>
+          <a href="https://www.r-project.org/" target="_blank" rel="noopener noreferrer">Accéder à R Project ↗</a>
         </article>
 
-        <article class="research-card">
-          <div class="card-icon">🌍</div>
-          <h3>Alimentation, environnement et durabilité</h3>
-          <p>
-            Systèmes alimentaires, habitudes de consommation,
-            ressources locales et enjeux de durabilité.
-          </p>
+        <article class="resource-card" data-category="statistiques" data-search="jamovi statistiques logiciel analyse données gratuit">
+          <div class="resource-icon">📈</div>
+          <span class="resource-tag">Statistiques appliquées</span>
+          <h3>jamovi</h3>
+          <p>Logiciel statistique avec interface graphique pour réaliser des analyses de données.</p>
+          <a href="https://www.jamovi.org/" target="_blank" rel="noopener noreferrer">Accéder à jamovi ↗</a>
         </article>
 
+        <article class="resource-card" data-category="statistiques" data-search="python programmation analyse données scientifique">
+          <div class="resource-icon">🐍</div>
+          <span class="resource-tag">Programmation et données</span>
+          <h3>Python</h3>
+          <p>Langage de programmation utilisé pour le traitement des données, les statistiques et l'automatisation.</p>
+          <a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Accéder à Python ↗</a>
+        </article>
+
+        <article class="resource-card" data-category="redaction" data-search="zotero références bibliographiques citation rédaction scientifique">
+          <div class="resource-icon">📝</div>
+          <span class="resource-tag">Rédaction scientifique</span>
+          <h3>Zotero</h3>
+          <p>Gérer les références bibliographiques, organiser les documents et insérer des citations.</p>
+          <a href="https://www.zotero.org/" target="_blank" rel="noopener noreferrer">Accéder à Zotero ↗</a>
+        </article>
+
+        <article class="resource-card" data-category="toxicologie" data-search="efsa toxicologie risques alimentaires sécurité aliments">
+          <div class="resource-icon">🧪</div>
+          <span class="resource-tag">Toxicologie alimentaire</span>
+          <h3>EFSA</h3>
+          <p>Évaluations scientifiques des risques liés aux aliments et à la chaîne alimentaire.</p>
+          <a href="https://www.efsa.europa.eu/" target="_blank" rel="noopener noreferrer">Accéder à l'EFSA ↗</a>
+        </article>
+
+        <article class="resource-card" data-category="documentation" data-search="cochrane revues systématiques méta analyses preuves scientifiques">
+          <div class="resource-icon">📖</div>
+          <span class="resource-tag">Synthèse des connaissances</span>
+          <h3>Cochrane Library</h3>
+          <p>Revues systématiques et synthèses de données probantes pour éclairer les décisions en santé.</p>
+          <a href="https://www.cochranelibrary.com/" target="_blank" rel="noopener noreferrer">Accéder à Cochrane ↗</a>
+        </article>
+
+        <article class="resource-card" data-category="statistiques" data-search="postgresql base de données gestion données relationnelles">
+          <div class="resource-icon">🗄️</div>
+          <span class="resource-tag">Gestion des données</span>
+          <h3>PostgreSQL</h3>
+          <p>Système libre de gestion de bases de données relationnelles pour structurer et exploiter les données.</p>
+          <a href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">Accéder à PostgreSQL ↗</a>
+        </article>
+
+        <article class="resource-card" data-category="nutrition" data-search="fao infoods composition aliments tables nutritionnelles">
+          <div class="resource-icon">🍎</div>
+          <span class="resource-tag">Composition des aliments</span>
+          <h3>FAO/INFOODS</h3>
+          <p>Ressources et outils sur les données de composition des aliments et leur utilisation.</p>
+          <a href="https://www.fao.org/infoods/" target="_blank" rel="noopener noreferrer">Accéder à FAO/INFOODS ↗</a>
+        </article>
+
+        <article class="resource-card" data-category="documentation" data-search="world bank data données indicateurs développement afrique">
+          <div class="resource-icon">🌍</div>
+          <span class="resource-tag">Données et indicateurs</span>
+          <h3>World Bank Data</h3>
+          <p>Accéder à des indicateurs démographiques, économiques, sociaux et sanitaires par pays.</p>
+          <a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">Accéder aux données ↗</a>
+        </article>
+
+      </div>
+
+      <div class="empty" id="empty-message">
+        Aucune ressource ne correspond à votre recherche. Essayez un autre mot-clé ou un autre domaine.
       </div>
     </section>
 
-    <section class="method-section">
+    <section class="quick-access">
       <div class="section-heading">
-        <span>Rigueur scientifique</span>
-        <h2>Une démarche méthodologique structurée</h2>
-        <p>
-          La qualité d'une recherche repose sur la cohérence entre la question
-          scientifique, les méthodes utilisées, les données recueillies et
-          l'interprétation des résultats.
-        </p>
+        <span>Parcours scientifique</span>
+        <h2>Construire sa boîte à outils</h2>
+        <p>Quelques domaines essentiels pour développer ses compétences en recherche.</p>
       </div>
 
-      <div class="method-grid">
-        <div class="method-item">
-          <div class="method-number">ÉTAPE 01</div>
-          <h3>Question de recherche</h3>
-          <p>Identifier un problème, définir les objectifs et formuler des hypothèses pertinentes.</p>
+      <div class="quick-grid">
+        <div class="quick-item">
+          <div>🔎</div>
+          <strong>Documenter</strong>
+          <span>Identifier les connaissances scientifiques.</span>
         </div>
-
-        <div class="method-item">
-          <div class="method-number">ÉTAPE 02</div>
-          <h3>Recherche documentaire</h3>
-          <p>Analyser les connaissances disponibles et identifier les lacunes scientifiques.</p>
+        <div class="quick-item">
+          <div>📋</div>
+          <strong>Collecter</strong>
+          <span>Organiser des données fiables.</span>
         </div>
-
-        <div class="method-item">
-          <div class="method-number">ÉTAPE 03</div>
-          <h3>Collecte des données</h3>
-          <p>Choisir les outils adaptés, assurer la qualité et documenter les procédures.</p>
+        <div class="quick-item">
+          <div>📊</div>
+          <strong>Analyser</strong>
+          <span>Exploiter les données avec rigueur.</span>
         </div>
-
-        <div class="method-item">
-          <div class="method-number">ÉTAPE 04</div>
-          <h3>Analyse et valorisation</h3>
-          <p>Analyser les résultats, discuter les limites et communiquer les conclusions.</p>
+        <div class="quick-item">
+          <div>✍️</div>
+          <strong>Publier</strong>
+          <span>Valoriser les résultats scientifiques.</span>
         </div>
       </div>
     </section>
 
-    <section class="ethics">
-      <div class="ethics-card">
-        <div class="eyebrow">Responsabilité scientifique</div>
-        <h2>Une recherche responsable et transparente</h2>
-        <p>
-          La production de connaissances doit respecter les personnes,
-          les données collectées et les exigences de l'intégrité scientifique.
-        </p>
-      </div>
-
-      <div class="ethics-list">
-        <h3>Nos principes de référence</h3>
-        <ul>
-          <li>Respect du consentement libre et éclairé.</li>
-          <li>Protection de la confidentialité des participants.</li>
-          <li>Respect des autorisations et avis éthiques requis.</li>
-          <li>Transparence dans les méthodes et les analyses.</li>
-          <li>Présentation honnête des résultats et des limites.</li>
-          <li>Référencement rigoureux des sources scientifiques.</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="notice">
-      <strong>Note institutionnelle :</strong>
-      l'ARSNH est une initiative scientifique indépendante en développement.
-      Les axes présentés définissent son orientation scientifique et ne constituent
-      pas une déclaration de projets de recherche actuellement financés ou en cours.
+    <div class="guide-note">
+      <strong>Conseil scientifique :</strong>
+      vérifiez toujours la date, l'auteur, la méthodologie et la qualité des
+      sources consultées. Une ressource documentaire ne remplace pas l'évaluation
+      critique des publications scientifiques. Certaines plateformes peuvent
+      proposer des contenus payants ou nécessiter une inscription.
     </div>
 
     <section class="final-cta">
-      <div class="eyebrow">Approfondir ses connaissances</div>
-      <h2>La recherche commence par une bonne question.</h2>
+      <div class="eyebrow">ARSNH Search</div>
+      <h2>Vous recherchez une publication scientifique ?</h2>
       <p>
-        Accédez aux ressources documentaires, explorez les publications
-        scientifiques et développez vos compétences en recherche nutritionnelle.
+        Utilisez notre espace de recherche documentaire pour explorer
+        la littérature scientifique à partir de plusieurs bases reconnues.
       </p>
-      <a class="button" href="recherche-scientifique.html">Accéder à ARSNH Search</a>
-      <a class="button" href="ressources.html">Consulter les ressources</a>
+      <a class="button" href="recherche-scientifique.html">Ouvrir ARSNH Search ↗</a>
     </section>
 
   </div>
@@ -661,6 +692,51 @@
 </footer>
 
 <script>
+  const searchInput = document.getElementById('resource-search');
+  const searchButton = document.getElementById('search-button');
+  const cards = [...document.querySelectorAll('.resource-card')];
+  const filters = [...document.querySelectorAll('.filter-btn')];
+  const resultCount = document.getElementById('result-count');
+  const emptyMessage = document.getElementById('empty-message');
+
+  let activeFilter = 'all';
+
+  function filterResources() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const category = card.dataset.category || '';
+      const searchable = (
+        card.innerText + ' ' + (card.dataset.search || '')
+      ).toLowerCase();
+
+      const matchesText = searchable.includes(query);
+      const matchesCategory = activeFilter === 'all' || category === activeFilter;
+      const show = matchesText && matchesCategory;
+
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    resultCount.textContent = visible + (visible > 1 ? ' ressources affichées' : ' ressource affichée');
+    emptyMessage.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  searchInput.addEventListener('input', filterResources);
+  searchButton.addEventListener('click', filterResources);
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      activeFilter = button.dataset.filter;
+
+      filters.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+
+      filterResources();
+    });
+  });
+
   const menuButton = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('.nav');
 
@@ -670,6 +746,8 @@
       menuButton.setAttribute('aria-expanded', String(isOpen));
     });
   }
+
+  filterResources();
 </script>
 
 </body>
