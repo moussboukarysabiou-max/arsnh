@@ -1,0 +1,14 @@
+ARSNH — Modules M09 à M12
+Déposer les quatre fichiers HTML à la racine du dépôt GitHub (au même niveau que index.html) :
+module-09.html, module-10.html, module-11.html, module-12.html.
+
+Dans GitHub : Add file > Upload files > sélectionner les quatre fichiers > Commit changes.
+Ne remplacez aucun fichier existant.
+
+Après publication, tester :
+https://moussboukarysabiou-max.github.io/arsnh/module-09.html
+https://moussboukarysabiou-max.github.io/arsnh/module-10.html
+https://moussboukarysabiou-max.github.io/arsnh/module-11.html
+https://moussboukarysabiou-max.github.io/arsnh/module-12.html
+
+Les nombres de l'exercice IMC sont fictifs et pédagogiques. Vérifier les protocoles et versions des références avant usage universitaire ou professionnel.
