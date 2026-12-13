@@ -9,36 +9,35 @@
   const resultsBox = $("results");
   const statusBox = $("status");
   const countBox = $("result-count");
+  const searchButton = $("search-button");
 
   if (!form || !queryInput || !resultsBox || !statusBox || !countBox) {
-    console.error("ARSNH : éléments HTML introuvables. Vérifiez les identifiants.");
+    console.error("ARSNH Search : éléments HTML introuvables.");
     return;
   }
 
-  const getValue = (...ids) => {
-    for (const id of ids) {
-      const el = $(id);
-      if (el) return el.value || "";
-    }
-    return "";
+  const getValue = id => {
+    const element = $(id);
+    return element ? element.value || "" : "";
   };
 
-  const isChecked = (...ids) => {
-    for (const id of ids) {
-      const el = $(id);
-      if (el) return el.checked;
-    }
-    return false;
+  const isChecked = id => {
+    const element = $(id);
+    return !!element && element.checked;
   };
 
-  const escapeHTML = value => String(value || "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#039;"
-  })[c]);
+  const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
 
   const countries = {
-    niger: ["Niger", "Nigerien"],
-    burkina: ["Burkina Faso", "Burkinabe"],
+    niger: ["Niger", "Nigerien", "Nigeriens"],
+    burkina: ["Burkina Faso", "Burkinabe", "Burkinabè"],
     mali: ["Mali", "Malian"],
     nigeria: ["Nigeria", "Nigerian"],
     ghana: ["Ghana", "Ghanaian"],
@@ -55,7 +54,7 @@
     uganda: ["Uganda", "Ugandan"],
     tanzania: ["Tanzania", "Tanzanian"],
     rwanda: ["Rwanda", "Rwandan"],
-    south_africa: ["South Africa"],
+    south_africa: ["South Africa", "South African"],
     egypt: ["Egypt", "Egyptian"],
     morocco: ["Morocco", "Moroccan"],
     algeria: ["Algeria", "Algerian"],
@@ -112,35 +111,47 @@
 
   function geographyTerms(code) {
     if (!code || code === "all") return [];
+
     return countries[code] || regions[code] || [];
   }
 
-  function normalizeText(value) {
-    return String(value || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase();
+  function buildEuropeQuery(query, terms) {
+    if (!terms.length) return query;
+
+    const geography = terms
+      .map(term => `"${term}"`)
+      .join(" OR ");
+
+    return `(${query}) AND (${geography})`;
   }
 
-  function containsWholeTerm(text, term) {
-    const source = normalizeText(text);
-    const target = normalizeText(term);
-    const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp("(^|[^a-z])" + escaped + "([^a-z]|$)", "i").test(source);
+  function buildPubMedQuery(query, terms) {
+    if (!terms.length) return query;
+
+    const geography = terms
+      .map(term => `"${term}"[Title/Abstract]`)
+      .join(" OR ");
+
+    return `(${query}) AND (${geography})`;
   }
 
-  function matchesGeography(record, terms) {
-    if (!terms.length) return true;
-    const text = `${record.title} ${record.abstract}`;
-    return terms.some(term => containsWholeTerm(text, term));
+  function buildOpenAlexQuery(query, terms) {
+    if (!terms.length) return query;
+
+    return `${query} ${terms.slice(0, 3).join(" ")}`;
   }
 
   function reconstructAbstract(index) {
     if (!index) return "";
+
     const words = [];
+
     Object.entries(index).forEach(([word, positions]) => {
-      positions.forEach(position => { words[position] = word; });
+      positions.forEach(position => {
+        words[position] = word;
+      });
     });
+
     return words.filter(Boolean).join(" ");
   }
 
@@ -168,8 +179,9 @@
       title: item.title || "Titre non disponible",
       authors: (item.authorships || [])
         .slice(0, 5)
-        .map(a => a.author?.display_name || "")
-        .filter(Boolean).join(", ") || "Auteurs non précisés",
+        .map(author => author.author?.display_name || "")
+        .filter(Boolean)
+        .join(", ") || "Auteurs non précisés",
       year: item.publication_year || "",
       journal: item.primary_location?.source?.display_name || "",
       abstract: reconstructAbstract(item.abstract_inverted_index),
@@ -179,72 +191,100 @@
     };
   }
 
+  async function fetchJSON(url, label) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(`${label} : erreur HTTP ${response.status}.`);
+    }
+
+    return response.json();
+  }
+
   async function searchEuropePMC(query, limit) {
-    const url = new URL("https://www.ebi.ac.uk/europepmc/webservices/rest/search");
+    const url = new URL(
+      "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+    );
+
     url.searchParams.set("query", query);
     url.searchParams.set("format", "json");
     url.searchParams.set("resultType", "core");
     url.searchParams.set("pageSize", String(limit));
 
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Europe PMC : connexion impossible.");
+    const data = await fetchJSON(url, "Europe PMC");
 
-    const data = await response.json();
     return (data.resultList?.result || []).map(normalizeEuropePMC);
   }
 
   async function searchPubMed(query, limit) {
-    const url = new URL("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi");
+    const url = new URL(
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+    );
+
     url.searchParams.set("db", "pubmed");
     url.searchParams.set("term", query);
     url.searchParams.set("retmode", "json");
     url.searchParams.set("retmax", String(limit));
 
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("PubMed : connexion impossible.");
-
-    const data = await response.json();
+    const data = await fetchJSON(url, "PubMed");
     const ids = data.esearchresult?.idlist || [];
+
     if (!ids.length) return [];
 
-    const summaryURL = new URL("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi");
+    const summaryURL = new URL(
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi"
+    );
+
     summaryURL.searchParams.set("db", "pubmed");
     summaryURL.searchParams.set("id", ids.join(","));
     summaryURL.searchParams.set("retmode", "json");
 
-    const summaryResponse = await fetch(summaryURL);
-    if (!summaryResponse.ok) throw new Error("PubMed : récupération des notices impossible.");
-    const summaryData = await summaryResponse.json();
+    const summaryData = await fetchJSON(summaryURL, "PubMed");
 
-    const abstractURL = new URL("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi");
+    const abstractURL = new URL(
+      "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+    );
+
     abstractURL.searchParams.set("db", "pubmed");
     abstractURL.searchParams.set("id", ids.join(","));
     abstractURL.searchParams.set("rettype", "abstract");
     abstractURL.searchParams.set("retmode", "xml");
 
     const abstracts = {};
+
     try {
-      const abstractResponse = await fetch(abstractURL);
-      if (abstractResponse.ok) {
+      const response = await fetch(abstractURL);
+
+      if (response.ok) {
         const xml = new DOMParser().parseFromString(
-          await abstractResponse.text(), "text/xml"
+          await response.text(),
+          "text/xml"
         );
+
         xml.querySelectorAll("PubmedArticle").forEach(article => {
           const id = article.querySelector("PMID")?.textContent || "";
-          abstracts[id] = Array.from(article.querySelectorAll("AbstractText"))
-            .map(node => node.textContent || "").join(" ");
+
+          abstracts[id] = Array.from(
+            article.querySelectorAll("AbstractText")
+          )
+            .map(node => node.textContent || "")
+            .join(" ");
         });
       }
     } catch (error) {
-      console.warn("Résumé PubMed non récupéré.", error);
+      console.warn("ARSNH : certains résumés PubMed sont indisponibles.", error);
     }
 
     return ids.map(id => {
       const item = summaryData.result?.[id] || {};
+
       return {
         title: item.title || "Titre non disponible",
-        authors: (item.authors || []).slice(0, 5)
-          .map(a => a.name || "").filter(Boolean).join(", ") || "Auteurs non précisés",
+        authors: (item.authors || [])
+          .slice(0, 5)
+          .map(author => author.name || "")
+          .filter(Boolean)
+          .join(", ") || "Auteurs non précisés",
         year: (item.pubdate || "").match(/\d{4}/)?.[0] || "",
         journal: item.fulljournalname || "",
         abstract: abstracts[id] || "",
@@ -257,35 +297,66 @@
 
   async function searchOpenAlex(query, limit) {
     const url = new URL("https://api.openalex.org/works");
+
     url.searchParams.set("search", query);
     url.searchParams.set("per-page", String(limit));
     url.searchParams.set("sort", "relevance_score:desc");
 
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("OpenAlex : connexion impossible.");
+    const data = await fetchJSON(url, "OpenAlex");
 
-    const data = await response.json();
     return (data.results || []).map(normalizeOpenAlex);
   }
 
   function renderResults(records) {
     if (!records.length) {
       resultsBox.innerHTML =
-        "<p>Aucun résultat trouvé avec ces critères. Essayez une recherche plus large.</p>";
+        "<p>Aucun résultat trouvé avec ces critères. Essayez d'autres mots-clés ou élargissez la période de recherche.</p>";
       return;
     }
 
     resultsBox.innerHTML = records.map(item => `
       <article class="result-card">
-        <h3><a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.title)}</a></h3>
-        <p><strong>Auteurs :</strong> ${escapeHTML(item.authors)}</p>
-        <p><strong>Année :</strong> ${escapeHTML(item.year || "Non précisée")}
-        ${item.journal ? ` | <strong>Revue :</strong> ${escapeHTML(item.journal)}` : ""}</p>
-        <p><strong>Base :</strong> ${escapeHTML(item.source)}</p>
+        <h3>
+          <a href="${escapeHTML(item.link)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            ${escapeHTML(item.title)}
+          </a>
+        </h3>
+
+        <p>
+          <strong>Auteurs :</strong>
+          ${escapeHTML(item.authors)}
+        </p>
+
+        <p>
+          <strong>Année :</strong>
+          ${escapeHTML(item.year || "Non précisée")}
+          ${item.journal
+            ? ` | <strong>Revue :</strong> ${escapeHTML(item.journal)}`
+            : ""}
+        </p>
+
+        <p>
+          <strong>Base documentaire :</strong>
+          ${escapeHTML(item.source)}
+        </p>
+
+        ${item.doi
+          ? `<p><strong>DOI :</strong> ${escapeHTML(item.doi)}</p>`
+          : ""}
+
         ${item.abstract
-          ? `<p>${escapeHTML(item.abstract.slice(0, 700))}${item.abstract.length > 700 ? "…" : ""}</p>`
+          ? `<p>${escapeHTML(item.abstract.slice(0, 1000))}${item.abstract.length > 1000 ? "…" : ""}</p>`
           : "<p><em>Résumé non disponible.</em></p>"}
-        <p><a href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">Consulter la référence</a></p>
+
+        <p>
+          <a href="${escapeHTML(item.link)}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Consulter la référence
+          </a>
+        </p>
       </article>
     `).join("");
   }
@@ -294,92 +365,182 @@
     event.preventDefault();
 
     const query = queryInput.value.trim();
+
     if (!query) {
-      statusBox.textContent = "Veuillez saisir un sujet ou un mot-clé.";
+      statusBox.textContent =
+        "Veuillez saisir un sujet ou un mot-clé.";
       return;
     }
+
+    const yearStartValue = getValue("year-start");
+    const yearEndValue = getValue("year-end");
+
+    const yearStart = yearStartValue ? Number(yearStartValue) : null;
+    const yearEnd = yearEndValue ? Number(yearEndValue) : null;
+
+    if (
+      (yearStart && (yearStart < 1900 || yearStart > 2100)) ||
+      (yearEnd && (yearEnd < 1900 || yearEnd > 2100))
+    ) {
+      statusBox.textContent = "Veuillez vérifier les années saisies.";
+      return;
+    }
+
+    if (yearStart && yearEnd && yearStart > yearEnd) {
+      statusBox.textContent =
+        "L'année de début ne peut pas être supérieure à l'année de fin.";
+      return;
+    }
+
+    const limit = Math.max(
+      10,
+      Math.min(100, Number(getValue("limit")) || 50)
+    );
 
     const geography = getValue("geography");
     const geoTerms = geographyTerms(geography);
-    const yearStart = Number(getValue("year-start", "yearStart", "start-year"));
-    const yearEnd = Number(getValue("year-end", "yearEnd", "end-year"));
-    const limit = Math.max(10, Math.min(100, Number(getValue("limit")) || 50));
 
     const sources = [];
-    if (isChecked("europepmc", "source-europepmc")) sources.push("europepmc");
-    if (isChecked("pubmed", "source-pubmed")) sources.push("pubmed");
-    if (isChecked("openalex", "source-openalex")) sources.push("openalex");
+
+    if (isChecked("europepmc")) sources.push("europepmc");
+    if (isChecked("pubmed")) sources.push("pubmed");
+    if (isChecked("openalex")) sources.push("openalex");
 
     if (!sources.length) {
-      statusBox.textContent = "Sélectionnez au moins une base documentaire.";
+      statusBox.textContent =
+        "Sélectionnez au moins une base documentaire.";
       return;
     }
 
-    statusBox.textContent = "Recherche en cours…";
+    statusBox.textContent = "Recherche en cours dans les bases sélectionnées…";
     countBox.textContent = "";
     resultsBox.innerHTML = "";
 
-    const geoExpression = geoTerms.length
-      ? "(" + geoTerms.map(term => `"${term}"`).join(" OR ") + ")"
-      : "";
-
-    const europeQuery = geoExpression
-      ? `(${query}) AND ${geoExpression}`
-      : query;
-
-    const pubmedQuery = geoTerms.length
-      ? `(${query}) AND (${geoTerms.map(term => `"${term}"[Title/Abstract]`).join(" OR ")})`
-      : query;
-
-    const openAlexQuery = geoTerms.length
-      ? `${query} ${geoTerms[0]}`
-      : query;
-
-    const tasks = [];
-    if (sources.includes("europepmc")) tasks.push(searchEuropePMC(europeQuery, limit));
-    if (sources.includes("pubmed")) tasks.push(searchPubMed(pubmedQuery, limit));
-    if (sources.includes("openalex")) tasks.push(searchOpenAlex(openAlexQuery, limit));
-
-    const settled = await Promise.allSettled(tasks);
-    let records = [];
-    const errors = [];
-
-    settled.forEach(result => {
-      if (result.status === "fulfilled") records.push(...result.value);
-      else errors.push(result.reason?.message || "Une base n'a pas répondu.");
-    });
-
-    const seen = new Set();
-    records = records.filter(item => {
-      const key = (item.doi || item.title).toLowerCase().trim();
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-
-    if (geoTerms.length) {
-      records = records.filter(item => matchesGeography(item, geoTerms));
+    if (searchButton) {
+      searchButton.disabled = true;
+      searchButton.textContent = "Recherche en cours…";
     }
 
-    records = records.filter(item => {
-      const year = Number(item.year);
-      if (yearStart && (!year || year < yearStart)) return false;
-      if (yearEnd && (!year || year > yearEnd)) return false;
-      return true;
-    });
+    const tasks = [];
 
-    records.sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+    if (sources.includes("europepmc")) {
+      tasks.push({
+        name: "Europe PMC",
+        promise: searchEuropePMC(
+          buildEuropeQuery(query, geoTerms),
+          limit
+        )
+      });
+    }
 
-    renderResults(records);
-    countBox.textContent = `${records.length} référence(s) affichée(s).`;
+    if (sources.includes("pubmed")) {
+      tasks.push({
+        name: "PubMed",
+        promise: searchPubMed(
+          buildPubMedQuery(query, geoTerms),
+          limit
+        )
+      });
+    }
 
-    if (errors.length) {
-      statusBox.textContent = "Recherche partiellement terminée : " + errors.join(" ");
-    } else if (geoTerms.length) {
+    if (sources.includes("openalex")) {
+      tasks.push({
+        name: "OpenAlex",
+        promise: searchOpenAlex(
+          buildOpenAlexQuery(query, geoTerms),
+          limit
+        )
+      });
+    }
+
+    try {
+      const settled = await Promise.allSettled(
+        tasks.map(task => task.promise)
+      );
+
+      let records = [];
+      const errors = [];
+
+      settled.forEach((result, index) => {
+        if (result.status === "fulfilled") {
+          records.push(...result.value);
+        } else {
+          errors.push(
+            `${tasks[index].name} : ${
+              result.reason?.message || "connexion impossible"
+            }`
+          );
+        }
+      });
+
+      const seen = new Set();
+
+      records = records.filter(item => {
+        const doi = (item.doi || "")
+          .toLowerCase()
+          .replace(/^https?:\/\/(dx\.)?doi\.org\//, "")
+          .trim();
+
+        const title = (item.title || "")
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim();
+
+        const key = doi || title;
+
+        if (!key || seen.has(key)) return false;
+
+        seen.add(key);
+        return true;
+      });
+
+      records = records.filter(item => {
+        const year = Number(item.year);
+
+        if (yearStart && (!year || year < yearStart)) return false;
+        if (yearEnd && (!year || year > yearEnd)) return false;
+
+        return true;
+      });
+
+      records.sort((a, b) => {
+        return Number(b.year || 0) - Number(a.year || 0);
+      });
+
+      records = records.slice(0, limit);
+
+      renderResults(records);
+
+      countBox.textContent =
+        `${records.length} référence(s) affichée(s).`;
+
+      if (errors.length && records.length) {
+        statusBox.textContent =
+          "Recherche partiellement terminée. " +
+          errors.join(" ");
+      } else if (errors.length) {
+        statusBox.textContent =
+          "Les bases sélectionnées n'ont pas répondu. " +
+          errors.join(" ");
+      } else if (geoTerms.length) {
+        statusBox.textContent =
+          "Recherche terminée. Le pays ou la région a été intégré aux requêtes documentaires. Vérifiez la localisation réelle des études dans les articles.";
+      } else {
+        statusBox.textContent =
+          "Recherche terminée dans les bases sélectionnées.";
+      }
+
+    } catch (error) {
+      console.error("ARSNH Search :", error);
+
       statusBox.textContent =
-        "Recherche terminée. Le filtre géographique vérifie les mentions du pays dans le titre et le résumé.";
-    } else {
-      statusBox.textContent = "Recherche terminée dans les bases sélectionnées.";
+        "Une erreur inattendue est survenue pendant la recherche. Réessayez.";
+
+    } finally {
+      if (searchButton) {
+        searchButton.disabled = false;
+        searchButton.textContent = "Rechercher";
+      }
     }
   });
 
