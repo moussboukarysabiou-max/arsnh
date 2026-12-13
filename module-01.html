@@ -1,77 +1,195 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fondements de la nutrition humaine — module pédagogique ARSNH"><title>M01 — Fondements de la nutrition humaine | ARSNH</title><style>
-:root{--g:#173b32;--g2:#28634f;--gold:#d6a84f;--bg:#f5f8f6;--ink:#20312c;--muted:#60716a;--line:#dfe8e2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,Helvetica,sans-serif}
-a{color:#17634a}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.wrap{width:min(1060px,92%);margin:auto}.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cours approfondi M01 de nutrition humaine : nutriments, digestion, métabolisme, besoins et qualité du régime.">
+<title>M01 — Fondements de la nutrition humaine | ARSNH</title>
+<style>
+:root{--g:#173b32;--g2:#28634f;--gold:#d6a84f;--bg:#f5f8f6;--ink:#20312c;--muted:#60716a;--line:#dfe8e2;--blue:#eaf2f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Arial,Helvetica,sans-serif}
+a{color:#17634a}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{width:min(1120px,92%);margin:auto}.top{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{font-weight:800;color:var(--g);font-size:20px;text-decoration:none}.brand small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
 nav{display:flex;gap:15px;flex-wrap:wrap}nav a{text-decoration:none;font-size:13px;font-weight:700;color:var(--g)}
 .hero{background:linear-gradient(120deg,#14382f,#28634f);color:white;padding:48px 0}
 .eyebrow{color:#f0d18c;text-transform:uppercase;letter-spacing:1.7px;font-size:12px;font-weight:bold}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:12px 0}
-.hero p{max-width:800px;color:#e7eee9}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff1c;border:1px solid #ffffff44;border-radius:30px;padding:5px 11px;font-size:12px}
-main{padding:30px 0 60px}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.hero p{max-width:850px;color:#e7eee9}.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.pill{background:#ffffff1c;border:1px solid #ffffff44;border-radius:30px;padding:5px 11px;font-size:12px}
+main{padding:30px 0 60px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
 aside,.panel,.lesson{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}
-aside{position:sticky;top:85px}aside h3{margin-top:0;color:var(--g)}aside a{display:block;padding:6px 0;text-decoration:none;font-size:14px;border-bottom:1px solid #edf1ee}
+aside{position:sticky;top:85px;max-height:calc(100vh - 105px);overflow:auto}aside h3{margin-top:0;color:var(--g)}aside a{display:block;padding:6px 0;text-decoration:none;font-size:14px;border-bottom:1px solid #edf1ee}
 h2{color:var(--g);font-size:25px;margin:0 0 12px}h3{color:var(--g);margin-top:22px}
 .lesson{margin-bottom:17px;scroll-margin-top:90px}.lesson h2{font-size:22px}
 .kicker{font-size:12px;font-weight:bold;color:#8a6824;text-transform:uppercase;letter-spacing:1px}
 .callout{background:#eef5f0;border-left:4px solid var(--g2);padding:13px 16px;border-radius:0 9px 9px 0;margin:16px 0}
-.warning{background:#fff8e9;border-left-color:var(--gold)}
+.warning{background:#fff8e9;border-left-color:var(--gold)}.info{background:var(--blue);border-left-color:#477da5}
 table{width:100%;border-collapse:collapse;margin:15px 0;font-size:14px}th,td{padding:10px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eef5f0}
 .refs li{margin:10px 0;overflow-wrap:anywhere}.quiz{background:#f8faf8;border:1px solid var(--line);border-radius:10px;padding:15px;margin:12px 0}
+.btn{display:inline-block;background:var(--g);color:white;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}.tag{display:inline-block;background:#edf4ef;color:var(--g);padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold}
+.qcm{border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;background:#fff}.qcm label{display:block;margin:8px 0;cursor:pointer}.feedback{margin-top:10px;font-weight:bold}
 footer{background:#112e27;color:#e2ece6;padding:24px 0;font-size:13px}
-.btn{display:inline-block;background:var(--g);color:white;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:bold}
-@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}nav{gap:9px}.top{padding:10px 0;align-items:flex-start;flex-direction:column}}
-</style></head>
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;max-height:none}nav{gap:9px}.top{padding:10px 0;align-items:flex-start;flex-direction:column}}
+</style>
+</head>
 <body>
 <header><div class="wrap top"><a class="brand" href="index.html">ARSNH<small>Nutrition humaine & recherche</small></a>
 <nav><a href="index.html">Accueil</a><a href="formations.html">Formations</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="ressources.html">Ressources</a><a href="contact.html">Contact</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">Module pédagogique M01</div><h1>Fondements de la nutrition humaine</h1><p>Étudier les nutriments, leurs fonctions, la digestion, le métabolisme et les besoins nutritionnels sans confondre recommandations de population et besoins individuels.</p>
-<div class="meta"><span class="pill">Niveau fondamental à intermédiaire</span><span class="pill">Durée indicative : 12 à 16 heures</span><span class="pill">Cours documenté</span></div></div></section>
-<main class="wrap"><div class="layout"><aside><h3>Dans ce module</h3><a href="#s1">1. La nutrition humaine : concepts et niveaux d’analyse</a><a href="#s2">2. Macronutriments et énergie</a><a href="#s3">3. Vitamines, minéraux et oligoéléments</a><a href="#s4">4. Digestion, absorption et devenir métabolique</a><a href="#s5">5. Besoins nutritionnels et recommandations</a><a href="#s6">6. Équilibre alimentaire et qualité du régime</a><a href="#objectifs">Objectifs pédagogiques</a><a href="#glossaire">Glossaire</a><a href="#evaluation">Autoévaluation</a><a href="#references">Références scientifiques</a><p><a class="btn" href="formations.html">← Catalogue</a></p></aside>
-<div><section class="panel" id="objectifs"><div class="kicker">Repères pédagogiques</div><h2>Objectifs d’apprentissage</h2><p>À la fin de ce module, l’apprenant devrait être capable de :</p><ul><li>Distinguer aliment, nutriment et régime alimentaire.</li><li>Décrire les fonctions générales des macronutriments et micronutriments.</li><li>Expliquer les grandes étapes de la digestion et de l’absorption.</li><li>Interpréter une valeur nutritionnelle de référence en vérifiant sa population cible.</li><li>Discuter la qualité d’un régime alimentaire en tenant compte du contexte.</li></ul><div class="callout warning"><strong>Note de méthode :</strong> ce support est une base pédagogique. Les recommandations quantitatives doivent toujours être interprétées selon la population, le contexte et la version actualisée des références citées.</div></section>
-<section class="lesson" id="s1"><div class="kicker">Chapitre 1</div><h2>La nutrition humaine : concepts et niveaux d’analyse</h2>
-<p>La nutrition étudie les relations entre les aliments, les nutriments et l’organisme. Elle ne se limite pas à la composition d’un repas : elle comprend l’ingestion, la digestion, l’absorption, le transport, le métabolisme et l’élimination des substances issues des aliments. L’état nutritionnel résulte de l’interaction entre les apports, les besoins, l’état physiologique, les maladies, l’environnement et les conditions socio-économiques.</p>
-<p>Il faut distinguer <strong>aliment</strong> et <strong>nutriment</strong>. Un aliment est une matrice consommée ; un nutriment est une substance utilisable par l’organisme pour fournir de l’énergie, construire et renouveler les tissus ou réguler les fonctions biologiques. Les aliments apportent généralement plusieurs nutriments et d’autres composés, dont certains sont bioactifs.</p>
-<div class="callout"><strong>Application :</strong> le mil est un aliment. Son amidon, ses protéines, ses lipides, ses minéraux et ses fibres sont des constituants nutritionnels. Leur quantité varie selon la variété, le traitement et la préparation.</div>
-<p>Une analyse nutritionnelle peut être menée à l’échelle individuelle (besoins et consommations), du ménage (accès aux aliments et pratiques) ou de la population (prévalences, inégalités et politiques alimentaires). Le niveau d’analyse doit être explicite.</p>
-</section><section class="lesson" id="s2"><div class="kicker">Chapitre 2</div><h2>Macronutriments et énergie</h2>
-<p>Les glucides, lipides et protéines sont souvent qualifiés de macronutriments parce qu’ils sont nécessaires en quantités relativement importantes. Les glucides alimentaires comprennent notamment les sucres, l’amidon et les fibres. Les lipides apportent des acides gras et participent notamment au stockage énergétique, à la structure des membranes et à l’absorption des vitamines liposolubles. Les protéines sont constituées d’acides aminés ; elles contribuent à la structure des tissus, aux enzymes, aux transporteurs et à de nombreuses fonctions biologiques.</p>
-<p>La valeur énergétique d’un aliment dépend de sa composition et des facteurs de conversion retenus. Les facteurs généraux couramment utilisés pour l’étiquetage sont 4 kcal/g pour les glucides disponibles, 4 kcal/g pour les protéines et 9 kcal/g pour les lipides ; l’énergie des fibres et des polyols suit des conventions spécifiques. Ces facteurs ne remplacent pas une analyse de laboratoire.</p>
-<table><tr><th>Famille</th><th>Fonctions principales</th><th>Points d’attention</th></tr>
-<tr><td>Glucides</td><td>Source d’énergie ; les fibres contribuent au fonctionnement intestinal.</td><td>Nature des glucides, fibres, sucres libres et matrice alimentaire.</td></tr>
-<tr><td>Lipides</td><td>Énergie, membranes, acides gras essentiels, absorption des vitamines A, D, E et K.</td><td>Profil en acides gras, quantité totale et qualité des sources.</td></tr>
-<tr><td>Protéines</td><td>Construction et renouvellement des tissus ; fonctions enzymatiques et de transport.</td><td>Apport total, qualité en acides aminés et digestibilité.</td></tr></table>
-<p>Il est incorrect de conclure à la qualité globale d’un régime sur la seule base de son apport énergétique. La diversité, la qualité des aliments, les micronutriments, les fibres et le contexte de consommation comptent également.</p>
-</section><section class="lesson" id="s3"><div class="kicker">Chapitre 3</div><h2>Vitamines, minéraux et oligoéléments</h2>
-<p>Les vitamines et minéraux sont des micronutriments : ils sont nécessaires en quantités plus faibles que les macronutriments, mais remplissent des fonctions essentielles. Les vitamines sont des composés organiques ; les minéraux sont des éléments inorganiques. Certains minéraux sont requis en quantités relativement importantes, tandis que les oligoéléments sont nécessaires à l’état de traces.</p>
-<p>Le fer intervient notamment dans le transport de l’oxygène ; l’iode est nécessaire à la synthèse des hormones thyroïdiennes ; le zinc participe à de nombreuses fonctions enzymatiques et immunitaires ; le calcium contribue à la structure osseuse et à la signalisation cellulaire. Les vitamines ont des rôles variés dans le métabolisme, la vision, l’immunité, la coagulation et la santé osseuse.</p>
-<p>La présence d’un micronutriment dans un aliment ne signifie pas qu’il sera entièrement absorbé. La biodisponibilité dépend de la forme chimique, de la matrice alimentaire, des interactions entre nutriments et de l’état physiologique. Par exemple, certains composés végétaux peuvent réduire l’absorption du fer non héminique ; la vitamine C peut en améliorer l’absorption lorsqu’ils sont consommés ensemble.</p>
-<div class="callout warning"><strong>Prudence :</strong> une supplémentation ne doit pas être déduite automatiquement d’un symptôme ou d’un régime. Les doses, indications, risques d’excès et populations concernées doivent être vérifiés dans les recommandations officielles et les protocoles applicables.</div>
-</section><section class="lesson" id="s4"><div class="kicker">Chapitre 4</div><h2>Digestion, absorption et devenir métabolique</h2>
-<p>La digestion transforme mécaniquement et chimiquement les aliments en molécules ou unités absorbables. Elle implique le tube digestif et des sécrétions digestives. L’absorption correspond au passage de substances depuis la lumière intestinale vers le milieu intérieur, principalement par la muqueuse intestinale.</p>
-<p>Les glucides digestibles sont principalement absorbés sous forme de monosaccharides. Les protéines sont digérées en acides aminés et petits peptides. Les lipides subissent émulsification et hydrolyse ; leurs produits sont incorporés dans des structures permettant leur absorption puis leur transport. Les mécanismes précis diffèrent selon les nutriments.</p>
-<p>Après absorption, les nutriments sont distribués, stockés, transformés ou utilisés par les tissus. Le métabolisme comprend des voies de synthèse (anabolisme) et de dégradation (catabolisme). Le foie joue un rôle central dans le traitement de nombreux nutriments, mais les tissus périphériques ont également leurs propres fonctions métaboliques.</p>
-<p>Une perturbation digestive, une infection, une inflammation ou une atteinte de la muqueuse peut modifier l’absorption et les besoins. L’interprétation nutritionnelle doit donc tenir compte de l’état de santé et ne pas considérer l’apport alimentaire isolément.</p>
-</section><section class="lesson" id="s5"><div class="kicker">Chapitre 5</div><h2>Besoins nutritionnels et recommandations</h2>
-<p>Les besoins nutritionnels désignent les quantités nécessaires pour couvrir les fonctions physiologiques et maintenir la santé dans des conditions définies. Ils varient selon l’âge, le sexe, la croissance, la grossesse, l’allaitement, l’activité physique et certains états pathologiques. Une recommandation destinée à une population est une référence pour la planification et l’évaluation ; elle ne constitue pas automatiquement une prescription individuelle.</p>
-<p>Les valeurs nutritionnelles de référence peuvent inclure plusieurs notions : besoin moyen estimé, apport recommandé pour couvrir la plupart des individus d’un groupe, apport adéquat lorsque les données sont insuffisantes, et limite supérieure tolérable. Les noms et définitions exacts varient selon les systèmes de référence (par exemple EFSA ou National Academies).</p>
-<p>Pour utiliser une valeur de référence, il faut vérifier : la population concernée, l’âge, le sexe, la situation physiologique, l’unité, la période de référence, la définition statistique et la source. Comparer une consommation observée à une référence sans vérifier ces éléments peut conduire à une mauvaise interprétation.</p>
-<div class="callout"><strong>Exercice de méthode :</strong> choisissez une valeur de référence pour un nutriment dans un document EFSA ou NASEM. Notez le groupe cible, l’unité, le type de valeur de référence et les limites indiquées par la source.</div>
-</section><section class="lesson" id="s6"><div class="kicker">Chapitre 6</div><h2>Équilibre alimentaire et qualité du régime</h2>
-<p>Un régime alimentaire sain repose sur des principes généraux tels que l’adéquation, l’équilibre, la modération et la diversité, à interpréter selon le contexte. L’OMS souligne notamment l’importance de la diversité alimentaire, des fruits et légumes, des légumineuses, des céréales complètes et de la limitation de certains excès, dont les sucres libres, le sel et les graisses défavorables à la santé.</p>
-<p>Il n’existe pas un menu unique adapté à toutes les populations. Les recommandations doivent tenir compte de la disponibilité et du coût des aliments, des habitudes culturelles, des saisons, des besoins physiologiques et de la durabilité des systèmes alimentaires. En Afrique de l’Ouest, l’analyse peut inclure les céréales locales, légumineuses, légumes feuilles, fruits, produits animaux disponibles et huiles, sans supposer que tous les aliments sont accessibles à tous les ménages.</p>
-<p>La qualité du régime ne se résume pas à un seul indicateur. La diversité alimentaire, la fréquence de consommation, l’adéquation des apports et les dimensions de sécurité sanitaire peuvent fournir des informations complémentaires. Chaque indicateur doit être interprété selon son protocole et sa population cible.</p>
+
+<section class="hero"><div class="wrap"><div class="eyebrow">Module pédagogique M01 · Cours approfondi</div>
+<h1>Fondements de la nutrition humaine</h1>
+<p>Comprendre les aliments, les nutriments, la digestion, le métabolisme et les besoins nutritionnels. Ce module pose les bases nécessaires à l'évaluation des consommations et à l'interprétation des problèmes nutritionnels en population.</p>
+<div class="meta"><span class="pill">Niveau : fondamental à intermédiaire</span><span class="pill">Durée indicative : 12 à 16 heures</span><span class="pill">6 chapitres · cas pratique · QCM</span></div></div></section>
+
+<main class="wrap"><div class="layout">
+<aside><h3>Navigation du cours</h3>
+<a href="#objectifs">Objectifs et prérequis</a><a href="#s1">1. Concepts fondamentaux</a><a href="#s2">2. Macronutriments et énergie</a><a href="#s3">3. Micronutriments</a><a href="#s4">4. Digestion et métabolisme</a><a href="#s5">5. Besoins et références</a><a href="#s6">6. Qualité du régime</a><a href="#cas">Étude de cas appliquée</a><a href="#travaux">Travaux dirigés</a><a href="#glossaire">Glossaire</a><a href="#evaluation">QCM corrigé</a><a href="#references">Références</a>
+<p><a class="btn" href="formations.html">← Catalogue</a></p></aside>
+
+<div>
+<section class="panel" id="objectifs"><div class="kicker">Repères pédagogiques</div><h2>Objectifs d'apprentissage</h2>
+<p>À la fin du module, l'apprenant devrait être capable de :</p>
+<ul><li>Distinguer aliment, constituant alimentaire, nutriment et régime alimentaire.</li><li>Décrire les rôles des glucides, lipides, protéines, vitamines, minéraux et de l'eau.</li><li>Expliquer les principales étapes de digestion et d'absorption.</li><li>Définir le métabolisme et différencier anabolisme et catabolisme.</li><li>Interpréter prudemment une valeur nutritionnelle de référence en identifiant sa population cible.</li><li>Analyser la qualité d'un régime en considérant diversité, adéquation, modération, contexte et sécurité sanitaire.</li></ul>
+<div class="callout"><strong>Prérequis :</strong> notions élémentaires de biologie humaine et de chimie. Les équations métaboliques détaillées ne sont pas exigées pour suivre ce cours.</div>
+<div class="callout warning"><strong>Limite d'utilisation :</strong> ce support est pédagogique et ne remplace ni un protocole national, ni une consultation, ni une prescription diététique individuelle. Les recommandations chiffrées doivent être vérifiées dans les documents officiels applicables.</div>
 </section>
-<section class="lesson" id="glossaire"><div class="kicker">Outil de révision</div><h2>Glossaire essentiel</h2><table><tr><th>Nutriment</th><td>Substance alimentaire utilisée par l’organisme pour des fonctions énergétiques, structurelles ou régulatrices.</td></tr><tr><th>Biodisponibilité</th><td>Fraction d’un nutriment ingéré qui est absorbée et disponible pour les fonctions physiologiques ou le stockage.</td></tr><tr><th>Métabolisme</th><td>Ensemble des réactions biochimiques de synthèse et de dégradation dans l’organisme.</td></tr><tr><th>Valeur nutritionnelle de référence</th><td>Valeur utilisée pour évaluer ou planifier les apports d’un groupe défini, selon une méthode précisée.</td></tr><tr><th>Micronutriment</th><td>Vitamine ou minéral nécessaire en quantité relativement faible.</td></tr></table></section>
-<section class="lesson" id="evaluation"><div class="kicker">Vérifier ses acquis</div><h2>Autoévaluation</h2>
-<div class="quiz"><strong>1. Question de compréhension</strong><p>Expliquez avec vos propres mots les notions principales abordées dans ce module et donnez un exemple d’application en nutrition humaine.</p></div>
-<div class="quiz"><strong>2. Question d’application</strong><p>À partir d’une situation réelle ou d’un jeu de données pédagogique, décrivez les étapes de raisonnement nécessaires avant de conclure.</p></div>
-<div class="quiz"><strong>3. Esprit critique</strong><p>Choisissez une source citée dans ce module. Précisez son organisme/auteur, son année, sa population cible et une limite éventuelle de son utilisation.</p></div>
-<p><strong>Consigne de correction :</strong> une réponse satisfaisante doit définir les termes, justifier le raisonnement, citer la source pertinente et signaler les limites. Ces questions sont des exercices pédagogiques, pas des résultats d’étude.</p></section>
-<section class="lesson" id="references"><div class="kicker">Documentation</div><h2>Sources et références</h2><ol class="refs"><li><strong>OMS.</strong> Healthy diet, fiche d’information. Principes généraux d’une alimentation saine. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">Consulter la source</a>.</li><li><strong>FAO/WHO.</strong> Human Vitamin and Mineral Requirements. Rapport technique de référence sur les vitamines et minéraux. <a href="https://www.fao.org/4/y2809e/y2809e00.htm" target="_blank" rel="noopener">Consulter la source</a>.</li><li><strong>EFSA.</strong> Dietary Reference Values. Cadre européen des valeurs nutritionnelles de référence. <a href="https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values" target="_blank" rel="noopener">Consulter la source</a>.</li><li><strong>NIH Office of Dietary Supplements.</strong> Fact sheets for health professionals. Fiches détaillées sur les vitamines et minéraux. <a href="https://ods.od.nih.gov/factsheets/list-all/" target="_blank" rel="noopener">Consulter la source</a>.</li><li><strong>OpenStax.</strong> Anatomy and Physiology 2e. Ressource pédagogique ouverte sur les systèmes digestif et métabolique. <a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">Consulter la source</a>.</li></ol><p><strong>Règle de citation :</strong> indiquez l’organisme ou les auteurs, le titre, l’année et le lien consulté dans tout travail rédigé à partir de ce module. Vérifiez la date et la version des documents avant de reprendre une recommandation.</p></section>
+
+<section class="lesson" id="s1"><div class="kicker">Chapitre 1</div><h2>Nutrition humaine : concepts et niveaux d'analyse</h2>
+<h3>1.1. Définition et champ de la nutrition</h3>
+<p>La nutrition étudie les relations entre l'alimentation, les nutriments et l'organisme. Elle couvre les apports alimentaires, la digestion, l'absorption, le transport, l'utilisation métabolique et l'élimination des substances. Elle examine aussi les déterminants biologiques, sociaux, économiques, culturels et environnementaux qui influencent l'alimentation et l'état nutritionnel.</p>
+<h3>1.2. Aliment, constituant, nutriment et composé bioactif</h3>
+<p>Un <strong>aliment</strong> est un produit ou une substance consommé(e) ou destiné(e) à être consommé(e). Un aliment est une matrice complexe qui contient plusieurs constituants. Un <strong>nutriment</strong> est une substance que l'organisme utilise pour produire de l'énergie, construire et renouveler les tissus ou réguler les fonctions physiologiques. Certains constituants, comme les polyphénols, sont étudiés pour leurs activités biologiques, mais ne sont pas classés comme nutriments essentiels au même titre que les vitamines ou les acides aminés indispensables.</p>
+<div class="callout"><strong>Exemple :</strong> le niébé est un aliment. Il apporte notamment des protéines, des glucides, des fibres et des minéraux. La teneur réelle dépend de la variété, du stockage, de la transformation et de la préparation.</div>
+<h3>1.3. Les niveaux d'analyse</h3>
+<table><tr><th>Niveau</th><th>Objet d'étude</th><th>Exemple de question</th></tr>
+<tr><td>Individuel</td><td>Consommation, besoins, état physiologique et état nutritionnel d'une personne.</td><td>Les apports habituels couvrent-ils les besoins estimés de cette personne ?</td></tr>
+<tr><td>Ménage</td><td>Disponibilité, accès économique, préparation, partage et pratiques alimentaires.</td><td>Le ménage peut-il accéder régulièrement à une alimentation suffisante et diversifiée ?</td></tr>
+<tr><td>Population</td><td>Distribution des consommations, prévalences, inégalités et déterminants collectifs.</td><td>Quels groupes présentent le plus de risque d'inadéquation nutritionnelle ?</td></tr></table>
+<p>Il faut éviter l'erreur écologique : une association observée au niveau d'une population ne permet pas automatiquement de conclure qu'elle s'applique à chaque individu. De même, une moyenne nationale peut masquer d'importantes différences entre régions, saisons, sexes ou catégories socio-économiques.</p>
+</section>
+
+<section class="lesson" id="s2"><div class="kicker">Chapitre 2</div><h2>Macronutriments et énergie</h2>
+<h3>2.1. Glucides</h3><p>Les glucides alimentaires comprennent les sucres, l'amidon et les glucides non digestibles tels que de nombreuses fibres. Les glucides digestibles constituent une source d'énergie. Les fibres ont des effets variés sur le transit, la fermentation colique, la satiété et la réponse glycémique, selon leur nature et la matrice alimentaire. Il convient de distinguer les sucres naturellement présents dans les aliments de certains sucres ajoutés ou libres, selon les définitions de santé publique utilisées.</p>
+<h3>2.2. Lipides</h3><p>Les lipides apportent de l'énergie, fournissent des acides gras essentiels, participent à la structure des membranes et facilitent l'absorption des vitamines liposolubles A, D, E et K. Leur qualité dépend notamment du profil en acides gras. L'analyse ne doit pas se limiter à la quantité totale : les sources alimentaires, les acides gras saturés et insaturés, ainsi que les pratiques de préparation comptent.</p>
+<h3>2.3. Protéines</h3><p>Les protéines sont constituées d'acides aminés. Elles participent à la croissance, au renouvellement des tissus, à la synthèse des enzymes, hormones peptidiques, transporteurs et anticorps. Certains acides aminés sont indispensables : l'organisme ne peut pas les synthétiser en quantité suffisante et ils doivent être apportés par l'alimentation. La qualité protéique dépend du profil en acides aminés indispensables et de la digestibilité.</p>
+<h3>2.4. Énergie alimentaire</h3><p>Les facteurs généraux couramment utilisés pour estimer l'énergie métabolisable sont 4 kcal/g pour les glucides disponibles, 4 kcal/g pour les protéines et 9 kcal/g pour les lipides. La conversion de l'énergie des fibres, polyols et autres constituants suit des conventions spécifiques. Ces facteurs sont des coefficients d'estimation et ne remplacent pas une analyse directe de la composition.</p>
+<table><tr><th>Composant</th><th>Rôles principaux</th><th>Points d'analyse</th></tr>
+<tr><td>Glucides</td><td>Énergie ; certaines fibres contribuent à la santé digestive.</td><td>Type de glucides, fibres, sucres libres, degré de transformation.</td></tr>
+<tr><td>Lipides</td><td>Énergie, membranes, acides gras essentiels, absorption des vitamines A, D, E, K.</td><td>Profil en acides gras, sources, quantité et mode de préparation.</td></tr>
+<tr><td>Protéines</td><td>Structure et renouvellement des tissus ; fonctions enzymatiques et de transport.</td><td>Quantité, qualité en acides aminés, digestibilité et besoins du groupe.</td></tr></table>
+<div class="callout info"><strong>À retenir :</strong> une alimentation ne peut pas être jugée adéquate à partir de sa seule valeur énergétique. Il faut aussi considérer les micronutriments, les fibres, la diversité, la qualité des sources et les besoins de la population.</div>
+</section>
+
+<section class="lesson" id="s3"><div class="kicker">Chapitre 3</div><h2>Vitamines, minéraux, oligoéléments et eau</h2>
+<h3>3.1. Vitamines</h3><p>Les vitamines sont des composés organiques nécessaires en petites quantités. On distingue généralement les vitamines liposolubles (A, D, E et K) et hydrosolubles (vitamines du groupe B et vitamine C). Leurs fonctions sont diverses : vision, métabolisme énergétique, synthèse de l'ADN, fonction immunitaire, coagulation et santé osseuse, entre autres.</p>
+<h3>3.2. Minéraux et oligoéléments</h3><p>Les minéraux sont des éléments inorganiques. Le calcium et le phosphore contribuent notamment à la structure osseuse ; le sodium et le potassium participent à l'équilibre hydrique et à l'activité neuromusculaire. Le fer intervient dans le transport de l'oxygène, l'iode dans la synthèse des hormones thyroïdiennes et le zinc dans de nombreuses réactions enzymatiques. Les besoins et les risques de déficit ou d'excès varient selon les éléments et les groupes de population.</p>
+<h3>3.3. Biodisponibilité et interactions</h3><p>La quantité présente dans un aliment ne correspond pas nécessairement à la quantité absorbée et utilisée. La biodisponibilité dépend de la forme chimique, de la matrice alimentaire, de l'état nutritionnel, de l'âge, de certaines maladies et des interactions entre constituants. Par exemple, la vitamine C consommée avec une source végétale de fer peut améliorer l'absorption du fer non héminique. Certains phytates peuvent au contraire réduire l'absorption de certains minéraux.</p>
+<h3>3.4. Eau</h3><p>L'eau est indispensable au transport des substances, à la thermorégulation, aux réactions métaboliques et au maintien du volume des compartiments corporels. Les besoins varient avec l'âge, le climat, l'activité physique, l'alimentation, la grossesse, l'allaitement et l'état de santé. En climat chaud, les pertes hydriques peuvent augmenter, notamment lors d'un travail physique ou d'épisodes fébriles ou diarrhéiques.</p>
+<div class="callout warning"><strong>Prudence clinique :</strong> un symptôme isolé ne permet pas de diagnostiquer une carence. La supplémentation doit tenir compte de l'indication, de la dose, de la durée, des interactions et des risques d'excès, selon les recommandations et protocoles applicables.</div>
+</section>
+
+<section class="lesson" id="s4"><div class="kicker">Chapitre 4</div><h2>Digestion, absorption et devenir métabolique</h2>
+<h3>4.1. Digestion</h3><p>La digestion associe des processus mécaniques et chimiques qui rendent les constituants alimentaires accessibles à l'absorption. Elle commence dans la bouche, se poursuit dans l'estomac et se déroule principalement dans l'intestin grêle pour la digestion et l'absorption de nombreux nutriments. Les sécrétions digestives, les enzymes et la bile jouent des rôles complémentaires.</p>
+<h3>4.2. Absorption</h3><p>Les glucides digestibles sont principalement absorbés sous forme de monosaccharides. Les protéines sont hydrolysées en acides aminés et petits peptides absorbables. Les lipides sont émulsionnés, hydrolysés puis intégrés à des structures facilitant leur passage à travers la muqueuse intestinale ; ils sont ensuite transportés notamment sous forme de lipoprotéines. Les voies de transport diffèrent selon les molécules.</p>
+<h3>4.3. Métabolisme</h3><p>Le métabolisme regroupe les réactions biochimiques de l'organisme. L'<strong>anabolisme</strong> correspond aux voies de synthèse qui construisent des molécules et des tissus ; le <strong>catabolisme</strong> correspond aux voies de dégradation qui libèrent ou rendent disponibles de l'énergie et des substrats. Les deux sont coordonnés et dépendent notamment de l'état nutritionnel et hormonal.</p>
+<h3>4.4. Facteurs qui modifient l'utilisation des nutriments</h3><p>L'absorption et l'utilisation peuvent être affectées par les infections, l'inflammation, les atteintes digestives, certains médicaments, l'âge et l'état physiologique. Une évaluation nutritionnelle doit donc examiner à la fois les apports, les pertes, les besoins et les facteurs susceptibles de modifier l'utilisation des nutriments.</p>
+<div class="callout"><strong>Schéma fonctionnel simplifié :</strong> ingestion → digestion → absorption → transport → utilisation ou stockage → élimination. Ce schéma est pédagogique : les voies réelles sont spécifiques à chaque nutriment et interconnectées.</div>
+</section>
+
+<section class="lesson" id="s5"><div class="kicker">Chapitre 5</div><h2>Besoins nutritionnels et valeurs de référence</h2>
+<h3>5.1. Besoins et variabilité</h3><p>Les besoins nutritionnels correspondent aux quantités nécessaires pour soutenir les fonctions physiologiques et maintenir la santé dans des conditions définies. Ils varient selon l'âge, le sexe, la croissance, la grossesse, l'allaitement, l'activité physique et certains états pathologiques. Les besoins d'un individu ne sont pas identiques à ceux d'un autre individu du même groupe.</p>
+<h3>5.2. Valeurs nutritionnelles de référence</h3><p>Les systèmes de référence peuvent distinguer plusieurs indicateurs, dont le besoin moyen estimé, l'apport recommandé pour couvrir les besoins de la plupart des personnes d'un groupe, l'apport adéquat lorsque les données sont insuffisantes pour établir un besoin moyen, et la limite supérieure tolérable. Les appellations et méthodes varient selon les organismes, par exemple EFSA ou National Academies.</p>
+<h3>5.3. Comment lire une valeur de référence ?</h3><ol><li>Identifier l'organisme émetteur et la version du document.</li><li>Vérifier le nutriment et l'unité de mesure.</li><li>Identifier le groupe cible : âge, sexe et situation physiologique.</li><li>Repérer la nature de la valeur : besoin moyen, apport recommandé, apport adéquat ou limite supérieure.</li><li>Lire les hypothèses, limites et notes méthodologiques.</li></ol>
+<div class="callout warning"><strong>Erreur fréquente :</strong> comparer directement l'apport d'une personne à une valeur de référence de population sans vérifier la définition de l'indicateur. Une valeur recommandée n'est pas un seuil diagnostique individuel.</div>
+</section>
+
+<section class="lesson" id="s6"><div class="kicker">Chapitre 6</div><h2>Équilibre alimentaire et qualité du régime</h2>
+<p>La qualité d'un régime alimentaire se juge à partir de plusieurs dimensions complémentaires : adéquation des apports, diversité, équilibre entre groupes d'aliments, modération de certains constituants, sécurité sanitaire, acceptabilité culturelle et accessibilité économique. L'OMS décrit des principes généraux d'alimentation saine, notamment l'adéquation, l'équilibre, la modération et la diversité.</p>
+<p>Il n'existe pas de menu universel. Les recommandations doivent être adaptées aux aliments disponibles, au coût, aux habitudes culturelles, aux saisons, aux besoins physiologiques et aux systèmes alimentaires locaux. Dans les contextes sahéliens, l'analyse peut considérer les céréales locales, les légumineuses, les légumes feuilles, les fruits, les produits animaux disponibles et les huiles, sans supposer que tous ces aliments sont accessibles à chaque ménage.</p>
+<p>La diversité alimentaire peut être mesurée par des indicateurs définis pour une population et une période de rappel données. Un score de diversité alimentaire ne mesure pas à lui seul l'ensemble de l'adéquation nutritionnelle, la quantité consommée ou la sécurité sanitaire. Il faut respecter le protocole de calcul et interpréter l'indicateur dans son champ de validité.</p>
+</section>
+
+<section class="lesson" id="cas"><div class="kicker">Application contextualisée</div><h2>Étude de cas : analyser une journée alimentaire</h2>
+<p><strong>Situation pédagogique fictive :</strong> un adulte vivant en zone sahélienne rapporte avoir consommé du tô de mil accompagné d'une sauce aux feuilles, un repas contenant du niébé, et une bouillie de céréales. Les quantités, les recettes exactes et les apports nutritionnels ne sont pas renseignés.</p>
+<h3>Questions d'analyse</h3><ol><li>Identifiez les aliments et les principaux groupes alimentaires représentés.</li><li>Quels macronutriments et micronutriments ces aliments peuvent-ils contribuer à apporter ?</li><li>Quelles informations supplémentaires faut-il recueillir avant d'estimer les apports ?</li><li>Quelles limites empêchent de conclure que cette journée couvre les besoins de la personne ?</li><li>Proposez deux pistes d'amélioration à discuter avec la personne, en tenant compte de l'accès et des habitudes locales.</li></ol>
+<div class="callout info"><strong>Éléments attendus :</strong> ne pas inventer de grammages ni de teneurs nutritionnelles. Demander les portions, ingrédients, matières grasses, modes de préparation, boissons, collations et éventuels aliments omis. L'évaluation doit tenir compte de l'âge, du sexe, de l'activité, de l'état physiologique et de la répétition des consommations sur plusieurs jours.</div>
+</section>
+
+<section class="lesson" id="travaux"><div class="kicker">Travaux dirigés</div><h2>Exercices d'application</h2>
+<div class="quiz"><strong>TD 1 — Classification des constituants</strong><p>Choisissez trois aliments courants. Pour chacun, distinguez l'aliment, deux nutriments majeurs et un facteur susceptible de modifier sa composition ou sa biodisponibilité.</p><p class="small">Production attendue : tableau de trois lignes et justification des choix.</p></div>
+<div class="quiz"><strong>TD 2 — Lecture critique d'une recommandation</strong><p>À partir d'un document EFSA ou FAO/OMS, sélectionnez une valeur de référence. Indiquez le nutriment, le groupe cible, l'unité, le type de référence, l'année/version et une limite d'interprétation.</p><p class="small">Production attendue : fiche de lecture d'une page avec citation de la source.</p></div>
+<div class="quiz"><strong>TD 3 — Analyse d'un repas</strong><p>Décrivez un repas local sans attribuer de quantités non mesurées. Identifiez les groupes alimentaires, les informations manquantes et les limites d'une conclusion nutritionnelle basée sur un seul repas.</p><p class="small">Production attendue : analyse structurée en 300 à 500 mots.</p></div>
+</section>
+
+<section class="lesson" id="glossaire"><div class="kicker">Outil de révision</div><h2>Glossaire essentiel</h2>
+<table><tr><th>Terme</th><th>Définition</th></tr>
+<tr><td>Nutriment</td><td>Substance utilisée par l'organisme pour des fonctions énergétiques, structurelles ou régulatrices.</td></tr>
+<tr><td>Macronutriment</td><td>Constituant nécessaire en quantités relativement importantes, notamment glucides, lipides et protéines.</td></tr>
+<tr><td>Micronutriment</td><td>Vitamine ou minéral requis en quantités relativement faibles.</td></tr>
+<tr><td>Biodisponibilité</td><td>Fraction d'un nutriment ingéré qui est absorbée et devient disponible pour les fonctions physiologiques ou le stockage.</td></tr>
+<tr><td>Métabolisme</td><td>Ensemble des réactions biochimiques de synthèse et de dégradation dans l'organisme.</td></tr>
+<tr><td>Anabolisme</td><td>Voies métaboliques de synthèse de molécules plus complexes.</td></tr>
+<tr><td>Catabolisme</td><td>Voies métaboliques de dégradation de molécules.</td></tr>
+<tr><td>Valeur nutritionnelle de référence</td><td>Valeur établie selon une méthode et destinée à un groupe défini pour évaluer ou planifier les apports.</td></tr>
+</table></section>
+
+<section class="lesson" id="evaluation"><div class="kicker">Autoévaluation interactive</div><h2>QCM de vérification des acquis</h2>
+<p>Choisissez une réponse par question, puis cliquez sur « Corriger le QCM ». Les explications apparaîtront après correction.</p>
+<form id="quizForm">
+<div class="qcm"><strong>1. Quelle proposition définit le mieux un nutriment ?</strong>
+<label><input type="radio" name="q1" value="a"> Tout aliment consommé au cours d'un repas.</label>
+<label><input type="radio" name="q1" value="b"> Une substance utilisée par l'organisme pour des fonctions énergétiques, structurelles ou régulatrices.</label>
+<label><input type="radio" name="q1" value="c"> Uniquement une vitamine ou un minéral.</label><div class="feedback" id="f1"></div></div>
+<div class="qcm"><strong>2. Quel facteur énergétique général est couramment utilisé pour les lipides ?</strong>
+<label><input type="radio" name="q2" value="a"> 4 kcal/g.</label><label><input type="radio" name="q2" value="b"> 7 kcal/g.</label><label><input type="radio" name="q2" value="c"> 9 kcal/g.</label><div class="feedback" id="f2"></div></div>
+<div class="qcm"><strong>3. La biodisponibilité d'un minéral dépend notamment :</strong>
+<label><input type="radio" name="q3" value="a"> Uniquement de sa quantité inscrite dans une table de composition.</label>
+<label><input type="radio" name="q3" value="b"> De sa forme chimique, de la matrice alimentaire et de facteurs individuels.</label>
+<label><input type="radio" name="q3" value="c"> Uniquement de la couleur de l'aliment.</label><div class="feedback" id="f3"></div></div>
+<div class="qcm"><strong>4. Quelle affirmation sur les valeurs nutritionnelles de référence est correcte ?</strong>
+<label><input type="radio" name="q4" value="a"> Elles sont toutes des seuils diagnostiques individuels.</label>
+<label><input type="radio" name="q4" value="b"> Elles peuvent être interprétées sans connaître l'âge ou la situation physiologique.</label>
+<label><input type="radio" name="q4" value="c"> Leur interprétation exige de vérifier le groupe cible et le type de valeur.</label><div class="feedback" id="f4"></div></div>
+<div class="qcm"><strong>5. Un score de diversité alimentaire permet-il à lui seul de conclure que tous les besoins nutritionnels sont couverts ?</strong>
+<label><input type="radio" name="q5" value="a"> Oui, dans tous les contextes.</label>
+<label><input type="radio" name="q5" value="b"> Non, il renseigne une dimension de l'alimentation et doit être interprété selon son protocole.</label>
+<label><input type="radio" name="q5" value="c"> Oui, si le score est calculé sur une journée.</label><div class="feedback" id="f5"></div></div>
+<button class="btn" type="button" onclick="corriger()">Corriger le QCM</button> <span id="score" aria-live="polite"></span>
+</form>
+</section>
+
+<section class="lesson" id="references"><div class="kicker">Documentation scientifique</div><h2>Sources et références pour approfondir</h2>
+<ol class="refs">
+<li><strong>Organisation mondiale de la Santé (OMS).</strong> <em>Healthy diet</em>. Fiche d'information présentant les principes généraux d'une alimentation saine. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">Consulter l'OMS</a>.</li>
+<li><strong>FAO/WHO.</strong> <em>Human Vitamin and Mineral Requirements</em>. Rapport de référence sur les vitamines et minéraux. <a href="https://www.fao.org/4/y2809e/y2809e00.htm" target="_blank" rel="noopener">Consulter le rapport</a>.</li>
+<li><strong>European Food Safety Authority (EFSA).</strong> <em>Dietary Reference Values</em>. Présentation du cadre européen des valeurs nutritionnelles de référence. <a href="https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values" target="_blank" rel="noopener">Consulter l'EFSA</a>.</li>
+<li><strong>NIH Office of Dietary Supplements.</strong> <em>Fact Sheets for Health Professionals</em>. Fiches techniques sur les vitamines et minéraux. <a href="https://ods.od.nih.gov/factsheets/list-all/" target="_blank" rel="noopener">Consulter les fiches</a>.</li>
+<li><strong>OpenStax.</strong> <em>Anatomy and Physiology 2e</em>. Ressource pédagogique ouverte, notamment sur le système digestif et le métabolisme. <a href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">Consulter le manuel</a>.</li>
+<li><strong>FAO.</strong> <em>Food-based dietary guidelines</em>. Ressources sur les recommandations alimentaires fondées sur les aliments. <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/en/" target="_blank" rel="noopener">Consulter la FAO</a>.</li>
+</ol>
+<div class="callout warning"><strong>Règle de citation :</strong> pour tout travail académique, relever l'auteur institutionnel, le titre exact, l'année ou la date de mise à jour, la date de consultation si nécessaire et le lien. Vérifier la version en vigueur avant de reprendre une recommandation chiffrée.</div>
+</section>
 </div></div></main>
-<footer><div class="wrap">ARSNH — Académie de Recherche en Nutrition Humaine · Initiative indépendante en développement · <a href="formations.html" style="color:#f0d18c">Retour aux formations</a></div></footer>
+<footer><div class="wrap">ARSNH — Académie de Recherche en Nutrition Humaine · Initiative indépendante en développement · <a href="formations.html" style="color:#f0d18c">Retour au catalogue</a></div></footer>
+<script>
+function corriger(){
+ const key={q1:"b",q2:"c",q3:"b",q4:"c",q5:"b"};
+ const why={
+ q1:"Bonne réponse. Un nutriment est une substance utilisée par l'organisme ; un aliment est une matrice qui peut contenir plusieurs nutriments.",
+ q2:"Bonne réponse. Le facteur général couramment utilisé pour les lipides est 9 kcal/g.",
+ q3:"Bonne réponse. La biodisponibilité dépend notamment de la forme chimique, de la matrice et de facteurs individuels.",
+ q4:"Bonne réponse. Il faut identifier la population cible et la nature de la valeur de référence avant toute comparaison.",
+ q5:"Bonne réponse. Un score de diversité renseigne une dimension de l'alimentation, mais ne mesure pas à lui seul toute l'adéquation nutritionnelle."
+ };
+ let score=0;
+ for(const q of Object.keys(key)){
+  const chosen=document.querySelector('input[name="'+q+'"]:checked');
+  const box=document.getElementById("f"+q.slice(1));
+  if(chosen && chosen.value===key[q]){score++;box.textContent=why[q];box.style.color="#17634a";}
+  else{box.textContent="Réponse attendue : "+key[q].toUpperCase()+". "+why[q];box.style.color="#8a4b20";}
+ }
+ document.getElementById("score").textContent="Résultat : "+score+"/5";
+}
+</script>
 </body></html>
