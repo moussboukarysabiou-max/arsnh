@@ -138,19 +138,23 @@ function yearOf(value) {
  return match ? Number(match[0]) : null;
 }
 
+
 function makeResult(data) {
+ const journal = clean(data.journal);
+
  return {
   title: clean(data.title) || "Titre non disponible",
   authors: clean(data.authors) || "Auteurs non précisés",
-  journal: clean(data.journal) || "Revue non précisée",
+  journal: journal || "Revue non renseignée",
   year: yearOf(data.year),
   abstract: clean(data.abstract),
   doi: clean(data.doi).replace(/^https?:\/\/doi\.org\//i, ""),
   url: data.url || "",
-  source: data.source || "",
+  source: data.source || "Source non précisée",
   type: clean(data.type)
  };
 }
+
 
 function abstractFromIndex(index) {
  if (!index) return "";
@@ -271,6 +275,7 @@ async function fetchCrossref(query) {
  }));
 }
 
+
 function matchesFilters(item) {
  const from = Number($("yearFrom").value) || 0;
  const to = Number($("yearTo").value) || 9999;
@@ -279,8 +284,46 @@ function matchesFilters(item) {
  if (!item.year && (from || to !== 9999)) return false;
 
  const type = $("type").value;
- if (type === "review" && !/review|meta-analysis/i.test(item.type + " " + item.title)) return false;
- if (type === "research" && /review|meta-analysis/i.test(item.type + " " + item.title)) return false;
+ const publicationType = (item.type || "").toLowerCase();
+ const title = (item.title || "").toLowerCase();
+
+ // Écarter les documents éditoriaux et les notices
+ const excludedTitles = [
+  /instructions for authors/,
+  /handling editors/,
+  /reviewers/,
+  /^editorial\b/,
+  /^erratum\b/,
+  /^correction\b/,
+  /table of contents/,
+  /conference program/,
+  /announcement/
+ ];
+
+ if (excludedTitles.some(pattern => pattern.test(title))) return false;
+
+ const excludedTypes = [
+  "paratext",
+  "editorial",
+  "book",
+  "book-chapter",
+  "reference-entry",
+  "dataset",
+  "peer-review",
+  "report"
+ ];
+
+ if (excludedTypes.some(value => publicationType.includes(value))) return false;
+
+ if (type === "review" &&
+     !/review|meta-analysis|systematic review/i.test(publicationType + " " + title)) {
+  return false;
+ }
+
+ if (type === "research" &&
+     /review|meta-analysis|systematic review/i.test(publicationType + " " + title)) {
+  return false;
+ }
 
  return true;
 }
@@ -427,7 +470,7 @@ async function search() {
    }
   });
 
-  results = unique(results)
+results = unique(results)
  .filter(matchesFilters)
  .map(item => ({
   ...item,
