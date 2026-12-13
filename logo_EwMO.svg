@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+  <title id="title">Symbole ARSNH</title>
+  <desc id="desc">Monogramme A stylisé entouré d'un cercle ouvert, avec une feuille au centre.</desc>
+  <circle cx="50" cy="50" r="43" fill="#173b32"/>
+  <path d="M27 70 L49.5 25 L73 70" fill="none" stroke="#ead8bd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 53 H63" fill="none" stroke="#c48a45" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 52 C43 42 43 34 50 29 C58 36 58 44 50 52Z" fill="#c48a45"/>
+  <path d="M50 49 C53 42 58 39 63 39 C61 46 56 50 50 51" fill="#e8c99f"/>
+</svg>
