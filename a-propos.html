@@ -1,23 +1,696 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Identité, mission, vision et principes de l’Académie et recherches scientifiques en Nutrition Humaine.">
+  <meta name="description" content="Découvrez l'identité, la vision, la mission et les valeurs de l'Académie de Recherche en Nutrition Humaine.">
   <meta name="theme-color" content="#173b32">
-  <title>À propos | ARSNH — Nutrition humaine et recherche</title>
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="stylesheet" href="assets/style.css">
+  <title>À propos | ARSNH</title>
+
+  <style>
+    :root {
+      --green: #173b32;
+      --green2: #28634d;
+      --light: #edf5ef;
+      --gold: #d8a94e;
+      --ink: #24332d;
+      --muted: #65736b;
+      --line: #e1e9e3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f8faf8;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark { width: 43px; height: 43px; }
+
+    .brand-copy { display: flex; flex-direction: column; }
+
+    .brand-name {
+      color: var(--green);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav a:hover { color: var(--green2); }
+
+    .nav-cta {
+      background: var(--green);
+      color: white !important;
+      padding: 10px 14px;
+      border-radius: 7px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+
+    .hero {
+      color: white;
+      padding: 76px 0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(216,169,78,.2), transparent 25%),
+        linear-gradient(125deg, #14392f, #28634d);
+    }
+
+    .hero-content { max-width: 800px; }
+
+    .eyebrow {
+      color: #f2cf86;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(35px, 5vw, 57px);
+      line-height: 1.12;
+      margin: 17px 0;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: #e3eee7;
+      font-size: 17px;
+      max-width: 700px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: #24352b;
+      font-weight: 800;
+      padding: 13px 19px;
+      border-radius: 7px;
+      margin: 8px 8px 0 0;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,.55);
+    }
+
+    main { padding: 55px 0; }
+
+    .section-heading { margin-bottom: 26px; }
+
+    .section-heading span {
+      color: var(--green2);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: var(--green);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.2;
+      margin: 9px 0 12px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 22px;
+      margin-bottom: 65px;
+    }
+
+    .identity-card, .identity-aside {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 27px;
+    }
+
+    .identity-card p { color: var(--muted); }
+
+    .identity-aside {
+      background: var(--light);
+      border: none;
+    }
+
+    .identity-aside h3 { color: var(--green); }
+
+    .identity-aside strong {
+      color: var(--green2);
+      display: block;
+      font-size: 23px;
+      margin: 10px 0;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 65px;
+    }
+
+    .vision-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 24px;
+    }
+
+    .vision-icon {
+      width: 47px;
+      height: 47px;
+      background: var(--light);
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 14px;
+    }
+
+    .vision-card h3 {
+      color: var(--green);
+      margin: 0 0 9px;
+      font-size: 18px;
+    }
+
+    .vision-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .mission-section {
+      background: var(--green);
+      color: white;
+      border-radius: 17px;
+      padding: 35px;
+      margin-bottom: 65px;
+    }
+
+    .mission-section h2 { color: white; }
+
+    .mission-section p { color: #dce9df; }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 23px;
+    }
+
+    .mission-item {
+      background: rgba(255,255,255,.09);
+      padding: 17px;
+      border-radius: 10px;
+    }
+
+    .mission-item strong {
+      display: block;
+      color: #f2cf86;
+      margin-bottom: 5px;
+    }
+
+    .mission-item span {
+      color: #e3eee7;
+      font-size: 13px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 65px;
+    }
+
+    .value-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .value-card .symbol {
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .value-card h3 {
+      color: var(--green);
+      font-size: 16px;
+      margin: 5px 0;
+    }
+
+    .value-card p {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .audience {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 65px;
+    }
+
+    .audience-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    .audience-card h3 { color: var(--green); }
+
+    .audience-card ul { padding-left: 20px; }
+
+    .audience-card li {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .positioning {
+      background: #fff8e9;
+      border-left: 4px solid var(--gold);
+      border-radius: 7px;
+      padding: 20px;
+      color: #5b4b2c;
+      font-size: 14px;
+      margin-bottom: 55px;
+    }
+
+    .final-cta {
+      text-align: center;
+      background: var(--light);
+      border-radius: 16px;
+      padding: 40px 22px;
+    }
+
+    .final-cta p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 18px;
+    }
+
+    .final-cta .button {
+      background: var(--green);
+      color: white;
+    }
+
+    footer {
+      background: #102c24;
+      color: #dce8df;
+      padding: 30px 0;
+      font-size: 13px;
+      margin-top: 55px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    footer a { color: #f0cb7e; }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      .header-inner { flex-wrap: wrap; padding: 12px 0; }
+
+      .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav.open { display: flex; }
+      .nav a { padding: 11px 8px; }
+
+      .identity-grid, .audience { grid-template-columns: 1fr; }
+      .vision-grid { grid-template-columns: repeat(2, 1fr); }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 52px 0; }
+      .vision-grid, .mission-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      main { padding: 40px 0; }
+      .mission-section { padding: 23px; }
+    }
+  </style>
 </head>
+
 <body>
-<a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header"><div class="container header-inner"><a class="brand" href="index.html" aria-label="ARSNH, accueil"><img class="brand-mark" src="assets/logo.svg" alt="" width="43" height="43"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Nutrition humaine & recherche</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button><nav class="nav" id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html" aria-current="page">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a><a href="ressources.html">Ressources</a><a class="nav-cta" href="contact.html">Nous contacter</a></nav></div></header>
-<main id="contenu">
-<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">Accueil</a> / À propos</div><div class="section-kicker">Qui sommes-nous ?</div><h1>Une académie tournée vers la connaissance et la rigueur scientifique.</h1><p>L'Académie et recherches scientifiques en Nutrition Humaine (ARSNH) est un projet d'académie scientifique indépendante consacré à la formation, à la recherche et à la valorisation des connaissances en nutrition humaine.</p></div></section>
-<section class="section"><div class="container two-col"><div class="content"><span class="pill">Notre mission</span><h2>Renforcer les capacités scientifiques en nutrition humaine.</h2><p>L'ARSNH a pour mission de soutenir l'apprentissage, la pratique de la recherche et la diffusion de connaissances fiables dans les domaines de la nutrition humaine, de l'épidémiologie nutritionnelle et de la santé des populations.</p><p>Elle vise à proposer des ressources structurées, des cadres méthodologiques et des activités pédagogiques adaptés aux besoins des étudiants, chercheurs et professionnels.</p><h2>Notre vision</h2><p>Contribuer à l'émergence d'un environnement scientifique africain dynamique, collaboratif et reconnu pour la qualité de ses travaux en nutrition humaine.</p></div><div class="feature-box"><div class="section-kicker">Notre devise</div><h2 style="font-family:Georgia,serif;font-size:2rem;line-height:1.25">La rigueur scientifique au service de la nutrition et de la santé des populations.</h2><p>Un engagement pour des connaissances transparentes, pertinentes et utiles.</p></div></div></section>
-<section class="section section-soft"><div class="container"><div class="section-head"><div><div class="section-kicker">Nos principes</div><h2>Les fondements de notre démarche.</h2></div></div><div class="cards"><article class="card"><div class="card-icon">✓</div><h3>Rigueur scientifique</h3><p>Des méthodes explicites, des sources traçables et des interprétations proportionnées aux données.</p></article><article class="card"><div class="card-icon">◇</div><h3>Intégrité académique</h3><p>Respect de la vérité scientifique, de la confidentialité, de l'attribution des contributions et des règles éthiques.</p></article><article class="card"><div class="card-icon">◎</div><h3>Ouverture et collaboration</h3><p>Dialogue entre disciplines, partage des connaissances et coopération avec les acteurs scientifiques.</p></article></div></div></section>
-<section class="section"><div class="container content"><h2>Publics concernés</h2><p>L'ARSNH s'adresse notamment aux étudiants de Master, doctorants, jeunes chercheurs, enseignants-chercheurs, nutritionnistes, professionnels de santé publique et organisations intéressées par la nutrition humaine.</p><h2>Statut et portée</h2><div class="notice">L'ARSNH est présentée comme une académie scientifique indépendante en développement. Elle ne revendique pas d'accréditation universitaire et ne délivre pas, à ce stade, de diplôme officiellement reconnu. Toute évolution de son statut sera communiquée de manière transparente.</div></div></section>
+
+<header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="ARSNH, accueil">
+      <img class="brand-mark" src="logo_EwMO.svg" alt="Logo ARSNH" width="43" height="43">
+      <span class="brand-copy">
+        <span class="brand-name">ARSNH</span>
+        <span class="brand-sub">Nutrition humaine & recherche</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+
+    <nav class="nav" id="navigation" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+      <a href="skills.html">Nos 12 Skills</a>
+      <a href="ressources.html">Ressources</a>
+      <a class="nav-cta" href="contact.html">Nous contacter</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Identité · Vision · Engagement scientifique</div>
+    <h1>Une académie tournée vers la connaissance et l'excellence scientifique.</h1>
+    <p>
+      L'Académie de Recherche en Nutrition Humaine est une initiative
+      scientifique indépendante dédiée à la formation, à la recherche
+      et à la valorisation des connaissances en nutrition humaine.
+    </p>
+    <a class="button" href="#notre-identite">Découvrir notre identité</a>
+    <a class="button secondary" href="formations.html">Explorer nos domaines</a>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+
+    <section class="identity-grid" id="notre-identite">
+      <div class="identity-card">
+        <div class="section-heading">
+          <span>Qui sommes-nous ?</span>
+          <h2>Académie de Recherche en Nutrition Humaine</h2>
+        </div>
+
+        <p>
+          L'ARSNH est une initiative scientifique indépendante qui vise
+          à promouvoir les connaissances, les compétences et les pratiques
+          fondées sur les données probantes dans le domaine de la nutrition humaine.
+        </p>
+
+        <p>
+          Elle s'intéresse aux différentes dimensions de la nutrition :
+          alimentation, diététique, sciences des aliments, épidémiologie
+          nutritionnelle, santé publique, toxicologie et analyse des données.
+        </p>
+
+        <p>
+          À travers ses espaces de formation, de recherche documentaire
+          et de ressources scientifiques, l'ARSNH souhaite contribuer
+          à une meilleure accessibilité du savoir et au développement
+          d'une culture de recherche rigoureuse.
+        </p>
+      </div>
+
+      <aside class="identity-aside">
+        <h3>Notre identité</h3>
+        <strong>ARSNH</strong>
+        <p>Académie de Recherche en Nutrition Humaine</p>
+        <hr style="border:0;border-top:1px solid #d5e5d9;margin:20px 0">
+        <p><b>Positionnement :</b> initiative scientifique indépendante.</p>
+        <p><b>Champ :</b> nutrition humaine et disciplines associées.</p>
+        <p><b>Orientation :</b> formation, recherche et valorisation scientifique.</p>
+      </aside>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <span>Notre orientation</span>
+        <h2>Vision, ambition et positionnement</h2>
+        <p>Une approche scientifique ouverte, multidisciplinaire et tournée vers les enjeux contemporains de la nutrition.</p>
+      </div>
+
+      <div class="vision-grid">
+        <article class="vision-card">
+          <div class="vision-icon">🌍</div>
+          <h3>Notre vision</h3>
+          <p>
+            Contribuer à l'émergence d'une communauté scientifique
+            compétente et engagée dans la production et l'utilisation
+            des connaissances en nutrition humaine.
+          </p>
+        </article>
+
+        <article class="vision-card">
+          <div class="vision-icon">🎯</div>
+          <h3>Notre ambition</h3>
+          <p>
+            Rendre les connaissances scientifiques plus accessibles
+            et encourager leur utilisation dans la compréhension
+            et la résolution des problèmes nutritionnels.
+          </p>
+        </article>
+
+        <article class="vision-card">
+          <div class="vision-icon">🔬</div>
+          <h3>Notre approche</h3>
+          <p>
+            Associer rigueur méthodologique, esprit critique,
+            interdisciplinarité et utilisation responsable des données.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mission-section">
+      <div class="eyebrow">Notre raison d'être</div>
+      <h2>Une mission au service de la science nutritionnelle</h2>
+      <p>
+        Développer un environnement favorable à l'apprentissage,
+        à la recherche et au partage des connaissances en nutrition humaine.
+      </p>
+
+      <div class="mission-grid">
+        <div class="mission-item">
+          <strong>01 · Former</strong>
+          <span>Faciliter l'acquisition de connaissances et de compétences scientifiques.</span>
+        </div>
+
+        <div class="mission-item">
+          <strong>02 · Documenter</strong>
+          <span>Promouvoir l'accès à la littérature et aux ressources scientifiques.</span>
+        </div>
+
+        <div class="mission-item">
+          <strong>03 · Analyser</strong>
+          <span>Encourager la maîtrise des méthodes de recherche et des outils d'analyse.</span>
+        </div>
+
+        <div class="mission-item">
+          <strong>04 · Valoriser</strong>
+          <span>Favoriser la communication, le partage et la diffusion des connaissances.</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <span>Notre engagement</span>
+        <h2>Les valeurs qui nous guident</h2>
+      </div>
+
+      <div class="values-grid">
+        <article class="value-card">
+          <div class="symbol">🎓</div>
+          <h3>Excellence</h3>
+          <p>Rechercher la qualité dans l'apprentissage et le travail scientifique.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">🔍</div>
+          <h3>Rigueur</h3>
+          <p>Privilégier les méthodes fiables et l'analyse critique des résultats.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">🤝</div>
+          <h3>Partage</h3>
+          <p>Favoriser la circulation des connaissances et la collaboration.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">🌱</div>
+          <h3>Innovation</h3>
+          <p>Encourager les approches nouvelles et les outils scientifiques adaptés.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">⚖️</div>
+          <h3>Intégrité</h3>
+          <p>Respecter l'éthique, la transparence et l'honnêteté scientifique.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">🌐</div>
+          <h3>Ouverture</h3>
+          <p>Accueillir les connaissances et les perspectives interdisciplinaires.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">📚</div>
+          <h3>Accessibilité</h3>
+          <p>Promouvoir autant que possible des ressources libres et accessibles.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="symbol">📊</div>
+          <h3>Esprit critique</h3>
+          <p>Interpréter les données avec prudence et objectivité.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="audience">
+      <div class="audience-card">
+        <div class="section-heading">
+          <span>À qui s'adresse l'ARSNH ?</span>
+          <h2>Une communauté scientifique ouverte</h2>
+        </div>
+        <ul>
+          <li>Étudiants en nutrition humaine et diététique.</li>
+          <li>Étudiants en santé publique et sciences de la santé.</li>
+          <li>Chercheurs et enseignants-chercheurs.</li>
+          <li>Professionnels de la nutrition et de l'alimentation.</li>
+          <li>Acteurs des programmes de santé et de nutrition.</li>
+          <li>Personnes intéressées par la recherche scientifique.</li>
+        </ul>
+      </div>
+
+      <div class="audience-card">
+        <div class="section-heading">
+          <span>Nos champs d'intérêt</span>
+          <h2>Une vision multidisciplinaire</h2>
+        </div>
+        <ul>
+          <li>Nutrition humaine et diététique.</li>
+          <li>Épidémiologie et santé publique.</li>
+          <li>Sciences et technologies des aliments.</li>
+          <li>Toxicologie alimentaire et environnementale.</li>
+          <li>Biostatistique et science des données.</li>
+          <li>Méthodologie et communication scientifique.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="positioning">
+      <strong>Précision institutionnelle :</strong>
+      l'ARSNH est une initiative scientifique indépendante en développement.
+      Sa présentation ne constitue pas une revendication d'accréditation
+      universitaire, de reconnaissance officielle comme établissement
+      d'enseignement supérieur ou de délivrance de diplômes reconnus.
+      Les activités sont à distinguer des formations diplômantes dispensées
+      par les établissements officiellement habilités.
+    </div>
+
+    <section class="final-cta">
+      <div class="eyebrow">Rejoindre la dynamique scientifique</div>
+      <h2>Apprendre, rechercher et partager les connaissances.</h2>
+      <p>
+        Découvrez les formations, développez vos compétences et explorez
+        les ressources documentaires mises à disposition par l'ARSNH.
+      </p>
+      <a class="button" href="formations.html">Découvrir les formations</a>
+      <a class="button" href="recherche-scientifique.html">Explorer ARSNH Search</a>
+      <a class="button" href="contact.html">Nous contacter</a>
+    </section>
+
+  </div>
 </main>
-<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-mark" src="assets/logo.svg" alt="" width="43" height="43"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Académie et recherches scientifiques en Nutrition Humaine</span></span></a><p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p></div><div><h4>Découvrir</h4><div class="footer-links"><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a></div></div><div><h4>Ressources et échanges</h4><div class="footer-links"><a href="ressources.html">Bibliothèque</a><a href="contact.html">Contact</a><a href="brand-guide.md">Identité de marque (document de référence)</a></div></div></div><div class="footer-bottom"><span>© 2026 ARSNH — Prototype institutionnel V3 — moteur documentaire expérimental.</span><span>Académie scientifique indépendante en développement · Français</span></div></div></footer>
-<script src="assets/site.js"></script>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>ARSNH</strong> — Nutrition humaine & recherche
+      <div>Une initiative scientifique indépendante.</div>
+    </div>
+    <div>
+      <a href="index.html">Accueil</a> ·
+      <a href="formations.html">Formations</a> ·
+      <a href="contact.html">Contact</a>
+      <div>© 2026 ARSNH — Tous droits réservés.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuButton = document.querySelector('.menu-toggle');
+  const navigation = document.querySelector('.nav');
+
+  if (menuButton && navigation) {
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+</script>
+
 </body>
 </html>
