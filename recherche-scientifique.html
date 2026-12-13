@@ -4,47 +4,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ARSNH Search : moteur de recherche documentaire scientifique en nutrition humaine et santé publique.">
+<meta name="description" content="ARSNH Search : moteur de recherche scientifique en nutrition humaine.">
 <title>ARSNH Search | Recherche scientifique</title>
 <style>
-:root{--green:#174b3b;--dark:#12372e;--light:#f3f7f5;--border:#dce6e1}
+:root{--green:#174b3b;--dark:#10372c;--bg:#f4f7f5;--border:#dce5df}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7f6;color:#26352f;line-height:1.6}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#26352e;line-height:1.6}
 header{background:var(--dark);color:white;padding:25px 18px}
-header .wrap,main{max-width:1100px;margin:auto}
+header div,main{max-width:1050px;margin:auto}
 header h1{margin:0;font-size:27px}
-header p{margin:5px 0 0;color:#d8e8df}
+header p{margin:5px 0 0;color:#d8e7df}
 main{padding:25px 16px}
-.panel,.result{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;margin-bottom:18px}
-h2{font-size:19px;color:var(--green);margin:0 0 14px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
-input,select{width:100%;padding:11px;border:1px solid #cbd8d1;border-radius:7px;background:white;font-size:15px}
-button{border:0;border-radius:7px;padding:11px 17px;background:var(--green);color:white;font-weight:700;cursor:pointer}
-button:hover{background:#23644e}
-button.secondary{background:#e8efeb;color:var(--dark)}
+.panel,.result{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;margin-bottom:16px}
+h2{color:var(--green);font-size:20px;margin:0 0 15px}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd8d0;border-radius:7px;background:white;font-size:15px}
+button{padding:11px 18px;border:0;border-radius:7px;background:var(--green);color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 .searchline{display:grid;grid-template-columns:1fr auto;gap:10px}
-.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:17px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.quick button{font-size:13px;padding:8px 11px}
-#status{margin:15px 0;color:#52645b;font-size:14px}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:17px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.quick button,.secondary{background:#e8efeb;color:var(--dark);font-size:13px}
+.actions{margin-top:15px}
+#status{padding:10px 2px;color:#52645b;font-size:14px}
 .result h3{font-size:17px;line-height:1.4;margin:0 0 8px}
 .result h3 a{color:#175b45;text-decoration:none}
 .result h3 a:hover{text-decoration:underline}
-.meta{font-size:13px;color:#65746c;margin-bottom:9px}
-.abstract{font-size:14px;color:#35453d;margin:8px 0}
-.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.tag{font-size:12px;background:#edf3ef;padding:4px 8px;border-radius:5px;color:#365a49}
-.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:10px}
-.links a{color:#176147}
+.meta{font-size:13px;color:#65746c}
+.abstract{font-size:14px;margin:10px 0}
+.tag{display:inline-block;background:#edf3ef;color:#365a49;border-radius:5px;padding:3px 8px;font-size:12px;margin:5px 5px 0 0}
+.result a.doi{display:inline-block;margin-top:9px;color:#176147;font-size:13px}
 footer{text-align:center;color:#718078;padding:25px;font-size:13px}
-@media(max-width:700px){.filters{grid-template-columns:repeat(2,1fr)}.searchline{grid-template-columns:1fr}.searchline button{width:100%}}
-@media(max-width:430px){.filters{grid-template-columns:1fr}}
+@media(max-width:650px){.filters{grid-template-columns:1fr 1fr}.searchline{grid-template-columns:1fr}.searchline button{width:100%}}
+@media(max-width:420px){.filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
-<div class="wrap">
+<div>
 <h1>ARSNH Search</h1>
 <p>Recherche documentaire scientifique en nutrition humaine et santé publique</p>
 </div>
@@ -53,18 +50,18 @@ footer{text-align:center;color:#718078;padding:25px;font-size:13px}
 <main>
 <section class="panel">
 <h2>Recherche scientifique</h2>
-<label for="query">Mots-clés ou sujet de recherche</label>
+<label for="query">Sujet, mots-clés ou expression</label>
 <div class="searchline">
 <input id="query" type="search" placeholder="Ex. : diversité alimentaire mère-enfant">
 <button id="searchBtn" type="button">Rechercher</button>
 </div>
 
 <div class="quick">
-<button class="secondary" data-query="Diversité alimentaire maternelle">Diversité alimentaire</button>
-<button class="secondary" data-query="Malnutrition infantile">Malnutrition infantile</button>
-<button class="secondary" data-query="Nutrition maternelle">Nutrition maternelle</button>
-<button class="secondary" data-query="Sécurité alimentaire">Sécurité alimentaire</button>
-<button class="secondary" data-query="Épidémiologie nutritionnelle">Épidémiologie nutritionnelle</button>
+<button type="button" data-query="Diversité alimentaire maternelle">Diversité alimentaire</button>
+<button type="button" data-query="Malnutrition infantile">Malnutrition infantile</button>
+<button type="button" data-query="Nutrition maternelle">Nutrition maternelle</button>
+<button type="button" data-query="Sécurité alimentaire">Sécurité alimentaire</button>
+<button type="button" data-query="Épidémiologie nutritionnelle">Épidémiologie nutritionnelle</button>
 </div>
 
 <div class="filters">
@@ -97,266 +94,335 @@ footer{text-align:center;color:#718078;padding:25px;font-size:13px}
 </select>
 </div>
 </div>
-
 <div class="actions">
 <button id="resetBtn" class="secondary" type="button">Réinitialiser les filtres</button>
 </div>
 </section>
 
-<div id="status">Saisissez un sujet puis cliquez sur « Rechercher ».</div>
+<div id="status" role="status">Saisissez un sujet puis cliquez sur « Rechercher ».</div>
 <div id="results"></div>
 </main>
 
 <footer>ARSNH — Nutrition humaine & recherche</footer>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
 
-const domainTerms = {
- maternal: '"maternal nutrition" OR "maternal diet" OR "women nutrition"',
+const DOMAIN_TERMS = {
+ maternal: '"maternal nutrition" OR "maternal diet"',
  infant: '"infant nutrition" OR "child nutrition" OR "complementary feeding"',
  diversity: '"dietary diversity" OR "minimum dietary diversity"',
- foodsecurity: '"food security" OR "household food insecurity"',
- epidemiology: '"nutritional epidemiology" OR "nutrition epidemiology"',
- toxicology: '"food toxicology" OR "food contaminants" OR mycotoxins'
+ foodsecurity: '"food security" OR "food insecurity"',
+ epidemiology: '"nutritional epidemiology"',
+ toxicology: '"food toxicology" OR mycotoxins OR "food contaminants"'
 };
 
-function clean(value){
- return String(value || "").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
+function clean(value) {
+ return String(value || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function getYear(value){
- const match = String(value || "").match(/\b(19|20)\d{2}\b/);
+function yearOf(value) {
+ const match = String(value || "").match(/(19|20)\d{2}/);
  return match ? Number(match[0]) : null;
 }
 
-function abstractFromIndex(index){
- if(!index) return "";
- const words=[];
- for(const [word,positions] of Object.entries(index)){
-  for(const position of positions) words[position]=word;
+function makeResult(data) {
+ return {
+  title: clean(data.title) || "Titre non disponible",
+  authors: clean(data.authors) || "Auteurs non précisés",
+  journal: clean(data.journal) || "Revue non précisée",
+  year: yearOf(data.year),
+  abstract: clean(data.abstract),
+  doi: clean(data.doi).replace(/^https?:\/\/doi\.org\//i, ""),
+  url: data.url || "",
+  source: data.source || "",
+  type: clean(data.type)
+ };
+}
+
+function abstractFromIndex(index) {
+ if (!index) return "";
+ const words = [];
+ for (const [word, positions] of Object.entries(index)) {
+  positions.forEach(position => { words[position] = word; });
  }
  return words.filter(Boolean).join(" ");
 }
 
-function normalize(item){
- return {
-  title:clean(item.title) || "Titre non disponible",
-  authors:clean(item.authors) || "Auteurs non précisés",
-  journal:clean(item.journal) || "Revue non précisée",
-  year:getYear(item.year),
-  abstract:clean(item.abstract),
-  doi:clean(item.doi).replace(/^https?:\/\/doi.org\//i,""),
-  url:item.url || "",
-  source:item.source || "",
-  type:item.type || ""
- };
-}
+async function fetchEuropePMC(query) {
+ const url = "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=30&resultType=core&query=" + encodeURIComponent(query);
+ const response = await fetch(url);
+ if (!response.ok) throw new Error("Europe PMC : réponse indisponible");
+ const data = await response.json();
 
-function isReview(item){
- return /review|systematic review|meta.analysis/i.test(item.type+" "+item.title);
-}
-
-function typeMatches(item){
- const type=$("type").value;
- if(!type) return true;
- return type==="review" ? isReview(item) : !isReview(item);
-}
-
-function yearMatches(item){
- const from=Number($("yearFrom").value) || 0;
- const to=Number($("yearTo").value) || 9999;
- if(!item.year) return !from && to===9999;
- return item.year>=from && item.year<=to;
-}
-
-async function fetchEurope(query){
- const url="https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=30&resultType=core&query="+encodeURIComponent(query);
- const response=await fetch(url);
- if(!response.ok) throw new Error("Europe PMC indisponible");
- const data=await response.json();
- return (data.resultList?.result || []).map(x=>normalize({
-  title:x.title,
-  authors:x.authorString,
-  journal:x.journalTitle,
-  year:x.pubYear,
-  abstract:x.abstractText,
-  doi:x.doi,
-  url:x.doi ? "https://doi.org/"+x.doi : x.pmid ? "https://pubmed.ncbi.nlm.nih.gov/"+x.pmid+"/" : "",
-  source:"Europe PMC",
-  type:x.pubType
+ return (data.resultList?.result || []).map(x => makeResult({
+  title: x.title,
+  authors: x.authorString,
+  journal: x.journalTitle,
+  year: x.pubYear,
+  abstract: x.abstractText,
+  doi: x.doi,
+  url: x.doi ? "https://doi.org/" + x.doi :
+       x.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + x.pmid + "/" : "",
+  source: "Europe PMC",
+  type: x.pubType
  }));
 }
 
-async function fetchPubMed(query){
- const base="https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
- const searchUrl=base+"esearch.fcgi?db=pubmed&retmode=json&retmax=25&term="+encodeURIComponent(query);
- const response=await fetch(searchUrl);
- if(!response.ok) throw new Error("PubMed indisponible");
- const data=await response.json();
- const ids=data.esearchresult?.idlist || [];
- if(!ids.length) return [];
+async function fetchPubMed(query) {
+ const base = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
+ const searchURL = base + "esearch.fcgi?db=pubmed&retmode=json&retmax=25&term=" + encodeURIComponent(query);
+ const response = await fetch(searchURL);
+ if (!response.ok) throw new Error("PubMed : recherche indisponible");
 
- const detailUrl=base+"efetch.fcgi?db=pubmed&retmode=xml&id="+ids.join(",");
- const detailResponse=await fetch(detailUrl);
- if(!detailResponse.ok) throw new Error("Détails PubMed indisponibles");
- const xmlText=await detailResponse.text();
- const xml=new DOMParser().parseFromString(xmlText,"text/xml");
+ const data = await response.json();
+ const ids = data.esearchresult?.idlist || [];
+ if (!ids.length) return [];
 
- return Array.from(xml.querySelectorAll("PubmedArticle")).map(article=>{
-  const title=article.querySelector("ArticleTitle")?.textContent || "";
-  const authors=Array.from(article.querySelectorAll("Author")).map(a=>{
-   const last=a.querySelector("LastName")?.textContent || "";
-   const fore=a.querySelector("ForeName")?.textContent || "";
-   return (fore+" "+last).trim();
+ const detailURL = base + "efetch.fcgi?db=pubmed&retmode=xml&id=" + ids.join(",");
+ const detailResponse = await fetch(detailURL);
+ if (!detailResponse.ok) throw new Error("PubMed : détails indisponibles");
+
+ const xmlText = await detailResponse.text();
+ const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+ if (xml.querySelector("parsererror")) throw new Error("Réponse XML PubMed invalide");
+
+ return Array.from(xml.getElementsByTagName("PubmedArticle")).map(article => {
+  const get = tag => article.getElementsByTagName(tag)[0]?.textContent || "";
+  const authors = Array.from(article.getElementsByTagName("Author")).map(a => {
+   const first = a.getElementsByTagName("ForeName")[0]?.textContent || "";
+   const last = a.getElementsByTagName("LastName")[0]?.textContent || "";
+   return (first + " " + last).trim();
   }).filter(Boolean).join(", ");
-  const journal=article.querySelector("Journal Title")?.textContent ||
-   article.querySelector("Journal > ISOAbbreviation")?.textContent || "";
-  const year=article.querySelector("PubDate Year")?.textContent ||
-   article.querySelector("PubDate MedlineDate")?.textContent || "";
-  const abstract=Array.from(article.querySelectorAll("Abstract AbstractText")).map(a=>a.textContent).join(" ");
-  const doi=Array.from(article.querySelectorAll("ArticleId")).find(a=>a.getAttribute("IdType")==="doi")?.textContent || "";
-  const pmid=article.querySelector("PMID")?.textContent || "";
-  const type=Array.from(article.querySelectorAll("PublicationType")).map(a=>a.textContent).join(" ");
-  return normalize({title,authors,journal,year,abstract,doi,url:pmid?"https://pubmed.ncbi.nlm.nih.gov/"+pmid+"/":"",source:"PubMed",type});
+
+  const journal = article.getElementsByTagName("ISOAbbreviation")[0]?.textContent ||
+                  article.getElementsByTagName("Title")[0]?.textContent || "";
+  const year = article.getElementsByTagName("Year")[0]?.textContent ||
+               article.getElementsByTagName("MedlineDate")[0]?.textContent || "";
+  const abstract = Array.from(article.getElementsByTagName("AbstractText"))
+                        .map(a => a.textContent).join(" ");
+  const articleIds = Array.from(article.getElementsByTagName("ArticleId"));
+  const doi = articleIds.find(a => a.getAttribute("IdType") === "doi")?.textContent || "";
+  const pmid = get("PMID");
+  const types = Array.from(article.getElementsByTagName("PublicationType"))
+                     .map(a => a.textContent).join(" ");
+
+  return makeResult({
+   title: get("ArticleTitle"),
+   authors,
+   journal,
+   year,
+   abstract,
+   doi,
+   url: pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/" : "",
+   source: "PubMed",
+   type: types
+  });
  });
 }
 
-async function fetchOpenAlex(query){
- const url="https://api.openalex.org/works?search="+encodeURIComponent(query)+"&per-page=25&sort=publication_year:desc";
- const response=await fetch(url);
- if(!response.ok) throw new Error("OpenAlex indisponible");
- const data=await response.json();
- return (data.results || []).map(x=>normalize({
-  title:x.title,
-  authors:(x.authorships || []).map(a=>a.author?.display_name).filter(Boolean).join(", "),
-  journal:x.primary_location?.source?.display_name || "",
-  year:x.publication_year,
-  abstract:abstractFromIndex(x.abstract_inverted_index),
-  doi:x.doi,
-  url:x.doi || x.id || "",
-  source:"OpenAlex",
-  type:x.type
+async function fetchOpenAlex(query) {
+ const url = "https://api.openalex.org/works?search=" + encodeURIComponent(query) + "&per-page=25&sort=publication_year:desc";
+ const response = await fetch(url);
+ if (!response.ok) throw new Error("OpenAlex : réponse indisponible");
+ const data = await response.json();
+
+ return (data.results || []).map(x => makeResult({
+  title: x.title,
+  authors: (x.authorships || []).map(a => a.author?.display_name).filter(Boolean).join(", "),
+  journal: x.primary_location?.source?.display_name || "",
+  year: x.publication_year,
+  abstract: abstractFromIndex(x.abstract_inverted_index),
+  doi: x.doi,
+  url: x.doi || x.id || "",
+  source: "OpenAlex",
+  type: x.type
  }));
 }
 
-async function fetchCrossref(query){
- const url="https://api.crossref.org/works?query="+encodeURIComponent(query)+"&rows=25&select=title,author,container-title,published,abstract,DOI,URL,type";
- const response=await fetch(url);
- if(!response.ok) throw new Error("Crossref indisponible");
- const data=await response.json();
- return (data.message?.items || []).map(x=>normalize({
-  title:x.title?.[0],
-  authors:(x.author || []).map(a=>[a.given,a.family].filter(Boolean).join(" ")).join(", "),
-  journal:x["container-title"]?.[0],
-  year:x.published?.["date-parts"]?.[0]?.[0],
-  abstract:x.abstract,
-  doi:x.DOI,
-  url:x.URL,
-  source:"Crossref",
-  type:x.type
+async function fetchCrossref(query) {
+ const url = "https://api.crossref.org/works?query=" + encodeURIComponent(query) + "&rows=25";
+ const response = await fetch(url);
+ if (!response.ok) throw new Error("Crossref : réponse indisponible");
+ const data = await response.json();
+
+ return (data.message?.items || []).map(x => makeResult({
+  title: x.title?.[0],
+  authors: (x.author || []).map(a => [a.given, a.family].filter(Boolean).join(" ")).join(", "),
+  journal: x["container-title"]?.[0],
+  year: x.published?.["date-parts"]?.[0]?.[0] || x.created?.["date-parts"]?.[0]?.[0],
+  abstract: x.abstract,
+  doi: x.DOI,
+  url: x.URL,
+  source: "Crossref",
+  type: x.type
  }));
 }
 
-function uniqueResults(items){
- const seen=new Set();
- return items.filter(item=>{
-  const key=(item.doi || item.title).toLowerCase().replace(/[^a-z0-9]/g,"");
-  if(!key || seen.has(key)) return false;
+function matchesFilters(item) {
+ const from = Number($("yearFrom").value) || 0;
+ const to = Number($("yearTo").value) || 9999;
+ if (item.year && (item.year < from || item.year > to)) return false;
+ if (!item.year && (from || to !== 9999)) return false;
+
+ const type = $("type").value;
+ if (type === "review" && !/review/i.test(item.type + " " + item.title)) return false;
+ if (type === "research" && /review/i.test(item.type)) return false;
+ return true;
+}
+
+function unique(items) {
+ const seen = new Set();
+ return items.filter(item => {
+  const key = (item.doi || item.title).toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!key || seen.has(key)) return false;
   seen.add(key);
   return true;
  });
 }
 
-function render(items){
- const container=$("results");
- if(!items.length){
-  container.innerHTML="<section class='panel'>Aucun résultat ne correspond aux filtres sélectionnés. Essayez d'autres mots-clés ou élargissez la période.</section>";
+function addText(parent, tag, value, className) {
+ const element = document.createElement(tag);
+ if (className) element.className = className;
+ element.textContent = value;
+ parent.appendChild(element);
+ return element;
+}
+
+function render(items) {
+ const container = $("results");
+ container.replaceChildren();
+
+ if (!items.length) {
+  addText(container, "section",
+   "Aucune publication ne correspond aux critères. Essayez d'autres mots-clés ou élargissez la période.",
+   "panel");
   return;
  }
- container.innerHTML=items.map(item=>{
-  const link=item.url || (item.doi ? "https://doi.org/"+item.doi : "");
-  const title=link ? `<a href="${link}" target="_blank" rel="noopener">${escapeHTML(item.title)}</a>` : escapeHTML(item.title);
-  return `<article class="result">
-   <h3>${title}</h3>
-   <div class="meta">${escapeHTML(item.authors)} · ${escapeHTML(item.journal)} · ${item.year || "Année non précisée"}</div>
-   ${item.abstract ? `<p class="abstract">${escapeHTML(item.abstract.slice(0,1100))}${item.abstract.length>1100?"…":""}</p>` : "<p class='abstract'>Résumé non disponible dans cette base.</p>"}
-   <div class="tags"><span class="tag">${escapeHTML(item.source)}</span>${item.type?`<span class="tag">${escapeHTML(item.type)}</span>`:""}</div>
-   <div class="links">${link?`<a href="${link}" target="_blank" rel="noopener">Consulter la publication ↗</a>`:""}${item.doi?`<a href="https://doi.org/${encodeURIComponent(item.doi)}" target="_blank" rel="noopener">DOI ↗</a>`:""}</div>
-  </article>`;
- }).join("");
+
+ items.forEach(item => {
+  const card = document.createElement("article");
+  card.className = "result";
+
+  const heading = document.createElement("h3");
+  if (item.url) {
+   const link = document.createElement("a");
+   link.href = item.url;
+   link.target = "_blank";
+   link.rel = "noopener noreferrer";
+   link.textContent = item.title;
+   heading.appendChild(link);
+  } else {
+   heading.textContent = item.title;
+  }
+  card.appendChild(heading);
+
+  addText(card, "div",
+   item.authors + " · " + item.journal + " · " + (item.year || "Année non précisée"),
+   "meta");
+
+  addText(card, "p",
+   item.abstract ? item.abstract.slice(0, 1200) + (item.abstract.length > 1200 ? "…" : "") :
+   "Résumé non disponible dans cette base.",
+   "abstract");
+
+  addText(card, "span", item.source, "tag");
+  if (item.type) addText(card, "span", item.type, "tag");
+
+  if (item.doi) {
+   const doiLink = document.createElement("a");
+   doiLink.className = "doi";
+   doiLink.href = "https://doi.org/" + item.doi;
+   doiLink.target = "_blank";
+   doiLink.rel = "noopener noreferrer";
+   doiLink.textContent = "Consulter le DOI ↗";
+   card.appendChild(doiLink);
+  }
+  container.appendChild(card);
+ });
 }
 
-function escapeHTML(value){
- return String(value || "").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[char]));
-}
+async function search() {
+ const raw = $("query").value.trim();
 
-async function search(){
- const raw=$("query").value.trim();
- if(!raw){
-  $("status").textContent="Veuillez saisir des mots-clés avant de lancer la recherche.";
-  $("results").innerHTML="";
+ if (!raw) {
+  $("status").textContent = "Veuillez saisir un sujet ou des mots-clés.";
   $("query").focus();
   return;
  }
 
- const domain=$("domain").value;
- const query=domain ? "("+raw+") AND ("+domainTerms[domain]+")" : raw;
+ const domain = $("domain").value;
+ const query = domain ? "(" + raw + ") AND (" + DOMAIN_TERMS[domain] + ")" : raw;
 
- $("searchBtn").disabled=true;
- $("searchBtn").textContent="Recherche...";
- $("status").textContent="Recherche en cours dans les bases documentaires...";
- $("results").innerHTML="";
+ $("searchBtn").disabled = true;
+ $("searchBtn").textContent = "Recherche en cours...";
+ $("status").textContent = "Interrogation des bases documentaires...";
+ $("results").replaceChildren();
 
- const tasks=[
-  ["Europe PMC",fetchEurope(query)],
-  ["PubMed",fetchPubMed(query)],
-  ["OpenAlex",fetchOpenAlex(raw)],
-  ["Crossref",fetchCrossref(raw)]
+ const sources = [
+  {name:"Europe PMC", run:() => fetchEuropePMC(query)},
+  {name:"PubMed", run:() => fetchPubMed(query)},
+  {name:"OpenAlex", run:() => fetchOpenAlex(raw)},
+  {name:"Crossref", run:() => fetchCrossref(raw)}
  ];
 
- const responses=await Promise.allSettled(tasks.map(t=>t[1]));
- let all=[];
- let available=0;
- let errors=[];
+ try {
+  const responses = await Promise.allSettled(sources.map(source => source.run()));
+  let results = [];
+  const available = [];
+  const unavailable = [];
 
- responses.forEach((result,index)=>{
-  if(result.status==="fulfilled"){
-   all=all.concat(result.value);
-   available++;
-  }else{
-   errors.push(tasks[index][0]);
+  responses.forEach((response, index) => {
+   if (response.status === "fulfilled") {
+    results = results.concat(response.value);
+    available.push(sources[index].name);
+   } else {
+    unavailable.push(sources[index].name);
+   }
+  });
+
+  results = unique(results).filter(matchesFilters);
+  results.sort((a, b) => (b.year || 0) - (a.year || 0));
+
+  $("status").textContent =
+   results.length + " publication(s) trouvée(s). Bases accessibles : " +
+   (available.join(", ") || "aucune") +
+   (unavailable.length ? ". Bases indisponibles : " + unavailable.join(", ") : ".");
+
+  render(results);
+
+  if (!available.length) {
+   $("status").textContent += " Vérifiez votre connexion Internet ou réessayez plus tard.";
   }
- });
-
- let filtered=uniqueResults(all).filter(item=>yearMatches(item)&&typeMatches(item));
- filtered.sort((a,b)=>(b.year||0)-(a.year||0));
-
- $("status").textContent=filtered.length+" publication(s) trouvée(s) · "+available+" base(s) accessible(s)."+(errors.length?" Bases indisponibles : "+errors.join(", ")+".":"");
- render(filtered);
-
- $("searchBtn").disabled=false;
- $("searchBtn").textContent="Rechercher";
+ } catch (error) {
+  $("status").textContent = "Une erreur empêche la recherche : " + error.message;
+ } finally {
+  $("searchBtn").disabled = false;
+  $("searchBtn").textContent = "Rechercher";
+ }
 }
 
-$("searchBtn").addEventListener("click",search);
-$("query").addEventListener("keydown",event=>{
- if(event.key==="Enter") search();
+$("searchBtn").addEventListener("click", search);
+
+$("query").addEventListener("keydown", event => {
+ if (event.key === "Enter") search();
 });
-document.querySelectorAll("[data-query]").forEach(button=>{
- button.addEventListener("click",()=>{
-  $("query").value=button.dataset.query;
+
+document.querySelectorAll("[data-query]").forEach(button => {
+ button.addEventListener("click", () => {
+  $("query").value = button.dataset.query;
   search();
  });
 });
-$("resetBtn").addEventListener("click",()=>{
- $("domain").value="";
- $("yearFrom").value="";
- $("yearTo").value="";
- $("type").value="";
- $("status").textContent="Filtres réinitialisés. Saisissez un sujet puis cliquez sur Rechercher.";
+
+$("resetBtn").addEventListener("click", () => {
+ $("domain").value = "";
+ $("yearFrom").value = "";
+ $("yearTo").value = "";
+ $("type").value = "";
+ $("status").textContent = "Filtres réinitialisés. Saisissez un sujet pour lancer une recherche.";
 });
 </script>
 </body>
