@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Analyse descriptive et tests statistiques pour les études en nutrition et santé publique.">
+<title>Analyse descriptive | ARSNH</title>
+<script src="https://cdn.jsdelivr.net/npm/jstat@1.9.6/dist/jstat.min.js"></script>
+<style>
+:root{--green:#173b32;--light:#f2f6f3;--border:#dce5df;--text:#26352d}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+header{background:var(--green);color:white;padding:22px max(5%,calc((100% - 1050px)/2))}
+header h1{margin:0;font-size:25px}
+header p{margin:5px 0 0;color:#dcebe3}
+nav{background:white;padding:12px 5%;border-bottom:1px solid var(--border)}
+nav a{color:var(--green);text-decoration:none;margin-right:18px;font-weight:bold}
+main{max-width:1050px;margin:28px auto;padding:0 16px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px}
+h2{color:var(--green);font-size:20px;margin-top:0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select{width:100%;padding:10px;border:1px solid #bdcbc3;border-radius:7px;font-size:15px}
+button{background:var(--green);color:white;border:0;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#e8efeb;color:var(--green)}
+.note{background:#eef5f0;padding:12px;border-left:4px solid var(--green);border-radius:5px}
+.error{color:#a32323;font-weight:bold}
+.small{font-size:13px;color:#596b61}
+.result{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#edf3ef;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+[hidden]{display:none!important}
+footer{text-align:center;color:#64736b;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>ARSNH | Analyse descriptive</h1>
+<p>Statistiques descriptives et tests statistiques en nutrition humaine</p>
+</header>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="laboratoire-donnees.html">Laboratoire des données</a>
+<a href="regression-logistique.html">Régression logistique</a>
+</nav>
+<main>
+<section class="card">
+<h2>1. Importation des données</h2>
+<p>Importez un fichier CSV avec une ligne par individu et une colonne par variable.</p>
+<div class="note">Les calculs sont effectués localement dans votre navigateur. Les données ne sont pas transmises à ARSNH.</div>
+<label for="file">Fichier CSV</label>
+<input type="file" id="file" accept=".csv,.txt">
+<button class="secondary" id="sample">Charger un exemple fictif</button>
+<p id="status" class="small">Aucun fichier chargé.</p>
+</section>
+
+<section class="card">
+<h2>2. Statistiques descriptives</h2>
+<div class="grid">
+<div>
+<label for="variable">Variable à décrire</label>
+<select id="variable"><option value="">Charger les données</option></select>
+</div>
+<div>
+<label for="type">Type de variable</label>
+<select id="type">
+<option value="auto">Détection automatique</option>
+<option value="quant">Quantitative</option>
+<option value="qual">Qualitative</option>
+</select>
+</div>
+</div>
+<button id="describe">Calculer les statistiques</button>
+<div id="descriptive" class="result" hidden></div>
+</section>
+
+<section class="card">
+<h2>3. Tableau croisé et test d'association</h2>
+<div class="grid">
+<div><label for="rowvar">Première variable (lignes)</label><select id="rowvar"></select></div>
+<div><label for="colvar">Deuxième variable (colonnes)</label><select id="colvar"></select></div>
+</div>
+<button id="cross">Construire le tableau croisé</button>
+<div id="crossresults" class="result" hidden></div>
+</section>
+
+<section class="card">
+<h2>4. Comparaison de moyennes entre deux groupes</h2>
+<div class="grid">
+<div><label for="quantvar">Variable quantitative</label><select id="quantvar"></select></div>
+<div><label for="groupvar">Variable de groupe (deux groupes)</label><select id="groupvar"></select></div>
+</div>
+<button id="compare">Comparer les moyennes</button>
+<div id="comparison" class="result" hidden></div>
+</section>
+
+<section class="card">
+<h2>5. Exportation</h2>
+<p>Exporter les résultats calculés dans un fichier CSV.</p>
+<button id="export">Télécharger les résultats CSV</button>
+<p id="exportstatus" class="small"></p>
+</section>
+
+<section class="card">
+<h2>Précautions d'interprétation</h2>
+<ul>
+<li>Vérifier le codage et les valeurs manquantes avant l'analyse.</li>
+<li>Pour le Chi-deux, vérifier les effectifs théoriques attendus.</li>
+<li>Le test de Fisher est utilisé pour les tableaux 2 × 2 lorsque les effectifs sont faibles.</li>
+<li>Le test t de Welch compare les moyennes de deux groupes indépendants sans supposer l'égalité des variances.</li>
+<li>Les résultats statistiques ne remplacent pas l'interprétation scientifique.</li>
+</ul>
+<p class="note">Outil pédagogique et exploratoire. Vérifiez les résultats avec un logiciel statistique spécialisé avant toute publication.</p>
+</section>
+</main>
+<footer>ARSNH — Académie de Recherche en Nutrition Humaine</footer>
+
+<script>
+let headers=[],rows=[],reports=[];
+const $=id=>document.getElementById(id);
+function parseCSV(text){
+ const first=text.replace(/^\uFEFF/,"").split(/\r?\n/).find(x=>x.trim())||"";
+ const ds=[";",",","\t"].sort((a,b)=>first.split(b).length-first.split(a).length);
+ const d=ds[0];
+ function line(s){let a=[],v="",q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'&&s[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if(c===d&&!q){a.push(v.trim());v=""}else v+=c}a.push(v.trim());return a}
+ let lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());
+ let h=line(lines[0]);
+ return {headers:h,rows:lines.slice(1).map(line).filter(r=>r.some(x=>x!=="")).map(r=>h.map((_,i)=>r[i]??""))};
+}
+function load(d){
+ headers=d.headers;rows=d.rows;
+ if(headers.length<2||!rows.length)throw Error("Fichier vide ou structure incorrecte.");
+ ["variable","rowvar","colvar","quantvar","groupvar"].forEach(id=>{
+  $(id).innerHTML='<option value="">Choisir une variable</option>';
+  headers.forEach((h,i)=>$(id).add(new Option(h,i)));
+ });
+ $("status").textContent=rows.length+" lignes et "+headers.length+" colonnes chargées.";
+ reports=[];["descriptive","crossresults","comparison"].forEach(id=>$(id).hidden=true);
+}
+$("file").onchange=async e=>{try{if(e.target.files[0])load(parseCSV(await e.target.files[0].text()))}catch(err){$("status").textContent=err.message}};
+$("sample").onclick=()=>load(parseCSV("ID;age;sexe;diversite;securite\n1;25;F;1;0\n2;30;M;0;1\n3;28;F;1;0\n4;35;M;0;1\n5;22;F;1;0\n6;40;M;0;1\n7;32;F;1;0\n8;27;M;0;1\n9;24;F;1;0\n10;36;M;0;1\n11;29;F;1;0\n12;31;M;0;1\n13;26;F;1;0\n14;38;M;0;1\n15;33;F;1;0\n16;23;M;0;1"));
+function values(i){return rows.map(r=>r[i]??"").filter(v=>v!=="")}
+function num(v){return v!==""&&Number.isFinite(Number(v))?Number(v):null}
+function quantStats(a){
+ a=a.filter(v=>v!==null).sort((x,y)=>x-y);let n=a.length;
+ if(!n)return null;
+ const mean=a.reduce((s,v)=>s+v,0)/n;
+ const med=quantile(a,.5),q1=quantile(a,.25),q3=quantile(a,.75);
+ const sd=n>1?Math.sqrt(a.reduce((s,v)=>s+(v-mean)**2,0)/(n-1)):null;
+ return {n,mean,med,sd,min:a[0],q1,q3,max:a[n-1]};
+}
+function quantile(a,p){let x=(a.length-1)*p,l=Math.floor(x),f=x-l;return a[l]+(a[Math.min(l+1,a.length-1)]-a[l])*f}
+function fmt(v){return v===null||!Number.isFinite(v)?"Non calculable":v.toFixed(3)}
+function addReport(name,content){reports.push([name,content])}
+$("describe").onclick=()=>{
+ const i=Number($("variable").value);if(!headers.length||!Number.isInteger(i))return;
+ const raw=rows.map(r=>r[i]??"").filter(v=>v!=="");
+ const nums=raw.map(num),isNum=$("type").value==="quant"||($("type").value==="auto"&&nums.every(v=>v!==null));
+ let html="",report="";
+ if(isNum){
+  const s=quantStats(nums.filter(v=>v!==null));
+  if(!s){$("descriptive").innerHTML="Aucune valeur numérique exploitable.";$("descriptive").hidden=false;return}
+  html=`<h3>${headers[i]} — Quantitative</h3><table><tr><th>Indicateur</th><th>Résultat</th></tr>${Object.entries({N:s.n,Moyenne:fmt(s.mean),Médiane:fmt(s.med),"Écart-type":fmt(s.sd),Minimum:fmt(s.min),"Q1":fmt(s.q1),"Q3":fmt(s.q3),Maximum:fmt(s.max)}).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`;
+  report=Object.entries({N:s.n,Moyenne:s.mean,Médiane:s.med,Écart_type:s.sd,Minimum:s.min,Q1:s.q1,Q3:s.q3,Maximum:s.max}).map(([k,v])=>k+" : "+v).join(" | ");
+ }else{
+  const counts={};raw.forEach(v=>counts[v]=(counts[v]||0)+1);
+  html=`<h3>${headers[i]} — Qualitative</h3><table><tr><th>Modalité</th><th>Effectif</th><th>Pourcentage</th></tr>${Object.entries(counts).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td><td>${(100*v/raw.length).toFixed(1)} %</td></tr>`).join("")}</table><p>N = ${raw.length}</p>`;
+  report=Object.entries(counts).map(([k,v])=>k+" : "+v+" ("+(100*v/raw.length).toFixed(1)+"%)").join(" | ");
+ }
+ $("descriptive").innerHTML=html;$("descriptive").hidden=false;addReport("Description "+headers[i],report);
+};
+function gammaLn(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-gammaLn(1-z);z-=1;let x=.9999999999998099;c.forEach((v,i)=>x+=v/(z+i+1));let t=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x)}
+function betaCF(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=200;m++){let m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;let del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;let bt=Math.exp(gammaLn(a+b)-gammaLn(a)-gammaLn(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betaCF(a,b,x)/a:1-bt*betaCF(b,a,1-x)/b}
+function chiP(x,df){return Math.max(0,Math.min(1,1-ibeta(x/(x+df),df/2,.5)))}
+function fisher2(a,b,c,d){
+ const r1=a+b,r2=c+d,c1=a+c,n=r1+r2;
+ function lp(x){return gammaLn(r1+1)-gammaLn(x+1)-gammaLn(r1-x+1)+gammaLn(r2+1)-gammaLn(c1-x+1)-gammaLn(r2-c1+x+1)-gammaLn(n+1)+gammaLn(c1+1)+gammaLn(n-c1+1)}
+ const lo=Math.max(0,c1-r2),hi=Math.min(r1,c1),obs=lp(a);let p=0;
+ for(let x=lo;x<=hi;x++){let z=lp(x);if(z<=obs+1e-10)p+=Math.exp(z)}
+ return Math.min(1,p);
+}
+$("cross").onclick=()=>{
+ const ri=Number($("rowvar").value),ci=Number($("colvar").value);
+ if(!headers.length||!Number.isInteger(ri)||!Number.isInteger(ci)||ri===ci){$("crossresults").textContent="Choisissez deux variables différentes.";return}
+ const pairs=rows.filter(r=>r[ri]!==""&&r[ci]!=="");
+ const rv=[...new Set(pairs.map(r=>r[ri]))],cv=[...new Set(pairs.map(r=>r[ci]))];
+ if(rv.length<2||cv.length<2||rv.length>20||cv.length>20){$("crossresults").textContent="Il faut au moins deux modalités par variable (maximum 20).";$("crossresults").hidden=false;return}
+ const t=rv.map(()=>cv.map(()=>0));
+ pairs.forEach(r=>t[rv.indexOf(r[ri])][cv.indexOf(r[ci])]++);
+ const rs=t.map(r=>r.reduce((s,v)=>s+v,0)),cs=cv.map((_,j)=>t.reduce((s,r)=>s+r[j],0)),n=pairs.length;
+ let chi=0,minExpected=Infinity;
+ t.forEach((r,i)=>r.forEach((v,j)=>{let e=rs[i]*cs[j]/n;minExpected=Math.min(minExpected,e);chi+=(v-e)**2/e}));
+ const df=(rv.length-1)*(cv.length-1),p=chiP(chi,df);
+ let test="Chi-deux de Pearson";
+ if(rv.length===2&&cv.length===2&&minExpected<5)test="Test exact de Fisher (2 × 2)";
+ let pvalue=rv.length===2&&cv.length===2&&minExpected<5?fisher2(t[0][0],t[0][1],t[1][0],t[1][1]):p;
+ const warning=minExpected<1||t.flat().filter((v,i)=>{let r=Math.floor(i/cv.length),c=i%cv.length;return rs[r]*cs[c]/n<5}).length>t.length*t[0].length*.2;
+ let html=`<h3>Tableau croisé : ${headers[ri]} × ${headers[ci]}</h3><table><tr><th>${headers[ri]} / ${headers[ci]}</th>${cv.map(x=>`<th>${x}</th>`).join("")}<th>Total</th></tr>${t.map((r,i)=>`<tr><th>${rv[i]}</th>${r.map(v=>`<td>${v}</td>`).join("")}<td>${rs[i]}</td></tr>`).join("")}<tr><th>Total</th>${cs.map(v=>`<td>${v}</td>`).join("")}<td>${n}</td></tr></table><p><b>${test}</b> : χ² = ${fmt(chi)} ; ddl = ${df} ; p = ${fmt(pvalue)}</p><p class="small">Effectif théorique minimum : ${fmt(minExpected)}. ${warning?"Attention : les conditions usuelles du Chi-deux peuvent ne pas être satisfaites. Interprétez avec prudence.":""}</p>`;
+ $("crossresults").innerHTML=html;$("crossresults").hidden=false;addReport("Tableau croisé "+headers[ri]+" x "+headers[ci],`N=${n}; chi2=${chi}; ddl=${df}; p=${pvalue}; minimum théorique=${minExpected}`);
+};
+$("compare").onclick=()=>{
+ const qi=Number($("quantvar").value),gi=Number($("groupvar").value);
+ if(!headers.length||!Number.isInteger(qi)||!Number.isInteger(gi)||qi===gi){$("comparison").textContent="Choisissez deux variables différentes.";return}
+ const groups={};rows.forEach(r=>{let v=num(r[qi]),g=r[gi];if(v!==null&&g!=="")(groups[g]??=[]).push(v)});
+ const names=Object.keys(groups);
+ if(names.length!==2||names.some(g=>groups[g].length<2)){$("comparison").textContent="Cette version compare exactement deux groupes avec au moins deux observations chacun."; $("comparison").hidden=false;return}
+ const a=quantStats(groups[names[0]]),b=quantStats(groups[names[1]]);
+ const se2=a.sd*a.sd/a.n+b.sd*b.sd/b.n;
+ const t=(a.mean-b.mean)/Math.sqrt(se2);
+ const df=se2**2/((a.sd*a.sd/a.n)**2/(a.n-1)+(b.sd*b.sd/b.n)**2/(b.n-1));
+ const x=df/(df+t*t),p=ibeta(x,df/2,.5);
+ const html=`<h3>Test t de Welch</h3><table><tr><th>Groupe</th><th>N</th><th>Moyenne</th><th>Écart-type</th></tr><tr><td>${names[0]}</td><td>${a.n}</td><td>${fmt(a.mean)}</td><td>${fmt(a.sd)}</td></tr><tr><td>${names[1]}</td><td>${b.n}</td><td>${fmt(b.mean)}</td><td>${fmt(b.sd)}</td></tr></table><p>Différence des moyennes : ${fmt(a.mean-b.mean)} ; t = ${fmt(t)} ; ddl = ${fmt(df)} ; p = ${fmt(p)}</p>`;
+ $("comparison").innerHTML=html;$("comparison").hidden=false;addReport("Comparaison "+headers[qi],`Welch; groupes=${names.join(" vs ")}; difference=${a.mean-b.mean}; t=${t}; ddl=${df}; p=${p}`);
+};
+$("export").onclick=()=>{
+ if(!reports.length){$("exportstatus").textContent="Aucun résultat à exporter.";return}
+ const content="\uFEFF"+reports.map(([a,b])=>'"'+a.replace(/"/g,'""')+'";"'+b.replace(/"/g,'""')+'"').join("\n");
+ const url=URL.createObjectURL(new Blob([content],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="analyse_descriptive_arsnh.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $("exportstatus").textContent="Export demandé.";
+};
+</script>
+</body>
+</html>
