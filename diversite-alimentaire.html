@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculateur ARSNH de diversité alimentaire maternelle et infantile.">
+<meta name="theme-color" content="#173b32">
+<title>Diversité alimentaire mère-enfant | ARSNH</title>
+
+<style>
+:root {
+  --green:#173b32;
+  --green2:#28634d;
+  --light:#edf5ef;
+  --bg:#f5f8f6;
+  --text:#26352d;
+  --muted:#68766e;
+  --border:#dce6df;
+  --gold:#d8a94e;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:23px 5%;
+}
+.header-inner,main {
+  max-width:1100px;
+  margin:auto;
+}
+.brand {
+  color:#e5d29c;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+header h1 {
+  font-size:29px;
+  margin:12px 0 5px;
+}
+header p {
+  margin:0;
+  color:#e1eee6;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:17px;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+main { padding:28px 16px 55px; }
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:20px;
+}
+h2 {
+  color:var(--green);
+  font-size:21px;
+  margin:0 0 12px;
+}
+h3 {
+  color:var(--green);
+  font-size:16px;
+}
+.description {
+  color:var(--muted);
+  font-size:14px;
+}
+.tag {
+  display:inline-block;
+  background:var(--light);
+  color:var(--green);
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+.fields {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:18px;
+}
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+.field input {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd8cf;
+  border-radius:7px;
+  background:white;
+  font-size:15px;
+}
+.field input:focus {
+  outline:2px solid #a5cbb2;
+}
+.food-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:11px;
+  margin-top:16px;
+}
+.food-item {
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  background:#f8faf8;
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.food-item:hover {
+  background:var(--light);
+}
+.food-item input {
+  margin-top:5px;
+  width:18px;
+  height:18px;
+  accent-color:var(--green);
+  flex-shrink:0;
+  cursor:pointer;
+}
+.food-item strong {
+  display:block;
+  color:var(--green);
+  font-size:14px;
+}
+.food-item small {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:3px;
+}
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+button {
+  border:0;
+  padding:12px 19px;
+  border-radius:7px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+button:hover { background:var(--green2); }
+button.secondary {
+  background:#e8f0ea;
+  color:var(--green);
+}
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+.notice {
+  background:#fff8e9;
+  border-left:4px solid var(--gold);
+  padding:13px;
+  margin-top:15px;
+  border-radius:5px;
+  font-size:13px;
+}
+.error {
+  color:#a12a2a;
+  background:#fff0f0;
+  border:1px solid #edcaca;
+  padding:12px;
+  border-radius:7px;
+  margin-top:15px;
+  font-size:13px;
+}
+.result {
+  background:#f1f7f2;
+  border:1px solid #cbded0;
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+.result h3 { margin-top:0; }
+.score-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin:15px 0;
+}
+.score-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:18px;
+}
+.score-number {
+  font-size:32px;
+  font-weight:bold;
+  color:var(--green);
+}
+.score-label {
+  font-size:13px;
+  color:var(--muted);
+}
+.status {
+  display:inline-block;
+  margin-top:8px;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.status.good {
+  background:#dff2e3;
+  color:#176335;
+}
+.status.low {
+  background:#fff0d8;
+  color:#845615;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  background:#102b24;
+  color:#dce9e0;
+  font-size:13px;
+}
+[hidden] { display:none !important; }
+
+@media(max-width:650px) {
+  header h1 { font-size:24px; }
+  .fields,.food-list,.score-grid {
+    grid-template-columns:1fr;
+  }
+  .panel { padding:16px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      ARSNH · NUTRITION HUMAINE & RECHERCHE
+    </a>
+    <h1>Diversité alimentaire mère-enfant</h1>
+    <p>Évaluation des scores de diversité alimentaire sur les dernières 24 heures.</p>
+
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="formations.html">Formations</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="outils-calcul.html">Outils de calcul</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel">
+    <span class="tag">OUTIL DE RECHERCHE NUTRITIONNELLE</span>
+    <h2>Identification du couple mère-enfant</h2>
+    <p class="description">
+      Saisissez les informations du couple avant de renseigner
+      les groupes alimentaires consommés.
+    </p>
+
+    <div class="fields">
+      <div class="field">
+        <label for="coupleCode">Code du couple (facultatif)</label>
+        <input id="coupleCode" type="text" placeholder="Ex. : C001">
+      </div>
+      <div class="field">
+        <label for="motherAge">Âge de la mère (15 à 49 ans)</label>
+        <input id="motherAge" type="number" min="15" max="49" step="1" placeholder="Ex. : 28">
+      </div>
+      <div class="field">
+        <label for="childAge">Âge de l'enfant (6 à 23 mois)</label>
+        <input id="childAge" type="number" min="6" max="23" step="1" placeholder="Ex. : 14">
+      </div>
+    </div>
+
+    <div class="notice">
+      Les indicateurs sont destinés à la mesure de la diversité alimentaire
+      des femmes de 15 à 49 ans et des enfants de 6 à 23 mois.
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="tag">INDICATEUR 01 · DAM-M</span>
+    <h2>Diversité alimentaire minimale de la mère</h2>
+    <p class="description">
+      Cochez chaque groupe alimentaire consommé par la mère
+      au cours des dernières 24 heures (jour et nuit).
+      Chaque groupe est compté une seule fois.
+    </p>
+
+    <div id="motherGroups" class="food-list">
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m1">
+        <span>
+          <strong>1. Céréales, racines blanches, tubercules et plantain</strong>
+          <small>Riz, mil, sorgho, maïs, pain, manioc, igname, pomme de terre, plantain.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m2">
+        <span>
+          <strong>2. Légumineuses</strong>
+          <small>Niébé, haricots, pois, lentilles et autres légumineuses.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m3">
+        <span>
+          <strong>3. Noix et graines</strong>
+          <small>Arachides, noix, sésame et autres graines.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m4">
+        <span>
+          <strong>4. Produits laitiers</strong>
+          <small>Lait, yaourt, fromage et autres produits laitiers.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m5">
+        <span>
+          <strong>5. Viande, volaille et poisson</strong>
+          <small>Bœuf, chèvre, mouton, poulet, poisson et abats.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m6">
+        <span>
+          <strong>6. Œufs</strong>
+          <small>Œufs de poule ou d'autres espèces.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m7">
+        <span>
+          <strong>7. Légumes à feuilles vert foncé</strong>
+          <small>Feuilles de moringa, amarante, épinards et autres feuilles vert foncé.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m8">
+        <span>
+          <strong>8. Autres fruits et légumes riches en vitamine A</strong>
+          <small>Mangue mûre, papaye, carotte, courge et autres aliments riches en vitamine A.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m9">
+        <span>
+          <strong>9. Autres légumes</strong>
+          <small>Tomate, oignon, aubergine, concombre et autres légumes non classés précédemment.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="m10">
+        <span>
+          <strong>10. Autres fruits</strong>
+          <small>Orange, banane, pastèque, pomme et autres fruits non classés précédemment.</small>
+        </span>
+      </label>
+
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="tag">INDICATEUR 02 · DAM-E</span>
+    <h2>Diversité alimentaire minimale de l'enfant</h2>
+    <p class="description">
+      Cochez chaque groupe alimentaire consommé par l'enfant
+      au cours des dernières 24 heures (jour et nuit).
+      Chaque groupe est compté une seule fois.
+    </p>
+
+    <div id="childGroups" class="food-list">
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e1">
+        <span>
+          <strong>1. Lait maternel</strong>
+          <small>L'enfant a reçu du lait maternel au cours des dernières 24 heures.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e2">
+        <span>
+          <strong>2. Céréales, racines, tubercules et plantain</strong>
+          <small>Mil, sorgho, riz, maïs, bouillie, pain, manioc, igname, pomme de terre et plantain.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e3">
+        <span>
+          <strong>3. Légumineuses, noix et graines</strong>
+          <small>Niébé, haricots, pois, lentilles, arachides, noix et graines sous forme adaptée à l'âge.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e4">
+        <span>
+          <strong>4. Produits laitiers</strong>
+          <small>Lait animal, lait infantile, yaourt et fromage. Le lait maternel est compté séparément.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e5">
+        <span>
+          <strong>5. Viande, poisson et volaille</strong>
+          <small>Bœuf, mouton, poulet, poisson, foie et autres abats.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e6">
+        <span>
+          <strong>6. Œufs</strong>
+          <small>Œufs de poule ou d'autres espèces.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e7">
+        <span>
+          <strong>7. Fruits et légumes riches en vitamine A</strong>
+          <small>Mangue mûre, papaye, carotte, courge et autres aliments riches en vitamine A.</small>
+        </span>
+      </label>
+
+      <label class="food-item">
+        <input type="checkbox" data-group="e8">
+        <span>
+          <strong>8. Autres fruits et légumes</strong>
+          <small>Orange, banane, tomate, aubergine et autres fruits et légumes non classés précédemment.</small>
+        </span>
+      </label>
+
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Calcul et interprétation</h2>
+    <p class="description">
+      Après avoir renseigné les deux groupes de données,
+      lancez le calcul pour obtenir les scores et la classification du couple.
+    </p>
+
+    <div id="errorBox" class="error" hidden></div>
+
+    <div class="buttons">
+      <button id="calculateButton" type="button">
+        Calculer les scores
+      </button>
+      <button id="resetButton" class="secondary" type="button">
+        Réinitialiser
+      </button>
+      <button id="exportButton" class="secondary" type="button" disabled>
+        Télécharger les résultats CSV
+      </button>
+    </div>
+
+    <div id="results" class="result" hidden aria-live="polite">
+      <h3>Résultats du couple mère-enfant</h3>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <div class="score-label">Score de la mère</div>
+          <div id="motherScore" class="score-number">0/10</div>
+          <div id="motherPercentage" class="score-label"></div>
+          <span id="motherStatus" class="status"></span>
+        </div>
+
+        <div class="score-card">
+          <div class="score-label">Score de l'enfant</div>
+          <div id="childScore" class="score-number">0/8</div>
+          <div id="childPercentage" class="score-label"></div>
+          <span id="childStatus" class="status"></span>
+        </div>
+      </div>
+
+      <h3>Classification du couple</h3>
+      <p id="jointStatus"></p>
+      <p id="interpretation" class="description"></p>
+
+      <div class="notice">
+        La classification commune décrit uniquement le fait que chaque
+        membre du couple atteint ou non son propre seuil. Elle ne constitue
+        pas à elle seule une mesure statistique de concordance mère-enfant.
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Cadre méthodologique</h2>
+    <p class="description">
+      Le score maternel repose sur les 10 groupes alimentaires de
+      l'indicateur MDD-W. Le score de l'enfant repose sur les 8 groupes
+      de l'indicateur de diversité alimentaire minimale des enfants
+      de 6 à 23 mois.
+    </p>
+    <ul class="description">
+      <li>La diversité alimentaire maternelle minimale est atteinte à partir de 5 groupes sur 10.</li>
+      <li>La diversité alimentaire minimale de l'enfant est atteinte à partir de 5 groupes sur 8.</li>
+      <li>Un groupe consommé plusieurs fois reste compté une seule fois.</li>
+      <li>Les deux rappels alimentaires doivent être renseignés séparément.</li>
+    </ul>
+    <div class="notice">
+      Les scores sont des indicateurs de diversité alimentaire et non
+      des mesures directes de l'apport énergétique, de l'adéquation
+      nutritionnelle individuelle ou de l'état nutritionnel.
+      Respectez les consignes de classification des aliments du guide
+      méthodologique utilisé dans votre étude.
+    </div>
+    <p class="small">
+      Référentiels méthodologiques : FAO et FHI 360, Minimum Dietary
+      Diversity for Women (MDD-W), 2016 ; OMS et UNICEF, Indicators
+      for assessing infant and young child feeding practices:
+      definitions and measurement methods, 2021.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  ARSNH — Académie de Recherche en Nutrition Humaine<br>
+  Outil pédagogique de diversité alimentaire mère-enfant.
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let lastReport = null;
+
+function getScore(containerId) {
+  const inputs = Array.from(
+    $(containerId).querySelectorAll('input[type="checkbox"]')
+  );
+
+  const checked = inputs.filter(input => input.checked);
+
+  return {
+    score: checked.length,
+    total: inputs.length,
+    selected: inputs.map(input => input.checked ? 1 : 0)
+  };
+}
+
+function setStatus(elementId, reached) {
+  const element = $(elementId);
+
+  element.textContent = reached
+    ? "Diversité minimale atteinte"
+    : "Diversité minimale non atteinte";
+
+  element.className = reached
+    ? "status good"
+    : "status low";
+}
+
+function validateInputs() {
+  const motherAge = Number($("motherAge").value);
+  const childAge = Number($("childAge").value);
+
+  if (!Number.isInteger(motherAge) || motherAge < 15 || motherAge > 49) {
+    return "L'âge de la mère doit être compris entre 15 et 49 ans.";
+  }
+
+  if (!Number.isInteger(childAge) || childAge < 6 || childAge > 23) {
+    return "L'âge de l'enfant doit être compris entre 6 et 23 mois.";
+  }
+
+  return "";
+}
+
+function calculate() {
+  $("errorBox").hidden = true;
+  $("results").hidden = true;
+  $("exportButton").disabled = true;
+  lastReport = null;
+
+  const error = validateInputs();
+
+  if (error) {
+    $("errorBox").textContent = error;
+    $("errorBox").hidden = false;
+    return;
+  }
+
+  const mother = getScore("motherGroups");
+  const child = getScore("childGroups");
+
+  const motherReached = mother.score >= 5;
+  const childReached = child.score >= 5;
+
+  $("motherScore").textContent = mother.score + "/10";
+  $("childScore").textContent = child.score + "/8";
+
+  $("motherPercentage").textContent =
+    "Groupes alimentaires consommés : " +
+    ((mother.score / 10) * 100).toFixed(1).replace(".", ",") + " %";
+
+  $("childPercentage").textContent =
+    "Groupes alimentaires consommés : " +
+    ((child.score / 8) * 100).toFixed(1).replace(".", ",") + " %";
+
+  setStatus("motherStatus", motherReached);
+  setStatus("childStatus", childReached);
+
+  let joint = "";
+
+  if (motherReached && childReached) {
+    joint = "Les deux membres du couple atteignent leur seuil minimal de diversité alimentaire.";
+  } else if (motherReached && !childReached) {
+    joint = "La mère atteint le seuil minimal, mais l'enfant ne l'atteint pas.";
+  } else if (!motherReached && childReached) {
+    joint = "L'enfant atteint le seuil minimal, mais la mère ne l'atteint pas.";
+  } else {
+    joint = "Ni la mère ni l'enfant n'atteignent leur seuil minimal de diversité alimentaire.";
+  }
+
+  $("jointStatus").textContent = joint;
+
+  $("interpretation").textContent =
+    "Mère : " + mother.score + " groupes sur 10 (seuil : 5). " +
+    "Enfant : " + child.score + " groupes sur 8 (seuil : 5).";
+
+  const motherLabels = Array.from(
+    $("motherGroups").querySelectorAll("input")
+  ).map(input => input.closest("label").querySelector("strong").textContent);
+
+  const childLabels = Array.from(
+    $("childGroups").querySelectorAll("input")
+  ).map(input => input.closest("label").querySelector("strong").textContent);
+
+  lastReport = {
+    code: $("coupleCode").value.trim(),
+    motherAge: Number($("motherAge").value),
+    childAge: Number($("childAge").value),
+    mother,
+    child,
+    motherReached,
+    childReached,
+    joint,
+    motherLabels,
+    childLabels
+  };
+
+  $("results").hidden = false;
+  $("exportButton").disabled = false;
+}
+
+function exportCSV() {
+  if (!lastReport) return;
+
+  const r = lastReport;
+
+  const rows = [
+    ["Variable", "Résultat"],
+    ["Code du couple", r.code],
+    ["Âge de la mère (années)", r.motherAge],
+    ["Âge de l'enfant (mois)", r.childAge],
+    ["Score DAM-M", r.mother.score + "/10"],
+    ["Seuil DAM-M atteint", r.motherReached ? "Oui" : "Non"],
+    ["Score DAM-E", r.child.score + "/8"],
+    ["Seuil DAM-E atteint", r.childReached ? "Oui" : "Non"],
+    ["Classification du couple", r.joint],
+    [],
+    ["Groupes alimentaires de la mère", "Consommé (1) / Non consommé (0)"],
+    ...r.motherLabels.map((label, index) => [
+      label,
+      r.mother.selected[index]
+    ]),
+    [],
+    ["Groupes alimentaires de l'enfant", "Consommé (1) / Non consommé (0)"],
+    ...r.childLabels.map((label, index) => [
+      label,
+      r.child.selected[index]
+    ])
+  ];
+
+  const csv = rows.map(row =>
+    row.map(value => {
+      const text = String(value ?? "");
+      return '"' + text.replace(/"/g, '""') + '"';
+    }).join(";")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  const code = r.code.replace(/[^a-zA-Z0-9_-]/g, "_") || "sans_code";
+
+  link.href = url;
+  link.download = "ARSNH_diversite_alimentaire_" + code + ".csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+function resetForm() {
+  $("coupleCode").value = "";
+  $("motherAge").value = "";
+  $("childAge").value = "";
+
+  document.querySelectorAll('input[type="checkbox"]').forEach(input => {
+    input.checked = false;
+  });
+
+  $("results").hidden = true;
+  $("errorBox").hidden = true;
+  $("exportButton").disabled = true;
+
+  lastReport = null;
+}
+
+$("calculateButton").addEventListener("click", calculate);
+$("exportButton").addEventListener("click", exportCSV);
+$("resetButton").addEventListener("click", resetForm);
+</script>
+
+</body>
+</html>
