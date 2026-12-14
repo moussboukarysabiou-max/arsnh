@@ -696,8 +696,12 @@ function calculate() {
   $("exportButton").disabled = false;
 }
 
+
 function exportCSV() {
-  if (!lastReport) return;
+  if (!lastReport) {
+    alert("Veuillez d'abord calculer les scores.");
+    return;
+  }
 
   const r = lastReport;
 
@@ -738,18 +742,20 @@ function exportCSV() {
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
-
   const code = r.code.replace(/[^a-zA-Z0-9_-]/g, "_") || "sans_code";
 
   link.href = url;
   link.download = "ARSNH_diversite_alimentaire_" + code + ".csv";
+  link.style.display = "none";
 
   document.body.appendChild(link);
   link.click();
   link.remove();
 
-  URL.revokeObjectURL(url);
+  // Laisser au navigateur le temps de démarrer le téléchargement.
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
+
 
 function resetForm() {
   $("coupleCode").value = "";
