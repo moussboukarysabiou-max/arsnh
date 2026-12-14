@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laboratoire ARSNH : outils pratiques de gestion, nettoyage et analyse des données nutritionnelles.">
+<meta name="theme-color" content="#173b32">
+<title>Laboratoire des données | ARSNH</title>
+
+<style>
+:root {
+  --green:#173b32;
+  --green2:#28634d;
+  --light:#edf5ef;
+  --bg:#f5f8f6;
+  --text:#26352d;
+  --muted:#68766e;
+  --border:#dce6df;
+  --gold:#d8a94e;
+  --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:22px 5%;
+}
+.header-inner, main {
+  max-width:1150px;
+  margin:auto;
+}
+.brand {
+  color:#e5d29c;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-decoration:none;
+}
+header h1 {
+  margin:12px 0 5px;
+  font-size:29px;
+}
+header p {
+  color:#e1eee6;
+  margin:0;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  margin-top:17px;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover { color:#e5d29c; }
+main { padding:28px 16px 55px; }
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:21px;
+  margin-bottom:20px;
+}
+h2 {
+  color:var(--green);
+  font-size:20px;
+  margin:0 0 14px;
+}
+h3 {
+  color:var(--green);
+  font-size:16px;
+}
+p { margin-top:7px; }
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+.upload-zone {
+  border:2px dashed #b8cbbd;
+  background:#f8fbf9;
+  padding:25px;
+  border-radius:10px;
+  text-align:center;
+}
+input[type="file"] {
+  display:block;
+  width:100%;
+  max-width:420px;
+  margin:15px auto;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+}
+button {
+  border:0;
+  padding:11px 17px;
+  background:var(--green);
+  color:white;
+  border-radius:7px;
+  cursor:pointer;
+  font-weight:bold;
+  font-size:14px;
+}
+button:hover { background:var(--green2); }
+button.secondary {
+  background:#e8f0ea;
+  color:var(--green);
+}
+button.gold {
+  background:var(--gold);
+  color:#26352d;
+}
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+.notice {
+  padding:13px;
+  border-left:4px solid var(--gold);
+  background:#fffaf0;
+  color:#66522a;
+  font-size:13px;
+  border-radius:4px;
+}
+.status {
+  color:var(--muted);
+  font-size:14px;
+  margin-top:14px;
+}
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-bottom:20px;
+}
+.metric {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+}
+.metric strong {
+  display:block;
+  font-size:27px;
+  color:var(--green);
+}
+.metric span {
+  color:var(--muted);
+  font-size:12px;
+}
+.table-wrap {
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:550px;
+  font-size:13px;
+}
+th,td {
+  padding:10px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+}
+th {
+  background:#eaf2ec;
+  color:var(--green);
+}
+tr:last-child td { border-bottom:0; }
+tbody tr:hover { background:#f7faf8; }
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:22px;
+  background:#f8faf9;
+  border-radius:8px;
+}
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+footer {
+  text-align:center;
+  padding:24px;
+  background:#102b24;
+  color:#dce9e0;
+  font-size:13px;
+}
+[hidden] { display:none !important; }
+
+@media(max-width:750px) {
+  .metrics { grid-template-columns:repeat(2,1fr); }
+  header h1 { font-size:24px; }
+}
+@media(max-width:450px) {
+  .metrics { grid-template-columns:1fr 1fr; }
+  .panel { padding:15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">ARSNH · NUTRITION HUMAINE & RECHERCHE</a>
+    <h1>Laboratoire des données nutritionnelles</h1>
+    <p>Apprendre à collecter, organiser, nettoyer et analyser les données en nutrition humaine.</p>
+
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="formations.html">Formations</a>
+      <a href="skills.html">Compétences</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h2>Bienvenue dans le laboratoire</h2>
+    <p>
+      Cet espace permet de s'exercer à la gestion et à l'analyse
+      des données issues des enquêtes nutritionnelles et de santé publique.
+    </p>
+    <div class="notice">
+      <strong>Confidentialité :</strong> les traitements de cette version
+      sont effectués localement dans votre navigateur. N'importez pas de
+      données nominatives ou contenant des informations personnelles sensibles.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>1. Importer une base de données</h2>
+    <p class="muted">
+      Formats acceptés : CSV et fichiers texte délimités.
+      La première ligne doit contenir les noms des variables.
+    </p>
+
+    <div class="upload-zone">
+      <strong>Choisir un fichier de données</strong>
+      <input id="fileInput" type="file" accept=".csv,.txt">
+      <div class="actions" style="justify-content:center">
+        <button id="sampleBtn" class="gold" type="button">
+          Charger un exemple pédagogique
+        </button>
+        <button id="clearBtn" class="secondary" type="button">
+          Effacer les données
+        </button>
+      </div>
+    </div>
+
+    <p id="status" class="status" aria-live="polite">
+      En attente d'un fichier ou du chargement de l'exemple.
+    </p>
+  </section>
+
+  <section id="analysisArea" hidden>
+
+    <div class="metrics">
+      <div class="metric">
+        <strong id="rowCount">0</strong>
+        <span>Observations</span>
+      </div>
+      <div class="metric">
+        <strong id="columnCount">0</strong>
+        <span>Variables</span>
+      </div>
+      <div class="metric">
+        <strong id="missingCount">0</strong>
+        <span>Valeurs manquantes</span>
+      </div>
+      <div class="metric">
+        <strong id="duplicateCount">0</strong>
+        <span>Lignes en doublon</span>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>2. Aperçu de la base de données</h2>
+      <p class="muted">
+        Voici les dix premières observations de votre fichier.
+      </p>
+      <div id="preview" class="table-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Qualité des données</h2>
+      <h3>Valeurs manquantes par variable</h3>
+      <div id="missingTable"></div>
+
+      <h3 style="margin-top:25px">Doublons détectés</h3>
+      <p id="duplicateInfo" class="muted"></p>
+    </section>
+
+    <section class="panel">
+      <h2>4. Statistiques descriptives</h2>
+      <p class="muted">
+        Les statistiques sont calculées automatiquement pour les variables
+        numériques détectées dans le fichier.
+      </p>
+      <div id="numericTable"></div>
+    </section>
+
+    <section class="panel">
+      <h2>5. Distribution des variables qualitatives</h2>
+      <p class="muted">
+        Fréquences des modalités les plus représentées dans chaque variable.
+      </p>
+      <div id="categoricalTable"></div>
+    </section>
+
+    <section class="panel">
+      <h2>6. Rapport de contrôle</h2>
+      <p>
+        Téléchargez un résumé des indicateurs de qualité et des statistiques
+        descriptives calculées.
+      </p>
+      <button id="exportBtn" type="button">
+        Télécharger le rapport CSV
+      </button>
+    </section>
+
+  </section>
+
+  <section class="panel">
+    <h2>Objectifs pédagogiques</h2>
+    <p>Ce laboratoire permet de s'exercer à :</p>
+    <ul>
+      <li>Comprendre la structure d'une base de données.</li>
+      <li>Identifier les variables quantitatives et qualitatives.</li>
+      <li>Repérer les données manquantes et les doublons.</li>
+      <li>Calculer et interpréter des statistiques descriptives.</li>
+      <li>Présenter les résultats d'une enquête nutritionnelle.</li>
+    </ul>
+    <div class="notice">
+      Les résultats sont des sorties descriptives automatisées.
+      Ils doivent être vérifiés et interprétés avant toute utilisation
+      dans un rapport scientifique.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ARSNH — Académie de Recherche en Nutrition Humaine<br>
+  Laboratoire pédagogique de gestion et d'analyse des données nutritionnelles.
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let headers = [];
+let records = [];
+let reportRows = [];
+let currentFileName = "donnees_arsnh";
+
+function isMissing(value) {
+  const v = String(value ?? "").trim().toLowerCase();
+  return ["", "na", "n/a", "null", "nan", "-", "non renseigne", "non renseigné"].includes(v);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[c]);
+}
+
+function parseCSV(text, delimiter) {
+  const output = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (char === delimiter && !quoted) {
+      row.push(field);
+      field = "";
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+
+      row.push(field);
+
+      if (row.some(value => value.trim() !== "")) {
+        output.push(row);
+      }
+
+      row = [];
+      field = "";
+    } else {
+      field += char;
+    }
+  }
+
+  row.push(field);
+
+  if (row.some(value => value.trim() !== "")) {
+    output.push(row);
+  }
+
+  return output;
+}
+
+function detectDelimiter(text) {
+  const candidates = [";", "\t", ","];
+  let best = ";";
+  let highest = 0;
+
+  candidates.forEach(delimiter => {
+    const parsed = parseCSV(text.slice(0, 12000), delimiter);
+    if (!parsed.length) return;
+
+    const average = parsed
+      .slice(0, 10)
+      .reduce((sum, row) => sum + row.length, 0) /
+      Math.min(parsed.length, 10);
+
+    if (average > highest) {
+      highest = average;
+      best = delimiter;
+    }
+  });
+
+  return best;
+}
+
+function parseNumber(value) {
+  if (isMissing(value)) return null;
+
+  let text = String(value).trim().replace(/\s/g, "");
+
+  if (text.includes(",") && !text.includes(".")) {
+    text = text.replace(",", ".");
+  }
+
+  if (!/^[-+]?\d+(\.\d+)?$/.test(text)) {
+    return null;
+  }
+
+  const number = Number(text);
+  return Number.isFinite(number) ? number : null;
+}
+
+function median(values) {
+  const sorted = [...values].sort((a,b) => a-b);
+  const middle = Math.floor(sorted.length / 2);
+
+  return sorted.length % 2
+    ? sorted[middle]
+    : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function mean(values) {
+  return values.reduce((a,b) => a+b, 0) / values.length;
+}
+
+function standardDeviation(values, average) {
+  if (values.length < 2) return 0;
+
+  const sum = values.reduce(
+    (total, value) => total + Math.pow(value - average, 2),
+    0
+  );
+
+  return Math.sqrt(sum / (values.length - 1));
+}
+
+function renderTable(columns, data) {
+  if (!data.length) {
+    return '<div class="empty">Aucune donnée disponible.</div>';
+  }
+
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>${columns.map(c => `<th>${escapeHTML(c)}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          ${data.map(row => `
+            <tr>
+              ${row.map(value => `<td>${escapeHTML(value)}</td>`).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function importText(text, fileName) {
+  try {
+    const delimiter = detectDelimiter(text.replace(/^\uFEFF/, ""));
+    const parsed = parseCSV(text.replace(/^\uFEFF/, ""), delimiter);
+
+    if (parsed.length < 2) {
+      throw new Error("Le fichier doit contenir une ligne d'en-tête et des données.");
+    }
+
+    headers = parsed[0].map((name, index) =>
+      String(name || "").trim() || "Variable_" + (index + 1)
+    );
+
+    const seenHeaders = {};
+
+    headers = headers.map(name => {
+      seenHeaders[name] = (seenHeaders[name] || 0) + 1;
+      return seenHeaders[name] > 1
+        ? name + "_" + seenHeaders[name]
+        : name;
+    });
+
+    records = parsed.slice(1).map(row =>
+      headers.map((_, index) => String(row[index] ?? "").trim())
+    ).filter(row => row.some(value => !isMissing(value)));
+
+    if (!records.length) {
+      throw new Error("Aucune observation exploitable n'a été trouvée.");
+    }
+
+    currentFileName = String(fileName || "donnees_arsnh")
+      .replace(/\.[^.]+$/, "")
+      .replace(/[^a-zA-Z0-9_-]/g, "_");
+
+    renderAnalysis();
+
+    $("status").textContent =
+      "Importation réussie : " + records.length +
+      " observations et " + headers.length + " variables.";
+
+  } catch (error) {
+    $("status").textContent = "Erreur : " + error.message;
+    $("analysisArea").hidden = true;
+  }
+}
+
+function loadSample() {
+  const sample = [
+    ["ID","age_mere_ans","age_enfant_mois","sexe_enfant","score_DAM_sur_10","score_DAE_sur_8","HFIAS_score"],
+    ["001","24","8","F","6","5","4"],
+    ["002","31","14","M","5","4","9"],
+    ["003","27","11","F","7","6","2"],
+    ["004","22","7","M","4","3","12"],
+    ["005","35","19","F","8","6","1"],
+    ["006","29","16","M","6","5","6"],
+    ["007","26","10","F","","4","8"],
+    ["008","33","21","M","7","6","3"],
+    ["009","30","13","F","5","5","7"],
+    ["010","28","18","M","6","4","5"],
+    ["011","25","9","F","7","6","2"],
+    ["012","32","22","M","8","7","1"]
+  ];
+
+  importText(
+    sample.map(row => row.join(";")).join("\n"),
+    "exemple_pedagogique_arsnh"
+  );
+
+  $("status").textContent =
+    "Exemple pédagogique chargé. Ces données sont entièrement fictives.";
+}
+
+function renderAnalysis() {
+  $("analysisArea").hidden = false;
+
+  const totalCells = records.length * headers.length;
+  let totalMissing = 0;
+
+  headers.forEach((header, index) => {
+    totalMissing += records.filter(row => isMissing(row[index])).length;
+  });
+
+  const seen = new Set();
+  let duplicates = 0;
+
+  records.forEach(row => {
+    const key = JSON.stringify(row);
+
+    if (seen.has(key)) {
+      duplicates++;
+    } else {
+      seen.add(key);
+    }
+  });
+
+  $("rowCount").textContent = records.length;
+  $("columnCount").textContent = headers.length;
+  $("missingCount").textContent = totalMissing;
+  $("duplicateCount").textContent = duplicates;
+
+  /* APERÇU */
+
+  const previewData = records.slice(0, 10).map(row =>
+    headers.map((_, index) =>
+      isMissing(row[index]) ? "—" : row[index]
+    )
+  );
+
+  $("preview").innerHTML = renderTable(headers, previewData);
+
+  /* VALEURS MANQUANTES */
+
+  const missingRows = headers.map((header, index) => {
+    const count = records.filter(row => isMissing(row[index])).length;
+    const percentage = (count / records.length) * 100;
+
+    return [
+      header,
+      count,
+      percentage.toFixed(1) + " %"
+    ];
+  });
+
+  $("missingTable").innerHTML = renderTable(
+    ["Variable", "Valeurs manquantes", "Pourcentage"],
+    missingRows
+  );
+
+  $("duplicateInfo").textContent =
+    duplicates + " ligne(s) en doublon exact détectée(s). " +
+    "Cette vérification compare l'ensemble des valeurs de chaque ligne. " +
+    "Elle ne supprime aucune donnée.";
+
+  /* STATISTIQUES NUMÉRIQUES */
+
+  const numericRows = [];
+
+  headers.forEach((header, index) => {
+    const excluded = /(^id$|_id$|identifiant|code$|téléphone|telephone)/i.test(header);
+    if (excluded) return;
+
+    const nonMissing = records
+      .map(row => row[index])
+      .filter(value => !isMissing(value));
+
+    const values = nonMissing
+      .map(parseNumber)
+      .filter(value => value !== null);
+
+    if (!values.length || values.length !== nonMissing.length) return;
+
+    const average = mean(values);
+
+    numericRows.push([
+      header,
+      values.length,
+      average.toFixed(2),
+      median(values).toFixed(2),
+      Math.min(...values),
+      Math.max(...values),
+      standardDeviation(values, average).toFixed(2)
+    ]);
+  });
+
+  $("numericTable").innerHTML = renderTable(
+    ["Variable", "N", "Moyenne", "Médiane", "Minimum", "Maximum", "Écart-type"],
+    numericRows
+  );
+
+  /* DISTRIBUTIONS QUALITATIVES */
+
+  const categoricalRows = [];
+
+  headers.forEach((header, index) => {
+    const values = records
+      .map(row => row[index])
+      .filter(value => !isMissing(value));
+
+    const numericValues = values.map(parseNumber);
+
+    const isNumeric =
+      numericValues.length > 0 &&
+      numericValues.every(value => value !== null);
+
+    if (isNumeric) return;
+
+    const frequencies = {};
+
+    values.forEach(value => {
+      frequencies[value] = (frequencies[value] || 0) + 1;
+    });
+
+    Object.entries(frequencies)
+      .sort((a,b) => b[1] - a[1])
+      .slice(0, 6)
+      .forEach(([modality, count]) => {
+        categoricalRows.push([
+          header,
+          modality,
+          count,
+          ((count / values.length) * 100).toFixed(1) + " %"
+        ]);
+      });
+  });
+
+  $("categoricalTable").innerHTML = renderTable(
+    ["Variable", "Modalité", "Effectif", "Pourcentage"],
+    categoricalRows
+  );
+
+  /* RAPPORT EXPORTABLE */
+
+  reportRows = [
+    ["Indicateur", "Résultat"],
+    ["Nom du fichier", currentFileName],
+    ["Nombre d'observations", records.length],
+    ["Nombre de variables", headers.length],
+    ["Nombre de cellules", totalCells],
+    ["Valeurs manquantes", totalMissing],
+    ["Lignes en doublon exact", duplicates],
+    [],
+    ["Statistiques descriptives"],
+    ["Variable","N","Moyenne","Médiane","Minimum","Maximum","Écart-type"],
+    ...numericRows
+  ];
+}
+
+function exportReport() {
+  if (!reportRows.length) return;
+
+  const csv = reportRows.map(row =>
+    row.map(value => {
+      const text = String(value ?? "");
+      return '"' + text.replace(/"/g, '""') + '"';
+    }).join(";")
+  ).join("\r\n");
+
+  const blob = new Blob(["\uFEFF" + csv], {
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "rapport_arsnh_" + currentFileName + ".csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+$("fileInput").addEventListener("change", async event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    importText(text, file.name);
+  } catch (error) {
+    $("status").textContent =
+      "Impossible de lire ce fichier : " + error.message;
+  }
+});
+
+$("sampleBtn").addEventListener("click", loadSample);
+
+$("clearBtn").addEventListener("click", () => {
+  headers = [];
+  records = [];
+  reportRows = [];
+
+  $("fileInput").value = "";
+  $("analysisArea").hidden = true;
+
+  $("status").textContent = "Les données ont été effacées.";
+});
+
+$("exportBtn").addEventListener("click", exportReport);
+</script>
+
+</body>
+</html>
