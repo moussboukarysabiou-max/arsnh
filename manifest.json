@@ -10,6 +10,20 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#146c43",
-  "categories": ["education", "health", "science"]
+  "theme_color": "#173b32",
+  "categories": ["education", "health", "science"],
+  "icons": [
+    {
+      "src": "/arsnh/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/arsnh/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
