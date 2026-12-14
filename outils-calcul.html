@@ -1,0 +1,672 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Outils de calcul scientifique ARSNH : taille d'échantillon, prévalence, intervalle de confiance et IMC adulte.">
+<meta name="theme-color" content="#173b32">
+<title>Outils de calcul scientifique | ARSNH</title>
+
+<style>
+:root {
+  --green:#173b32;
+  --green2:#28634d;
+  --light:#edf5ef;
+  --bg:#f5f8f6;
+  --text:#26352d;
+  --muted:#68766e;
+  --border:#dce6df;
+  --gold:#d8a94e;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+
+header {
+  background:var(--green);
+  color:white;
+  padding:23px 5%;
+}
+
+.header-inner, main {
+  max-width:1100px;
+  margin:auto;
+}
+
+.brand {
+  color:#e5d29c;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+header h1 {
+  font-size:29px;
+  margin:12px 0 5px;
+}
+
+header p {
+  margin:0;
+  color:#e1eee6;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:17px;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+
+nav a:hover { color:#e5d29c; }
+
+main { padding:28px 16px 55px; }
+
+.intro, .calculator {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+  margin-bottom:20px;
+}
+
+h2 {
+  color:var(--green);
+  font-size:21px;
+  margin:0 0 12px;
+}
+
+h3 {
+  color:var(--green);
+  font-size:16px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.tag {
+  display:inline-block;
+  background:var(--light);
+  color:var(--green);
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:18px;
+}
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.field input, .field select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd8cf;
+  border-radius:7px;
+  background:white;
+  font-size:15px;
+  color:var(--text);
+}
+
+.field input:focus, .field select:focus {
+  outline:2px solid #a5cbb2;
+  border-color:var(--green2);
+}
+
+button {
+  border:0;
+  padding:12px 19px;
+  border-radius:7px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:17px;
+}
+
+button:hover { background:var(--green2); }
+
+.result {
+  background:#f1f7f2;
+  border:1px solid #cbded0;
+  border-radius:9px;
+  padding:18px;
+  margin-top:20px;
+}
+
+.result h3 {
+  margin-top:0;
+}
+
+.result strong {
+  color:var(--green);
+}
+
+.result-main {
+  font-size:28px;
+  font-weight:bold;
+  color:var(--green);
+  margin:5px 0;
+}
+
+.formula {
+  background:#f8faf8;
+  border-left:3px solid var(--gold);
+  padding:12px 15px;
+  margin-top:15px;
+  font-size:13px;
+  color:#59675e;
+  overflow-wrap:anywhere;
+}
+
+.warning {
+  background:#fff8e9;
+  border-left:4px solid var(--gold);
+  padding:13px;
+  margin-top:15px;
+  border-radius:5px;
+  font-size:13px;
+}
+
+.error {
+  color:#a12a2a;
+  background:#fff0f0;
+  border:1px solid #edcaca;
+  border-radius:7px;
+  padding:12px;
+  margin-top:15px;
+  font-size:13px;
+}
+
+.small {
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background:#102b24;
+  color:#dce9e0;
+  font-size:13px;
+}
+
+[hidden] { display:none !important; }
+
+@media(max-width:650px) {
+  header h1 { font-size:24px; }
+  .fields { grid-template-columns:1fr; }
+  .intro, .calculator { padding:17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      ARSNH · NUTRITION HUMAINE & RECHERCHE
+    </a>
+
+    <h1>Boîte à outils de calcul scientifique</h1>
+    <p>Des calculateurs pratiques pour les étudiants, chercheurs et professionnels de la nutrition humaine.</p>
+
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="formations.html">Formations</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <span class="tag">OUTILS MÉTHODOLOGIQUES</span>
+    <h2>Calculer, analyser et interpréter</h2>
+
+    <p class="description">
+      Cette boîte à outils met à disposition des calculateurs
+      destinés aux travaux de recherche en nutrition humaine,
+      épidémiologie et santé publique.
+    </p>
+
+    <div class="warning">
+      Les résultats sont fournis à titre pédagogique et méthodologique.
+      Ils doivent être confrontés au protocole d'étude, aux hypothèses
+      statistiques et aux recommandations scientifiques applicables.
+    </div>
+  </section>
+
+  <!-- CALCULATEUR 1 : COCHRAN -->
+
+  <section class="calculator">
+    <span class="tag">OUTIL 01</span>
+    <h2>Taille de l'échantillon — Formule de Cochran</h2>
+
+    <p class="description">
+      Estimez le nombre de sujets à inclure dans une enquête
+      transversale à partir de la proportion attendue, de la précision
+      et du niveau de confiance.
+    </p>
+
+    <div class="formula">
+      n₀ = Z² × p × (1 − p) / d²
+      <br>
+      Correction pour population finie :
+      n = n₀ / [1 + (n₀ − 1) / N]
+      <br>
+      Ajustement pour non-réponse :
+      n final = n / (1 − taux de non-réponse)
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="proportion">Proportion attendue p (%)</label>
+        <input id="proportion" type="number" min="0" max="100"
+          step="0.1" value="50">
+        <div class="small">50 % par défaut en l'absence d'estimation préalable.</div>
+      </div>
+
+      <div class="field">
+        <label for="precision">Précision souhaitée d (%)</label>
+        <input id="precision" type="number" min="0.1" max="50"
+          step="0.1" value="5">
+        <div class="small">Exemple : 5 correspond à une précision de ±5 points.</div>
+      </div>
+
+      <div class="field">
+        <label for="confidence">Niveau de confiance</label>
+        <select id="confidence">
+          <option value="1.645">90 %</option>
+          <option value="1.96" selected>95 %</option>
+          <option value="2.576">99 %</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="population">Population totale N (facultatif)</label>
+        <input id="population" type="number" min="1" step="1"
+          placeholder="Ex. : 19624">
+        <div class="small">Laisser vide si la population est très grande ou inconnue.</div>
+      </div>
+
+      <div class="field">
+        <label for="nonresponse">Taux de non-réponse (%)</label>
+        <input id="nonresponse" type="number" min="0" max="99"
+          step="1" value="10">
+      </div>
+    </div>
+
+    <button id="sampleButton" type="button">
+      Calculer la taille de l'échantillon
+    </button>
+
+    <div id="sampleError" class="error" hidden></div>
+
+    <div id="sampleResult" class="result" hidden aria-live="polite">
+      <h3>Résultat du calcul</h3>
+      <div id="sampleMain" class="result-main"></div>
+      <p id="sampleDetails"></p>
+      <div id="sampleWarning" class="warning" hidden></div>
+    </div>
+  </section>
+
+  <!-- CALCULATEUR 2 : PREVALENCE -->
+
+  <section class="calculator">
+    <span class="tag">OUTIL 02</span>
+    <h2>Prévalence et intervalle de confiance à 95 %</h2>
+
+    <p class="description">
+      Calculez la prévalence d'un événement observé dans une population
+      étudiée et obtenez son intervalle de confiance à 95 %.
+    </p>
+
+    <div class="formula">
+      Prévalence (%) = (Nombre de cas / Effectif étudié) × 100
+      <br>
+      Intervalle de confiance : méthode de Wilson à 95 %.
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="cases">Nombre de cas observés</label>
+        <input id="cases" type="number" min="0" step="1"
+          placeholder="Ex. : 45">
+      </div>
+
+      <div class="field">
+        <label for="total">Effectif total étudié</label>
+        <input id="total" type="number" min="1" step="1"
+          placeholder="Ex. : 300">
+      </div>
+    </div>
+
+    <button id="prevalenceButton" type="button">
+      Calculer la prévalence
+    </button>
+
+    <div id="prevalenceError" class="error" hidden></div>
+
+    <div id="prevalenceResult" class="result" hidden aria-live="polite">
+      <h3>Résultat du calcul</h3>
+      <div id="prevalenceMain" class="result-main"></div>
+      <p id="prevalenceDetails"></p>
+      <div class="formula">
+        Méthode : intervalle de confiance de Wilson à 95 %.
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATEUR 3 : IMC -->
+
+  <section class="calculator">
+    <span class="tag">OUTIL 03</span>
+    <h2>Indice de masse corporelle (IMC) — Adulte</h2>
+
+    <p class="description">
+      Calculez l'IMC à partir du poids et de la taille chez un adulte.
+      Le résultat est comparé aux seuils de classification usuels de l'OMS.
+    </p>
+
+    <div class="formula">
+      IMC = Poids (kg) / Taille² (m²)
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="weight">Poids (kg)</label>
+        <input id="weight" type="number" min="1" max="500"
+          step="0.1" placeholder="Ex. : 65">
+      </div>
+
+      <div class="field">
+        <label for="height">Taille (cm)</label>
+        <input id="height" type="number" min="50" max="250"
+          step="0.1" placeholder="Ex. : 170">
+      </div>
+    </div>
+
+    <button id="bmiButton" type="button">
+      Calculer l'IMC
+    </button>
+
+    <div id="bmiError" class="error" hidden></div>
+
+    <div id="bmiResult" class="result" hidden aria-live="polite">
+      <h3>Résultat du calcul</h3>
+      <div id="bmiMain" class="result-main"></div>
+      <p id="bmiClassification"></p>
+      <p id="bmiDetails"></p>
+    </div>
+
+    <div class="warning">
+      La classification standard de l'IMC concerne les adultes de 18 ans
+      et plus. Elle ne doit pas être utilisée pour classer les enfants,
+      les adolescents ou les femmes enceintes. L'IMC est un indicateur
+      de dépistage et ne constitue pas, à lui seul, un diagnostic clinique.
+    </div>
+  </section>
+
+  <section class="intro">
+    <h2>Une boîte à outils évolutive</h2>
+    <p class="description">
+      De nouveaux outils seront progressivement intégrés :
+      indicateurs anthropométriques de l'enfant, scores de diversité
+      alimentaire, indicateurs de sécurité alimentaire et calculs
+      épidémiologiques complémentaires.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  ARSNH — Académie de Recherche en Nutrition Humaine<br>
+  Outils pédagogiques de calcul scientifique.
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const formatNumber = (value, digits = 2) =>
+  Number(value).toLocaleString("fr-FR", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  });
+
+function showError(id, message) {
+  $(id).textContent = message;
+  $(id).hidden = false;
+}
+
+function clearError(id) {
+  $(id).textContent = "";
+  $(id).hidden = true;
+}
+
+/* OUTIL 01 : TAILLE D'ÉCHANTILLON */
+
+$("sampleButton").addEventListener("click", () => {
+  clearError("sampleError");
+  $("sampleResult").hidden = true;
+  $("sampleWarning").hidden = true;
+
+  const pPercent = Number($("proportion").value);
+  const dPercent = Number($("precision").value);
+  const z = Number($("confidence").value);
+  const populationText = $("population").value.trim();
+  const nonresponse = Number($("nonresponse").value);
+
+  if (!Number.isFinite(pPercent) || pPercent <= 0 || pPercent >= 100) {
+    showError("sampleError", "La proportion attendue doit être strictement supérieure à 0 % et inférieure à 100 %.");
+    return;
+  }
+
+  if (!Number.isFinite(dPercent) || dPercent <= 0 || dPercent >= 100) {
+    showError("sampleError", "La précision doit être strictement supérieure à 0 % et inférieure à 100 %.");
+    return;
+  }
+
+  if (!Number.isFinite(nonresponse) || nonresponse < 0 || nonresponse >= 100) {
+    showError("sampleError", "Le taux de non-réponse doit être compris entre 0 % inclus et 100 % exclu.");
+    return;
+  }
+
+  let population = null;
+
+  if (populationText !== "") {
+    population = Number(populationText);
+
+    if (!Number.isSafeInteger(population) || population <= 0) {
+      showError("sampleError", "La population totale doit être un entier strictement positif.");
+      return;
+    }
+  }
+
+  const p = pPercent / 100;
+  const d = dPercent / 100;
+
+  const n0 = (z * z * p * (1 - p)) / (d * d);
+
+  let nCorrected = n0;
+  let correctionText = "Aucune correction pour population finie appliquée.";
+
+  if (population !== null) {
+    nCorrected = n0 / (1 + ((n0 - 1) / population));
+    correctionText =
+      "Après correction pour population finie : " +
+      formatNumber(nCorrected) + " sujets.";
+  }
+
+  const nFinal = nCorrected / (1 - nonresponse / 100);
+  const n0Rounded = Math.ceil(n0);
+  const correctedRounded = Math.ceil(nCorrected);
+  const finalRounded = Math.ceil(nFinal);
+
+  $("sampleMain").textContent =
+    finalRounded.toLocaleString("fr-FR") + " sujets à recruter";
+
+  $("sampleDetails").textContent =
+    "Taille initiale de Cochran : " + formatNumber(n0) +
+    " (arrondie à " + n0Rounded + "). " +
+    correctionText + " " +
+    "Taille après prise en compte des non-réponses : " +
+    formatNumber(nFinal) + " (arrondie à " + finalRounded + ").";
+
+  if (population !== null && finalRounded > population) {
+    $("sampleWarning").textContent =
+      "Attention : le nombre de sujets à recruter dépasse la population totale indiquée. Un recensement ou une révision des hypothèses peut être nécessaire.";
+    $("sampleWarning").hidden = false;
+  }
+
+  if (population !== null && correctedRounded > population) {
+    $("sampleWarning").textContent =
+      "La taille calculée avant correction dépasse la population indiquée. Vérifiez les paramètres de l'étude et la pertinence de la correction pour population finie.";
+    $("sampleWarning").hidden = false;
+  }
+
+  $("sampleResult").hidden = false;
+});
+
+/* OUTIL 02 : PRÉVALENCE ET IC WILSON À 95 % */
+
+$("prevalenceButton").addEventListener("click", () => {
+  clearError("prevalenceError");
+  $("prevalenceResult").hidden = true;
+
+  const cases = Number($("cases").value);
+  const total = Number($("total").value);
+
+  if (!Number.isSafeInteger(cases) || cases < 0) {
+    showError("prevalenceError", "Le nombre de cas doit être un entier positif ou nul.");
+    return;
+  }
+
+  if (!Number.isSafeInteger(total) || total <= 0) {
+    showError("prevalenceError", "L'effectif total doit être un entier strictement positif.");
+    return;
+  }
+
+  if (cases > total) {
+    showError("prevalenceError", "Le nombre de cas ne peut pas dépasser l'effectif total.");
+    return;
+  }
+
+  const z = 1.96;
+  const p = cases / total;
+  const z2 = z * z;
+
+  const denominator = 1 + z2 / total;
+  const center = (p + z2 / (2 * total)) / denominator;
+
+  const margin = (
+    z * Math.sqrt(
+      (p * (1 - p) / total) +
+      (z2 / (4 * total * total))
+    )
+  ) / denominator;
+
+  const lower = Math.max(0, center - margin);
+  const upper = Math.min(1, center + margin);
+
+  $("prevalenceMain").textContent =
+    formatNumber(p * 100) + " %";
+
+  $("prevalenceDetails").textContent =
+    cases + " cas sur " + total +
+    " sujets. Intervalle de confiance à 95 % : [" +
+    formatNumber(lower * 100) + % ; " +
+    formatNumber(upper * 100) + " %].";
+
+  $("prevalenceResult").hidden = false;
+});
+
+/* OUTIL 03 : IMC ADULTE */
+
+$("bmiButton").addEventListener("click", () => {
+  clearError("bmiError");
+  $("bmiResult").hidden = true;
+
+  const weight = Number($("weight").value);
+  const heightCm = Number($("height").value);
+
+  if (!Number.isFinite(weight) || weight <= 0 || weight > 500) {
+    showError("bmiError", "Saisissez un poids valide en kilogrammes.");
+    return;
+  }
+
+  if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 250) {
+    showError("bmiError", "Saisissez une taille valide en centimètres.");
+    return;
+  }
+
+  const heightM = heightCm / 100;
+  const bmi = weight / (heightM * heightM);
+
+  let classification = "";
+
+  if (bmi < 16) {
+    classification = "Maigreur sévère";
+  } else if (bmi < 17) {
+    classification = "Maigreur modérée";
+  } else if (bmi < 18.5) {
+    classification = "Maigreur légère";
+  } else if (bmi < 25) {
+    classification = "Corpulence normale";
+  } else if (bmi < 30) {
+    classification = "Surpoids";
+  } else if (bmi < 35) {
+    classification = "Obésité de classe I";
+  } else if (bmi < 40) {
+    classification = "Obésité de classe II";
+  } else {
+    classification = "Obésité de classe III";
+  }
+
+  $("bmiMain").textContent = formatNumber(bmi) + " kg/m²";
+  $("bmiClassification").textContent =
+    "Classification indicative : " + classification + ".";
+
+  $("bmiDetails").textContent =
+    "Poids : " + formatNumber(weight) + " kg. Taille : " +
+    formatNumber(heightCm) + " cm.";
+
+  $("bmiResult").hidden = false;
+});
+</script>
+
+</body>
+</html>
