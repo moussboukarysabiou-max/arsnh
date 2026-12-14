@@ -1,2 +1,28 @@
-"src": "/arsnh/icon-192.png"
-"src": "/arsnh/icon-512.png"
+{
+  "id": "/arsnh/",
+  "name": "ARSNH – Nutrition humaine & Recherche",
+  "short_name": "ARSNH",
+  "description": "Plateforme africaine de formation et de recherche en nutrition humaine.",
+  "lang": "fr",
+  "start_url": "/arsnh/",
+  "scope": "/arsnh/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#173b32",
+  "categories": ["education", "health", "science"],
+  "icons": [
+    {
+      "src": "/arsnh/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/arsnh/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
