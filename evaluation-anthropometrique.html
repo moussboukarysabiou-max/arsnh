@@ -173,39 +173,81 @@ let LMS = [];
 let outputs = [];
 const $ = id => document.getElementById(id);
 
+
 function loadOMSReferences() {
   const refs = window.ARSNH_OMS_REFERENCES;
-  if (!refs) throw new Error("Le fichier references-oms.js est introuvable ou n'a pas été chargé.");
+
+  if (!refs) {
+    throw new Error(
+      "Le fichier references-oms.js est introuvable ou n'a pas été chargé."
+    );
+  }
 
   const mapping = [
-    ["WFA_M_0_59","WAZ","M"],
-    ["WFA_F_0_59","WAZ","F"],
-    ["WFL_M_0_23","WFL","M"],
-    ["WFL_F_0_23","WFL","F"],
-    ["WFH_M_24_59","WFH","M"],
-    ["WFH_F_24_59","WFH","F"]
+    ["WFA_M_0_59", "WAZ", "M"],
+    ["WFA_F_0_59", "WAZ", "F"],
+    ["WFL_M_0_23", "WFL", "M"],
+    ["WFL_F_0_23", "WFL", "F"],
+    ["WFH_M_24_59", "WFH", "M"],
+    ["WFH_F_24_59", "WFH", "F"]
   ];
 
+  LMS.length = 0;
   let total = 0;
+
   for (const [key, indicator, sex] of mapping) {
     const dataset = refs[key];
+
     if (!dataset || !Array.isArray(dataset.records) || !dataset.records.length) {
       throw new Error("Référence OMS absente ou vide : " + key);
     }
 
-    for (const row of dataset.records) {
-      const reference = Number(indicator === "WAZ" ? row.Month : indicator === "WFL" ? row.Length : row.Height);
-      const record = {indicator,sex,reference,L:Number(row.L),M:Number(row.M),S:Number(row.S)};
+    dataset.records.forEach((row, index) => {
+      let rawReference;
 
-      if (!Number.isFinite(record.reference) || !Number.isFinite(record.L) ||
-          !Number.isFinite(record.M) || !Number.isFinite(record.S) ||
-          record.M <= 0 || record.S <= 0) {
-        throw new Error("Paramètre LMS invalide dans " + key);
+      if (indicator === "WAZ") {
+        rawReference = row.Month;
+      } else if (indicator === "WFL") {
+        rawReference =
+          row.Length ??
+          row["Length/Height"] ??
+          row.Height;
+      } else {
+        rawReference =
+          row.Height ??
+          row["Length/Height"] ??
+          row.Length;
       }
+
+      const record = {
+        indicator,
+        sex,
+        reference: Number(rawReference),
+        L: Number(row.L),
+        M: Number(row.M),
+        S: Number(row.S)
+      };
+
+      if (
+        !Number.isFinite(record.reference) ||
+        !Number.isFinite(record.L) ||
+        !Number.isFinite(record.M) ||
+        !Number.isFinite(record.S) ||
+        record.M <= 0 ||
+        record.S <= 0
+      ) {
+        throw new Error(
+          "Donnée OMS invalide dans " + key +
+          ", ligne " + (index + 1) +
+          ". Vérifiez le nom de la colonne de mesure et les paramètres LMS."
+        );
+      }
+
       LMS.push(record);
       total++;
-    }
+    });
   }
+
   return total;
 }
 
