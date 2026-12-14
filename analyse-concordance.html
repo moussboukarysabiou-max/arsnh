@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Analyse statistique de la concordance de la diversité alimentaire mère-enfant - ARSNH.">
+<meta name="theme-color" content="#173b32">
+<title>Analyse de concordance | ARSNH</title>
+<style>
+:root{--green:#173b32;--green2:#28634d;--bg:#f5f8f6;--text:#26352d;--muted:#68766e;--border:#dce6df;--gold:#d8a94e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--green);color:white;padding:23px 5%}
+.header-inner,main{max-width:1100px;margin:auto}
+.brand{color:#e5d29c;text-decoration:none;font-size:12px;font-weight:bold;letter-spacing:1px}
+header h1{font-size:27px;margin:12px 0 5px}
+header p{margin:0;color:#e1eee6}
+nav{display:flex;flex-wrap:wrap;gap:16px;margin-top:17px}
+nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
+main{padding:27px 16px 55px}
+.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px}
+h2{font-size:20px;color:var(--green);margin:0 0 12px}
+h3{font-size:16px;color:var(--green)}
+.muted,.small{color:var(--muted);font-size:13px}
+.notice{padding:13px;background:#fff8e9;border-left:4px solid var(--gold);font-size:13px;margin-top:15px}
+input,select{padding:11px;border:1px solid #cbd8cf;border-radius:7px;width:100%;background:white;font-size:14px}
+label{font-weight:bold;font-size:13px;display:block;margin-bottom:6px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:16px}
+button{border:0;background:var(--green);color:white;padding:12px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin:12px 8px 0 0}
+button:hover{background:var(--green2)}
+button.secondary{background:#e8f0ea;color:var(--green)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{background:#f3f7f4;border:1px solid var(--border);padding:15px;border-radius:9px}
+.metric strong{display:block;color:var(--green);font-size:25px}
+.metric span{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:10px;border:1px solid var(--border);text-align:center}
+th{background:#eaf2ec;color:var(--green)}
+.result{background:#f1f7f2;padding:16px;border-radius:9px;margin-top:15px}
+.error{background:#fff0f0;color:#9b2222;padding:12px;margin-top:12px;border-radius:7px}
+[hidden]{display:none!important}
+footer{text-align:center;background:#102b24;color:#dce9e0;padding:23px;font-size:13px}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.panel{padding:16px}header h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<a class="brand" href="index.html">ARSNH · NUTRITION HUMAINE & RECHERCHE</a>
+<h1>Analyse de la concordance mère-enfant</h1>
+<p>Outil d'analyse statistique de la diversité alimentaire au sein du couple mère-enfant.</p>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="laboratoire-donnees.html">Laboratoire des données</a>
+<a href="outils-calcul.html">Outils de calcul</a>
+<a href="recherche-scientifique.html">Recherche scientifique</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="panel">
+<h2>1. Objectif de l'analyse</h2>
+<p class="muted">Cet outil étudie la concordance entre les scores et les classifications de diversité alimentaire des mères et de leurs enfants âgés de 6 à 23 mois.</p>
+<div class="notice">
+<strong>Définitions utilisées :</strong><br>
+Mère : diversité alimentaire minimale atteinte si le score est supérieur ou égal à 5 groupes sur 10.<br>
+Enfant : diversité alimentaire minimale atteinte si le score est supérieur ou égal à 5 groupes sur 8.<br>
+Ces seuils doivent être conformes aux définitions et instruments retenus dans le protocole de recherche.
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Importer les données</h2>
+<p class="muted">Importer un fichier CSV contenant une ligne par couple mère-enfant. Les colonnes des scores doivent être numériques.</p>
+<input type="file" id="fileInput" accept=".csv,.txt">
+<button id="sampleBtn" class="secondary" type="button">Charger un exemple fictif</button>
+<button id="clearBtn" class="secondary" type="button">Effacer</button>
+<p id="status" class="muted" aria-live="polite">En attente d'un fichier.</p>
+<div id="mapping" hidden>
+<h3>Correspondance des variables</h3>
+<div class="fields">
+<div><label for="motherCol">Colonne du score mère (/10)</label><select id="motherCol"></select></div>
+<div><label for="childCol">Colonne du score enfant (/8)</label><select id="childCol"></select></div>
+</div>
+<button id="analyseBtn" type="button">Lancer l'analyse</button>
+</div>
+<div id="error" class="error" hidden></div>
+</section>
+
+<section id="results" hidden>
+<section class="panel">
+<h2>3. Résumé des observations</h2>
+<div class="metrics">
+<div class="metric"><strong id="nPairs">0</strong><span>Couples analysés</span></div>
+<div class="metric"><strong id="motherRate">—</strong><span>Mères avec diversité minimale</span></div>
+<div class="metric"><strong id="childRate">—</strong><span>Enfants avec diversité minimale</span></div>
+</div>
+<p id="excluded" class="small"></p>
+</section>
+
+<section class="panel">
+<h2>4. Concordance des classifications</h2>
+<p class="muted">Comparaison des classifications selon le seuil de diversité alimentaire minimale atteint ou non atteint.</p>
+<div class="table-wrap" id="crossTable"></div>
+<div class="result">
+<h3>Indicateurs de concordance</h3>
+<p>Accord observé : <strong id="agreement">—</strong></p>
+<p>Kappa de Cohen : <strong id="kappa">—</strong></p>
+<p id="kappaInterpretation" class="muted"></p>
+</div>
+</section>
+
+<section class="panel">
+<h2>5. Association entre les scores</h2>
+<p class="muted">Corrélation de rang de Spearman entre les scores continus de diversité alimentaire maternelle et infantile.</p>
+<div class="result">
+<p>Coefficient rho de Spearman : <strong id="spearman">—</strong></p>
+<p id="spearmanInterpretation" class="muted"></p>
+</div>
+<div class="notice">Une corrélation élevée ne démontre pas nécessairement un bon accord entre les classifications. Le Kappa et le pourcentage d'accord répondent à une question différente de la corrélation.</div>
+</section>
+
+<section class="panel">
+<h2>6. Exporter les résultats</h2>
+<p class="muted">Télécharger un rapport synthétique des analyses effectuées.</p>
+<button id="exportBtn" type="button">Télécharger le rapport CSV</button>
+</section>
+</section>
+
+<section class="panel">
+<h2>7. Précautions méthodologiques</h2>
+<ul class="muted">
+<li>Une ligne doit représenter un seul couple mère-enfant.</li>
+<li>Les scores doivent être calculés selon les groupes alimentaires définis dans le protocole.</li>
+<li>Les observations dont l'un des deux scores est manquant sont exclues de l'analyse appariée.</li>
+<li>Le Kappa dépend notamment de la distribution des catégories : son interprétation doit tenir compte de la prévalence.</li>
+<li>Les résultats sont descriptifs et exploratoires. Ils ne démontrent pas de relation causale.</li>
+</ul>
+<div class="notice">Confidentialité : les calculs sont réalisés localement dans votre navigateur. Évitez les données nominatives ou directement identifiantes.</div>
+</section>
+</main>
+
+<footer>ARSNH — Académie de Recherche en Nutrition Humaine<br>Outil pédagogique d'analyse statistique.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let headers=[],records=[],report=[];
+
+function parseCSV(text,delimiter){
+ const rows=[];let row=[],field="",quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){
+   if(quoted&&text[i+1]==='"'){field+='"';i++}
+   else quoted=!quoted;
+  }else if(c===delimiter&&!quoted){row.push(field);field=""}
+  else if((c==="\n"||c==="\r")&&!quoted){
+   if(c==="\r"&&text[i+1]==="\n")i++;
+   row.push(field);if(row.some(v=>v.trim()!==""))rows.push(row);
+   row=[];field="";
+  }else field+=c;
+ }
+ row.push(field);if(row.some(v=>v.trim()!==""))rows.push(row);
+ return rows;
+}
+function detectDelimiter(text){
+ const candidates=[";",",","\t"];let best=";",max=0;
+ candidates.forEach(d=>{
+  const rows=parseCSV(text.slice(0,10000),d);
+  const score=rows.length?rows[0].length:0;
+  if(score>max){max=score;best=d}
+ });
+ return best;
+}
+function numberValue(v){
+ if(v===undefined||String(v).trim()==="")return null;
+ const n=Number(String(v).trim().replace(",","."));
+ return Number.isFinite(n)?n:null;
+}
+function showError(message){$("error").textContent=message;$("error").hidden=false}
+function clearError(){$("error").hidden=true;$("error").textContent=""}
+function loadData(text){
+ clearError();
+ const clean=text.replace(/^\uFEFF/,"");
+ const rows=parseCSV(clean,detectDelimiter(clean));
+ if(rows.length<2)throw Error("Le fichier doit contenir un en-tête et au moins une observation.");
+ headers=rows[0].map((h,i)=>h.trim()||"Variable_"+(i+1));
+ records=rows.slice(1).map(r=>headers.map((_,i)=>(r[i]||"").trim())).filter(r=>r.some(v=>v!==""));
+ if(!records.length)throw Error("Aucune observation exploitable.");
+ const fill=(id)=>{
+  $(id).innerHTML="";
+  headers.forEach((h,i)=>{
+   const option=document.createElement("option");
+   option.value=i;option.textContent=h;$(id).appendChild(option);
+  });
+ };
+ fill("motherCol");fill("childCol");
+ const find=(terms)=>headers.findIndex(h=>terms.includes(h.toLowerCase().replace(/[\s-]/g,"_")));
+ const m=find(["dam_m","score_dam_m","score_mere","score_mère"]);
+ const e=find(["dam_e","score_dam_e","score_enfant"]);
+ if(m>=0)$("motherCol").value=m;
+ if(e>=0)$("childCol").value=e;
+ $("mapping").hidden=false;
+ $("results").hidden=true;
+ $("status").textContent=records.length+" lignes importées. Vérifiez les colonnes avant l'analyse.";
+}
+function average(a){return a.reduce((s,v)=>s+v,0)/a.length}
+function ranks(values){
+ const sorted=values.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+ const result=Array(values.length);
+ let i=0;
+ while(i<sorted.length){
+  let j=i+1;while(j<sorted.length&&sorted[j].v===sorted[i].v)j++;
+  const rank=(i+1+j)/2;
+  for(let k=i;k<j;k++)result[sorted[k].i]=rank;
+  i=j;
+ }
+ return result;
+}
+function correlation(x,y){
+ const rx=ranks(x),ry=ranks(y),mx=average(rx),my=average(ry);
+ let num=0,dx=0,dy=0;
+ for(let i=0;i<rx.length;i++){
+  num+=(rx[i]-mx)*(ry[i]-my);
+  dx+=(rx[i]-mx)**2;dy+=(ry[i]-my)**2;
+ }
+ if(dx===0||dy===0)return null;
+ return num/Math.sqrt(dx*dy);
+}
+function analyse(){
+ clearError();
+ const mi=Number($("motherCol").value),ei=Number($("childCol").value);
+ if(mi===ei){showError("Sélectionnez deux colonnes différentes.");return}
+ const pairs=[];
+ let invalid=0,missing=0;
+ records.forEach(row=>{
+  const m=numberValue(row[mi]),e=numberValue(row[ei]);
+  if(m===null||e===null){missing++;return}
+  if(m<0||m>10||e<0||e>8){invalid++;return}
+  pairs.push({m,e,mc:m>=5?1:0,ec:e>=5?1:0});
+ });
+ if(pairs.length<2){showError("Il faut au moins deux couples avec des scores valides.");return}
+ if(pairs.length!==records.length){
+  $("excluded").textContent=missing+" couple(s) avec score manquant et "+invalid+" couple(s) avec score hors limites exclus.";
+ }else $("excluded").textContent="Aucune observation exclue.";
+ const n=pairs.length;
+ const mYes=pairs.filter(p=>p.mc===1).length;
+ const eYes=pairs.filter(p=>p.ec===1).length;
+ const a=pairs.filter(p=>p.mc===1&&p.ec===1).length;
+ const b=pairs.filter(p=>p.mc===1&&p.ec===0).length;
+ const c=pairs.filter(p=>p.mc===0&&p.ec===1).length;
+ const d=pairs.filter(p=>p.mc===0&&p.ec===0).length;
+ const observed=(a+d)/n;
+ const row1=(a+b)/n,row0=(c+d)/n,col1=(a+c)/n,col0=(b+d)/n;
+ const expected=row1*col1+row0*col0;
+ const kappa=expected===1?null:(observed-expected)/(1-expected);
+ const rho=correlation(pairs.map(p=>p.m),pairs.map(p=>p.e));
+ $("nPairs").textContent=n;
+ $("motherRate").textContent=(100*mYes/n).toFixed(1)+" %";
+ $("childRate").textContent=(100*eYes/n).toFixed(1)+" %";
+ $("crossTable").innerHTML="<table><thead><tr><th>Classification</th><th>Enfant : oui</th><th>Enfant : non</th><th>Total</th></tr></thead><tbody><tr><th>Mère : oui</th><td>"+a+"</td><td>"+b+"</td><td>"+(a+b)+"</td></tr><tr><th>Mère : non</th><td>"+c+"</td><td>"+d+"</td><td>"+(c+d)+"</td></tr><tr><th>Total</th><td>"+(a+c)+"</td><td>"+(b+d)+"</td><td>"+n+"</td></tr></tbody></table>";
+ $("agreement").textContent=(observed*100).toFixed(1)+" %";
+ $("kappa").textContent=kappa===null?"Non calculable":kappa.toFixed(3);
+ $("kappaInterpretation").textContent=kappa===null?"Le Kappa n'est pas calculable lorsque l'accord attendu est égal à 1.": "Kappa = "+kappa.toFixed(3)+". Interpréter avec prudence selon la distribution des catégories et le contexte scientifique.";
+ $("spearman").textContent=rho===null?"Non calculable":rho.toFixed(3);
+ $("spearmanInterpretation").textContent=rho===null?"Corrélation non calculable : variation insuffisante des scores.":"Coefficient calculé sur "+n+" couples appariés. Il décrit une association monotone entre les scores, pas leur accord.";
+ $("results").hidden=false;
+ report=[
+ ["Indicateur","Résultat"],
+ ["Couples analysés",n],
+ ["Couples exclus pour score manquant",missing],
+ ["Couples exclus pour score hors limites",invalid],
+ ["Mères avec diversité minimale (%)",(100*mYes/n).toFixed(2)],
+ ["Enfants avec diversité minimale (%)",(100*eYes/n).toFixed(2)],
+ ["Accord observé (%)",(100*observed).toFixed(2)],
+ ["Kappa de Cohen",kappa===null?"Non calculable":kappa.toFixed(4)],
+ ["Corrélation de Spearman",rho===null?"Non calculable":rho.toFixed(4)],
+ ["Mère oui / Enfant oui",a],
+ ["Mère oui / Enfant non",b],
+ ["Mère non / Enfant oui",c],
+ ["Mère non / Enfant non",d]
+ ];
+ $("status").textContent="Analyse terminée.";
+}
+function exportReport(){
+ if(!report.length)return;
+ const csv=report.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download="rapport_concordance_arsnh.csv";link.click();
+ URL.revokeObjectURL(url);
+}
+$("fileInput").addEventListener("change",async ev=>{
+ const file=ev.target.files[0];if(!file)return;
+ try{loadData(await file.text())}catch(err){showError(err.message)}
+});
+$("sampleBtn").addEventListener("click",()=>{
+ const sample="ID;DAM_M;DAM_E\n001;6;5\n002;4;3\n003;7;6\n004;5;4\n005;8;6\n006;6;5\n007;4;4\n008;7;6\n009;5;5\n010;3;2\n011;8;7\n012;6;4";
+ try{loadData(sample);$("status").textContent="Exemple fictif chargé. Ces données sont uniquement pédagogiques."}catch(err){showError(err.message)}
+});
+$("analyseBtn").addEventListener("click",analyse);
+$("exportBtn").addEventListener("click",exportReport);
+$("clearBtn").addEventListener("click",()=>{
+ headers=[];records=[];report=[];
+ $("fileInput").value="";$("mapping").hidden=true;$("results").hidden=true;
+ $("status").textContent="Données effacées.";clearError();
+});
+</script>
+</body>
+</html>
