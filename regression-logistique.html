@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Outil ARSNH de régression logistique binaire pour les études en nutrition et santé publique.">
+<title>Régression logistique | ARSNH</title>
+<script src="https://cdn.jsdelivr.net/npm/jstat@1.9.6/dist/jstat.min.js"></script>
+<style>
+:root{--green:#173b32;--light:#f3f7f5;--border:#dce5e0;--text:#24332d}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:var(--text);font-family:Arial,sans-serif;line-height:1.6}
+header{background:var(--green);color:white;padding:22px max(5%,calc((100% - 1050px)/2))}
+header h1{margin:0;font-size:25px}
+header p{margin:5px 0 0;color:#dcebe3}
+nav{background:white;padding:12px 5%;border-bottom:1px solid var(--border)}
+nav a{color:var(--green);text-decoration:none;margin-right:18px;font-weight:bold}
+main{max-width:1050px;margin:28px auto;padding:0 16px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px}
+h2{color:var(--green);font-size:20px;margin-top:0}
+label{display:block;font-weight:bold;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #bdcbc3;border-radius:7px;font-size:15px}
+textarea{min-height:120px;font-family:monospace}
+button{background:var(--green);color:white;border:0;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#e8efeb;color:var(--green)}
+.note{background:#eef5f0;padding:12px;border-left:4px solid var(--green);border-radius:5px}
+.error{color:#a32323;font-weight:bold}
+.small{font-size:13px;color:#596b61}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+th{background:#edf3ef;color:var(--green)}
+.result{overflow-x:auto}
+[hidden]{display:none!important}
+footer{text-align:center;color:#64736b;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>ARSNH | Régression logistique</h1>
+<p>Analyse des facteurs associés en nutrition et santé publique</p>
+</header>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="laboratoire-donnees.html">Laboratoire des données</a>
+<a href="analyse-concordance.html">Concordance mère-enfant</a>
+</nav>
+<main>
+<section class="card">
+<h2>1. Importer les données</h2>
+<p>Importez un fichier CSV contenant une ligne par individu et une colonne par variable.</p>
+<div class="note">
+**Codage requis :** variable dépendante binaire codée 0 et 1. Variables explicatives numériques ou catégorielles préalablement codées en nombres.
+</div>
+<label for="file">Fichier CSV</label>
+<input type="file" id="file" accept=".csv,.txt">
+<button class="secondary" id="sample">Charger un exemple fictif</button>
+<p id="status" class="small">Aucun fichier chargé.</p>
+</section>
+
+<section class="card">
+<h2>2. Définir le modèle</h2>
+<label for="outcome">Variable dépendante (événement étudié)</label>
+<select id="outcome"><option value="">Charger d'abord un jeu de données</option></select>
+<label for="predictors">Variables explicatives (sélection multiple)</label>
+<select id="predictors" multiple size="6"></select>
+<p class="small">Maintenez Ctrl (Windows) pour sélectionner plusieurs variables. Les variables doivent être codées numériquement. Pour une variable catégorielle à plusieurs modalités, créez des variables indicatrices (dummy) et définissez une catégorie de référence.</p>
+<button id="run">Lancer la régression logistique</button>
+<p id="error" class="error" role="alert"></p>
+</section>
+
+<section class="card" id="results" hidden>
+<h2>3. Résultats du modèle</h2>
+<div id="summary"></div>
+<div class="result">
+<table>
+<thead><tr><th>Variable</th><th>Coefficient β</th><th>OR ajusté</th><th>IC 95 % de l'OR</th><th>Valeur p</th></tr></thead>
+<tbody id="tableResults"></tbody>
+</table>
+</div>
+<button id="export">Exporter les résultats (CSV)</button>
+<p class="small">OR = exp(β). IC 95 % = exp(β ± 1,96 × erreur standard). Les valeurs p sont calculées avec l'approximation normale bilatérale de Wald.</p>
+</section>
+
+<section class="card">
+<h2>4. Précautions méthodologiques</h2>
+<ul>
+<li>La variable dépendante doit comporter exactement deux modalités : 0 et 1.</li>
+<li>Vérifiez le codage, les valeurs manquantes et les observations atypiques avant l'analyse.</li>
+<li>Le choix des variables doit être fondé sur les connaissances scientifiques et le plan d'analyse.</li>
+<li>Vérifiez la taille de l'échantillon, le nombre d'événements et les risques de multicolinéarité.</li>
+<li>Les OR ajustés ne démontrent pas à eux seuls une relation causale.</li>
+</ul>
+<p class="note">Les calculs sont réalisés dans le navigateur. Les données ne sont pas envoyées à ARSNH. Cette version est un outil pédagogique et exploratoire : les résultats doivent être vérifiés avec un logiciel statistique spécialisé avant publication.</p>
+</section>
+</main>
+<footer>ARSNH — Académie de Recherche en Nutrition Humaine</footer>
+
+<script>
+let headers=[], rows=[], lastResults=[], lastSummary="";
+const $=id=>document.getElementById(id);
+
+function parseCSV(text){
+ const first=text.split(/\r?\n/).find(x=>x.trim())||"";
+ const delimiters=[";",",","\t"];
+ const delimiter=delimiters.sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(x=>x.trim());
+ function parseLine(line){
+  let out=[],v="",quote=false;
+  for(let i=0;i<line.length;i++){
+   const c=line[i];
+   if(c==='"'&&line[i+1]==='"'&&quote){v+='"';i++}
+   else if(c==='"')quote=!quote;
+   else if(c===delimiter&&!quote){out.push(v.trim());v=""}
+   else v+=c;
+  }
+  out.push(v.trim());return out;
+ }
+ const h=parseLine(lines[0]);
+ return {headers:h,rows:lines.slice(1).map(parseLine).filter(r=>r.some(v=>v!=="")).map(r=>h.map((_,i)=>r[i]??""))};
+}
+function load(data){
+ headers=data.headers;rows=data.rows;
+ if(headers.length<2||!rows.length)throw Error("Le fichier ne contient pas assez de colonnes ou de lignes.");
+ $("outcome").innerHTML='<option value="">Choisir la variable dépendante</option>';
+ $("predictors").innerHTML="";
+ headers.forEach((h,i)=>{
+  $("outcome").add(new Option(h,i));
+  $("predictors").add(new Option(h,i));
+ });
+ $("status").textContent=rows.length+" lignes et "+headers.length+" colonnes chargées.";
+ $("error").textContent="";$("results").hidden=true;
+}
+$("file").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{load(parseCSV(await f.text()))}catch(err){$("status").textContent="Erreur : "+err.message}
+});
+$("sample").onclick=()=>{
+ const data=parseCSV("evenement;age;sexe;allaitement;insecurite\n1;25;0;1;1\n0;22;1;1;0\n1;34;0;0;1\n0;29;1;1;0\n1;31;0;0;1\n0;20;1;1;0\n1;40;0;0;1\n0;27;1;1;0\n1;36;0;0;1\n0;24;1;1;0\n1;33;0;0;1\n0;28;1;1;0\n1;38;0;0;1\n0;23;1;1;0\n1;30;0;0;1\n0;26;1;1;0");
+ load(data);
+};
+function transpose(A){return A[0].map((_,j)=>A.map(r=>r[j]))}
+function solve(A,b){
+ A=A.map((r,i)=>[...r,b[i]]);
+ const n=b.length;
+ for(let i=0;i<n;i++){
+  let p=i;for(let k=i+1;k<n;k++)if(Math.abs(A[k][i])>Math.abs(A[p][i]))p=k;
+  if(Math.abs(A[p][i])<1e-10)throw Error("Matrice singulière : variables redondantes ou colinéarité.");
+  [A[i],A[p]]=[A[p],A[i]];
+  const d=A[i][i];for(let j=i;j<=n;j++)A[i][j]/=d;
+  for(let k=0;k<n;k++)if(k!==i){const f=A[k][i];for(let j=i;j<=n;j++)A[k][j]-=f*A[i][j]}
+ }
+ return A.map(r=>r[n]);
+}
+function inverse(A){
+ const n=A.length;
+ return A.map((row,i)=>{
+  const e=Array(n).fill(0);e[i]=1;
+  return solve(A,e);
+ });
+}
+function logistic(X,y){
+ const n=X.length,p=X[0].length;
+ if(y.filter(v=>v===1).length===0||y.filter(v=>v===0).length===0)throw Error("Les deux catégories 0 et 1 doivent être présentes.");
+ if(n<=p)throw Error("Nombre d'observations insuffisant par rapport au nombre de paramètres.");
+ let b=Array(p).fill(0),info;
+ for(let iter=0;iter<100;iter++){
+  const probs=X.map(r=>{let z=r.reduce((s,v,j)=>s+v*b[j],0);return 1/(1+Math.exp(-Math.max(-30,Math.min(30,z))) )});
+  const W=X.map((r,i)=>r.map((v,j)=>v*probs[i]*(1-probs[i])));
+  info=Array.from({length:p},(_,j)=>Array.from({length:p},(_,k)=>X.reduce((s,r,i)=>s+r[j]*r[k]*probs[i]*(1-probs[i]),0)));
+  const score=Array.from({length:p},(_,j)=>X.reduce((s,r,i)=>s+r[j]*(y[i]-probs[i]),0));
+  const delta=solve(info,score);
+  b=b.map((v,j)=>v+delta[j]);
+  if(delta.every(v=>Math.abs(v)<1e-7))break;
+  if(iter===99)throw Error("Le modèle ne converge pas. Vérifiez les données, la séparation parfaite ou les variables.");
+ }
+ info=Array.from({length:p},(_,j)=>Array.from({length:p},(_,k)=>X.reduce((s,r,i)=>{const z=r.reduce((t,v,l)=>t+v*b[l],0),pr=1/(1+Math.exp(-Math.max(-30,Math.min(30,z))));return s+r[j]*r[k]*pr*(1-pr)},0)));
+ const cov=inverse(info);
+ return b.map((v,j)=>({beta:v,se:Math.sqrt(cov[j][j])}));
+}
+$("run").onclick=()=>{
+ try{
+  $("error").textContent="";
+  const oi=Number($("outcome").value);
+  const pis=Array.from($("predictors").selectedOptions).map(o=>Number(o.value)).filter(i=>i!==oi);
+  if(!headers.length)throw Error("Chargez d'abord un fichier.");
+  if(!Number.isInteger(oi)||!pis.length)throw Error("Choisissez une variable dépendante et au moins une variable explicative.");
+  const data=rows.map(r=>[r[oi],...pis.map(i=>r[i])]);
+  const valid=data.filter(r=>r.every(v=>v!==""&&Number.isFinite(Number(v))));
+  if(valid.length<=pis.length+1)throw Error("Trop peu d'observations complètes.");
+  const y=valid.map(r=>Number(r[0]));
+  if(!y.every(v=>v===0||v===1))throw Error("La variable dépendante doit être codée uniquement 0 et 1.");
+  const X=valid.map(r=>[1,...r.slice(1).map(Number)]);
+  if(pis.some((_,j)=>new Set(X.map(r=>r[j+1])).size<2))throw Error("Une variable explicative est constante.");
+  const fit=logistic(X,y);
+  lastResults=fit.map((r,j)=>{
+   const z=r.beta/r.se;
+   const p=2*(1-jStat.normal.cdf(Math.abs(z),0,1));
+   return {variable:j===0?"Constante":headers[pis[j-1]],beta:r.beta,or:Math.exp(r.beta),low:Math.exp(r.beta-1.96*r.se),high:Math.exp(r.beta+1.96*r.se),p};
+  });
+  const events=y.filter(v=>v===1).length;
+  lastSummary="Observations analysées : "+valid.length+" / "+rows.length+" ; événements (1) : "+events+" ; non-événements (0) : "+(valid.length-events)+" ; observations exclues : "+(rows.length-valid.length);
+  $("summary").textContent=lastSummary;
+  $("tableResults").innerHTML=lastResults.map(r=>`<tr><td>${r.variable}</td><td>${r.beta.toFixed(3)}</td><td>${r.or.toFixed(3)}</td><td>${r.low.toFixed(3)} – ${r.high.toFixed(3)}</td><td>${r.p<0.001?"<0,001":r.p.toFixed(3)}</td></tr>`).join("");
+  $("results").hidden=false;
+ }catch(e){$("error").textContent=e.message}
+};
+$("export").onclick=()=>{
+ const lines=[["Variable","Coefficient_beta","OR_ajuste","IC95_inf","IC95_sup","p_value"],...lastResults.map(r=>[r.variable,r.beta,r.or,r.low,r.high,r.p])];
+ const csv="\uFEFF"+[lastSummary,...lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";"))].join("\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="resultats_regression_logistique_arsnh.csv";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+</script>
+</body>
+</html>
