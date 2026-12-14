@@ -696,7 +696,6 @@ function calculate() {
   $("exportButton").disabled = false;
 }
 
-
 function exportCSV() {
   if (!lastReport) {
     alert("Veuillez d'abord calculer les scores.");
@@ -718,47 +717,56 @@ function exportCSV() {
     [],
     ["Groupes alimentaires de la mère", "Consommé (1) / Non consommé (0)"],
     ...r.motherLabels.map((label, index) => [
-      label,
-      r.mother.selected[index]
+      label, r.mother.selected[index]
     ]),
     [],
     ["Groupes alimentaires de l'enfant", "Consommé (1) / Non consommé (0)"],
     ...r.childLabels.map((label, index) => [
-      label,
-      r.child.selected[index]
+      label, r.child.selected[index]
     ])
   ];
 
   const csv = rows.map(row =>
-    row.map(value => {
-      const text = String(value ?? "");
-      return '"' + text.replace(/"/g, '""') + '"';
-    }).join(";")
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(";")
   ).join("\r\n");
 
   const blob = new Blob(["\uFEFF" + csv], {
     type: "text/csv;charset=utf-8;"
   });
 
+  const oldLink = document.getElementById("csvDownloadLink");
+
+  if (oldLink) {
+    if (oldLink.dataset.objectUrl) {
+      URL.revokeObjectURL(oldLink.dataset.objectUrl);
+    }
+    oldLink.remove();
+  }
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   const code = r.code.replace(/[^a-zA-Z0-9_-]/g, "_") || "sans_code";
 
+  link.id = "csvDownloadLink";
   link.href = url;
   link.download = "ARSNH_diversite_alimentaire_" + code + ".csv";
-  link.style.display = "none";
+  link.textContent = "⬇ Télécharger maintenant le fichier CSV";
+  link.dataset.objectUrl = url;
 
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  link.style.display = "inline-block";
+  link.style.padding = "12px 18px";
+  link.style.marginTop = "15px";
+  link.style.background = "#173b32";
+  link.style.color = "white";
+  link.style.borderRadius = "7px";
+  link.style.fontWeight = "bold";
+  link.style.textDecoration = "none";
 
-  // Laisser au navigateur le temps de démarrer le téléchargement.
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  $("exportButton").insertAdjacentElement("afterend", link);
 }
-
-
-function resetForm() {
-  $("coupleCode").value = "";
+ $("coupleCode").value = "";
   $("motherAge").value = "";
   $("childAge").value = "";
 
