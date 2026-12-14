@@ -7,7 +7,8 @@
   <meta name="description" content="ARSNH : Académie de Recherche en Nutrition Humaine. Explorez les ressources scientifiques, formations, outils et publications en nutrition et santé publique.">
   <meta name="theme-color" content="#173b32">
   <title>ARSNH | Académie de Recherche en Nutrition Humaine</title>
-
+<link rel="manifest" href="/arsnh/manifest.json">
+<link rel="apple-touch-icon" href="/arsnh/icons/icon-192.png">
   <style>
     :root {
       --green: #173b32;
@@ -332,10 +333,22 @@
       .hero p { font-size: 15px; }
     }
   </style>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARSNH">
+
 </head>
-
 <body>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/arsnh/service-worker.js")
+      .then(() => console.log("ARSNH : application activée"))
+      .catch((error) => console.error("Erreur ARSNH :", error));
+  });
+}
+</script>
 <header>
   <div class="container nav">
     <a class="brand" href="index.html">
