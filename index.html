@@ -548,7 +548,63 @@ if ("serviceWorker" in navigator) {
 
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();
-</script>
 
+  let deferredInstallPrompt = null;
+
+  const installBtn = document.getElementById("installBtn");
+  const installMessage = document.getElementById("installMessage");
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installMessage.textContent = "ARSNH a été installée avec succès.";
+    installBtn.textContent = "ARSNH INSTALLÉE";
+    installBtn.disabled = true;
+  });
+
+  installBtn.addEventListener("click", async () => {
+
+    const isInstalled =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true;
+
+    if (isInstalled) {
+      installMessage.textContent = "ARSNH est déjà installée sur cet appareil.";
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+
+      const choice = await deferredInstallPrompt.userChoice;
+
+      if (choice.outcome === "accepted") {
+        installMessage.textContent = "Installation acceptée. Bienvenue sur ARSNH !";
+      } else {
+        installMessage.textContent = "Installation annulée. Vous pourrez réessayer.";
+      }
+
+      deferredInstallPrompt = null;
+      return;
+    }
+
+    const ua = navigator.userAgent || "";
+    const isIOS =
+      /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      installMessage.textContent =
+        "Sur iPhone ou iPad : ouvrez ARSNH dans Safari, touchez Partager, puis Sur l'écran d'accueil.";
+    } else {
+      installMessage.textContent =
+        "L'installation directe n'est pas disponible ici. Ouvrez ARSNH dans Chrome ou Edge et choisissez Installer ARSNH dans le menu.";
+    }
+  });
+</script>
 </body>
 </html>
