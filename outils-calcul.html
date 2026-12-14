@@ -605,11 +605,11 @@ $("prevalenceButton").addEventListener("click", () => {
   $("prevalenceMain").textContent =
     formatNumber(p * 100) + " %";
 
-  $("prevalenceDetails").textContent =
-    cases + " cas sur " + total +
-    " sujets. Intervalle de confiance à 95 % : [" +
-    formatNumber(lower * 100) + % ; " +
-    formatNumber(upper * 100) + " %].";
+ $("prevalenceDetails").textContent =
+  cases + " cas sur " + total +
+  " sujets. Intervalle de confiance à 95 % : [" +
+  formatNumber(lower * 100) + " % ; " +
+  formatNumber(upper * 100) + " %].";
 
   $("prevalenceResult").hidden = false;
 });
