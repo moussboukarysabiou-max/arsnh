@@ -70,6 +70,40 @@
   <p class="muted">Les attestations ARSNH sont des attestations internes de formation. Elles ne constituent pas des diplômes universitaires reconnus.</p>
  </div>
 </section>
+
+<section id="feedbackARSNH" class="panel" style="margin:30px 0;border:1px solid #dce7df;border-radius:18px;padding:26px;background:#fff">
+ <div style="max-width:820px;margin:auto">
+  <div style="color:#a17c32;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase">Amélioration continue</div>
+  <h2 style="color:#173b32;margin:6px 0">Votre avis compte pour l’ARSNH</h2>
+  <p class="muted">Vous avez consulté l’Académie ? Aidez-nous à améliorer les formations et les fonctionnalités en partageant votre expérience.</p>
+  <form id="arsnhFeedbackForm" style="display:grid;gap:13px">
+   <label>Comment évaluez-vous l’application ?
+    <select id="arsnhRating" required style="display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d5dfd8;border-radius:9px;background:#fff;color:#1e2925">
+     <option value="">Choisir une note</option><option value="5/5">5/5 – Excellente</option><option value="4/5">4/5 – Très bonne</option><option value="3/5">3/5 – Moyenne</option><option value="2/5">2/5 – À améliorer</option><option value="1/5">1/5 – Insatisfaisante</option>
+    </select>
+   </label>
+   <label>Quel est l’objet de votre retour ?
+    <select id="arsnhFeedbackType" required style="display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d5dfd8;border-radius:9px;background:#fff;color:#1e2925">
+     <option value="">Sélectionner</option><option>Suggestion d’amélioration</option><option>Problème technique</option><option>Question sur une formation</option><option>Appréciation générale</option><option>Autre demande</option>
+    </select>
+   </label>
+   <label>Votre commentaire ou suggestion
+    <textarea id="arsnhFeedbackMessage" required rows="4" maxlength="2000" placeholder="Décrivez votre expérience, les difficultés rencontrées ou les améliorations souhaitées…" style="display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d5dfd8;border-radius:9px;resize:vertical"></textarea>
+   </label>
+   <label>Votre nom (facultatif)
+    <input id="arsnhFeedbackName" maxlength="100" placeholder="Nom ou pseudonyme" style="display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d5dfd8;border-radius:9px">
+   </label>
+   <label>Choisissez le WhatsApp destinataire
+    <select id="arsnhFeedbackRecipient" required style="display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #d5dfd8;border-radius:9px;background:#fff;color:#1e2925">
+     <option value="22644040373">ARSNH – Burkina Faso (+226 44 04 03 73)</option><option value="22788250453">ARSNH – Niger (+227 88 25 04 53)</option>
+    </select>
+   </label>
+   <button type="submit" class="btn" style="background:#173b32;color:#fff;justify-self:start">Envoyer mon avis sur WhatsApp</button>
+   <p id="arsnhFeedbackNotice" class="muted" aria-live="polite" style="font-size:12px;margin:0">En cliquant, WhatsApp s’ouvrira avec votre message préparé. Vous devrez appuyer sur « Envoyer » dans WhatsApp. Aucune donnée n’est transmise automatiquement par ce formulaire.</p>
+  </form>
+ </div>
+</section>
+
 </main>
 <footer class="footer"><strong>ARSNH</strong> · La rigueur scientifique au service de la nutrition et de la santé des populations.<br>Version pédagogique initiale · 6 formations et 41 modules. Progression enregistrée localement ; comptes sécurisés et attestations vérifiables prévus dans une version ultérieure.</footer>
 <script>
@@ -168,5 +202,28 @@ function startExam(){$('examTitle').textContent='Évaluation formative : '+curre
 $('saveProfile').onclick=()=>{state.name=$('learnerName').value.trim();save();$('profileMessage').textContent='Nom enregistré sur cet appareil.'};
 function updateDashboard(){ $('learnerName').value=state.name||'';$('doneCount').textContent=state.done.length;$('examCount').textContent=state.exams.length;const best=state.exams.length?Math.max(...state.exams.map(x=>x.score)):'—';$('bestScore').textContent=best==='—'?'—':best+' %';const total=courses.reduce((n,c)=>n+c.lessons.length,0);const pct=Math.min(100,Math.round(state.done.length/total*100));$('progressBar').style.width=pct+'%';$('progressText').textContent=`${state.done.length} module(s) consulté(s) sur ${total} · ${pct} % du catalogue.`}
 updateDashboard();
+
+// Retour utilisateur : ouverture volontaire de WhatsApp, sans envoi silencieux.
+const arsnFeedbackForm=document.getElementById('arsnhFeedbackForm');
+if(arsnFeedbackForm){
+ arsnFeedbackForm.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  const rating=document.getElementById('arsnhRating').value;
+  const type=document.getElementById('arsnhFeedbackType').value;
+  const message=document.getElementById('arsnhFeedbackMessage').value.trim();
+  const name=document.getElementById('arsnhFeedbackName').value.trim()||'Non communiqué';
+  const recipient=document.getElementById('arsnhFeedbackRecipient').value;
+  if(!rating||!type||!message){document.getElementById('arsnhFeedbackNotice').textContent='Veuillez compléter la note, le type de retour et le commentaire.';return;}
+  const body='AVIS SUR L’APPLICATION ARSNH%0A' +
+   'Note : '+encodeURIComponent(rating)+'%0A' +
+   'Objet : '+encodeURIComponent(type)+'%0A' +
+   'Nom : '+encodeURIComponent(name)+'%0A' +
+   'Commentaire : '+encodeURIComponent(message)+'%0A' +
+   'Page : '+encodeURIComponent(location.href);
+  const url='https://wa.me/'+recipient+'?text='+body;
+  window.open(url,'_blank','noopener,noreferrer');
+  document.getElementById('arsnhFeedbackNotice').textContent='WhatsApp a été ouvert. Vérifiez le destinataire et appuyez sur « Envoyer » pour transmettre votre avis.';
+ });
+}
 </script>
 </body></html>
