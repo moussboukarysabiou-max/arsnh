@@ -249,7 +249,7 @@ const dyadMotherKeys = Array.from({length:10},(_,i)=>'m'+(i+1));
 const dyadChildKeys = Array.from({length:8},(_,i)=>'c'+(i+1));
 function dyadNorm(v){return String(v??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
 function dyadFindDefault(key){const wanted=dyadNorm(key);let i=headers.findIndex(h=>dyadNorm(h)===wanted);if(i>=0)return String(i);const aliases=key[0]==='m'?[`mddw${key.slice(1)}`,`mere${key.slice(1)}`,`maternel${key.slice(1)}`]:[`mdd${key.slice(1)}`,`enfant${key.slice(1)}`,`child${key.slice(1)}`];i=headers.findIndex(h=>aliases.includes(dyadNorm(h)));return i>=0?String(i):'';}
-function dyadSelectOptions(selected,includeNone=true){let out=includeNone?'<option value="">— Non renseigné —</option>':'';headers.forEach((h,i)=>{out+='<option value="'+i+'" '+(String(i)===String(selected)?'selected':'')+'>'+esc(h)+'</option>';});return out;}
+function dyadSelectOptions(selected,includeNone=true){let out=includeNone?'<option value="" '+(selected===''||selected===null||selected===undefined?'selected':'')+'>— Non renseigné —</option>':'';headers.forEach((h,i)=>{out+='<option value="'+i+'" '+(String(i)===String(selected)?'selected':'')+'>'+esc(h)+'</option>';});return out;}
 function renderDyadMapping(){const noData=$('dyadNoData'),cfg=$('dyadConfig');if(!headers.length||!records.length){noData.hidden=false;cfg.hidden=true;return;}noData.hidden=true;cfg.hidden=false;const idDefault=headers.findIndex(h=>dyadNorm(h)==='id')>=0?headers.findIndex(h=>dyadNorm(h)==='id'):headers.findIndex(isId);$('dyadIdCol').innerHTML=dyadSelectOptions(idDefault>=0?String(idDefault):'',true);
 $('dyadMotherMap').innerHTML=dyadMotherKeys.map(k=>'<label>'+k.toUpperCase()+'<select id="dyad_'+k+'">'+dyadSelectOptions(dyadFindDefault(k))+'</select></label>').join('');
 $('dyadChildMap').innerHTML=dyadChildKeys.map(k=>'<label>'+k.toUpperCase()+'<select id="dyad_'+k+'">'+dyadSelectOptions(dyadFindDefault(k))+'</select></label>').join('');$('dyadResults').innerHTML='';$('dyadStatus').textContent='Base disponible : '+records.length+' observations et '+headers.length+' variables. Vérifiez les correspondances avant le calcul.';$('exportDyadResults').disabled=true;dyadLastExport=null;}
@@ -270,7 +270,7 @@ html+='<div class="dyad-result-card"><h3>Contrôle de qualité et exclusions</h3
 $('dyadResults').innerHTML=html;
 const exportRows=[['Analyse de concordance mère-enfant ARSNH'],['Effectif analysé',n],['Lignes exclues',excluded],['Lignes avec identifiant dupliqué exclues',dups],['Spearman rho',sp.rho??''],['Spearman p bilatérale approchée',sp.p??''],['Accord observé (%)',agree],['Kappa de Cohen',kappa??''],['Accord attendu (%)',pe*100],['MDD-W atteinte (%)',mPrev],['MDD enfant atteinte (%)',cPrev],[],['Identifiant','Score MDD-W /10','MDD-W ≥5','Score MDD enfant /8','MDD enfant ≥5'],...pairs.map(p=>[p.id,p.m,p.m>=5?1:0,p.c,p.c>=5?1:0]),[],['Fréquences par groupe (séparées)'],['MDD-W variable','Oui n','Oui %'],...groupRates.m.map(x=>[x.name,x.n,x.pct]),[],['MDD enfant variable','Oui n','Oui %'],...groupRates.c.map(x=>[x.name,x.n,x.pct])];dyadLastExport=exportRows;$('exportDyadResults').disabled=false;
 }
-function runDyadAnalysis(){try{if(!records.length)throw new Error('Importez d’abord une base de données.');const idCol=Number($('dyadIdCol').value);if(!Number.isInteger(idCol)||!headers[idCol])throw new Error('Sélectionnez une variable d’identifiant unique.');const mi=dyadMotherKeys.map(k=>Number($('dyad_'+k).value)),ci=dyadChildKeys.map(k=>Number($('dyad_'+k).value));if([...mi,...ci].some(i=>!Number.isInteger(i)||!headers[i]))throw new Error('Associez les 10 variables maternelles et les 8 variables de l’enfant.');if(new Set([idCol,...mi,...ci]).size!==19)throw new Error('Une même colonne ne peut pas être utilisée plusieurs fois. Vérifiez les 19 correspondances.');const ids=records.map(r=>String(r[idCol]??'').trim()),freq={};ids.forEach(id=>{if(id)freq[id]=(freq[id]||0)+1;});const duplicateIds=new Set(Object.keys(freq).filter(id=>freq[id]>1));let excluded=0,dups=0,pairs=[];records.forEach((r,index)=>{const id=ids[index];if(!id){excluded++;return;}if(duplicateIds.has(id)){dups++;return;}const mv=mi.map(i=>dyadBinary(r[i])),cv=ci.map(i=>dyadBinary(r[i]));if([...mv,...cv].some(v=>v===null)){excluded++;return;}pairs.push({id,m:mv.reduce((a,b)=>a+b,0),c:cv.reduce((a,b)=>a+b,0),mv,cv});});if(!pairs.length)throw new Error('Aucun couple valide. Vérifiez les correspondances, les identifiants et le codage 0/1.');const groupRates={m:mi.map((col,j)=>{const n=pairs.reduce((a,p)=>a+p.mv[j],0);return {name:headers[col],n,pct:100*n/pairs.length};}),c:ci.map((col,j)=>{const n=pairs.reduce((a,p)=>a+p.cv[j],0);return {name:headers[col],n,pct:100*n/pairs.length};})};dyadRenderResults(pairs,excluded,dups,groupRates);$('dyadStatus').textContent='Analyse terminée : '+pairs.length+' couples valides sur '+records.length+' lignes.';}catch(e){$('dyadResults').innerHTML='<div class="dyad-warn"><strong>Analyse impossible :</strong> '+esc(e.message)+'</div>';$('dyadStatus').textContent='Vérifiez les paramètres et les données.';$('exportDyadResults').disabled=true;dyadLastExport=null;}}
+function runDyadAnalysis(){try{if(!records.length)throw new Error('Importez d’abord une base de données.');const idRaw=$('dyadIdCol').value;if(idRaw==='')throw new Error('Sélectionnez une variable d’identifiant unique.');const idCol=Number(idRaw);if(!Number.isInteger(idCol)||!headers[idCol])throw new Error('Sélectionnez une variable d’identifiant unique.');const rawM=dyadMotherKeys.map(k=>$('dyad_'+k).value),rawC=dyadChildKeys.map(k=>$('dyad_'+k).value);if([...rawM,...rawC].some(v=>v===''))throw new Error('Associez explicitement les 10 groupes alimentaires maternels et les 8 groupes alimentaires de l’enfant. Aucune colonne ne sera choisie automatiquement si son nom n’est pas reconnu.');const mi=rawM.map(Number),ci=rawC.map(Number);if([...mi,...ci].some(i=>!Number.isInteger(i)||!headers[i]))throw new Error('Vérifiez les 18 colonnes sélectionnées.');if(new Set([idCol,...mi,...ci]).size!==19)throw new Error('Une même colonne ne peut pas être utilisée plusieurs fois. Vérifiez les 19 correspondances.');const ids=records.map(r=>String(r[idCol]??'').trim()),freq={};ids.forEach(id=>{if(id)freq[id]=(freq[id]||0)+1;});const duplicateIds=new Set(Object.keys(freq).filter(id=>freq[id]>1));let excluded=0,dups=0,pairs=[];records.forEach((r,index)=>{const id=ids[index];if(!id){excluded++;return;}if(duplicateIds.has(id)){dups++;return;}const mv=mi.map(i=>dyadBinary(r[i])),cv=ci.map(i=>dyadBinary(r[i]));if([...mv,...cv].some(v=>v===null)){excluded++;return;}pairs.push({id,m:mv.reduce((a,b)=>a+b,0),c:cv.reduce((a,b)=>a+b,0),mv,cv});});if(!pairs.length)throw new Error('Aucun couple valide. Vérifiez les correspondances, les identifiants et le codage 0/1.');const groupRates={m:mi.map((col,j)=>{const n=pairs.reduce((a,p)=>a+p.mv[j],0);return {name:headers[col],n,pct:100*n/pairs.length};}),c:ci.map((col,j)=>{const n=pairs.reduce((a,p)=>a+p.cv[j],0);return {name:headers[col],n,pct:100*n/pairs.length};})};dyadRenderResults(pairs,excluded,dups,groupRates);$('dyadStatus').textContent='Analyse terminée : '+pairs.length+' couples valides sur '+records.length+' lignes.';}catch(e){$('dyadResults').innerHTML='<div class="dyad-warn"><strong>Analyse impossible :</strong> '+esc(e.message)+'</div>';$('dyadStatus').textContent='Vérifiez les paramètres et les données.';$('exportDyadResults').disabled=true;dyadLastExport=null;}}
 function resetDyadMapping(){renderDyadMapping();}
 $('runDyadAnalysis').addEventListener('click',runDyadAnalysis);$('resetDyadMap').addEventListener('click',resetDyadMapping);$('exportDyadResults').addEventListener('click',()=>{if(dyadLastExport)downloadCSV(dyadLastExport,'analyse_concordance_mere_enfant_arsnh.csv');});
 
@@ -288,51 +288,17 @@ $('exportDocxBtn').addEventListener('click',async()=>{try{if(!headers.length||!r
 $('exportXlsxBtn').addEventListener('focus',refreshChartChoices);$('exportDocxBtn').addEventListener('focus',refreshChartChoices);$('exportPngBtn').addEventListener('focus',refreshChartChoices);
 
 
-/* Illustrations de secours autonomes : les visuels restent visibles même si Unsplash est inaccessible. */
+/* Illustrations locales de secours : pas de dépendance à un serveur d'images externe. */
 (function(){
-  const palettes = [
-    ["#173b32","#d8a94e","#eaf3ec"],["#245b48","#e5b85c","#edf5ef"],
-    ["#315f73","#e6b75a","#edf4f6"],["#6b5940","#d8a94e","#f5f0e7"],
-    ["#35634d","#d8a94e","#edf4ef"],["#7a6845","#d8a94e","#f5f1e8"],
-    ["#315c55","#e4b95d","#edf4f0"],["#3f5d75","#d8a94e","#eef2f7"],
-    ["#42644f","#d8a94e","#edf4ef"],["#4d6b58","#e4b95d","#edf4ef"],
-    ["#244f43","#d8a94e","#eaf2ed"],["#435c72","#e2b65b","#edf2f5"]
-  ];
-  const motifs = [
-    "food","plate","mother","measure","meal","basket","recall","science","survey","growth","lab","data","report"
-  ];
-  function svgData(title, subtitle, index){
-    const p=palettes[index%palettes.length], motif=motifs[index%motifs.length];
-    let art="";
-    if(["food","plate","meal","basket","recall"].includes(motif)){
-      art='<circle cx="250" cy="105" r="64" fill="#fff" opacity=".96"/><circle cx="250" cy="105" r="48" fill="#f2ead8"/>'+
-      '<path d="M220 105q15-36 34-5t28-5q15 30-8 45h-48q-22-10-6-35" fill="#6b9b5d"/>'+
-      '<circle cx="226" cy="89" r="13" fill="#d96d4d"/><circle cx="268" cy="83" r="12" fill="#e4b64e"/><circle cx="270" cy="123" r="11" fill="#bd6650"/><path d="M205 147h90" stroke="'+p[1]+'" stroke-width="5" stroke-linecap="round"/>';
-    } else if(["mother","growth","measure"].includes(motif)){
-      art='<circle cx="250" cy="64" r="24" fill="#e7b78f"/><path d="M208 154q4-62 42-62t42 62" fill="#4f8064"/><circle cx="298" cy="116" r="18" fill="#e7b78f"/><path d="M276 161q2-39 22-39t23 39" fill="#d8a94e"/><path d="M193 168h132" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>';
-    } else {
-      art='<rect x="190" y="48" width="120" height="104" rx="10" fill="#fff" opacity=".96"/><path d="M210 128V105h15v23m13 0V83h15v45m13 0V65h15v63m13 0V94h15v34" fill="'+p[1]+'" opacity=".95"/><path d="M205 137h90" stroke="'+p[0]+'" stroke-width="3"/><circle cx="220" cy="65" r="6" fill="#79a98b"/>';
-    }
-    const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="#102b24"/></linearGradient></defs><rect width="500" height="240" fill="url(#g)"/><circle cx="430" cy="20" r="110" fill="${p[1]}" opacity=".12"/><circle cx="60" cy="220" r="90" fill="#fff" opacity=".06"/><text x="28" y="34" fill="${p[1]}" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">${esc(subtitle).toUpperCase()}</text>${art}<text x="28" y="202" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700">${esc(title).slice(0,42)}</text><path d="M28 214h82" stroke="${p[1]}" stroke-width="4" stroke-linecap="round"/></svg>`;
-    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  const colors=[['#173b32','#d8a94e'],['#245b48','#e5b85c'],['#315f73','#e6b75a'],['#6b5940','#d8a94e'],['#35634d','#d8a94e'],['#7a6845','#d8a94e'],['#315c55','#e4b95d'],['#3f5d75','#d8a94e'],['#42644f','#d8a94e'],['#4d6b58','#e4b95d'],['#244f43','#d8a94e'],['#435c72','#e2b65b']];
+  function illustration(title,sub,i){const c=colors[i%colors.length],food=i%4===0||i%4===1;const art=food?'<circle cx="250" cy="105" r="65" fill="#fff"/><circle cx="250" cy="105" r="49" fill="#f2ead8"/><path d="M220 105q15-36 34-5t28-5q15 30-8 45h-48q-22-10-6-35" fill="#6b9b5d"/><circle cx="226" cy="89" r="13" fill="#d96d4d"/><circle cx="268" cy="83" r="12" fill="#e4b64e"/><circle cx="270" cy="123" r="11" fill="#bd6650"/>':'<rect x="190" y="48" width="120" height="104" rx="10" fill="#fff"/><path d="M210 128V105h15v23m13 0V83h15v45m13 0V65h15v63m13 0V94h15v34" fill="'+c[1]+'"/><path d="M205 137h90" stroke="'+c[0]+'" stroke-width="3"/>';
+    const clean=x=>String(x||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="500" height="240" viewBox="0 0 500 240"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="#102b24"/></linearGradient></defs><rect width="500" height="240" fill="url(#g)"/><circle cx="430" cy="20" r="110" fill="'+c[1]+'" opacity=".13"/>'+art+'<text x="28" y="34" fill="'+c[1]+'" font-family="Arial" font-size="13" font-weight="700">'+clean(sub).toUpperCase()+'</text><text x="28" y="202" fill="#fff" font-family="Arial" font-size="20" font-weight="700">'+clean(title).slice(0,42)+'</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   }
-  document.querySelectorAll(".specialized-card").forEach((card,i)=>{
-    const img=card.querySelector("img");
-    if(!img)return;
-    img.addEventListener("error",function(){
-      if(this.dataset.fallbackApplied)return;
-      this.dataset.fallbackApplied="1";
-      this.src=svgData(card.querySelector("h3")?.textContent||"Module ARSNH",card.querySelector(".tool-number")?.textContent||"Recherche en nutrition",i);
-    });
-  });
-  const banner=document.querySelector(".specialized-banner img");
-  if(banner)banner.addEventListener("error",function(){
-    if(this.dataset.fallbackApplied)return;
-    this.dataset.fallbackApplied="1";
-    this.src=svgData("Laboratoire des données","Académie et recherches scientifiques en nutrition humaine",0);
-  });
+  function apply(img,i){if(!img||img.dataset.localFallback==='1')return;img.dataset.localFallback='1';const card=img.closest('.specialized-card');const title=card?.querySelector('h3')?.textContent||'Laboratoire ARSNH';const sub=card?.querySelector('.tool-number')?.textContent||'Nutrition humaine et recherche';img.src=illustration(title,sub,i);}
+  document.querySelectorAll('.specialized-card>img').forEach((img,i)=>{img.addEventListener('error',()=>apply(img,i));if(img.complete&&img.naturalWidth===0)apply(img,i);});
+  const hero=document.querySelector('.specialized-banner img');if(hero){hero.addEventListener('error',()=>apply(hero,0));if(hero.complete&&hero.naturalWidth===0)apply(hero,0);}
 })();
-
 </script>
 </body></html>
