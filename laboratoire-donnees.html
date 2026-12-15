@@ -81,7 +81,6 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <p id="cleanStatus" class="status" aria-live="polite">Aucune modification de nettoyage effectuée.</p></section>
 <section class="panel"><h2>7. Exporter les résultats</h2><p class="muted">Téléchargez la base de travail nettoyée ou le rapport descriptif au format CSV.</p><div class="actions"><button id="exportDataBtn" type="button">Télécharger la base de travail CSV</button><button id="exportReportBtn" class="gold" type="button">Télécharger le rapport CSV</button></div></section>
 
-<!-- MODULE STATISTIQUE AJOUTÉ DIRECTEMENT AU LABORATOIRE -->
 <section class="panel" id="inferentialModule">
 <h2>8. Analyses statistiques et tableaux croisés</h2>
 <p class="muted">Sélectionnez les variables de la base importée. Les analyses utilisent uniquement les observations complètes pour les variables concernées.</p>
@@ -100,14 +99,14 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 </div>
 <button id="runT" type="button">Calculer le test t de Welch</button><div id="tResult" aria-live="polite"></div>
 <h3>8.3 ANOVA à un facteur — trois groupes ou plus</h3>
-<p class="muted">Comparer la moyenne d'une variable quantitative entre au moins trois groupes indépendants.</p>
+<p class="muted">Comparer la moyenne d'une variable quantitative entre au moins trois groupes indépendants. Le laboratoire affiche l'ANOVA classique, le test de Brown-Forsythe pour l'homogénéité des variances, l'ANOVA de Welch et les comparaisons deux à deux de Welch ajustées par Holm.</p>
 <div class="stat-controls">
 <div><label for="aVariable">Variable quantitative</label><select id="aVariable"></select></div>
 <div><label for="aGroup">Facteur (au moins 3 modalités)</label><select id="aGroup"></select></div>
 </div>
-<button id="runA" type="button">Calculer l'ANOVA</button><div id="aResult" aria-live="polite"></div>
+<button id="runA" type="button">Calculer les analyses de variance</button><div id="aResult" aria-live="polite"></div>
 <div class="actions"><button id="exportStatsBtn" class="gold" type="button">Exporter les résultats statistiques CSV</button></div>
-<div class="warning"><strong>Précautions d'interprétation :</strong> les tests sont exploratoires. Le Chi-deux peut être inadapté si les effectifs théoriques sont faibles. Le test t et l'ANOVA supposent notamment des observations indépendantes ; vérifier les distributions, valeurs aberrantes et hypothèses avant interprétation. Une valeur p ne mesure pas la taille de l'effet et ne prouve pas une causalité. L'ANOVA ne fournit pas ici de tests post-hoc. Aucun diagnostic clinique n'est produit.</div>
+<div class="warning"><strong>Précautions d'interprétation :</strong> les tests supposent des observations indépendantes. Brown-Forsythe évalue l'homogénéité des variances ; l'ANOVA de Welch est une alternative lorsque cette hypothèse est mise en défaut. Les comparaisons post-hoc de Welch avec correction de Holm contrôlent le risque lié aux comparaisons multiples. Vérifier la distribution des résidus, les valeurs aberrantes et la pertinence du plan d'échantillonnage. Une valeur p ne mesure pas la taille de l'effet et ne prouve pas une causalité. Aucun diagnostic clinique n'est produit.</div>
 </section>
 </section>
 
@@ -157,19 +156,10 @@ reportRows=[["Rapport descriptif ARSNH"],["Fichier",currentFileName],["Observati
 function renderCategories(){const select=$("categorySelect"),previous=select.value,cat=categoricalColumns();select.innerHTML=cat.map(c=>'<option value="'+c.index+'">'+esc(c.name)+'</option>').join("");if(cat.some(c=>String(c.index)===previous))select.value=previous;showCategory();}
 function showCategory(){const i=Number($("categorySelect").value);if(!Number.isInteger(i)||!headers[i]){$("categoryChart").innerHTML='<div class="empty">Aucune variable qualitative détectée.</div>';$("categoricalTable").innerHTML="";return;}const vals=records.map(r=>r[i]).filter(v=>!missing(v)),freq={};vals.forEach(v=>freq[v]=(freq[v]||0)+1);const entries=Object.entries(freq).sort((a,b)=>b[1]-a[1]);$("categoryChart").innerHTML=entries.slice(0,12).map(([label,n])=>'<div class="chart-row"><span>'+esc(label)+'</span><div class="bar-bg"><div class="bar" style="width:'+(n/vals.length*100)+'%"></div></div><strong>'+n+'</strong></div>').join("");$("categoricalTable").innerHTML=table(["Variable","Modalité","Effectif","Pourcentage"],entries.map(([v,n])=>[headers[i],v,n,(n/vals.length*100).toFixed(1)+" %"]));}
 function loadSample(){
-/* Jeu entièrement fictif : 60 couples, avec catégories équilibrées pour illustrer les tests. */
 const sample=[["ID","age_mere_ans","age_enfant_mois","sexe_enfant","score_DAM_sur_10","score_DAE_sur_8","HFIAS_score","statut_nutritionnel","niveau_instruction_mere"]];
 const sexes=["F","M"],statuts=["Normal","MAM","MAS"],instructions=["Aucun","Primaire","Secondaire ou plus"];
-for(let i=0;i<60;i++){
- const sex=sexes[i%2],statut=statuts[Math.floor(i/2)%3],instruction=instructions[Math.floor(i/3)%3];
- const ageMere=21+((i*7)%19),ageEnfant=6+((i*5)%18);
- const dam=4+((i*3+Math.floor(i/6))%6),dae=3+((i*5+Math.floor(i/4))%6),hfias=(i*7)%16;
- const row=[String(i+1).padStart(3,"0"),String(ageMere),String(ageEnfant),sex,String(dam),String(dae),String(hfias),statut,instruction];
- if(i===7)row[4]=""; // Une seule valeur manquante volontaire pour l'exercice.
- sample.push(row);
-}
-importRows(sample,"exemple_pedagogique_arsnh");
-$("status").textContent="Exemple pédagogique chargé : 60 observations fictives, 9 variables et une valeur manquante. Les données sont synthétiques et ne représentent aucune enquête réelle.";
+for(let i=0;i<60;i++){const sex=sexes[i%2],statut=statuts[Math.floor(i/2)%3],instruction=instructions[Math.floor(i/3)%3];const ageMere=21+((i*7)%19),ageEnfant=6+((i*5)%18);const dam=4+((i*3+Math.floor(i/6))%6),dae=3+((i*5+Math.floor(i/4))%6),hfias=(i*7)%16;const row=[String(i+1).padStart(3,"0"),String(ageMere),String(ageEnfant),sex,String(dam),String(dae),String(hfias),statut,instruction];if(i===7)row[4]="";sample.push(row);}
+importRows(sample,"exemple_pedagogique_arsnh");$("status").textContent="Exemple pédagogique chargé : 60 observations fictives, 9 variables et une valeur manquante. Les données sont synthétiques et ne représentent aucune enquête réelle.";
 }
 function downloadCSV(data,filename){const csv=data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function removeDuplicates(){const seen=new Set(),before=records.length;records=records.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true;});$("cleanStatus").textContent=(before-records.length)+" doublon(s) exact(s) supprimé(s).";render();}
@@ -191,63 +181,111 @@ function betacf(a,b,x){const qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Ma
 function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
 function pChi(x,df){return Math.max(0,Math.min(1,1-gammaP(df/2,x/2)));}
 function logChoose(n,k){if(k<0||k>n)return -Infinity;return gammaln(n+1)-gammaln(k+1)-gammaln(n-k+1);}
-function fisherExact2x2(m){
- const a=m[0][0],b=m[0][1],c=m[1][0],d=m[1][1],r1=a+b,r2=c+d,c1=a+c,n=r1+r2;
- const lo=Math.max(0,c1-r2),hi=Math.min(r1,c1);
- const logP=x=>logChoose(r1,x)+logChoose(r2,c1-x)-logChoose(n,c1);
- const observed=logP(a);let total=0;
- for(let x=lo;x<=hi;x++){const lp=logP(x);if(lp<=observed+1e-12)total+=Math.exp(lp);}
- return Math.min(1,total);
-}
+function fisherExact2x2(m){const a=m[0][0],b=m[0][1],c=m[1][0],d=m[1][1],r1=a+b,r2=c+d,c1=a+c,n=r1+r2;const lo=Math.max(0,c1-r2),hi=Math.min(r1,c1);const logP=x=>logChoose(r1,x)+logChoose(r2,c1-x)-logChoose(n,c1);const observed=logP(a);let total=0;for(let x=lo;x<=hi;x++){const lp=logP(x);if(lp<=observed+1e-12)total+=Math.exp(lp);}return Math.min(1,total);}
 function pT(t,df){return ibeta(df/(df+t*t),df/2,.5);}
 function pF(f,df1,df2){return ibeta(df2/(df2+df1*f),df2/2,df1/2);}
 function fmt(x,d=4){return Number.isFinite(x)?x.toFixed(d).replace(".",","):"—";}
 function optionsFor(select,items){select.innerHTML=items.map(x=>'<option value="'+x.index+'">'+esc(x.name)+'</option>').join("");}
-function populateStatSelects(){
- const cats=categoricalColumns(),nums=numericColumns();
- const twoGroups=cats.filter(c=>new Set(records.map(r=>r[c.index]).filter(v=>!missing(v))).size===2);
- const threeGroups=cats.filter(c=>new Set(records.map(r=>r[c.index]).filter(v=>!missing(v))).size>=3);
- optionsFor($("chiRow"),cats);optionsFor($("chiCol"),cats);
- optionsFor($("tGroup"),twoGroups);optionsFor($("aGroup"),threeGroups);
- ["tVariable","aVariable"].forEach(id=>optionsFor($(id),nums));
- if(cats.length>1)$("chiCol").selectedIndex=1;
-}
+function populateStatSelects(){const cats=categoricalColumns(),nums=numericColumns();const twoGroups=cats.filter(c=>new Set(records.map(r=>r[c.index]).filter(v=>!missing(v))).size===2);const threeGroups=cats.filter(c=>new Set(records.map(r=>r[c.index]).filter(v=>!missing(v))).size>=3);optionsFor($("chiRow"),cats);optionsFor($("chiCol"),cats);optionsFor($("tGroup"),twoGroups);optionsFor($("aGroup"),threeGroups);["tVariable","aVariable"].forEach(id=>optionsFor($(id),nums));if(cats.length>1)$("chiCol").selectedIndex=1;}
 function resultKpis(items){return '<div class="kpis">'+items.map(x=>'<div class="kpi"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong></div>').join("")+'</div>';}
 function logResult(title,lines){statisticalLog.push([title,...lines]);}
-function runChi(){const ri=Number($("chiRow").value),ci=Number($("chiCol").value);if(!Number.isInteger(ri)||!Number.isInteger(ci)||ri===ci){$("chiResult").innerHTML='<p class="error-text">Sélectionnez deux variables qualitatives différentes.</p>';return;}
-const rLevels=[...new Set(records.map(r=>r[ri]).filter(v=>!missing(v)))],cLevels=[...new Set(records.map(r=>r[ci]).filter(v=>!missing(v)))];if(rLevels.length<2||cLevels.length<2){$("chiResult").innerHTML='<p class="error-text">Chaque variable doit présenter au moins deux modalités.</p>';return;}if(rLevels.length*cLevels.length>400){$("chiResult").innerHTML='<p class="error-text">Tableau trop grand (plus de 400 cellules). Regroupez les modalités uniquement si cela est scientifiquement justifié.</p>';return;}
-const mat=rLevels.map(()=>cLevels.map(()=>0)),rt=rLevels.map(()=>0),ct=cLevels.map(()=>0);let n=0;records.forEach(r=>{const x=r[ri],y=r[ci],i=rLevels.indexOf(x),j=cLevels.indexOf(y);if(!missing(x)&&!missing(y)&&i>=0&&j>=0){mat[i][j]++;rt[i]++;ct[j]++;n++;}});
-if(!n){$("chiResult").innerHTML='<p class="error-text">Aucune observation complète.</p>';return;}
-let chi=0,minE=Infinity,low=0;mat.forEach((row,i)=>row.forEach((o,j)=>{const e=rt[i]*ct[j]/n;if(e<minE)minE=e;if(e<5)low++;chi+=(o-e)**2/e;}));const df=(rLevels.length-1)*(cLevels.length-1),pChiValue=pChi(chi,df),useFisher=rLevels.length===2&&cLevels.length===2&&low>0,p=useFisher?fisherExact2x2(mat):pChiValue;
-const body=mat.map((row,i)=>'<tr><td>'+esc(rLevels[i])+'</td>'+row.map(v=>'<td>'+v+'</td>').join("")+'<td><b>'+rt[i]+'</b></td></tr>').join("");
-let html='<div class="table-wrap"><table><thead><tr><th>'+esc(headers[ri])+' / '+esc(headers[ci])+'</th>'+cLevels.map(v=>'<th>'+esc(v)+'</th>').join("")+'<th>Total</th></tr></thead><tbody>'+body+'<tr><th>Total</th>'+ct.map(v=>'<th>'+v+'</th>').join("")+'<th>'+n+'</th></tr></tbody></table></div><div class="result-box"><b>'+(useFisher?'Test exact de Fisher (tableau 2 × 2)':'Chi-deux de Pearson')+'</b>'+resultKpis([["χ² de Pearson",fmt(chi)],["Degrés de liberté",df],[useFisher?"Valeur p exacte":"Valeur p",p<.0001?"< 0,0001":fmt(p)],["Effectif analysé",n]])+
-(low?(useFisher?'<div class="warning">Au moins un effectif théorique est inférieur à 5. Pour ce tableau 2 × 2, la valeur p affichée est celle du test exact bilatéral de Fisher. Le χ² est fourni à titre descriptif.</div>':'<div class="warning">'+low+' cellule(s) ont un effectif théorique inférieur à 5 (minimum attendu '+fmt(minE)+'). L’approximation du Chi-deux peut être inadaptée. Pour un tableau plus grand que 2 × 2, envisager une méthode exacte ou Monte-Carlo adaptée.</div>'):'<p>Aucun effectif théorique inférieur à 5 détecté.</p>')+'<small>Observations avec données complètes sur ces deux variables. Le test ne démontre pas une causalité.</small></div>';
-$("chiResult").innerHTML=html;logResult((useFisher?"Fisher exact":"Chi-deux")+" — "+headers[ri]+" × "+headers[ci],[["Statistique χ² descriptive",chi],["ddl",df],["Valeur p utilisée",p],["N",n],["Cellules attendues < 5",low],["Test",useFisher?"Fisher exact bilatéral":"Chi-deux de Pearson"]]);}
+function runChi(){const ri=Number($("chiRow").value),ci=Number($("chiCol").value);if(!Number.isInteger(ri)||!Number.isInteger(ci)||ri===ci){$("chiResult").innerHTML='<p class="error-text">Sélectionnez deux variables qualitatives différentes.</p>';return;}const rLevels=[...new Set(records.map(r=>r[ri]).filter(v=>!missing(v)))],cLevels=[...new Set(records.map(r=>r[ci]).filter(v=>!missing(v)))];if(rLevels.length<2||cLevels.length<2){$("chiResult").innerHTML='<p class="error-text">Chaque variable doit présenter au moins deux modalités.</p>';return;}if(rLevels.length*cLevels.length>400){$("chiResult").innerHTML='<p class="error-text">Tableau trop grand (plus de 400 cellules). Regroupez les modalités uniquement si cela est scientifiquement justifié.</p>';return;}const mat=rLevels.map(()=>cLevels.map(()=>0)),rt=rLevels.map(()=>0),ct=cLevels.map(()=>0);let n=0;records.forEach(r=>{const x=r[ri],y=r[ci],i=rLevels.indexOf(x),j=cLevels.indexOf(y);if(!missing(x)&&!missing(y)&&i>=0&&j>=0){mat[i][j]++;rt[i]++;ct[j]++;n++;}});if(!n){$("chiResult").innerHTML='<p class="error-text">Aucune observation complète.</p>';return;}let chi=0,minE=Infinity,low=0;mat.forEach((row,i)=>row.forEach((o,j)=>{const e=rt[i]*ct[j]/n;if(e<minE)minE=e;if(e<5)low++;chi+=(o-e)**2/e;}));const df=(rLevels.length-1)*(cLevels.length-1),pChiValue=pChi(chi,df),useFisher=rLevels.length===2&&cLevels.length===2&&low>0,p=useFisher?fisherExact2x2(mat):pChiValue;const body=mat.map((row,i)=>'<tr><td>'+esc(rLevels[i])+'</td>'+row.map(v=>'<td>'+v+'</td>').join("")+'<td><b>'+rt[i]+'</b></td></tr>').join("");let html='<div class="table-wrap"><table><thead><tr><th>'+esc(headers[ri])+' / '+esc(headers[ci])+'</th>'+cLevels.map(v=>'<th>'+esc(v)+'</th>').join("")+'<th>Total</th></tr></thead><tbody>'+body+'<tr><th>Total</th>'+ct.map(v=>'<th>'+v+'</th>').join("")+'<th>'+n+'</th></tr></tbody></table></div><div class="result-box"><b>'+(useFisher?'Test exact de Fisher (tableau 2 × 2)':'Chi-deux de Pearson')+'</b>'+resultKpis([["χ² de Pearson",fmt(chi)],["Degrés de liberté",df],[useFisher?"Valeur p exacte":"Valeur p",p<.0001?"< 0,0001":fmt(p)],["Effectif analysé",n]])+(low?(useFisher?'<div class="warning">Au moins un effectif théorique est inférieur à 5. Pour ce tableau 2 × 2, la valeur p affichée est celle du test exact bilatéral de Fisher. Le χ² est fourni à titre descriptif.</div>':'<div class="warning">'+low+' cellule(s) ont un effectif théorique inférieur à 5 (minimum attendu '+fmt(minE)+'). L’approximation du Chi-deux peut être inadaptée. Pour un tableau plus grand que 2 × 2, envisager une méthode exacte ou Monte-Carlo adaptée.</div>'):'<p>Aucun effectif théorique inférieur à 5 détecté.</p>')+'<small>Observations avec données complètes sur ces deux variables. Le test ne démontre pas une causalité.</small></div>';$("chiResult").innerHTML=html;logResult((useFisher?"Fisher exact":"Chi-deux")+" — "+headers[ri]+" × "+headers[ci],[["Statistique χ² descriptive",chi],["ddl",df],["Valeur p utilisée",p],["N",n],["Cellules attendues < 5",low],["Test",useFisher?"Fisher exact bilatéral":"Chi-deux de Pearson"]]);}
 function groupNumeric(valueIndex,groupIndex){const map=new Map();records.forEach(r=>{const val=number(r[valueIndex]),g=r[groupIndex];if(val===null||missing(g))return;if(!map.has(g))map.set(g,[]);map.get(g).push(val);});return map;}
-function runT(){const vi=Number($("tVariable").value),gi=Number($("tGroup").value);if(!Number.isInteger(vi)||!Number.isInteger(gi)||vi===gi){$("tResult").innerHTML='<p class="error-text">Sélectionnez deux variables différentes.</p>';return;}
-const groups=groupNumeric(vi,gi);if(groups.size!==2){$("tResult").innerHTML='<p class="error-text">La variable de groupe doit avoir exactement deux modalités observées. Choisissez une autre variable ou recodez les catégories.</p>';return;}
-const [[name1,x],[name2,y]]=[...groups.entries()];if(x.length<2||y.length<2){$("tResult").innerHTML='<p class="error-text">Il faut au moins deux observations valides dans chaque groupe.</p>';return;}
-const mx=mean(x),my=mean(y),vx=sd(x,mx)**2,vy=sd(y,my)**2,se=Math.sqrt(vx/x.length+vy/y.length);if(!se){$("tResult").innerHTML='<p class="error-text">Variance nulle dans les deux groupes : le test t n’est pas calculable.</p>';return;}
-const t=(mx-my)/se,df=(vx/x.length+vy/y.length)**2/((vx/x.length)**2/(x.length-1)+(vy/y.length)**2/(y.length-1)),p=pT(Math.abs(t),df);
-const html=table(["Groupe","N","Moyenne","Écart-type"],[[name1,x.length,fmt(mx,3),fmt(Math.sqrt(vx),3)],[name2,y.length,fmt(my,3),fmt(Math.sqrt(vy),3)]])+'<div class="result-box"><b>Test t de Welch bilatéral</b>'+resultKpis([["Différence des moyennes",fmt(mx-my)],["t",fmt(t)],["Degrés de liberté",fmt(df,2)],["Valeur p",p<.0001?"< 0,0001":fmt(p)],["N analysé",x.length+y.length]])+'<small>Variable quantitative : '+esc(headers[vi])+'. Groupes indépendants supposés. Vérifier les distributions et les valeurs aberrantes.</small></div>';
-$("tResult").innerHTML=html;logResult("Test t Welch — "+headers[vi]+" selon "+headers[gi],[["Groupe 1",name1],["N groupe 1",x.length],["Moyenne groupe 1",mx],["Groupe 2",name2],["N groupe 2",y.length],["Moyenne groupe 2",my],["Différence",mx-my],["t",t],["ddl",df],["Valeur p",p]]);}
-function runA(){const vi=Number($("aVariable").value),gi=Number($("aGroup").value);if(!Number.isInteger(vi)||!Number.isInteger(gi)||vi===gi){$("aResult").innerHTML='<p class="error-text">Sélectionnez deux variables différentes.</p>';return;}
-const groups=[...groupNumeric(vi,gi).entries()];if(groups.length<3||groups.some(g=>g[1].length<2)){$("aResult").innerHTML='<p class="error-text">Il faut au moins trois groupes, avec au moins deux observations valides par groupe.</p>';return;}
-const all=groups.flatMap(g=>g[1]),grand=mean(all);let ssb=0,ssw=0;
-const rowsOut=groups.map(([name,vals])=>{const m=mean(vals),s=sd(vals,m);ssb+=vals.length*(m-grand)**2;ssw+=(vals.length-1)*s*s;return [name,vals.length,fmt(m,3),fmt(s,3)];});
-const df1=groups.length-1,df2=all.length-groups.length,msb=ssb/df1,msw=ssw/df2;if(msw===0){$("aResult").innerHTML='<p class="error-text">La variance intra-groupes est nulle : F n’est pas calculable.</p>';return;}
-const F=msb/msw,p=pF(F,df1,df2),eta2=ssb/(ssb+ssw);
-/* Comparaisons post-hoc exploratoires : tests t de Welch par paires, correction de Holm. */
-const pairs=[];for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){
- const [nameA,x]=groups[i],[nameB,y]=groups[j],mA=mean(x),mB=mean(y),vA=sd(x,mA)**2,vB=sd(y,mB)**2;
- const se2=vA/x.length+vB/y.length;if(se2===0)continue;
- const t=(mA-mB)/Math.sqrt(se2),df=se2**2/((vA/x.length)**2/(x.length-1)+(vB/y.length)**2/(y.length-1));
- pairs.push({nameA,nameB,diff:mA-mB,t,df,p:pT(Math.abs(t),df)});
+function runT(){const vi=Number($("tVariable").value),gi=Number($("tGroup").value);if(!Number.isInteger(vi)||!Number.isInteger(gi)||vi===gi){$("tResult").innerHTML='<p class="error-text">Sélectionnez deux variables différentes.</p>';return;}const groups=groupNumeric(vi,gi);if(groups.size!==2){$("tResult").innerHTML='<p class="error-text">La variable de groupe doit avoir exactement deux modalités observées. Choisissez une autre variable ou recodez les catégories.</p>';return;}const [[name1,x],[name2,y]]=[...groups.entries()];if(x.length<2||y.length<2){$("tResult").innerHTML='<p class="error-text">Il faut au moins deux observations valides dans chaque groupe.</p>';return;}const mx=mean(x),my=mean(y),vx=sd(x,mx)**2,vy=sd(y,my)**2,se=Math.sqrt(vx/x.length+vy/y.length);if(!se){$("tResult").innerHTML='<p class="error-text">Variance nulle dans les deux groupes : le test t n’est pas calculable.</p>';return;}const t=(mx-my)/se,df=(vx/x.length+vy/y.length)**2/((vx/x.length)**2/(x.length-1)+(vy/y.length)**2/(y.length-1)),p=pT(Math.abs(t),df);const html=table(["Groupe","N","Moyenne","Écart-type"],[[name1,x.length,fmt(mx,3),fmt(Math.sqrt(vx),3)],[name2,y.length,fmt(my,3),fmt(Math.sqrt(vy),3)]])+'<div class="result-box"><b>Test t de Welch bilatéral</b>'+resultKpis([["Différence des moyennes",fmt(mx-my)],["t",fmt(t)],["Degrés de liberté",fmt(df,2)],["Valeur p",p<.0001?"< 0,0001":fmt(p)],["N analysé",x.length+y.length]])+'<small>Variable quantitative : '+esc(headers[vi])+'. Groupes indépendants supposés. Vérifier les distributions et les valeurs aberrantes.</small></div>';$("tResult").innerHTML=html;logResult("Test t Welch — "+headers[vi]+" selon "+headers[gi],[["Groupe 1",name1],["N groupe 1",x.length],["Moyenne groupe 1",mx],["Groupe 2",name2],["N groupe 2",y.length],["Moyenne groupe 2",my],["Différence",mx-my],["t",t],["ddl",df],["Valeur p",p]]);}
+
+/* Brown-Forsythe : ANOVA appliquée aux écarts absolus à la médiane de chaque groupe. */
+function brownForsythe(groups){
+ const deviations=groups.map(g=>{const med=median(g);return g.map(v=>Math.abs(v-med));});
+ const all=deviations.flat(),k=deviations.length,n=all.length;
+ if(k<2||deviations.some(g=>g.length<2))return null;
+ const grand=mean(all);let ssBetween=0,ssWithin=0;
+ deviations.forEach(g=>{const gm=mean(g);ssBetween+=g.length*(gm-grand)**2;g.forEach(v=>{ssWithin+=(v-gm)**2;});});
+ const df1=k-1,df2=n-k;if(df2<=0||ssWithin===0)return null;
+ const f=(ssBetween/df1)/(ssWithin/df2);
+ return {f,p:pF(f,df1,df2),df1,df2};
 }
-const sorted=[...pairs].sort((a,b)=>a.p-b.p);let previous=0;sorted.forEach((o,i)=>{o.pHolm=Math.min(1,Math.max(previous,(pairs.length-i)*o.p));previous=o.pHolm;});
-const postRows=pairs.map(o=>[o.nameA+" vs "+o.nameB,fmt(o.diff,3),fmt(o.t,3),fmt(o.df,2),o.p<.0001?"< 0,0001":fmt(o.p),o.pHolm<.0001?"< 0,0001":fmt(o.pHolm)]);
-const html=table(["Groupe","N","Moyenne","Écart-type"],rowsOut)+'<div class="result-box"><b>ANOVA à un facteur</b>'+resultKpis([["F",fmt(F)],["ddl inter / intra",df1+" / "+df2],["Valeur p",p<.0001?"< 0,0001":fmt(p)],["N analysé",all.length],["Eta carré (η²)",fmt(eta2)]])+'<h3>Comparaisons post-hoc exploratoires</h3><p class="muted">Tests t de Welch par paires avec correction de Holm pour les comparaisons multiples. Cette procédure est distincte du Tukey HSD ; elle ne remplace pas l’évaluation des hypothèses et doit être interprétée avec prudence.</p>'+table(["Comparaison","Différence","t","ddl","p brute","p ajustée (Holm)"],postRows)+'<small>Variable quantitative : '+esc(headers[vi])+'. Vérifier l’indépendance, la normalité des résidus et l’homogénéité des variances. En cas d’hétérogénéité marquée, considérer une ANOVA de Welch plutôt que l’ANOVA classique.</small></div>';
-$("aResult").innerHTML=html;logResult("ANOVA — "+headers[vi]+" selon "+headers[gi],[["F",F],["ddl inter",df1],["ddl intra",df2],["Valeur p",p],["N",all.length],["Eta carré",eta2],...rowsOut.map(r=>["Groupe "+r[0], "N="+r[1]+", moyenne="+r[2]+", ET="+r[3]]),...pairs.flatMap(o=>[["Post-hoc "+o.nameA+" vs "+o.nameB+" — p brute",o.p],["Post-hoc "+o.nameA+" vs "+o.nameB+" — p Holm",o.pHolm]])]);}
+
+/* ANOVA de Welch : correction pour variances inégales et tailles de groupes différentes. */
+function welchAnova(groups){
+ const k=groups.length;
+ if(k<2||groups.some(g=>g.length<2))return null;
+ const means=groups.map(mean),variances=groups.map(g=>{const s=sd(g,mean(g));return s===null?NaN:s*s;});
+ if(variances.some(v=>!Number.isFinite(v)||v<=0))return null;
+ const weights=groups.map((g,i)=>g.length/variances[i]),W=weights.reduce((a,b)=>a+b,0);
+ const weightedMean=weights.reduce((s,w,i)=>s+w*means[i],0)/W;
+ const numerator=weights.reduce((s,w,i)=>s+w*(means[i]-weightedMean)**2,0)/(k-1);
+ const correction=weights.reduce((s,w,i)=>s+(1-w/W)**2/(groups[i].length-1),0);
+ if(!(correction>0))return null;
+ const f=numerator/(1+(2*(k-2)/(k*k-1))*correction),df1=k-1,df2=(k*k-1)/(3*correction);
+ return {f,p:pF(f,df1,df2),df1,df2};
+}
+
+/* Comparaison de Welch pour deux groupes, réutilisée dans les post-hoc. */
+function welchPair(x,y){
+ if(x.length<2||y.length<2)return null;
+ const mx=mean(x),my=mean(y),vx=sd(x,mx)**2,vy=sd(y,my)**2;
+ const a=vx/x.length,b=vy/y.length,se2=a+b;
+ if(!(se2>0))return null;
+ const df=se2**2/(a*a/(x.length-1)+b*b/(y.length-1));
+ const t=(mx-my)/Math.sqrt(se2);
+ return {difference:mx-my,t,df,p:pT(Math.abs(t),df)};
+}
+
+/* Correction séquentielle de Holm-Bonferroni. */
+function holmAdjust(items){
+ const sorted=items.map((x,i)=>({...x,_i:i})).sort((a,b)=>a.p-b.p);
+ let running=0;sorted.forEach((x,i)=>{running=Math.max(running,Math.min(1,(sorted.length-i)*x.p));x.pHolm=running;});
+ return sorted.sort((a,b)=>a._i-b._i);
+}
+
+function runA(){
+ const vi=Number($("aVariable").value),gi=Number($("aGroup").value);
+ if(!Number.isInteger(vi)||!Number.isInteger(gi)||vi===gi){$("aResult").innerHTML='<p class="error-text">Sélectionnez une variable quantitative et une variable de groupe différentes.</p>';return;}
+ const grouped=[...groupNumeric(vi,gi).entries()];
+ if(grouped.length<3){$("aResult").innerHTML='<p class="error-text">Il faut au moins trois groupes observés pour cette analyse.</p>';return;}
+ if(grouped.some(g=>g[1].length<2)){$("aResult").innerHTML='<p class="error-text">Chaque groupe doit contenir au moins deux observations quantitatives valides. Aucun groupe n’est exclu automatiquement.</p>';return;}
+ const groups=grouped.map(g=>g[1]),all=groups.flat(),grand=mean(all),k=groups.length,N=all.length;
+ let ssBetween=0,ssWithin=0;
+ const groupRows=grouped.map(([name,vals])=>{
+  const m=mean(vals),s=sd(vals,m);ssBetween+=vals.length*(m-grand)**2;ssWithin+=(vals.length-1)*s*s;
+  return [name,vals.length,fmt(m,3),fmt(s,3)];
+ });
+ const df1=k-1,df2=N-k,msb=ssBetween/df1,msw=ssWithin/df2;
+ const classical=msw>0?{f:msb/msw,p:pF(msb/msw,df1,df2)}:null;
+ const eta2=(ssBetween+ssWithin)>0?ssBetween/(ssBetween+ssWithin):null;
+ const bf=brownForsythe(groups),welch=welchAnova(groups);
+
+ const rawPairs=[];
+ for(let i=0;i<grouped.length;i++)for(let j=i+1;j<grouped.length;j++){
+  const result=welchPair(grouped[i][1],grouped[j][1]);
+  if(result)rawPairs.push({nameA:grouped[i][0],nameB:grouped[j][0],...result});
+ }
+ const pairs=holmAdjust(rawPairs);
+ const pairRows=pairs.map(o=>[o.nameA+" vs "+o.nameB,fmt(o.difference,3),fmt(o.t,3),fmt(o.df,2),o.p<.0001?"< 0,0001":fmt(o.p),o.pHolm<.0001?"< 0,0001":fmt(o.pHolm)]);
+ const varianceText=bf===null?"Brown-Forsythe non calculable (vérifier les dispersions et effectifs).":(bf.p<0.05?"L'hypothèse d'homogénéité des variances est mise en doute au seuil de 5 %.":"Le test ne met pas en évidence d'hétérogénéité des variances au seuil de 5 %.");
+ const welchText=welch===null?"ANOVA de Welch non calculable : au moins un groupe peut avoir une variance nulle.":"ANOVA de Welch calculée avec correction des variances inégales.";
+ const html=table(["Groupe","N","Moyenne","Écart-type"],groupRows)+
+ '<div class="result-box"><h3>ANOVA classique</h3>'+
+ (classical?resultKpis([["F",fmt(classical.f)],["ddl inter / intra",df1+" / "+df2],["Valeur p",classical.p<.0001?"< 0,0001":fmt(classical.p)],["N analysé",N],["Eta carré (η²)",eta2===null?"—":fmt(eta2)]]):'<p class="warning">ANOVA classique non calculable : variance intra-groupes nulle.</p>')+
+ '<h3>Test de Brown-Forsythe</h3>'+
+ (bf?resultKpis([["F",fmt(bf.f)],["ddl",bf.df1+" / "+bf.df2],["Valeur p",bf.p<.0001?"< 0,0001":fmt(bf.p)]]):'<p class="warning">Statistique non calculable pour ces données.</p>')+
+ '<p class="muted">'+varianceText+'</p>'+
+ '<h3>ANOVA de Welch</h3>'+
+ (welch?resultKpis([["F de Welch",fmt(welch.f)],["ddl",fmt(welch.df1,2)+" / "+fmt(welch.df2,2)],["Valeur p",welch.p<.0001?"< 0,0001":fmt(welch.p)]]):'<p class="warning">'+welchText+'</p>')+
+ '<p class="muted">'+welchText+'</p>'+
+ '<h3>Comparaisons post-hoc : Welch avec correction de Holm</h3>'+
+ '<p class="muted">Chaque paire de groupes est comparée par un test t de Welch bilatéral. Les valeurs p sont ajustées par la méthode séquentielle de Holm-Bonferroni.</p>'+
+ (pairRows.length?table(["Comparaison","Différence des moyennes","t","ddl","p brute","p ajustée (Holm)"],pairRows):'<p class="warning">Aucune comparaison post-hoc calculable (variances nulles ou effectifs insuffisants dans les paires concernées).</p>')+
+ '<small>Variable quantitative : '+esc(headers[vi])+' ; facteur : '+esc(headers[gi])+'. Les groupes sont supposés indépendants. Brown-Forsythe examine l’égalité des variances, et non la normalité. Les tests ne corrigent pas un défaut d’indépendance ni un biais d’échantillonnage.</small></div>';
+ $("aResult").innerHTML=html;
+ const log=[["N total",N],["Nombre de groupes",k],["Eta carré classique",eta2===null?"non calculable":eta2]];
+ if(classical)log.push(["ANOVA classique F",classical.f],["ANOVA classique ddl inter",df1],["ANOVA classique ddl intra",df2],["ANOVA classique p",classical.p]);
+ if(bf)log.push(["Brown-Forsythe F",bf.f],["Brown-Forsythe ddl inter",bf.df1],["Brown-Forsythe ddl intra",bf.df2],["Brown-Forsythe p",bf.p]);
+ if(welch)log.push(["ANOVA Welch F",welch.f],["ANOVA Welch ddl inter",welch.df1],["ANOVA Welch ddl intra",welch.df2],["ANOVA Welch p",welch.p]);
+ groupRows.forEach(r=>log.push(["Groupe "+r[0],"N="+r[1]+", moyenne="+r[2]+", ET="+r[3]]));
+ pairs.forEach(o=>log.push(["Post-hoc "+o.nameA+" vs "+o.nameB+" — différence",o.difference],["Post-hoc "+o.nameA+" vs "+o.nameB+" — p brute",o.p],["Post-hoc "+o.nameA+" vs "+o.nameB+" — p Holm",o.pHolm]));
+ logResult("Analyses de variance — "+headers[vi]+" selon "+headers[gi],log);
+}
 $("runChi").addEventListener("click",runChi);$("runT").addEventListener("click",runT);$("runA").addEventListener("click",runA);
 $("exportStatsBtn").addEventListener("click",()=>{if(!statisticalLog.length){$("status").textContent="Aucun test statistique n’a encore été calculé.";return;}const out=[["Résultats statistiques ARSNH"],["Analyse","Indicateur","Valeur"]];statisticalLog.forEach(item=>item.slice(1).forEach(pair=>out.push([item[0],pair[0],pair[1]])));downloadCSV(out,"resultats_statistiques_arsnh_"+currentFileName+".csv");});
 </script>
