@@ -1,467 +1,214 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Laboratoire ARSNH : importation, nettoyage, analyse descriptive et visualisation des données nutritionnelles.">
+<meta name="description" content="Laboratoire ARSNH : importation, nettoyage, analyse descriptive, tests statistiques et visualisation des données nutritionnelles.">
 <meta name="theme-color" content="#173b32">
 <title>Laboratoire des données | ARSNH</title>
 <style>
-:root{
- --green:#173b32;--green2:#28634d;--light:#edf5ef;
- --bg:#f5f8f6;--text:#26352d;--muted:#68766e;
- --border:#dce6df;--gold:#d8a94e;--white:#fff;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-header{background:var(--green);color:white;padding:23px 5%}
-.header-inner,main{max-width:1180px;margin:auto}
+:root{--green:#173b32;--green2:#28634d;--light:#edf5ef;--bg:#f5f8f6;--text:#26352d;--muted:#68766e;--border:#dce6df;--gold:#d8a94e;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--green);color:white;padding:23px 5%}.header-inner,main{max-width:1180px;margin:auto}
 .brand{color:#e5d29c;font-size:12px;font-weight:bold;letter-spacing:1px;text-decoration:none}
-header h1{margin:12px 0 5px;font-size:29px}
-header p{color:#e1eee6;margin:0}
-nav{display:flex;flex-wrap:wrap;gap:17px;margin-top:17px}
-nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}
-nav a:hover{color:#e5d29c}
-main{padding:28px 16px 55px}
-.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:21px;margin-bottom:20px}
-h2{color:var(--green);font-size:20px;margin:0 0 14px}
-h3{color:var(--green);font-size:16px;margin:22px 0 10px}
-p{margin-top:7px}
-.muted{color:var(--muted);font-size:13px}
-.notice{padding:13px;border-left:4px solid var(--gold);background:#fffaf0;color:#66522a;font-size:13px;border-radius:4px;margin:14px 0}
+header h1{margin:12px 0 5px;font-size:29px}header p{color:#e1eee6;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:17px;margin-top:17px}nav a{color:white;text-decoration:none;font-size:13px;font-weight:bold}nav a:hover{color:#e5d29c}
+main{padding:28px 16px 55px}.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:21px;margin-bottom:20px}
+h2{color:var(--green);font-size:20px;margin:0 0 14px}h3{color:var(--green);font-size:16px;margin:22px 0 10px}p{margin-top:7px}
+.muted{color:var(--muted);font-size:13px}.notice{padding:13px;border-left:4px solid var(--gold);background:#fffaf0;color:#66522a;font-size:13px;border-radius:4px;margin:14px 0}
 .upload-zone{border:2px dashed #b8cbbd;background:#f8fbf9;padding:25px;border-radius:10px;text-align:center}
 input[type=file],select{display:block;max-width:440px;width:100%;margin:12px auto;padding:11px;border:1px solid var(--border);border-radius:7px;background:white}
 button{border:0;padding:11px 16px;background:var(--green);color:white;border-radius:7px;cursor:pointer;font-weight:bold;font-size:13px}
-button:hover{background:var(--green2)}
-button.secondary{background:#e8f0ea;color:var(--green)}
-button.gold{background:var(--gold);color:#26352d}
-button.danger{background:#9c3b32}
-button:disabled{opacity:.45;cursor:not-allowed}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.status{color:var(--muted);font-size:14px;margin-top:14px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
-.metric{background:white;border:1px solid var(--border);border-radius:10px;padding:16px}
-.metric strong{display:block;font-size:27px;color:var(--green)}
-.metric span{color:var(--muted);font-size:12px}
+button:hover{background:var(--green2)}button.secondary{background:#e8f0ea;color:var(--green)}button.gold{background:var(--gold);color:#26352d}button.danger{background:#9c3b32}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.status{color:var(--muted);font-size:14px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.metric{background:white;border:1px solid var(--border);border-radius:10px;padding:16px}
+.metric strong{display:block;font-size:27px;color:var(--green)}.metric span{color:var(--muted);font-size:12px}
 .table-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:8px}
-table{border-collapse:collapse;width:100%;min-width:550px;font-size:13px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
-th{background:#eaf2ec;color:var(--green)}
-tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#f7faf8}
+table{border-collapse:collapse;width:100%;min-width:550px;font-size:13px}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7faf8}
 .empty{text-align:center;color:var(--muted);padding:22px;background:#f8faf9;border-radius:8px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.chart-row{display:grid;grid-template-columns:minmax(110px,1fr) 3fr 55px;gap:10px;align-items:center;margin:10px 0;font-size:12px}
-.bar-bg{height:13px;background:#edf2ee;border-radius:20px;overflow:hidden}
-.bar{height:100%;background:var(--green2);border-radius:20px}
-.bar.goldbar{background:#c59639}
-.small-label{font-size:12px;color:var(--muted)}
-footer{text-align:center;padding:24px;background:#102b24;color:#dce9e0;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart-row{display:grid;grid-template-columns:minmax(110px,1fr) 3fr 55px;gap:10px;align-items:center;margin:10px 0;font-size:12px}
+.bar-bg{height:13px;background:#edf2ee;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--green2);border-radius:20px}.bar.goldbar{background:#c59639}
+.small-label{font-size:12px;color:var(--muted)}footer{text-align:center;padding:24px;background:#102b24;color:#dce9e0;font-size:13px}
+.stat-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0}.stat-controls select{max-width:none;margin:6px 0 10px}
+.result-box{background:#f7faf8;border:1px solid var(--border);border-radius:9px;padding:15px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#eaf2ec;border-radius:8px;padding:10px}.kpi span{display:block;color:var(--muted);font-size:11px}.kpi strong{display:block;color:var(--green);font-size:19px}
+.warning{background:#fff8e9;border-left:4px solid var(--gold);padding:10px 12px;margin-top:10px;font-size:13px}
+.error-text{color:#9c3028;font-weight:bold}
 [hidden]{display:none!important}
-@media(max-width:750px){.metrics{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}header h1{font-size:24px}}
+@media(max-width:750px){.metrics{grid-template-columns:repeat(2,1fr)}.grid2,.stat-controls{grid-template-columns:1fr}header h1{font-size:24px}}
 @media(max-width:450px){.panel{padding:15px}.chart-row{grid-template-columns:90px 1fr 42px}}
 </style>
 </head>
 <body>
-<header>
- <div class="header-inner">
-  <a class="brand" href="index.html">ARSNH · NUTRITION HUMAINE & RECHERCHE</a>
-  <h1>Laboratoire des données nutritionnelles</h1>
-  <p>Importer, contrôler, nettoyer, analyser et visualiser les données.</p>
-  <nav aria-label="Navigation principale">
-   <a href="index.html">Accueil</a>
-   <a href="formations.html">Formations</a>
-   <a href="skills.html">Compétences</a>
-   <a href="ressources.html">Ressources</a>
-   <a href="recherche-scientifique.html">ARSNH Search</a>
-  </nav>
- </div>
-</header>
-
+<header><div class="header-inner">
+<a class="brand" href="index.html">ARSNH · NUTRITION HUMAINE & RECHERCHE</a>
+<h1>Laboratoire des données nutritionnelles</h1>
+<p>Importer, contrôler, nettoyer, analyser et visualiser les données.</p>
+<nav aria-label="Navigation principale">
+<a href="index.html">Accueil</a><a href="formations.html">Formations</a><a href="skills.html">Compétences</a><a href="ressources.html">Ressources</a><a href="recherche-scientifique.html">ARSNH Search</a>
+</nav></div></header>
 <main>
 <section class="panel">
- <h2>Bienvenue dans le laboratoire</h2>
- <p>Un environnement pédagogique pour travailler sur les bases de données issues des enquêtes nutritionnelles, alimentaires et de santé publique.</p>
- <div class="notice"><strong>Confidentialité :</strong> les calculs sont réalisés dans votre navigateur. Les fichiers ne sont pas envoyés automatiquement à ARSNH. Évitez néanmoins d'importer des données nominatives ou directement identifiantes sur un ordinateur partagé.</div>
+<h2>Bienvenue dans le laboratoire</h2>
+<p>Un environnement pédagogique pour travailler sur les bases de données issues des enquêtes nutritionnelles, alimentaires et de santé publique.</p>
+<div class="notice"><strong>Confidentialité :</strong> les calculs sont réalisés dans votre navigateur. Les fichiers ne sont pas envoyés automatiquement à ARSNH. Évitez néanmoins d'importer des données nominatives ou directement identifiantes sur un ordinateur partagé.</div>
 </section>
-
 <section class="panel">
- <h2>1. Importer une base de données</h2>
- <p class="muted">Formats acceptés : CSV, TXT, Excel (.xlsx et .xls). La première ligne doit contenir les noms des variables. Pour les fichiers Excel, sélectionnez la feuille à analyser après importation.</p>
- <div class="upload-zone">
-  <strong>Sélectionner un fichier de données</strong>
-  <input id="fileInput" type="file" accept=".csv,.txt,.xlsx,.xls">
-  <div id="sheetChoice" hidden>
-   <label for="sheetSelect">Feuille Excel</label>
-   <select id="sheetSelect"></select>
-   <button id="loadSheetBtn" type="button">Charger cette feuille</button>
-  </div>
-  <div class="actions" style="justify-content:center">
-   <button id="sampleBtn" class="gold" type="button">Charger un exemple pédagogique</button>
-   <button id="clearBtn" class="secondary" type="button">Effacer les données</button>
-  </div>
- </div>
- <p id="status" class="status" role="status" aria-live="polite">En attente d'un fichier ou du chargement de l'exemple.</p>
- <p class="small-label">Les fichiers Excel nécessitent le chargement de la bibliothèque SheetJS depuis Internet. L'import CSV reste disponible sans cette bibliothèque.</p>
+<h2>1. Importer une base de données</h2>
+<p class="muted">Formats acceptés : CSV, TXT, Excel (.xlsx et .xls). La première ligne doit contenir les noms des variables. Pour les fichiers Excel, sélectionnez la feuille à analyser après importation.</p>
+<div class="upload-zone"><strong>Sélectionner un fichier de données</strong>
+<input id="fileInput" type="file" accept=".csv,.txt,.xlsx,.xls">
+<div id="sheetChoice" hidden><label for="sheetSelect">Feuille Excel</label><select id="sheetSelect"></select><button id="loadSheetBtn" type="button">Charger cette feuille</button></div>
+<div class="actions" style="justify-content:center"><button id="sampleBtn" class="gold" type="button">Charger un exemple pédagogique</button><button id="clearBtn" class="secondary" type="button">Effacer les données</button></div></div>
+<p id="status" class="status" role="status" aria-live="polite">En attente d'un fichier ou du chargement de l'exemple.</p>
+<p class="small-label">Les fichiers Excel nécessitent le chargement de la bibliothèque SheetJS depuis Internet. L'import CSV reste disponible sans cette bibliothèque.</p>
 </section>
-
 <section id="analysisArea" hidden>
- <div class="metrics">
-  <div class="metric"><strong id="rowCount">0</strong><span>Observations</span></div>
-  <div class="metric"><strong id="columnCount">0</strong><span>Variables</span></div>
-  <div class="metric"><strong id="missingCount">0</strong><span>Cellules manquantes</span></div>
-  <div class="metric"><strong id="duplicateCount">0</strong><span>Lignes en doublon exact</span></div>
- </div>
+<div class="metrics">
+<div class="metric"><strong id="rowCount">0</strong><span>Observations</span></div>
+<div class="metric"><strong id="columnCount">0</strong><span>Variables</span></div>
+<div class="metric"><strong id="missingCount">0</strong><span>Cellules manquantes</span></div>
+<div class="metric"><strong id="duplicateCount">0</strong><span>Lignes en doublon exact</span></div>
+</div>
+<section class="panel"><h2>2. Aperçu de la base</h2><p class="muted">Affichage des dix premières observations de la base actuellement analysée.</p><div id="preview"></div></section>
+<section class="panel"><h2>3. Qualité des données</h2><div class="grid2"><div><h3>Valeurs manquantes par variable</h3><div id="missingTable"></div></div><div><h3>Visualisation des valeurs manquantes</h3><div id="missingChart"></div></div></div><h3>Doublons exacts</h3><p id="duplicateInfo" class="muted"></p></section>
+<section class="panel"><h2>4. Statistiques descriptives</h2><p class="muted">Statistiques calculées pour les variables reconnues comme entièrement numériques parmi leurs valeurs renseignées. Les identifiants sont exclus lorsque leur nom le suggère.</p><div id="numericTable"></div></section>
+<section class="panel"><h2>5. Distribution des variables qualitatives</h2><label for="categorySelect" class="small-label">Choisir une variable qualitative à visualiser</label><select id="categorySelect"></select><div id="categoryChart"></div><div id="categoricalTable"></div></section>
+<section class="panel"><h2>6. Nettoyage contrôlé</h2><p class="muted">Les modifications ci-dessous s'appliquent à la base de travail. La base initialement importée peut être restaurée à tout moment.</p>
+<div class="actions"><button id="removeDuplicatesBtn" type="button">Supprimer les doublons exacts</button><button id="removeMissingBtn" class="secondary" type="button">Supprimer les lignes avec au moins une valeur manquante</button><button id="restoreBtn" class="gold" type="button">Restaurer la base initiale</button></div>
+<p id="cleanStatus" class="status" aria-live="polite">Aucune modification de nettoyage effectuée.</p></section>
+<section class="panel"><h2>7. Exporter les résultats</h2><p class="muted">Téléchargez la base de travail nettoyée ou le rapport descriptif au format CSV.</p><div class="actions"><button id="exportDataBtn" type="button">Télécharger la base de travail CSV</button><button id="exportReportBtn" class="gold" type="button">Télécharger le rapport CSV</button></div></section>
 
- <section class="panel">
-  <h2>2. Aperçu de la base</h2>
-  <p class="muted">Affichage des dix premières observations de la base actuellement analysée.</p>
-  <div id="preview"></div>
- </section>
-
- <section class="panel">
-  <h2>3. Qualité des données</h2>
-  <div class="grid2">
-   <div>
-    <h3>Valeurs manquantes par variable</h3>
-    <div id="missingTable"></div>
-   </div>
-   <div>
-    <h3>Visualisation des valeurs manquantes</h3>
-    <div id="missingChart"></div>
-   </div>
-  </div>
-  <h3>Doublons exacts</h3>
-  <p id="duplicateInfo" class="muted"></p>
- </section>
-
- <section class="panel">
-  <h2>4. Statistiques descriptives</h2>
-  <p class="muted">Statistiques calculées pour les variables reconnues comme entièrement numériques parmi leurs valeurs renseignées. Les identifiants sont exclus lorsque leur nom le suggère.</p>
-  <div id="numericTable"></div>
- </section>
-
- <section class="panel">
-  <h2>5. Distribution des variables qualitatives</h2>
-  <label for="categorySelect" class="small-label">Choisir une variable qualitative à visualiser</label>
-  <select id="categorySelect"></select>
-  <div id="categoryChart"></div>
-  <div id="categoricalTable"></div>
- </section>
-
- <section class="panel">
-  <h2>6. Nettoyage contrôlé</h2>
-  <p class="muted">Les modifications ci-dessous s'appliquent à la base de travail. La base initialement importée peut être restaurée à tout moment.</p>
-  <div class="actions">
-   <button id="removeDuplicatesBtn" type="button">Supprimer les doublons exacts</button>
-   <button id="removeMissingBtn" class="secondary" type="button">Supprimer les lignes avec au moins une valeur manquante</button>
-   <button id="restoreBtn" class="gold" type="button">Restaurer la base initiale</button>
-  </div>
-  <p id="cleanStatus" class="status" aria-live="polite">Aucune modification de nettoyage effectuée.</p>
- </section>
-
- <section class="panel">
-  <h2>7. Exporter les résultats</h2>
-  <p class="muted">Téléchargez la base de travail nettoyée ou le rapport descriptif au format CSV.</p>
-  <div class="actions">
-   <button id="exportDataBtn" type="button">Télécharger la base de travail CSV</button>
-   <button id="exportReportBtn" class="gold" type="button">Télécharger le rapport CSV</button>
-  </div>
- </section>
+<!-- MODULE STATISTIQUE AJOUTÉ DIRECTEMENT AU LABORATOIRE -->
+<section class="panel" id="inferentialModule">
+<h2>8. Analyses statistiques et tableaux croisés</h2>
+<p class="muted">Sélectionnez les variables de la base importée. Les analyses utilisent uniquement les observations complètes pour les variables concernées.</p>
+<h3>8.1 Tableau croisé et test du Chi-deux de Pearson</h3>
+<p class="muted">Deux variables qualitatives : par exemple sexe de l'enfant × statut nutritionnel. Les modalités manquantes sont exclues.</p>
+<div class="stat-controls">
+<div><label for="chiRow">Variable en lignes</label><select id="chiRow"></select></div>
+<div><label for="chiCol">Variable en colonnes</label><select id="chiCol"></select></div>
+</div>
+<button id="runChi" type="button">Calculer le tableau croisé et le Chi-deux</button><div id="chiResult" aria-live="polite"></div>
+<h3>8.2 Test t de Welch — comparaison de deux groupes</h3>
+<p class="muted">Comparer la moyenne d'une variable quantitative entre deux groupes indépendants. Le test de Welch ne suppose pas l'égalité des variances.</p>
+<div class="stat-controls">
+<div><label for="tVariable">Variable quantitative</label><select id="tVariable"></select></div>
+<div><label for="tGroup">Variable de groupe (2 modalités)</label><select id="tGroup"></select></div>
+</div>
+<button id="runT" type="button">Calculer le test t de Welch</button><div id="tResult" aria-live="polite"></div>
+<h3>8.3 ANOVA à un facteur — trois groupes ou plus</h3>
+<p class="muted">Comparer la moyenne d'une variable quantitative entre au moins trois groupes indépendants.</p>
+<div class="stat-controls">
+<div><label for="aVariable">Variable quantitative</label><select id="aVariable"></select></div>
+<div><label for="aGroup">Facteur (au moins 3 modalités)</label><select id="aGroup"></select></div>
+</div>
+<button id="runA" type="button">Calculer l'ANOVA</button><div id="aResult" aria-live="polite"></div>
+<div class="actions"><button id="exportStatsBtn" class="gold" type="button">Exporter les résultats statistiques CSV</button></div>
+<div class="warning"><strong>Précautions d'interprétation :</strong> les tests sont exploratoires. Le Chi-deux peut être inadapté si les effectifs théoriques sont faibles. Le test t et l'ANOVA supposent notamment des observations indépendantes ; vérifier les distributions, valeurs aberrantes et hypothèses avant interprétation. Une valeur p ne mesure pas la taille de l'effet et ne prouve pas une causalité. L'ANOVA ne fournit pas ici de tests post-hoc. Aucun diagnostic clinique n'est produit.</div>
+</section>
 </section>
 
-<section class="panel">
- <h2>8. Outils spécialisés ARSNH</h2>
- <div class="grid2">
-  <div>
-   <h3>Concordance mère-enfant</h3>
-   <p class="muted">Analyse de concordance des scores de diversité alimentaire mère-enfant.</p>
-   <a href="analyse-concordance.html">Accéder à l'outil →</a>
-  </div>
-  <div>
-   <h3>Régression logistique</h3>
-   <p class="muted">Estimation des Odds Ratios, intervalles de confiance et valeurs p.</p>
-   <a href="regression-logistique.html">Accéder à l'outil →</a>
-  </div>
-  <div>
-   <h3>Analyse descriptive et tests statistiques</h3>
-   <p class="muted">Analyses descriptives, tableaux croisés et tests statistiques.</p>
-   <a href="analyse-descriptive.html">Accéder à l'outil →</a>
-  </div>
-  <div>
-   <h3>Évaluation anthropométrique OMS</h3>
-   <p class="muted">Outil d'évaluation anthropométrique selon les références OMS intégrées.</p>
-   <a href="evaluation-anthropometrique.html">Accéder à l'outil →</a>
-  </div>
- </div>
-</section>
-
-<section class="panel">
- <h2>Objectifs pédagogiques et limites</h2>
- <ul>
-  <li>Comprendre la structure d'une base de données.</li>
-  <li>Identifier les variables quantitatives et qualitatives.</li>
-  <li>Repérer les valeurs manquantes et les doublons exacts.</li>
-  <li>Calculer des statistiques descriptives et des fréquences.</li>
-  <li>Visualiser certaines distributions.</li>
-  <li>Documenter les opérations de nettoyage.</li>
- </ul>
- <div class="notice">Les résultats sont descriptifs. La détection automatique du type d'une variable peut être imparfaite : vérifiez notamment les dates, les codes, les identifiants et les variables numériques codées en catégories. Le laboratoire ne réalise pas ici de tests inférentiels, de régression, ni de calcul automatique des scores Z OMS. Les résultats doivent être contrôlés avant toute utilisation scientifique ou décisionnelle.</div>
-</section>
+<section class="panel"><h2>9. Outils spécialisés ARSNH</h2><div class="grid2">
+<div><h3>Concordance mère-enfant</h3><p class="muted">Analyse de concordance des scores de diversité alimentaire mère-enfant.</p><a href="analyse-concordance.html">Accéder à l'outil →</a></div>
+<div><h3>Régression logistique</h3><p class="muted">Estimation des Odds Ratios, intervalles de confiance et valeurs p.</p><a href="regression-logistique.html">Accéder à l'outil →</a></div>
+<div><h3>Analyse descriptive et tests statistiques</h3><p class="muted">Outil spécialisé complémentaire d'analyse descriptive.</p><a href="analyse-descriptive.html">Accéder à l'outil →</a></div>
+<div><h3>Évaluation anthropométrique OMS</h3><p class="muted">Outil d'évaluation anthropométrique selon les références OMS intégrées.</p><a href="evaluation-anthropometrique.html">Accéder à l'outil →</a></div>
+</div></section>
+<section class="panel"><h2>Objectifs pédagogiques et limites</h2><ul>
+<li>Comprendre la structure d'une base de données.</li><li>Identifier les variables quantitatives et qualitatives.</li><li>Repérer les valeurs manquantes et les doublons exacts.</li><li>Calculer des statistiques descriptives et des fréquences.</li><li>Construire des tableaux croisés et réaliser des tests statistiques de base.</li><li>Documenter les opérations de nettoyage.</li></ul>
+<div class="notice">La détection automatique du type d'une variable peut être imparfaite : vérifiez les dates, codes, identifiants et variables numériques codées en catégories. Ce laboratoire ne remplace pas un logiciel statistique validé ni une vérification méthodologique par un statisticien.</div></section>
 </main>
-
-<footer>
- ARSNH — Académie de Recherche en Nutrition Humaine<br>
- Laboratoire pédagogique de gestion et d'analyse des données nutritionnelles.
-</footer>
+<footer>ARSNH — Académie de Recherche en Nutrition Humaine<br>Laboratoire pédagogique de gestion et d'analyse des données nutritionnelles.</footer>
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
 "use strict";
-const $ = id => document.getElementById(id);
-let headers=[],records=[],originalHeaders=[],originalRecords=[];
-let reportRows=[],currentFileName="donnees_arsnh",workbook=null;
+const $=id=>document.getElementById(id);
+let headers=[],records=[],originalHeaders=[],originalRecords=[],reportRows=[],currentFileName="donnees_arsnh",workbook=null;
+let statisticalLog=[];
 
-function missing(v){
- const s=String(v??"").trim().toLowerCase();
- return ["","na","n/a","null","nan","-","non renseigne","non renseigné"].includes(s);
-}
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
-}
-function number(v){
- if(missing(v))return null;
- let s=String(v).trim().replace(/\s/g,"");
- if(s.includes(",")&&!s.includes("."))s=s.replace(",",".");
- if(!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(s))return null;
- const n=Number(s);return Number.isFinite(n)?n:null;
-}
-function parseCSV(text,delimiter){
- const out=[];let row=[],field="",quoted=false;
- for(let i=0;i<text.length;i++){
-  const c=text[i];
-  if(c==='"'){
-   if(quoted&&text[i+1]==='"'){field+='"';i++;}
-   else quoted=!quoted;
-  }else if(c===delimiter&&!quoted){row.push(field);field="";}
-  else if((c==="\n"||c==="\r")&&!quoted){
-   if(c==="\r"&&text[i+1]==="\n")i++;
-   row.push(field);if(row.some(x=>x.trim()!==""))out.push(row);
-   row=[];field="";
-  }else field+=c;
- }
- row.push(field);if(row.some(x=>x.trim()!==""))out.push(row);
- return out;
-}
-function detectDelimiter(text){
- const candidates=[";",",","\t"];let best=";",score=-1;
- candidates.forEach(d=>{
-  const rows=parseCSV(text.slice(0,12000),d);
-  const lengths=rows.slice(0,10).map(r=>r.length);
-  const avg=lengths.length?lengths.reduce((a,b)=>a+b,0)/lengths.length:0;
-  const consistency=lengths.filter(x=>x===lengths[0]).length;
-  const value=avg+(consistency/10);
-  if(avg>1&&value>score){score=value;best=d;}
- });
- return best;
-}
-function table(cols,rows){
- if(!rows.length)return '<div class="empty">Aucune donnée disponible.</div>';
- return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+
- rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+
- '</tbody></table></div>';
-}
+function missing(v){const s=String(v??"").trim().toLowerCase();return ["","na","n/a","null","nan","-","non renseigne","non renseigné"].includes(s);}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function number(v){if(missing(v))return null;let s=String(v).trim().replace(/\s/g,"");if(s.includes(",")&&!s.includes("."))s=s.replace(",",".");if(!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(s))return null;const n=Number(s);return Number.isFinite(n)?n:null;}
+function parseCSV(text,delimiter){const out=[];let row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(c===delimiter&&!quoted){row.push(field);field="";}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field);if(row.some(x=>x.trim()!==""))out.push(row);row=[];field="";}else field+=c;}row.push(field);if(row.some(x=>x.trim()!==""))out.push(row);return out;}
+function detectDelimiter(text){const candidates=[";",",","\t"];let best=";",score=-1;candidates.forEach(d=>{const rows=parseCSV(text.slice(0,12000),d),lengths=rows.slice(0,10).map(r=>r.length),avg=lengths.length?lengths.reduce((a,b)=>a+b,0)/lengths.length:0,consistency=lengths.filter(x=>x===lengths[0]).length,value=avg+consistency/10;if(avg>1&&value>score){score=value;best=d;}});return best;}
+function table(cols,rows){if(!rows.length)return '<div class="empty">Aucune donnée disponible.</div>';return '<div class="table-wrap"><table><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
 function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
-function median(a){
- const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);
- return b.length%2?b[m]:(b[m-1]+b[m])/2;
-}
-function sd(a,m){
- if(a.length<2)return null;
- return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));
-}
-function duplicateCount(data){
- const seen=new Set();let n=0;
- data.forEach(r=>{const k=JSON.stringify(r);if(seen.has(k))n++;else seen.add(k);});
- return n;
-}
+function median(a){const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+function sd(a,m){if(a.length<2)return null;return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));}
+function duplicateCount(data){const seen=new Set();let n=0;data.forEach(r=>{const k=JSON.stringify(r);if(seen.has(k))n++;else seen.add(k);});return n;}
 function isId(name){return /(^id$|_id$|identifiant|code$|telephone|téléphone)/i.test(name);}
-function numericColumns(){
- const result=[];
- headers.forEach((h,i)=>{
-  if(isId(h))return;
-  const vals=records.map(r=>r[i]).filter(v=>!missing(v));
-  if(!vals.length)return;
-  const nums=vals.map(number);
-  if(nums.every(v=>v!==null))result.push({name:h,index:i,values:nums});
- });
- return result;
-}
-function setDataset(h,r,name){
- headers=h;records=r;originalHeaders=[...h];originalRecords=r.map(x=>[...x]);
- currentFileName=(name||"donnees_arsnh").replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9_-]/g,"_");
- $("analysisArea").hidden=false;
- $("cleanStatus").textContent="Base initiale chargée. Aucune modification de nettoyage.";
- render();
-}
-function importRows(rows,name){
- if(rows.length<2)throw new Error("Le fichier doit contenir un en-tête et au moins une observation.");
- let h=rows[0].map((v,i)=>String(v??"").trim()||"Variable_"+(i+1));
- const count={};h=h.map(x=>{count[x]=(count[x]||0)+1;return count[x]>1?x+"_"+count[x]:x;});
- const r=rows.slice(1).map(row=>h.map((_,i)=>String(row[i]??"").trim()))
- .filter(row=>row.some(v=>!missing(v)));
- if(!r.length)throw new Error("Aucune observation exploitable.");
- setDataset(h,r,name);
- $("status").textContent="Importation réussie : "+r.length+" observations et "+h.length+" variables.";
-}
-function render(){
- const total=records.length*headers.length;
- const miss=headers.reduce((s,h,i)=>s+records.filter(r=>missing(r[i])).length,0);
- const dup=duplicateCount(records);
- $("rowCount").textContent=records.length;
- $("columnCount").textContent=headers.length;
- $("missingCount").textContent=miss;
- $("duplicateCount").textContent=dup;
- $("preview").innerHTML=table(headers,records.slice(0,10).map(r=>r.map(v=>missing(v)?"—":v)));
- const missRows=headers.map((h,i)=>{
-  const n=records.filter(r=>missing(r[i])).length;
-  return [h,n,((n/records.length)*100).toFixed(1)+" %"];
- });
- $("missingTable").innerHTML=table(["Variable","Manquantes","Pourcentage"],missRows);
- $("missingChart").innerHTML=missRows.filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12).map(r=>
-  '<div class="chart-row"><span>'+esc(r[0])+'</span><div class="bar-bg"><div class="bar goldbar" style="width:'+Math.min(100,parseFloat(r[2]))+'%"></div></div><strong>'+r[2]+'</strong></div>'
- ).join("")||'<div class="empty">Aucune valeur manquante détectée.</div>';
- $("duplicateInfo").textContent=dup+" ligne(s) en doublon exact. La détection compare toutes les valeurs de chaque ligne et ne supprime rien automatiquement.";
- const nums=numericColumns();
- const numericRows=nums.map(o=>{
-  const m=mean(o.values),s=sd(o.values,m);
-  return [o.name,o.values.length,m.toFixed(2),median(o.values).toFixed(2),Math.min(...o.values),Math.max(...o.values),s===null?"—":s.toFixed(2)];
- });
- $("numericTable").innerHTML=table(["Variable","N","Moyenne","Médiane","Minimum","Maximum","Écart-type"],numericRows);
- renderCategories();
- reportRows=[
-  ["Rapport descriptif ARSNH"],["Fichier",currentFileName],
-  ["Observations",records.length],["Variables",headers.length],
-  ["Cellules",total],["Valeurs manquantes",miss],["Doublons exacts",dup],[],
-  ["Statistiques descriptives"],["Variable","N","Moyenne","Médiane","Minimum","Maximum","Écart-type"],
-  ...numericRows
- ];
-}
-function renderCategories(){
- const select=$("categorySelect"),previous=select.value;
- const cat=headers.map((h,i)=>{
-  const vals=records.map(r=>r[i]).filter(v=>!missing(v));
-  if(!vals.length)return null;
-  const ns=vals.map(number);
-  const numeric=ns.every(v=>v!==null);
-  return numeric?null:{name:h,index:i};
- }).filter(Boolean);
- select.innerHTML=cat.map(c=>'<option value="'+c.index+'">'+esc(c.name)+'</option>').join("");
- if(cat.some(c=>String(c.index)===previous))select.value=previous;
- showCategory();
-}
-function showCategory(){
- const i=Number($("categorySelect").value);
- if(!Number.isInteger(i)||!headers[i]){
-  $("categoryChart").innerHTML='<div class="empty">Aucune variable qualitative détectée.</div>';
-  $("categoricalTable").innerHTML="";return;
- }
- const vals=records.map(r=>r[i]).filter(v=>!missing(v));
- const freq={};vals.forEach(v=>freq[v]=(freq[v]||0)+1);
- const entries=Object.entries(freq).sort((a,b)=>b[1]-a[1]);
- $("categoryChart").innerHTML=entries.slice(0,12).map(([label,n])=>
-  '<div class="chart-row"><span>'+esc(label)+'</span><div class="bar-bg"><div class="bar" style="width:'+(n/vals.length*100)+'%"></div></div><strong>'+n+'</strong></div>'
- ).join("");
- $("categoricalTable").innerHTML=table(["Variable","Modalité","Effectif","Pourcentage"],
- entries.map(([v,n])=>[headers[i],v,n,(n/vals.length*100).toFixed(1)+" %"]));
-}
-function loadSample(){
- const sample=[
- ["ID","age_mere_ans","age_enfant_mois","sexe_enfant","score_DAM_sur_10","score_DAE_sur_8","HFIAS_score"],
- ["001","24","8","F","6","5","4"],["002","31","14","M","5","4","9"],
- ["003","27","11","F","7","6","2"],["004","22","7","M","4","3","12"],
- ["005","35","19","F","8","6","1"],["006","29","16","M","6","5","6"],
- ["007","26","10","F","","4","8"],["008","33","21","M","7","6","3"],
- ["009","30","13","F","5","5","7"],["010","28","18","M","6","4","5"],
- ["011","25","9","F","7","6","2"],["012","32","22","M","8","7","1"]
- ];
- importRows(sample,"exemple_pedagogique_arsnh");
- $("status").textContent="Exemple pédagogique chargé. Toutes les observations sont fictives.";
-}
-function downloadCSV(rows,filename){
- const csv=rows.map(row=>row.map(v=>{
-  const s=String(v??"");return '"'+s.replace(/"/g,'""')+'"';
- }).join(";")).join("\r\n");
- const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function exportData(){
- downloadCSV([headers,...records],"base_arsnh_nettoyee_"+currentFileName+".csv");
-}
-function removeDuplicates(){
- const seen=new Set(),before=records.length;
- records=records.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true;});
- $("cleanStatus").textContent=(before-records.length)+" doublon(s) exact(s) supprimé(s).";
- render();
-}
-function removeMissing(){
- const before=records.length;
- records=records.filter(r=>!r.some(missing));
- $("cleanStatus").textContent=(before-records.length)+" ligne(s) contenant au moins une valeur manquante supprimée(s). Attention : cette opération peut réduire fortement l'effectif analysé.";
- render();
-}
-function restore(){
- headers=[...originalHeaders];records=originalRecords.map(r=>[...r]);
- $("cleanStatus").textContent="La base initialement importée a été restaurée.";
- render();
-}
-function clearAll(){
- headers=[];records=[];originalHeaders=[];originalRecords=[];reportRows=[];workbook=null;
- $("fileInput").value="";$("analysisArea").hidden=true;$("sheetChoice").hidden=true;
- $("status").textContent="Les données ont été effacées.";
- $("cleanStatus").textContent="";
-}
+function numericColumns(){const result=[];headers.forEach((h,i)=>{if(isId(h))return;const vals=records.map(r=>r[i]).filter(v=>!missing(v));if(!vals.length)return;const nums=vals.map(number);if(nums.every(v=>v!==null))result.push({name:h,index:i,values:nums});});return result;}
+function categoricalColumns(){return headers.map((h,i)=>{const vals=records.map(r=>r[i]).filter(v=>!missing(v));if(!vals.length||vals.every(v=>number(v)!==null))return null;return {name:h,index:i};}).filter(Boolean);}
+function setDataset(h,r,name){headers=h;records=r;originalHeaders=[...h];originalRecords=r.map(x=>[...x]);currentFileName=(name||"donnees_arsnh").replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9_-]/g,"_");statisticalLog=[];$("analysisArea").hidden=false;$("cleanStatus").textContent="Base initiale chargée. Aucune modification de nettoyage.";render();}
+function importRows(data,name){if(data.length<2)throw new Error("Le fichier doit contenir un en-tête et au moins une observation.");let h=data[0].map((v,i)=>String(v??"").trim()||"Variable_"+(i+1)),count={};h=h.map(x=>{count[x]=(count[x]||0)+1;return count[x]>1?x+"_"+count[x]:x;});const r=data.slice(1).map(row=>h.map((_,i)=>String(row[i]??"").trim())).filter(row=>row.some(v=>!missing(v)));if(!r.length)throw new Error("Aucune observation exploitable.");setDataset(h,r,name);}
+function render(){const total=records.length*headers.length,miss=headers.reduce((s,h,i)=>s+records.filter(r=>missing(r[i])).length,0),dup=duplicateCount(records);$("rowCount").textContent=records.length;$("columnCount").textContent=headers.length;$("missingCount").textContent=miss;$("duplicateCount").textContent=dup;
+$("preview").innerHTML=table(headers,records.slice(0,10).map(r=>r.map(v=>missing(v)?"—":v)));
+const missRows=headers.map((h,i)=>{const n=records.filter(r=>missing(r[i])).length;return [h,n,((n/records.length)*100).toFixed(1)+" %"];});
+$("missingTable").innerHTML=table(["Variable","Manquantes","Pourcentage"],missRows);
+$("missingChart").innerHTML=missRows.filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,12).map(r=>'<div class="chart-row"><span>'+esc(r[0])+'</span><div class="bar-bg"><div class="bar goldbar" style="width:'+Math.min(100,parseFloat(r[2]))+'%"></div></div><strong>'+r[2]+'</strong></div>').join("")||'<div class="empty">Aucune valeur manquante détectée.</div>';
+$("duplicateInfo").textContent=dup+" ligne(s) en doublon exact. La détection compare toutes les valeurs de chaque ligne et ne supprime rien automatiquement.";
+const nums=numericColumns(),numericRows=nums.map(o=>{const m=mean(o.values),s=sd(o.values,m);return [o.name,o.values.length,m.toFixed(2),median(o.values).toFixed(2),Math.min(...o.values),Math.max(...o.values),s===null?"—":s.toFixed(2)];});
+$("numericTable").innerHTML=table(["Variable","N","Moyenne","Médiane","Minimum","Maximum","Écart-type"],numericRows);renderCategories();populateStatSelects();
+reportRows=[["Rapport descriptif ARSNH"],["Fichier",currentFileName],["Observations",records.length],["Variables",headers.length],["Cellules",total],["Valeurs manquantes",miss],["Doublons exacts",dup],[],["Statistiques descriptives"],["Variable","N","Moyenne","Médiane","Minimum","Maximum","Écart-type"],...numericRows];}
+function renderCategories(){const select=$("categorySelect"),previous=select.value,cat=categoricalColumns();select.innerHTML=cat.map(c=>'<option value="'+c.index+'">'+esc(c.name)+'</option>').join("");if(cat.some(c=>String(c.index)===previous))select.value=previous;showCategory();}
+function showCategory(){const i=Number($("categorySelect").value);if(!Number.isInteger(i)||!headers[i]){$("categoryChart").innerHTML='<div class="empty">Aucune variable qualitative détectée.</div>';$("categoricalTable").innerHTML="";return;}const vals=records.map(r=>r[i]).filter(v=>!missing(v)),freq={};vals.forEach(v=>freq[v]=(freq[v]||0)+1);const entries=Object.entries(freq).sort((a,b)=>b[1]-a[1]);$("categoryChart").innerHTML=entries.slice(0,12).map(([label,n])=>'<div class="chart-row"><span>'+esc(label)+'</span><div class="bar-bg"><div class="bar" style="width:'+(n/vals.length*100)+'%"></div></div><strong>'+n+'</strong></div>').join("");$("categoricalTable").innerHTML=table(["Variable","Modalité","Effectif","Pourcentage"],entries.map(([v,n])=>[headers[i],v,n,(n/vals.length*100).toFixed(1)+" %"]));}
+function loadSample(){const sample=[["ID","age_mere_ans","age_enfant_mois","sexe_enfant","score_DAM_sur_10","score_DAE_sur_8","HFIAS_score"],["001","24","8","F","6","5","4"],["002","31","14","M","5","4","9"],["003","27","11","F","7","6","2"],["004","22","7","M","4","3","12"],["005","35","19","F","8","6","1"],["006","29","16","M","6","5","6"],["007","26","10","F","","4","8"],["008","33","21","M","7","6","3"],["009","30","13","F","5","5","7"],["010","28","18","M","6","4","5"],["011","25","9","F","7","6","2"],["012","32","22","M","8","7","1"]];importRows(sample,"exemple_pedagogique_arsnh");$("status").textContent="Exemple pédagogique chargé. Toutes les observations sont fictives.";}
+function downloadCSV(data,filename){const csv=data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function removeDuplicates(){const seen=new Set(),before=records.length;records=records.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true;});$("cleanStatus").textContent=(before-records.length)+" doublon(s) exact(s) supprimé(s).";render();}
+function removeMissing(){const before=records.length;records=records.filter(r=>!r.some(missing));$("cleanStatus").textContent=(before-records.length)+" ligne(s) contenant au moins une valeur manquante supprimée(s).";render();}
+function restore(){headers=[...originalHeaders];records=originalRecords.map(r=>[...r]);statisticalLog=[];$("cleanStatus").textContent="La base initialement importée a été restaurée.";render();}
+function clearAll(){headers=[];records=[];originalHeaders=[];originalRecords=[];reportRows=[];statisticalLog=[];workbook=null;$("fileInput").value="";$("analysisArea").hidden=true;$("sheetChoice").hidden=true;$("status").textContent="Les données ont été effacées.";$("cleanStatus").textContent="";}
 let pendingWorkbook=null,pendingFileName="";
-$("fileInput").addEventListener("change",async e=>{
- const file=e.target.files[0];if(!file)return;
- $("status").textContent="Lecture du fichier en cours…";
- try{
-  const ext=file.name.split(".").pop().toLowerCase();
-  if(ext==="csv"||ext==="txt"){
-   const text=await file.text();const clean=text.replace(/^\uFEFF/,"");
-   importRows(parseCSV(clean,detectDelimiter(clean)),file.name);
-   $("sheetChoice").hidden=true;
-  }else if(ext==="xlsx"||ext==="xls"){
-   if(typeof XLSX==="undefined")throw new Error("La bibliothèque Excel n'est pas accessible. Vérifiez votre connexion Internet ou importez le fichier au format CSV.");
-   const buffer=await file.arrayBuffer();
-   pendingWorkbook=XLSX.read(buffer,{type:"array"});
-   pendingFileName=file.name;
-   $("sheetSelect").innerHTML=pendingWorkbook.SheetNames.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join("");
-   $("sheetChoice").hidden=false;
-   $("status").textContent="Fichier Excel lu. Choisissez la feuille à importer.";
-  }else throw new Error("Format non pris en charge.");
- }catch(err){$("status").textContent="Erreur d'importation : "+err.message;}
-});
-$("loadSheetBtn").addEventListener("click",()=>{
- if(!pendingWorkbook)return;
- try{
-  const name=pendingWorkbook.SheetNames[Number($("sheetSelect").value)];
-  const rows=XLSX.utils.sheet_to_json(pendingWorkbook.Sheets[name],{header:1,defval:"",raw:false});
-  importRows(rows,pendingFileName+"_"+name);
-  $("sheetChoice").hidden=true;
- }catch(err){$("status").textContent="Erreur de lecture de la feuille : "+err.message;}
-});
-$("sampleBtn").addEventListener("click",loadSample);
-$("clearBtn").addEventListener("click",clearAll);
-$("categorySelect").addEventListener("change",showCategory);
-$("removeDuplicatesBtn").addEventListener("click",removeDuplicates);
-$("removeMissingBtn").addEventListener("click",removeMissing);
-$("restoreBtn").addEventListener("click",restore);
-$("exportDataBtn").addEventListener("click",exportData);
+$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;$("status").textContent="Lecture du fichier en cours…";try{const ext=file.name.split(".").pop().toLowerCase();if(ext==="csv"||ext==="txt"){const txt=(await file.text()).replace(/^\uFEFF/,"");importRows(parseCSV(txt,detectDelimiter(txt)),file.name);$("sheetChoice").hidden=true;}else if(ext==="xlsx"||ext==="xls"){if(typeof XLSX==="undefined")throw new Error("La bibliothèque Excel n'est pas accessible. Vérifiez Internet ou importez le fichier au format CSV.");pendingWorkbook=XLSX.read(await file.arrayBuffer(),{type:"array"});pendingFileName=file.name;$("sheetSelect").innerHTML=pendingWorkbook.SheetNames.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join("");$("sheetChoice").hidden=false;$("status").textContent="Fichier Excel lu. Choisissez la feuille à importer.";}else throw new Error("Format non pris en charge.");}catch(err){$("status").textContent="Erreur d'importation : "+err.message;}});
+$("loadSheetBtn").addEventListener("click",()=>{if(!pendingWorkbook)return;try{const name=pendingWorkbook.SheetNames[Number($("sheetSelect").value)],data=XLSX.utils.sheet_to_json(pendingWorkbook.Sheets[name],{header:1,defval:"",raw:false});importRows(data,pendingFileName+"_"+name);$("sheetChoice").hidden=true;}catch(err){$("status").textContent="Erreur de lecture de la feuille : "+err.message;}});
+$("sampleBtn").addEventListener("click",loadSample);$("clearBtn").addEventListener("click",clearAll);$("categorySelect").addEventListener("change",showCategory);
+$("removeDuplicatesBtn").addEventListener("click",removeDuplicates);$("removeMissingBtn").addEventListener("click",removeMissing);$("restoreBtn").addEventListener("click",restore);
+$("exportDataBtn").addEventListener("click",()=>downloadCSV([headers,...records],"base_arsnh_nettoyee_"+currentFileName+".csv"));
 $("exportReportBtn").addEventListener("click",()=>downloadCSV(reportRows,"rapport_arsnh_"+currentFileName+".csv"));
+
+/* Fonctions numériques pour les distributions du Chi-deux, t et F. */
+function gammaln(z){const c=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-gammaln(1-z);z-=1;let x=.99999999999980993;for(let i=0;i<c.length;i++)x+=c[i]/(z+i+1);const t=z+c.length-.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(t)-t+Math.log(x);}
+function gammaP(a,x){if(x<=0)return 0;if(x<a+1){let sum=1/a,del=sum,ap=a;for(let n=1;n<1000;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-14)break;}return sum*Math.exp(-x+a*Math.log(x)-gammaln(a));}let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<1000;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-14)break;}return 1-Math.exp(-x+a*Math.log(x)-gammaln(a))*h;}
+function betacf(a,b,x){const qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-14)break;}return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+function pChi(x,df){return Math.max(0,Math.min(1,1-gammaP(df/2,x/2)));}
+function pT(t,df){return ibeta(df/(df+t*t),df/2,.5);}
+function pF(f,df1,df2){return ibeta(df2/(df2+df1*f),df2/2,df1/2);}
+function fmt(x,d=4){return Number.isFinite(x)?x.toFixed(d).replace(".",","):"—";}
+function optionsFor(select,items){select.innerHTML=items.map(x=>'<option value="'+x.index+'">'+esc(x.name)+'</option>').join("");}
+function populateStatSelects(){const cats=categoricalColumns(),nums=numericColumns();["chiRow","chiCol","tGroup","aGroup"].forEach(id=>optionsFor($(id),cats));["tVariable","aVariable"].forEach(id=>optionsFor($(id),nums));if(cats.length>1)$("chiCol").selectedIndex=1;}
+function resultKpis(items){return '<div class="kpis">'+items.map(x=>'<div class="kpi"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong></div>').join("")+'</div>';}
+function logResult(title,lines){statisticalLog.push([title,...lines]);}
+function runChi(){const ri=Number($("chiRow").value),ci=Number($("chiCol").value);if(!Number.isInteger(ri)||!Number.isInteger(ci)||ri===ci){$("chiResult").innerHTML='<p class="error-text">Sélectionnez deux variables qualitatives différentes.</p>';return;}
+const rLevels=[...new Set(records.map(r=>r[ri]).filter(v=>!missing(v)))],cLevels=[...new Set(records.map(r=>r[ci]).filter(v=>!missing(v)))];if(rLevels.length<2||cLevels.length<2){$("chiResult").innerHTML='<p class="error-text">Chaque variable doit présenter au moins deux modalités.</p>';return;}if(rLevels.length*cLevels.length>400){$("chiResult").innerHTML='<p class="error-text">Tableau trop grand (plus de 400 cellules). Regroupez les modalités uniquement si cela est scientifiquement justifié.</p>';return;}
+const mat=rLevels.map(()=>cLevels.map(()=>0)),rt=rLevels.map(()=>0),ct=cLevels.map(()=>0);let n=0;records.forEach(r=>{const x=r[ri],y=r[ci],i=rLevels.indexOf(x),j=cLevels.indexOf(y);if(!missing(x)&&!missing(y)&&i>=0&&j>=0){mat[i][j]++;rt[i]++;ct[j]++;n++;}});
+if(!n){$("chiResult").innerHTML='<p class="error-text">Aucune observation complète.</p>';return;}
+let chi=0,minE=Infinity,low=0;mat.forEach((row,i)=>row.forEach((o,j)=>{const e=rt[i]*ct[j]/n;if(e<minE)minE=e;if(e<5)low++;chi+=(o-e)**2/e;}));const df=(rLevels.length-1)*(cLevels.length-1),p=pChi(chi,df);
+const body=mat.map((row,i)=>'<tr><td>'+esc(rLevels[i])+'</td>'+row.map(v=>'<td>'+v+'</td>').join("")+'<td><b>'+rt[i]+'</b></td></tr>').join("");
+let html='<div class="table-wrap"><table><thead><tr><th>'+esc(headers[ri])+' / '+esc(headers[ci])+'</th>'+cLevels.map(v=>'<th>'+esc(v)+'</th>').join("")+'<th>Total</th></tr></thead><tbody>'+body+'<tr><th>Total</th>'+ct.map(v=>'<th>'+v+'</th>').join("")+'<th>'+n+'</th></tr></tbody></table></div><div class="result-box"><b>Chi-deux de Pearson</b>'+resultKpis([["χ²",fmt(chi)],["Degrés de liberté",df],["Valeur p",p<.0001?"< 0,0001":fmt(p)],["Effectif analysé",n]])+
+(low?'<div class="warning">Attention : '+low+' cellule(s) ont un effectif théorique inférieur à 5 (minimum attendu '+fmt(minE)+'). L’approximation du Chi-deux peut être inadaptée. Envisager un test exact adapté, par exemple Fisher pour un tableau 2×2.</div>':'<p>Aucun effectif théorique inférieur à 5 détecté.</p>')+'<small>Observations avec données complètes sur ces deux variables. Le test ne démontre pas une causalité.</small></div>';
+$("chiResult").innerHTML=html;logResult("Chi-deux — "+headers[ri]+" × "+headers[ci],[["Statistique χ²",chi],["ddl",df],["Valeur p",p],["N",n],["Cellules attendues < 5",low]]);}
+function groupNumeric(valueIndex,groupIndex){const map=new Map();records.forEach(r=>{const val=number(r[valueIndex]),g=r[groupIndex];if(val===null||missing(g))return;if(!map.has(g))map.set(g,[]);map.get(g).push(val);});return map;}
+function runT(){const vi=Number($("tVariable").value),gi=Number($("tGroup").value);if(!Number.isInteger(vi)||!Number.isInteger(gi)||vi===gi){$("tResult").innerHTML='<p class="error-text">Sélectionnez deux variables différentes.</p>';return;}
+const groups=groupNumeric(vi,gi);if(groups.size!==2){$("tResult").innerHTML='<p class="error-text">La variable de groupe doit avoir exactement deux modalités observées. Choisissez une autre variable ou recodez les catégories.</p>';return;}
+const [[name1,x],[name2,y]]=[...groups.entries()];if(x.length<2||y.length<2){$("tResult").innerHTML='<p class="error-text">Il faut au moins deux observations valides dans chaque groupe.</p>';return;}
+const mx=mean(x),my=mean(y),vx=sd(x,mx)**2,vy=sd(y,my)**2,se=Math.sqrt(vx/x.length+vy/y.length);if(!se){$("tResult").innerHTML='<p class="error-text">Variance nulle dans les deux groupes : le test t n’est pas calculable.</p>';return;}
+const t=(mx-my)/se,df=(vx/x.length+vy/y.length)**2/((vx/x.length)**2/(x.length-1)+(vy/y.length)**2/(y.length-1)),p=pT(Math.abs(t),df);
+const html=table(["Groupe","N","Moyenne","Écart-type"],[[name1,x.length,fmt(mx,3),fmt(Math.sqrt(vx),3)],[name2,y.length,fmt(my,3),fmt(Math.sqrt(vy),3)]])+'<div class="result-box"><b>Test t de Welch bilatéral</b>'+resultKpis([["Différence des moyennes",fmt(mx-my)],["t",fmt(t)],["Degrés de liberté",fmt(df,2)],["Valeur p",p<.0001?"< 0,0001":fmt(p)],["N analysé",x.length+y.length]])+'<small>Variable quantitative : '+esc(headers[vi])+'. Groupes indépendants supposés. Vérifier les distributions et les valeurs aberrantes.</small></div>';
+$("tResult").innerHTML=html;logResult("Test t Welch — "+headers[vi]+" selon "+headers[gi],[["Groupe 1",name1],["N groupe 1",x.length],["Moyenne groupe 1",mx],["Groupe 2",name2],["N groupe 2",y.length],["Moyenne groupe 2",my],["Différence",mx-my],["t",t],["ddl",df],["Valeur p",p]]);}
+function runA(){const vi=Number($("aVariable").value),gi=Number($("aGroup").value);if(!Number.isInteger(vi)||!Number.isInteger(gi)||vi===gi){$("aResult").innerHTML='<p class="error-text">Sélectionnez deux variables différentes.</p>';return;}
+const groups=[...groupNumeric(vi,gi).entries()];if(groups.length<3||groups.some(g=>g[1].length<2)){$("aResult").innerHTML='<p class="error-text">Il faut au moins trois groupes, avec au moins deux observations valides par groupe.</p>';return;}
+const all=groups.flatMap(g=>g[1]),grand=mean(all);let ssb=0,ssw=0;
+const rowsOut=groups.map(([name,vals])=>{const m=mean(vals),s=sd(vals,m);ssb+=vals.length*(m-grand)**2;ssw+=(vals.length-1)*s*s;return [name,vals.length,fmt(m,3),fmt(s,3)];});
+const df1=groups.length-1,df2=all.length-groups.length,msb=ssb/df1,msw=ssw/df2;if(msw===0){$("aResult").innerHTML='<p class="error-text">La variance intra-groupes est nulle : F n’est pas calculable.</p>';return;}
+const F=msb/msw,p=pF(F,df1,df2),eta2=ssb/(ssb+ssw);
+const html=table(["Groupe","N","Moyenne","Écart-type"],rowsOut)+'<div class="result-box"><b>ANOVA à un facteur</b>'+resultKpis([["F",fmt(F)],["ddl inter / intra",df1+" / "+df2],["Valeur p",p<.0001?"< 0,0001":fmt(p)],["N analysé",all.length],["Eta carré (η²)",fmt(eta2)]])+'<p>Une ANOVA significative indique qu’au moins une moyenne diffère, sans préciser quels groupes diffèrent. Un test post-hoc adapté est nécessaire pour les comparaisons par paires.</p><small>Variable quantitative : '+esc(headers[vi])+'. Vérifier l’indépendance, la normalité des résidus et l’homogénéité des variances. L’ANOVA classique est sensible aux violations de ces hypothèses.</small></div>';
+$("aResult").innerHTML=html;logResult("ANOVA — "+headers[vi]+" selon "+headers[gi],[["F",F],["ddl inter",df1],["ddl intra",df2],["Valeur p",p],["N",all.length],["Eta carré",eta2],...rowsOut.map(r=>["Groupe "+r[0], "N="+r[1]+", moyenne="+r[2]+", ET="+r[3]])]);}
+$("runChi").addEventListener("click",runChi);$("runT").addEventListener("click",runT);$("runA").addEventListener("click",runA);
+$("exportStatsBtn").addEventListener("click",()=>{if(!statisticalLog.length){$("status").textContent="Aucun test statistique n’a encore été calculé.";return;}const out=[["Résultats statistiques ARSNH"],["Analyse","Indicateur","Valeur"]];statisticalLog.forEach(item=>item.slice(1).forEach(pair=>out.push([item[0],pair[0],pair[1]])));downloadCSV(out,"resultats_statistiques_arsnh_"+currentFileName+".csv");});
 </script>
-</body>
-</html>
+</body></html>
