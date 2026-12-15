@@ -4,118 +4,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Outil ARSNH d'évaluation anthropométrique selon les références OMS de croissance de l'enfant.">
-<meta name="theme-color" content="#173b32">
+<meta name="description" content="Outil ARSNH d'évaluation anthropométrique selon les références OMS de croissance de l'enfant et de l'adulte.">
 <title>Évaluation anthropométrique | ARSNH</title>
 
 <style>
-:root {
+:root{
   --green:#173b32;
-  --green2:#285b49;
-  --light:#f2f6f3;
+  --green2:#245747;
+  --gold:#c49a45;
+  --bg:#f3f6f4;
+  --white:#fff;
+  --text:#24332d;
+  --muted:#68766f;
   --border:#dce5df;
-  --text:#26352d;
-  --muted:#63736a;
-  --gold:#b7791f;
-  --red:#a32323;
+  --red:#a52e2e;
+  --orange:#a96616;
+  --blue:#245a82;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
-  background:#f5f7f6;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
   color:var(--text);
-  font-family:Arial,sans-serif;
   line-height:1.6;
 }
-header {
-  background:linear-gradient(120deg,#123329,#285b49);
+header{
+  background:linear-gradient(120deg,var(--green),#285c49);
   color:white;
-  padding:30px max(5%,calc((100% - 1100px)/2));
+  padding:34px 20px 38px;
+  border-bottom:5px solid var(--gold);
 }
-header h1 {margin:0;font-size:27px}
-header p {margin:7px 0 0;color:#dcebe3}
-nav {
-  background:white;
-  padding:13px 5%;
-  border-bottom:1px solid var(--border);
+.header-inner,.container{
+  max-width:1120px;
+  margin:auto;
 }
-nav a {
-  color:var(--green);
-  text-decoration:none;
-  margin-right:18px;
+.brand{
+  font-size:13px;
+  letter-spacing:2px;
+  color:#e8d5a7;
   font-weight:bold;
+  text-transform:uppercase;
 }
-main {max-width:1100px;margin:28px auto;padding:0 16px}
-.card {
+header h1{
+  margin:12px 0 8px;
+  font-size:clamp(25px,4vw,38px);
+  line-height:1.2;
+}
+header p{
+  max-width:760px;
+  margin:0;
+  color:#e5eee9;
+}
+.container{padding:26px 18px 55px}
+.notice{
+  background:#fff8e9;
+  border-left:4px solid var(--gold);
+  padding:14px 17px;
+  border-radius:8px;
+  margin-bottom:22px;
+  font-size:14px;
+}
+.tabs{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.tab{
+  border:1px solid var(--border);
+  background:white;
+  color:var(--green);
+  border-radius:8px;
+  padding:12px 20px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.tab.active{
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.panel{
   background:white;
   border:1px solid var(--border);
   border-radius:13px;
-  padding:23px;
-  margin-bottom:20px;
-  box-shadow:0 3px 12px rgba(20,50,35,.04);
+  padding:24px;
+  margin-bottom:22px;
+  box-shadow:0 4px 15px rgba(20,50,35,.045);
 }
-h2 {color:var(--green);font-size:21px;margin-top:0}
-h3 {color:var(--green)}
-label {display:block;font-weight:bold;margin:12px 0 5px}
-input,select {
+.panel h2{
+  color:var(--green);
+  margin:0 0 8px;
+  font-size:23px;
+}
+.intro{
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 22px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{
+  font-weight:bold;
+  font-size:14px;
+}
+.field input,.field select{
   width:100%;
-  padding:11px;
-  border:1px solid #bdcbc3;
+  padding:12px;
+  border:1px solid #cbd8d0;
   border-radius:7px;
-  font-size:15px;
   background:white;
+  font-size:15px;
+  color:var(--text);
 }
-button {
-  background:var(--green);
-  color:white;
+.field input:focus,.field select:focus{
+  outline:2px solid #b7d1c2;
+  border-color:var(--green2);
+}
+.help{
+  font-size:12px;
+  color:var(--muted);
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+button.action{
   border:0;
-  padding:12px 18px;
   border-radius:7px;
+  padding:12px 20px;
   font-weight:bold;
   cursor:pointer;
-  margin:10px 6px 0 0;
+  font-size:14px;
 }
-button:hover {background:var(--green2)}
-button.secondary {background:#e8efeb;color:var(--green)}
-.grid {
+.primary{background:var(--green);color:white}
+.secondary{background:#e9efeb;color:var(--green)}
+.export{background:#e8f0f6;color:var(--blue)}
+button.action:hover,.tab:hover{filter:brightness(.96)}
+.result{
+  display:none;
+  margin-top:22px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#fbfdfb;
+}
+.result h3{margin:0 0 15px;color:var(--green)}
+.result-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
-.note,.warning,.errorbox,.success {
+.metric{
+  background:white;
+  border:1px solid var(--border);
   padding:13px;
-  border-radius:6px;
-  margin:12px 0;
+  border-radius:8px;
 }
-.note,.success {background:#eef5f0;border-left:4px solid var(--green)}
-.warning {background:#fff6e6;border-left:4px solid var(--gold)}
-.errorbox {background:#fff0f0;border-left:4px solid var(--red)}
-.small {font-size:13px;color:var(--muted)}
-.error {color:var(--red);font-weight:bold}
-.result {
-  background:#f4f8f5;
-  border-radius:9px;
-  padding:16px;
-  margin-top:16px;
-  overflow-wrap:anywhere;
+.metric small{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
 }
-.value {font-size:28px;font-weight:bold;color:var(--green)}
-.status {
-  padding:12px;
+.metric strong{
+  display:block;
+  font-size:19px;
+  margin-top:4px;
+}
+.status{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:7px;
+}
+.normal{background:#e4f3e9;color:#21623b}
+.warning{background:#fff1d9;color:#89550b}
+.danger{background:#fbe5e5;color:#9a2525}
+.info{background:#e7f0f8;color:#245a82}
+.message{
+  padding:12px 14px;
+  margin-top:13px;
   border-radius:7px;
-  background:#eef5f0;
-  margin-top:12px;
+  font-size:13px;
 }
-table {width:100%;border-collapse:collapse;margin-top:13px;font-size:14px}
-th,td {padding:10px;border-bottom:1px solid var(--border);text-align:left}
-th {background:#edf3ef;color:var(--green)}
-.table-wrap {overflow-x:auto}
-footer {text-align:center;color:#64736b;padding:25px}
-[hidden] {display:none!important}
-@media(max-width:600px) {
-  header h1 {font-size:22px}
-  nav a {display:inline-block;margin:5px 10px 5px 0}
-  .card {padding:16px}
+.message.warning{background:#fff5e5}
+.message.danger{background:#fbeaea}
+.message.info{background:#edf4fa}
+.hidden{display:none!important}
+.reference-status{
+  padding:12px 15px;
+  border-radius:8px;
+  background:#edf4ef;
+  color:var(--green);
+  font-size:13px;
+  margin-top:15px;
+}
+footer{
+  background:var(--green);
+  color:#e4eee8;
+  padding:22px;
+  text-align:center;
+  font-size:12px;
+}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:650px){
+  .grid,.result-grid{grid-template-columns:1fr}
+  .panel{padding:18px}
+  .tab{flex:1}
 }
 </style>
 </head>
@@ -123,654 +227,771 @@ footer {text-align:center;color:#64736b;padding:25px}
 <body>
 
 <header>
-  <h1>ARSNH | Évaluation anthropométrique</h1>
-  <p>Outil d'analyse anthropométrique en nutrition humaine</p>
+  <div class="header-inner">
+    <div class="brand">ARSNH · Académie et recherches scientifiques en Nutrition Humaine</div>
+    <h1>Évaluation anthropométrique</h1>
+    <p>Un outil d'appui à l'évaluation nutritionnelle fondé sur les références de croissance de l'Organisation mondiale de la Santé.</p>
+  </div>
 </header>
 
-<nav>
-  <a href="index.html">Accueil</a>
-  <a href="laboratoire-donnees.html">Laboratoire des données</a>
-  <a href="analyse-descriptive.html">Analyse descriptive</a>
-</nav>
+<main class="container">
 
-<main>
-
-<section class="card">
-  <h2>1. Références anthropométriques OMS</h2>
-  <p>Les références LMS sont chargées depuis le fichier references-oms.js.</p>
-  <div id="referenceStatus" class="status">Initialisation de l'outil...</div>
-  <div class="note">
-    <b>Indicateurs prévus :</b>
-    poids-pour-âge (P/A), poids-pour-longueur (P/L) avant 24 mois et poids-pour-taille (P/T) de 24 à 59 mois.
-    <br><b>Taille-pour-âge (T/A) :</b> non calculé dans cette version, faute de références HAZ intégrées.
-  </div>
-</section>
-
-<section class="card">
-  <h2>2. Évaluation de l'adulte (18 ans et plus)</h2>
-  <div class="grid">
-    <div>
-      <label for="adultAge">Âge (années)</label>
-      <input type="number" id="adultAge" min="18" max="120" step="1" placeholder="Ex. 25">
-    </div>
-    <div>
-      <label for="adultWeight">Poids (kg)</label>
-      <input type="number" id="adultWeight" min="1" max="500" step="0.1" placeholder="Ex. 65">
-    </div>
-    <div>
-      <label for="adultHeight">Taille (cm)</label>
-      <input type="number" id="adultHeight" min="50" max="250" step="0.1" placeholder="Ex. 170">
-    </div>
-  </div>
-  <button type="button" onclick="calculateAdult()">Calculer l'IMC</button>
-  <button type="button" class="secondary" onclick="resetAdult()">Effacer</button>
-  <div id="adultResult" class="result" hidden></div>
-</section>
-
-<section class="card">
-  <h2>3. Évaluation de l'enfant de 0 à 59 mois</h2>
-
-  <div class="warning">
-    Avant le calcul, vérifier l'âge, le sexe, le poids et la mesure.
-    La longueur couchée est la référence avant 24 mois ; la taille debout est la référence à partir de 24 mois.
+  <div class="notice">
+    <strong>Important :</strong> cet outil est destiné à l'appui pédagogique et au dépistage anthropométrique. Il ne remplace ni l'examen clinique, ni les protocoles nationaux, ni la validation par un professionnel qualifié.
   </div>
 
-  <div class="grid">
-    <div>
-      <label for="childSex">Sexe de l'enfant</label>
-      <select id="childSex">
-        <option value="">Choisir</option>
-        <option value="M">Masculin</option>
-        <option value="F">Féminin</option>
-      </select>
-    </div>
-
-    <div>
-      <label for="childAge">Âge (mois révolus)</label>
-      <input type="number" id="childAge" min="0" max="59" step="1" placeholder="Ex. 18">
-    </div>
-
-    <div>
-      <label for="childWeight">Poids (kg)</label>
-      <input type="number" id="childWeight" min="0.5" max="40" step="0.01" placeholder="Ex. 9,5">
-    </div>
-
-    <div>
-      <label for="childMeasure">Longueur ou taille mesurée (cm)</label>
-      <input type="number" id="childMeasure" min="30" max="130" step="0.1" placeholder="Ex. 75">
-    </div>
-
-    <div>
-      <label for="measureType">Méthode de mesure</label>
-      <select id="measureType">
-        <option value="">Choisir</option>
-        <option value="length">Longueur couchée</option>
-        <option value="height">Taille debout</option>
-      </select>
-    </div>
-
-    <div>
-      <label for="muac">Périmètre brachial (PB en mm)</label>
-      <input type="number" id="muac" min="50" max="250" step="1" placeholder="Ex. 125">
-    </div>
+  <div class="tabs">
+    <button class="tab active" id="tabChild" type="button" onclick="showSection('child')">Enfant 0–59 mois</button>
+    <button class="tab" id="tabAdult" type="button" onclick="showSection('adult')">Adulte ≥ 18 ans</button>
   </div>
 
-  <div class="grid">
-    <div>
-      <label for="edema">Œdèmes bilatéraux prenant le godet</label>
-      <select id="edema">
-        <option value="no">Non</option>
-        <option value="yes">Oui</option>
-        <option value="unknown">Non évalué</option>
-      </select>
+  <!-- SECTION ENFANT -->
+  <section id="childSection" class="panel">
+    <h2>Évaluation de l'enfant</h2>
+    <p class="intro">Renseignez les données anthropométriques. Les indicateurs calculables dépendent de l'âge, du sexe et des références OMS disponibles.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label for="childSex">Sexe de l'enfant</label>
+        <select id="childSex">
+          <option value="">Choisir</option>
+          <option value="M">Masculin</option>
+          <option value="F">Féminin</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="childAge">Âge (mois révolus)</label>
+        <input id="childAge" type="number" min="0" max="59" step="1" placeholder="Ex. : 15">
+        <span class="help">Âge révolu en mois, de 0 à 59.</span>
+      </div>
+
+      <div class="field">
+        <label for="childWeight">Poids (kg)</label>
+        <input id="childWeight" type="number" min="0.5" max="40" step="0.01" placeholder="Ex. : 8,2">
+      </div>
+
+      <div class="field">
+        <label for="childMeasure">Longueur ou taille mesurée (cm)</label>
+        <input id="childMeasure" type="number" min="30" max="130" step="0.1" placeholder="Ex. : 72,5">
+      </div>
+
+      <div class="field">
+        <label for="measureType">Méthode de mesure</label>
+        <select id="measureType">
+          <option value="">Choisir</option>
+          <option value="lying">Longueur couchée</option>
+          <option value="standing">Taille debout</option>
+        </select>
+        <span class="help">La correction OMS de 0,7 cm sera appliquée si nécessaire.</span>
+      </div>
+
+      <div class="field">
+        <label for="muac">Périmètre brachial (mm)</label>
+        <input id="muac" type="number" min="50" max="250" step="1" placeholder="Ex. : 125">
+        <span class="help">Laisser vide si non mesuré.</span>
+      </div>
+
+      <div class="field">
+        <label for="edema">Œdèmes bilatéraux prenant le godet</label>
+        <select id="edema">
+          <option value="unknown" selected>Non évalué</option>
+          <option value="no">Non</option>
+          <option value="yes">Oui</option>
+        </select>
+      </div>
     </div>
-  </div>
 
-  <button type="button" onclick="calculateChild()">Calculer les indicateurs de l'enfant</button>
-  <button type="button" class="secondary" onclick="resetChild()">Effacer les données</button>
+    <div class="actions">
+      <button class="action primary" type="button" onclick="calculateChild()">Calculer l'évaluation</button>
+      <button class="action secondary" type="button" onclick="resetChild()">Réinitialiser</button>
+    </div>
 
-  <div id="childResult" class="result" hidden></div>
-</section>
+    <div id="childResult" class="result" aria-live="polite"></div>
 
-<section class="card">
-  <h2>4. Repères d'interprétation</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Indicateur</th><th>Seuil</th><th>Interprétation</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>P/T ou P/L</td><td>Z inférieur à -3</td><td>Émaciation sévère</td></tr>
-        <tr><td>P/T ou P/L</td><td>Z inférieur à -2 et supérieur ou égal à -3</td><td>Émaciation modérée</td></tr>
-        <tr><td>P/T ou P/L</td><td>Z supérieur à +3</td><td>Obésité selon le P/T</td></tr>
-        <tr><td>P/T ou P/L</td><td>Z supérieur à +2 et inférieur ou égal à +3</td><td>Surpoids selon le P/T</td></tr>
-        <tr><td>P/A</td><td>Z inférieur à -3</td><td>Insuffisance pondérale sévère</td></tr>
-        <tr><td>P/A</td><td>Z inférieur à -2 et supérieur ou égal à -3</td><td>Insuffisance pondérale modérée</td></tr>
-        <tr><td>PB (6–59 mois)</td><td>Inférieur à 115 mm</td><td>Seuil de malnutrition aiguë sévère selon le PB</td></tr>
-        <tr><td>PB (6–59 mois)</td><td>115 à moins de 125 mm</td><td>Seuil de malnutrition aiguë modérée selon le PB</td></tr>
-        <tr><td>PB (6–59 mois)</td><td>125 mm ou plus</td><td>Pas de malnutrition aiguë selon le PB seul</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small">Les catégories sont des repères. Elles ne remplacent pas l'évaluation clinique complète.</p>
-</section>
+    <div class="reference-status" id="referenceStatus">
+      Chargement des références OMS...
+    </div>
+  </section>
 
-<section class="card">
-  <h2>5. Exportation des résultats</h2>
-  <p>Les résultats calculés pendant la session peuvent être exportés au format CSV et ouverts dans Excel.</p>
-  <button type="button" onclick="exportResults()">Télécharger les résultats CSV</button>
-  <p id="exportStatus" class="small"></p>
-</section>
+  <!-- SECTION ADULTE -->
+  <section id="adultSection" class="panel hidden">
+    <h2>Évaluation de l'adulte</h2>
+    <p class="intro">Calcul de l'indice de masse corporelle (IMC) chez les personnes âgées de 18 ans ou plus.</p>
 
-<section class="card">
-  <h2>6. Références méthodologiques</h2>
-  <ul>
-    <li>OMS. Child Growth Standards, 2006.</li>
-    <li>OMS. WHO Anthro et normes de croissance de l'enfant.</li>
-    <li>OMS. Classification de l'indice de masse corporelle chez l'adulte.</li>
-    <li>OMS. Directives relatives à la prévention et à la prise en charge de l'émaciation et de l'œdème nutritionnel chez les nourrissons et les enfants.</li>
-  </ul>
-  <div class="warning">
-    Cet outil est une aide au calcul et à l'apprentissage. Il ne remplace pas WHO Anthro ni les procédures nationales de dépistage et de prise en charge. Les résultats doivent être vérifiés avant toute utilisation clinique.
-  </div>
-</section>
+    <div class="grid">
+      <div class="field">
+        <label for="adultAge">Âge (années)</label>
+        <input id="adultAge" type="number" min="18" max="120" step="1" placeholder="Ex. : 25">
+      </div>
+
+      <div class="field">
+        <label for="adultWeight">Poids (kg)</label>
+        <input id="adultWeight" type="number" min="20" max="400" step="0.1" placeholder="Ex. : 65">
+      </div>
+
+      <div class="field">
+        <label for="adultHeight">Taille (cm)</label>
+        <input id="adultHeight" type="number" min="100" max="250" step="0.1" placeholder="Ex. : 170">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="action primary" type="button" onclick="calculateAdult()">Calculer l'IMC</button>
+      <button class="action secondary" type="button" onclick="resetAdult()">Réinitialiser</button>
+    </div>
+
+    <div id="adultResult" class="result" aria-live="polite"></div>
+  </section>
+
+  <!-- EXPORT -->
+  <section class="panel">
+    <h2>Historique des calculs</h2>
+    <p class="intro">Les résultats calculés dans cette session peuvent être exportés au format CSV.</p>
+    <div class="actions">
+      <button class="action export" type="button" onclick="exportResults()">Exporter les résultats CSV</button>
+    </div>
+    <div id="exportStatus" class="help" style="margin-top:10px">Aucun résultat exporté pour le moment.</div>
+  </section>
+
+  <!-- LIMITES -->
+  <section class="panel">
+    <h2>Indicateurs et limites méthodologiques</h2>
+    <p><strong>Poids-pour-âge (P/A) :</strong> permet d'évaluer l'insuffisance pondérale, sans distinguer à lui seul la composante aiguë de la composante chronique.</p>
+    <p><strong>Poids-pour-longueur ou poids-pour-taille (P/L ou P/T) :</strong> contribue à l'évaluation de l'émaciation et de l'excès pondéral.</p>
+    <p><strong>Périmètre brachial (PB) :</strong> seuils de dépistage utilisés chez les enfants de 6 à 59 mois.</p>
+    <p><strong>Œdèmes bilatéraux :</strong> leur présence constitue un signe d'alerte majeur nécessitant une évaluation clinique immédiate.</p>
+    <p><strong>Taille-pour-âge (T/A) :</strong> non calculée dans cette version, car les références LMS complètes nécessaires ne sont pas intégrées. Aucun score Z n'est estimé à partir de tableaux arrondis.</p>
+    <hr>
+    <p class="help">Références de calcul : standards OMS de croissance de l'enfant. Les résultats doivent être confrontés aux outils officiels OMS et aux procédures nationales avant toute utilisation clinique.</p>
+  </section>
 
 </main>
 
-<footer>ARSNH — Académie de Recherche en Nutrition Humaine</footer>
+<footer>
+  ARSNH · La rigueur scientifique au service de la nutrition et de la santé des populations.
+</footer>
 
-<script src="./references-oms.js"></script>
+<!-- FICHIER DES REFERENCES OMS -->
+<script src="references-oms.js"></script>
 
 <script>
-/* =====================================================
-   ARSNH - ÉVALUATION ANTHROPOMÉTRIQUE
-   Fonctions globales pour les boutons.
-   ===================================================== */
+"use strict";
 
-var LMS = [];
 var outputs = [];
+var LMS = {};
+var referencesReady = false;
 
-function element(id) {
+function el(id){
   return document.getElementById(id);
 }
 
-function showMessage(id, message, isError) {
-  var box = element(id);
-  box.hidden = false;
-  box.textContent = message;
-  box.className = isError ? "status error" : "status";
+function numberValue(id){
+  var raw = el(id).value.trim();
+  if(raw === "") return NaN;
+  return Number(raw);
 }
 
-function loadReferences() {
-  LMS = [];
-
-  var refs = window.ARSNH_OMS_REFERENCES;
-
-  if (!refs) {
-    showMessage(
-      "referenceStatus",
-      "ERREUR : references-oms.js n'a pas été chargé. Vérifiez que ce fichier existe à la racine du dépôt.",
-      true
-    );
-    return false;
-  }
-
-  var mapping = [
-    ["WFA_M_0_59", "WAZ", "M"],
-    ["WFA_F_0_59", "WAZ", "F"],
-    ["WFL_M_0_23", "WFL", "M"],
-    ["WFL_F_0_23", "WFL", "F"],
-    ["WFH_M_24_59", "WFH", "M"],
-    ["WFH_F_24_59", "WFH", "F"]
-  ];
-
-  try {
-    var total = 0;
-
-    mapping.forEach(function(item) {
-      var key = item[0];
-      var indicator = item[1];
-      var sex = item[2];
-      var dataset = refs[key];
-
-      if (!dataset || !Array.isArray(dataset.records) || dataset.records.length === 0) {
-        throw new Error("Tableau absent ou vide : " + key);
-      }
-
-      dataset.records.forEach(function(row, index) {
-        var reference;
-
-        if (indicator === "WAZ") {
-          reference = row.Month;
-        } else if (indicator === "WFL") {
-          reference =
-            row.Length ??
-            row["Length/Height"] ??
-            row.Height;
-        } else {
-          reference =
-            row.Height ??
-            row["Length/Height"] ??
-            row.Length;
-        }
-
-        var record = {
-          indicator: indicator,
-          sex: sex,
-          reference: Number(reference),
-          L: Number(row.L),
-          M: Number(row.M),
-          S: Number(row.S)
-        };
-
-        if (
-          !Number.isFinite(record.reference) ||
-          !Number.isFinite(record.L) ||
-          !Number.isFinite(record.M) ||
-          !Number.isFinite(record.S) ||
-          record.M <= 0 ||
-          record.S <= 0
-        ) {
-          throw new Error(
-            "Paramètre LMS invalide dans " + key +
-            ", enregistrement " + (index + 1)
-          );
-        }
-
-        LMS.push(record);
-        total++;
-      });
-    });
-
-    showMessage(
-      "referenceStatus",
-      total + " paramètres LMS chargés. Les références P/A, P/L et P/T sont disponibles.",
-      false
-    );
-
-    return true;
-
-  } catch (error) {
-    LMS = [];
-    showMessage("referenceStatus", "Erreur de lecture des références : " + error.message, true);
-    return false;
-  }
+function showSection(section){
+  var child = section === "child";
+  el("childSection").classList.toggle("hidden", !child);
+  el("adultSection").classList.toggle("hidden", child);
+  el("tabChild").classList.toggle("active", child);
+  el("tabAdult").classList.toggle("active", !child);
 }
 
-function classifyBMI(bmi) {
-  if (bmi < 16) return "Maigreur sévère";
-  if (bmi < 17) return "Maigreur modérée";
-  if (bmi < 18.5) return "Maigreur légère";
-  if (bmi < 25) return "Corpulence normale";
-  if (bmi < 30) return "Surpoids";
-  if (bmi < 35) return "Obésité de classe I";
-  if (bmi < 40) return "Obésité de classe II";
-  return "Obésité de classe III";
+function showError(target, message){
+  target.style.display = "block";
+  target.innerHTML =
+    '<h3>Évaluation impossible</h3>' +
+    '<div class="message danger">' + message + '</div>';
 }
 
-function calculateAdult() {
-  var result = element("adultResult");
-  result.hidden = false;
-
-  try {
-    var age = Number(element("adultAge").value);
-    var weight = Number(element("adultWeight").value);
-    var height = Number(element("adultHeight").value);
-
-    if (
-      !Number.isInteger(age) || age < 18 || age > 120 ||
-      !Number.isFinite(weight) || weight <= 0 ||
-      !Number.isFinite(height) || height < 50 || height > 250
-    ) {
-      throw new Error("Veuillez renseigner un âge adulte, un poids et une taille valides.");
-    }
-
-    var bmi = weight / Math.pow(height / 100, 2);
-    var category = classifyBMI(bmi);
-
-    result.innerHTML =
-      "<h3>Résultat de l'IMC</h3>" +
-      '<div class="value">' + bmi.toFixed(1) + " kg/m²</div>" +
-      "<p><b>Classification :</b> " + category + "</p>" +
-      "<p>Âge : " + age + " ans ; poids : " + weight +
-      " kg ; taille : " + height.toFixed(1) + " cm.</p>";
-
-    outputs.push({
-      type: "Adulte",
-      age: age,
-      poids_kg: weight,
-      taille_cm: height,
-      indicateur: "IMC",
-      score: bmi.toFixed(3),
-      interpretation: category
-    });
-
-  } catch (error) {
-    result.innerHTML = '<div class="errorbox">' + error.message + "</div>";
-  }
+function safeNumber(value, digits){
+  return Number(value).toFixed(digits);
 }
 
-function resetAdult() {
-  element("adultAge").value = "";
-  element("adultWeight").value = "";
-  element("adultHeight").value = "";
-  element("adultResult").innerHTML = "";
-  element("adultResult").hidden = true;
-}
+function loadReferences(){
+  var source = window.ARSNH_OMS_REFERENCES;
 
-function getLMS(indicator, sex, reference) {
-  var list = LMS.filter(function(row) {
-    return row.indicator === indicator && row.sex === sex;
-  });
-
-  list.sort(function(a, b) {
-    return a.reference - b.reference;
-  });
-
-  if (!list.length) {
-    throw new Error("Référence absente pour " + indicator + ", sexe " + sex + ".");
-  }
-
-  var min = list[0].reference;
-  var max = list[list.length - 1].reference;
-
-  if (reference < min || reference > max) {
-    throw new Error(
-      "Mesure hors de la plage des références disponibles (" +
-      min + " à " + max + "). Aucun score Z n'a été extrapolé."
-    );
-  }
-
-  for (var i = 0; i < list.length; i++) {
-    if (Math.abs(list[i].reference - reference) < 0.000001) {
-      return list[i];
-    }
-  }
-
-  for (var j = 0; j < list.length - 1; j++) {
-    var low = list[j];
-    var high = list[j + 1];
-
-    if (reference > low.reference && reference < high.reference) {
-      var t = (reference - low.reference) / (high.reference - low.reference);
-
-      return {
-        L: low.L + t * (high.L - low.L),
-        M: low.M + t * (high.M - low.M),
-        S: low.S + t * (high.S - low.S)
-      };
-    }
-  }
-
-  throw new Error("Interpolation LMS impossible.");
-}
-
-function calculateZ(value, lms) {
-  if (
-    !Number.isFinite(value) || value <= 0 ||
-    !Number.isFinite(lms.L) ||
-    !Number.isFinite(lms.M) ||
-    !Number.isFinite(lms.S) ||
-    lms.M <= 0 || lms.S <= 0
-  ) {
-    throw new Error("Valeur ou paramètres LMS invalides.");
-  }
-
-  if (Math.abs(lms.L) < 0.0000000001) {
-    return Math.log(value / lms.M) / lms.S;
-  }
-
-  return (Math.pow(value / lms.M, lms.L) - 1) /
-    (lms.L * lms.S);
-}
-
-function classifyWAZ(z) {
-  if (z < -3) return "Insuffisance pondérale sévère";
-  if (z < -2) return "Insuffisance pondérale modérée";
-  return "Pas d'insuffisance pondérale selon le P/A";
-}
-
-function classifyWH(z) {
-  if (z < -3) return "Émaciation sévère";
-  if (z < -2) return "Émaciation modérée";
-  if (z > 3) return "Obésité selon le P/T ou P/L";
-  if (z > 2) return "Surpoids selon le P/T ou P/L";
-  if (z > 1) return "Risque possible de surpoids";
-  return "Pas d'émaciation selon le P/T ou P/L";
-}
-
-function calculateChild() {
-  var result = element("childResult");
-  result.hidden = false;
-
-  try {
-    if (!LMS.length) {
-      loadReferences();
-    }
-
-    if (!LMS.length) {
-      throw new Error("Les références OMS ne sont pas disponibles. Vérifiez references-oms.js.");
-    }
-
-    var sex = element("childSex").value;
-    var age = Number(element("childAge").value);
-    var weight = Number(element("childWeight").value);
-    var measure = Number(element("childMeasure").value);
-    var type = element("measureType").value;
-    var muacText = element("muac").value;
-    var edema = element("edema").value;
-
-    if (
-      !sex ||
-      !Number.isInteger(age) || age < 0 || age > 59 ||
-      !Number.isFinite(weight) || weight < 0.5 || weight > 40 ||
-      !Number.isFinite(measure) || measure < 30 || measure > 130 ||
-      !type
-    ) {
-      throw new Error("Vérifiez le sexe, l'âge, le poids, la mesure et la méthode de mesure.");
-    }
-
-    var muac = null;
-
-    if (muacText !== "") {
-      muac = Number(muacText);
-
-      if (!Number.isFinite(muac) || muac < 50 || muac > 250) {
-        throw new Error("Le périmètre brachial doit être compris entre 50 et 250 mm.");
-      }
-    }
-
-    var corrected = measure;
-    var correctionText = "Aucune correction de position nécessaire.";
-
-    if (age < 24 && type === "height") {
-      corrected = measure + 0.7;
-      correctionText = "0,7 cm ajoutés pour convertir la taille debout en longueur couchée.";
-    }
-
-    if (age >= 24 && type === "length") {
-      corrected = measure - 0.7;
-      correctionText = "0,7 cm soustraits pour convertir la longueur couchée en taille debout.";
-    }
-
-    if (corrected <= 0) {
-      throw new Error("La mesure corrigée est invalide.");
-    }
-
-    var wazLMS = getLMS("WAZ", sex, age);
-    var waz = calculateZ(weight, wazLMS);
-
-    var whIndicator = age < 24 ? "WFL" : "WFH";
-    var whLMS = getLMS(whIndicator, sex, corrected);
-    var whz = calculateZ(weight, whLMS);
-
-    var wazClass = classifyWAZ(waz);
-    var whClass = classifyWH(whz);
-
-    var discordance =
-      (waz < -2 && whz > 2) ||
-      (waz > 2 && whz < -2);
-
-    var muacInterpretation = "Non renseigné";
-
-    if (muac !== null) {
-      if (age < 6) {
-        muacInterpretation = "Les seuils standards PB de 6 à 59 mois ne sont pas applicables avant 6 mois.";
-      } else if (muac < 115) {
-        muacInterpretation = "Seuil de malnutrition aiguë sévère selon le PB.";
-      } else if (muac < 125) {
-        muacInterpretation = "Seuil de malnutrition aiguë modérée selon le PB.";
-      } else {
-        muacInterpretation = "Pas de malnutrition aiguë selon le PB seul.";
-      }
-    }
-
-    var edemaInterpretation = "Aucun œdème signalé.";
-
-    if (edema === "yes") {
-      edemaInterpretation = "Œdèmes bilatéraux signalés : évaluation immédiate selon le protocole national.";
-    } else if (edema === "unknown") {
-      edemaInterpretation = "Œdèmes non évalués.";
-    }
-
-    var whName = age < 24
-      ? "Poids-pour-longueur (P/L)"
-      : "Poids-pour-taille (P/T)";
-
-    var alertHTML = "";
-
-    if (discordance) {
-      alertHTML +=
-        '<div class="errorbox"><b>ALERTE DE COHÉRENCE</b>' +
-        "<p>Les interprétations du P/A et du P/L ou P/T sont discordantes.</p>" +
-        "<p>Vérifiez l'âge, le poids, la mesure, la position et les unités. Une taille très faible pour l'âge peut expliquer cette discordance.</p>" +
-        "<p>Le T/A n'est pas calculé ici. Ne concluez pas à un surpoids avant vérification des mesures.</p></div>";
-    }
-
-    if (edema === "yes") {
-      alertHTML +=
-        '<div class="errorbox"><b>ALERTE ŒDÈMES :</b> les œdèmes bilatéraux prenant le godet nécessitent une évaluation immédiate selon le protocole national.</div>';
-    }
-
-    result.innerHTML =
-      "<h3>Résultats anthropométriques</h3>" +
-      "<p><b>Sexe :</b> " + (sex === "M" ? "Masculin" : "Féminin") +
-      "<br><b>Âge :</b> " + age + " mois" +
-      "<br><b>Poids :</b> " + weight.toFixed(2) + " kg" +
-      "<br><b>Mesure initiale :</b> " + measure.toFixed(1) + " cm" +
-      "<br><b>Mesure utilisée :</b> " + corrected.toFixed(1) + " cm</p>" +
-      '<p class="small">' + correctionText + "</p>" +
-      alertHTML +
-      '<div class="table-wrap"><table>' +
-      "<thead><tr><th>Indicateur</th><th>Score Z</th><th>Interprétation</th></tr></thead>" +
-      "<tbody>" +
-      "<tr><td>Poids-pour-âge (P/A)</td><td><b>" + waz.toFixed(2) + "</b></td><td>" + wazClass + "</td></tr>" +
-      "<tr><td>" + whName + "</td><td><b>" + whz.toFixed(2) + "</b></td><td>" +
-      (discordance ? "À vérifier : " : "") + whClass + "</td></tr>" +
-      "<tr><td>Taille-pour-âge (T/A)</td><td>Non calculé</td><td>Références HAZ non intégrées.</td></tr>" +
-      "</tbody></table></div>" +
-      "<p><b>Périmètre brachial :</b> " +
-      (muac === null ? "Non renseigné" : muac + " mm") +
-      " — " + muacInterpretation + "</p>" +
-      "<p><b>Œdèmes :</b> " + edemaInterpretation + "</p>" +
-      '<p class="small">Scores calculés par méthode LMS avec interpolation linéaire entre références. Aucune extrapolation hors plage. Cette version ne reproduit pas tous les contrôles de WHO Anthro.</p>';
-
-    outputs.push({
-      type: "Enfant",
-      sexe: sex,
-      age_mois: age,
-      poids_kg: weight,
-      mesure_initiale_cm: measure,
-      mesure_corrigee_cm: corrected,
-      indicateur_1: "P/A",
-      score_P_A: waz.toFixed(3),
-      interpretation_P_A: wazClass,
-      indicateur_2: whIndicator,
-      score_P_L_ou_P_T: whz.toFixed(3),
-      interpretation_P_L_ou_P_T: whClass,
-      alerte_coherence: discordance ? "Oui" : "Non",
-      taille_pour_age: "Non calculé",
-      PB_mm: muac === null ? "" : muac,
-      interpretation_PB: muacInterpretation,
-      oedemes: edemaInterpretation
-    });
-
-  } catch (error) {
-    result.innerHTML =
-      '<div class="errorbox"><b>Calcul interrompu</b><p>' +
-      error.message +
-      "</p><p>Aucun score hors de la plage des références disponibles n'est calculé.</p></div>";
-  }
-}
-
-function resetChild() {
-  element("childSex").value = "";
-  element("childAge").value = "";
-  element("childWeight").value = "";
-  element("childMeasure").value = "";
-  element("measureType").value = "";
-  element("muac").value = "";
-  element("edema").value = "no";
-
-  element("childResult").innerHTML = "";
-  element("childResult").hidden = true;
-}
-
-function exportResults() {
-  var status = element("exportStatus");
-
-  if (!outputs.length) {
-    status.textContent = "Aucun résultat à exporter.";
+  if(!source){
+    el("referenceStatus").textContent =
+      "ERREUR : le fichier references-oms.js est introuvable ou n'a pas été chargé.";
     return;
   }
 
-  var headers = [];
+  var required = [
+    "WFA_M_0_59","WFA_F_0_59",
+    "WFL_M_0_23","WFL_F_0_23",
+    "WFH_M_24_59","WFH_F_24_59"
+  ];
 
-  outputs.forEach(function(row) {
-    Object.keys(row).forEach(function(key) {
-      if (!headers.includes(key)) headers.push(key);
-    });
+  var missing = required.filter(function(key){
+    return !source[key] ||
+      !Array.isArray(source[key].records) ||
+      source[key].records.length === 0;
   });
 
-  function csvValue(value) {
-    return '"' + String(value == null ? "" : value).replace(/"/g, '""') + '"';
+  if(missing.length){
+    el("referenceStatus").textContent =
+      "Références incomplètes : " + missing.join(", ");
+    return;
   }
 
-  var lines = [headers.map(csvValue).join(";")];
+  LMS = source;
+  referencesReady = true;
 
-  outputs.forEach(function(row) {
-    lines.push(headers.map(function(key) {
-      return csvValue(row[key]);
-    }).join(";"));
+  el("referenceStatus").textContent =
+    "Références OMS chargées : P/A, P/L et P/T pour les deux sexes. " +
+    "Le calcul T/A n'est pas activé dans cette version.";
+}
+
+/* Interpolation des paramètres LMS et des seuils OMS */
+function interpolateReference(dataset, field, target){
+  if(!dataset || !Array.isArray(dataset.records)){
+    throw new Error("Jeu de références absent.");
+  }
+
+  var records = dataset.records.slice().sort(function(a,b){
+    return Number(a[field]) - Number(b[field]);
   });
 
-  var csv = "\uFEFF" + lines.join("\r\n");
-  var blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  if(!records.length){
+    throw new Error("Aucune donnée de référence disponible.");
+  }
+
+  var min = Number(records[0][field]);
+  var max = Number(records[records.length-1][field]);
+
+  if(target < min || target > max){
+    throw new Error(
+      "La mesure (" + target + ") est hors de la plage couverte par les références OMS (" +
+      min + " à " + max + "). Aucune extrapolation n'est effectuée."
+    );
+  }
+
+  var lower = records[0];
+  var upper = records[records.length-1];
+
+  for(var i=0;i<records.length;i++){
+    var x = Number(records[i][field]);
+
+    if(x === target){
+      return Object.assign({}, records[i]);
+    }
+
+    if(x < target) lower = records[i];
+
+    if(x > target){
+      upper = records[i];
+      break;
+    }
+  }
+
+  var x1 = Number(lower[field]);
+  var x2 = Number(upper[field]);
+
+  if(x1 === x2) return Object.assign({}, lower);
+
+  var ratio = (target-x1)/(x2-x1);
+  var result = {};
+  result[field] = target;
+
+  ["L","M","S","SD3neg","SD2neg","SD1neg","SD0","SD1","SD2","SD3"]
+    .forEach(function(key){
+      var a = Number(lower[key]);
+      var b = Number(upper[key]);
+
+      if(Number.isFinite(a) && Number.isFinite(b)){
+        result[key] = a + ratio*(b-a);
+      }
+    });
+
+  return result;
+}
+
+/* Score Z LMS avec ajustement au-delà de ±3 ET
+   à partir des seuils SD2 et SD3 présents dans les références. */
+function calculateZWHO(value, ref){
+  if(!Number.isFinite(value) || value <= 0 ||
+     !Number.isFinite(ref.L) ||
+     !Number.isFinite(ref.M) ||
+     !Number.isFinite(ref.S) ||
+     ref.M <= 0 || ref.S <= 0){
+    throw new Error("Valeur ou paramètres LMS invalides.");
+  }
+
+  var z;
+
+  if(Math.abs(ref.L) < 1e-10){
+    z = Math.log(value/ref.M)/ref.S;
+  }else{
+    z = (Math.pow(value/ref.M,ref.L)-1)/(ref.L*ref.S);
+  }
+
+  if(!Number.isFinite(z)){
+    throw new Error("Le score Z ne peut pas être calculé.");
+  }
+
+  if(z > 3){
+    if(!Number.isFinite(ref.SD2) || !Number.isFinite(ref.SD3) ||
+       ref.SD3 <= ref.SD2){
+      throw new Error("Seuils OMS supérieurs insuffisants pour l'ajustement.");
+    }
+    return 3 + (value-ref.SD3)/(ref.SD3-ref.SD2);
+  }
+
+  if(z < -3){
+    if(!Number.isFinite(ref.SD2neg) || !Number.isFinite(ref.SD3neg) ||
+       ref.SD2neg <= ref.SD3neg){
+      throw new Error("Seuils OMS inférieurs insuffisants pour l'ajustement.");
+    }
+    return -3 - (ref.SD3neg-value)/(ref.SD2neg-ref.SD3neg);
+  }
+
+  return z;
+}
+
+function classifyWAZ(z){
+  if(z < -3) return {
+    label:"Insuffisance pondérale sévère",
+    status:"danger"
+  };
+  if(z < -2) return {
+    label:"Insuffisance pondérale modérée",
+    status:"warning"
+  };
+  if(z <= 2) return {
+    label:"Pas d'insuffisance pondérale selon P/A",
+    status:"normal"
+  };
+  return {
+    label:"Poids élevé pour l'âge : à interpréter avec les autres indicateurs",
+    status:"info"
+  };
+}
+
+function classifyWH(z){
+  if(z < -3) return {
+    label:"Émaciation sévère",
+    status:"danger"
+  };
+  if(z < -2) return {
+    label:"Émaciation modérée",
+    status:"warning"
+  };
+  if(z <= 1) return {
+    label:"Zone de référence",
+    status:"normal"
+  };
+  if(z <= 2) return {
+    label:"Risque possible de surpoids",
+    status:"warning"
+  };
+  if(z <= 3) return {
+    label:"Surpoids",
+    status:"warning"
+  };
+  return {
+    label:"Obésité selon le poids-pour-longueur/taille",
+    status:"danger"
+  };
+}
+
+function plausibilityCheck(waz, whz){
+  var flags = [];
+
+  if(waz < -6 || waz > 5){
+    flags.push("P/A : score situé hors des limites de plausibilité usuelles de contrôle OMS (< -6 ou > +5).");
+  }
+
+  if(whz < -5 || whz > 5){
+    flags.push("P/L ou P/T : score situé hors des limites de plausibilité usuelles de contrôle OMS (< -5 ou > +5).");
+  }
+
+  return flags;
+}
+
+function classifyMUAC(value, age){
+  if(!Number.isFinite(value)){
+    return null;
+  }
+
+  if(age < 6){
+    return {
+      label:"Seuils PB 6–59 mois non applicables",
+      status:"info"
+    };
+  }
+
+  if(value < 115){
+    return {
+      label:"PB < 115 mm : critère de malnutrition aiguë sévère",
+      status:"danger"
+    };
+  }
+
+  if(value < 125){
+    return {
+      label:"PB 115 à < 125 mm : critère de malnutrition aiguë modérée",
+      status:"warning"
+    };
+  }
+
+  return {
+    label:"PB ≥ 125 mm : pas de malnutrition aiguë selon le PB seul",
+    status:"normal"
+  };
+}
+
+function combinedScreening(age, whz, muac, edema){
+  if(age < 6){
+    return {
+      label:"Classification combinée 6–59 mois non applicable",
+      status:"info",
+      explanation:"L'enfant a moins de 6 mois. Une évaluation spécifique du nourrisson est nécessaire."
+    };
+  }
+
+  if(edema === "yes"){
+    return {
+      label:"Signe d'alerte majeur : œdèmes bilatéraux présents",
+      status:"danger",
+      explanation:"Évaluation clinique immédiate selon le protocole national."
+    };
+  }
+
+  if((Number.isFinite(whz) && whz < -3) ||
+     (Number.isFinite(muac) && muac < 115)){
+    return {
+      label:"Critère anthropométrique de malnutrition aiguë sévère",
+      status:"danger",
+      explanation:"Au moins un critère sévère est présent. Une évaluation clinique complète est indispensable."
+    };
+  }
+
+  if((Number.isFinite(whz) && whz < -2) ||
+     (Number.isFinite(muac) && muac < 125)){
+    return {
+      label:"Critère anthropométrique de malnutrition aiguë modérée",
+      status:"warning",
+      explanation:"Au moins un critère de malnutrition aiguë modérée est présent, sans critère sévère identifié."
+    };
+  }
+
+  if(Number.isFinite(whz) || Number.isFinite(muac)){
+    return {
+      label:"Aucun critère de malnutrition aiguë détecté par les indicateurs disponibles",
+      status:"normal",
+      explanation:"Ce résultat ne remplace pas l'examen clinique et la recherche d'autres facteurs de risque."
+    };
+  }
+
+  return {
+    label:"Classification non établie",
+    status:"info",
+    explanation:"Les indicateurs nécessaires à cette classification ne sont pas disponibles."
+  };
+}
+
+function metric(label,value,status){
+  return '<div class="metric">' +
+    '<small>' + label + '</small>' +
+    '<strong>' + value + '</strong>' +
+    (status ? '<span class="status '+status.status+'">'+status.label+'</span>' : '') +
+    '</div>';
+}
+
+function saveOutput(type, data){
+  outputs = outputs.filter(function(row){
+    return row.type !== type;
+  });
+
+  outputs.push(Object.assign({
+    type:type,
+    date:new Date().toISOString()
+  },data));
+
+  updateExportStatus();
+}
+
+function updateExportStatus(){
+  el("exportStatus").textContent =
+    outputs.length + " résultat(s) disponible(s) dans cette session.";
+}
+
+function calculateChild(){
+  var target = el("childResult");
+  var sex = el("childSex").value;
+  var age = numberValue("childAge");
+  var weight = numberValue("childWeight");
+  var measure = numberValue("childMeasure");
+  var type = el("measureType").value;
+  var muac = numberValue("muac");
+  var edema = el("edema").value;
+
+  target.style.display = "block";
+
+  try{
+    if(!referencesReady){
+      throw new Error("Les références OMS ne sont pas chargées. Vérifiez le fichier references-oms.js.");
+    }
+
+    if(!sex ||
+       el("childAge").value.trim() === "" ||
+       el("childWeight").value.trim() === "" ||
+       el("childMeasure").value.trim() === "" ||
+       !Number.isInteger(age) || age < 0 || age > 59 ||
+       !Number.isFinite(weight) || weight < 0.5 || weight > 40 ||
+       !Number.isFinite(measure) || measure < 30 || measure > 130 ||
+       !type){
+      throw new Error("Tous les champs obligatoires doivent être renseignés avec des valeurs valides.");
+    }
+
+    if(Number.isFinite(muac) && (muac < 50 || muac > 250)){
+      throw new Error("Le périmètre brachial doit être compris entre 50 et 250 mm.");
+    }
+
+    if(age < 24 && type === "standing"){
+      measure += 0.7;
+    }else if(age >= 24 && type === "lying"){
+      measure -= 0.7;
+    }
+
+    if(measure <= 0){
+      throw new Error("La longueur ou la taille corrigée est invalide.");
+    }
+
+    var sexCode = sex;
+    var wazKey = "WFA_" + sexCode + "_0_59";
+    var whKey = age < 24
+      ? "WFL_" + sexCode + "_0_23"
+      : "WFH_" + sexCode + "_24_59";
+
+    var wazRef = interpolateReference(
+      LMS[wazKey],"Month",age
+    );
+
+    var whField = age < 24 ? "Length" : "Height";
+
+    var whRef = interpolateReference(
+      LMS[whKey],whField,measure
+    );
+
+    var waz = calculateZWHO(weight,wazRef);
+    var whz = calculateZWHO(weight,whRef);
+
+    var wazClass = classifyWAZ(waz);
+    var whClass = classifyWH(whz);
+    var muacClass = classifyMUAC(muac,age);
+    var combined = combinedScreening(age,whz,muac,edema);
+    var flags = plausibilityCheck(waz,whz);
+
+    var correctedLabel = age < 24 ? "Longueur couchée corrigée" : "Taille debout corrigée";
+
+    var html = '<h3>Résultats de l’évaluation anthropométrique</h3>';
+    html += '<div class="result-grid">';
+
+    html += metric("Âge",age+" mois",null);
+    html += metric("Poids",safeNumber(weight,2)+" kg",null);
+    html += metric(correctedLabel,safeNumber(measure,1)+" cm",null);
+    html += metric("Poids-pour-âge (P/A)",safeNumber(waz,2)+" ET",wazClass);
+    html += metric(age < 24 ? "Poids-pour-longueur (P/L)" : "Poids-pour-taille (P/T)",safeNumber(whz,2)+" ET",whClass);
+
+    if(muacClass){
+      html += metric("Périmètre brachial",safeNumber(muac,0)+" mm",muacClass);
+    }else{
+      html += metric("Périmètre brachial","Non renseigné",null);
+    }
+
+    html += metric("Œdèmes bilatéraux",
+      edema === "yes" ? "Présents" : edema === "no" ? "Absents" : "Non évalués",
+      edema === "yes" ? {label:"Alerte majeure",status:"danger"} :
+      edema === "no" ? {label:"Non signalés",status:"normal"} :
+      {label:"À rechercher",status:"warning"}
+    );
+
+    html += '</div>';
+
+    html += '<div class="message '+combined.status+'"><strong>Lecture combinée du dépistage :</strong><br>' +
+      combined.label + '<br>' + combined.explanation + '</div>';
+
+    if(edema === "unknown"){
+      html += '<div class="message warning">La recherche des œdèmes bilatéraux n'a pas été renseignée. Elle doit être réalisée et documentée.</div>';
+    }
+
+    if(flags.length){
+      html += '<div class="message danger"><strong>Contrôle de plausibilité :</strong><ul>' +
+        flags.map(function(f){return "<li>"+f+"</li>";}).join("") +
+        '</ul>Vérifiez le sexe, l'âge, les unités, les mesures et la qualité de la saisie. Ne retenez pas automatiquement l'interprétation.</div>';
+    }
+
+    if((waz < -2 && whz > 2) || (waz > 2 && whz < -2)){
+      html += '<div class="message warning"><strong>Discordance entre indicateurs :</strong> les résultats P/A et P/L ou P/T sont éloignés. Vérifiez les mesures, l'âge, les unités et les références avant toute conclusion.</div>';
+    }
+
+    html += '<div class="message info"><strong>Indicateur T/A :</strong> non calculé dans cette version. Les références LMS complètes nécessaires ne sont pas intégrées.</div>';
+
+    html += '<p class="help">Les scores Z sont exprimés en écarts-types (ET). La classification est une aide au dépistage et ne constitue pas, à elle seule, une décision thérapeutique.</p>';
+
+    target.innerHTML = html;
+
+    saveOutput("Enfant",{
+      sexe:sex,
+      age_mois:age,
+      poids_kg:weight,
+      longueur_taille_cm:measure,
+      waz:waz,
+      whz:whz,
+      muac_mm:Number.isFinite(muac)?muac:"",
+      oedemes:edema,
+      classification:wazClass.label+" ; "+whClass.label+" ; "+combined.label
+    });
+
+  }catch(error){
+    showError(target,error.message);
+  }
+}
+
+function calculateAdult(){
+  var target = el("adultResult");
+  target.style.display = "block";
+
+  try{
+    var age = numberValue("adultAge");
+    var weight = numberValue("adultWeight");
+    var height = numberValue("adultHeight");
+
+    if(el("adultAge").value.trim()==="" ||
+       el("adultWeight").value.trim()==="" ||
+       el("adultHeight").value.trim()==="" ||
+       !Number.isFinite(age) || age < 18 || age > 120 ||
+       !Number.isFinite(weight) || weight < 20 || weight > 400 ||
+       !Number.isFinite(height) || height < 100 || height > 250){
+      throw new Error("Renseignez un âge ≥ 18 ans, un poids et une taille dans les plages autorisées.");
+    }
+
+    var bmi = weight / Math.pow(height/100,2);
+    var classification;
+
+    if(bmi < 16){
+      classification={label:"Maigreur sévère",status:"danger"};
+    }else if(bmi < 17){
+      classification={label:"Maigreur modérée",status:"warning"};
+    }else if(bmi < 18.5){
+      classification={label:"Insuffisance pondérale légère",status:"warning"};
+    }else if(bmi < 25){
+      classification={label:"Corpulence normale",status:"normal"};
+    }else if(bmi < 30){
+      classification={label:"Surpoids",status:"warning"};
+    }else if(bmi < 35){
+      classification={label:"Obésité de classe I",status:"danger"};
+    }else if(bmi < 40){
+      classification={label:"Obésité de classe II",status:"danger"};
+    }else{
+      classification={label:"Obésité de classe III",status:"danger"};
+    }
+
+    target.innerHTML =
+      '<h3>Résultat de l’évaluation de l’adulte</h3>' +
+      '<div class="result-grid">' +
+      metric("Âge",age+" ans",null) +
+      metric("Poids",safeNumber(weight,1)+" kg",null) +
+      metric("Taille",safeNumber(height,1)+" cm",null) +
+      metric("Indice de masse corporelle",safeNumber(bmi,1)+" kg/m²",classification) +
+      '</div>' +
+      '<div class="message info">La classification IMC adulte ne s'applique pas aux enfants, aux femmes enceintes et à certaines situations cliniques particulières. Elle doit être interprétée dans son contexte.</div>';
+
+    saveOutput("Adulte",{
+      age_ans:age,
+      poids_kg:weight,
+      taille_cm:height,
+      imc:bmi,
+      classification:classification.label
+    });
+
+  }catch(error){
+    showError(target,error.message);
+  }
+}
+
+function resetChild(){
+  [
+    "childSex","childAge","childWeight","childMeasure",
+    "measureType","muac"
+  ].forEach(function(id){
+    el(id).value="";
+  });
+
+  el("edema").value="unknown";
+  el("childResult").innerHTML="";
+  el("childResult").style.display="none";
+
+  outputs=outputs.filter(function(row){
+    return row.type!=="Enfant";
+  });
+
+  updateExportStatus();
+}
+
+function resetAdult(){
+  ["adultAge","adultWeight","adultHeight"].forEach(function(id){
+    el(id).value="";
+  });
+
+  el("adultResult").innerHTML="";
+  el("adultResult").style.display="none";
+
+  outputs=outputs.filter(function(row){
+    return row.type!=="Adulte";
+  });
+
+  updateExportStatus();
+}
+
+function exportResults(){
+  if(!outputs.length){
+    el("exportStatus").textContent="Aucun résultat à exporter.";
+    return;
+  }
+
+  var columns = Array.from(new Set(
+    outputs.reduce(function(all,row){
+      return all.concat(Object.keys(row));
+    },[])
+  ));
+
+  function csvValue(value){
+    var text = String(value === undefined || value === null ? "" : value);
+    return '"' + text.replace(/"/g,'""') + '"';
+  }
+
+  var csv = "\uFEFF" +
+    columns.map(csvValue).join(";") + "\n" +
+    outputs.map(function(row){
+      return columns.map(function(key){
+        return csvValue(row[key]);
+      }).join(";");
+    }).join("\n");
+
+  var blob = new Blob([csv],{type:"text/csv;charset=utf-8;"});
   var url = URL.createObjectURL(blob);
   var link = document.createElement("a");
 
-  link.href = url;
-  link.download = "evaluation_anthropometrique_arsnh.csv";
-
+  link.href=url;
+  link.download="ARSNH_resultats_anthropometriques.csv";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 
-  setTimeout(function() {
-    URL.revokeObjectURL(url);
-  }, 1000);
-
-  status.textContent = outputs.length + " résultat(s) exporté(s).";
+  el("exportStatus").textContent="Export CSV lancé.";
 }
 
-/* Initialisation indépendante du chargement des références. */
-(function() {
-  try {
-    loadReferences();
-  } catch (error) {
-    showMessage("referenceStatus", "Erreur d'initialisation : " + error.message, true);
-  }
-})();
+document.addEventListener("DOMContentLoaded",function(){
+  loadReferences();
+  updateExportStatus();
+});
 </script>
 
 </body>
