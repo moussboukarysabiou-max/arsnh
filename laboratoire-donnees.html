@@ -345,18 +345,57 @@ $('exportChartSelect').addEventListener('focus',refreshChartChoices);
 })();
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
 <script id="arsnh-module-pdf">
-function downloadModulePDF(button){
- const card=button.closest('.specialized-card'); if(!card)return;
- const clone=card.cloneNode(true); clone.id='modulePrintArea';
- const title=clone.querySelector('h3')?.textContent||'Fiche pédagogique ARSNH';
- const head=document.createElement('div'); head.className='module-print-head';
- head.innerHTML='<div style="font-weight:800;letter-spacing:.08em;color:#173b32">ARSNH · LABORATOIRE DES DONNÉES NUTRITIONNELLES</div><h1 style="font-size:24px;margin:10px 0 4px"></h1><p style="margin:0;color:#58675e">Fiche pédagogique du module · Document généré à la demande</p>';
- head.querySelector('h1').textContent=title; clone.prepend(head);
- const old=document.getElementById('modulePrintArea'); if(old)old.remove();
- document.body.appendChild(clone); document.body.classList.add('module-print-mode');
- const clean=()=>{document.body.classList.remove('module-print-mode');clone.remove();window.removeEventListener('afterprint',clean)};
- window.addEventListener('afterprint',clean); window.print(); setTimeout(clean,1200);
+async function downloadModulePDF(button){
+ const card=button.closest('.specialized-card');
+ if(!card){alert("Impossible d'identifier ce module.");return;}
+ if(!window.jspdf || !window.jspdf.jsPDF){
+   alert("Le générateur PDF n'est pas disponible. Vérifiez votre connexion Internet puis réessayez.");
+   return;
+ }
+ const {jsPDF}=window.jspdf;
+ const doc=new jsPDF({unit:"mm",format:"a4"});
+ const title=card.querySelector("h3")?.innerText.trim()||"Fiche pédagogique";
+ const kicker=card.querySelector(".tool-number")?.innerText.trim()||"ARSNH · NUTRITION HUMAINE";
+ const description=card.querySelector(".specialized-card-body>p")?.innerText.trim()||"";
+ const detail=card.querySelector("details");
+ const content=detail ? detail.cloneNode(true) : card.cloneNode(true);
+ content.querySelectorAll("summary,.module-pdf-btn,button").forEach(el=>el.remove());
+ const blocks=[];
+ content.querySelectorAll("h4,p,li").forEach(el=>{
+   const t=(el.innerText||"").replace(/\\s+/g," ").trim();
+   if(t) blocks.push({type:el.tagName.toLowerCase(),text:t});
+ });
+ let y=20, page=1;
+ const margin=18, maxWidth=174;
+ const addFooter=()=>{
+   doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(120);
+   doc.text("ARSNH · Support pédagogique — vérifier les sources et les versions des méthodes.",margin,287);
+   doc.text("Page "+page,192,287,{align:"right"});
+ };
+ const newPage=()=>{addFooter();doc.addPage();page++;y=20;};
+ doc.setFillColor(23,59,50);doc.rect(0,0,210,13,"F");
+ doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(9);
+ doc.text("ARSNH  |  LABORATOIRE DES DONNÉES NUTRITIONNELLES",margin,8.5);
+ y=25;doc.setTextColor(23,59,50);doc.setFont("helvetica","bold");doc.setFontSize(19);
+ const titleLines=doc.splitTextToSize(title,maxWidth);doc.text(titleLines,margin,y);y+=titleLines.length*8+3;
+ doc.setFontSize(9);doc.setFont("helvetica","bold");doc.setTextColor(170,126,43);doc.text(kicker.toUpperCase(),margin,y);y+=7;
+ if(description){doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(55,65,58);
+   const lines=doc.splitTextToSize(description,maxWidth);doc.text(lines,margin,y);y+=lines.length*5+5;}
+ blocks.forEach(b=>{
+   const heading=b.type==="h4"||b.type==="li";
+   doc.setFont("helvetica",b.type==="h4"?"bold":"normal");
+   doc.setFontSize(b.type==="h4"?12:10);
+   doc.setTextColor(b.type==="h4"?23:45,b.type==="h4"?59:55,b.type==="h4"?50:48);
+   const lines=doc.splitTextToSize((b.type==="li"?"• ":"")+b.text,maxWidth);
+   const h=lines.length*(b.type==="h4"?6:5)+ (b.type==="h4"?3:2);
+   if(y+h>278)newPage();
+   doc.text(lines,margin+(b.type==="li"?2:0),y);y+=h;
+ });
+ addFooter();
+ const safe=title.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"module";
+ doc.save("ARSNH-"+safe+".pdf");
 }
 </script>
 </body></html>
