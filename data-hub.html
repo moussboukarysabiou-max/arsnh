@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ARSNH Data Hub : portail africain de découverte, d'accès et de valorisation des données scientifiques, avec une priorité initiale à la nutrition.">
+  <meta name="theme-color" content="#173b32">
+  <title>ARSNH Data Hub | Données scientifiques pour l'Afrique</title>
+  <link rel="icon" href="logo_EwMO.svg">
+  <style>
+    :root {
+      --green:#173b32;
+      --green2:#245747;
+      --gold:#c5a45b;
+      --bg:#f5f7f5;
+      --white:#fff;
+      --text:#24332d;
+      --muted:#68766f;
+      --line:#e0e8e2;
+      --soft:#edf4ef;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    a { color:inherit; }
+    header {
+      background:var(--green);
+      color:white;
+      padding:17px 6%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+    .brand { font-weight:800; font-size:20px; letter-spacing:.3px; }
+    .brand span { color:var(--gold); }
+    nav { display:flex; gap:18px; flex-wrap:wrap; }
+    nav a {
+      color:#fff;
+      text-decoration:none;
+      font-size:14px;
+      opacity:.92;
+    }
+    nav a:hover { color:#e7cb88; }
+    .hero {
+      background:linear-gradient(125deg,#173b32,#28614b);
+      color:white;
+      padding:65px 6% 58px;
+    }
+    .hero-inner { max-width:1100px; margin:auto; }
+    .eyebrow {
+      color:#e6c77d;
+      text-transform:uppercase;
+      font-weight:700;
+      letter-spacing:2px;
+      font-size:12px;
+    }
+    h1 { font-size:clamp(32px,5vw,48px); line-height:1.15; margin:12px 0; }
+    .hero p { max-width:760px; color:#e6eee9; font-size:17px; }
+    .hero-note {
+      display:inline-block;
+      margin-top:12px;
+      padding:8px 13px;
+      border:1px solid #789487;
+      border-radius:6px;
+      color:#f1dfb3;
+      font-size:13px;
+    }
+    main { max-width:1180px; margin:auto; padding:35px 20px 65px; }
+    .intro {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:22px;
+      margin-bottom:28px;
+    }
+    h2 { color:var(--green); margin:0 0 10px; font-size:25px; }
+    .intro p { margin:7px 0; color:var(--muted); }
+    .stats {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:13px;
+      margin:22px 0 30px;
+    }
+    .stat {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:17px;
+    }
+    .stat strong { display:block; color:var(--green); font-size:25px; }
+    .stat span { color:var(--muted); font-size:13px; }
+    .section-title { margin:35px 0 15px; }
+    .filters {
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:12px;
+      background:white;
+      border:1px solid var(--line);
+      padding:17px;
+      border-radius:12px;
+      margin-bottom:18px;
+    }
+    input,select {
+      width:100%;
+      padding:12px;
+      border:1px solid #cfdad2;
+      border-radius:7px;
+      background:white;
+      color:var(--text);
+      font-size:14px;
+    }
+    input:focus,select:focus {
+      outline:2px solid #a6c5b3;
+      border-color:var(--green2);
+    }
+    .results-line {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin:15px 2px;
+      color:var(--muted);
+      font-size:14px;
+      flex-wrap:wrap;
+    }
+    .catalogue {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(275px,1fr));
+      gap:17px;
+    }
+    .source-card {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:11px;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      min-height:250px;
+      transition:transform .15s,box-shadow .15s;
+    }
+    .source-card:hover {
+      transform:translateY(-2px);
+      box-shadow:0 7px 20px #173b3210;
+    }
+    .source-top {
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .source-card h3 { color:var(--green); font-size:18px; margin:0 0 8px; }
+    .source-card p { color:var(--muted); font-size:14px; margin:7px 0 13px; }
+    .tag {
+      display:inline-block;
+      background:var(--soft);
+      color:var(--green2);
+      padding:4px 8px;
+      border-radius:5px;
+      font-size:11px;
+      font-weight:700;
+      margin:2px 3px 2px 0;
+    }
+    .status {
+      display:inline-block;
+      background:#fff4d9;
+      color:#795a16;
+      border:1px solid #efdfb6;
+      padding:4px 8px;
+      border-radius:5px;
+      font-size:11px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .source-meta { margin-top:auto; padding-top:12px; }
+    .source-link {
+      display:inline-block;
+      margin-top:12px;
+      color:var(--green2);
+      font-weight:700;
+      font-size:14px;
+      text-decoration:none;
+    }
+    .source-link:hover { text-decoration:underline; }
+    .notice {
+      background:#fff9e9;
+      border-left:4px solid var(--gold);
+      padding:17px 19px;
+      margin:28px 0;
+      border-radius:5px;
+      color:#65552f;
+      font-size:14px;
+    }
+    .principles {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:14px;
+      margin-top:17px;
+    }
+    .principle {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:9px;
+      padding:17px;
+    }
+    .principle strong { color:var(--green); display:block; margin-bottom:5px; }
+    .principle p { margin:0; color:var(--muted); font-size:13px; }
+    .empty {
+      display:none;
+      background:white;
+      padding:30px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      text-align:center;
+      color:var(--muted);
+    }
+    footer {
+      background:#102c25;
+      color:#dce7e0;
+      padding:28px 6%;
+      text-align:center;
+      font-size:13px;
+    }
+    footer a { color:#e6c77d; text-decoration:none; }
+    @media(max-width:700px) {
+      header { padding:15px 5%; }
+      nav { gap:12px; }
+      .hero { padding:45px 6%; }
+      .filters { grid-template-columns:1fr; }
+      main { padding:25px 14px 45px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ARSNH <span>DATA HUB</span></div>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="formations.html">Formations</a>
+    <a href="recherche-scientifique.html">Recherche</a>
+    <a href="laboratoire-donnees.html">Laboratoire de données</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Données · Afrique · Science</div>
+    <h1>ARSNH Data Hub</h1>
+    <p>
+      Faciliter l'identification, l'accès, la documentation et la valorisation
+      des données scientifiques utiles à la nutrition, à la santé et au
+      développement des populations africaines.
+    </p>
+    <div class="hero-note">Phase initiale de développement — priorité : données en nutrition</div>
+  </div>
+</section>
+
+<main>
+  <section class="intro">
+    <h2>Un portail pour mieux accéder aux données</h2>
+    <p>
+      Le Data Hub ambitionne de rapprocher les chercheurs, étudiants,
+      professionnels, institutions et décideurs des sources de données
+      disponibles sur l'Afrique.
+    </p>
+    <p>
+      Il propose un catalogue de portails institutionnels et de ressources
+      documentaires. L'identification d'une source ne signifie pas que toutes
+      ses données sont librement téléchargeables.
+    </p>
+  </section>
+
+  <div class="stats">
+    <div class="stat">
+      <strong>Afrique</strong>
+      <span>Couverture géographique visée</span>
+    </div>
+    <div class="stat">
+      <strong>Nutrition</strong>
+      <span>Domaine prioritaire au lancement</span>
+    </div>
+    <div class="stat">
+      <strong>Accès mixte</strong>
+      <span>Sources ouvertes et accès réglementés</span>
+    </div>
+    <div class="stat">
+      <strong id="sourceCount">12</strong>
+      <span>Portails référencés dans ce prototype</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>Explorer les sources de données</h2>
+      <p style="color:var(--muted);margin:0">
+        Recherchez un portail par son nom, son domaine ou son champ d'utilisation.
+      </p>
+    </div>
+
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Rechercher : nutrition, Niger, santé, agriculture...">
+      <select id="domainFilter" aria-label="Filtrer par domaine">
+        <option value="">Tous les domaines</option>
+        <option value="nutrition">Nutrition et santé</option>
+        <option value="agriculture">Agriculture et alimentation</option>
+        <option value="population">Population et développement</option>
+        <option value="humanitaire">Sécurité alimentaire et humanitaire</option>
+        <option value="geospatial">Données géographiques</option>
+      </select>
+      <select id="accessFilter" aria-label="Filtrer par type d'accès">
+        <option value="">Tous les accès</option>
+        <option value="ouvert">Portail de données ouvertes</option>
+        <option value="reglemente">Accès réglementé ou variable</option>
+        <option value="catalogue">Catalogue ou documentation</option>
+      </select>
+    </div>
+
+    <div class="results-line">
+      <span id="resultCount">12 sources affichées</span>
+      <span>État initial : références à vérifier</span>
+    </div>
+
+    <div class="catalogue" id="catalogue">
+
+      <article class="source-card" data-domain="nutrition" data-access="ouvert" data-search="who oms organisation mondiale santé global health observatory nutrition mortalité indicateurs">
+        <div class="source-top">
+          <h3>OMS — Global Health Observatory</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Indicateurs sanitaires internationaux, santé publique, mortalité et déterminants de santé.</p>
+        <div class="source-meta">
+          <span class="tag">Nutrition et santé</span>
+          <span class="tag">Indicateurs</span>
+          <span class="tag">Portail ouvert</span>
+          <a class="source-link" href="https://www.who.int/data/gho" target="_blank" rel="noopener noreferrer">Consulter le portail officiel ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="nutrition" data-access="ouvert" data-search="unicef data enfants nutrition santé alimentation allaitement">
+        <div class="source-top">
+          <h3>UNICEF Data</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Données et indicateurs relatifs aux enfants, aux femmes, à la nutrition et aux conditions de vie.</p>
+        <div class="source-meta">
+          <span class="tag">Nutrition et santé</span>
+          <span class="tag">Enfance</span>
+          <a class="source-link" href="https://data.unicef.org/" target="_blank" rel="noopener noreferrer">Consulter le portail officiel ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="nutrition" data-access="reglemente" data-search="dhs program enquêtes démographiques santé nutrition anthropométrie allaitement ménages">
+        <div class="source-top">
+          <h3>DHS Program</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Enquêtes démographiques et de santé : nutrition, anthropométrie, santé maternelle et infantile, ménages.</p>
+        <div class="source-meta">
+          <span class="tag">Nutrition et santé</span>
+          <span class="tag">Microdonnées</span>
+          <span class="tag">Accès réglementé</span>
+          <a class="source-link" href="https://dhsprogram.com/data/" target="_blank" rel="noopener noreferrer">Consulter les conditions d'accès ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="nutrition" data-access="catalogue" data-search="mics unicef enquêtes en grappes indicateurs multiples femmes enfants nutrition">
+        <div class="source-top">
+          <h3>UNICEF — MICS</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Enquêtes en grappes à indicateurs multiples sur les femmes, les enfants et les ménages.</p>
+        <div class="source-meta">
+          <span class="tag">Nutrition et santé</span>
+          <span class="tag">Enquêtes nationales</span>
+          <a class="source-link" href="https://mics.unicef.org/" target="_blank" rel="noopener noreferrer">Consulter le programme MICS ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="agriculture" data-access="ouvert" data-search="fao faostat agriculture alimentation production cultures disponibilités alimentaires">
+        <div class="source-top">
+          <h3>FAOSTAT — FAO</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Statistiques sur l'agriculture, les productions, les disponibilités alimentaires et les échanges.</p>
+        <div class="source-meta">
+          <span class="tag">Agriculture et alimentation</span>
+          <span class="tag">Statistiques</span>
+          <a class="source-link" href="https://www.fao.org/faostat/en/#data" target="_blank" rel="noopener noreferrer">Consulter FAOSTAT ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="population" data-access="reglemente" data-search="world bank microdata library banque mondiale enquêtes ménages pauvreté données individuelles">
+        <div class="source-top">
+          <h3>World Bank Microdata Library</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Catalogue de microdonnées d'enquêtes et d'études sur les ménages, la pauvreté et le développement.</p>
+        <div class="source-meta">
+          <span class="tag">Population et développement</span>
+          <span class="tag">Microdonnées</span>
+          <a class="source-link" href="https://microdata.worldbank.org/" target="_blank" rel="noopener noreferrer">Consulter le catalogue ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="population" data-access="ouvert" data-search="world bank data banque mondiale indicateurs développement pays population santé">
+        <div class="source-top">
+          <h3>World Bank Data</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Indicateurs économiques, sociaux, démographiques et sanitaires par pays.</p>
+        <div class="source-meta">
+          <span class="tag">Population et développement</span>
+          <span class="tag">Indicateurs</span>
+          <a class="source-link" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">Consulter les données ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="humanitaire" data-access="ouvert" data-search="hdx humanitarian data exchange données humanitaires sécurité alimentaire afrique">
+        <div class="source-top">
+          <h3>Humanitarian Data Exchange</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Plateforme de partage de jeux de données humanitaires, géographiques et socioéconomiques.</p>
+        <div class="source-meta">
+          <span class="tag">Sécurité alimentaire</span>
+          <span class="tag">Données humanitaires</span>
+          <a class="source-link" href="https://data.humdata.org/" target="_blank" rel="noopener noreferrer">Explorer HDX ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="humanitaire" data-access="catalogue" data-search="wfp pam hunger map faim insécurité alimentaire suivi alimentaire">
+        <div class="source-top">
+          <h3>PAM — HungerMap LIVE</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Suivi de la faim et de l'insécurité alimentaire à partir des informations disponibles.</p>
+        <div class="source-meta">
+          <span class="tag">Sécurité alimentaire</span>
+          <span class="tag">Suivi</span>
+          <a class="source-link" href="https://hungermap.wfp.org/" target="_blank" rel="noopener noreferrer">Consulter HungerMap LIVE ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="humanitaire" data-access="catalogue" data-search="fews net famine early warning systèmes alerte précoce sécurité alimentaire climat">
+        <div class="source-top">
+          <h3>FEWS NET</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Analyses et informations sur l'insécurité alimentaire, les marchés et les facteurs de vulnérabilité.</p>
+        <div class="source-meta">
+          <span class="tag">Sécurité alimentaire</span>
+          <span class="tag">Analyse</span>
+          <a class="source-link" href="https://fews.net/" target="_blank" rel="noopener noreferrer">Consulter FEWS NET ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="nutrition" data-access="ouvert" data-search="who unicef jmp eau assainissement hygiène santé nutrition environnement">
+        <div class="source-top">
+          <h3>WHO/UNICEF — JMP</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Estimations et données sur l'eau potable, l'assainissement et l'hygiène dans les ménages et services.</p>
+        <div class="source-meta">
+          <span class="tag">Santé et environnement</span>
+          <span class="tag">Indicateurs</span>
+          <a class="source-link" href="https://washdata.org/" target="_blank" rel="noopener noreferrer">Consulter le JMP ↗</a>
+        </div>
+      </article>
+
+      <article class="source-card" data-domain="geospatial" data-access="ouvert" data-search="worldpop population géospatial cartographie estimation population afrique">
+        <div class="source-top">
+          <h3>WorldPop</h3>
+          <span class="status">À vérifier</span>
+        </div>
+        <p>Données géospatiales et estimations de population utiles à la recherche et à la planification.</p>
+        <div class="source-meta">
+          <span class="tag">Données géographiques</span>
+          <span class="tag">Population</span>
+          <a class="source-link" href="https://www.worldpop.org/" target="_blank" rel="noopener noreferrer">Consulter WorldPop ↗</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty" id="emptyMessage">
+      Aucune source ne correspond à votre recherche. Essayez un autre terme ou filtre.
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Important — transparence sur les accès :</strong>
+    ce catalogue référence des portails institutionnels. Les conditions de
+    consultation, de téléchargement, de réutilisation et de redistribution
+    doivent être vérifiées pour chaque jeu de données. Certaines ressources
+    nécessitent une inscription, une autorisation ou une licence particulière.
+    ARSNH ne présente aucun jeu de données comme librement redistribuable sans
+    vérification préalable.
+  </div>
+
+  <section>
+    <div class="section-title">
+      <h2>Nos principes de gestion des données</h2>
+      <p style="color:var(--muted);margin:0">
+        Une démarche fondée sur la qualité scientifique et la responsabilité documentaire.
+      </p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <strong>Traçabilité</strong>
+        <p>Identifier le producteur, la source originale, la date et la référence de chaque ressource.</p>
+      </div>
+      <div class="principle">
+        <strong>Accessibilité</strong>
+        <p>Préciser les modalités réelles d'accès : libre, réglementé, payant ou documentation seule.</p>
+      </div>
+      <div class="principle">
+        <strong>Qualité scientifique</strong>
+        <p>Documenter les définitions, méthodes, populations, périodes et limites des indicateurs.</p>
+      </div>
+      <div class="principle">
+        <strong>Responsabilité juridique</strong>
+        <p>Respecter les licences, les droits des producteurs et la confidentialité des données individuelles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notice">
+    <strong>Vous représentez une institution ou disposez d'une ressource ?</strong>
+    ARSNH souhaite progressivement enrichir ce catalogue avec des sources
+    africaines, nationales et sous-nationales documentées. Toute proposition
+    sera examinée avant son intégration.
+    <br><br>
+    <a href="contact.html" style="color:#245747;font-weight:700">Contacter l'initiative ARSNH ↗</a>
+  </section>
+</main>
+
+<footer>
+  <strong>ARSNH — Académie de Recherche en Nutrition Humaine</strong>
+  <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+  <p>Portail en phase de prototypage et d'amélioration progressive.</p>
+  <a href="index.html">Retour à l'accueil</a>
+</footer>
+
+<script>
+(function () {
+  const searchInput = document.getElementById("searchInput");
+  const domainFilter = document.getElementById("domainFilter");
+  const accessFilter = document.getElementById("accessFilter");
+  const cards = Array.from(document.querySelectorAll(".source-card"));
+  const resultCount = document.getElementById("resultCount");
+  const emptyMessage = document.getElementById("emptyMessage");
+
+  function filterSources() {
+    const query = searchInput.value.trim().toLocaleLowerCase("fr");
+    const domain = domainFilter.value;
+    const access = accessFilter.value;
+    let visible = 0;
+
+    cards.forEach(card => {
+      const searchable = (card.innerText + " " + card.dataset.search)
+        .toLocaleLowerCase("fr");
+      const matchesQuery = !query || searchable.includes(query);
+      const matchesDomain = !domain || card.dataset.domain === domain;
+      const matchesAccess = !access || card.dataset.access === access;
+      const show = matchesQuery && matchesDomain && matchesAccess;
+
+      card.style.display = show ? "flex" : "none";
+      if (show) visible++;
+    });
+
+    resultCount.textContent = visible + " source(s) affichée(s)";
+    emptyMessage.style.display = visible ? "none" : "block";
+  }
+
+  searchInput.addEventListener("input", filterSources);
+  domainFilter.addEventListener("change", filterSources);
+  accessFilter.addEventListener("change", filterSources);
+
+  document.getElementById("sourceCount").textContent = cards.length;
+  filterSources();
+})();
+</script>
+
+</body>
+</html>
