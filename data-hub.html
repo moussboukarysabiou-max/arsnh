@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ARSNH Data Hub : catalogue de sources de données scientifiques africaines, avec une priorité initiale à la nutrition, à la santé et à la sécurité alimentaire.">
+  <meta name="description" content="ARSNH Data Hub : catalogue continental des sources de données scientifiques africaines. Nutrition, santé, agriculture, sécurité alimentaire et recherche.">
   <meta name="theme-color" content="#173b32">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://moussboukarysabiou-max.github.io/arsnh/data-hub.html">
@@ -24,6 +24,8 @@
       --soft:#edf4ef;
       --warning-bg:#fff9e9;
       --warning-text:#65552f;
+      --blue-bg:#edf4fa;
+      --blue-text:#315779;
     }
 
     * { box-sizing:border-box; }
@@ -121,7 +123,7 @@
     }
 
     .hero p {
-      max-width:760px;
+      max-width:780px;
       color:#e6eee9;
       font-size:17px;
     }
@@ -137,7 +139,7 @@
     }
 
     main {
-      max-width:1180px;
+      max-width:1200px;
       margin:auto;
       padding:35px 20px 65px;
     }
@@ -148,7 +150,7 @@
       background:white;
       border:1px solid var(--line);
       border-radius:12px;
-      padding:22px;
+      padding:23px;
       margin-bottom:28px;
     }
 
@@ -254,13 +256,45 @@
     .method-box p {
       margin:6px 0;
       font-size:14px;
-      color:var(--text);
+    }
+
+    .coverage {
+      background:white;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:23px;
+      margin:30px 0;
+    }
+
+    .coverage-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .coverage-item {
+      background:var(--soft);
+      border-radius:9px;
+      padding:15px;
+    }
+
+    .coverage-item strong {
+      display:block;
+      color:var(--green);
+      margin-bottom:5px;
+    }
+
+    .coverage-item p {
+      margin:0;
+      font-size:13px;
+      color:var(--muted);
     }
 
     .filters {
       display:grid;
-      grid-template-columns:2fr 1fr 1fr auto;
-      gap:12px;
+      grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;
+      gap:11px;
       background:white;
       border:1px solid var(--line);
       padding:17px;
@@ -316,7 +350,7 @@
       padding:20px;
       display:flex;
       flex-direction:column;
-      min-height:250px;
+      min-height:255px;
       transition:transform .15s,box-shadow .15s;
     }
 
@@ -324,6 +358,8 @@
       transform:translateY(-2px);
       box-shadow:0 7px 20px #173b3210;
     }
+
+    .source-card[hidden] { display:none; }
 
     .source-top {
       display:flex;
@@ -382,6 +418,16 @@
     }
 
     .source-link:hover { text-decoration:underline; }
+
+    .empty {
+      display:none;
+      background:white;
+      padding:30px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      text-align:center;
+      color:var(--muted);
+    }
 
     .notice {
       background:var(--warning-bg);
@@ -446,14 +492,30 @@
       margin:0;
     }
 
-    .empty {
-      display:none;
+    .access-guide {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:12px;
+      margin-top:17px;
+    }
+
+    .access-item {
       background:white;
-      padding:30px;
       border:1px solid var(--line);
-      border-radius:10px;
-      text-align:center;
+      border-radius:9px;
+      padding:15px;
+    }
+
+    .access-item strong {
+      color:var(--green);
+      display:block;
+      margin-bottom:5px;
+    }
+
+    .access-item p {
       color:var(--muted);
+      font-size:13px;
+      margin:0;
     }
 
     footer {
@@ -469,8 +531,8 @@
       text-decoration:none;
     }
 
-    @media(max-width:850px) {
-      .filters { grid-template-columns:1fr 1fr; }
+    @media(max-width:1050px) {
+      .filters { grid-template-columns:repeat(3,1fr); }
     }
 
     @media(max-width:700px) {
@@ -479,7 +541,7 @@
       .hero { padding:45px 6%; }
       .filters { grid-template-columns:1fr; }
       main { padding:25px 14px 45px; }
-      .observatory { padding:18px; }
+      .observatory,.coverage { padding:18px; }
       .source-top { flex-wrap:wrap; }
     }
 
@@ -513,11 +575,11 @@
     <h1>ARSNH Data Hub</h1>
     <p>
       Faciliter l'identification, l'accès, la documentation et la valorisation
-      des données scientifiques utiles à la nutrition, à la santé et au
-      développement des populations africaines.
+      des données scientifiques utiles à la nutrition, à la santé, à
+      l'agriculture et au développement des populations africaines.
     </p>
     <div class="hero-note">
-      Phase initiale de développement — priorité aux données en nutrition
+      Projet continental en développement — priorité initiale à la nutrition
     </div>
   </div>
 </section>
@@ -527,37 +589,42 @@
   <section class="intro">
     <h2>Un portail pour mieux accéder aux données</h2>
     <p>
-      Le Data Hub ambitionne de rapprocher les chercheurs, étudiants,
+      Le Data Hub ambitionne de rapprocher les étudiants, chercheurs,
       professionnels, institutions et décideurs des sources de données
-      disponibles sur l'Afrique.
+      disponibles sur le continent africain.
     </p>
     <p>
-      Il propose actuellement un catalogue initial de portails institutionnels.
-      L'identification d'une source ne signifie pas que toutes ses données
-      sont librement téléchargeables, réutilisables ou redistribuables.
+      Sa vocation est de faciliter gratuitement la découverte des ressources,
+      de présenter leurs caractéristiques et d'orienter les utilisateurs
+      vers les données accessibles auprès de leurs producteurs.
+    </p>
+    <p>
+      Le catalogue distingue les portails institutionnels, les jeux de données,
+      les publications et les ressources documentaires. La présence d'une
+      source ne garantit pas que toutes ses données soient téléchargeables,
+      réutilisables ou redistribuables gratuitement.
     </p>
   </section>
 
   <div class="stats" aria-label="Périmètre du Data Hub">
     <div class="stat">
-      <strong>Afrique</strong>
-      <span>Couverture géographique visée</span>
+      <strong>54 pays</strong>
+      <span>États africains couverts par le périmètre de référencement</span>
+    </div>
+    <div class="stat">
+      <strong>5 régions</strong>
+      <span>Afrique du Nord, de l'Ouest, centrale, de l'Est et australe</span>
     </div>
     <div class="stat">
       <strong>Nutrition</strong>
       <span>Domaine prioritaire au lancement</span>
     </div>
     <div class="stat">
-      <strong>Accès mixte</strong>
-      <span>Ressources ouvertes et accès encadrés</span>
-    </div>
-    <div class="stat">
       <strong id="sourceCount">12</strong>
-      <span>Portails référencés dans ce prototype</span>
+      <span>Portails internationaux présents dans le catalogue initial</span>
     </div>
   </div>
 
-  <!-- OBSERVATOIRE SCIENTIFIQUE AFRICAIN -->
   <section class="observatory" id="observatoire">
     <div class="eyebrow" style="color:#8b7135">Veille scientifique et documentaire</div>
     <h2>Observatoire scientifique africain</h2>
@@ -572,91 +639,97 @@
     <div class="observatory-grid">
       <article class="observatory-item">
         <strong>Nutrition et santé</strong>
-        <p>
-          État nutritionnel, malnutrition, diversité alimentaire, nutrition
-          maternelle et infantile, allaitement et micronutriments.
-        </p>
+        <p>État nutritionnel, malnutrition, diversité alimentaire, nutrition maternelle et infantile, allaitement et micronutriments.</p>
       </article>
-
       <article class="observatory-item">
         <strong>Sécurité alimentaire</strong>
-        <p>
-          Disponibilité, accès, utilisation et stabilité alimentaires,
-          vulnérabilité et consommation.
-        </p>
+        <p>Disponibilité, accès, utilisation et stabilité alimentaires, vulnérabilité et consommation.</p>
       </article>
-
       <article class="observatory-item">
         <strong>Santé publique et épidémiologie</strong>
-        <p>
-          Indicateurs sanitaires, enquêtes, surveillance et déterminants
-          de la santé.
-        </p>
+        <p>Indicateurs sanitaires, enquêtes, surveillance et déterminants de la santé.</p>
       </article>
-
       <article class="observatory-item">
         <strong>Agriculture et systèmes alimentaires</strong>
-        <p>
-          Production agricole, environnements alimentaires, marchés et
-          systèmes de consommation.
-        </p>
+        <p>Production agricole, environnements alimentaires, marchés et systèmes de consommation.</p>
       </article>
-
       <article class="observatory-item">
         <strong>Publications scientifiques</strong>
-        <p>
-          Publications, revues documentaires, synthèses et ressources
-          méthodologiques.
-        </p>
+        <p>Publications, revues documentaires, synthèses et ressources méthodologiques.</p>
       </article>
-
       <article class="observatory-item">
         <strong>Politiques publiques</strong>
-        <p>
-          Stratégies, programmes, plans nationaux et rapports relatifs
-          à la nutrition et à la santé.
-        </p>
+        <p>Stratégies, programmes, plans nationaux et rapports relatifs à la nutrition et à la santé.</p>
       </article>
     </div>
 
     <div class="method-box">
       <h3>Règles de documentation scientifique</h3>
       <p>
-        Toute ressource intégrée à l'Observatoire doit être accompagnée,
-        lorsque ces informations sont disponibles, de son producteur,
-        de sa couverture géographique, de sa période, de sa population
-        cible, de sa méthodologie et de sa référence officielle.
+        Toute ressource intégrée doit être accompagnée, lorsque ces informations
+        sont disponibles, de son producteur, de sa couverture géographique,
+        de sa période, de sa population cible, de sa méthodologie et de sa
+        référence officielle.
       </p>
       <p>
-        Les indicateurs ne doivent être comparés que lorsque leurs
-        définitions, populations, tranches d'âge, périodes, méthodes
-        de collecte et dénominateurs sont suffisamment comparables.
+        Les indicateurs ne doivent être comparés que lorsque leurs définitions,
+        populations, tranches d'âge, périodes, méthodes de collecte et
+        dénominateurs sont suffisamment comparables.
       </p>
       <p>
-        Les informations non vérifiées doivent être explicitement
-        signalées comme telles. Une publication ou une ressource
-        documentaire ne constitue pas automatiquement une preuve
-        de validité de toutes les données qu'elle mentionne.
+        Les informations non vérifiées doivent être explicitement signalées.
+        Une publication ou une ressource documentaire ne constitue pas
+        automatiquement une preuve de validité de toutes les données qu'elle mentionne.
       </p>
     </div>
   </section>
 
-  <!-- CATALOGUE DES SOURCES -->
+  <section class="coverage" id="couverture">
+    <div class="eyebrow" style="color:#8b7135">Périmètre géographique</div>
+    <h2>Une couverture panafricaine</h2>
+    <p class="section-description">
+      Le catalogue a vocation à référencer les sources officielles et
+      scientifiques des 54 États africains, y compris les sources nationales,
+      régionales et infranationales.
+    </p>
+
+    <div class="coverage-grid">
+      <div class="coverage-item">
+        <strong>Afrique de l'Ouest</strong>
+        <p>16 pays : statistiques nationales, nutrition, agriculture, santé et sécurité alimentaire.</p>
+      </div>
+      <div class="coverage-item">
+        <strong>Afrique centrale</strong>
+        <p>9 pays : enquêtes, systèmes d'information sanitaire et ressources institutionnelles.</p>
+      </div>
+      <div class="coverage-item">
+        <strong>Afrique de l'Est</strong>
+        <p>18 pays : données démographiques, sanitaires, agricoles et nutritionnelles.</p>
+      </div>
+      <div class="coverage-item">
+        <strong>Afrique australe</strong>
+        <p>5 pays : statistiques nationales, alimentation, santé et développement.</p>
+      </div>
+      <div class="coverage-item">
+        <strong>Afrique du Nord</strong>
+        <p>6 pays : données démographiques, agricoles, sanitaires et alimentaires.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="catalogue-sources">
     <div class="section-title">
-      <h2>Explorer les sources de données</h2>
+      <h2>Catalogue des sources de données</h2>
       <p class="section-description">
-        Recherchez un portail par son nom, son domaine ou son champ d'utilisation.
+        Explorez les portails institutionnels et les ressources documentaires
+        selon leur domaine, leur région et leur pays de couverture.
       </p>
     </div>
 
     <div class="filters">
-      <input
-        id="searchInput"
-        type="search"
-        placeholder="Rechercher : nutrition, anthropométrie, ménages..."
-        aria-label="Rechercher une source"
-      >
+      <input id="searchInput" type="search"
+        placeholder="Rechercher une source, un indicateur, un pays..."
+        aria-label="Rechercher une source">
 
       <select id="domainFilter" aria-label="Filtrer par domaine">
         <option value="">Tous les domaines</option>
@@ -667,11 +740,79 @@
         <option value="geospatial">Données géographiques</option>
       </select>
 
-      <select id="accessFilter" aria-label="Filtrer par type d'accès">
-        <option value="">Tous les types d'accès</option>
-        <option value="consultable">Portail consultable</option>
-        <option value="encadre">Accès aux microdonnées encadré</option>
-        <option value="documentation">Portail documentaire ou indicateurs</option>
+      <select id="accessFilter" aria-label="Filtrer par conditions d'accès">
+        <option value="">Tous les accès</option>
+        <option value="public">Portail public</option>
+        <option value="inscription">Inscription ou compte requis</option>
+        <option value="autorisation">Autorisation ou accès encadré</option>
+        <option value="documentation">Documentation et indicateurs</option>
+      </select>
+
+      <select id="regionFilter" aria-label="Filtrer par région">
+        <option value="">Toutes les régions</option>
+        <option value="ouest">Afrique de l'Ouest</option>
+        <option value="centre">Afrique centrale</option>
+        <option value="est">Afrique de l'Est</option>
+        <option value="australe">Afrique australe</option>
+        <option value="nord">Afrique du Nord</option>
+      </select>
+
+      <select id="countryFilter" aria-label="Filtrer par pays">
+        <option value="">Tous les pays</option>
+        <option value="afrique-du-sud">Afrique du Sud</option>
+        <option value="algerie">Algérie</option>
+        <option value="angola">Angola</option>
+        <option value="benin">Bénin</option>
+        <option value="botswana">Botswana</option>
+        <option value="burkina-faso">Burkina Faso</option>
+        <option value="burundi">Burundi</option>
+        <option value="cap-vert">Cabo Verde</option>
+        <option value="cameroun">Cameroun</option>
+        <option value="comores">Comores</option>
+        <option value="congo">Congo</option>
+        <option value="cote-ivoire">Côte d'Ivoire</option>
+        <option value="djibouti">Djibouti</option>
+        <option value="egypte">Égypte</option>
+        <option value="erythree">Érythrée</option>
+        <option value="eswatini">Eswatini</option>
+        <option value="ethiopie">Éthiopie</option>
+        <option value="gabon">Gabon</option>
+        <option value="gambie">Gambie</option>
+        <option value="ghana">Ghana</option>
+        <option value="guinee">Guinée</option>
+        <option value="guinee-bissau">Guinée-Bissau</option>
+        <option value="guinee-equatoriale">Guinée équatoriale</option>
+        <option value="kenya">Kenya</option>
+        <option value="lesotho">Lesotho</option>
+        <option value="liberia">Libéria</option>
+        <option value="libye">Libye</option>
+        <option value="madagascar">Madagascar</option>
+        <option value="malawi">Malawi</option>
+        <option value="mali">Mali</option>
+        <option value="maroc">Maroc</option>
+        <option value="maurice">Maurice</option>
+        <option value="mauritanie">Mauritanie</option>
+        <option value="mozambique">Mozambique</option>
+        <option value="namibie">Namibie</option>
+        <option value="niger">Niger</option>
+        <option value="nigeria">Nigeria</option>
+        <option value="ouganda">Ouganda</option>
+        <option value="republique-centrafricaine">République centrafricaine</option>
+        <option value="republique-democratique-congo">République démocratique du Congo</option>
+        <option value="rwanda">Rwanda</option>
+        <option value="sao-tome-et-principe">Sao Tomé-et-Principe</option>
+        <option value="senegal">Sénégal</option>
+        <option value="seychelles">Seychelles</option>
+        <option value="sierra-leone">Sierra Leone</option>
+        <option value="somalie">Somalie</option>
+        <option value="soudan">Soudan</option>
+        <option value="soudan-du-sud">Soudan du Sud</option>
+        <option value="tanzanie">Tanzanie</option>
+        <option value="tchad">Tchad</option>
+        <option value="togo">Togo</option>
+        <option value="tunisie">Tunisie</option>
+        <option value="zambie">Zambie</option>
+        <option value="zimbabwe">Zimbabwe</option>
       </select>
 
       <button class="reset-button" id="resetFilters" type="button">
@@ -681,12 +822,12 @@
 
     <div class="results-line">
       <span id="resultCount" aria-live="polite">12 sources affichées</span>
-      <span>Statut documentaire initial : à vérifier</span>
+      <span>Les sources continentales restent accessibles quel que soit le pays sélectionné.</span>
     </div>
 
     <div class="catalogue" id="catalogue">
 
-      <article class="source-card" data-domain="nutrition" data-access="consultable" data-search="who oms organisation mondiale santé global health observatory nutrition mortalité indicateurs">
+      <article class="source-card" data-domain="nutrition" data-access="public" data-search="oms who organisation mondiale santé global health observatory nutrition mortalité indicateurs afrique pays">
         <div class="source-top">
           <h3>OMS — Global Health Observatory</h3>
           <span class="status">À vérifier</span>
@@ -695,12 +836,12 @@
         <div class="source-meta">
           <span class="tag">Nutrition et santé</span>
           <span class="tag">Indicateurs</span>
-          <span class="tag">Portail consultable</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://www.who.int/data/gho" target="_blank" rel="noopener noreferrer">Consulter le portail officiel ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="nutrition" data-access="consultable" data-search="unicef data enfants nutrition santé alimentation allaitement">
+      <article class="source-card" data-domain="nutrition" data-access="public" data-search="unicef data enfants nutrition santé alimentation allaitement afrique pays">
         <div class="source-top">
           <h3>UNICEF Data</h3>
           <span class="status">À vérifier</span>
@@ -709,16 +850,17 @@
         <div class="source-meta">
           <span class="tag">Nutrition et santé</span>
           <span class="tag">Enfance</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://data.unicef.org/" target="_blank" rel="noopener noreferrer">Consulter le portail officiel ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="nutrition" data-access="encadre" data-search="dhs program enquêtes démographiques santé nutrition anthropométrie allaitement ménages microdonnées">
+      <article class="source-card" data-domain="nutrition" data-access="autorisation" data-search="dhs program enquêtes démographiques santé nutrition anthropométrie allaitement ménages microdonnées afrique">
         <div class="source-top">
           <h3>DHS Program</h3>
           <span class="status">À vérifier</span>
         </div>
-        <p>Enquêtes démographiques et de santé : nutrition, anthropométrie, santé maternelle et infantile, ménages.</p>
+        <p>Enquêtes démographiques et de santé : nutrition, anthropométrie, santé maternelle et infantile, ménages. Les microdonnées individuelles sont soumises aux conditions du programme.</p>
         <div class="source-meta">
           <span class="tag">Nutrition et santé</span>
           <span class="tag">Microdonnées</span>
@@ -727,12 +869,12 @@
         </div>
       </article>
 
-      <article class="source-card" data-domain="nutrition" data-access="encadre" data-search="mics unicef enquêtes en grappes indicateurs multiples femmes enfants nutrition microdonnées">
+      <article class="source-card" data-domain="nutrition" data-access="autorisation" data-search="mics unicef enquêtes en grappes indicateurs multiples femmes enfants nutrition microdonnées pays afrique">
         <div class="source-top">
           <h3>UNICEF — MICS</h3>
           <span class="status">À vérifier</span>
         </div>
-        <p>Enquêtes en grappes à indicateurs multiples sur les femmes, les enfants et les ménages.</p>
+        <p>Enquêtes en grappes à indicateurs multiples sur les femmes, les enfants et les ménages. Les conditions d'accès aux fichiers sont à consulter auprès du programme.</p>
         <div class="source-meta">
           <span class="tag">Nutrition et santé</span>
           <span class="tag">Enquêtes nationales</span>
@@ -741,7 +883,7 @@
         </div>
       </article>
 
-      <article class="source-card" data-domain="agriculture" data-access="consultable" data-search="fao faostat agriculture alimentation production cultures disponibilités alimentaires">
+      <article class="source-card" data-domain="agriculture" data-access="public" data-search="fao faostat agriculture alimentation production cultures disponibilités alimentaires statistiques pays afrique">
         <div class="source-top">
           <h3>FAOSTAT — FAO</h3>
           <span class="status">À vérifier</span>
@@ -750,16 +892,17 @@
         <div class="source-meta">
           <span class="tag">Agriculture et alimentation</span>
           <span class="tag">Statistiques</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://www.fao.org/faostat/en/#data" target="_blank" rel="noopener noreferrer">Consulter FAOSTAT ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="population" data-access="encadre" data-search="world bank microdata library banque mondiale enquêtes ménages pauvreté données individuelles">
+      <article class="source-card" data-domain="population" data-access="autorisation" data-search="world bank microdata library banque mondiale enquêtes ménages pauvreté données individuelles pays afrique">
         <div class="source-top">
           <h3>World Bank Microdata Library</h3>
           <span class="status">À vérifier</span>
         </div>
-        <p>Catalogue de microdonnées d'enquêtes et d'études sur les ménages, la pauvreté et le développement.</p>
+        <p>Catalogue de microdonnées d'enquêtes et d'études sur les ménages, la pauvreté et le développement. Les modalités varient selon les études.</p>
         <div class="source-meta">
           <span class="tag">Population et développement</span>
           <span class="tag">Microdonnées</span>
@@ -768,7 +911,7 @@
         </div>
       </article>
 
-      <article class="source-card" data-domain="population" data-access="consultable" data-search="world bank data banque mondiale indicateurs développement pays population santé">
+      <article class="source-card" data-domain="population" data-access="public" data-search="world bank data banque mondiale indicateurs développement pays population santé afrique">
         <div class="source-top">
           <h3>World Bank Data</h3>
           <span class="status">À vérifier</span>
@@ -777,11 +920,12 @@
         <div class="source-meta">
           <span class="tag">Population et développement</span>
           <span class="tag">Indicateurs</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">Consulter les données ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="humanitaire" data-access="consultable" data-search="hdx humanitarian data exchange données humanitaires sécurité alimentaire afrique">
+      <article class="source-card" data-domain="humanitaire" data-access="public" data-search="hdx humanitarian data exchange données humanitaires sécurité alimentaire afrique pays">
         <div class="source-top">
           <h3>Humanitarian Data Exchange</h3>
           <span class="status">À vérifier</span>
@@ -790,11 +934,12 @@
         <div class="source-meta">
           <span class="tag">Sécurité alimentaire</span>
           <span class="tag">Données humanitaires</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://data.humdata.org/" target="_blank" rel="noopener noreferrer">Explorer HDX ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="humanitaire" data-access="documentation" data-search="wfp pam hunger map faim insécurité alimentaire suivi alimentaire">
+      <article class="source-card" data-domain="humanitaire" data-access="public" data-search="wfp pam hunger map faim insécurité alimentaire suivi alimentaire afrique">
         <div class="source-top">
           <h3>PAM — HungerMap LIVE</h3>
           <span class="status">À vérifier</span>
@@ -803,11 +948,12 @@
         <div class="source-meta">
           <span class="tag">Sécurité alimentaire</span>
           <span class="tag">Suivi</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://hungermap.wfp.org/" target="_blank" rel="noopener noreferrer">Consulter HungerMap LIVE ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="humanitaire" data-access="documentation" data-search="fews net famine early warning systèmes alerte précoce sécurité alimentaire climat">
+      <article class="source-card" data-domain="humanitaire" data-access="documentation" data-search="fews net famine early warning systèmes alerte précoce sécurité alimentaire climat afrique">
         <div class="source-top">
           <h3>FEWS NET</h3>
           <span class="status">À vérifier</span>
@@ -816,11 +962,12 @@
         <div class="source-meta">
           <span class="tag">Sécurité alimentaire</span>
           <span class="tag">Analyse</span>
+          <span class="tag">Documentation</span>
           <a class="source-link" href="https://fews.net/" target="_blank" rel="noopener noreferrer">Consulter FEWS NET ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="nutrition" data-access="consultable" data-search="who unicef jmp eau assainissement hygiène santé nutrition environnement">
+      <article class="source-card" data-domain="nutrition" data-access="public" data-search="who unicef jmp eau assainissement hygiène santé nutrition environnement afrique">
         <div class="source-top">
           <h3>WHO/UNICEF — JMP</h3>
           <span class="status">À vérifier</span>
@@ -829,11 +976,12 @@
         <div class="source-meta">
           <span class="tag">Santé et environnement</span>
           <span class="tag">Indicateurs</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://washdata.org/" target="_blank" rel="noopener noreferrer">Consulter le JMP ↗</a>
         </div>
       </article>
 
-      <article class="source-card" data-domain="geospatial" data-access="consultable" data-search="worldpop population géospatial cartographie estimation population afrique">
+      <article class="source-card" data-domain="geospatial" data-access="public" data-search="worldpop population géospatial cartographie estimation population afrique pays">
         <div class="source-top">
           <h3>WorldPop</h3>
           <span class="status">À vérifier</span>
@@ -842,6 +990,7 @@
         <div class="source-meta">
           <span class="tag">Données géographiques</span>
           <span class="tag">Population</span>
+          <span class="tag">Portée internationale</span>
           <a class="source-link" href="https://www.worldpop.org/" target="_blank" rel="noopener noreferrer">Consulter WorldPop ↗</a>
         </div>
       </article>
@@ -853,7 +1002,6 @@
     </div>
   </section>
 
-  <!-- TRANSPARENCE ET CONDITIONS D'ACCES -->
   <section class="notice">
     <strong>Important — transparence sur les accès :</strong>
     ce catalogue référence des portails institutionnels et non une collection
@@ -861,17 +1009,16 @@
     téléchargement, de réutilisation et de redistribution doivent être
     vérifiées pour chaque jeu de données. Certaines ressources nécessitent
     une inscription, une autorisation ou une licence particulière.
-    ARSNH ne présente aucun jeu de données comme librement redistribuable
+    L'ARSNH ne présente aucun jeu de données comme librement redistribuable
     sans vérification préalable.
   </section>
 
-  <!-- STATUTS DOCUMENTAIRES -->
   <section id="validation">
     <div class="section-title">
       <h2>Notre démarche de validation documentaire</h2>
       <p class="section-description">
-        Les statuts ci-dessous permettent de distinguer le repérage d'une
-        ressource de sa validation scientifique et juridique.
+        Les statuts permettent de distinguer le repérage d'une ressource
+        de sa validation scientifique et juridique.
       </p>
     </div>
 
@@ -903,7 +1050,35 @@
     </div>
   </section>
 
-  <!-- PRINCIPES SCIENTIFIQUES -->
+  <section id="acces">
+    <div class="section-title">
+      <h2>Comprendre les conditions d'accès</h2>
+      <p class="section-description">
+        L'accès gratuit doit être facilité chaque fois que les producteurs
+        et les licences le permettent.
+      </p>
+    </div>
+
+    <div class="access-guide">
+      <div class="access-item">
+        <strong>Accès ouvert</strong>
+        <p>Consultation ou téléchargement gratuit selon les conditions de la licence.</p>
+      </div>
+      <div class="access-item">
+        <strong>Inscription gratuite</strong>
+        <p>Création éventuelle d'un compte ou demande d'accès sans frais auprès du producteur.</p>
+      </div>
+      <div class="access-item">
+        <strong>Autorisation requise</strong>
+        <p>Demande officielle nécessaire, notamment pour certaines microdonnées ou données sensibles.</p>
+      </div>
+      <div class="access-item">
+        <strong>Accès payant ou limité</strong>
+        <p>Conditions imposées par le producteur. Le Data Hub ne contourne pas ces restrictions.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="principes">
     <div class="section-title">
       <h2>Nos principes de gestion des données</h2>
@@ -943,9 +1118,9 @@
 
   <section class="notice">
     <strong>Vous représentez une institution ou disposez d'une ressource ?</strong>
-    ARSNH souhaite progressivement enrichir ce catalogue avec des sources
-    africaines, nationales et sous-nationales documentées. Toute proposition
-    sera examinée avant son intégration.
+    L'ARSNH souhaite enrichir progressivement ce catalogue avec des sources
+    africaines, nationales, régionales et infranationales documentées.
+    Toute proposition sera examinée avant son intégration.
     <br><br>
     <a href="contact.html" style="color:#245747;font-weight:700">
       Contacter l'initiative ARSNH ↗
@@ -968,6 +1143,8 @@
   const searchInput = document.getElementById("searchInput");
   const domainFilter = document.getElementById("domainFilter");
   const accessFilter = document.getElementById("accessFilter");
+  const regionFilter = document.getElementById("regionFilter");
+  const countryFilter = document.getElementById("countryFilter");
   const resetButton = document.getElementById("resetFilters");
   const cards = Array.from(document.querySelectorAll(".source-card"));
   const resultCount = document.getElementById("resultCount");
@@ -978,13 +1155,17 @@
     return (value || "")
       .toLocaleLowerCase("fr")
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
   }
 
   function filterSources() {
-    const query = normalizeText(searchInput.value.trim());
+    const query = normalizeText(searchInput.value);
     const domain = domainFilter.value;
     const access = accessFilter.value;
+    const region = regionFilter.value;
+    const country = countryFilter.value;
+
     let visible = 0;
 
     cards.forEach(function (card) {
@@ -995,7 +1176,28 @@
       const matchesQuery = !query || searchable.includes(query);
       const matchesDomain = !domain || card.dataset.domain === domain;
       const matchesAccess = !access || card.dataset.access === access;
-      const show = matchesQuery && matchesDomain && matchesAccess;
+
+      /*
+        Les portails initiaux ont une portée internationale.
+        Les futures fiches nationales pourront utiliser :
+        data-country="niger" et data-region="ouest".
+        Une source continentale reste pertinente pour tous les pays.
+      */
+      const cardRegion = card.dataset.region || "continental";
+      const cardCountry = card.dataset.country || "continental";
+
+      const matchesRegion =
+        !region || cardRegion === "continental" || cardRegion === region;
+
+      const matchesCountry =
+        !country || cardCountry === "continental" || cardCountry === country;
+
+      const show =
+        matchesQuery &&
+        matchesDomain &&
+        matchesAccess &&
+        matchesRegion &&
+        matchesCountry;
 
       card.hidden = !show;
 
@@ -1011,11 +1213,15 @@
   searchInput.addEventListener("input", filterSources);
   domainFilter.addEventListener("change", filterSources);
   accessFilter.addEventListener("change", filterSources);
+  regionFilter.addEventListener("change", filterSources);
+  countryFilter.addEventListener("change", filterSources);
 
   resetButton.addEventListener("click", function () {
     searchInput.value = "";
     domainFilter.value = "";
     accessFilter.value = "";
+    regionFilter.value = "";
+    countryFilter.value = "";
     filterSources();
     searchInput.focus();
   });
