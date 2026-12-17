@@ -57,6 +57,18 @@
 <p class="small">Outil d’orientation documentaire : les suggestions sont calculées à partir des métadonnées du catalogue local. Elles ne garantissent pas l’existence de microdonnées ni leur accès.</p>
 <div id="mmStatus" role="status" aria-live="polite"></div><div id="mmResults"></div>
 </section>
+<section class="panel" id="coverageRadar" aria-labelledby="coverage-title">
+<h2 id="coverage-title">ARSNH Nutrition Data Gap Finder</h2>
+<p>Audite la représentation d’un pays dans le catalogue ARSNH : types de ressources recensés, catégories absentes du répertoire et pistes de vérification. Cet outil repère les lacunes du <strong>catalogue ARSNH</strong> ; il ne conclut pas à l’absence réelle de données dans le pays.</p>
+<div class="controls">
+<div><label for="gapCountry">Pays à examiner</label><select id="gapCountry"><option value="">Choisir un pays</option></select></div>
+<div><label for="gapDomain">Domaine d’intérêt</label><select id="gapDomain"><option value="all">Tous les domaines</option><option value="nutrition">Nutrition</option><option value="health">Santé publique</option><option value="food">Sécurité alimentaire</option><option value="agriculture">Agriculture</option><option value="statistics">Statistiques</option></select></div>
+<div><label for="gapScope">Périmètre d’analyse</label><select id="gapScope"><option value="national">Fiches nationales explicites</option><option value="extended">Nationales + ressources régionales / internationales</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="gapRun" type="button">Analyser la couverture</button><button class="secondary" id="gapReset" type="button">Effacer</button></div>
+<p class="small">Une catégorie non représentée signifie qu’aucune fiche correspondante n’a été trouvée dans le périmètre choisi. Cela ne prouve pas qu’aucune enquête ou base de données n’existe.</p>
+<div id="gapStatus" role="status" aria-live="polite"></div><div id="gapResults"></div>
+</section>
 <h2>Sources externes à consulter directement</h2>
 <p>Ces plateformes donnent accès à des statistiques, indicateurs, rapports, enquêtes ou jeux de données. Les conditions d’accès varient selon les ressources.</p>
 <div class="grid">
@@ -244,7 +256,7 @@
   }
   function initFilters(raw){
     countryList=Array.isArray(raw.countries)?raw.countries:[];
-    countryList.forEach(c=>{const option=document.createElement("option");option.value=c.code;option.textContent=clean(c.name);countryInput.appendChild(option);const mmOption=option.cloneNode(true);mmCountry.appendChild(mmOption);});
+    countryList.forEach(c=>{const option=document.createElement("option");option.value=c.code;option.textContent=clean(c.name);countryInput.appendChild(option);const mmOption=option.cloneNode(true);mmCountry.appendChild(mmOption);const gapOption=option.cloneNode(true);gapCountry.appendChild(gapOption);});
     document.getElementById("countryCount").textContent=countryList.length;
     catalogue=flatten(raw);
     document.getElementById("recordCount").textContent=catalogue.length;
@@ -290,6 +302,65 @@
   }
   document.getElementById("mmRun").addEventListener("click",runMatchmaker);
   document.getElementById("mmReset").addEventListener("click",()=>{mmQuestion.value="";mmCountry.value="";mmPopulation.value="";mmStatus.textContent="";mmResults.replaceChildren();});
+
+  const gapCountry=document.getElementById("gapCountry");
+  const gapDomain=document.getElementById("gapDomain");
+  const gapScope=document.getElementById("gapScope");
+  const gapStatus=document.getElementById("gapStatus");
+  const gapResults=document.getElementById("gapResults");
+  const GAP_TYPES=[
+    {id:"statistics",label:"Instituts nationaux de statistique",hint:"Vérifier les tableaux officiels, recensements et séries nationales."},
+    {id:"survey",label:"Programmes d’enquêtes",hint:"Rechercher les enquêtes ménages, nutrition, santé et conditions de vie."},
+    {id:"portal",label:"Portails de données",hint:"Vérifier les catalogues publics, jeux téléchargeables et API."},
+    {id:"institution",label:"Institutions et producteurs",hint:"Identifier les ministères, directions et organismes producteurs."},
+    {id:"repository",label:"Dépôts scientifiques",hint:"Explorer les publications, dépôts universitaires et données associées."}
+  ];
+  function runGapFinder(){
+    if(!catalogue.length){gapStatus.textContent="Le catalogue n’est pas encore chargé.";return;}
+    const code=String(gapCountry.value||"").toUpperCase();
+    if(!code){gapStatus.textContent="Sélectionne un pays pour lancer l’analyse.";gapResults.replaceChildren();return;}
+    const selected=countryList.find(c=>String(c.code).toUpperCase()===code);
+    const countryName=selected?selected.name:code;
+    const domain=gapDomain.value||"all";
+    const inScope=catalogue.filter(item=>{
+      const geo=geoClass(item);
+      const geoOk=countryMatches(item,code)||(gapScope.value==="extended"&&["regional","global"].includes(geo));
+      return geoOk&&domainMatches(item,domain);
+    });
+    const national=catalogue.filter(item=>countryMatches(item,code)&&domainMatches(item,domain));
+    const box=document.createElement("div");
+    const summary=document.createElement("div");summary.className="meta";
+    add(summary,"div","Pays analysé : "+countryName);
+    add(summary,"div","Fiches nationales explicites : "+national.length);
+    add(summary,"div","Fiches dans le périmètre choisi : "+inScope.length);
+    box.appendChild(summary);
+    const present=GAP_TYPES.filter(t=>inScope.some(item=>item._kind===t.id));
+    const missing=GAP_TYPES.filter(t=>!inScope.some(item=>item._kind===t.id));
+    add(box,"h3","Catégories représentées dans le catalogue");
+    const presentWrap=document.createElement("p");
+    if(present.length)present.forEach(t=>{const tag=add(presentWrap,"span",t.label,"tag");});
+    else add(presentWrap,"span","Aucune catégorie recensée dans ce périmètre.","small");
+    box.appendChild(presentWrap);
+    add(box,"h3","Lacunes de représentation du catalogue");
+    if(missing.length){
+      missing.forEach(t=>{const card=document.createElement("article");card.className="match-card";add(card,"strong",t.label);add(card,"p","Aucune fiche correspondante repérée dans le périmètre sélectionné.");add(card,"p",t.hint,"small");box.appendChild(card);});
+    }else add(box,"p","Les cinq catégories de ressources sont représentées dans le périmètre sélectionné.");
+    add(box,"h3","Fiches examinées");
+    if(inScope.length){
+      inScope.forEach(item=>{
+        const card=document.createElement("article");card.className="match-card";
+        add(card,"strong",item.name||item.title||"Ressource sans nom");
+        add(card,"p","Type : "+(item.type||item._kind)+" · Couverture : "+(countryText(item)||"non précisée"),"small");
+        const url=safeUrl(item.url||item.website||item.link||item.portal_url||"");
+        if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Consulter la source ↗";card.appendChild(a);}
+        box.appendChild(card);
+      });
+    }else add(box,"p","Aucune fiche ne correspond aux critères choisis dans le catalogue actuel.");
+    gapResults.replaceChildren(box);
+    gapStatus.textContent="Analyse terminée pour "+countryName+" : "+present.length+" catégorie(s) représentée(s), "+missing.length+" catégorie(s) non représentée(s) dans le catalogue. Ce diagnostic porte uniquement sur le répertoire ARSNH et non sur l’ensemble des données disponibles dans le pays.";
+  }
+  document.getElementById("gapRun").addEventListener("click",runGapFinder);
+  document.getElementById("gapReset").addEventListener("click",()=>{gapCountry.value="";gapDomain.value="all";gapScope.value="national";gapStatus.textContent="";gapResults.replaceChildren();});
 
   async function loadCatalogue(){
     try{
