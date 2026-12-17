@@ -71,7 +71,7 @@
 <script>
 (() => {
   "use strict";
-  const CATALOGUE_URL = "./arsnh-data.json?v=20261217d";
+  const CATALOGUE_URL = "./arsnh-data.json?v=20261217e";
   const form = document.getElementById("searchForm");
   const queryInput = document.getElementById("query");
   const countryInput = document.getElementById("country");
@@ -87,22 +87,31 @@
   const CENTRAL_AFRICA = ["CMR","TCD"];
   const STOP_WORDS = new Set(["et","les","des","dans","pour","avec","sur","aux","au","du","de","la","le","un","une","en","par","qui","que","est","sont","the","and","of","to","in"]);
 
-  // Décode les entités éventuellement présentes dans les anciennes métadonnées,
-  // puis affiche toujours le résultat avec textContent (jamais comme HTML).
+  // Décode explicitement les références numériques HTML, y compris en double encodage.
+  // Le contenu décodé est toujours inséré avec textContent, jamais comme HTML.
   function decodeEntities(value) {
     let input = String(value == null ? "" : value);
-    const decoder = document.createElement("textarea");
-    // Décode les entités HTML simples ou doublement encodées sans injecter
-    // le contenu dans la page. Les fiches sont ensuite affichées avec textContent.
-    for (let pass = 0; pass < 6; pass++) {
+    for (let pass = 0; pass < 8; pass++) {
       const previous = input;
-      decoder.innerHTML = input;
-      input = decoder.value;
+      input = input.replace(/&#(?:x([0-9a-f]{1,6})|(\d{1,7}));?/gi, (match, hex, dec) => {
+        const point = hex ? parseInt(hex, 16) : parseInt(dec, 10);
+        if (!Number.isFinite(point) || point < 0 || point > 0x10FFFF || (point >= 0xD800 && point <= 0xDFFF)) return "\uFFFD";
+        try { return String.fromCodePoint(point); } catch (_) { return "\uFFFD"; }
+      });
       if (input === previous) break;
+    }
+    if (input.includes("&")) {
+      const decoder = document.createElement("textarea");
+      for (let pass = 0; pass < 4; pass++) {
+        const previous = input;
+        decoder.innerHTML = input;
+        input = decoder.value;
+        if (input === previous) break;
+      }
     }
     return input;
   }
-  const clean = value => decodeEntities(value == null ? "" : value).replace(/\s+/g," ").trim();
+  const clean = value => decodeEntities(value).replace(/\s+/g," ").trim();
   const norm = value => clean(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g," ").replace(/[^a-z0-9]+/g," ").trim();
   function add(parent,tag,value,className){const node=document.createElement(tag);if(className)node.className=className;node.textContent=clean(value);parent.appendChild(node);return node;}
   function safeUrl(value){try{const u=new URL(clean(value));return u.protocol==="https:"?u.href:null;}catch(_){return null;}}
@@ -112,59 +121,45 @@
     groups.forEach(([key,kind])=>(Array.isArray(raw[key])?raw[key]:[]).forEach(item=>{if(item&&typeof item==="object")rows.push({...item,_kind:kind,_collection:key});}));
     return rows;
   }
-  function countryCode(item){
-    return clean(item.country_code || item.country_iso3 || item.iso3 || item.iso3_code || item.code_pays || item.iso3Country || "").toUpperCase();
-  }
-  function countryText(item){
-    return clean(item.country_name || item.pays || item.country || item.geographic_scope || item.region || "");
-  }
-  function geoClass(item){
-    const code=countryCode(item), place=norm(countryText(item));
-    // Les fiches des instituts statistiques nationaux sont explicitement nationales.
-    if(item._collection === "national_statistical_institutes" && code) return "national";
-    if(code) return "national";
-    if(place && countryList.some(c=>place===norm(c.name))) return "national";
-    if(/multi pays|multipays|international|monde|global/.test(place) || place==="afrique" || place.includes("pays couverts") || place.includes("afrique international")) return "global";
-    if(/afrique de l ouest|ouest africain|sahel|afrique centrale|afrique de l est|afrique australe|afrique du nord|regional|regionale/.test(place)) return "regional";
-    return "unverified";
-  }
+  function countryCode(item){return clean(item.country_code || item.country_iso3 || item.iso3 || item.iso3_code || item.code_pays || item.iso3Country || "").toUpperCase();}
+  function countryText(item){return clean(item.country_name || item.pays || item.country || item.geographic_scope || item.region || "");}
   function countryMatches(item,code){
-    if(!code) return true;
+    if(!code) return false;
     const wanted=String(code).trim().toUpperCase();
-    // Vérification directe du champ canonique : évite les faux négatifs
-    // liés aux alias ou aux champs géographiques secondaires.
-    const canonical=String(item.country_code || "").trim().toUpperCase();
+    const canonical=countryCode(item);
     if(canonical && canonical===wanted) return true;
     const selected=countryList.find(c=>String(c.code||"").trim().toUpperCase()===wanted);
-    const aliases=[item.country_iso3,item.iso3,item.iso3_code,item.code_pays,item.iso3Country]
-      .filter(v=>v!=null && String(v).trim()!=="")
-      .map(v=>String(v).trim().toUpperCase());
-    if(aliases.includes(wanted)) return true;
-    if(selected){
-      const target=norm(selected.name);
-      const names=[item.country_name,item.pays,item.country,item.geographic_scope]
-        .filter(v=>v!=null && String(v).trim()!=="")
-        .map(v=>norm(v));
-      if(names.includes(target)) return true;
-    }
-    return false;
+    if(!selected) return false;
+    const target=norm(selected.name);
+    const names=[item.country_name,item.pays,item.country,item.geographic_scope]
+      .filter(v=>v!=null && String(v).trim()!=="").map(norm);
+    return names.includes(target);
+  }
+  function geoClass(item){
+    const place=norm(countryText(item));
+    // Les mentions régionales/multipays priment sur les codes secondaires éventuels.
+    if(/multi pays|multipays|international|monde|global/.test(place) || place==="afrique" || place.includes("pays couverts") || place.includes("afrique international")) return "global";
+    if(/afrique de l ouest|ouest africain|sahel|afrique centrale|afrique de l est|afrique australe|afrique du nord|regional|regionale/.test(place)) return "regional";
+    if(countryMatches(item,countryCode(item)) && countryCode(item)) return "national";
+    if(place && countryList.some(c=>place===norm(c.name))) return "national";
+    return "unverified";
   }
   function regionMatches(item,region){
     if(!region || region==="all") return true;
     const code=countryCode(item), place=norm(countryText(item));
-    if(region==="west") return (code && WEST_AFRICA.includes(code)) || (!code && (/afrique de l ouest|sahel|ouest africain/.test(place)));
-    if(region==="central") return (code && CENTRAL_AFRICA.includes(code)) || (!code && place.includes("afrique centrale"));
+    if(region==="west") return (code && WEST_AFRICA.includes(code)) || /afrique de l ouest|sahel|ouest africain/.test(place);
+    if(region==="central") return (code && CENTRAL_AFRICA.includes(code)) || place.includes("afrique centrale");
     if(region==="international") return geoClass(item)==="global";
     return true;
   }
   function domainMatches(item,selected){
     if(selected==="all")return true;
-    const d=norm([item.domain,item.domaine,item.description,item.name].join(" "));
+    const d=norm([item.domain,item.domaine,item.description,item.name,item.title,item.category].join(" "));
     const patterns={nutrition:/nutrition|malnutrition|alimentaire|diet|food|sante maternelle|infantile/,maternal:/maternel|infantile|enfant|femme|matern|child|women/,food:/securite alimentaire|insecurite|faim|agriculture|alimentation|food security/,health:/sante|sanitaire|epidemi|mortalite|health|medical/,agriculture:/agricultur|elevage|production|rural|systemes alimentaires/,statistics:/statistique|statistical|indicateur|recensement|donnees officielles/,research:/recherche|scientifique|bibliographique|publication|repository|pubmed|openalex/};
     return patterns[selected]?patterns[selected].test(d):true;
   }
   function typeMatches(item,selected){return selected==="all"||item._kind===selected;}
-  function searchableText(item){return norm([item.name,item.title,item.description,item.country,item.country_name,item.domain,item.type,item.category,item.url].join(" "));}
+  function searchableText(item){return norm([item.name,item.title,item.description,item.country,item.country_name,item.pays,item.domain,item.domaine,item.type,item.category,item.url].join(" "));}
   function queryScore(item,query){
     const terms=norm(query).split(/\s+/).filter(t=>t.length>1&&!STOP_WORDS.has(t));
     if(!terms.length)return 1;
@@ -185,15 +180,15 @@
     add(card,"p",item.description||"Aucune description disponible.","description");
     const tags=document.createElement("div");
     add(tags,"span",item.type||item.category||item._kind,"tag");
-    if(item.domain)add(tags,"span",item.domain,"tag");
+    if(item.domain||item.domaine)add(tags,"span",item.domain||item.domaine,"tag");
     card.appendChild(tags);
     const geo=geoInfo(item), geoBox=document.createElement("div");geoBox.className="geo geo-"+geo.level;
     add(geoBox,"strong",geo.label);add(geoBox,"p",geo.detail);card.appendChild(geoBox);
     const meta=document.createElement("div");meta.className="meta";
-    const fields=[["Pays / zone",clean(countryText(item))||"Non précisé"],["Catégorie",clean(item.type||item.category||item._kind)||"Non précisé"],["Domaine",clean(item.domain||item.domaine)||"Non précisé"],["Identifiant",clean(item.id||item.identifier)||"Non renseigné"]];
+    const fields=[["Pays / zone",countryText(item)||"Non précisé"],["Catégorie",item.type||item.category||item._kind||"Non précisé"],["Domaine",item.domain||item.domaine||"Non précisé"],["Identifiant",item.id||item.identifier||"Non renseigné"]];
     fields.forEach(([label,value])=>{const cell=document.createElement("div");add(cell,"strong",label+" : ");cell.appendChild(document.createTextNode(clean(value)||"Non précisé"));meta.appendChild(cell);});
     card.appendChild(meta);
-    const url=safeUrl(item.url||item.website||item.link||"");
+    const url=safeUrl(item.url||item.website||item.link||item.portal_url||"");
     if(url){const a=document.createElement("a");a.className="result-link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Consulter la source officielle ↗";card.appendChild(a);}
     else add(card,"p","Lien officiel non renseigné.","small");
     return card;
@@ -212,57 +207,41 @@
   }
   function runSearch(){
     const query=clean(queryInput.value);
-    const code=String(countryInput.value || "").trim().toUpperCase();
-    const domain=domainInput.value || "all";
-    const type=typeInput.value || "all";
-    const region=regionInput.value || "all";
-
-    // Les fiches nationales explicitement rattachées au pays sont toujours
-    // affichées : les filtres secondaires ne doivent pas les faire disparaître.
-    const national=code
-      ? catalogue.filter(item=>countryMatches(item,code)).map(item=>({item,score:1}))
-      : catalogue.map(item=>({item,score:queryScore(item,query)}))
-          .filter(x=>x.score>0)
-          .filter(x=>domainMatches(x.item,domain))
-          .filter(x=>typeMatches(x.item,type))
-          .filter(x=>regionMatches(x.item,region));
-
-    // Pour un pays sélectionné, les ressources complémentaires sont
-    // séparées des fiches nationales et restent soumises aux filtres choisis.
-    const complementary=code
-      ? catalogue
-          .filter(item=>!countryMatches(item,code))
-          .filter(item=>["regional","global"].includes(geoClass(item)))
-          .map(item=>({item,score:queryScore(item,query)}))
-          .filter(x=>x.score>0)
-          .filter(x=>domainMatches(x.item,domain))
-          .filter(x=>typeMatches(x.item,type))
-          .filter(x=>regionMatches(x.item,region))
-      : [];
-
-    const sort=(a,b)=>sortInput.value==="az"
-      ? clean(a.item.name||a.item.title).localeCompare(clean(b.item.name||b.item.title),"fr")
-      : b.score-a.score || clean(a.item.name||a.item.title).localeCompare(clean(b.item.name||b.item.title),"fr");
-    national.sort(sort);
-    complementary.sort(sort);
-
+    const code=String(countryInput.value||"").trim().toUpperCase();
+    const domain=domainInput.value||"all", type=typeInput.value||"all", region=regionInput.value||"all";
     const selected=countryList.find(c=>String(c.code||"").trim().toUpperCase()===code);
-    const selectedName=selected ? clean(selected.name) : "";
-    const explicitMatches=code ? catalogue.filter(item=>countryMatches(item,code)) : [];
-    const eligibleCount=code ? catalogue.filter(item=>!countryMatches(item,code) && ["regional","global"].includes(geoClass(item))).length : 0;
+    const selectedName=selected?clean(selected.name):"";
+    const matchesQuery=item=>queryScore(item,query)>0;
+    const matchesSecondary=item=>domainMatches(item,domain)&&typeMatches(item,type)&&regionMatches(item,region);
 
+    let national=[], complementary=[];
+    if(code){
+      // La liste nationale repose exclusivement sur une correspondance pays explicite.
+      national=catalogue.filter(item=>countryMatches(item,code));
+      // Les ressources régionales et internationales sont listées séparément.
+      // Les filtres secondaires restent actifs, mais n'éliminent pas ces ressources
+      // simplement parce qu'elles ne portent pas le code du pays sélectionné.
+      complementary=catalogue.filter(item=>!countryMatches(item,code))
+        .filter(item=>["regional","global"].includes(geoClass(item)))
+        .filter(matchesQuery).filter(matchesSecondary);
+    }else{
+      national=catalogue.filter(matchesQuery).filter(matchesSecondary);
+    }
+    const sort=(a,b)=>sortInput.value==="az"
+      ?clean(a.name||a.title).localeCompare(clean(b.name||b.title),"fr")
+      :queryScore(b,query)-queryScore(a,query)||clean(a.name||a.title).localeCompare(clean(b.name||b.title),"fr");
+    national.sort(sort);complementary.sort(sort);
+    const explicitMatches=code?catalogue.filter(item=>countryMatches(item,code)):[];
+    const eligibleCount=code?catalogue.filter(item=>!countryMatches(item,code)&&["regional","global"].includes(geoClass(item))).length:0;
     statusBox.className="";
-    statusBox.textContent="Recherche terminée : "+national.length+" fiche(s) nationale(s)"+(selectedName?" pour "+selectedName:"")+". "+(code?complementary.length+" ressource(s) régionale(s), multipays ou internationales affichées séparément. ":"")+"\nVérification du catalogue : "+explicitMatches.length+" fiche(s) explicitement rattachée(s) au pays."
-      +(code?"\nRessources complémentaires classées dans le catalogue : "+eligibleCount+" avant application des filtres.":"")
-      +"\nCatalogue local : "+catalogue.length+" fiches ; "+countryList.length+" pays actuellement répertoriés.";
-
+    statusBox.textContent="Recherche terminée : "+national.length+" fiche(s) nationale(s)"+(selectedName?" pour "+selectedName:"")+". "+(code?complementary.length+" ressource(s) régionale(s), multipays ou internationales affichées séparément. ":"")+"\nVérification du catalogue : "+explicitMatches.length+" fiche(s) explicitement rattachée(s) au pays."+(code?"\nRessources complémentaires classées dans le catalogue : "+eligibleCount+" avant application des filtres.":"")+"\nCatalogue local : "+catalogue.length+" fiches ; "+countryList.length+" pays actuellement répertoriés.";
     resultsBox.replaceChildren();
-    renderGroup(code?"Résultats nationaux — "+selectedName:"Résultats du répertoire",code?"Fiches explicitement rattachées au pays sélectionné. Elles restent visibles quels que soient les filtres secondaires.":"Résultats classés selon les filtres sélectionnés.",national.map(x=>x.item));
-    if(code) renderGroup("Ressources complémentaires — couverture à vérifier","Ressources régionales, multipays ou internationales. Leur présence ne confirme pas une disponibilité de données pour "+selectedName+" ; vérifie les pays, années et enquêtes auprès du producteur.",complementary.map(x=>x.item));
+    renderGroup(code?"Résultats nationaux — "+selectedName:"Résultats du répertoire",code?"Fiches explicitement rattachées au pays sélectionné. Elles restent visibles quels que soient les filtres secondaires.":"Résultats classés selon les filtres sélectionnés.",national);
+    if(code)renderGroup("Ressources complémentaires — couverture à vérifier","Ressources régionales, multipays ou internationales. Leur présence ne confirme pas une disponibilité de données pour "+selectedName+" ; vérifie les pays, années et enquêtes auprès du producteur.",complementary);
   }
   function initFilters(raw){
     countryList=Array.isArray(raw.countries)?raw.countries:[];
-    countryList.forEach(c=>{const option=document.createElement("option");option.value=c.code;option.textContent=clean(c.name);countryInput.appendChild(option);});
+    countryList.forEach(c=>{const option=document.createElement("option");option.value=clean(c.code);option.textContent=clean(c.name);countryInput.appendChild(option);});
     document.getElementById("countryCount").textContent=countryList.length;
     catalogue=flatten(raw);
     document.getElementById("recordCount").textContent=catalogue.length;
@@ -273,8 +252,7 @@
       if(!response.ok)throw new Error("HTTP "+response.status);
       const raw=await response.json();
       if(!raw||typeof raw!=="object"||Array.isArray(raw))throw new Error("Le fichier JSON ne contient pas un objet valide.");
-      initFilters(raw);
-      runSearch();
+      initFilters(raw);runSearch();
     }catch(error){statusBox.className="error";statusBox.textContent="Impossible de charger le catalogue ARSNH ("+clean(error.message)+"). Vérifie que arsnh-data.json est publié à la racine du dépôt et que son nom est exact.";resultsBox.replaceChildren();}
   }
   form.addEventListener("submit",event=>{event.preventDefault();runSearch();});
