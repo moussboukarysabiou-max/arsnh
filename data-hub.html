@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,25 +10,152 @@
 <title>ARSNH Data Hub | Recherche de données</title>
 <style>
 :root{--green:#173b32;--green2:#245747;--gold:#c5a45b;--cream:#f6f7f3;--ink:#24332d;--muted:#66736c;--line:#dfe5df;--white:#fff;--red:#a52a24}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Arial,sans-serif}a{color:var(--green2);font-weight:600}header{background:var(--green);color:#fff;padding:18px max(5%,calc((100% - 1120px)/2))}.brand{font-weight:800;letter-spacing:.5px;font-size:20px}nav{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}nav a{color:#fff;text-decoration:none;font-size:14px}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.eyebrow{color:var(--green2);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:12px}h1{font-size:clamp(32px,5vw,48px);line-height:1.15;color:var(--green);margin:8px 0 16px}h2{color:var(--green);font-size:27px;margin:42px 0 14px}h3{color:var(--green);font-size:20px;margin:0 0 10px}p{margin:8px 0 14px}.lead{font-size:18px;max-width:850px;color:#53645b}.panel,.result,.source,.method{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.stat strong{display:block;color:var(--green);font-size:23px}.notice{border-left:4px solid var(--gold);background:#fff;padding:14px 18px;margin:18px 0}.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}label{display:block;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd5cd;border-radius:7px;background:#fff;font-size:15px;color:var(--ink)}button{border:0;border-radius:7px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff}.secondary{background:#e9eee9;color:var(--green)}button:disabled{opacity:.6;cursor:wait}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}#status{padding:14px;margin:18px 0;border-radius:8px;background:#eef2ed;color:var(--green);white-space:pre-line}#status.error{background:#fdf0ef;color:var(--red)}#results{margin-top:18px}.result h3{margin-bottom:8px}.description{color:#43534a}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:14px 0}.meta div{background:#f6f8f5;padding:9px 11px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}.tag{display:inline-block;background:#edf2ed;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;margin:3px 5px 3px 0}.geo{border-left:3px solid var(--muted);padding:8px 12px;background:#f5f6f4;font-size:14px;margin:12px 0}.geo-confirmed{border-left-color:#28734d;background:#f0f7f1}.geo-national{border-left-color:#28734d;background:#f0f7f1}.geo-subnational{border-left-color:#7d6634;background:#fbf9f2}.geo-regional{border-left-color:#9a762c;background:#fbf8ef}.geo-global{border-left-color:#47718c;background:#f1f6f9}.geo-unverified{border-left-color:#777;background:#f5f6f4}.geo-mismatch{border-left-color:#b3261e;background:#fdf3f2}.result-link{display:inline-block;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.source{margin:0}.source h3{font-size:17px}.source p{font-size:14px;color:var(--muted)}.method{margin:0}.small{font-size:13px;color:var(--muted)}details.limits{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}details.limits summary{cursor:pointer;font-weight:700;color:var(--green)}details.limits ul{margin:10px 0 0;padding-left:20px}details.limits li{margin:6px 0}footer{background:var(--green);color:#fff;padding:28px max(5%,calc((100% - 1120px)/2))}footer a{color:#fff}footer .small{color:#dce5df}.section-label{font-weight:700;color:var(--green);margin-top:20px}.empty{padding:18px;background:#fff;border:1px solid var(--line);border-radius:10px}.count{font-weight:700;color:var(--green)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Arial,sans-serif}
+a{color:var(--green2);font-weight:600}
+header{background:var(--green);color:#fff;padding:18px max(5%,calc((100% - 1120px)/2))}
+.brand{font-weight:800;letter-spacing:.5px;font-size:20px}
+nav{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}
+.eyebrow{color:var(--green2);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.15;color:var(--green);margin:8px 0 16px}
+h2{color:var(--green);font-size:27px;margin:42px 0 14px}
+h3{color:var(--green);font-size:20px;margin:0 0 10px}
+p{margin:8px 0 14px}
+.lead{font-size:18px;max-width:850px;color:#53645b}
+.panel,.result,.source,.method{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat strong{display:block;color:var(--green);font-size:23px}
+.notice{border-left:4px solid var(--gold);background:#fff;padding:14px 18px;margin:18px 0}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd5cd;border-radius:7px;background:#fff;font-size:15px;color:var(--ink)}
+button{border:0;border-radius:7px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--green);color:#fff}
+.secondary{background:#e9eee9;color:var(--green)}
+button:disabled{opacity:.6;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#status{padding:14px;margin:18px 0;border-radius:8px;background:#eef2ed;color:var(--green);white-space:pre-line}
+#status.error{background:#fdf0ef;color:var(--red)}
+#results{margin-top:18px}
+.result h3{margin-bottom:8px}
+.description{color:#43534a}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:14px 0}
+.meta div{background:#f6f8f5;padding:9px 11px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:#edf2ed;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;margin:3px 5px 3px 0}
+.geo{border-left:3px solid var(--muted);padding:8px 12px;background:#f5f6f4;font-size:14px;margin:12px 0}
+.geo p{margin:5px 0}
+.geo-national{border-left-color:#28734d;background:#f0f7f1}
+.geo-subnational{border-left-color:#7d6634;background:#fbf9f2}
+.geo-regional{border-left-color:#9a762c;background:#fbf8ef}
+.geo-global{border-left-color:#47718c;background:#f1f6f9}
+.geo-unverified{border-left-color:#777;background:#f5f6f4}
+.geo-mismatch{border-left-color:#b3261e;background:#fdf3f2}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.source{margin:0}
+.source h3{font-size:17px}
+.source p{font-size:14px;color:var(--muted)}
+.method{margin:0}
+.small{font-size:13px;color:var(--muted)}
+details.limits{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+details.limits summary{cursor:pointer;font-weight:700;color:var(--green)}
+details.limits ul{margin:10px 0 0;padding-left:20px}
+details.limits li{margin:6px 0}
+footer{background:var(--green);color:#fff;padding:28px max(5%,calc((100% - 1120px)/2))}
+footer a{color:#fff}
+footer .small{color:#dce5df}
 @media(max-width:760px){.controls{grid-template-columns:1fr}main{padding:22px 15px 45px}nav{gap:12px}}
 </style>
 </head>
 <body>
-<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a></nav></header>
+<header>
+<div class="brand">ARSNH | DATA HUB</div>
+<nav aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="a-propos.html">À propos</a>
+<a href="formations.html">Formations</a>
+<a href="recherche.html">Recherche</a>
+<a href="data-hub.html" aria-current="page">Data Hub</a>
+</nav>
+</header>
+
 <main>
-<p class="eyebrow">Recherche et accès aux données</p><h1>ARSNH Data Hub</h1>
+<p class="eyebrow">Recherche et accès aux données</p>
+<h1>ARSNH Data Hub</h1>
 <p class="lead">Une plateforme de repérage des ressources documentaires et des jeux de données utiles à la nutrition humaine, à la santé publique, à la sécurité alimentaire et aux systèmes alimentaires en Afrique. Identifier les ressources, examiner leur couverture et retrouver leurs sources originales.</p>
 <p><span class="tag">Plateforme en développement</span><span class="tag">Catalogues connectés</span></p>
-<h2>Notre mission</h2><p>Faciliter l'identification et l'accès aux ressources documentaires et aux jeux de données utiles aux étudiants, chercheurs, professionnels, institutions et acteurs du développement en Afrique.</p>
-<div class="stats"><div class="stat"><strong>54 pays</strong>Couverture africaine visée</div><div class="stat"><strong>Nutrition</strong>Domaine scientifique prioritaire</div><div class="stat"><strong>Accès ouvert</strong>Priorité aux ressources gratuites et légalement accessibles</div></div>
-<div class="notice"><strong>Notre engagement documentaire</strong><p>L'ARSNH privilégie les données publiques et les ressources ouvertes. Nous facilitons leur identification et leur consultation. Lorsqu'une ressource nécessite une autorisation, une inscription ou des frais imposés par son producteur, ses conditions officielles doivent être vérifiées auprès de celui-ci.</p><p>Nous ne contournons pas les restrictions, ne supprimons pas les droits des producteurs et ne présentons pas des données payantes comme gratuites.</p></div>
-<h2>Rechercher des ressources</h2><p>Le moteur interroge les catalogues connectés au service ARSNH Data Hub, actuellement HDX et Zenodo selon la disponibilité du Worker. Les résultats dépendent des termes utilisés, de l'indexation et de la disponibilité des catalogues.</p>
-<section class="panel"><form id="searchForm"><div class="controls"><div><label for="query">Mots-clés de recherche</label><input id="query" name="query" type="search" placeholder="Ex. diversité alimentaire, malnutrition, enquête nutritionnelle"></div><div><label for="country">Pays</label><select id="country" name="country"><option value="">Tous les pays africains</option>
-<option>Niger</option><option>Burkina Faso</option><option>Mali</option><option>Sénégal</option><option>Bénin</option><option>Togo</option><option>Côte d’Ivoire</option><option>Ghana</option><option>Nigeria</option><option>Guinée</option><option>Gambie</option><option>Liberia</option><option>Sierra Leone</option><option>Guinée-Bissau</option><option>Mauritanie</option><option>Cap-Vert</option><option>Tchad</option><option>Cameroun</option><option>République centrafricaine</option><option>Gabon</option><option>République du Congo</option><option>République démocratique du Congo</option><option>Guinée équatoriale</option><option>Angola</option><option>Sao Tomé-et-Principe</option><option>Burundi</option><option>Rwanda</option><option>Ouganda</option><option>Kenya</option><option>Tanzanie</option><option>Éthiopie</option><option>Érythrée</option><option>Djibouti</option><option>Somalie</option><option>Soudan</option><option>Soudan du Sud</option><option>Madagascar</option><option>Comores</option><option>Maurice</option><option>Seychelles</option><option>Mozambique</option><option>Malawi</option><option>Zambie</option><option>Zimbabwe</option><option>Afrique du Sud</option><option>Namibie</option><option>Botswana</option><option>Lesotho</option><option>Eswatini</option><option>Algérie</option><option>Maroc</option><option>Tunisie</option><option>Libye</option><option>Égypte</option></select></div><div><label for="domain">Domaine scientifique</label><select id="domain" name="domain"><option value="nutrition">Nutrition et domaines connexes</option><option value="maternal">Nutrition maternelle et infantile</option><option value="food">Sécurité alimentaire</option><option value="health">Santé publique et épidémiologie</option><option value="agriculture">Agriculture et systèmes alimentaires</option><option value="all">Tous les domaines</option></select></div></div><div class="actions"><button class="primary" id="searchButton" type="submit">Rechercher</button><button class="secondary" id="resetButton" type="reset">Réinitialiser</button></div></form><p class="small">La recherche utilise l'API ARSNH Data Hub hébergée sur Cloudflare. Les liens renvoient vers les fiches originales. Les licences et conditions de réutilisation doivent être vérifiées auprès de chaque producteur.</p></section>
-<div id="status" role="status" aria-live="polite">Saisis des mots-clés et lance une recherche.</div><section id="results" aria-live="polite"></section>
-<details class="limits"><summary>Limites techniques connues de cette version du Data Hub</summary><ul><li>Le filtrage géographique principal est effectué par le Worker. Le frontend ne peut pas certifier la couverture réelle d'une ressource à partir du seul titre ou de la description.</li><li>Les résultats sans preuve géographique explicite sont classés « couverture non vérifiée ». Ils ne sont jamais présentés comme une couverture nationale confirmée.</li><li>La qualité du filtrage dépend des champs et règles effectivement renvoyés par le Worker. Une correction du Worker peut être nécessaire si des ressources d'un autre pays passent le filtre strict.</li><li>Le Data Hub ne vérifie pas automatiquement les licences de réutilisation : elles doivent être consultées sur la fiche originale.</li><li>Une date de modification de métadonnées ne garantit pas que le contenu du jeu de données a lui-même été actualisé.</li></ul></details>
-<h2>Accès direct aux grandes sources institutionnelles</h2><p>Ces portails permettent de consulter des statistiques, indicateurs, rapports, enquêtes et jeux de données. Toutes les ressources ne sont pas nécessairement des microdonnées téléchargeables librement.</p>
+
+<h2>Notre mission</h2>
+<p>Faciliter l'identification et l'accès aux ressources documentaires et aux jeux de données utiles aux étudiants, chercheurs, professionnels, institutions et acteurs du développement en Afrique.</p>
+
+<div class="stats">
+<div class="stat"><strong>54 pays</strong>Couverture africaine visée</div>
+<div class="stat"><strong>Nutrition</strong>Domaine scientifique prioritaire</div>
+<div class="stat"><strong>Accès ouvert</strong>Priorité aux ressources gratuites et légalement accessibles</div>
+</div>
+
+<div class="notice">
+<strong>Notre engagement documentaire</strong>
+<p>L'ARSNH privilégie les données publiques et les ressources ouvertes. Nous facilitons leur identification et leur consultation. Lorsqu'une ressource nécessite une autorisation, une inscription ou des frais imposés par son producteur, ses conditions officielles doivent être vérifiées auprès de celui-ci.</p>
+<p>Nous ne contournons pas les restrictions, ne supprimons pas les droits des producteurs et ne présentons pas des données payantes comme gratuites.</p>
+</div>
+
+<h2>Rechercher des ressources</h2>
+<p>Le moteur interroge les catalogues connectés au service ARSNH Data Hub, actuellement HDX et Zenodo selon la disponibilité du Worker. Les résultats dépendent des termes utilisés, de l'indexation et de la disponibilité des catalogues.</p>
+
+<section class="panel">
+<form id="searchForm">
+<div class="controls">
+<div>
+<label for="query">Mots-clés de recherche</label>
+<input id="query" name="query" type="search" placeholder="Ex. diversité alimentaire, malnutrition, enquête nutritionnelle">
+</div>
+<div>
+<label for="country">Pays</label>
+<select id="country" name="country">
+<option value="">Tous les pays africains</option>
+<option>Niger</option><option>Burkina Faso</option><option>Mali</option><option>Sénégal</option><option>Bénin</option><option>Togo</option><option>Côte d’Ivoire</option><option>Ghana</option><option>Nigeria</option><option>Guinée</option><option>Gambie</option><option>Liberia</option><option>Sierra Leone</option><option>Guinée-Bissau</option><option>Mauritanie</option><option>Cap-Vert</option><option>Tchad</option><option>Cameroun</option><option>République centrafricaine</option><option>Gabon</option><option>République du Congo</option><option>République démocratique du Congo</option><option>Guinée équatoriale</option><option>Angola</option><option>Sao Tomé-et-Principe</option><option>Burundi</option><option>Rwanda</option><option>Ouganda</option><option>Kenya</option><option>Tanzanie</option><option>Éthiopie</option><option>Érythrée</option><option>Djibouti</option><option>Somalie</option><option>Soudan</option><option>Soudan du Sud</option><option>Madagascar</option><option>Comores</option><option>Maurice</option><option>Seychelles</option><option>Mozambique</option><option>Malawi</option><option>Zambie</option><option>Zimbabwe</option><option>Afrique du Sud</option><option>Namibie</option><option>Botswana</option><option>Lesotho</option><option>Eswatini</option><option>Algérie</option><option>Maroc</option><option>Tunisie</option><option>Libye</option><option>Égypte</option>
+</select>
+</div>
+<div>
+<label for="domain">Domaine scientifique</label>
+<select id="domain" name="domain">
+<option value="nutrition">Nutrition et domaines connexes</option>
+<option value="maternal">Nutrition maternelle et infantile</option>
+<option value="food">Sécurité alimentaire</option>
+<option value="health">Santé publique et épidémiologie</option>
+<option value="agriculture">Agriculture et systèmes alimentaires</option>
+<option value="all">Tous les domaines</option>
+</select>
+</div>
+</div>
+<div class="actions">
+<button class="primary" id="searchButton" type="submit">Rechercher</button>
+<button class="secondary" id="resetButton" type="reset">Réinitialiser</button>
+</div>
+</form>
+<p class="small">La recherche utilise l'API ARSNH Data Hub hébergée sur Cloudflare. Les liens renvoient vers les fiches originales. Les licences et conditions de réutilisation doivent être vérifiées auprès de chaque producteur.</p>
+</section>
+
+<div id="status" role="status" aria-live="polite">Saisis des mots-clés et lance une recherche.</div>
+<section id="results" aria-live="polite"></section>
+
+<details class="limits">
+<summary>Limites techniques connues de cette version du Data Hub</summary>
+<ul>
+<li>Le filtrage géographique principal est effectué par le Worker. Le frontend ne peut pas certifier la couverture réelle d'une ressource à partir du seul titre ou de la description.</li>
+<li>Les résultats sans preuve géographique explicite sont classés « couverture non vérifiée ». Ils ne sont jamais présentés comme une couverture nationale confirmée.</li>
+<li>La qualité du filtrage dépend des champs et règles effectivement renvoyés par le Worker. Une correction du Worker peut être nécessaire si des ressources d'un autre pays passent le filtre strict.</li>
+<li>Le Data Hub ne vérifie pas automatiquement les licences de réutilisation : elles doivent être consultées sur la fiche originale.</li>
+<li>Une date de modification de métadonnées ne garantit pas que le contenu du jeu de données a lui-même été actualisé.</li>
+</ul>
+</details>
+
+<h2>Accès direct aux grandes sources institutionnelles</h2>
+<p>Ces portails permettent de consulter des statistiques, indicateurs, rapports, enquêtes et jeux de données. Toutes les ressources ne sont pas nécessairement des microdonnées téléchargeables librement.</p>
+
 <div class="grid">
 <article class="source"><h3>OMS — Global Health Observatory</h3><p>Indicateurs sanitaires, nutrition, mortalité et santé publique.</p><a href="https://www.who.int/data/gho" target="_blank" rel="noopener noreferrer">Accéder à l'OMS ↗</a></article>
 <article class="source"><h3>UNICEF Data</h3><p>Enfants, femmes, nutrition, santé et conditions de vie.</p><a href="https://data.unicef.org/" target="_blank" rel="noopener noreferrer">Accéder à UNICEF Data ↗</a></article>
@@ -43,659 +171,572 @@
 <article class="source"><h3>WorldPop</h3><p>Données géospatiales et estimations de population.</p><a href="https://www.worldpop.org/" target="_blank" rel="noopener noreferrer">Accéder à WorldPop ↗</a></article>
 <article class="source"><h3>Zenodo</h3><p>Dépôt de jeux de données, publications et ressources scientifiques.</p><a href="https://zenodo.org/" target="_blank" rel="noopener noreferrer">Accéder à Zenodo ↗</a></article>
 </div>
-<h2>Notre méthode documentaire</h2><p>Une ressource repérée dans un catalogue n'est pas automatiquement une ressource validée. Son contenu, sa couverture et ses conditions d'utilisation doivent être vérifiés auprès du producteur.</p><div class="grid"><div class="method"><strong>Identification</strong><br>Producteur, pays, période et source originale.</div><div class="method"><strong>Méthodologie</strong><br>Population, échantillonnage, variables et définitions.</div><div class="method"><strong>Accessibilité</strong><br>Format, téléchargement et modalités d'accès.</div><div class="method"><strong>Licence</strong><br>Droits de réutilisation et conditions de redistribution.</div><div class="method"><strong>Traçabilité</strong><br>URL d'origine et date de vérification.</div><div class="method"><strong>Qualité</strong><br>Limites, cohérence et pertinence scientifique.</div></div><div class="notice"><strong>Important</strong><p>Le Data Hub facilite le repérage et l'accès aux ressources. Il ne transforme pas automatiquement les données soumises à restriction en données ouvertes. Les licences et conditions du producteur restent applicables.</p></div>
+
+<h2>Notre méthode documentaire</h2>
+<p>Une ressource repérée dans un catalogue n'est pas automatiquement une ressource validée. Son contenu, sa couverture et ses conditions d'utilisation doivent être vérifiés auprès du producteur.</p>
+<div class="grid">
+<div class="method"><strong>Identification</strong><br>Producteur, pays, période et source originale.</div>
+<div class="method"><strong>Méthodologie</strong><br>Population, échantillonnage, variables et définitions.</div>
+<div class="method"><strong>Accessibilité</strong><br>Format, téléchargement et modalités d'accès.</div>
+<div class="method"><strong>Licence</strong><br>Droits de réutilisation et conditions de redistribution.</div>
+<div class="method"><strong>Traçabilité</strong><br>URL d'origine et date de vérification.</div>
+<div class="method"><strong>Qualité</strong><br>Limites, cohérence et pertinence scientifique.</div>
+</div>
+<div class="notice">
+<strong>Important</strong>
+<p>Le Data Hub facilite le repérage et l'accès aux ressources. Il ne transforme pas automatiquement les données soumises à restriction en données ouvertes. Les licences et conditions du producteur restent applicables.</p>
+</div>
 </main>
-<footer><strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong><p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p><p class="small">ARSNH Data Hub — Plateforme de repérage et d'accès aux ressources documentaires et aux jeux de données.</p><p><a href="index.html">Accueil</a> · <a href="contact.html">Contact</a></p></footer>
+
+<footer>
+<strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong>
+<p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+<p class="small">ARSNH Data Hub — Plateforme de repérage et d'accès aux ressources documentaires et aux jeux de données.</p>
+<p><a href="index.html">Accueil</a> · <a href="contact.html">Contact</a></p>
+</footer>
+
 <script>
 (() => {
-  "use strict";
+"use strict";
 
-  const API = "https://arsnh-data-apidelicate-breeze-bb7c.moussboukarysabiou.workers.dev";
-  const REQUEST_TIMEOUT_MS = 25000;
+const API = "https://arsnh-data-apidelicate-breeze-bb7c.moussboukarysabiou.workers.dev";
+const TIMEOUT = 25000;
 
-  const form = document.getElementById("searchForm");
-  const queryInput = document.getElementById("query");
-  const countryInput = document.getElementById("country");
-  const domainInput = document.getElementById("domain");
-  const resetButton = document.getElementById("resetButton");
-  const statusBox = document.getElementById("status");
-  const resultsBox = document.getElementById("results");
-  const searchButton = document.getElementById("searchButton");
+const form = document.getElementById("searchForm");
+const queryInput = document.getElementById("query");
+const countryInput = document.getElementById("country");
+const domainInput = document.getElementById("domain");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
+const searchButton = document.getElementById("searchButton");
 
-  let requestId = 0;
-  let activeController = null;
-  let activeTimeout = null;
+let requestId = 0;
+let controller = null;
+let timeoutId = null;
 
-  function text(value) {
-    return value == null ? "" : String(value).replace(/\s+/g, " ").trim();
+function clean(value) {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.map(clean).filter(Boolean).join(", ");
+  if (typeof value === "object") return "";
+  return String(value).replace(/\s+/g, " ").trim();
+}
+
+function first(...values) {
+  return values.find(v => v !== undefined && v !== null && clean(v) !== "");
+}
+
+function normalize(value) {
+  return clean(value).toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "");
+}
+
+function booleanValue(value) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value === 1 ? true : value === 0 ? false : null;
+  if (typeof value === "string") {
+    const v = value.trim().toLowerCase();
+    if (["true","1","yes","oui","confirmed","verified"].includes(v)) return true;
+    if (["false","0","no","non","unverified","unconfirmed"].includes(v)) return false;
   }
+  return null;
+}
 
-  function safeValue(value) {
-    if (value == null) return "";
-    if (Array.isArray(value)) {
-      return value.map(safeValue).filter(Boolean).join(", ");
-    }
-    if (typeof value === "object") {
-      return Object.entries(value)
-        .map(([key, val]) => text(key) + " : " + safeValue(val))
-        .filter(Boolean)
-        .join("; ");
-    }
-    return text(value);
-  }
+function add(parent, tag, value, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined && value !== null) node.textContent = String(value);
+  parent.appendChild(node);
+  return node;
+}
 
-  function boolValue(value) {
-    if (typeof value === "boolean") return value;
-    if (typeof value === "number") {
-      return value === 1 ? true : value === 0 ? false : null;
-    }
-    if (typeof value === "string") {
-      const v = value.trim().toLowerCase();
-      if (["true", "1", "yes", "oui", "confirmed", "verified"].includes(v)) return true;
-      if (["false", "0", "no", "non", "unverified", "unconfirmed"].includes(v)) return false;
-    }
+function safeUrl(value) {
+  try {
+    const url = new URL(clean(value));
+    return url.protocol === "https:" ? url.href : null;
+  } catch (_) {
     return null;
   }
+}
 
-  function add(parent, tag, value, className) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (value !== undefined && value !== null) {
-      node.textContent = text(value);
-    }
-    parent.appendChild(node);
-    return node;
-  }
+function dateLabel(item) {
+  const value = first(item.updated,item.last_modified,item.date_modified,item.date,item.modified);
+  if (!value) return "Non précisée";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return clean(value);
+  return new Intl.DateTimeFormat("fr-FR",{
+    day:"2-digit",month:"long",year:"numeric"
+  }).format(date);
+}
 
-  function safeUrl(value) {
-    try {
-      const raw = text(value);
-      if (!raw) return null;
-      const url = new URL(raw);
-      return url.protocol === "https:" ? url.href : null;
-    } catch (_) {
-      return null;
-    }
-  }
+/*
+ * Classification prudente :
+ * - un indicateur verified ne suffit jamais à conclure à une couverture nationale ;
+ * - la catégorie nationale exige un champ de portée explicitement national ;
+ * - les catégories sous-nationales, régionales et mondiales sont traitées séparément.
+ */
+function geography(item) {
+  const rawScope = first(
+    item.geographic_scope,
+    item.geo_scope,
+    item.scope,
+    item.coverage_type,
+    item.coverage_scope
+  );
 
-  function dateLabel(item) {
-    const value = item.updated || item.last_modified ||
-      item.date_modified || item.date || item.modified || "";
+  const rawStatus = first(
+    item.geographic_status,
+    item.geo_status,
+    item.geo_match_type
+  );
 
-    if (!value) return "Non précisée";
+  const rawVerification = first(
+    item.verification_level,
+    item.geographic_verification
+  );
 
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) {
-      return text(value);
-    }
+  const scope = normalize(rawScope);
+  const status = normalize(rawStatus);
+  const verification = normalize(rawVerification);
+  const combined = scope + " " + status;
 
-    return new Intl.DateTimeFormat("fr-FR", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric"
-    }).format(parsed);
-  }
+  const flags = [
+    item.country_match,
+    item.country_verified,
+    item.geo_verified,
+    item.geographic_match_verified
+  ].map(booleanValue);
 
-  function normalizeScope(value) {
-    return text(value)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "");
-  }
+  const explicitlyFalse = flags.includes(false);
+  const explicitlyTrue = flags.includes(true);
 
-  function hasExplicitVerification(item) {
-    const flags = [
-      item.verified,
-      item.is_verified,
-      item.coverage_verified,
-      item.national_verified
-    ];
-    return flags.map(boolValue).some(v => v === true);
-  }
+  const evidence = clean(first(
+    item.geographic_evidence,
+    item.geo_evidence,
+    item.evidence,
+    item.coverage_note
+  ));
 
-  function geography(item) {
-    const rawScope = item.geographic_scope ??
-      item.geo_scope ??
-      item.scope ??
-      item.coverage_type ??
-      item.coverage_scope ??
-      item.geo_match_type ??
-      "";
+  const countryMention = clean(first(
+    item.country,
+    item.countries,
+    item.location,
+    item.geographic_area,
+    item.territory,
+    item.matched_countries
+  ));
 
-    const rawStatus = item.geographic_status ?? "";
-    const rawVerification = item.verification_level ?? "";
-
-    const scope = normalizeScope(rawScope);
-    const status = normalizeScope(rawStatus);
-    const verification = normalizeScope(rawVerification);
-
-    const verifiedValues = [
-      item.country_match,
-      item.country_verified,
-      item.geo_verified,
-      item.geographic_match_verified
-    ];
-
-    const verified = verifiedValues
-      .map(boolValue)
-      .find(value => value !== null);
-
-    const explicitVerified = hasExplicitVerification(item);
-
-    const evidence = text(
-      item.geographic_evidence ||
-      item.geo_evidence ||
-      item.evidence ||
-      item.coverage_note ||
-      ""
-    );
-
-    const countries = safeValue(
-      item.country ||
-      item.countries ||
-      item.location ||
-      item.geographic_area ||
-      item.territory ||
-      item.matched_countries ||
-      ""
-    );
-
-    const combined = scope + " " + status + " " + verification;
-
-    if (
-      /mismatch|nonconfirme|notmatched|excluded|invalid/.test(combined) ||
-      verified === false
-    ) {
-      return {
-        level: "mismatch",
-        scope: "mismatch",
-        label: "Correspondance géographique non confirmée",
-        detail: evidence || "Le serveur ne confirme pas la correspondance avec le pays demandé."
-      };
-    }
-
-    if (/subnational|infranational|local|district|province|departement|regionadmin/.test(combined)) {
-      return {
-        level: "subnational",
-        scope: "subnational",
-        label: "Couverture infranationale signalée",
-        detail: evidence || "La ressource concerne une zone infranationale. Vérifier les localités et la population couvertes dans la fiche originale."
-      };
-    }
-
-    if (/regional|region|multipays|multicountry|africa|sahel|westafrica|afrique/.test(combined)) {
-      return {
-        level: "regional",
-        scope: "regional",
-        label: "Couverture régionale ou multipays signalée",
-        detail: evidence || "Vérifier la liste des pays effectivement couverts dans la fiche originale."
-      };
-    }
-
-    if (/global|world|mondial|international/.test(combined)) {
-      return {
-        level: "global",
-        scope: "global",
-        label: "Couverture mondiale ou internationale signalée",
-        detail: evidence || "Vérifier la portée géographique réelle dans la documentation du producteur."
-      };
-    }
-
-    if (/national|country|pays/.test(combined)) {
-      const confirmed = verified === true && explicitVerified;
-      return {
-        level: "national",
-        scope: "national",
-        label: confirmed
-          ? "Couverture nationale signalée et vérifiée par l'API"
-          : "Couverture nationale signalée, à vérifier",
-        detail: evidence || "Le Worker classe cette ressource comme nationale. Une correspondance pays ou un indicateur vérifié ne prouve pas à lui seul une couverture complète de tout le territoire national ; vérifier la méthodologie et la couverture dans la fiche originale."
-      };
-    }
-
-    if (verified === true || explicitVerified) {
-      return {
-        level: "unverified",
-        scope: "unverified",
-        label: "Correspondance pays signalée, couverture nationale non confirmée",
-        detail: evidence || (
-          countries
-            ? "Zone indiquée : " + countries + ". Une correspondance avec un pays ne prouve pas que les données couvrent tout le territoire national."
-            : "Un indicateur de vérification est présent, mais la couverture géographique exacte reste à vérifier dans la fiche originale."
-        )
-      };
-    }
-
+  if (
+    explicitlyFalse ||
+    /mismatch|nonmatched|nonconfirmed|excluded|invalid/.test(combined) ||
+    /mismatch|nonmatched|nonconfirmed|excluded/.test(status)
+  ) {
     return {
-      level: "unverified",
-      scope: "unverified",
-      label: "Couverture géographique non vérifiée",
-      detail: evidence || (
-        countries
-          ? "Zone indiquée : " + countries + ". Cette mention ne suffit pas à confirmer la couverture du pays recherché ni l'échelle nationale."
-          : "Le Worker ne fournit pas de preuve géographique suffisante."
+      level:"mismatch",
+      label:"Correspondance géographique non confirmée",
+      detail:evidence || "Le Worker ne confirme pas la correspondance entre cette ressource et le pays recherché."
+    };
+  }
+
+  if (
+    /subnational|infranational|local|district|province|departement|county|municipal/.test(combined)
+  ) {
+    return {
+      level:"subnational",
+      label:"Couverture infranationale signalée",
+      detail:evidence || "La ressource concerne une zone infranationale. Vérifier les régions, districts ou localités effectivement couverts."
+    };
+  }
+
+  if (
+    /multicountry|multipays|regional|regionale|continental|westafrica|eastafrica|centralafrica|southernafrica/.test(combined)
+  ) {
+    return {
+      level:"regional",
+      label:"Couverture régionale ou multipays signalée",
+      detail:evidence || "Vérifier la liste des pays effectivement couverts dans les métadonnées originales."
+    };
+  }
+
+  if (
+    /global|worldwide|world|mondial|international/.test(combined)
+  ) {
+    return {
+      level:"global",
+      label:"Couverture mondiale ou internationale signalée",
+      detail:evidence || "Vérifier si le pays recherché dispose effectivement de données dans cette ressource."
+    };
+  }
+
+  /*
+   * National est retenu uniquement lorsque la portée est explicitement
+   * indiquée comme nationale. Le booléen verified ne change pas ce classement.
+   */
+  if (
+    /^(national|nationwide|countrywide|nationallevel|paysentier)$/.test(scope) ||
+    /^(national|nationwide|countrywide)$/.test(status)
+  ) {
+    return {
+      level:"national",
+      label:"Couverture nationale déclarée par les métadonnées",
+      detail:evidence || "La portée nationale est déclarée par les métadonnées. Vérifier le plan d'échantillonnage, la représentativité, les exclusions territoriales et la période."
+    };
+  }
+
+  if (explicitlyTrue || verification === "verified" || verification === "confirmed") {
+    return {
+      level:"unverified",
+      label:"Correspondance avec le pays signalée, portée à préciser",
+      detail:evidence || (
+        countryMention
+          ? "Zone associée : " + countryMention + ". Une correspondance avec un pays ne prouve pas une couverture de tout le territoire national."
+          : "Le Worker signale une correspondance, mais ne précise pas suffisamment l'étendue géographique réelle."
       )
     };
   }
 
-  function makeResult(item, selectedCountry) {
-    const safeItem = item && typeof item === "object" ? item : {};
-    const article = document.createElement("article");
-    article.className = "result";
+  return {
+    level:"unverified",
+    label:"Couverture géographique à vérifier",
+    detail:evidence || (
+      countryMention
+        ? "Zone mentionnée : " + countryMention + ". La couverture exacte et le lien avec le pays recherché restent à vérifier."
+        : "Les métadonnées disponibles ne permettent pas de déterminer la couverture géographique réelle."
+    )
+  };
+}
 
-    add(article, "h3", safeItem.title || safeItem.name || "Ressource sans titre");
+function makeResult(item,country) {
+  const article = document.createElement("article");
+  article.className = "result";
 
-    const description = text(
-      safeItem.description || safeItem.notes || "Aucune description disponible."
-    );
+  add(article,"h3",first(item.title,item.name,"Ressource sans titre"));
 
-    const shortDescription = description.length > 520
-      ? description.slice(0, 520).trim() + "…"
-      : description;
+  const description = clean(first(item.description,item.notes,item.summary));
+  const shortDescription = description.length > 520
+    ? description.slice(0,520).trim() + "…"
+    : description;
 
-    const desc = add(article, "p", shortDescription, "description");
+  const desc = add(article,"p",shortDescription || "Aucune description disponible.","description");
 
-    if (description.length > 520) {
-      const toggle = add(article, "button", "Lire la description complète", "secondary");
-      toggle.type = "button";
-      toggle.style.marginTop = "8px";
-
-      let expanded = false;
-
-      toggle.addEventListener("click", () => {
-        expanded = !expanded;
-        desc.textContent = expanded ? description : shortDescription;
-        toggle.textContent = expanded
-          ? "Réduire la description"
-          : "Lire la description complète";
-      });
-    }
-
-    const tags = document.createElement("div");
-    tags.className = "tags";
-    add(tags, "span", safeItem.source || safeItem.catalog || "Catalogue", "tag");
-    if (safeItem.domain || safeItem.category || safeItem.theme) {
-      add(tags, "span", safeItem.domain || safeItem.category || safeItem.theme, "tag");
-    }
-    article.appendChild(tags);
-
-    const geo = geography(safeItem);
-    const geoBox = document.createElement("div");
-    geoBox.className = "geo geo-" + geo.level;
-
-    add(geoBox, "strong", "Couverture géographique : " + geo.label);
-    add(geoBox, "p", geo.detail);
-
-    if (selectedCountry) {
-      add(
-        geoBox,
-        "p",
-        "Pays recherché : " + selectedCountry +
-        ". La sélection du pays ne constitue pas une preuve de couverture complète du territoire."
-      );
-    }
-
-    article.appendChild(geoBox);
-
-    const metadata = document.createElement("div");
-    metadata.className = "meta";
-
-    const fields = [
-      ["Producteur", safeItem.organization || safeItem.producer || safeItem.publisher || "Non précisé"],
-      ["Pays/zone indiqués", safeItem.country || safeItem.countries || safeItem.location || safeItem.geographic_area || safeItem.territory || "Non précisé"],
-      ["Pays associés par le Worker", safeItem.matched_countries || "Non précisés"],
-      ["Formats", safeItem.formats || safeItem.format || safeItem.resources_formats || "Non précisés"],
-      ["Date de modification de la fiche", dateLabel(safeItem)]
-    ];
-
-    fields.forEach(([label, value]) => {
-      const box = document.createElement("div");
-      add(box, "strong", label + " : ");
-      box.appendChild(document.createTextNode(safeValue(value) || "Non précisé"));
-      metadata.appendChild(box);
+  if (description.length > 520) {
+    const toggle = add(article,"button","Lire la description complète","secondary");
+    toggle.type = "button";
+    toggle.style.marginTop = "8px";
+    let expanded = false;
+    toggle.addEventListener("click",() => {
+      expanded = !expanded;
+      desc.textContent = expanded ? description : shortDescription;
+      toggle.textContent = expanded ? "Réduire la description" : "Lire la description complète";
     });
-
-    article.appendChild(metadata);
-
-    add(
-      article,
-      "p",
-      "La date indiquée concerne les métadonnées du catalogue. Elle ne prouve pas que le contenu du jeu de données a été actualisé. Vérifier la licence, la disponibilité et les conditions de réutilisation auprès du producteur.",
-      "small"
-    );
-
-    const url = safeUrl(
-      safeItem.url ||
-      safeItem.dataset_url ||
-      safeItem.source_url ||
-      safeItem.link ||
-      safeItem.html_url ||
-      ""
-    );
-
-    if (url) {
-      const link = document.createElement("a");
-      link.className = "result-link";
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Consulter la ressource originale ↗";
-      article.appendChild(link);
-    } else {
-      add(article, "p", "Lien original non disponible ou URL HTTPS absente des métadonnées.", "small");
-    }
-
-    return article;
   }
 
-  function renderSummary(summary) {
-    if (!summary || typeof summary !== "object" || Array.isArray(summary)) return;
+  const tags = document.createElement("div");
+  add(tags,"span",first(item.source,item.catalog,"Catalogue"),"tag");
+  const domain = first(item.domain,item.category,item.theme);
+  if (domain) add(tags,"span",domain,"tag");
+  article.appendChild(tags);
 
-    const entries = Object.entries(summary);
+  const geo = geography(item);
+  const geoBox = document.createElement("div");
+  geoBox.className = "geo geo-" + geo.level;
+  add(geoBox,"strong","Couverture géographique : " + geo.label);
+  add(geoBox,"p",geo.detail);
+
+  if (country) {
+    add(geoBox,"p","Pays demandé : " + country + ". La sélection du pays ne constitue pas une preuve de couverture complète du territoire.");
+  }
+  article.appendChild(geoBox);
+
+  const metadata = document.createElement("div");
+  metadata.className = "meta";
+
+  const fields = [
+    ["Producteur",first(item.organization,item.producer,item.publisher,"Non précisé")],
+    ["Pays / zone",first(item.country,item.countries,item.location,item.geographic_area,item.territory,"Non précisé")],
+    ["Pays associés par le Worker",first(item.matched_countries,"Non précisés")],
+    ["Formats",first(item.formats,item.format,item.resources_formats,"Non précisés")],
+    ["Modification de la fiche",dateLabel(item)]
+  ];
+
+  fields.forEach(([label,value]) => {
+    const box = document.createElement("div");
+    add(box,"strong",label + " : ");
+    box.appendChild(document.createTextNode(clean(value) || "Non précisé"));
+    metadata.appendChild(box);
+  });
+
+  article.appendChild(metadata);
+
+  add(
+    article,
+    "p",
+    "La date indiquée concerne les métadonnées du catalogue. Elle ne prouve pas que le contenu du jeu de données a été actualisé. Vérifier la licence et les conditions de réutilisation auprès du producteur.",
+    "small"
+  );
+
+  const url = safeUrl(first(
+    item.url,
+    item.dataset_url,
+    item.source_url,
+    item.link,
+    item.html_url
+  ));
+
+  if (url) {
+    const link = document.createElement("a");
+    link.className = "result-link";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Consulter la ressource originale ↗";
+    article.appendChild(link);
+  } else {
+    add(article,"p","Lien original HTTPS non disponible dans les métadonnées.","small");
+  }
+
+  return article;
+}
+
+function renderSummary(summary) {
+  if (!summary || typeof summary !== "object" || Array.isArray(summary)) return;
+
+  const labels = {
+    national:"Couverture nationale",
+    subnational:"Couverture infranationale",
+    regional:"Couverture régionale",
+    global:"Couverture mondiale",
+    unverified:"Couverture à vérifier",
+    mismatch:"Correspondance non confirmée"
+  };
+
+  const box = document.createElement("div");
+  box.className = "notice";
+  add(box,"strong","Résumé géographique transmis par le Worker");
+
+  const list = document.createElement("ul");
+  Object.entries(summary).forEach(([key,value]) => {
+    const li = document.createElement("li");
+    add(li,"strong",(labels[key] || key) + " : ");
+    li.appendChild(document.createTextNode(clean(value) || "0"));
+    list.appendChild(li);
+  });
+  box.appendChild(list);
+
+  add(box,"p","Ces nombres sont les statistiques du serveur. Ils ne remplacent pas la vérification individuelle des ressources.","small");
+  resultsBox.appendChild(box);
+}
+
+function renderWarnings(warnings) {
+  const list = Array.isArray(warnings) ? warnings : warnings ? [warnings] : [];
+  list.forEach(warning => {
+    const message = typeof warning === "string"
+      ? warning
+      : clean(warning.message || warning.description || JSON.stringify(warning));
+    if (message) add(resultsBox,"p","Avertissement du Worker : " + message,"notice");
+  });
+}
+
+function extractItems(data) {
+  if (Array.isArray(data.results)) return data.results;
+  if (Array.isArray(data.items)) return data.items;
+  if (Array.isArray(data.data)) return data.data;
+  return [];
+}
+
+function renderGroups(items,country) {
+  const groups = [
+    ["national","Couverture nationale"],
+    ["subnational","Couverture infranationale"],
+    ["regional","Couverture régionale ou multipays"],
+    ["global","Couverture mondiale ou internationale"],
+    ["unverified","Couverture géographique à vérifier"],
+    ["mismatch","Correspondance géographique non confirmée"]
+  ];
+
+  const grouped = Object.fromEntries(groups.map(([key]) => [key,[]]));
+
+  items.forEach(item => {
+    const level = geography(item).level;
+    (grouped[level] || grouped.unverified).push(item);
+  });
+
+  const explanations = {
+    national:"La portée nationale est déclarée par les métadonnées. Vérifier la représentativité et les limites territoriales.",
+    subnational:"Ces ressources concernent des zones spécifiques à l'intérieur d'un pays.",
+    regional:"Ces ressources concernent plusieurs pays ou une région transnationale.",
+    global:"Ces ressources ont une portée mondiale ou internationale.",
+    unverified:"Les informations disponibles ne permettent pas de confirmer une couverture nationale.",
+    mismatch:"Le Worker signale une correspondance géographique non confirmée."
+  };
+
+  groups.forEach(([key,title]) => {
+    const entries = grouped[key];
     if (!entries.length) return;
 
-    const box = document.createElement("div");
-    box.className = "notice";
+    add(resultsBox,"h2",title + " (" + entries.length + ")");
+    add(resultsBox,"p",explanations[key],"small");
 
-    add(box, "strong", "Résumé géographique fourni par le Worker");
-
-    const labels = {
-      national: "Couverture nationale",
-      subnational: "Couverture infranationale",
-      regional: "Couverture régionale",
-      global: "Couverture mondiale",
-      unverified: "Couverture non vérifiée",
-      mismatch: "Correspondance non confirmée"
-    };
-
-    const ul = document.createElement("ul");
-
-    entries.forEach(([key, value]) => {
-      const li = document.createElement("li");
-      const label = labels[key] || text(key);
-      add(li, "strong", label + " : ");
-      li.appendChild(document.createTextNode(safeValue(value) || "0"));
-      ul.appendChild(li);
+    entries.forEach(item => {
+      resultsBox.appendChild(makeResult(item,country));
     });
+  });
+}
 
-    box.appendChild(ul);
+function statusMessage(data,country,count) {
+  const lines = [
+    "Recherche terminée : " + count + " ressource(s) reçue(s) du serveur."
+  ];
 
-    add(
-      box,
-      "p",
-      "Ces nombres sont les statistiques transmises par le serveur. Ils ne remplacent pas la vérification individuelle des ressources.",
-      "small"
-    );
+  const sources = Array.isArray(data.sources_consulted)
+    ? data.sources_consulted.map(clean).filter(Boolean).join(", ")
+    : clean(data.sources_consulted);
 
-    resultsBox.appendChild(box);
+  lines.push("Catalogues consultés : " + (sources || "non précisés") + ".");
+
+  const selectedCountry = country || clean(data.country_filter);
+  if (selectedCountry) lines.push("Pays demandé : " + selectedCountry + ".");
+
+  const strict = booleanValue(data.strict_geographic_filter);
+  if (strict === true) {
+    lines.push("Le Worker indique avoir appliqué un filtre géographique strict. Cela ne garantit pas la représentativité nationale des ressources.");
+  } else if (selectedCountry) {
+    lines.push("Le Worker ne confirme pas l'application d'un filtre géographique strict. Vérifie chaque ressource individuellement.");
   }
 
-  function renderWarnings(warnings) {
-    const list = Array.isArray(warnings)
-      ? warnings
-      : warnings ? [warnings] : [];
-
-    list.map(safeValue).filter(Boolean).forEach(warning => {
-      add(resultsBox, "p", "Avertissement du Worker : " + warning, "notice");
-    });
+  const before = Number(data.total_before_filter);
+  const after = Number(data.total);
+  if (Number.isFinite(before) && Number.isFinite(after) && before > after) {
+    lines.push((before-after) + " résultat(s) écarté(s) par le filtre serveur.");
   }
 
-  function statusMessage(data, country, count) {
-    const lines = [
-      "Recherche terminée : " + count + " ressource(s) reçue(s) du serveur."
-    ];
+  if (data.version) lines.push("Version du service : " + clean(data.version) + ".");
+  lines.push("Les ressources repérées ne sont pas automatiquement validées par l'ARSNH.");
 
-    const sources = Array.isArray(data.sources_consulted)
-      ? data.sources_consulted.map(text).filter(Boolean).join(", ")
-      : text(data.sources_consulted);
+  return lines.join("\n");
+}
 
-    lines.push("Catalogues consultés : " + (sources || "non précisés") + ".");
+async function runSearch(event) {
+  if (event) event.preventDefault();
 
-    const apiCountry = text(data.country_filter);
-    if (country || apiCountry) {
-      lines.push("Pays demandé : " + (country || apiCountry) + ".");
-    }
+  const query = queryInput.value.trim();
+  const country = countryInput.value.trim();
+  const domain = domainInput.value.trim();
 
-    const strict = boolValue(data.strict_geographic_filter);
-
-    if (strict === true) {
-      lines.push(
-        "Le Worker déclare avoir appliqué un filtre géographique strict. Cela ne certifie pas la représentativité des ressources."
-      );
-    } else if (country) {
-      lines.push(
-        "Le Worker ne confirme pas l'application d'un filtrage géographique strict. Vérifier individuellement les résultats."
-      );
-    }
-
-    const before = Number(data.total_before_filter);
-    const after = Number(data.total);
-
-    if (
-      Number.isFinite(before) &&
-      Number.isFinite(after) &&
-      before > after
-    ) {
-      lines.push((before - after) + " résultat(s) écarté(s) par le filtre serveur.");
-    }
-
-    if (data.version) {
-      lines.push("Version du service : " + text(data.version) + ".");
-    }
-
-    lines.push(
-      "Les ressources repérées ne sont pas automatiquement validées par l'ARSNH."
-    );
-
-    return lines.join("\n");
+  if (!query && !country) {
+    statusBox.className = "";
+    statusBox.textContent = "Saisis un mot-clé ou sélectionne un pays pour lancer la recherche.";
+    resultsBox.replaceChildren();
+    return;
   }
 
-  function renderGroups(items, country) {
-    const groups = [
-      {
-        key: "national",
-        title: "Couverture nationale",
-        description: "Ressources classées comme nationales par le Worker. Vérifier la couverture réelle du territoire dans la fiche originale."
-      },
-      {
-        key: "subnational",
-        title: "Couverture infranationale",
-        description: "Ressources portant sur des zones, régions ou localités à l'intérieur d'un pays."
-      },
-      {
-        key: "regional",
-        title: "Couverture régionale ou multipays",
-        description: "Ressources couvrant plusieurs pays ou une région géographique."
-      },
-      {
-        key: "global",
-        title: "Couverture mondiale ou internationale",
-        description: "Ressources à portée mondiale ou internationale."
-      },
-      {
-        key: "unverified",
-        title: "Couverture géographique à vérifier",
-        description: "Ressources pour lesquelles la couverture ne peut pas être déterminée ou confirmée à l'échelle nationale avec les informations disponibles."
-      },
-      {
-        key: "mismatch",
-        title: "Correspondance géographique non confirmée",
-        description: "Ressources pour lesquelles le Worker signale une correspondance non confirmée."
-      }
-    ];
+  if (controller) controller.abort();
+  if (timeoutId) clearTimeout(timeoutId);
 
-    const grouped = Object.fromEntries(
-      groups.map(group => [group.key, []])
-    );
+  const currentId = ++requestId;
+  controller = new AbortController();
 
-    items.forEach(item => {
-      const geo = geography(item);
-      const bucket = Object.prototype.hasOwnProperty.call(grouped, geo.level)
-        ? geo.level
-        : "unverified";
-      grouped[bucket].push(item);
+  searchButton.disabled = true;
+  statusBox.className = "";
+  statusBox.textContent = "Recherche en cours auprès de l'API ARSNH Data Hub…";
+  resultsBox.replaceChildren();
+
+  timeoutId = setTimeout(() => controller && controller.abort(),TIMEOUT);
+
+  try {
+    const url = new URL(API);
+    if (query) url.searchParams.set("q",query);
+    if (country) url.searchParams.set("country",country);
+    if (domain) url.searchParams.set("domain",domain);
+
+    const response = await fetch(url.toString(),{
+      method:"GET",
+      headers:{Accept:"application/json"},
+      signal:controller.signal
     });
 
-    groups.forEach(group => {
-      const entries = grouped[group.key];
-      if (!entries.length) return;
+    if (currentId !== requestId) return;
 
+    let data;
+    try {
+      data = await response.json();
+    } catch (_) {
+      throw new Error("Réponse JSON illisible reçue du Worker.");
+    }
+
+    if (!response.ok) {
+      throw new Error("Erreur HTTP " + response.status + " : " + clean(data.error || data.message || "Erreur du serveur."));
+    }
+
+    if (!data || typeof data !== "object") {
+      throw new Error("Structure de réponse inattendue.");
+    }
+
+    if (data.status === "error") {
+      throw new Error(clean(data.message || data.error || "La recherche a échoué."));
+    }
+
+    const items = extractItems(data);
+
+    renderWarnings(data.warnings || data.warning);
+    renderSummary(data.geographic_summary || data.summary || data.geo_summary);
+
+    if (items.length) {
+      renderGroups(items,country);
+    } else {
       add(
         resultsBox,
-        "h2",
-        group.title + " (" + entries.length + ")"
+        "div",
+        "Aucune ressource retournée pour ces critères. Essaie d'autres mots-clés, un autre domaine ou « Tous les pays africains ».",
+        "empty"
       );
-
-      add(resultsBox, "p", group.description, "small");
-
-      entries.forEach(item => {
-        resultsBox.appendChild(makeResult(item, country));
-      });
-    });
-
-    return Object.values(grouped).reduce(
-      (total, entries) => total + entries.length,
-      0
-    );
-  }
-
-  function extractItems(payload) {
-    if (!payload || typeof payload !== "object") return [];
-    if (Array.isArray(payload.results)) return payload.results;
-    if (Array.isArray(payload.items)) return payload.items;
-    if (Array.isArray(payload.data)) return payload.data;
-    return [];
-  }
-
-  async function runSearch(event) {
-    if (event) event.preventDefault();
-
-    const query = queryInput.value.trim();
-    const country = countryInput.value.trim();
-    const domain = domainInput.value.trim();
-
-    if (!query && !country) {
-      statusBox.className = "";
-      statusBox.textContent =
-        "Saisis un mot-clé ou sélectionne un pays pour lancer la recherche.";
-      resultsBox.textContent = "";
-      return;
     }
 
-    if (activeController) activeController.abort();
-    if (activeTimeout) clearTimeout(activeTimeout);
-
-    const id = ++requestId;
-    const controller = new AbortController();
-    activeController = controller;
-
-    searchButton.disabled = true;
     statusBox.className = "";
-    statusBox.textContent = "Recherche en cours auprès de l'API ARSNH Data Hub…";
-    resultsBox.textContent = "";
+    statusBox.textContent = statusMessage(data,country,items.length);
 
-    activeTimeout = setTimeout(() => {
-      controller.abort();
-    }, REQUEST_TIMEOUT_MS);
+  } catch (error) {
+    if (currentId !== requestId) return;
 
-    try {
-      const url = new URL(API);
-      if (query) url.searchParams.set("q", query);
-      if (country) url.searchParams.set("country", country);
-      if (domain) url.searchParams.set("domain", domain);
+    statusBox.className = "error";
+    statusBox.textContent = error.name === "AbortError"
+      ? "La requête a expiré ou a été annulée. Vérifie ta connexion puis réessaie."
+      : "Impossible d'effectuer la recherche : " + clean(error.message || "Erreur inconnue.");
 
-      const response = await fetch(url.toString(), {
-        method: "GET",
-        headers: { Accept: "application/json" },
-        signal: controller.signal
-      });
+    resultsBox.replaceChildren();
 
-      if (id !== requestId) return;
-
-      let data = null;
-      try {
-        data = await response.json();
-      } catch (_) {
-        throw new Error("Réponse invalide reçue du serveur (JSON non lisible).");
-      }
-
-      if (!response.ok) {
-        const apiError = data && (data.error || data.message)
-          ? " : " + safeValue(data.error || data.message)
-          : "";
-        throw new Error("Erreur HTTP " + response.status + apiError);
-      }
-
-      if (!data || typeof data !== "object") {
-        throw new Error("Structure de réponse inattendue renvoyée par le Worker.");
-      }
-
-      const items = extractItems(data);
-
-      renderWarnings(data.warnings || data.warning);
-      renderSummary(data.geographic_summary || data.summary || data.geo_summary);
-
-      if (!items.length) {
-        add(
-          resultsBox,
-          "div",
-          "Aucune ressource retournée pour ces critères. Essaie d'autres mots-clés, un autre domaine ou « Tous les pays africains ».",
-          "empty"
-        );
-      } else {
-        renderGroups(items, country);
-      }
-
-      statusBox.className = "";
-      statusBox.textContent = statusMessage(data, country, items.length);
-    } catch (error) {
-      if (id !== requestId) return;
-
-      statusBox.className = "error";
-      if (error && error.name === "AbortError") {
-        statusBox.textContent =
-          "La requête a expiré ou a été annulée. Vérifie ta connexion puis réessaie.";
-      } else {
-        statusBox.textContent =
-          "Impossible d'effectuer la recherche : " +
-          (error && error.message ? text(error.message) : "erreur inconnue.");
-      }
-      resultsBox.textContent = "";
-    } finally {
-      if (activeTimeout) {
-        clearTimeout(activeTimeout);
-        activeTimeout = null;
-      }
-      if (id === requestId) {
-        activeController = null;
-        searchButton.disabled = false;
-      }
+  } finally {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      timeoutId = null;
+    }
+    if (currentId === requestId) {
+      controller = null;
+      searchButton.disabled = false;
     }
   }
+}
 
-  function resetSearch() {
-    if (activeController) {
-      activeController.abort();
-      activeController = null;
-    }
-    if (activeTimeout) {
-      clearTimeout(activeTimeout);
-      activeTimeout = null;
-    }
-    requestId += 1;
-    searchButton.disabled = false;
-    statusBox.className = "";
-    statusBox.textContent = "Saisis des mots-clés et lance une recherche.";
-    resultsBox.textContent = "";
-  }
+function resetSearch() {
+  if (controller) controller.abort();
+  if (timeoutId) clearTimeout(timeoutId);
 
-  form.addEventListener("submit", runSearch);
-  if (resetButton) {
-    resetButton.addEventListener("click", () => {
-      setTimeout(resetSearch, 0);
-    });
-  }
+  controller = null;
+  timeoutId = null;
+  requestId++;
+
+  searchButton.disabled = false;
+  statusBox.className = "";
+  statusBox.textContent = "Saisis des mots-clés et lance une recherche.";
+  resultsBox.replaceChildren();
+}
+
+form.addEventListener("submit",runSearch);
+form.addEventListener("reset",() => {
+  setTimeout(resetSearch,0);
+});
+
 })();
 </script>
 </body>
