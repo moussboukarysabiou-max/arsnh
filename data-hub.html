@@ -236,10 +236,19 @@ footer .small{color:#dce5df}
   const searchButton = document.getElementById("searchButton");
 
   // Convertit les entités HTML en texte lisible sans injecter de HTML dans la page.
-  function cleanText(value) {
-    if (value === null || value === undefined) return "";
-    const parsed = new DOMParser().parseFromString(String(value), "text/html");
-    return (parsed.body.textContent || "").replace(/\s+/g, " ").trim();
+ function cleanText(value) {
+  if (value === null || value === undefined) return "";
+  let text = String(value);
+
+  for (let i = 0; i < 4; i++) {
+    const parsed = new DOMParser().parseFromString(text, "text/html");
+    const decoded = parsed.body.textContent || "";
+    if (decoded === text) break;
+    text = decoded;
+  }
+
+  return text.replace(/\s+/g, " ").trim();
+}
   }
 
   function uniqueFormats(value) {
