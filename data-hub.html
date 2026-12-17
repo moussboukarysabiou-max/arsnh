@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a><a href="#fairChecker">Qualité & FAIR</a><a href="#citationManager">Citer les données</a></nav></header>
+<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a><a href="#fairChecker">Qualité & FAIR</a><a href="#citationManager">Citer les données</a><a href="#trustCenter">Confiance & gouvernance</a></nav></header>
 <main>
 <p class="eyebrow">Plateforme africaine de repérage des données</p>
 <h1>ARSNH Data Hub</h1>
@@ -142,6 +142,41 @@
 <p id="citeExtra" class="small"></p>
 </div>
 <p class="small">* Champs obligatoires pour générer une référence. Une référence produite automatiquement n’est pas une validation bibliographique.</p>
+</section>
+
+
+<section class="panel" id="trustCenter" aria-labelledby="trust-title">
+<h2 id="trust-title">ARSNH Data Governance & Trust Center</h2>
+<p>Un espace de contrôle préalable pour documenter la provenance, l’accès, les droits, la protection des personnes et la traçabilité d’une ressource. Les vérifications automatiques portent uniquement sur la cohérence de certains champs saisis ; elles ne certifient ni le site distant, ni la légalité du traitement, ni la qualité des données.</p>
+<div class="notice"><strong>Transparence et confidentialité</strong><p>Les informations saisies dans cet outil sont traitées localement dans votre navigateur pour produire le rapport. Elles ne sont pas transmises par cette fonctionnalité à un serveur ARSNH et ne sont pas conservées après fermeture ou actualisation de la page.</p></div>
+<h3>1. Identification et traçabilité de la ressource</h3>
+<div class="controls">
+<div><label for="trustName">Nom de la ressource *</label><input id="trustName" maxlength="250" placeholder="Nom officiel de la base ou du jeu de données"></div>
+<div><label for="trustProducer">Producteur / responsable *</label><input id="trustProducer" maxlength="200" placeholder="Institution ou organisme producteur"></div>
+<div><label for="trustUrl">URL officielle *</label><input id="trustUrl" type="url" maxlength="1000" placeholder="https://..."></div>
+<div><label for="trustCountry">Pays / couverture géographique</label><input id="trustCountry" maxlength="150" placeholder="Pays, région ou multi-pays"></div>
+<div><label for="trustPeriod">Période couverte</label><input id="trustPeriod" maxlength="100" placeholder="Ex. 2020–2024"></div>
+<div><label for="trustReviewed">Date de vérification par l'équipe</label><input id="trustReviewed" type="date"></div>
+</div>
+<h3>2. Gouvernance, accès et protection</h3>
+<p class="small">Cochez uniquement les éléments appuyés par une preuve consultable (page officielle, licence, protocole, documentation ou autorisation).</p>
+<div class="builder-grid" id="trustChecklist">
+<label><input type="checkbox" data-trust="producer"> Producteur identifié sur une source officielle</label>
+<label><input type="checkbox" data-trust="provenance"> Provenance et URL d'origine documentées</label>
+<label><input type="checkbox" data-trust="date"> Date de vérification enregistrée</label>
+<label><input type="checkbox" data-trust="method"> Méthodologie et définitions accessibles</label>
+<label><input type="checkbox" data-trust="coverage"> Population, territoire et période précisés</label>
+<label><input type="checkbox" data-trust="license"> Licence ou conditions de réutilisation explicites</label>
+<label><input type="checkbox" data-trust="access"> Modalités d'accès et éventuelles restrictions décrites</label>
+<label><input type="checkbox" data-trust="privacy"> Présence éventuelle de données personnelles examinée</label>
+<label><input type="checkbox" data-trust="ethics"> Exigences éthiques, consentement et autorisations examinés si applicables</label>
+<label><input type="checkbox" data-trust="security"> Mesures de sécurité et contrôle d'accès documentés si applicables</label>
+<label><input type="checkbox" data-trust="updates"> Fréquence de mise à jour ou version connue</label>
+<label><input type="checkbox" data-trust="contact"> Contact ou canal officiel du producteur identifié</label>
+</div>
+<div class="actions"><button class="primary" id="trustEvaluate" type="button">Établir le bilan de confiance</button><button class="secondary" id="trustReset" type="button">Réinitialiser</button></div>
+<div id="trustStatus" role="status" aria-live="polite"></div><div id="trustOutput" aria-live="polite"></div>
+<p class="small">Le bilan mesure la complétude des vérifications documentées. Une case cochée représente une déclaration de l'utilisateur, pas une vérification indépendante de l'ARSNH. Ne saisissez aucune donnée personnelle ou confidentielle dans cet outil.</p>
 </section>
 
 <h2>Sources externes à consulter directement</h2>
@@ -628,5 +663,50 @@
 })();
 
 </script>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const keys = [
+    ["producer","Producteur identifié"],["provenance","Provenance documentée"],["date","Date de vérification enregistrée"],["method","Méthodologie accessible"],["coverage","Population, territoire et période précisés"],["license","Licence ou conditions de réutilisation explicites"],["access","Modalités d'accès documentées"],["privacy","Données personnelles examinées"],["ethics","Éthique, consentement et autorisations examinés"],["security","Mesures de sécurité documentées"],["updates","Mise à jour ou version connue"],["contact","Contact officiel identifié"]
+  ];
+  const val = id => ($(id)?.value || "").trim();
+  const safe = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const validUrl = s => { try { const u=new URL(s); return (u.protocol==="https:" || u.protocol==="http:") && !!u.hostname && !/\s/.test(s); } catch (_) { return false; } };
+  function evaluate(){
+    const name=val("trustName"), producer=val("trustProducer"), url=val("trustUrl"), status=$("trustStatus"), out=$("trustOutput");
+    status.className=""; out.innerHTML="";
+    if(!name || !producer || !url){status.className="error";status.textContent="Renseignez au minimum le nom de la ressource, le producteur et l'URL officielle.";return;}
+    if(!validUrl(url)){status.className="error";status.textContent="L'URL doit être une adresse HTTP ou HTTPS valide. Cela ne vérifie pas que le site est sûr ou actif.";return;}
+    const checked={}; document.querySelectorAll("[data-trust]").forEach(el=>checked[el.dataset.trust]=el.checked);
+    const total=keys.length, count=keys.filter(([k])=>checked[k]).length, pct=Math.round(count/total*100);
+    const missing=keys.filter(([k])=>!checked[k]).map(([,label])=>label);
+    const findings=[];
+    if(new URL(url).protocol!=="https:") findings.push("L'URL utilise HTTP et non HTTPS : vérifier si une version sécurisée existe.");
+    if(!val("trustReviewed")) findings.push("Aucune date de vérification n'a été renseignée.");
+    if(!checked.license) findings.push("Les droits de réutilisation ne sont pas documentés comme vérifiés.");
+    if(!checked.privacy || !checked.ethics) findings.push("Examiner la protection des personnes, les exigences éthiques et les autorisations applicables avant toute utilisation.");
+    const report={outil:"ARSNH Data Governance & Trust Center",version:"1.0",generatedAt:new Date().toISOString(),resource:{name,producer,url,country:val("trustCountry"),period:val("trustPeriod"),reviewedAt:val("trustReviewed")},declarations:checked,documentaryCompleteness:{checked:count,total,percentage:pct,interpretation:"Indice de complétude des vérifications déclarées par l'utilisateur. Ce n'est ni une certification, ni un audit indépendant, ni une mesure de qualité intrinsèque."},itemsToComplete:missing,alerts:findings,limitations:["Les cases cochées sont des déclarations de l'utilisateur et ne sont pas contrôlées indépendamment.","La validité syntaxique de l'URL ne confirme ni son existence, ni sa sécurité, ni son affiliation au producteur.","Aucune donnée n'est envoyée à un serveur par ce module.","Ne pas saisir de données personnelles, sensibles ou confidentielles."]};
+    const heading=document.createElement("h3"); heading.textContent=`Bilan documentaire : ${pct} % (${count}/${total} critères)`;
+    const intro=document.createElement("p"); intro.textContent="Ce pourcentage décrit uniquement les critères cochés. Il ne constitue pas une note de fiabilité ni une certification.";
+    const list=document.createElement("ul"); missing.forEach(x=>{const li=document.createElement("li");li.textContent="À documenter : "+x;list.appendChild(li);});
+    const alerts=document.createElement("ul"); findings.forEach(x=>{const li=document.createElement("li");li.textContent=x;alerts.appendChild(li);});
+    const wrap=document.createElement("div"); wrap.className="builder-output"; wrap.append(heading,intro);
+    if(missing.length){const h=document.createElement("h3");h.textContent="Éléments restant à documenter";wrap.append(h,list);} else {const p=document.createElement("p");p.textContent="Tous les critères de la liste ont été déclarés vérifiés. Conservez les preuves correspondantes.";wrap.append(p);}
+    if(findings.length){const h=document.createElement("h3");h.textContent="Points de vigilance";wrap.append(h,alerts);}
+    const note=document.createElement("p");note.className="small";note.textContent="Rapport généré localement à partir des déclarations saisies. L'ARSNH n'a pas audité la ressource.";wrap.append(note);
+    const buttons=document.createElement("div");buttons.className="actions";
+    const makeButton=(label,fn)=>{const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent=label;b.addEventListener("click",fn);buttons.append(b);};
+    const blobDownload=(filename,data,mime)=>{const blob=new Blob([data],{type:mime});const link=document.createElement("a");const objectUrl=URL.createObjectURL(blob);link.href=objectUrl;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);};
+    makeButton("Télécharger le rapport JSON",()=>blobDownload("arsnh-bilan-gouvernance.json",JSON.stringify(report,null,2),"application/json;charset=utf-8"));
+    makeButton("Télécharger le rapport texte",()=>{const lines=["ARSNH — BILAN DE GOUVERNANCE ET DE CONFIANCE",`Ressource : ${name}`,`Producteur : ${producer}`,`URL : ${url}`,`Pays / couverture : ${report.resource.country||"Non renseigné"}`,`Période : ${report.resource.period||"Non renseignée"}`,`Date de vérification : ${report.resource.reviewedAt||"Non renseignée"}`,`Complétude documentaire : ${pct}% (${count}/${total})`,"", "CRITÈRES À COMPLÉTER",...(missing.length?missing.map(x=>"- "+x):["Aucun critère non coché dans cette liste."]),"","POINTS DE VIGILANCE",...(findings.length?findings.map(x=>"- "+x):["Aucun signalement automatique supplémentaire."]),"","LIMITES",...report.limitations.map(x=>"- "+x)];blobDownload("arsnh-bilan-gouvernance.txt",lines.join("\n"),"text/plain;charset=utf-8");});
+    wrap.append(buttons);out.append(wrap);status.textContent="Bilan produit. Les déclarations et les preuves doivent être conservées et contrôlées par l'équipe responsable.";
+  }
+  $("trustEvaluate")?.addEventListener("click",evaluate);
+  $("trustReset")?.addEventListener("click",()=>{["trustName","trustProducer","trustUrl","trustCountry","trustPeriod","trustReviewed"].forEach(id=>$(id).value="");document.querySelectorAll("[data-trust]").forEach(el=>el.checked=false);$("trustStatus").textContent="";$("trustOutput").replaceChildren();});
+})();
+</script>
+
 </body>
 </html>
