@@ -4,164 +4,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ARSNH Data Hub : moteur de recherche de données ouvertes en nutrition, santé publique et sécurité alimentaire.">
-<title>ARSNH Data Hub | Recherche de données</title>
+<meta name="description" content="ARSNH Data Hub : portail africain de repérage des données ouvertes en nutrition humaine, santé publique, agriculture et sécurité alimentaire.">
+<meta name="theme-color" content="#173b32">
+<title>ARSNH Data Hub – Portail africain des données</title>
 <style>
-:root {
-  --green:#173b32;
-  --green2:#245746;
-  --gold:#c49a42;
-  --bg:#f5f7f5;
-  --text:#24332d;
-  --muted:#68766f;
-  --border:#dce5df;
+:root{
+ --green:#173b32;--green2:#245746;--gold:#c49a42;
+ --bg:#f4f7f4;--white:#fff;--text:#26352e;
+ --muted:#69786f;--line:#dce5df;--soft:#eaf1eb;
+ --red:#a13e32;--blue:#315d83;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.6
-}
-header{
-  background:var(--green);color:white;padding:28px 20px
-}
-.header-inner{max-width:1100px;margin:auto}
-.brand{font-size:14px;letter-spacing:2px;color:#e5c77e;font-weight:bold}
-h1{font-size:clamp(27px,4vw,40px);margin:10px 0}
-header p{max-width:750px;color:#e3ebe5;margin:0}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-.panel{
-  background:white;border:1px solid var(--border);border-radius:13px;
-  padding:24px;margin-bottom:22px
-}
-h2{color:var(--green);font-size:21px;margin-top:0}
-.form-grid{
-  display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px
-}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px}
-input,select{
-  width:100%;padding:13px;border:1px solid #cbd7cf;
-  border-radius:8px;background:white;font-size:15px;color:var(--text)
-}
-button{
-  background:var(--green);color:white;border:0;border-radius:8px;
-  padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer
-}
-button:hover{background:var(--green2)}
-button:disabled{opacity:.6;cursor:wait}
-.actions{margin-top:17px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.status{margin-top:14px;padding:12px;border-radius:8px;background:#f0f4f1}
-.status.error{background:#fff0ee;color:#963b2e}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:var(--green2)}
+header{background:var(--green);color:white}
+.topbar{max-width:1200px;margin:auto;padding:15px 22px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:bold;letter-spacing:1.3px;font-size:13px;color:#e6c77e}
+.nav{display:flex;gap:17px;flex-wrap:wrap}
+.nav a{color:white;text-decoration:none;font-size:13px}
+.nav a:hover{color:#e6c77e}
+.hero{max-width:1200px;margin:auto;padding:55px 22px 60px}
+.eyebrow{color:#e6c77e;text-transform:uppercase;letter-spacing:2px;
+ font-size:12px;font-weight:bold}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:12px 0}
+.hero p{max-width:780px;color:#e0e9e3;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{display:inline-block;padding:12px 18px;border-radius:7px;
+ background:var(--gold);color:#172e25;text-decoration:none;font-weight:bold;
+ border:0;cursor:pointer}
+.btn.secondary{background:transparent;color:white;border:1px solid #b9c9bf}
+.container{max-width:1200px;margin:30px auto;padding:0 20px}
+.section{margin:36px 0}
+.section-head{margin-bottom:18px}
+.section-head h2{color:var(--green);font-size:25px;margin:0 0 5px}
+.section-head p{color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat,.panel,.source-card,.result-card{
+ background:white;border:1px solid var(--line);border-radius:12px}
+.stat{padding:20px}
+.stat strong{display:block;font-size:28px;color:var(--green)}
+.stat span{color:var(--muted);font-size:13px}
+.panel{padding:24px}
+.search-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd7cf;
+ border-radius:7px;background:white;color:var(--text);font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{padding:12px 19px;border:0;border-radius:7px;
+ background:var(--green);color:white;font-weight:bold;cursor:pointer}
+.actions button.alt{background:#68766f}
+.actions button:disabled{opacity:.6;cursor:wait}
+.status{margin-top:15px;padding:12px 14px;background:var(--soft);
+ border-radius:8px;font-size:14px}
+.status.error{background:#fff0ee;color:var(--red)}
 .status.success{background:#edf7ef;color:#27633c}
-.results-header{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  flex-wrap:wrap
+.status.warning{background:#fff7e8;color:#805d1e}
+.result-toolbar{display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.result-card{padding:18px;margin:12px 0}
+.result-card h3{margin:0 0 7px;color:var(--green);font-size:18px}
+.result-meta{font-size:12px;color:var(--muted);margin:7px 0}
+.pill{display:inline-block;padding:3px 9px;background:var(--soft);
+ border-radius:20px;font-size:11px;font-weight:bold;color:var(--green);
+ margin:2px 4px 2px 0}
+.pill.gold{background:#f8f0dc;color:#75571c}
+.result-card p{margin:9px 0;color:#4f6057;font-size:14px}
+.result-card a{font-weight:bold;text-decoration:none}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.source-card{padding:18px;display:flex;flex-direction:column}
+.source-card h3{font-size:16px;color:var(--green);margin:0 0 6px}
+.source-card p{font-size:13px;color:var(--muted);margin:5px 0 12px}
+.source-card .source-bottom{margin-top:auto}
+.source-card a{font-size:13px;font-weight:bold;text-decoration:none}
+.tag-list{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.catalogue-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+ margin-bottom:16px}
+.notice{border-left:4px solid var(--gold);background:#fffaf0;
+ padding:15px 18px;border-radius:6px;color:#5d5138}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.info-card{background:white;border:1px solid var(--line);
+ border-radius:10px;padding:20px}
+.info-card h3{color:var(--green);margin-top:0}
+footer{background:#102c25;color:#dce7df;margin-top:55px;padding:35px 20px}
+.footer-inner{max-width:1200px;margin:auto}
+footer a{color:#e6c77e;text-decoration:none}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer p,footer li{font-size:13px;color:#c4d1c8}
+footer h3{color:#e6c77e;font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:850px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .source-grid{grid-template-columns:repeat(2,1fr)}
+ .search-grid,.catalogue-tools{grid-template-columns:1fr 1fr}
+ .search-grid .field:first-child,.catalogue-tools input{grid-column:1/-1}
 }
-.result{
-  border:1px solid var(--border);border-radius:10px;
-  padding:18px;margin:14px 0;background:white
-}
-.result h3{margin:0 0 8px;color:var(--green);font-size:18px}
-.result p{margin:8px 0;color:#4d5d54}
-.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
-.source{
-  display:inline-block;background:#edf2ed;color:var(--green);
-  border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold
-}
-.result a{color:#24664d;font-weight:bold;text-decoration:none}
-.result a:hover{text-decoration:underline}
-.empty{text-align:center;color:var(--muted);padding:30px}
-footer{
-  text-align:center;padding:28px;color:var(--muted);font-size:13px
-}
-@media(max-width:750px){
-  .form-grid{grid-template-columns:1fr}
-  .panel{padding:17px}
+@media(max-width:560px){
+ .topbar{align-items:flex-start;flex-direction:column}
+ .nav{gap:12px}
+ .hero{padding-top:38px}
+ .stats,.source-grid,.search-grid,.catalogue-tools,.two-col,.footer-grid{
+  grid-template-columns:1fr}
+ .search-grid .field:first-child,.catalogue-tools input{grid-column:auto}
+ .panel{padding:17px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="brand">ARSNH · ACADÉMIE ET RECHERCHES SCIENTIFIQUES EN NUTRITION HUMAINE</div>
-    <h1>Data Hub</h1>
-    <p>Explorer les jeux de données ouverts en nutrition humaine, santé publique, agriculture et sécurité alimentaire.</p>
+ <div class="topbar">
+  <div class="brand">ARSNH · DATA HUB</div>
+  <nav class="nav" aria-label="Navigation principale">
+   <a href="#accueil">Accueil</a>
+   <a href="#recherche">Recherche</a>
+   <a href="#catalogue">Institutions</a>
+   <a href="#couverture">Couverture</a>
+   <a href="#methodologie">Méthodologie</a>
+  </nav>
+ </div>
+ <div class="hero" id="accueil">
+  <div class="eyebrow">Académie et recherches scientifiques en nutrition humaine</div>
+  <h1>Portail africain des données<br>en nutrition et santé</h1>
+  <p>
+   Repérer, explorer et valoriser les données ouvertes utiles à la recherche
+   en nutrition humaine, santé publique, sécurité alimentaire, agriculture
+   et développement en Afrique.
+  </p>
+  <div class="hero-actions">
+   <a class="btn" href="#recherche">Explorer les données</a>
+   <a class="btn secondary" href="#catalogue">Consulter les 12 institutions</a>
   </div>
+ </div>
 </header>
 
-<main>
-  <section class="panel">
-    <h2>Recherche documentaire et données</h2>
-    <form id="searchForm">
-      <div class="form-grid">
-        <div>
-          <label for="query">Mot-clé ou sujet de recherche</label>
-          <input id="query" type="search" placeholder="Ex. : diversité alimentaire, malnutrition..." required minlength="2">
-        </div>
-        <div>
-          <label for="country">Pays</label>
-          <select id="country">
-            <option value="">Tous les pays</option>
-            <option>Niger</option>
-            <option>Burkina Faso</option>
-            <option>Mali</option>
-            <option>Bénin</option>
-            <option>Togo</option>
-            <option>Sénégal</option>
-            <option>Côte d’Ivoire</option>
-            <option>Nigeria</option>
-            <option>Tchad</option>
-            <option>Cameroun</option>
-            <option>Guinée</option>
-            <option>Mauritanie</option>
-            <option>Ghana</option>
-          </select>
-        </div>
-        <div>
-          <label for="domain">Domaine</label>
-          <select id="domain">
-            <option value="all">Tous les domaines</option>
-            <option value="nutrition">Nutrition</option>
-            <option value="health">Santé publique</option>
-            <option value="agriculture">Agriculture</option>
-            <option value="food_security">Sécurité alimentaire</option>
-          </select>
-        </div>
-      </div>
-      <div class="actions">
-        <button id="searchButton" type="submit">Lancer la recherche</button>
-        <button type="button" id="resetButton" style="background:#68766f">Réinitialiser</button>
-      </div>
-    </form>
-    <div id="status" class="status" role="status">Saisissez un sujet pour commencer votre recherche.</div>
-  </section>
+<main class="container">
 
-  <section class="panel">
-    <div class="results-header">
-      <h2>Résultats de recherche</h2>
-      <span id="count">0 résultat</span>
+ <section class="section" aria-label="Statistiques du portail">
+  <div class="stats">
+   <div class="stat"><strong id="statSources">12</strong><span>Institutions référencées</span></div>
+   <div class="stat"><strong>54</strong><span>Pays africains ciblés</span></div>
+   <div class="stat"><strong>5</strong><span>Régions africaines</span></div>
+   <div class="stat"><strong id="statResults">0</strong><span>Résultats de la dernière recherche</span></div>
+  </div>
+  <p class="small">Les nombres 12, 54 et 5 décrivent le périmètre du catalogue, et non le nombre de bases interrogées en temps réel.</p>
+ </section>
+
+ <section class="section" id="recherche">
+  <div class="section-head">
+   <h2>Recherche de données</h2>
+   <p>Interroger les sources connectées et repérer les ressources pertinentes pour votre sujet.</p>
+  </div>
+  <div class="panel">
+   <form id="searchForm">
+    <div class="search-grid">
+     <div class="field">
+      <label for="query">Mot-clé, indicateur ou sujet</label>
+      <input id="query" type="search" minlength="2" required
+       placeholder="Ex. : diversité alimentaire, MDD, malnutrition aiguë, allaitement">
+     </div>
+     <div class="field">
+      <label for="country">Pays</label>
+      <select id="country">
+       <option value="">Tous les pays</option>
+       <option>Algérie</option><option>Angola</option><option>Bénin</option>
+       <option>Botswana</option><option>Burkina Faso</option><option>Burundi</option>
+       <option>Cabo Verde</option><option>Cameroun</option>
+       <option>République centrafricaine</option><option>Tchad</option>
+       <option>Comores</option><option>République du Congo</option>
+       <option>République démocratique du Congo</option><option>Côte d'Ivoire</option>
+       <option>Djibouti</option><option>Égypte</option><option>Guinée équatoriale</option>
+       <option>Érythrée</option><option>Eswatini</option><option>Éthiopie</option>
+       <option>Gabon</option><option>Gambie</option><option>Ghana</option>
+       <option>Guinée</option><option>Guinée-Bissau</option><option>Kenya</option>
+       <option>Lesotho</option><option>Liberia</option><option>Libye</option>
+       <option>Madagascar</option><option>Malawi</option><option>Mali</option>
+       <option>Maroc</option><option>Maurice</option><option>Mauritanie</option>
+       <option>Mozambique</option><option>Namibie</option><option>Niger</option>
+       <option>Nigeria</option><option>Ouganda</option><option>Rwanda</option>
+       <option>Sao Tomé-et-Principe</option><option>Sénégal</option>
+       <option>Seychelles</option><option>Sierra Leone</option><option>Somalie</option>
+       <option>Afrique du Sud</option><option>Soudan</option><option>Soudan du Sud</option>
+       <option>Tanzanie</option><option>Togo</option><option>Tunisie</option>
+       <option>Zambie</option><option>Zimbabwe</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="region">Région africaine</label>
+      <select id="region">
+       <option value="">Toutes les régions</option>
+       <option>Afrique de l'Ouest</option>
+       <option>Afrique centrale</option>
+       <option>Afrique de l'Est</option>
+       <option>Afrique du Nord</option>
+       <option>Afrique australe</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="domain">Domaine</label>
+      <select id="domain">
+       <option value="all">Tous les domaines</option>
+       <option value="nutrition">Nutrition humaine</option>
+       <option value="health">Santé publique</option>
+       <option value="agriculture">Agriculture</option>
+       <option value="food_security">Sécurité alimentaire</option>
+       <option value="population">Population et développement</option>
+       <option value="wash">Eau, hygiène et assainissement</option>
+       <option value="environment">Environnement et climat</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="scope">Couverture géographique</label>
+      <select id="scope">
+       <option value="all">Toutes les couvertures</option>
+       <option value="national">Pays identifié</option>
+       <option value="multinational">Multinationale</option>
+       <option value="regional">Régionale</option>
+       <option value="not_verified">À vérifier</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="sourceFilter">Source</label>
+      <select id="sourceFilter">
+       <option value="all">Toutes les sources connectées</option>
+       <option value="HDX">HDX</option>
+       <option value="Zenodo">Zenodo</option>
+      </select>
+     </div>
     </div>
-    <div id="results">
-      <div class="empty">Les résultats apparaîtront ici.</div>
+    <div class="actions">
+     <button id="searchButton" type="submit">Lancer la recherche</button>
+     <button class="alt" type="button" id="resetSearch">Réinitialiser</button>
     </div>
-  </section>
+   </form>
+   <div id="searchStatus" class="status" role="status" aria-live="polite">
+    Saisissez un sujet pour interroger les sources connectées.
+   </div>
+  </div>
+ </section>
 
-  <section class="panel">
-    <h2>Sources documentaires</h2>
-    <p><strong>HDX – Humanitarian Data Exchange :</strong> données humanitaires, démographiques et socioéconomiques.</p>
-    <p><strong>Zenodo :</strong> jeux de données et productions scientifiques en accès ouvert.</p>
-    <p><strong>ARSNH :</strong> plateforme de repérage documentaire. Les données restent hébergées par leurs sources originales.</p>
-  </section>
+ <section class="section" id="resultats">
+  <div class="panel">
+   <div class="result-toolbar">
+    <div class="section-head">
+     <h2>Résultats</h2>
+     <p id="resultSummary">Aucune recherche effectuée.</p>
+    </div>
+    <strong id="resultCount">0 résultat</strong>
+   </div>
+   <div id="resultsList"><div class="empty">Les résultats s'afficheront ici.</div></div>
+  </div>
+ </section>
 
-  <section class="panel">
-    <h2>Note méthodologique</h2>
-    <p>Les résultats dépendent de la disponibilité des API et des métadonnées publiées par les plateformes sources. La présence d'un pays dans le titre ou la description constitue un indice géographique, et non une validation indépendante de la couverture réelle du jeu de données.</p>
-    <p>Avant toute analyse, vérifier la période, la population, la couverture géographique, les variables et les conditions de réutilisation de chaque ressource.</p>
-  </section>
+ <section class="section" id="catalogue">
+  <div class="section-head">
+   <h2>Catalogue des 12 institutions</h2>
+   <p>Accès direct aux principaux portails internationaux de données utiles à la nutrition et à la santé en Afrique.</p>
+  </div>
+  <div class="panel">
+   <div class="catalogue-tools">
+    <input id="catalogueSearch" type="search" placeholder="Rechercher une institution ou un domaine…">
+    <select id="catalogueDomain">
+     <option value="all">Tous les domaines</option>
+     <option value="nutrition">Nutrition</option>
+     <option value="health">Santé publique</option>
+     <option value="agriculture">Agriculture</option>
+     <option value="food_security">Sécurité alimentaire</option>
+     <option value="population">Population</option>
+     <option value="wash">Eau, hygiène, assainissement</option>
+    </select>
+    <select id="catalogueAccess">
+     <option value="all">Tous les accès</option>
+     <option value="Gratuit">Gratuit</option>
+     <option value="Inscription">Inscription / autorisation</option>
+     <option value="Licence">Selon licence</option>
+    </select>
+   </div>
+   <div class="result-toolbar">
+    <span id="catalogueCount">12 institutions référencées</span>
+    <span class="small">Liens vers les plateformes officielles</span>
+   </div>
+   <div id="sourceGrid" class="source-grid"></div>
+   <div id="catalogueEmpty" class="empty" hidden>Aucune institution ne correspond à ces filtres.</div>
+  </div>
+ </section>
+
+ <section class="section" id="couverture">
+  <div class="section-head">
+   <h2>Couverture géographique</h2>
+   <p>Une priorité opérationnelle au Sahel et à l'Afrique de l'Ouest, sans exclure les autres régions du continent.</p>
+  </div>
+  <div class="two-col">
+   <div class="info-card">
+    <h3>Priorités géographiques</h3>
+    <p><strong>Priorité initiale :</strong> Niger, Burkina Faso, Mali, Bénin, Togo, Sénégal, Côte d'Ivoire, Nigeria, Tchad, Mauritanie et autres pays ouest-africains.</p>
+    <p><strong>Extension continentale :</strong> Afrique centrale, Afrique de l'Est, Afrique du Nord et Afrique australe.</p>
+   </div>
+   <div class="info-card">
+    <h3>Échelles d'analyse</h3>
+    <ul>
+     <li>Nationale : données portant sur un pays.</li>
+     <li>Infranationale : régions, districts, départements ou communes.</li>
+     <li>Multinationale : plusieurs pays identifiés.</li>
+     <li>Régionale : données agrégées à l'échelle d'une région.</li>
+     <li>Continentale : données couvrant l'Afrique.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head">
+   <h2>Domaines scientifiques</h2>
+   <p>Un classement transversal pour faciliter le repérage des données utiles aux travaux de recherche.</p>
+  </div>
+  <div class="source-grid">
+   <article class="source-card"><h3>Nutrition humaine</h3><p>Diversité alimentaire, MDD, MDD-W, malnutrition, anthropométrie, allaitement, alimentation complémentaire, micronutriments et nutrition maternelle et infantile.</p></article>
+   <article class="source-card"><h3>Santé publique</h3><p>Épidémiologie, mortalité, morbidité, maladies, santé maternelle, santé infantile et surveillance sanitaire.</p></article>
+   <article class="source-card"><h3>Sécurité alimentaire</h3><p>Insécurité alimentaire, consommation, disponibilité, accès, prix alimentaires, vulnérabilité et résilience.</p></article>
+   <article class="source-card"><h3>Agriculture et alimentation</h3><p>Production agricole, élevage, cultures, systèmes alimentaires, chaînes de valeur et transformation.</p></article>
+   <article class="source-card"><h3>Population et développement</h3><p>Démographie, ménages, pauvreté, inégalités, éducation et déterminants sociaux.</p></article>
+   <article class="source-card"><h3>Environnement et WASH</h3><p>Eau potable, assainissement, hygiène, climat, sécheresse, précipitations et environnement.</p></article>
+  </div>
+ </section>
+
+ <section class="section" id="methodologie">
+  <div class="section-head">
+   <h2>Méthodologie, qualité et transparence</h2>
+   <p>Un portail de référencement et de facilitation de l'accès, pas un producteur de données primaires.</p>
+  </div>
+  <div class="two-col">
+   <div class="info-card">
+    <h3>Vérification avant utilisation</h3>
+    <ul>
+     <li>Producteur et source institutionnelle.</li>
+     <li>Population, échantillonnage et unité d'observation.</li>
+     <li>Période de collecte et date de publication.</li>
+     <li>Couverture géographique réelle.</li>
+     <li>Définition des indicateurs et dictionnaire des variables.</li>
+     <li>Licence, conditions d'accès et possibilité de téléchargement.</li>
+    </ul>
+   </div>
+   <div class="info-card">
+    <h3>Principes de gestion des données</h3>
+    <ul>
+     <li>Traçabilité vers la source originale.</li>
+     <li>Respect des licences et des conditions d'utilisation.</li>
+     <li>Protection des données personnelles et sensibles.</li>
+     <li>Distinction entre données ouvertes et données à accès restreint.</li>
+     <li>Documentation des limites, biais et données manquantes.</li>
+     <li>Pas de téléchargement ni de redistribution sans autorisation.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="notice" style="margin-top:18px">
+   <strong>Important :</strong> un résultat trouvé par mot-clé ne prouve pas à lui seul qu'un jeu de données couvre le pays sélectionné ou qu'il mesure directement la nutrition. Vérifiez toujours les métadonnées et le document original.
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head">
+   <h2>Contribution au catalogue</h2>
+   <p>Proposer une institution, une enquête ou un jeu de données utile à la recherche en nutrition en Afrique.</p>
+  </div>
+  <div class="panel">
+   <form id="proposalForm">
+    <div class="search-grid">
+     <div class="field"><label for="proposalName">Nom de la ressource</label><input id="proposalName" required placeholder="Nom du jeu de données ou portail"></div>
+     <div class="field"><label for="proposalCountry">Pays concerné</label><input id="proposalCountry" placeholder="Niger, Burkina Faso…"></div>
+     <div class="field"><label for="proposalUrl">Lien officiel</label><input id="proposalUrl" type="url" required placeholder="https://…"></div>
+    </div>
+    <div class="actions"><button type="submit">Préparer la proposition</button></div>
+    <p class="small" id="proposalStatus">La proposition sera préparée dans votre messagerie. Elle n'est pas publiée automatiquement.</p>
+   </form>
+  </div>
+ </section>
+
 </main>
 
 <footer>
-  ARSNH · La rigueur scientifique au service de la nutrition et de la santé des populations.
+ <div class="footer-inner">
+  <div class="footer-grid">
+   <div>
+    <h3>ARSNH – Data Hub</h3>
+    <p>Faire progresser la science de la nutrition humaine par le repérage, la documentation et la valorisation des données scientifiques en Afrique.</p>
+    <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+   </div>
+   <div>
+    <h3>Navigation</h3>
+    <ul>
+     <li><a href="index.html">Accueil ARSNH</a></li>
+     <li><a href="a-propos.html">À propos</a></li>
+     <li><a href="recherche.html">Recherche scientifique</a></li>
+     <li><a href="ressources.html">Ressources</a></li>
+    </ul>
+   </div>
+   <div>
+    <h3>Ressources</h3>
+    <ul>
+     <li><a href="#catalogue">Institutions de données</a></li>
+     <li><a href="#methodologie">Méthodologie</a></li>
+     <li><a href="#couverture">Couverture africaine</a></li>
+    </ul>
+   </div>
+  </div>
+  <p class="small">© ARSNH – Académie et recherches scientifiques en Nutrition Humaine. Les données demeurent la propriété de leurs producteurs respectifs.</p>
+ </div>
 </footer>
 
 <script>
@@ -169,157 +420,215 @@ footer{
 
 const API = "https://arsnh-data-apidelicate-breeze-bb7c.moussboukarysabiou.workers.dev";
 
-const form = document.getElementById("searchForm");
-const queryInput = document.getElementById("query");
-const countryInput = document.getElementById("country");
-const domainInput = document.getElementById("domain");
-const button = document.getElementById("searchButton");
-const resetButton = document.getElementById("resetButton");
-const statusBox = document.getElementById("status");
-const resultsBox = document.getElementById("results");
-const countBox = document.getElementById("count");
+const SOURCES = [
+ {id:"who",name:"OMS – Global Health Observatory",kind:"Indicateurs sanitaires",url:"https://www.who.int/data/gho",domains:["health","nutrition"],access:"Gratuit",description:"Indicateurs mondiaux de santé, facteurs de risque, mortalité et santé des populations."},
+ {id:"unicef",name:"UNICEF Data",kind:"Données et indicateurs",url:"https://data.unicef.org/",domains:["nutrition","health","population"],access:"Gratuit",description:"Indicateurs sur les enfants, les femmes, la nutrition, la santé et les conditions de vie."},
+ {id:"dhs",name:"The DHS Program",kind:"Enquêtes et microdonnées",url:"https://dhsprogram.com/data/",domains:["nutrition","health","population"],access:"Inscription",description:"Enquêtes démographiques et de santé, indicateurs et microdonnées selon les autorisations."},
+ {id:"mics",name:"UNICEF MICS",kind:"Enquêtes et microdonnées",url:"https://mics.unicef.org/surveys",domains:["nutrition","health","population"],access:"Licence",description:"Enquêtes en grappes à indicateurs multiples sur les enfants et les femmes."},
+ {id:"fao",name:"FAO – FAOSTAT",kind:"Statistiques agricoles et alimentaires",url:"https://www.fao.org/faostat/",domains:["nutrition","agriculture","food_security"],access:"Gratuit",description:"Statistiques sur l'agriculture, les bilans alimentaires, les prix et la sécurité alimentaire."},
+ {id:"worldbank_micro",name:"World Bank Microdata Library",kind:"Microdonnées",url:"https://microdata.worldbank.org/",domains:["nutrition","health","population","agriculture"],access:"Licence",description:"Catalogues d'enquêtes et microdonnées produites par les instituts et partenaires."},
+ {id:"worldbank_data",name:"World Bank Data",kind:"Indicateurs",url:"https://data.worldbank.org/",domains:["nutrition","health","population","agriculture"],access:"Gratuit",description:"Indicateurs comparables par pays, séries temporelles et données de développement."},
+ {id:"hdx",name:"Humanitarian Data Exchange (HDX)",kind:"Jeux de données humanitaires",url:"https://data.humdata.org/",domains:["nutrition","health","food_security","population"],access:"Gratuit",description:"Données humanitaires, géographiques, démographiques et multisectorielles."},
+ {id:"wfp",name:"PAM – HungerMap LIVE",kind:"Surveillance de la faim",url:"https://hungermap.wfp.org/",domains:["nutrition","food_security"],access:"Gratuit",description:"Suivi de la faim et de l'insécurité alimentaire à partir de sources du PAM."},
+ {id:"fewsnet",name:"FEWS NET",kind:"Analyses de sécurité alimentaire",url:"https://fews.net/",domains:["nutrition","food_security","agriculture"],access:"Gratuit",description:"Analyses, alertes précoces, perspectives et rapports sur l'insécurité alimentaire."},
+ {id:"jmp",name:"OMS / UNICEF – Joint Monitoring Programme",kind:"Indicateurs WASH",url:"https://washdata.org/",domains:["health","wash"],access:"Gratuit",description:"Données sur l'eau potable, l'assainissement et l'hygiène."},
+ {id:"worldpop",name:"WorldPop",kind:"Données géospatiales",url:"https://www.worldpop.org/",domains:["population","health"],access:"Licence",description:"Données spatialisées de population et produits géographiques pour la recherche."}
+];
 
-function setStatus(message, type="") {
-  statusBox.className = "status " + type;
-  statusBox.textContent = message;
+const DOMAIN_NAMES = {
+ nutrition:"Nutrition humaine",health:"Santé publique",
+ agriculture:"Agriculture",food_security:"Sécurité alimentaire",
+ population:"Population",wash:"Eau, hygiène et assainissement",
+ environment:"Environnement"
+};
+
+const form=document.getElementById("searchForm");
+const query=document.getElementById("query");
+const country=document.getElementById("country");
+const region=document.getElementById("region");
+const domain=document.getElementById("domain");
+const scope=document.getElementById("scope");
+const sourceFilter=document.getElementById("sourceFilter");
+const button=document.getElementById("searchButton");
+const statusBox=document.getElementById("searchStatus");
+const resultsList=document.getElementById("resultsList");
+const resultCount=document.getElementById("resultCount");
+const resultSummary=document.getElementById("resultSummary");
+
+function status(message,type=""){
+ statusBox.className="status "+type;
+ statusBox.textContent=message;
 }
 
-function safeText(value) {
-  return String(value || "");
+function make(tag,cls,text){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
 }
 
-function makeResult(item) {
-  const article = document.createElement("article");
-  article.className = "result";
+function renderResults(items){
+ resultsList.replaceChildren();
+ resultCount.textContent=items.length+" résultat"+(items.length>1?"s":"");
+ document.getElementById("statResults").textContent=items.length;
+ if(!items.length){
+  resultsList.append(make("div","empty","Aucune ressource ne correspond à ces critères. Essayez un autre mot-clé, un autre pays ou une couverture géographique plus large."));
+  return;
+ }
+ items.forEach(item=>{
+  const card=make("article","result-card");
+  card.append(make("h3","",item.title||"Ressource sans titre"));
+  const info=item.geography_info||{};
+  const meta=make("div","result-meta",
+   [item.source,item.date,info.label,item.geography].filter(Boolean).join(" · "));
+  card.append(meta);
+  const tags=make("div","tag-list");
+  tags.append(make("span","pill",item.source||"Source"));
+  if(info.scope==="multinational")tags.append(make("span","pill gold","Multinational"));
+  if(info.scope==="national")tags.append(make("span","pill","Pays identifié"));
+  if(info.scope==="regional")tags.append(make("span","pill gold","Régional"));
+  card.append(tags);
+  const description=make("p","",
+   (item.description||"Aucune description fournie par la source.")
+    .replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,900));
+  card.append(description);
+  const link=make("a","", "Consulter la ressource originale");
+  if(/^https?:\/\//i.test(item.url||"")){
+   link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";
+  }else{link.textContent="Lien original indisponible";}
+  card.append(link);
+  resultsList.append(card);
+ });
+}
 
-  const title = document.createElement("h3");
-  title.textContent = safeText(item.title) || "Ressource sans titre";
-
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  meta.textContent =
-    (item.source || "Source non précisée") +
-    (item.date ? " · " + item.date : "") +
-    (item.geography ? " · " + item.geography : "");
-
-  const description = document.createElement("p");
-  const plainDescription = safeText(item.description)
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-  description.textContent = plainDescription
-    ? plainDescription.slice(0, 650) + (plainDescription.length > 650 ? "…" : "")
-    : "Aucune description disponible dans les métadonnées.";
-
-  const link = document.createElement("a");
-  link.href = safeText(item.url);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "Consulter la ressource originale";
-
-  if (!/^https?:\/\//i.test(link.href)) {
-    link.removeAttribute("href");
-    link.textContent = "Lien original indisponible";
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const q=query.value.trim();
+ if(q.length<2){status("Saisissez au moins deux caractères.","error");return;}
+ button.disabled=true;button.textContent="Recherche en cours…";
+ status("Interrogation des sources connectées. Le catalogue institutionnel reste disponible indépendamment.","");
+ resultsList.replaceChildren(make("div","empty","Recherche en cours…"));
+ resultCount.textContent="…";
+ try{
+  const params=new URLSearchParams({q});
+  if(country.value)params.set("country",country.value);
+  if(region.value)params.set("region",region.value);
+  params.set("domain",domain.value);
+  params.set("scope",scope.value);
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),25000);
+  let response;
+  try{
+   response=await fetch(API+"/search?"+params.toString(),{
+    headers:{"Accept":"application/json"},signal:controller.signal
+   });
+  }finally{clearTimeout(timer);}
+  const data=await response.json();
+  if(!response.ok||data.status!=="ok"){
+   throw new Error(data.message||"Erreur API HTTP "+response.status);
   }
-
-  article.append(title, meta, description, link);
-  return article;
-}
-
-function renderResults(items) {
-  resultsBox.replaceChildren();
-  countBox.textContent = items.length + (items.length > 1 ? " résultats" : " résultat");
-
-  if (!items.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "Aucun résultat ne correspond aux critères. Essayez un autre mot-clé ou élargissez les filtres.";
-    resultsBox.append(empty);
-    return;
+  let items=Array.isArray(data.results)?data.results:[];
+  if(sourceFilter.value!=="all")items=items.filter(x=>x.source===sourceFilter.value);
+  renderResults(items);
+  resultSummary.textContent="Recherche : "+q+" · "+(data.sources_consulted||[]).join(", ");
+  const failures=data.source_errors||[];
+  if(failures.length){
+   status("Recherche terminée avec disponibilité partielle. Sources actives : "+
+    (data.sources_consulted||[]).join(", ")+". Sources indisponibles : "+
+    failures.map(x=>x.source+" ("+x.error+")").join("; ")+
+    ". Les résultats affichés proviennent uniquement des sources qui ont répondu.","warning");
+  }else{
+   status("Recherche terminée. Sources interrogées : "+
+    (data.sources_consulted||[]).join(", ")+".","success");
   }
-
-  items.forEach(item => resultsBox.append(makeResult(item)));
-}
-
-async function search(event) {
-  event.preventDefault();
-
-  const q = queryInput.value.trim();
-  if (q.length < 2) {
-    setStatus("Veuillez saisir au moins deux caractères.", "error");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Recherche en cours…";
-  setStatus("Interrogation des sources HDX et Zenodo…");
-  resultsBox.replaceChildren();
-  countBox.textContent = "Recherche…";
-
-  const params = new URLSearchParams({
-    q,
-    country: countryInput.value,
-    domain: domainInput.value
-  });
-
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
-
-    let response;
-    try {
-      response = await fetch(API + "/search?" + params.toString(), {
-        method: "GET",
-        headers: { "Accept": "application/json" },
-        signal: controller.signal
-      });
-    } finally {
-      clearTimeout(timeout);
-    }
-
-    const data = await response.json();
-
-    if (!response.ok || data.status !== "ok") {
-      throw new Error(data.message || "Erreur du serveur : HTTP " + response.status);
-    }
-
-    const items = Array.isArray(data.results) ? data.results : [];
-    renderResults(items);
-
-    const sources = (data.sources_consulted || []).join(", ");
-    let message = items.length
-      ? items.length + " résultat(s) affiché(s). Sources consultées : " + sources + "."
-      : "Aucun résultat après application des filtres. Essayez une recherche plus large.";
-
-    if (data.source_errors && data.source_errors.length) {
-      message += " Certaines sources n'ont pas répondu.";
-    }
-
-    setStatus(message, "success");
-
-  } catch (error) {
-    countBox.textContent = "0 résultat";
-    resultsBox.innerHTML = '<div class="empty">La recherche n’a pas abouti. Vérifiez votre connexion ou réessayez.</div>';
-
-    const message = error.name === "AbortError"
-      ? "La recherche a dépassé le délai autorisé."
-      : error.message;
-
-    setStatus("Erreur : " + message, "error");
-  } finally {
-    button.disabled = false;
-    button.textContent = "Lancer la recherche";
-  }
-}
-
-form.addEventListener("submit", search);
-
-resetButton.addEventListener("click", () => {
-  form.reset();
-  resultsBox.innerHTML = '<div class="empty">Les résultats apparaîtront ici.</div>';
-  countBox.textContent = "0 résultat";
-  setStatus("Saisissez un sujet pour commencer votre recherche.");
+ }catch(error){
+  resultCount.textContent="0 résultat";
+  resultSummary.textContent="La recherche n'a pas abouti.";
+  resultsList.replaceChildren(make("div","empty","Impossible de récupérer les résultats. Le catalogue des 12 institutions reste accessible ci-dessous."));
+  status(error.name==="AbortError"?"Délai de recherche dépassé.":"Erreur : "+error.message,"error");
+ }finally{
+  button.disabled=false;button.textContent="Lancer la recherche";
+ }
 });
+
+document.getElementById("resetSearch").addEventListener("click",()=>{
+ form.reset();
+ resultsList.replaceChildren(make("div","empty","Les résultats s'afficheront ici."));
+ resultCount.textContent="0 résultat";
+ resultSummary.textContent="Aucune recherche effectuée.";
+ document.getElementById("statResults").textContent="0";
+ status("Saisissez un sujet pour interroger les sources connectées.");
+});
+
+function renderCatalogue(){
+ const q=(document.getElementById("catalogueSearch").value||"").toLowerCase().trim();
+ const d=document.getElementById("catalogueDomain").value;
+ const a=document.getElementById("catalogueAccess").value;
+ const grid=document.getElementById("sourceGrid");
+ grid.replaceChildren();
+ const filtered=SOURCES.filter(s=>{
+  const hay=(s.name+" "+s.kind+" "+s.description+" "+s.domains.join(" ")).toLowerCase();
+  const matchQ=!q||hay.includes(q);
+  const matchD=d==="all"||s.domains.includes(d);
+  const matchA=a==="all"||
+   (a==="Gratuit"&&s.access==="Gratuit")||
+   (a==="Inscription"&&s.access==="Inscription")||
+   (a==="Licence"&&s.access==="Licence");
+  return matchQ&&matchD&&matchA;
+ });
+ document.getElementById("catalogueCount").textContent=
+  filtered.length+" institution"+(filtered.length>1?"s":"")+" affichée"+(filtered.length>1?"s":"")+" sur "+SOURCES.length;
+ document.getElementById("catalogueEmpty").hidden=filtered.length!==0;
+ filtered.forEach(s=>{
+  const card=make("article","source-card");
+  card.append(make("h3","",s.name));
+  card.append(make("div","small",s.kind));
+  card.append(make("p","",s.description));
+  const tags=make("div","tag-list");
+  s.domains.forEach(d=>tags.append(make("span","pill",DOMAIN_NAMES[d]||d)));
+  card.append(tags);
+  card.append(make("p","small","Accès : "+s.access));
+  const bottom=make("div","source-bottom");
+  if(s.id==="hdx")bottom.append(make("span","pill gold","Connecteur de recherche actif"));
+  else bottom.append(make("span","pill","Portail référencé"));
+  const link=make("a",""," Ouvrir le portail officiel ↗");
+  link.href=s.url;link.target="_blank";link.rel="noopener noreferrer";
+  bottom.append(make("div","", ""));
+  bottom.append(link);
+  card.append(bottom);
+  grid.append(card);
+ });
+}
+
+["catalogueSearch","catalogueDomain","catalogueAccess"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",renderCatalogue);
+ document.getElementById(id).addEventListener("change",renderCatalogue);
+});
+
+document.getElementById("proposalForm").addEventListener("submit",event=>{
+ event.preventDefault();
+ const name=document.getElementById("proposalName").value.trim();
+ const countryName=document.getElementById("proposalCountry").value.trim();
+ const url=document.getElementById("proposalUrl").value.trim();
+ const subject=encodeURIComponent("Proposition de ressource – ARSNH Data Hub");
+ const body=encodeURIComponent(
+  "Bonjour,\n\nJe souhaite proposer cette ressource pour le catalogue ARSNH Data Hub.\n\n"+
+  "Nom : "+name+"\nPays : "+countryName+"\nLien : "+url+
+  "\n\nMerci de vérifier la source, les métadonnées et les conditions d'accès avant intégration.\n"
+ );
+ document.getElementById("proposalStatus").textContent=
+  "Votre messagerie va s'ouvrir pour préparer la proposition. Vérifiez et envoyez le message vous-même.";
+ window.location.href="mailto:?subject="+subject+"&body="+body;
+});
+
+document.getElementById("statSources").textContent=SOURCES.length;
+renderCatalogue();
+
+fetch(API+"/health").then(r=>r.json()).then(data=>{
+ if(data.status==="ok"){
+  document.getElementById("statSources").textContent=SOURCES.length;
+ }
+}).catch(()=>{});
 </script>
 </body>
 </html>
