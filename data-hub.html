@@ -1184,7 +1184,7 @@ async function runSearch(event) {
     }
   }
 }
-
+<script>
 function resetSearch() {
   if (controller) controller.abort();
   if (timeoutId) clearTimeout(timeoutId);
@@ -1203,6 +1203,6 @@ form.addEventListener("submit",runSearch);
 form.addEventListener("reset",() => setTimeout(resetSearch,0));
 
 })();
-
+<script>
 </body>
 </html>
