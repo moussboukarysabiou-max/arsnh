@@ -69,6 +69,14 @@
 <p class="small">Une catégorie non représentée signifie qu’aucune fiche correspondante n’a été trouvée dans le périmètre choisi. Cela ne prouve pas qu’aucune enquête ou base de données n’existe.</p>
 <div id="gapStatus" role="status" aria-live="polite"></div><div id="gapResults"></div>
 </section>
+<section class="panel" id="countryProfile" aria-labelledby="profile-title">
+<h2 id="profile-title">ARSNH Country Profile — Profil national des données</h2>
+<p>Génère une fiche synthétique des ressources du catalogue ARSNH associées à un pays : producteurs, enquêtes, portails et dépôts scientifiques. Les ressources régionales et internationales sont affichées séparément pour éviter de leur attribuer une couverture nationale non vérifiée.</p>
+<div class="controls"><div><label for="profileCountry">Sélectionner un pays</label><select id="profileCountry"><option value="">Choisir un pays</option></select></div><div><label for="profileDomain">Filtrer par domaine</label><select id="profileDomain"><option value="all">Tous les domaines</option><option value="nutrition">Nutrition</option><option value="health">Santé publique</option><option value="food">Sécurité alimentaire</option><option value="agriculture">Agriculture</option><option value="statistics">Statistiques</option><option value="research">Recherche scientifique</option></select></div><div><label for="profileScope">Ressources complémentaires</label><select id="profileScope"><option value="show">Afficher à part</option><option value="hide">Masquer</option></select></div></div>
+<div class="actions"><button class="primary" id="profileRun" type="button">Générer le profil national</button><button class="secondary" id="profileReset" type="button">Effacer</button></div>
+<p class="small">Le profil décrit uniquement les fiches présentes dans le catalogue local. Il ne constitue ni un inventaire exhaustif des données nationales ni une validation de leur disponibilité, qualité ou accessibilité.</p>
+<div id="profileStatus" role="status" aria-live="polite"></div><div id="profileResults"></div>
+</section>
 <h2>Sources externes à consulter directement</h2>
 <p>Ces plateformes donnent accès à des statistiques, indicateurs, rapports, enquêtes ou jeux de données. Les conditions d’accès varient selon les ressources.</p>
 <div class="grid">
@@ -256,6 +264,8 @@
   }
   function initFilters(raw){
     countryList=Array.isArray(raw.countries)?raw.countries:[];
+    const profileCountry=document.getElementById("profileCountry");
+    countryList.forEach(c=>{const profileOption=document.createElement("option");profileOption.value=c.code;profileOption.textContent=clean(c.name);profileCountry.appendChild(profileOption);});
     countryList.forEach(c=>{const option=document.createElement("option");option.value=c.code;option.textContent=clean(c.name);countryInput.appendChild(option);const mmOption=option.cloneNode(true);mmCountry.appendChild(mmOption);const gapOption=option.cloneNode(true);gapCountry.appendChild(gapOption);});
     document.getElementById("countryCount").textContent=countryList.length;
     catalogue=flatten(raw);
@@ -361,6 +371,41 @@
   }
   document.getElementById("gapRun").addEventListener("click",runGapFinder);
   document.getElementById("gapReset").addEventListener("click",()=>{gapCountry.value="";gapDomain.value="all";gapScope.value="national";gapStatus.textContent="";gapResults.replaceChildren();});
+
+  const profileCountry=document.getElementById("profileCountry");
+  const profileDomain=document.getElementById("profileDomain");
+  const profileScope=document.getElementById("profileScope");
+  const profileStatus=document.getElementById("profileStatus");
+  const profileResults=document.getElementById("profileResults");
+  function runCountryProfile(){
+    if(!catalogue.length){profileStatus.textContent="Le catalogue n’est pas encore chargé.";return;}
+    const code=String(profileCountry.value||"").toUpperCase();
+    if(!code){profileStatus.textContent="Sélectionne un pays pour générer son profil.";profileResults.replaceChildren();return;}
+    const country=countryList.find(c=>String(c.code).toUpperCase()===code);
+    if(!country){profileStatus.textContent="Pays non reconnu dans le catalogue.";return;}
+    const domain=profileDomain.value||"all";
+    const national=catalogue.filter(x=>countryMatches(x,code)&&domainMatches(x,domain));
+    const complementary=catalogue.filter(x=>["regional","global"].includes(geoClass(x))&&domainMatches(x,domain));
+    const box=document.createElement("div");
+    const stats=document.createElement("div");stats.className="stats";
+    [[national.length,"Fiches nationales explicites"],[national.filter(x=>x._kind==="survey").length,"Programmes d’enquêtes"],[national.filter(x=>x._kind==="portal").length,"Portails de données"],[national.filter(x=>x._kind==="statistics").length,"Instituts statistiques"]].forEach(([n,label])=>{const card=document.createElement("div");card.className="stat";add(card,"strong",String(n));add(card,"span",label);stats.appendChild(card);});
+    box.appendChild(stats);
+    add(box,"h3","Ressources nationales répertoriées");
+    if(national.length){
+      const kinds=[["institution","Institutions et producteurs"],["statistics","Instituts nationaux de statistique"],["portal","Portails de données"],["survey","Programmes d’enquêtes"],["repository","Dépôts scientifiques"]];
+      kinds.forEach(([kind,label])=>{const items=national.filter(x=>x._kind===kind);if(!items.length)return;add(box,"h3",label);items.forEach(item=>{const card=document.createElement("article");card.className="match-card";add(card,"strong",item.name||item.title||"Ressource sans nom");add(card,"p",item.description||"Description non renseignée.");add(card,"p","Domaine : "+(item.domain||"non précisé")+" · Type : "+(item.type||kind),"small");const url=safeUrl(item.url||item.website||item.link||item.portal_url||"");if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Consulter la source officielle ↗";card.appendChild(a);}box.appendChild(card);});});
+    }else add(box,"p","Aucune fiche nationale explicite ne correspond aux critères sélectionnés dans le catalogue actuel.","empty");
+    if(profileScope.value==="show"){
+      add(box,"h3","Ressources régionales et internationales à vérifier");
+      add(box,"p","Ces ressources peuvent être utiles pour compléter la recherche, mais leur couverture du pays n’est pas confirmée par leur seule présence dans le catalogue.","small");
+      if(complementary.length){complementary.forEach(item=>{const card=document.createElement("article");card.className="match-card";add(card,"strong",item.name||item.title||"Ressource sans nom");add(card,"p",item.description||"Description non renseignée.");add(card,"p","Couverture indiquée : "+(countryText(item)||"non précisée"),"small");const url=safeUrl(item.url||item.website||item.link||item.portal_url||"");if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Vérifier la couverture auprès du producteur ↗";card.appendChild(a);}box.appendChild(card);});}else add(box,"p","Aucune ressource régionale ou internationale correspondante dans le catalogue.","empty");
+    }
+    add(box,"p","Périmètre : catalogue ARSNH local, "+catalogue.length+" fiches recensées et "+countryList.length+" pays indexés. Les effectifs décrivent le répertoire, pas la totalité des ressources disponibles dans le pays.","small");
+    profileResults.replaceChildren(box);
+    profileStatus.textContent="Profil généré pour "+country.name+" ("+code+") : "+national.length+" fiche(s) nationale(s) explicite(s) dans le périmètre choisi.";
+  }
+  document.getElementById("profileRun").addEventListener("click",runCountryProfile);
+  document.getElementById("profileReset").addEventListener("click",()=>{profileCountry.value="";profileDomain.value="all";profileScope.value="show";profileStatus.textContent="";profileResults.replaceChildren();});
 
   async function loadCatalogue(){
     try{
