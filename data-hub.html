@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a></nav></header>
+<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a><a href="#fairChecker">Qualité & FAIR</a></nav></header>
 <main>
 <p class="eyebrow">Plateforme africaine de repérage des données</p>
 <h1>ARSNH Data Hub</h1>
@@ -93,6 +93,29 @@
 <p class="small">Les sources proposées proviennent du catalogue local chargé dans cette page. Les correspondances sont indicatives ; disponibilité, variables, période, qualité, licence et accès doivent être confirmés sur les sites producteurs.</p>
 <div id="rpStatus" role="status" aria-live="polite"></div><div id="rpOutput"></div>
 </section>
+
+<section class="panel" id="fairChecker" aria-labelledby="fair-title">
+<h2 id="fair-title">ARSNH FAIR & Data Documentation Checker</h2>
+<p>Évalue la documentation disponible autour d’un jeu de données avant de l’utiliser ou de le recommander. Le contrôle couvre la repérabilité, l’accessibilité, l’interopérabilité et la réutilisation, ainsi que les informations méthodologiques, éthiques et de gouvernance.</p>
+<div class="notice"><strong>Transparence méthodologique</strong><p>Le score mesure uniquement la présence des éléments documentaires déclarés ci-dessous. Il ne vérifie pas automatiquement les liens, les fichiers, les licences, la conformité juridique, la qualité statistique ni la véracité des réponses. Ce n’est ni une certification FAIR, ni un audit technique, ni une validation scientifique.</p></div>
+<h3>1. Identification de la ressource</h3>
+<div class="builder-grid">
+<div><label for="fairTitle">Titre du jeu de données *</label><input id="fairTitle" type="text" placeholder="Titre officiel ou descriptif"></div>
+<div><label for="fairProducer">Producteur / organisme *</label><input id="fairProducer" type="text" placeholder="Institution responsable"></div>
+<div><label for="fairYear">Année de publication / mise à jour</label><input id="fairYear" type="text" placeholder="AAAA ou période"></div>
+<div><label for="fairUrl">URL de la ressource ou page officielle</label><input id="fairUrl" type="url" placeholder="https://..."></div>
+<div><label for="fairCountry">Pays / couverture géographique</label><input id="fairCountry" type="text" placeholder="Pays, région ou multi-pays"></div>
+<div><label for="fairPeriod">Période des données</label><input id="fairPeriod" type="text" placeholder="Ex. 2020–2024"></div>
+<div><label for="fairPopulation">Population / unité d’observation</label><input id="fairPopulation" type="text" placeholder="Ex. enfants 6–59 mois, ménages"></div>
+<div><label for="fairVersion">Version / identifiant / DOI</label><input id="fairVersion" type="text" placeholder="Version, DOI ou identifiant stable"></div>
+</div>
+<h3>2. Vérification des critères</h3>
+<p class="small">Pour chaque élément, indiquez ce que vous avez réellement vérifié dans la documentation. « Non vérifié » n’équivaut pas à « absent ».</p>
+<div id="fairCriteria"></div>
+<div class="actions"><button class="primary" id="fairEvaluate" type="button">Évaluer la documentation</button><button class="secondary" id="fairReset" type="button">Réinitialiser</button></div>
+<div id="fairStatus" role="status" aria-live="polite"></div><div id="fairOutput" aria-live="polite"></div>
+</section>
+
 <h2>Sources externes à consulter directement</h2>
 <p>Ces plateformes donnent accès à des statistiques, indicateurs, rapports, enquêtes ou jeux de données. Les conditions d’accès varient selon les ressources.</p>
 <div class="grid">
@@ -487,6 +510,43 @@
   [countryInput,domainInput,typeInput,regionInput,sortInput].forEach(control=>control.addEventListener("change",runSearch));
   loadCatalogue();
 })();
+
+// ARSNH FAIR & Data Documentation Checker — score déclaratif, sans certification
+(function(){
+ const groups=[
+  {name:'F — Findable (repérable)',desc:'La ressource peut-elle être identifiée sans ambiguïté ?',items:[['Identifiant stable','Un DOI, identifiant pérenne ou URL officielle stable est indiqué.'],['Métadonnées descriptives','Un titre, producteur, date et description permettent d’identifier la ressource.'],['Mots-clés et couverture','Les thèmes, pays, population et période sont décrits.'],['Indexation / catalogue','La ressource est référencée dans un catalogue ou dépôt identifiable.']]},
+  {name:'A — Accessible (accessible)',desc:'Les modalités d’accès sont-elles documentées ?',items:[['Point d’accès vérifiable','Une page officielle ou un point de contact est indiqué.'],['Conditions d’accès','Les étapes, autorisations, frais éventuels ou restrictions sont décrits.'],['Format et disponibilité','Le format, le type de fichier ou le mode de consultation est précisé.'],['Accès aux métadonnées','La documentation reste consultable même si les données sont restreintes.']]},
+  {name:'I — Interoperable (interopérable)',desc:'La structure et les conventions facilitent-elles les échanges ?',items:[['Formats documentés','Les formats de données sont précisés (CSV, XLSX, DTA, etc.).'],['Dictionnaire de données','Les variables, libellés, unités et modalités sont documentés.'],['Standards / nomenclatures','Les classifications, codes ou standards utilisés sont identifiés.'],['Structure exploitable','Les identifiants, relations entre fichiers et formats de dates sont expliqués.']]},
+  {name:'R — Reusable (réutilisable)',desc:'Les conditions de réutilisation et la provenance sont-elles claires ?',items:[['Licence / droits d’usage','Une licence ou des conditions explicites de réutilisation sont indiquées.'],['Méthodologie','Le plan d’échantillonnage, la collecte et les limites sont documentés.'],['Provenance et version','Le producteur, l’historique, la version et les mises à jour sont traçables.'],['Éthique et confidentialité','Les règles de consentement, anonymisation et protection sont documentées.']]},
+  {name:'Complétude scientifique et opérationnelle',desc:'Informations minimales pour juger de l’adéquation du jeu de données à une recherche.',items:[['Population et unité d’analyse','La population cible et l’unité d’observation sont précisées.'],['Période et couverture','Les dates de collecte et la couverture géographique sont précisées.'],['Variables et indicateurs','Les principaux indicateurs ou domaines couverts sont listés.'],['Qualité et limites','Les contrôles qualité, données manquantes et limites sont décrits.']]}
+ ];
+ const host=document.getElementById('fairCriteria'); if(!host)return;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ let idx=0;
+ groups.forEach((g,gi)=>{let html=`<div class="match-card"><h3>${esc(g.name)}</h3><p class="small">${esc(g.desc)}</p>`;g.items.forEach(([name,desc])=>{const id='fairC'+idx++;html+=`<div style="border-top:1px solid var(--line);padding:10px 0"><label for="${id}">${esc(name)}</label><p class="small">${esc(desc)}</p><select id="${id}" data-fair="${esc(name)}"><option value="unknown">Non vérifié</option><option value="yes">Oui — documenté et vérifié</option><option value="no">Non — absent ou insuffisant</option><option value="na">Non applicable (justifier dans les notes)</option></select></div>`});html+='</div>';host.insertAdjacentHTML('beforeend',html)});
+ const fieldIds=['fairTitle','fairProducer','fairYear','fairUrl','fairCountry','fairPeriod','fairPopulation','fairVersion'];
+ const labels=['Titre','Producteur','Année','URL','Pays / couverture','Période','Population / unité','Version / DOI'];
+ let latest=null;
+ function evaluate(){
+  const title=document.getElementById('fairTitle').value.trim(),producer=document.getElementById('fairProducer').value.trim();
+  if(!title||!producer){document.getElementById('fairStatus').textContent='Veuillez renseigner au minimum le titre et le producteur.';document.getElementById('fairStatus').className='error';return}
+  const answers=[...host.querySelectorAll('[data-fair]')].map(el=>({criterion:el.dataset.fair,status:el.value}));
+  const applicable=answers.filter(a=>a.status!=='na'),yes=applicable.filter(a=>a.status==='yes').length,unknown=applicable.filter(a=>a.status==='unknown').length,no=applicable.filter(a=>a.status==='no').length;
+  const score=applicable.length?Math.round(yes/applicable.length*100):0;
+  const byGroup=groups.map((g,i)=>{const a=answers.slice(i*4,i*4+4),ap=a.filter(x=>x.status!=='na');return {name:g.name,yes:a.filter(x=>x.status==='yes').length,applicable:ap.length,score:ap.length?Math.round(a.filter(x=>x.status==='yes').length/ap.length*100):null}});
+  const metadata=Object.fromEntries(fieldIds.map((id,i)=>[labels[i],document.getElementById(id).value.trim()]));
+  const gaps=answers.filter(a=>a.status!=='yes'&&a.status!=='na');
+  latest={generatedAt:new Date().toISOString(),metadata,score,counts:{yes,unknown,no,notApplicable:answers.length-applicable.length,total:answers.length},groups:byGroup,answers,pointsToVerify:gaps.map(a=>a.criterion),interpretation:'Indice déclaratif de complétude documentaire uniquement. Aucun contrôle automatique des ressources, aucune certification FAIR et aucune validation de la qualité intrinsèque.'};
+  const status=document.getElementById('fairStatus');status.className='';status.textContent=`Évaluation calculée : ${yes} critères documentés sur ${applicable.length} critères applicables. ${unknown} non vérifiés, ${no} déclarés absents ou insuffisants.`;
+  const out=document.getElementById('fairOutput');out.innerHTML=`<div class="builder-output"><h3>Résultat documentaire : ${score} %</h3><p><strong>${yes}/${applicable.length}</strong> critères applicables déclarés documentés. Non vérifiés : ${unknown} · Absents/insuffisants : ${no} · Non applicables : ${answers.length-applicable.length}.</p><div class="stats">${byGroup.map(g=>`<div class="stat"><strong>${g.score===null?'—':g.score+' %'}</strong>${esc(g.name)}</div>`).join('')}</div><h3>Éléments à vérifier ou compléter</h3>${gaps.length?'<ul>'+gaps.map(a=>`<li>${esc(a.criterion)} — ${a.status==='unknown'?'non vérifié':'déclaré absent ou insuffisant'}</li>`).join('')+'</ul>':'<p>Aucun critère applicable n’a été signalé comme manquant ou non vérifié. Les déclarations restent à contrôler indépendamment.</p>'}<p class="small"><strong>Limite :</strong> ce pourcentage est un indicateur de complétude des réponses, pas un score FAIR officiel, une certification, une note de qualité statistique ou une garantie de réutilisation.</p><div class="builder-actions"><button class="primary" id="fairDownload" type="button">Télécharger le rapport JSON</button><button class="secondary" id="fairText" type="button">Télécharger le rapport texte</button></div></div>`;
+  document.getElementById('fairDownload').addEventListener('click',()=>download('arsnh-fair-documentation-report.json',JSON.stringify(latest,null,2),'application/json;charset=utf-8'));
+  document.getElementById('fairText').addEventListener('click',()=>{const t=['ARSNH — RAPPORT DE COMPLÉTUDE DOCUMENTAIRE','',...Object.entries(latest.metadata).map(([k,v])=>`${k} : ${v||'Non renseigné'}`),'',`Indice documentaire : ${score}%`,`Critères documentés : ${yes}/${applicable.length}`,`Non vérifiés : ${unknown}`,`Absents/insuffisants : ${no}`,`Non applicables : ${answers.length-applicable.length}`,'','DÉTAIL PAR DIMENSION',...byGroup.map(g=>`${g.name} : ${g.score===null?'Non calculé':g.score+'%'} (${g.yes}/${g.applicable})`),'','POINTS À VÉRIFIER',...(gaps.length?gaps.map(a=>`- ${a.criterion} : ${a.status}`):['Aucun déclaré manquant ou non vérifié.']),'','RÉSERVE MÉTHODOLOGIQUE',latest.interpretation].join('\n');download('arsnh-fair-documentation-report.txt',t,'text/plain;charset=utf-8')});
+ }
+ function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+ document.getElementById('fairEvaluate').addEventListener('click',evaluate);
+ document.getElementById('fairReset').addEventListener('click',()=>{fieldIds.forEach(id=>document.getElementById(id).value='');host.querySelectorAll('select').forEach(x=>x.value='unknown');document.getElementById('fairStatus').textContent='';document.getElementById('fairOutput').innerHTML='';latest=null});
+})();
+
 </script>
 </body>
 </html>
