@@ -71,7 +71,7 @@
 <script>
 (() => {
   "use strict";
-  const CATALOGUE_URL = "./arsnh-data.json";
+  const CATALOGUE_URL = "./arsnh-data.json?v=20261217b";
   const form = document.getElementById("searchForm");
   const queryInput = document.getElementById("query");
   const countryInput = document.getElementById("country");
@@ -114,22 +114,23 @@
     groups.forEach(([key,kind])=>(Array.isArray(raw[key])?raw[key]:[]).forEach(item=>{if(item&&typeof item==="object")rows.push({...item,_kind:kind,_collection:key});}));
     return rows;
   }
-  function countryCode(item){return clean(item.country_code||item.iso3||item.iso3_code||"").toUpperCase();}
+  function countryCode(item){return clean(item.country_code||item.country_iso3||item.iso3||item.iso3_code||item.code_pays||"").toUpperCase();}
   function countryText(item){return clean(item.country_name||item.pays||item.country||"");}
   function geoClass(item){
     const code=countryCode(item), place=norm(countryText(item));
     if(code) return "national";
     if(place && countryList.some(c=>place===norm(c.name))) return "national";
-    if(place.includes("afrique de l ouest et du centre")||place.includes("afrique de l ouest")||place.includes("sahel")||place.includes("afrique centrale")) return "regional";
-    if(place.includes("multi pays")||place.includes("international")||place==="afrique"||place.includes("afrique international")) return "global";
+    if(place.includes("afrique de l ouest et du centre")||place.includes("afrique de l ouest")||place.includes("ouest africain")||place.includes("sahel")||place.includes("afrique centrale")) return "regional";
+    if(place.includes("multi pays")||place.includes("multipays")||place.includes("international")||place==="afrique"||place.includes("afrique international")||place.includes("pays couverts")) return "global";
     return "unverified";
   }
   function countryMatches(item,code){
     if(!code)return true;
     const explicit=countryCode(item);
-    if(explicit)return explicit===code;
+    if(explicit===code)return true;
     const name=countryList.find(c=>c.code===code)?.name||"";
-    return !!name && norm(countryText(item))===norm(name);
+    const place=norm(countryText(item));
+    return !!name && place===norm(name);
   }
   function regionMatches(item,region){
     if(region==="all")return true;
