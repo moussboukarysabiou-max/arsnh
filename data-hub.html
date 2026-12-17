@@ -61,7 +61,7 @@
 <article class="source"><h3>WHO/UNICEF JMP</h3><p>Indicateurs sur l’eau, l’assainissement et l’hygiène.</p><a href="https://washdata.org/" target="_blank" rel="noopener noreferrer">Accéder au JMP ↗</a></article>
 <article class="source"><h3>WorldPop</h3><p>Données géospatiales et estimations de population.</p><a href="https://www.worldpop.org/" target="_blank" rel="noopener noreferrer">Accéder à WorldPop ↗</a></article>
 </div>
-<details class="limits"><summary>Comment interpréter les résultats et leurs limites ?</summary><ul><li>Le catalogue répertorie des organismes, instituts, portails, programmes et dépôts ; toutes les fiches ne correspondent pas à un jeu de données téléchargeable.</li><li>Une fiche indiquée « multi-pays » ou « international » n’atteste pas que des données existent pour chaque pays sélectionné.</li><li>Une ressource nationale n’est considérée comme telle que si le catalogue indique explicitement le pays correspondant.</li><li>Les liens renvoient vers les sites des producteurs. Vérifier les périodes, définitions, méthodes, licences et conditions d’accès sur ces sites.</li><li>Le nombre de pays actuellement répertoriés est distinct de l’objectif de couverture à terme de 54 pays africains.</li></ul></details>
+<section class="panel limits" aria-labelledby="limits-title"><h2 id="limits-title">Comment interpréter les résultats et leurs limites ?</h2><ul><li>Le catalogue répertorie des organismes, instituts, portails, programmes et dépôts ; toutes les fiches ne correspondent pas à un jeu de données téléchargeable.</li><li>Une fiche indiquée « multi-pays » ou « international » n’atteste pas que des données existent pour chaque pays sélectionné.</li><li>Une ressource nationale n’est considérée comme telle que si le catalogue indique explicitement le pays correspondant.</li><li>Les liens renvoient vers les sites des producteurs. Vérifier les périodes, définitions, méthodes, licences et conditions d’accès sur ces sites.</li><li>Le nombre de pays actuellement répertoriés est distinct de l’objectif de couverture à terme de 54 pays africains.</li></ul></section>
 <h2>Notre méthode documentaire</h2>
 <p>Une ressource repérée n’est pas automatiquement une ressource validée. Son contenu, sa couverture et ses conditions d’utilisation doivent être vérifiés auprès du producteur.</p>
 <div class="grid"><div class="method"><strong>Identification</strong><br>Producteur, pays, période et source originale.</div><div class="method"><strong>Méthodologie</strong><br>Population, échantillonnage, variables et définitions.</div><div class="method"><strong>Accessibilité</strong><br>Format, téléchargement et modalités d’accès.</div><div class="method"><strong>Licence</strong><br>Droits de réutilisation et conditions de redistribution.</div><div class="method"><strong>Traçabilité</strong><br>URL d’origine et date de vérification.</div><div class="method"><strong>Qualité</strong><br>Limites, cohérence et pertinence scientifique.</div></div>
@@ -90,11 +90,19 @@
   // Décode les entités éventuellement présentes dans les anciennes métadonnées,
   // puis affiche toujours le résultat avec textContent (jamais comme HTML).
   function decodeEntities(value) {
-    const input = String(value == null ? "" : value);
-    if (!input.includes("&") || !/&#(?:x[0-9a-f]+|[0-9]+);|&(?:amp|lt|gt|quot|apos|nbsp);/i.test(input)) return input;
-    const decoder = document.createElement("textarea");
-    decoder.innerHTML = input;
-    return decoder.value;
+    let input = String(value == null ? "" : value);
+    // Décodage direct des entités numériques : fiable même lorsque les champs
+    // du JSON ont déjà été encodés une première fois.
+    input = input.replace(/&#x([0-9a-f]{1,6});/gi, (_, hex) => {
+      const point = parseInt(hex, 16);
+      return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : "";
+    });
+    input = input.replace(/&#([0-9]{1,7});/g, (_, dec) => {
+      const point = parseInt(dec, 10);
+      return point > 0 && point <= 0x10ffff ? String.fromCodePoint(point) : "";
+    });
+    const named = {"&amp;":"&", "&lt;":"<", "&gt;":">", "&quot;":"\"", "&apos;":"'", "&nbsp;":" "};
+    return input.replace(/&(?:amp|lt|gt|quot|apos|nbsp);/gi, entity => named[entity.toLowerCase()] || entity);
   }
   const clean = value => decodeEntities(value == null ? "" : value).replace(/\s+/g," ").trim();
   const norm = value => clean(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[’']/g," ").replace(/[^a-z0-9]+/g," ").trim();
@@ -175,7 +183,12 @@
     const group=document.createElement("div");group.className="result-group";
     const heading=add(group,"h2",title);heading.className="section-label";
     add(group,"p",description);
-    if(!items.length){add(group,"p","Aucune fiche dans cette catégorie pour les filtres sélectionnés.","empty");resultsBox.appendChild(group);return;}
+    if(!items.length){
+      const message=title.startsWith("Résultats nationaux")
+        ? "Aucune fiche nationale explicitement rattachée à ce pays n’est actuellement présente dans le catalogue ARSNH. Cela ne signifie pas qu’aucune donnée n’existe dans le pays : consulte les ressources complémentaires et les producteurs officiels."
+        : "Aucune fiche ne correspond à cette combinaison de filtres dans le catalogue actuellement publié.";
+      add(group,"p",message,"empty");resultsBox.appendChild(group);return;
+    }
     const frag=document.createDocumentFragment();items.forEach(item=>frag.appendChild(makeCard(item)));group.appendChild(frag);resultsBox.appendChild(group);
   }
   function runSearch(){
