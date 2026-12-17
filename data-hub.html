@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a><a href="#fairChecker">Qualité & FAIR</a></nav></header>
+<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a><a href="#fairChecker">Qualité & FAIR</a><a href="#citationManager">Citer les données</a></nav></header>
 <main>
 <p class="eyebrow">Plateforme africaine de repérage des données</p>
 <h1>ARSNH Data Hub</h1>
@@ -114,6 +114,34 @@
 <div id="fairCriteria"></div>
 <div class="actions"><button class="primary" id="fairEvaluate" type="button">Évaluer la documentation</button><button class="secondary" id="fairReset" type="button">Réinitialiser</button></div>
 <div id="fairStatus" role="status" aria-live="polite"></div><div id="fairOutput" aria-live="polite"></div>
+</section>
+
+
+<section class="panel" id="citationManager" aria-labelledby="citation-title">
+<h2 id="citation-title">ARSNH Data Citation Manager</h2>
+<p>Préparez une référence bibliographique de jeu de données et exportez-la dans plusieurs formats. Les champs non renseignés restent signalés : l’outil ne fabrique ni DOI, ni producteur, ni date, ni URL.</p>
+<div class="notice"><strong>Règle de fiabilité</strong><p>Vérifiez les métadonnées sur la page du producteur ou du dépôt avant de citer. Le format APA proposé est un modèle de référence pour un jeu de données ; adaptez-le aux consignes de votre revue, université ou organisme.</p></div>
+<div class="controls">
+<div><label for="citeTitle">Titre exact du jeu de données *</label><input id="citeTitle" maxlength="300" placeholder="Titre tel qu’affiché par le producteur" required></div>
+<div><label for="citeCreator">Producteur / auteur institutionnel *</label><input id="citeCreator" maxlength="200" placeholder="Ex. Institut national de la statistique" required></div>
+<div><label for="citeYear">Année de publication *</label><input id="citeYear" inputmode="numeric" maxlength="4" placeholder="2024" required></div>
+<div><label for="citeRepository">Dépôt / éditeur</label><input id="citeRepository" maxlength="200" placeholder="Nom du dépôt ou de l’organisme éditeur"></div>
+<div><label for="citeVersion">Version</label><input id="citeVersion" maxlength="100" placeholder="Ex. version 2.1"></div>
+<div><label for="citeType">Type de ressource</label><select id="citeType"><option value="Data set">Jeu de données</option><option value="Database">Base de données</option><option value="Survey data">Données d’enquête</option><option value="Statistical dataset">Ensemble de données statistiques</option><option value="Microdata">Microdonnées</option></select></div>
+<div><label for="citeDoi">DOI (si disponible)</label><input id="citeDoi" maxlength="200" placeholder="10.xxxx/xxxxx"></div>
+<div><label for="citeUrl">URL officielle</label><input id="citeUrl" type="url" maxlength="1000" placeholder="https://..."></div>
+<div><label for="citeAccess">Date de consultation (facultatif)</label><input id="citeAccess" type="date"></div>
+<div><label for="citeNotes">Notes / couverture (facultatif)</label><input id="citeNotes" maxlength="500" placeholder="Pays, période, population…"></div>
+</div>
+<div class="actions"><button class="primary" id="citeGenerate" type="button">Générer la référence</button><button class="secondary" id="citeReset" type="button">Effacer</button></div>
+<div id="citeStatus" role="status" aria-live="polite"></div>
+<div id="citeResult" class="result" hidden>
+<h3>Référence proposée — APA 7</h3><p id="citeApa" style="overflow-wrap:anywhere"></p>
+<h3>Autres formats</h3><p class="small">BibTeX et RIS sont générés à partir des mêmes métadonnées. Contrôlez les champs et le rendu final dans votre logiciel bibliographique.</p>
+<div class="actions"><button class="secondary" id="citeCopy" type="button">Copier APA</button><button class="secondary" id="citeBib" type="button">Télécharger BibTeX</button><button class="secondary" id="citeRis" type="button">Télécharger RIS</button><button class="secondary" id="citeJson" type="button">Télécharger JSON</button></div>
+<p id="citeExtra" class="small"></p>
+</div>
+<p class="small">* Champs obligatoires pour générer une référence. Une référence produite automatiquement n’est pas une validation bibliographique.</p>
 </section>
 
 <h2>Sources externes à consulter directement</h2>
@@ -545,6 +573,58 @@
  function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
  document.getElementById('fairEvaluate').addEventListener('click',evaluate);
  document.getElementById('fairReset').addEventListener('click',()=>{fieldIds.forEach(id=>document.getElementById(id).value='');host.querySelectorAll('select').forEach(x=>x.value='unknown');document.getElementById('fairStatus').textContent='';document.getElementById('fairOutput').innerHTML='';latest=null});
+})();
+
+
+// Gestionnaire de citations : module autonome, sans accès réseau ni stockage local.
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const ids = ["citeTitle","citeCreator","citeYear","citeRepository","citeVersion","citeType","citeDoi","citeUrl","citeAccess","citeNotes"];
+  let record = null;
+  const value = id => $(id).value.trim();
+  const cleanDoi = raw => raw.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "").trim();
+  const validHttp = raw => { if (!raw) return true; try { const u = new URL(raw); return u.protocol === "https:" || u.protocol === "http:"; } catch (_) { return false; } };
+  const escBib = s => String(s || "").replace(/\\/g,"\\textbackslash{}").replace(/[{}]/g,"\\$&").replace(/([%&#_$])/g,"\\$1");
+  const escXml = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\r?\n/g," ");
+  function download(name, data, mime) {
+    const blob = new Blob([data], {type:mime}); const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function generate() {
+    const title=value("citeTitle"), creator=value("citeCreator"), year=value("citeYear"), doi=cleanDoi(value("citeDoi")), url=value("citeUrl");
+    const status=$("citeStatus"); status.className="";
+    if (!title || !creator || !/^\d{4}$/.test(year) || Number(year)<1500 || Number(year)>new Date().getFullYear()+1) {
+      status.textContent="Renseignez le titre, le producteur et une année valide sur quatre chiffres."; status.className="error"; $("citeResult").hidden=true; record=null; return;
+    }
+    if (!validHttp(url) || (doi && !/^10\.\d{4,9}\/\S+$/i.test(doi))) {
+      status.textContent="URL invalide : utilisez une adresse HTTP(S). Vérifiez également le format du DOI."; status.className="error"; $("citeResult").hidden=true; record=null; return;
+    }
+    record={title,creator,year,repository:value("citeRepository"),version:value("citeVersion"),type:value("citeType"),doi,url,accessDate:value("citeAccess"),notes:value("citeNotes")};
+    const identifier=doi ? "https://doi.org/"+doi : url;
+    const apa=`${creator}. (${year}). ${title}${record.version?` ( ${record.version} )`:""} [${record.type.toLowerCase()}].${record.repository?` ${record.repository}.`:""}${identifier?` ${identifier}`:""}`;
+    $("citeApa").textContent=apa;
+    $("citeExtra").textContent=(record.accessDate?`Date de consultation renseignée : ${record.accessDate}. `:"Aucune date de consultation ajoutée. ")+(record.notes?`Notes de repérage : ${record.notes}`:"");
+    $("citeResult").hidden=false;
+    status.textContent="Référence générée à partir des informations saisies. Vérifiez chaque métadonnée auprès de la source originale avant utilisation.";
+  }
+  function bibtex() {
+    const key=(record.creator+record.year+record.title).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]/g,"").slice(0,45)||"dataset";
+    return `@dataset{${key},\n  author = {${escBib(record.creator)}},\n  title = {${escBib(record.title)}},\n  year = {${record.year}},\n  type = {${escBib(record.type)}}${record.repository?`,\n  publisher = {${escBib(record.repository)}}`:""}${record.version?`,\n  version = {${escBib(record.version)}}`:""}${record.doi?`,\n  doi = {${escBib(record.doi)}}`:""}${record.url?`,\n  url = {${record.url}}`:""}\n}\n`;
+  }
+  function ris() {
+    const lines=["TY  - DATA","TI  - "+record.title,"AU  - "+record.creator,"PY  - "+record.year];
+    if(record.repository) lines.push("PB  - "+record.repository); if(record.version) lines.push("ET  - "+record.version);
+    if(record.doi) lines.push("DO  - "+record.doi); if(record.url) lines.push("UR  - "+record.url);
+    if(record.notes) lines.push("N1  - "+record.notes); lines.push("ER  - "); return lines.join("\r\n")+"\r\n";
+  }
+  $("citeGenerate").addEventListener("click",generate);
+  $("citeReset").addEventListener("click",()=>{ids.forEach(id=>$(id).value="");$("citeResult").hidden=true;$("citeStatus").textContent="";record=null;});
+  $("citeCopy").addEventListener("click",async()=>{if(!record)return;try{await navigator.clipboard.writeText($("citeApa").textContent);$("citeStatus").textContent="Référence APA copiée.";}catch(_){$("citeStatus").textContent="Copie automatique indisponible dans ce navigateur. Sélectionnez la référence et copiez-la manuellement.";}});
+  $("citeBib").addEventListener("click",()=>{if(record)download("arsnh-dataset-reference.bib",bibtex(),"application/x-bibtex;charset=utf-8");});
+  $("citeRis").addEventListener("click",()=>{if(record)download("arsnh-dataset-reference.ris",ris(),"application/x-research-info-systems;charset=utf-8");});
+  $("citeJson").addEventListener("click",()=>{if(record)download("arsnh-dataset-metadata.json",JSON.stringify({metadata:record,apa7:$("citeApa").textContent,generatedAt:new Date().toISOString(),notice:"Métadonnées saisies par l’utilisateur, non vérifiées automatiquement."},null,2),"application/json;charset=utf-8");});
 })();
 
 </script>
