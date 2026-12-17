@@ -71,7 +71,7 @@
 <script>
 (() => {
   "use strict";
-  const CATALOGUE_URL = "./arsnh-data.json?v=20261217b";
+  const CATALOGUE_URL = "./arsnh-data.json?v=20261217c";
   const form = document.getElementById("searchForm");
   const queryInput = document.getElementById("query");
   const countryInput = document.getElementById("country");
@@ -114,30 +114,36 @@
     groups.forEach(([key,kind])=>(Array.isArray(raw[key])?raw[key]:[]).forEach(item=>{if(item&&typeof item==="object")rows.push({...item,_kind:kind,_collection:key});}));
     return rows;
   }
-  function countryCode(item){return clean(item.country_code||item.country_iso3||item.iso3||item.iso3_code||item.code_pays||"").toUpperCase();}
-  function countryText(item){return clean(item.country_name||item.pays||item.country||"");}
+  function countryCode(item){
+    return clean(item.country_code || item.country_iso3 || item.iso3 || item.iso3_code || item.code_pays || item.iso3Country || "").toUpperCase();
+  }
+  function countryText(item){
+    return clean(item.country_name || item.pays || item.country || item.geographic_scope || item.region || "");
+  }
   function geoClass(item){
     const code=countryCode(item), place=norm(countryText(item));
     if(code) return "national";
     if(place && countryList.some(c=>place===norm(c.name))) return "national";
-    if(place.includes("afrique de l ouest et du centre")||place.includes("afrique de l ouest")||place.includes("ouest africain")||place.includes("sahel")||place.includes("afrique centrale")) return "regional";
-    if(place.includes("multi pays")||place.includes("multipays")||place.includes("international")||place==="afrique"||place.includes("afrique international")||place.includes("pays couverts")) return "global";
+    if(/multi pays|multipays|international|monde|global/.test(place) || place==="afrique" || place.includes("pays couverts")) return "global";
+    if(/afrique de l ouest|ouest africain|sahel|afrique centrale|afrique de l est|afrique australe|afrique du nord|regional|regionale/.test(place)) return "regional";
     return "unverified";
   }
   function countryMatches(item,code){
-    if(!code)return true;
+    if(!code) return true;
     const explicit=countryCode(item);
-    if(explicit===code)return true;
-    const name=countryList.find(c=>c.code===code)?.name||"";
+    if(explicit) return explicit===code;
+    const selected=countryList.find(c=>String(c.code).toUpperCase()===String(code).toUpperCase());
+    if(!selected) return false;
     const place=norm(countryText(item));
-    return !!name && place===norm(name);
+    return place===norm(selected.name);
   }
   function regionMatches(item,region){
-    if(region==="all")return true;
+    if(!region || region==="all") return true;
     const code=countryCode(item), place=norm(countryText(item));
-    if(region==="west")return code?WEST_AFRICA.includes(code):(place.includes("afrique de l ouest")||place.includes("sahel"));
-    if(region==="central")return code?CENTRAL_AFRICA.includes(code):place.includes("afrique centrale");
-    return geoClass(item)==="global";
+    if(region==="west") return (code && WEST_AFRICA.includes(code)) || (!code && (/afrique de l ouest|sahel|ouest africain/.test(place)));
+    if(region==="central") return (code && CENTRAL_AFRICA.includes(code)) || (!code && place.includes("afrique centrale"));
+    if(region==="international") return geoClass(item)==="global";
+    return true;
   }
   function domainMatches(item,selected){
     if(selected==="all")return true;
@@ -193,18 +199,36 @@
     const frag=document.createDocumentFragment();items.forEach(item=>frag.appendChild(makeCard(item)));group.appendChild(frag);resultsBox.appendChild(group);
   }
   function runSearch(){
-    const query=queryInput.value.trim(), code=countryInput.value, domain=domainInput.value, type=typeInput.value, region=regionInput.value;
-    const base=catalogue.map(item=>({item,score:queryScore(item,query)})).filter(x=>x.score>0).filter(x=>domainMatches(x.item,domain)).filter(x=>typeMatches(x.item,type)).filter(x=>regionMatches(x.item,region));
-    const national=base.filter(x=>countryMatches(x.item,code));
-    const complementary=code?base.filter(x=>!countryMatches(x.item,code)&&geoClass(x.item)!=="national"):[];
-    const sort=(a,b)=>sortInput.value==="az"?clean(a.item.name||a.item.title).localeCompare(clean(b.item.name||b.item.title),"fr"):b.score-a.score||clean(a.item.name||a.item.title).localeCompare(clean(b.item.name||b.item.title),"fr");
-    national.sort(sort);complementary.sort(sort);
-    const selectedName=countryList.find(c=>c.code===code)?.name||"";
+    const query=queryInput.value.trim();
+    const code=String(countryInput.value || "").toUpperCase();
+    const domain=domainInput.value || "all";
+    const type=typeInput.value || "all";
+    const region=regionInput.value || "all";
+    // Appliquer d'abord les filtres thématiques et le mot-clé.
+    const base=catalogue
+      .map(item=>({item,score:queryScore(item,query)}))
+      .filter(x=>x.score>0)
+      .filter(x=>domainMatches(x.item,domain))
+      .filter(x=>typeMatches(x.item,type));
+    // Le filtre géographique est appliqué ensuite, sans éliminer par erreur
+    // les ressources multipays de la rubrique complémentaire.
+    const geographicallyRelevant=base.filter(x=>regionMatches(x.item,region));
+    const national=geographicallyRelevant.filter(x=>countryMatches(x.item,code));
+    const complementary=code
+      ? geographicallyRelevant.filter(x=>!countryMatches(x.item,code) && ["regional","global"].includes(geoClass(x.item)))
+      : [];
+    const sort=(a,b)=>sortInput.value==="az"
+      ? clean(a.item.name||a.item.title).localeCompare(clean(b.item.name||b.item.title),"fr")
+      : b.score-a.score || clean(a.item.name||a.item.title).localeCompare(clean(b.item.name||b.item.title),"fr");
+    national.sort(sort);
+    complementary.sort(sort);
+    const selected=countryList.find(c=>String(c.code).toUpperCase()===code);
+    const selectedName=selected ? selected.name : "";
     statusBox.className="";
-    statusBox.textContent="Recherche terminée : "+national.length+" fiche(s) avec rattachement national explicite"+(selectedName?" pour "+selectedName:"")+". "+(code?complementary.length+" ressource(s) régionales, multipays ou internationales proposées séparément.":"")+"\nCatalogue local : "+catalogue.length+" fiches ; "+countryList.length+" pays actuellement répertoriés. La recherche porte sur le catalogue local, pas sur une interrogation en temps réel des plateformes externes.";
+    statusBox.textContent="Recherche terminée : "+national.length+" fiche(s) nationales"+(selectedName?" pour "+selectedName:"")+". "+(code?complementary.length+" ressource(s) régionales, multipays ou internationales proposées séparément. ":"")+"\nCatalogue local : "+catalogue.length+" fiches ; "+countryList.length+" pays actuellement répertoriés. Recherche effectuée dans le catalogue local.";
     resultsBox.replaceChildren();
-    renderGroup(code?"Résultats nationaux — "+selectedName:"Résultats du répertoire",code?"Seules les fiches explicitement rattachées à ce pays sont présentées ici.":"Les résultats sont classés selon les filtres sélectionnés.",national.map(x=>x.item));
-    if(code)renderGroup("Ressources complémentaires — couverture à vérifier","Ces ressources ont une portée régionale, multipays ou internationale. Leur présence ici ne prouve pas qu’un jeu de données existe pour "+selectedName+" ; vérifie les pays, années et enquêtes directement auprès du producteur.",complementary.map(x=>x.item));
+    renderGroup(code?"Résultats nationaux — "+selectedName:"Résultats du répertoire",code?"Fiches explicitement rattachées au pays sélectionné.":"Résultats classés selon les filtres sélectionnés.",national.map(x=>x.item));
+    if(code) renderGroup("Ressources complémentaires — couverture à vérifier","Ressources régionales, multipays ou internationales. Leur présence ne confirme pas une disponibilité de données pour "+selectedName+" ; vérifie les pays, années et enquêtes auprès du producteur.",complementary.map(x=>x.item));
   }
   function initFilters(raw){
     countryList=Array.isArray(raw.countries)?raw.countries:[];
