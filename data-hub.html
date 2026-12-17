@@ -232,32 +232,38 @@ footer .small{color:#dce5df}
   const countryInput = document.getElementById("country");
   const domainInput = document.getElementById("domain");
   const statusBox = document.getElementById("status");
-  const resultsBox = document.getElementById("results");
-  const searchButton = document.getElementById("searchButton");
 
-  // Convertit les entités HTML en texte lisible sans injecter de HTML dans la page.
- function cleanText(value) {
+const resultsBox = document.getElementById("results");
+const searchButton = document.getElementById("searchButton");
+
+// Convertit les entités HTML en texte lisible.
+function cleanText(value) {
   if (value === null || value === undefined) return "";
+
   let text = String(value);
 
   for (let i = 0; i < 4; i++) {
     const parsed = new DOMParser().parseFromString(text, "text/html");
     const decoded = parsed.body.textContent || "";
+
     if (decoded === text) break;
     text = decoded;
   }
 
   return text.replace(/\s+/g, " ").trim();
 }
-  }
 
-  function uniqueFormats(value) {
-    const text = cleanText(value);
-    if (!text) return "Non précisé";
-    const parts = text.split(/[,;|]+/)
-      .map(x => x.trim().toUpperCase())
-      .filter(Boolean);
-    return [...new Set(parts)].join(", ") || "Non précisé";
+function uniqueFormats(value) {
+  const text = cleanText(value);
+  if (!text) return "Non précisé";
+
+  const parts = text.split(/[,;|]+/)
+    .map(x => x.trim().toUpperCase())
+    .filter(Boolean);
+
+  return [...new Set(parts)].join(", ") || "Non précisé";
+}
+
   }
 
   function addText(parent, tag, value, className) {
