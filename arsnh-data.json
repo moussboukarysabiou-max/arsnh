@@ -1,43 +1,414 @@
-
 {
   "catalogue_name": "ARSNH Data Hub - Répertoire africain des données",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "fr",
   "last_review": "2026-12-17",
   "maintainer": "ARSNH",
-  "description": "Catalogue de référence des institutions, portails et sources de données en nutrition humaine, santé publique, agriculture et sécurité alimentaire en Afrique.",
-  "notice": "La présence d'une source dans ce catalogue ne garantit ni la disponibilité permanente des données, ni l'existence d'une API. Les conditions d'accès doivent être vérifiées auprès de chaque organisme.",
+  "description": "Répertoire de démarrage de sources institutionnelles, statistiques, portails de données, programmes d'enquêtes et dépôts scientifiques utiles à la nutrition humaine, la santé publique, l'agriculture et la sécurité alimentaire en Afrique.",
+  "notice": "Les liens renvoient vers les sites des organismes ou plateformes. La présence d'une fiche ne garantit ni la disponibilité permanente des données, ni le libre accès aux microdonnées. Vérifier les conditions d'accès, la couverture géographique et la date de mise à jour auprès de la source.",
   "countries": [
-    {"code": "NER", "name": "Niger"},
-    {"code": "BFA", "name": "Burkina Faso"},
-    {"code": "MLI", "name": "Mali"},
-    {"code": "SEN", "name": "Sénégal"},
-    {"code": "BEN", "name": "Bénin"},
-    {"code": "CIV", "name": "Côte d'Ivoire"},
-    {"code": "TGO", "name": "Togo"},
-    {"code": "GHA", "name": "Ghana"},
-    {"code": "NGA", "name": "Nigeria"},
-    {"code": "CMR", "name": "Cameroun"},
-    {"code": "TCD", "name": "Tchad"},
-    {"code": "MRT", "name": "Mauritanie"},
-    {"code": "GIN", "name": "Guinée"},
-    {"code": "GMB", "name": "Gambie"},
-    {"code": "LBR", "name": "Liberia"},
-    {"code": "SLE", "name": "Sierra Leone"}
+    {
+      "code": "NER",
+      "name": "Niger"
+    },
+    {
+      "code": "BFA",
+      "name": "Burkina Faso"
+    },
+    {
+      "code": "MLI",
+      "name": "Mali"
+    },
+    {
+      "code": "SEN",
+      "name": "Sénégal"
+    },
+    {
+      "code": "BEN",
+      "name": "Bénin"
+    },
+    {
+      "code": "CIV",
+      "name": "Côte d'Ivoire"
+    },
+    {
+      "code": "TGO",
+      "name": "Togo"
+    },
+    {
+      "code": "GHA",
+      "name": "Ghana"
+    },
+    {
+      "code": "NGA",
+      "name": "Nigeria"
+    },
+    {
+      "code": "CMR",
+      "name": "Cameroun"
+    },
+    {
+      "code": "TCD",
+      "name": "Tchad"
+    },
+    {
+      "code": "MRT",
+      "name": "Mauritanie"
+    },
+    {
+      "code": "GIN",
+      "name": "Guinée"
+    },
+    {
+      "code": "GMB",
+      "name": "Gambie"
+    },
+    {
+      "code": "LBR",
+      "name": "Liberia"
+    },
+    {
+      "code": "SLE",
+      "name": "Sierra Leone"
+    }
   ],
   "regions": [
     {
       "id": "west-africa",
       "name": "Afrique de l'Ouest",
-      "countries": ["NER", "BFA", "MLI", "SEN", "BEN", "CIV", "TGO", "GHA", "NGA", "GIN", "GMB", "LBR", "SLE", "MRT"]
+      "countries": [
+        "NER",
+        "BFA",
+        "MLI",
+        "SEN",
+        "BEN",
+        "CIV",
+        "TGO",
+        "GHA",
+        "NGA",
+        "GIN",
+        "GMB",
+        "LBR",
+        "SLE",
+        "MRT"
+      ]
     },
     {
       "id": "central-africa",
       "name": "Afrique centrale",
-      "countries": ["CMR", "TCD"]
+      "countries": [
+        "CMR",
+        "TCD"
+      ]
     }
   ],
-  "institutions": [],
-  "national_statistical_institutes": [],
-  "data_portals": []
+  "institutions": [
+    {
+      "id": "cilss",
+      "name": "Comité permanent inter-États de lutte contre la sécheresse dans le Sahel (CILSS)",
+      "description": "Organisation régionale intervenant notamment sur la sécurité alimentaire, l'agriculture, l'environnement et la résilience au Sahel.",
+      "country": "Afrique de l'Ouest / Sahel",
+      "domain": "Sécurité alimentaire",
+      "type": "Organisation régionale",
+      "url": "https://www.cilss.int/"
+    },
+    {
+      "id": "agrhymet",
+      "name": "Centre régional AGRHYMET",
+      "description": "Centre régional spécialisé dans l'information agrométéorologique, l'hydrologie, la sécurité alimentaire et la formation.",
+      "country": "Afrique de l'Ouest / Sahel",
+      "domain": "Agriculture et sécurité alimentaire",
+      "type": "Centre régional",
+      "url": "https://agrhymet.cilss.int/"
+    },
+    {
+      "id": "wahooas",
+      "name": "Organisation Ouest Africaine de la Santé (OOAS / WAHO)",
+      "description": "Institution spécialisée de la CEDEAO pour la coopération régionale en santé publique.",
+      "country": "Afrique de l'Ouest",
+      "domain": "Santé publique",
+      "type": "Organisation régionale",
+      "url": "https://www.wahooas.org/"
+    },
+    {
+      "id": "coraf",
+      "name": "Conseil ouest et centre africain pour la recherche et le développement agricoles (CORAF)",
+      "description": "Organisation régionale de coordination de la recherche et du développement agricoles en Afrique de l'Ouest et du Centre.",
+      "country": "Afrique de l'Ouest et du Centre",
+      "domain": "Agriculture",
+      "type": "Organisation régionale",
+      "url": "https://www.coraf.org/"
+    },
+    {
+      "id": "africacdc",
+      "name": "Africa Centres for Disease Control and Prevention (Africa CDC)",
+      "description": "Institution de santé publique de l'Union africaine ; ressources et informations de surveillance sanitaire à l'échelle du continent.",
+      "country": "Afrique",
+      "domain": "Santé publique",
+      "type": "Institution continentale",
+      "url": "https://africacdc.org/"
+    },
+    {
+      "id": "fao",
+      "name": "Organisation des Nations Unies pour l'alimentation et l'agriculture (FAO)",
+      "description": "Organisation des Nations Unies produisant des statistiques, analyses et ressources sur l'alimentation, l'agriculture et la sécurité alimentaire.",
+      "country": "Afrique / international",
+      "domain": "Nutrition et agriculture",
+      "type": "Organisation internationale",
+      "url": "https://www.fao.org/"
+    },
+    {
+      "id": "who",
+      "name": "Organisation mondiale de la Santé (OMS)",
+      "description": "Organisation internationale de santé publique ; normes, indicateurs et statistiques sanitaires.",
+      "country": "Afrique / international",
+      "domain": "Santé publique",
+      "type": "Organisation internationale",
+      "url": "https://www.who.int/"
+    },
+    {
+      "id": "unicef",
+      "name": "Fonds des Nations Unies pour l'enfance (UNICEF)",
+      "description": "Organisation des Nations Unies intervenant notamment sur la nutrition, la santé, l'eau, l'assainissement et le bien-être des enfants.",
+      "country": "Afrique / international",
+      "domain": "Nutrition et santé",
+      "type": "Organisation internationale",
+      "url": "https://www.unicef.org/"
+    },
+    {
+      "id": "wfp",
+      "name": "Programme alimentaire mondial (PAM / WFP)",
+      "description": "Organisation humanitaire des Nations Unies intervenant dans l'assistance alimentaire et l'analyse de la sécurité alimentaire.",
+      "country": "Afrique / international",
+      "domain": "Sécurité alimentaire",
+      "type": "Organisation internationale",
+      "url": "https://www.wfp.org/"
+    },
+    {
+      "id": "ifpri",
+      "name": "International Food Policy Research Institute (IFPRI)",
+      "description": "Institut de recherche sur les politiques alimentaires, l'agriculture, la nutrition et le développement.",
+      "country": "Afrique / international",
+      "domain": "Nutrition et agriculture",
+      "type": "Institut de recherche",
+      "url": "https://www.ifpri.org/"
+    }
+  ],
+  "national_statistical_institutes": [
+    {
+      "id": "ins-niger",
+      "name": "Institut National de la Statistique du Niger (INS)",
+      "description": "Institut national chargé de la production, de l'analyse et de la diffusion des statistiques officielles du Niger.",
+      "country_code": "NER",
+      "country_name": "Niger",
+      "domain": "Statistique",
+      "type": "Institut national de statistique",
+      "url": "https://www.stat-niger.org/"
+    },
+    {
+      "id": "insd-burkina",
+      "name": "Institut national de la statistique et de la démographie (INSD)",
+      "description": "Organisme officiel de statistique du Burkina Faso ; recensements, enquêtes et indicateurs socioéconomiques et démographiques.",
+      "country_code": "BFA",
+      "country_name": "Burkina Faso",
+      "domain": "Statistique",
+      "type": "Institut national de statistique",
+      "url": "https://www.insd.bf/"
+    }
+  ],
+  "data_portals": [
+    {
+      "id": "hdx",
+      "name": "Humanitarian Data Exchange (HDX)",
+      "description": "Plateforme de partage de jeux de données humanitaires, notamment sanitaires, démographiques et géographiques.",
+      "country": "Multi-pays",
+      "domain": "Santé publique et données humanitaires",
+      "type": "Portail de données",
+      "url": "https://data.humdata.org/"
+    },
+    {
+      "id": "faostat",
+      "name": "FAOSTAT",
+      "description": "Base statistique de la FAO sur l'alimentation, l'agriculture, les productions, les disponibilités et les bilans alimentaires.",
+      "country": "Multi-pays",
+      "domain": "Agriculture et nutrition",
+      "type": "Portail de données",
+      "url": "https://www.fao.org/faostat/"
+    },
+    {
+      "id": "who-gho",
+      "name": "OMS – Global Health Observatory",
+      "description": "Portail d'indicateurs et de statistiques sanitaires mondiales, avec des données par pays.",
+      "country": "Multi-pays",
+      "domain": "Santé publique",
+      "type": "Portail de données",
+      "url": "https://www.who.int/data/gho"
+    },
+    {
+      "id": "unicef-data",
+      "name": "UNICEF Data",
+      "description": "Données et statistiques sur les enfants, la nutrition, la santé, l'eau, l'assainissement et l'éducation.",
+      "country": "Multi-pays",
+      "domain": "Nutrition et santé",
+      "type": "Portail de données",
+      "url": "https://data.unicef.org/"
+    },
+    {
+      "id": "dhs",
+      "name": "The DHS Program",
+      "description": "Enquêtes démographiques et de santé ; rapports, indicateurs et microdonnées selon les conditions d'autorisation.",
+      "country": "Multi-pays",
+      "domain": "Santé publique et démographie",
+      "type": "Portail de données",
+      "url": "https://dhsprogram.com/data/"
+    },
+    {
+      "id": "mics",
+      "name": "UNICEF Multiple Indicator Cluster Surveys (MICS)",
+      "description": "Programme d'enquêtes en grappes à indicateurs multiples sur les femmes et les enfants ; rapports et bases selon disponibilité.",
+      "country": "Multi-pays",
+      "domain": "Nutrition et santé",
+      "type": "Portail de données",
+      "url": "https://mics.unicef.org/"
+    },
+    {
+      "id": "worldbank-data",
+      "name": "World Bank Open Data",
+      "description": "Indicateurs de développement, population, santé, agriculture et économie par pays.",
+      "country": "Multi-pays",
+      "domain": "Population et développement",
+      "type": "Portail de données",
+      "url": "https://data.worldbank.org/"
+    },
+    {
+      "id": "worldbank-microdata",
+      "name": "World Bank Microdata Library",
+      "description": "Catalogue de recensements, enquêtes et microdonnées ; l'accès dépend des règles propres à chaque étude.",
+      "country": "Multi-pays",
+      "domain": "Statistique et démographie",
+      "type": "Portail de données",
+      "url": "https://microdata.worldbank.org/"
+    },
+    {
+      "id": "wfp-hungermap",
+      "name": "WFP HungerMap LIVE",
+      "description": "Suivi et visualisation de la sécurité alimentaire et des facteurs de vulnérabilité dans différents pays.",
+      "country": "Multi-pays",
+      "domain": "Sécurité alimentaire",
+      "type": "Portail de données",
+      "url": "https://hungermap.wfp.org/"
+    },
+    {
+      "id": "fewsnet",
+      "name": "FEWS NET",
+      "description": "Analyses et alertes précoces sur l'insécurité alimentaire, les marchés et les moyens d'existence.",
+      "country": "Pays couverts par FEWS NET",
+      "domain": "Sécurité alimentaire",
+      "type": "Portail de données",
+      "url": "https://fews.net/"
+    },
+    {
+      "id": "jmp",
+      "name": "WHO/UNICEF Joint Monitoring Programme (JMP)",
+      "description": "Estimations et données de suivi sur l'eau potable, l'assainissement et l'hygiène.",
+      "country": "Multi-pays",
+      "domain": "Eau, hygiène et assainissement",
+      "type": "Portail de données",
+      "url": "https://washdata.org/"
+    },
+    {
+      "id": "worldpop",
+      "name": "WorldPop",
+      "description": "Données géospatiales et estimations de population à haute résolution pour la recherche et la planification.",
+      "country": "Multi-pays",
+      "domain": "Population et démographie",
+      "type": "Portail de données",
+      "url": "https://www.worldpop.org/"
+    }
+  ],
+  "survey_programmes": [
+    {
+      "id": "dhs-surveys",
+      "name": "Enquêtes démographiques et de santé (EDS/DHS)",
+      "description": "Programme d'enquêtes nationales portant notamment sur la fécondité, la santé maternelle et infantile, la nutrition et la mortalité ; vérifier les pays et vagues disponibles.",
+      "country": "Multi-pays",
+      "domain": "Santé publique et nutrition",
+      "type": "Programme d'enquêtes",
+      "url": "https://dhsprogram.com/"
+    },
+    {
+      "id": "mics-surveys",
+      "name": "Enquêtes en grappes à indicateurs multiples (MICS)",
+      "description": "Programme d'enquêtes auprès des ménages soutenu par l'UNICEF, couvrant notamment les femmes et les enfants.",
+      "country": "Multi-pays",
+      "domain": "Nutrition et santé",
+      "type": "Programme d'enquêtes",
+      "url": "https://mics.unicef.org/"
+    },
+    {
+      "id": "lsms",
+      "name": "Living Standards Measurement Study (LSMS)",
+      "description": "Programme de la Banque mondiale consacré aux enquêtes auprès des ménages et à la mesure des niveaux de vie, avec des études agricoles et socioéconomiques.",
+      "country": "Multi-pays",
+      "domain": "Agriculture et population",
+      "type": "Programme d'enquêtes",
+      "url": "https://www.worldbank.org/en/programs/lsms"
+    },
+    {
+      "id": "smart-methodology",
+      "name": "Méthodologie SMART – Standardized Monitoring and Assessment of Relief and Transitions",
+      "description": "Méthodologie d'enquêtes nutritionnelles standardisées ; consulter les ressources méthodologiques et vérifier séparément la disponibilité des bases par pays.",
+      "country": "Multi-pays",
+      "domain": "Nutrition",
+      "type": "Programme / méthodologie d'enquête",
+      "url": "https://smartmethodology.org/"
+    }
+  ],
+  "scientific_repositories": [
+    {
+      "id": "pubmed",
+      "name": "PubMed",
+      "description": "Base bibliographique biomédicale permettant de rechercher des publications scientifiques en nutrition, santé publique et disciplines connexes.",
+      "country": "International",
+      "domain": "Recherche scientifique",
+      "type": "Dépôt bibliographique",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/"
+    },
+    {
+      "id": "europepmc",
+      "name": "Europe PMC",
+      "description": "Moteur de recherche et dépôt de littérature scientifique en sciences de la vie et biomédecine, avec accès à de nombreux textes intégraux.",
+      "country": "International",
+      "domain": "Recherche scientifique",
+      "type": "Dépôt bibliographique",
+      "url": "https://europepmc.org/"
+    },
+    {
+      "id": "ajol",
+      "name": "African Journals Online (AJOL)",
+      "description": "Plateforme de diffusion de revues scientifiques publiées en Afrique, couvrant plusieurs disciplines.",
+      "country": "Afrique",
+      "domain": "Recherche scientifique",
+      "type": "Dépôt de revues",
+      "url": "https://www.ajol.info/"
+    },
+    {
+      "id": "agris",
+      "name": "FAO AGRIS",
+      "description": "Système international d'information sur les sciences et technologies agricoles, incluant des références en alimentation et nutrition.",
+      "country": "International",
+      "domain": "Agriculture et recherche scientifique",
+      "type": "Dépôt bibliographique",
+      "url": "https://agris.fao.org/"
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "description": "Catalogue ouvert de travaux, auteurs, institutions et sources de recherche ; utile pour la cartographie bibliométrique.",
+      "country": "International",
+      "domain": "Recherche scientifique",
+      "type": "Dépôt bibliographique",
+      "url": "https://openalex.org/"
+    }
+  ]
 }
