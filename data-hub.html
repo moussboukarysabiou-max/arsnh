@@ -1,249 +1,325 @@
 
-const VERSION = "6.0";
-const ALLOWED_ORIGIN = "https://moussboukarysabiou-max.github.io";
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ARSNH Data Hub : moteur de recherche de données ouvertes en nutrition, santé publique et sécurité alimentaire.">
+<title>ARSNH Data Hub | Recherche de données</title>
+<style>
+:root {
+  --green:#173b32;
+  --green2:#245746;
+  --gold:#c49a42;
+  --bg:#f5f7f5;
+  --text:#24332d;
+  --muted:#68766f;
+  --border:#dce5df;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6
+}
+header{
+  background:var(--green);color:white;padding:28px 20px
+}
+.header-inner{max-width:1100px;margin:auto}
+.brand{font-size:14px;letter-spacing:2px;color:#e5c77e;font-weight:bold}
+h1{font-size:clamp(27px,4vw,40px);margin:10px 0}
+header p{max-width:750px;color:#e3ebe5;margin:0}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.panel{
+  background:white;border:1px solid var(--border);border-radius:13px;
+  padding:24px;margin-bottom:22px
+}
+h2{color:var(--green);font-size:21px;margin-top:0}
+.form-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px
+}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:6px}
+input,select{
+  width:100%;padding:13px;border:1px solid #cbd7cf;
+  border-radius:8px;background:white;font-size:15px;color:var(--text)
+}
+button{
+  background:var(--green);color:white;border:0;border-radius:8px;
+  padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer
+}
+button:hover{background:var(--green2)}
+button:disabled{opacity:.6;cursor:wait}
+.actions{margin-top:17px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.status{margin-top:14px;padding:12px;border-radius:8px;background:#f0f4f1}
+.status.error{background:#fff0ee;color:#963b2e}
+.status.success{background:#edf7ef;color:#27633c}
+.results-header{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  flex-wrap:wrap
+}
+.result{
+  border:1px solid var(--border);border-radius:10px;
+  padding:18px;margin:14px 0;background:white
+}
+.result h3{margin:0 0 8px;color:var(--green);font-size:18px}
+.result p{margin:8px 0;color:#4d5d54}
+.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.source{
+  display:inline-block;background:#edf2ed;color:var(--green);
+  border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold
+}
+.result a{color:#24664d;font-weight:bold;text-decoration:none}
+.result a:hover{text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:30px}
+footer{
+  text-align:center;padding:28px;color:var(--muted);font-size:13px
+}
+@media(max-width:750px){
+  .form-grid{grid-template-columns:1fr}
+  .panel{padding:17px}
+}
+</style>
+</head>
+<body>
 
-const COUNTRY_ALIASES = {
-  "Niger": ["niger"],
-  "Burkina Faso": ["burkina faso", "burkina"],
-  "Mali": ["mali"],
-  "Bénin": ["benin", "bénin"],
-  "Togo": ["togo"],
-  "Sénégal": ["senegal", "sénégal"],
-  "Côte d’Ivoire": ["cote d'ivoire", "côte d’ivoire", "ivory coast"],
-  "Nigeria": ["nigeria"],
-  "Tchad": ["chad", "tchad"],
-  "Cameroun": ["cameroon", "cameroun"],
-  "Guinée": ["guinea", "guinée"],
-  "Mauritanie": ["mauritania", "mauritanie"],
-  "Ghana": ["ghana"],
-  "Afrique": ["africa", "afrique"]
-};
+<header>
+  <div class="header-inner">
+    <div class="brand">ARSNH · ACADÉMIE ET RECHERCHES SCIENTIFIQUES EN NUTRITION HUMAINE</div>
+    <h1>Data Hub</h1>
+    <p>Explorer les jeux de données ouverts en nutrition humaine, santé publique, agriculture et sécurité alimentaire.</p>
+  </div>
+</header>
 
-const DOMAIN_TERMS = {
-  nutrition: ["nutrition", "malnutrition", "alimentaire", "alimentation", "diet", "dietary", "food security", "sécurité alimentaire", "feeding"],
-  health: ["santé", "health", "medical", "maladie", "disease", "mortality", "mortalité"],
-  agriculture: ["agriculture", "agricultural", "crop", "culture", "élevage", "livestock", "agronomy"],
-  food_security: ["food security", "sécurité alimentaire", "famine", "food insecurity", "insécurité alimentaire"]
-};
+<main>
+  <section class="panel">
+    <h2>Recherche documentaire et données</h2>
+    <form id="searchForm">
+      <div class="form-grid">
+        <div>
+          <label for="query">Mot-clé ou sujet de recherche</label>
+          <input id="query" type="search" placeholder="Ex. : diversité alimentaire, malnutrition..." required minlength="2">
+        </div>
+        <div>
+          <label for="country">Pays</label>
+          <select id="country">
+            <option value="">Tous les pays</option>
+            <option>Niger</option>
+            <option>Burkina Faso</option>
+            <option>Mali</option>
+            <option>Bénin</option>
+            <option>Togo</option>
+            <option>Sénégal</option>
+            <option>Côte d’Ivoire</option>
+            <option>Nigeria</option>
+            <option>Tchad</option>
+            <option>Cameroun</option>
+            <option>Guinée</option>
+            <option>Mauritanie</option>
+            <option>Ghana</option>
+          </select>
+        </div>
+        <div>
+          <label for="domain">Domaine</label>
+          <select id="domain">
+            <option value="all">Tous les domaines</option>
+            <option value="nutrition">Nutrition</option>
+            <option value="health">Santé publique</option>
+            <option value="agriculture">Agriculture</option>
+            <option value="food_security">Sécurité alimentaire</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="searchButton" type="submit">Lancer la recherche</button>
+        <button type="button" id="resetButton" style="background:#68766f">Réinitialiser</button>
+      </div>
+    </form>
+    <div id="status" class="status" role="status">Saisissez un sujet pour commencer votre recherche.</div>
+  </section>
 
-function cors(origin) {
-  const allowed = origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN;
-  return {
-    "Access-Control-Allow-Origin": allowed,
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Max-Age": "86400",
-    "Vary": "Origin"
-  };
+  <section class="panel">
+    <div class="results-header">
+      <h2>Résultats de recherche</h2>
+      <span id="count">0 résultat</span>
+    </div>
+    <div id="results">
+      <div class="empty">Les résultats apparaîtront ici.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Sources documentaires</h2>
+    <p><strong>HDX – Humanitarian Data Exchange :</strong> données humanitaires, démographiques et socioéconomiques.</p>
+    <p><strong>Zenodo :</strong> jeux de données et productions scientifiques en accès ouvert.</p>
+    <p><strong>ARSNH :</strong> plateforme de repérage documentaire. Les données restent hébergées par leurs sources originales.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Note méthodologique</h2>
+    <p>Les résultats dépendent de la disponibilité des API et des métadonnées publiées par les plateformes sources. La présence d'un pays dans le titre ou la description constitue un indice géographique, et non une validation indépendante de la couverture réelle du jeu de données.</p>
+    <p>Avant toute analyse, vérifier la période, la population, la couverture géographique, les variables et les conditions de réutilisation de chaque ressource.</p>
+  </section>
+</main>
+
+<footer>
+  ARSNH · La rigueur scientifique au service de la nutrition et de la santé des populations.
+</footer>
+
+<script>
+"use strict";
+
+const API = "https://arsnh-data-apidelicate-breeze-bb7c.moussboukarysabiou.workers.dev";
+
+const form = document.getElementById("searchForm");
+const queryInput = document.getElementById("query");
+const countryInput = document.getElementById("country");
+const domainInput = document.getElementById("domain");
+const button = document.getElementById("searchButton");
+const resetButton = document.getElementById("resetButton");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
+const countBox = document.getElementById("count");
+
+function setStatus(message, type="") {
+  statusBox.className = "status " + type;
+  statusBox.textContent = message;
 }
 
-function response(data, status, origin) {
-  return new Response(JSON.stringify(data, null, 2), {
-    status,
-    headers: {
-      ...cors(origin),
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
-    }
-  });
+function safeText(value) {
+  return String(value || "");
 }
 
-function normalize(value) {
-  return String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-}
+function makeResult(item) {
+  const article = document.createElement("article");
+  article.className = "result";
 
-function countryMatch(item, country) {
-  if (!country) return true;
-  const aliases = COUNTRY_ALIASES[country] || [normalize(country)];
-  const text = normalize([
-    item.title,
-    item.description,
-    item.geography,
-    ...(item.tags || [])
-  ].join(" "));
-  return aliases.some(alias => text.includes(normalize(alias)));
-}
+  const title = document.createElement("h3");
+  title.textContent = safeText(item.title) || "Ressource sans titre";
 
-function domainMatch(item, domain) {
-  if (!domain || domain === "all") return true;
-  const terms = DOMAIN_TERMS[domain];
-  if (!terms) return true;
-  const text = normalize([
-    item.title,
-    item.description,
-    ...(item.tags || [])
-  ].join(" "));
-  return terms.some(term => text.includes(normalize(term)));
-}
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+    (item.source || "Source non précisée") +
+    (item.date ? " · " + item.date : "") +
+    (item.geography ? " · " + item.geography : "");
 
-function normalizeHDX(record) {
-  const resources = record.resources || [];
-  const resource = resources.find(r => r.url) || {};
-  return {
-    id: "hdx-" + (record.id || crypto.randomUUID()),
-    title: record.title || "Jeu de données HDX",
-    description: record.notes || "",
-    source: "HDX",
-    url: record.url || (record.name
-      ? "https://data.humdata.org/dataset/" + record.name
-      : resource.url || "https://data.humdata.org/"),
-    date: record.metadata_modified || record.metadata_created || "",
-    geography: (record.groups || []).map(g => g.title || g.name).join(", "),
-    tags: (record.tags || []).map(t => t.display_name || t.name || "")
-  };
-}
+  const description = document.createElement("p");
+  const plainDescription = safeText(item.description)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  description.textContent = plainDescription
+    ? plainDescription.slice(0, 650) + (plainDescription.length > 650 ? "…" : "")
+    : "Aucune description disponible dans les métadonnées.";
 
-function normalizeZenodo(record) {
-  const metadata = record.metadata || {};
-  return {
-    id: "zenodo-" + (record.id || crypto.randomUUID()),
-    title: metadata.title || "Enregistrement Zenodo",
-    description: metadata.description || "",
-    source: "Zenodo",
-    url: record.links?.html || "https://zenodo.org/",
-    date: metadata.publication_date || record.created || "",
-    geography: (metadata.subjects || []).map(s => s.subject || "").join(", "),
-    tags: (metadata.keywords || []).concat(
-      (metadata.subjects || []).map(s => s.subject || "")
-    )
-  };
-}
+  const link = document.createElement("a");
+  link.href = safeText(item.url);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Consulter la ressource originale";
 
-async function fetchHDX(query) {
-  const url = new URL("https://data.humdata.org/api/3/action/package_search");
-  url.searchParams.set("q", query);
-  url.searchParams.set("rows", "30");
-
-  const res = await fetch(url, {
-    headers: { "Accept": "application/json" },
-    signal: AbortSignal.timeout(12000)
-  });
-
-  if (!res.ok) throw new Error("HDX HTTP " + res.status);
-  const json = await res.json();
-
-  if (!json.success) throw new Error("Réponse HDX invalide");
-  return (json.result?.results || []).map(normalizeHDX);
-}
-
-async function fetchZenodo(query) {
-  const url = new URL("https://zenodo.org/api/records");
-  url.searchParams.set("q", query);
-  url.searchParams.set("size", "30");
-  url.searchParams.set("sort", "mostrecent");
-
-  const res = await fetch(url, {
-    headers: { "Accept": "application/json" },
-    signal: AbortSignal.timeout(12000)
-  });
-
-  if (!res.ok) throw new Error("Zenodo HTTP " + res.status);
-  const json = await res.json();
-
-  return (json.hits?.hits || []).map(normalizeZenodo);
-}
-
-export default {
-  async fetch(request) {
-    const origin = request.headers.get("Origin") || "";
-
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors(origin) });
-    }
-
-    const url = new URL(request.url);
-
-    if (url.pathname === "/health") {
-      return response({
-        status: "ok",
-        version: VERSION,
-        service: "ARSNH Data Hub",
-        sources: ["HDX", "Zenodo"]
-      }, 200, origin);
-    }
-
-    if (url.pathname !== "/search") {
-      return response({
-        status: "error",
-        message: "Route inconnue. Utilisez /health ou /search."
-      }, 404, origin);
-    }
-
-    if (request.method !== "GET") {
-      return response({ status: "error", message: "Méthode non autorisée." }, 405, origin);
-    }
-
-    const q = (url.searchParams.get("q") || "").trim();
-    const country = (url.searchParams.get("country") || "").trim();
-    const domain = (url.searchParams.get("domain") || "all").trim();
-
-    if (q.length < 2) {
-      return response({
-        status: "error",
-        message: "Saisissez au moins deux caractères."
-      }, 400, origin);
-    }
-
-    const settled = await Promise.allSettled([
-      fetchHDX(q),
-      fetchZenodo(q)
-    ]);
-
-    let results = [];
-    const sourcesAvailable = [];
-    const sourceErrors = [];
-
-    if (settled[0].status === "fulfilled") {
-      results.push(...settled[0].value);
-      sourcesAvailable.push("HDX");
-    } else {
-      sourceErrors.push({ source: "HDX", error: String(settled[0].reason) });
-    }
-
-    if (settled[1].status === "fulfilled") {
-      results.push(...settled[1].value);
-      sourcesAvailable.push("Zenodo");
-    } else {
-      sourceErrors.push({ source: "Zenodo", error: String(settled[1].reason) });
-    }
-
-    if (sourcesAvailable.length === 0) {
-      return response({
-        status: "error",
-        version: VERSION,
-        message: "Aucune source n'a répondu. Réessayez ultérieurement.",
-        source_errors: sourceErrors,
-        results: []
-      }, 502, origin);
-    }
-
-    const beforeFilter = results.length;
-
-    results = results
-      .filter(item => countryMatch(item, country))
-      .filter(item => domainMatch(item, domain));
-
-    const unique = new Map();
-    for (const item of results) {
-      if (!unique.has(item.url)) unique.set(item.url, item);
-    }
-
-    results = Array.from(unique.values()).slice(0, 50);
-
-    return response({
-      status: "ok",
-      version: VERSION,
-      query: q,
-      country_filter: country || null,
-      domain_filter: domain,
-      sources_consulted: sourcesAvailable,
-      source_errors: sourceErrors,
-      total_before_filter: beforeFilter,
-      total: results.length,
-      results
-    }, 200, origin);
+  if (!/^https?:\/\//i.test(link.href)) {
+    link.removeAttribute("href");
+    link.textContent = "Lien original indisponible";
   }
-};
+
+  article.append(title, meta, description, link);
+  return article;
+}
+
+function renderResults(items) {
+  resultsBox.replaceChildren();
+  countBox.textContent = items.length + (items.length > 1 ? " résultats" : " résultat");
+
+  if (!items.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Aucun résultat ne correspond aux critères. Essayez un autre mot-clé ou élargissez les filtres.";
+    resultsBox.append(empty);
+    return;
+  }
+
+  items.forEach(item => resultsBox.append(makeResult(item)));
+}
+
+async function search(event) {
+  event.preventDefault();
+
+  const q = queryInput.value.trim();
+  if (q.length < 2) {
+    setStatus("Veuillez saisir au moins deux caractères.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Recherche en cours…";
+  setStatus("Interrogation des sources HDX et Zenodo…");
+  resultsBox.replaceChildren();
+  countBox.textContent = "Recherche…";
+
+  const params = new URLSearchParams({
+    q,
+    country: countryInput.value,
+    domain: domainInput.value
+  });
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+
+    let response;
+    try {
+      response = await fetch(API + "/search?" + params.toString(), {
+        method: "GET",
+        headers: { "Accept": "application/json" },
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    const data = await response.json();
+
+    if (!response.ok || data.status !== "ok") {
+      throw new Error(data.message || "Erreur du serveur : HTTP " + response.status);
+    }
+
+    const items = Array.isArray(data.results) ? data.results : [];
+    renderResults(items);
+
+    const sources = (data.sources_consulted || []).join(", ");
+    let message = items.length
+      ? items.length + " résultat(s) affiché(s). Sources consultées : " + sources + "."
+      : "Aucun résultat après application des filtres. Essayez une recherche plus large.";
+
+    if (data.source_errors && data.source_errors.length) {
+      message += " Certaines sources n'ont pas répondu.";
+    }
+
+    setStatus(message, "success");
+
+  } catch (error) {
+    countBox.textContent = "0 résultat";
+    resultsBox.innerHTML = '<div class="empty">La recherche n’a pas abouti. Vérifiez votre connexion ou réessayez.</div>';
+
+    const message = error.name === "AbortError"
+      ? "La recherche a dépassé le délai autorisé."
+      : error.message;
+
+    setStatus("Erreur : " + message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Lancer la recherche";
+  }
+}
+
+form.addEventListener("submit", search);
+
+resetButton.addEventListener("click", () => {
+  form.reset();
+  resultsBox.innerHTML = '<div class="empty">Les résultats apparaîtront ici.</div>';
+  countBox.textContent = "0 résultat";
+  setStatus("Saisissez un sujet pour commencer votre recherche.");
+});
+</script>
+</body>
+</html>
