@@ -12,10 +12,11 @@
 :root{--green:#173b32;--green2:#245747;--gold:#c49a42;--cream:#f6f7f3;--ink:#24332d;--muted:#66736c;--line:#dfe5df;--white:#fff;--red:#a52a24}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Arial,sans-serif}a{color:var(--green2);font-weight:600}header{background:var(--green);color:#fff;padding:18px max(5%,calc((100% - 1120px)/2))}.brand{font-weight:800;letter-spacing:.5px;font-size:20px}nav{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}nav a{color:#fff;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}main{max-width:1120px;margin:auto;padding:28px 20px 60px}.eyebrow{color:var(--green2);font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:12px}h1{font-size:clamp(32px,5vw,48px);line-height:1.15;color:var(--green);margin:8px 0 16px}h2{color:var(--green);font-size:27px;margin:38px 0 14px}h3{color:var(--green);font-size:19px;margin:0 0 8px}p{margin:8px 0 14px}.lead{font-size:18px;max-width:880px;color:#53645b}.panel,.result,.method{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.stat strong{display:block;color:var(--green);font-size:23px}.notice{border-left:4px solid var(--gold);background:#fff;padding:14px 18px;margin:18px 0}.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}label{display:block;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid #cbd5cd;border-radius:7px;background:#fff;font-size:15px;color:var(--ink)}button{border:0;border-radius:7px;padding:12px 20px;font-size:15px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff}.secondary{background:#e9eee9;color:var(--green)}button:hover{filter:brightness(.96)}#status{padding:14px;margin:18px 0;border-radius:8px;background:#eef2ed;color:var(--green);white-space:pre-line}#status.error{background:#fdf0ef;color:var(--red)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stats strong{line-height:1.3}.tag{display:inline-block;background:#edf2ed;color:var(--green);padding:3px 9px;border-radius:20px;font-size:12px;margin:3px 5px 3px 0}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:14px 0}.meta div{background:#f6f8f5;padding:9px 11px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}.description{color:#43534a}.result-link{display:inline-block;margin-top:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.source{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.source h3{font-size:17px}.source p{font-size:14px;color:var(--muted)}.method{margin:0}.small{font-size:13px;color:var(--muted)}.section-label{font-weight:700;color:var(--green);margin-top:20px}.empty{padding:18px;background:#fff;border:1px solid var(--line);border-radius:10px}.count{font-weight:700;color:var(--green)}.geo{border-left:3px solid #9a762c;padding:8px 12px;background:#fbf8ef;font-size:14px;margin:12px 0}.geo-confirmed{border-left-color:#28734d;background:#f0f7f1}.geo-global{border-left-color:#47718c;background:#f1f6f9}.geo-unverified{border-left-color:#777;background:#f5f6f4}.geo-regional{border-left-color:#9a762c;background:#fbf8ef}.result-group{margin:22px 0}.result-group>h2{font-size:22px;margin:20px 0 8px}.result-group>p{color:var(--muted)}.result h3{margin-bottom:8px}.match-score{display:inline-block;background:#edf2ed;color:var(--green);font-weight:700;border-radius:20px;padding:3px 9px;font-size:12px;margin:0 0 8px}.match-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}details.limits{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}details.limits summary{cursor:pointer;font-weight:700;color:var(--green)}details.limits ul{margin:10px 0 0;padding-left:20px}details.limits li{margin:6px 0}footer{background:var(--green);color:#fff;padding:28px max(5%,calc((100% - 1120px)/2))}footer a{color:#fff}footer .small{color:#dce5df}
 @media(max-width:760px){.controls{grid-template-columns:1fr}main{padding:22px 15px 45px}nav{gap:12px}}
+.builder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.builder-output{background:#f7f9f6;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}.builder-output h3{margin-top:16px}.builder-output ul{padding-left:22px}.builder-output li{margin:5px 0}.builder-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 </style>
 </head>
 <body>
-<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a></nav></header>
+<header><div class="brand">ARSNH | DATA HUB</div><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="data-hub.html" aria-current="page">Data Hub</a><a href="#researchBuilder">Atelier de recherche</a></nav></header>
 <main>
 <p class="eyebrow">Plateforme africaine de repérage des données</p>
 <h1>ARSNH Data Hub</h1>
@@ -76,6 +77,21 @@
 <div class="actions"><button class="primary" id="profileRun" type="button">Générer le profil national</button><button class="secondary" id="profileReset" type="button">Effacer</button></div>
 <p class="small">Le profil décrit uniquement les fiches présentes dans le catalogue local. Il ne constitue ni un inventaire exhaustif des données nationales ni une validation de leur disponibilité, qualité ou accessibilité.</p>
 <div id="profileStatus" role="status" aria-live="polite"></div><div id="profileResults"></div>
+</section>
+<section class="panel" id="researchBuilder" aria-labelledby="builder-title">
+<h2 id="builder-title">ARSNH Research Pathway — Atelier de préparation de recherche</h2>
+<p>Transforme une question de recherche en plan de repérage documentaire et de vérification des données. L’outil prépare une feuille de route exploitable ; il ne remplace ni le protocole scientifique, ni l’évaluation éthique, ni la validation des données.</p>
+<div class="builder-grid">
+<div><label for="rpQuestion">Question ou thème de recherche</label><input id="rpQuestion" type="text" placeholder="Ex. facteurs associés à la diversité alimentaire des enfants"></div>
+<div><label for="rpCountry">Pays ou zone</label><select id="rpCountry"><option value="">Tous pays / non précisé</option></select></div>
+<div><label for="rpPopulation">Population d’intérêt</label><select id="rpPopulation"><option value="">À préciser</option><option value="enfants">Nourrissons et enfants</option><option value="femmes">Femmes et mères</option><option value="menages">Ménages</option><option value="adolescents">Adolescents</option><option value="population">Population générale</option><option value="agriculture">Producteurs et systèmes alimentaires</option></select></div>
+<div><label for="rpDesign">Type d’étude envisagé</label><select id="rpDesign"><option value="transversal">Étude transversale</option><option value="cohorte">Étude longitudinale / cohorte</option><option value="essai">Essai / intervention</option><option value="qualitatif">Étude qualitative</option><option value="revue">Revue systématique / revue de portée</option><option value="secondaire">Analyse secondaire de données</option><option value="mixte">Méthodes mixtes</option></select></div>
+<div><label for="rpData">Données recherchées</label><select id="rpData"><option value="all">Toutes catégories</option><option value="survey">Enquêtes et microdonnées</option><option value="statistics">Statistiques et indicateurs</option><option value="portal">Portails et jeux téléchargeables</option><option value="repository">Publications et dépôts scientifiques</option></select></div>
+<div><label for="rpPeriod">Période souhaitée (facultatif)</label><input id="rpPeriod" type="text" placeholder="Ex. 2018–2026"></div>
+</div>
+<div class="builder-actions"><button class="primary" id="rpGenerate" type="button">Construire ma feuille de route</button><button class="secondary" id="rpClear" type="button">Effacer</button></div>
+<p class="small">Les sources proposées proviennent du catalogue local chargé dans cette page. Les correspondances sont indicatives ; disponibilité, variables, période, qualité, licence et accès doivent être confirmés sur les sites producteurs.</p>
+<div id="rpStatus" role="status" aria-live="polite"></div><div id="rpOutput"></div>
 </section>
 <h2>Sources externes à consulter directement</h2>
 <p>Ces plateformes donnent accès à des statistiques, indicateurs, rapports, enquêtes ou jeux de données. Les conditions d’accès varient selon les ressources.</p>
@@ -265,7 +281,8 @@
   function initFilters(raw){
     countryList=Array.isArray(raw.countries)?raw.countries:[];
     const profileCountry=document.getElementById("profileCountry");
-    countryList.forEach(c=>{const profileOption=document.createElement("option");profileOption.value=c.code;profileOption.textContent=clean(c.name);profileCountry.appendChild(profileOption);});
+    const rpCountry=document.getElementById("rpCountry");
+    countryList.forEach(c=>{const rpOption=document.createElement("option");rpOption.value=c.code;rpOption.textContent=clean(c.name);rpCountry.appendChild(rpOption);const profileOption=document.createElement("option");profileOption.value=c.code;profileOption.textContent=clean(c.name);profileCountry.appendChild(profileOption);});
     countryList.forEach(c=>{const option=document.createElement("option");option.value=c.code;option.textContent=clean(c.name);countryInput.appendChild(option);const mmOption=option.cloneNode(true);mmCountry.appendChild(mmOption);const gapOption=option.cloneNode(true);gapCountry.appendChild(gapOption);});
     document.getElementById("countryCount").textContent=countryList.length;
     catalogue=flatten(raw);
@@ -406,6 +423,54 @@
   }
   document.getElementById("profileRun").addEventListener("click",runCountryProfile);
   document.getElementById("profileReset").addEventListener("click",()=>{profileCountry.value="";profileDomain.value="all";profileScope.value="show";profileStatus.textContent="";profileResults.replaceChildren();});
+
+
+  // Atelier de préparation : feuille de route reproductible fondée sur le catalogue local.
+  const rpQuestion=document.getElementById("rpQuestion"), rpCountry=document.getElementById("rpCountry"),
+    rpPopulation=document.getElementById("rpPopulation"), rpDesign=document.getElementById("rpDesign"),
+    rpData=document.getElementById("rpData"), rpPeriod=document.getElementById("rpPeriod"),
+    rpStatus=document.getElementById("rpStatus"), rpOutput=document.getElementById("rpOutput");
+  function runResearchPathway(){
+    const question=clean(rpQuestion.value), code=rpCountry.value, population=rpPopulation.value,
+      design=rpDesign.value, wanted=rpData.value, period=clean(rpPeriod.value);
+    if(!question){rpStatus.textContent="Saisis une question ou un thème de recherche.";rpOutput.replaceChildren();return;}
+    if(!catalogue.length){rpStatus.textContent="Le catalogue n’est pas encore chargé.";return;}
+    const terms=norm(question).split(/\s+/).filter(t=>t.length>2&&!STOP_WORDS.has(t));
+    const popTerms={enfants:["enfant","child","infant","nutrition infantile","maternelle"],femmes:["femme","women","maternel","grossesse"],menages:["menage","household","consommation","familial"],adolescents:["adolescent","jeune"],population:["population","demographique","sante","statistique"],agriculture:["agriculture","agricole","rural","food","alimentaire"]}[population]||[];
+    const scored=catalogue.map(item=>{
+      const hay=searchableText(item)+" "+norm(countryText(item));
+      const hits=terms.filter(t=>hay.includes(t)); let score=terms.length?hits.length/terms.length:0;
+      if(code&&countryMatches(item,code))score+=0.35;
+      if(popTerms.some(t=>hay.includes(norm(t))))score+=0.15;
+      if(wanted!=="all"&&item._kind===wanted)score+=0.3;
+      if(["survey","statistics","portal"].includes(item._kind))score+=0.05;
+      return {item,score,hits};
+    }).filter(x=>x.score>0.05).sort((a,b)=>b.score-a.score).slice(0,10);
+    const country=countryList.find(c=>c.code===code);
+    const designAdvice={transversal:"Définir clairement la population source, la période de référence et les variables d’exposition et de résultat ; documenter le plan d’échantillonnage et les facteurs de confusion.",cohorte:"Préciser les temps de mesure, les pertes de suivi, l’ordre temporel exposition-résultat et les méthodes de prise en compte des données répétées.",essai:"Définir intervention, comparateur, critères d’éligibilité, critère principal, allocation, suivi et enregistrement éthique/réglementaire.",qualitatif:"Justifier la stratégie d’échantillonnage, la saturation, le guide d’entretien, la procédure de codage et la traçabilité de l’analyse.",revue:"Établir une question structurée, des critères d’éligibilité, une stratégie de recherche reproductible, le dédoublonnage et l’évaluation du risque de biais.",secondaire:"Vérifier dictionnaire des variables, population couverte, plan de sondage, pondérations, valeurs manquantes, autorisation et conditions de réutilisation.",mixte:"Justifier le séquençage ou la convergence des volets quantitatif et qualitatif et préciser à quel niveau les résultats seront intégrés."};
+    const variableMap={nutrition:["Indicateur nutritionnel principal et définition opérationnelle","Âge, sexe et caractéristiques sociodémographiques","Consommation alimentaire / diversité alimentaire, selon l’indicateur retenu","Statut nutritionnel et méthode anthropométrique, si pertinent"],health:["Résultat sanitaire et définition de cas","Antécédents, recours aux soins et facteurs de risque","Âge, sexe et facteurs de confusion"],food:["Disponibilité, accès et consommation alimentaire","Insécurité alimentaire et méthode de mesure","Saisonnalité, prix et moyens d’existence"],agriculture:["Production, rendements et systèmes de culture/élevage","Accès aux intrants, marchés et ressources","Saisonnalité et caractéristiques des exploitations"],general:["Critère de jugement principal et définition opérationnelle","Expositions principales et facteurs de confusion","Variables sociodémographiques et géographiques"]};
+    const qnorm=norm(question); let domain="general";
+    if(/nutrition|diversite alimentaire|malnutrition|alimentation/.test(qnorm)) domain="nutrition";
+    else if(/sante|maladie|mortalite|soin|epidemi/.test(qnorm)) domain="health";
+    else if(/agricultur|elevage|production/.test(qnorm)) domain="agriculture";
+    else if(/securite alimentaire|faim|menage|consommation/.test(qnorm)) domain="food";
+    const variables=variableMap[domain]||variableMap.general;
+    const out=document.createElement("div");out.className="builder-output";
+    add(out,"h3","1. Cadrage de la recherche");
+    const intro=document.createElement("p");intro.textContent="Question : "+question+". Zone : "+(country?country.name:"non précisée")+". Population : "+(rpPopulation.options[rpPopulation.selectedIndex].text)+". Type d’étude : "+rpDesign.options[rpDesign.selectedIndex].text+". Période visée : "+(period||"à définir")+".";out.appendChild(intro);
+    add(out,"h3","2. Sources du catalogue à examiner");
+    if(scored.length){scored.forEach(({item,score,hits})=>{const card=document.createElement("div");card.className="match-card";add(card,"strong",item.name||item.title||"Ressource sans nom");add(card,"p","Type : "+(item.type||item._kind)+" · Couverture indiquée : "+(countryText(item)||"non précisée"),"small");add(card,"p","Pertinence algorithmique indicative : "+Math.min(99,Math.round(score*100))+" % ; termes retrouvés : "+(hits.join(", ")||"aucun terme exact"),"small");const url=safeUrl(item.url||item.website||item.link||item.portal_url||"");if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Vérifier auprès de la source ↗";card.appendChild(a);}out.appendChild(card);});}
+    else add(out,"p","Aucune fiche suffisamment proche n’a été repérée. Élargis les mots-clés et consulte les plateformes externes listées dans le Data Hub.","empty");
+    add(out,"h3","3. Variables et indicateurs à documenter");const ul=document.createElement("ul");variables.forEach(v=>add(ul,"li",v));out.appendChild(ul);
+    add(out,"h3","4. Points méthodologiques à traiter");add(out,"p",designAdvice[design]);
+    add(out,"h3","5. Vérification obligatoire avant toute analyse");const checks=["Confirmer que la source couvre réellement le pays, la population et la période visés.","Obtenir le questionnaire, le dictionnaire des variables et les documents méthodologiques.","Vérifier le plan de sondage, les pondérations, les unités d’analyse et les limites de représentativité.","Contrôler les valeurs manquantes, les définitions, les changements de méthode et la qualité des mesures.","Vérifier la licence, les autorisations, la confidentialité et les conditions de partage.","Enregistrer l’URL officielle, la date de consultation, la version et la citation bibliographique de la source.","Soumettre le protocole aux procédures éthiques et institutionnelles applicables."];const checklist=document.createElement("ul");checks.forEach(v=>add(checklist,"li",v));out.appendChild(checklist);
+    add(out,"p","Statut : feuille de route préliminaire générée à partir des métadonnées du catalogue ARSNH. Les sources proposées ne sont pas une validation de disponibilité des données.","small");
+    const exportText=["ARSNH RESEARCH PATHWAY — FEUILLE DE ROUTE", "Question : "+question,"Pays : "+(country?country.name:"Non précisé"),"Population : "+rpPopulation.options[rpPopulation.selectedIndex].text,"Type d’étude : "+rpDesign.options[rpDesign.selectedIndex].text,"Données recherchées : "+rpData.options[rpData.selectedIndex].text,"Période : "+(period||"À définir"),"","SOURCES À VÉRIFIER",...scored.map(x=>"- "+(x.item.name||x.item.title)+" | "+(x.item.type||x.item._kind)+" | "+(safeUrl(x.item.url||x.item.website||x.item.link||x.item.portal_url||"")||"URL non renseignée")),"","VARIABLES À DOCUMENTER",...variables.map(x=>"- "+x),"","CONSEIL MÉTHODOLOGIQUE",designAdvice[design],"","CHECKLIST",...checks.map(x=>"[ ] "+x),"","Généré par ARSNH Data Hub. Vérifier toutes les informations auprès des producteurs."]; 
+    const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent="Télécharger la feuille de route (.txt)";btn.addEventListener("click",()=>{const blob=new Blob([exportText.join("\n")],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ARSNH-feuille-de-route-recherche.txt";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});out.appendChild(btn);
+    rpOutput.replaceChildren(out);rpStatus.textContent="Feuille de route créée. "+scored.length+" source(s) potentielle(s) à vérifier dans le catalogue.";
+  }
+  document.getElementById("rpGenerate").addEventListener("click",runResearchPathway);
+  document.getElementById("rpClear").addEventListener("click",()=>{rpQuestion.value="";rpCountry.value="";rpPopulation.value="";rpDesign.value="transversal";rpData.value="all";rpPeriod.value="";rpStatus.textContent="";rpOutput.replaceChildren();});
 
   async function loadCatalogue(){
     try{
