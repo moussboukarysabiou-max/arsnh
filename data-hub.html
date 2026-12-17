@@ -717,6 +717,473 @@ async function runSearch(event) {
     }
   }
 }
+(() => {
+"use strict";
+
+const API = "https://arsnh-data-apidelicate-breeze-bb7c.moussboukarysabiou.workers.dev";
+const TIMEOUT = 25000;
+
+const form = document.getElementById("searchForm");
+const queryInput = document.getElementById("query");
+const countryInput = document.getElementById("country");
+const domainInput = document.getElementById("domain");
+const statusBox = document.getElementById("status");
+const resultsBox = document.getElementById("results");
+const searchButton = document.getElementById("searchButton");
+
+let requestId = 0;
+let controller = null;
+let timeoutId = null;
+
+function clean(value) {
+  if (value === null || value === undefined) return "";
+  if (Array.isArray(value)) return value.map(clean).filter(Boolean).join(", ");
+  if (typeof value === "object") return "";
+  return String(value).replace(/\s+/g, " ").trim();
+}
+
+function first(...values) {
+  return values.find(v => v !== undefined && v !== null && clean(v) !== "");
+}
+
+function booleanValue(value) {
+  if (typeof value === "boolean") return value;
+  if (typeof value === "number") return value === 1 ? true : value === 0 ? false : null;
+  if (typeof value === "string") {
+    const v = value.trim().toLowerCase();
+    if (["true","1","yes","oui","confirmed","verified"].includes(v)) return true;
+    if (["false","0","no","non","unverified","unconfirmed"].includes(v)) return false;
+  }
+  return null;
+}
+
+function add(parent, tag, value, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined && value !== null) node.textContent = String(value);
+  parent.appendChild(node);
+  return node;
+}
+
+function safeUrl(value) {
+  try {
+    const url = new URL(clean(value));
+    return url.protocol === "https:" ? url.href : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+function dateLabel(item) {
+  const value = first(item.updated,item.last_modified,item.date_modified,item.date,item.modified);
+  if (!value) return "Non précisée";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return clean(value);
+  return new Intl.DateTimeFormat("fr-FR", {
+    day:"2-digit",month:"long",year:"numeric"
+  }).format(date);
+}
+
+function geography(item) {
+  const rawScope = first(item.geographic_scope,item.geo_scope,item.scope,item.coverage_type,item.coverage_scope);
+  const rawStatus = first(item.geographic_status,item.geo_status,item.geo_match_type);
+  const rawVerification = first(item.verification_level,item.geographic_verification);
+
+  const scope = clean(rawScope).toLowerCase().replace(/[^a-z]/g,"");
+  const status = clean(rawStatus).toLowerCase().replace(/[^a-z]/g,"");
+  const combined = scope + " " + status;
+
+  const flags = [
+    item.country_match,
+    item.country_verified,
+    item.geo_verified,
+    item.geographic_match_verified
+  ].map(booleanValue);
+
+  const explicitlyFalse = flags.includes(false);
+  const explicitlyTrue = flags.includes(true);
+
+  const evidence = clean(first(
+    item.geographic_evidence,
+    item.geo_evidence,
+    item.evidence,
+    item.coverage_note
+  ));
+
+  const countryMention = clean(first(
+    item.country,
+    item.countries,
+    item.location,
+    item.geographic_area,
+    item.territory,
+    item.matched_countries
+  ));
+
+  if (explicitlyFalse || /mismatch|nonmatched|nonconfirmed|excluded|invalid/.test(combined)) {
+    return {
+      level:"mismatch",
+      label:"Correspondance géographique non confirmée",
+      detail:evidence || "Le Worker ne confirme pas la correspondance entre cette ressource et le pays recherché."
+    };
+  }
+
+  if (/subnational|infranational|local|district|province|departement|county|municipal/.test(combined)) {
+    return {
+      level:"subnational",
+      label:"Couverture infranationale signalée",
+      detail:evidence || "Vérifier les régions, districts ou localités effectivement couverts."
+    };
+  }
+
+  if (/multicountry|multipays|regional|regionale|continental|westafrica|eastafrica|centralafrica|southernafrica/.test(combined)) {
+    return {
+      level:"regional",
+      label:"Couverture régionale ou multipays signalée",
+      detail:evidence || "Vérifier la liste des pays effectivement couverts."
+    };
+  }
+
+  if (/global|worldwide|world|mondial|international/.test(combined)) {
+    return {
+      level:"global",
+      label:"Couverture mondiale ou internationale signalée",
+      detail:evidence || "Vérifier si le pays recherché dispose effectivement de données."
+    };
+  }
+
+  if (/^(national|nationwide|countrywide|nationallevel|paysentier)$/.test(scope) ||
+      /^(national|nationwide|countrywide)$/.test(status)) {
+    return {
+      level:"national",
+      label:"Couverture nationale déclarée par les métadonnées",
+      detail:evidence || "Vérifier la représentativité et les limites territoriales."
+    };
+  }
+
+  if (explicitlyTrue || clean(rawVerification).toLowerCase() === "verified" ||
+      clean(rawVerification).toLowerCase() === "confirmed") {
+    return {
+      level:"unverified",
+      label:"Correspondance avec le pays signalée, portée à préciser",
+      detail:evidence || "Une correspondance avec un pays ne prouve pas une couverture de tout le territoire national."
+    };
+  }
+
+  return {
+    level:"unverified",
+    label:"Couverture géographique à vérifier",
+    detail:evidence || (countryMention
+      ? "Zone mentionnée : " + countryMention + ". Vérifier la couverture réelle."
+      : "Les métadonnées ne permettent pas de déterminer la couverture géographique réelle.")
+  };
+}
+
+function makeResult(item,country) {
+  const article = document.createElement("article");
+  article.className = "result";
+
+  add(article,"h3",first(item.title,item.name,"Ressource sans titre"));
+
+  const description = clean(first(item.description,item.notes,item.summary));
+  const shortDescription = description.length > 520
+    ? description.slice(0,520).trim() + "…"
+    : description;
+
+  const desc = add(article,"p",shortDescription || "Aucune description disponible.","description");
+
+  if (description.length > 520) {
+    const toggle = add(article,"button","Lire la description complète","secondary");
+    toggle.type = "button";
+    toggle.style.marginTop = "8px";
+    let expanded = false;
+    toggle.addEventListener("click",() => {
+      expanded = !expanded;
+      desc.textContent = expanded ? description : shortDescription;
+      toggle.textContent = expanded ? "Réduire la description" : "Lire la description complète";
+    });
+  }
+
+  const tags = document.createElement("div");
+  add(tags,"span",first(item.source,item.catalog,"Catalogue"),"tag");
+  const domain = first(item.domain,item.category,item.theme);
+  if (domain) add(tags,"span",domain,"tag");
+  article.appendChild(tags);
+
+  const geo = geography(item);
+  const geoBox = document.createElement("div");
+  geoBox.className = "geo geo-" + geo.level;
+  add(geoBox,"strong","Couverture géographique : " + geo.label);
+  add(geoBox,"p",geo.detail);
+
+  if (country) {
+    add(geoBox,"p","Pays demandé : " + country + ". La sélection du pays ne prouve pas une couverture nationale complète.");
+  }
+  article.appendChild(geoBox);
+
+  const metadata = document.createElement("div");
+  metadata.className = "meta";
+
+  const fields = [
+    ["Producteur",first(item.organization,item.producer,item.publisher,"Non précisé")],
+    ["Pays / zone",first(item.country,item.countries,item.location,item.geographic_area,item.territory,"Non précisé")],
+    ["Pays associés par le Worker",first(item.matched_countries,"Non précisés")],
+    ["Formats",first(item.formats,item.format,item.resources_formats,"Non précisés")],
+    ["Modification de la fiche",dateLabel(item)]
+  ];
+
+  fields.forEach(([label,value]) => {
+    const box = document.createElement("div");
+    add(box,"strong",label + " : ");
+    box.appendChild(document.createTextNode(clean(value) || "Non précisé"));
+    metadata.appendChild(box);
+  });
+
+  article.appendChild(metadata);
+
+  add(article,"p",
+    "La date indiquée concerne les métadonnées du catalogue. Elle ne prouve pas que le contenu du jeu de données a été actualisé. Vérifier la licence auprès du producteur.",
+    "small"
+  );
+
+  const url = safeUrl(first(item.url,item.dataset_url,item.source_url,item.link,item.html_url));
+
+  if (url) {
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Consulter la ressource originale ↗";
+    article.appendChild(link);
+  } else {
+    add(article,"p","Lien original HTTPS non disponible dans les métadonnées.","small");
+  }
+
+  return article;
+}
+
+function extractItems(data) {
+  if (Array.isArray(data.results)) return data.results;
+  if (Array.isArray(data.items)) return data.items;
+  if (Array.isArray(data.data)) return data.data;
+  return [];
+}
+
+function renderSummary(summary) {
+  if (!summary || typeof summary !== "object" || Array.isArray(summary)) return;
+
+  const labels = {
+    national:"Couverture nationale",
+    subnational:"Couverture infranationale",
+    regional:"Couverture régionale",
+    global:"Couverture mondiale",
+    unverified:"Couverture à vérifier",
+    mismatch:"Correspondance non confirmée"
+  };
+
+  const box = document.createElement("div");
+  box.className = "notice";
+  add(box,"strong","Résumé géographique transmis par le Worker");
+
+  const list = document.createElement("ul");
+  Object.entries(summary).forEach(([key,value]) => {
+    const li = document.createElement("li");
+    add(li,"strong",(labels[key] || key) + " : ");
+    li.appendChild(document.createTextNode(clean(value) || "0"));
+    list.appendChild(li);
+  });
+
+  box.appendChild(list);
+  add(box,"p","Ces nombres sont les statistiques du serveur. Ils ne remplacent pas la vérification individuelle.","small");
+  resultsBox.appendChild(box);
+}
+
+function renderWarnings(warnings) {
+  const list = Array.isArray(warnings) ? warnings : warnings ? [warnings] : [];
+  list.forEach(warning => {
+    const message = typeof warning === "string"
+      ? warning
+      : clean(warning.message || warning.description || JSON.stringify(warning));
+    if (message) add(resultsBox,"p","Avertissement du Worker : " + message,"notice");
+  });
+}
+
+function renderGroups(items,country) {
+  const groups = [
+    ["national","Couverture nationale"],
+    ["subnational","Couverture infranationale"],
+    ["regional","Couverture régionale ou multipays"],
+    ["global","Couverture mondiale ou internationale"],
+    ["unverified","Couverture géographique à vérifier"],
+    ["mismatch","Correspondance géographique non confirmée"]
+  ];
+
+  const grouped = Object.fromEntries(groups.map(([key]) => [key,[]]));
+
+  items.forEach(item => {
+    const level = geography(item).level;
+    (grouped[level] || grouped.unverified).push(item);
+  });
+
+  const explanations = {
+    national:"La portée nationale est déclarée par les métadonnées. Vérifier la représentativité.",
+    subnational:"Ces ressources concernent des zones spécifiques à l'intérieur d'un pays.",
+    regional:"Ces ressources concernent plusieurs pays ou une région transnationale.",
+    global:"Ces ressources ont une portée mondiale ou internationale.",
+    unverified:"Les informations disponibles ne permettent pas de confirmer une couverture nationale.",
+    mismatch:"Le Worker signale une correspondance géographique non confirmée."
+  };
+
+  groups.forEach(([key,title]) => {
+    const entries = grouped[key];
+    if (!entries.length) return;
+
+    add(resultsBox,"h2",title + " (" + entries.length + ")");
+    add(resultsBox,"p",explanations[key],"small");
+
+    entries.forEach(item => resultsBox.appendChild(makeResult(item,country)));
+  });
+}
+
+function statusMessage(data,country,count) {
+  const lines = [
+    "Recherche terminée : " + count + " ressource(s) reçue(s) du serveur."
+  ];
+
+  const sources = Array.isArray(data.sources_consulted)
+    ? data.sources_consulted.map(clean).filter(Boolean).join(", ")
+    : clean(data.sources_consulted);
+
+  lines.push("Catalogues consultés : " + (sources || "non précisés") + ".");
+
+  const selectedCountry = country || clean(data.country_filter);
+  if (selectedCountry) lines.push("Pays demandé : " + selectedCountry + ".");
+
+  const strict = booleanValue(data.strict_geographic_filter);
+  if (strict === true) {
+    lines.push("Le Worker indique avoir appliqué un filtre géographique strict. Cela ne garantit pas la représentativité nationale.");
+  } else if (selectedCountry) {
+    lines.push("Le Worker ne confirme pas l'application d'un filtre géographique strict.");
+  }
+
+  const before = Number(data.total_before_filter);
+  const after = Number(data.total);
+  if (Number.isFinite(before) && Number.isFinite(after) && before > after) {
+    lines.push((before-after) + " résultat(s) écarté(s) par le filtre serveur.");
+  }
+
+  if (data.version) lines.push("Version du service : " + clean(data.version) + ".");
+  lines.push("Les ressources repérées ne sont pas automatiquement validées par l'ARSNH.");
+
+  return lines.join("\n");
+}
+
+async function runSearch(event) {
+  if (event) event.preventDefault();
+
+  const query = queryInput.value.trim();
+  const country = countryInput.value.trim();
+  const domain = domainInput.value.trim();
+
+  if (!query && !country) {
+    statusBox.className = "";
+    statusBox.textContent = "Saisis un mot-clé ou sélectionne un pays pour lancer la recherche.";
+    resultsBox.replaceChildren();
+    return;
+  }
+
+  if (controller) controller.abort();
+  if (timeoutId) clearTimeout(timeoutId);
+
+  const currentId = ++requestId;
+  controller = new AbortController();
+
+  searchButton.disabled = true;
+  statusBox.className = "";
+  statusBox.textContent = "Recherche en cours auprès de l'API ARSNH Data Hub…";
+  resultsBox.replaceChildren();
+
+  timeoutId = setTimeout(() => {
+    if (controller) controller.abort();
+  },TIMEOUT);
+
+  try {
+    // CORRECTION : appel explicite de la route /search du Worker.
+    const url = new URL("/search",API);
+
+    if (query) url.searchParams.set("q",query);
+    if (country) url.searchParams.set("country",country);
+
+    // Le Worker actuel ne garantit pas le filtrage du domaine.
+    // Le paramètre est transmis sans prétendre qu'il est appliqué.
+    if (domain) url.searchParams.set("domain",domain);
+
+    const response = await fetch(url.toString(),{
+      method:"GET",
+      headers:{Accept:"application/json"},
+      signal:controller.signal
+    });
+
+    if (currentId !== requestId) return;
+
+    let data;
+    try {
+      data = await response.json();
+    } catch (_) {
+      throw new Error("Réponse JSON illisible reçue du Worker.");
+    }
+
+    if (!response.ok) {
+      throw new Error("Erreur HTTP " + response.status + " : " +
+        clean(data.error || data.message || "Erreur du serveur."));
+    }
+
+    if (!data || typeof data !== "object") {
+      throw new Error("Structure de réponse inattendue.");
+    }
+
+    if (data.status === "error") {
+      throw new Error(clean(data.message || data.error || "La recherche a échoué."));
+    }
+
+    const items = extractItems(data);
+
+    renderWarnings(data.warnings || data.warning);
+    renderSummary(data.geographic_summary || data.summary || data.geo_summary);
+
+    if (items.length) {
+      renderGroups(items,country);
+    } else {
+      add(resultsBox,"div",
+        "Aucune ressource retournée pour ces critères. Essaie d'autres mots-clés ou un autre pays.",
+        "empty"
+      );
+    }
+
+    statusBox.className = "";
+    statusBox.textContent = statusMessage(data,country,items.length);
+
+  } catch (error) {
+    if (currentId !== requestId) return;
+
+    statusBox.className = "error";
+    statusBox.textContent = error.name === "AbortError"
+      ? "La requête a expiré ou a été annulée. Vérifie ta connexion puis réessaie."
+      : "Impossible d'effectuer la recherche : " + clean(error.message || "Erreur inconnue.");
+
+    resultsBox.replaceChildren();
+
+  } finally {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      timeoutId = null;
+    }
+
+    if (currentId === requestId) {
+      controller = null;
+      searchButton.disabled = false;
+    }
+  }
+}
 
 function resetSearch() {
   if (controller) controller.abort();
@@ -733,11 +1200,9 @@ function resetSearch() {
 }
 
 form.addEventListener("submit",runSearch);
-form.addEventListener("reset",() => {
-  setTimeout(resetSearch,0);
-});
+form.addEventListener("reset",() => setTimeout(resetSearch,0));
 
 })();
-</script>
+
 </body>
 </html>
