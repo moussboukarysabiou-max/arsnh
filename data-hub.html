@@ -12,149 +12,74 @@
 
 <style>
 :root{
---green:#173b32;
---green2:#245747;
---gold:#c5a45b;
---bg:#f4f7f4;
---white:#fff;
---text:#26352e;
---muted:#64736a;
---border:#dce5df;
---soft:#eaf1ec;
---red:#9c3c36;
---blue:#315d79;
+--green:#173b32;--green2:#245747;--gold:#c5a45b;
+--bg:#f4f7f4;--white:#fff;--text:#26352e;
+--muted:#64736a;--border:#dce5df;--soft:#eaf1ec;
+--red:#9c3c36;--blue:#315d79
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,Helvetica,sans-serif;line-height:1.6
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
 a{color:var(--green2)}
 button,input,select{font:inherit}
-button:focus,a:focus,input:focus,select:focus{
-outline:3px solid var(--gold);outline-offset:3px
-}
+button:focus,a:focus,input:focus,select:focus{outline:3px solid var(--gold);outline-offset:3px}
 header{background:var(--green);color:white;padding:15px 5%}
-.nav{
-max-width:1200px;margin:auto;display:flex;align-items:center;
-justify-content:space-between;gap:18px;flex-wrap:wrap
-}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .brand{font-weight:bold;letter-spacing:.5px}
 nav{display:flex;gap:16px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-size:.9rem}
 nav a:hover{color:#e8d39b}
-.hero{
-background:linear-gradient(120deg,#173b32,#285d49);
-color:white;padding:55px 5%
-}
+.hero{background:linear-gradient(120deg,#173b32,#285d49);color:white;padding:55px 5%}
 .hero-inner{max-width:1150px;margin:auto}
-.eyebrow{
-color:#e5cb8b;font-size:.78rem;letter-spacing:2px;
-text-transform:uppercase;font-weight:bold
-}
+.eyebrow{color:#e5cb8b;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:bold}
 h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:12px 0}
 .hero p{max-width:850px;color:#e6eee9;font-size:1.06rem}
-.status{
-display:inline-block;border:1px solid #d6c18a;color:#f1d99b;
-border-radius:25px;padding:5px 12px;font-size:.8rem
-}
+.status{display:inline-block;border:1px solid #d6c18a;color:#f1d99b;border-radius:25px;padding:5px 12px;font-size:.8rem}
 .container{max-width:1200px;margin:auto;padding:34px 5%}
 h2{color:var(--green);font-size:1.7rem;margin:0 0 8px}
 h3{color:var(--green)}
 .lead{color:var(--muted);max-width:900px;margin-top:0}
-.panel{
-background:white;border:1px solid var(--border);
-border-radius:14px;padding:23px;margin:20px 0
-}
-.notice{
-background:#fffaf0;border-left:4px solid var(--gold);
-padding:15px 18px;border-radius:5px;margin:20px 0
-}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:23px;margin:20px 0}
+.notice{background:#fffaf0;border-left:4px solid var(--gold);padding:15px 18px;border-radius:5px;margin:20px 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
 .stat{background:white;border:1px solid var(--border);padding:17px;border-radius:11px}
 .stat strong{display:block;color:var(--green);font-size:1.4rem}
 .stat span{font-size:.85rem;color:var(--muted)}
-.search-grid{
-display:grid;grid-template-columns:2fr 1fr 1fr;
-gap:13px;margin:20px 0
-}
-.field label{
-display:block;color:var(--green);font-weight:bold;
-font-size:.86rem;margin-bottom:6px
-}
-input,select{
-width:100%;padding:12px;border:1px solid #cbd8cf;
-border-radius:8px;background:white;color:var(--text)
-}
+.search-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:13px;margin:20px 0}
+.field label{display:block;color:var(--green);font-weight:bold;font-size:.86rem;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:8px;background:white;color:var(--text)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-button{
-cursor:pointer;border:0;border-radius:8px;padding:12px 20px;font-weight:bold
-}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px 20px;font-weight:bold}
 button:disabled{opacity:.6;cursor:wait}
 .primary{background:var(--green);color:white}
 .primary:hover{background:var(--green2)}
 .secondary{background:#edf2ee;color:var(--green);border:1px solid var(--border)}
 .small{font-size:.83rem;color:var(--muted)}
-#status-message{
-margin:17px 0;padding:13px 15px;background:var(--soft);
-border-radius:8px;color:var(--green);font-size:.9rem
-}
+#status-message{margin:17px 0;padding:13px 15px;background:var(--soft);border-radius:8px;color:var(--green);font-size:.9rem}
 #status-message.error{background:#fff0ef;color:var(--red)}
 #status-message[hidden]{display:none}
-#results{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:15px;margin-top:18px
-}
-.result-card{
-background:white;border:1px solid var(--border);
-border-radius:12px;padding:19px;min-width:0
-}
-.result-card h3{
-font-size:1.02rem;margin:0 0 10px;overflow-wrap:anywhere
-}
-.result-card p{
-font-size:.9rem;color:var(--muted);margin:8px 0;overflow-wrap:anywhere
-}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:18px}
+.result-card{background:white;border:1px solid var(--border);border-radius:12px;padding:19px;min-width:0}
+.result-card h3{font-size:1.02rem;margin:0 0 10px;overflow-wrap:anywhere}
+.result-card p{font-size:.9rem;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}
 .result-meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.tag{
-display:inline-block;background:var(--soft);color:var(--green);
-padding:4px 9px;border-radius:20px;font-size:.73rem
-}
-.geo-box{
-background:#f5f8f6;border:1px solid var(--border);
-border-radius:8px;padding:11px 13px;margin-top:13px;font-size:.84rem
-}
+.tag{display:inline-block;background:var(--soft);color:var(--green);padding:4px 9px;border-radius:20px;font-size:.73rem}
+.geo-box{background:#f5f8f6;border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin-top:13px;font-size:.84rem}
 .geo-box strong{display:block;color:var(--green);margin-bottom:4px}
 .geo-box.uncertain{background:#fffaf0;border-color:#eadbb7}
 .geo-box.regional{background:#f0f5f8;border-color:#cbdbe5}
-.metadata{
-border-top:1px solid var(--border);margin-top:13px;padding-top:10px
-}
+.metadata{border-top:1px solid var(--border);margin-top:13px;padding-top:10px}
 .metadata p{margin:5px 0;font-size:.83rem}
 .metadata strong{color:var(--green)}
 .description-details{margin-top:10px}
-.description-details summary{
-cursor:pointer;color:var(--green2);font-size:.86rem;font-weight:bold
-}
+.description-details summary{cursor:pointer;color:var(--green2);font-size:.86rem;font-weight:bold}
 .description-details p{white-space:pre-line}
-.access-note{
-font-size:.8rem;color:var(--muted);margin-top:12px;
-padding:9px 11px;background:#f5f7f5;border-radius:7px
-}
-.result-card a{
-display:inline-block;margin-top:12px;font-weight:bold;text-decoration:none
-}
+.access-note{font-size:.8rem;color:var(--muted);margin-top:12px;padding:9px 11px;background:#f5f7f5;border-radius:7px}
+.result-card a{display:inline-block;margin-top:12px;font-weight:bold;text-decoration:none}
 .result-card a:hover{text-decoration:underline}
-.empty{
-background:white;border:1px dashed #b8c8bd;padding:25px;
-border-radius:10px;text-align:center;color:var(--muted);grid-column:1/-1
-}
+.empty{background:white;border:1px dashed #b8c8bd;padding:25px;border-radius:10px;text-align:center;color:var(--muted);grid-column:1/-1}
 .source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.source{
-background:white;border:1px solid var(--border);
-border-radius:11px;padding:17px
-}
+.source{background:white;border:1px solid var(--border);border-radius:11px;padding:17px}
 .source h3{font-size:1rem;margin:0 0 6px}
 .source p{font-size:.86rem;color:var(--muted)}
 .source a{font-weight:bold;text-decoration:none;font-size:.88rem}
@@ -199,12 +124,7 @@ nav{gap:10px}
 <div class="hero-inner">
 <div class="eyebrow">Recherche et accès aux données</div>
 <h1>ARSNH Data Hub</h1>
-<p>
-Une plateforme de repérage des ressources documentaires et des jeux de données
-utiles à la nutrition humaine, à la santé publique, à la sécurité alimentaire
-et aux systèmes alimentaires en Afrique. Identifier les ressources, examiner
-leur couverture et retrouver leurs sources originales.
-</p>
+<p>Une plateforme de repérage des ressources documentaires et des jeux de données utiles à la nutrition humaine, à la santé publique, à la sécurité alimentaire et aux systèmes alimentaires en Afrique. Identifier les ressources, examiner leur couverture et retrouver leurs sources originales.</p>
 <span class="status">Plateforme en développement — catalogues connectés</span>
 </div>
 </section>
@@ -212,11 +132,7 @@ leur couverture et retrouver leurs sources originales.
 <main>
 <section class="container">
 <h2>Notre mission</h2>
-<p class="lead">
-Faciliter l'identification et l'accès aux ressources documentaires et aux jeux
-de données utiles aux étudiants, chercheurs, professionnels, institutions
-et acteurs du développement en Afrique.
-</p>
+<p class="lead">Faciliter l'identification et l'accès aux ressources documentaires et aux jeux de données utiles aux étudiants, chercheurs, professionnels, institutions et acteurs du développement en Afrique.</p>
 
 <div class="stats">
 <div class="stat"><strong>54 pays</strong><span>Couverture africaine visée</span></div>
@@ -226,34 +142,20 @@ et acteurs du développement en Afrique.
 
 <div class="notice">
 <strong>Notre engagement documentaire</strong>
-<p>
-L'ARSNH privilégie les données publiques et les ressources ouvertes.
-Nous facilitons leur identification et leur consultation. Lorsqu'une ressource
-nécessite une autorisation, une inscription ou des frais imposés par son
-producteur, ses conditions officielles doivent être vérifiées auprès de celui-ci.
-</p>
-<p>
-Nous ne contournons pas les restrictions, ne supprimons pas les droits des
-producteurs et ne présentons pas des données payantes comme gratuites.
-</p>
+<p>L'ARSNH privilégie les données publiques et les ressources ouvertes. Nous facilitons leur identification et leur consultation. Lorsqu'une ressource nécessite une autorisation, une inscription ou des frais imposés par son producteur, ses conditions officielles doivent être vérifiées auprès de celui-ci.</p>
+<p>Nous ne contournons pas les restrictions, ne supprimons pas les droits des producteurs et ne présentons pas des données payantes comme gratuites.</p>
 </div>
 </section>
 
 <section class="container" id="recherche">
 <h2>Rechercher des ressources</h2>
-<p class="lead">
-Le moteur interroge actuellement les catalogues HDX et Zenodo. Les résultats
-dépendent des termes utilisés, de l'indexation des catalogues et de la
-disponibilité des services.
-</p>
+<p class="lead">Le moteur interroge actuellement les catalogues HDX et Zenodo. Les résultats dépendent des termes utilisés, de l'indexation des catalogues et de la disponibilité des services.</p>
 
 <div class="panel">
 <div class="search-grid">
 <div class="field wide">
 <label for="query">Mots-clés de recherche</label>
-<input id="query" type="search"
-placeholder="Ex. diversité alimentaire, malnutrition infantile, allaitement..."
-autocomplete="off">
+<input id="query" type="search" placeholder="Ex. diversité alimentaire, malnutrition infantile, allaitement..." autocomplete="off">
 </div>
 
 <div class="field">
@@ -335,11 +237,7 @@ autocomplete="off">
 <button class="secondary" id="resetBtn" type="button">Réinitialiser</button>
 </div>
 
-<p class="small">
-La recherche en ligne utilise l'API ARSNH Data Hub hébergée sur Cloudflare.
-Les liens renvoient vers les fiches originales. Les licences et conditions
-de réutilisation doivent être vérifiées auprès de chaque producteur.
-</p>
+<p class="small">La recherche en ligne utilise l'API ARSNH Data Hub hébergée sur Cloudflare. Les liens renvoient vers les fiches originales. Les licences et conditions de réutilisation doivent être vérifiées auprès de chaque producteur.</p>
 
 <div id="status-message" role="status" aria-live="polite" hidden></div>
 <div id="results" aria-live="polite"></div>
@@ -348,88 +246,28 @@ de réutilisation doivent être vérifiées auprès de chaque producteur.
 
 <section class="container">
 <h2>Accès direct aux grandes sources institutionnelles</h2>
-<p class="lead">
-Ces portails permettent de consulter des statistiques, indicateurs, rapports,
-enquêtes et jeux de données. Toutes les ressources ne sont pas nécessairement
-des microdonnées téléchargeables librement.
-</p>
+<p class="lead">Ces portails permettent de consulter des statistiques, indicateurs, rapports, enquêtes et jeux de données. Toutes les ressources ne sont pas nécessairement des microdonnées téléchargeables librement.</p>
 
 <div class="source-grid">
-<article class="source">
-<h3>OMS — Global Health Observatory</h3>
-<p>Indicateurs sanitaires, nutrition, mortalité et santé publique.</p>
-<a href="https://www.who.int/data/gho" target="_blank" rel="noopener noreferrer">Accéder à l'OMS ↗</a>
-</article>
-<article class="source">
-<h3>UNICEF Data</h3>
-<p>Enfants, femmes, nutrition, santé et conditions de vie.</p>
-<a href="https://data.unicef.org/" target="_blank" rel="noopener noreferrer">Accéder à UNICEF Data ↗</a>
-</article>
-<article class="source">
-<h3>FAOSTAT</h3>
-<p>Agriculture, alimentation, production, élevage et commerce.</p>
-<a href="https://www.fao.org/faostat/en/#data" target="_blank" rel="noopener noreferrer">Accéder à FAOSTAT ↗</a>
-</article>
-<article class="source">
-<h3>PAM — HungerMap LIVE</h3>
-<p>Faim, insécurité alimentaire et vulnérabilité.</p>
-<a href="https://hungermap.wfp.org/" target="_blank" rel="noopener noreferrer">Accéder à HungerMap ↗</a>
-</article>
-<article class="source">
-<h3>Humanitarian Data Exchange</h3>
-<p>Jeux de données humanitaires et informations par pays.</p>
-<a href="https://data.humdata.org/" target="_blank" rel="noopener noreferrer">Accéder à HDX ↗</a>
-</article>
-<article class="source">
-<h3>Banque mondiale — Microdata</h3>
-<p>Enquêtes ménages et microdonnées, avec modalités d'accès variables.</p>
-<a href="https://microdata.worldbank.org/" target="_blank" rel="noopener noreferrer">Accéder à la bibliothèque ↗</a>
-</article>
-<article class="source">
-<h3>DHS Program</h3>
-<p>Enquêtes démographiques et de santé, rapports et microdonnées.</p>
-<a href="https://dhsprogram.com/data/" target="_blank" rel="noopener noreferrer">Accéder aux enquêtes ↗</a>
-</article>
-<article class="source">
-<h3>UNICEF MICS</h3>
-<p>Enquêtes en grappes à indicateurs multiples.</p>
-<a href="https://mics.unicef.org/" target="_blank" rel="noopener noreferrer">Accéder à MICS ↗</a>
-</article>
-<article class="source">
-<h3>World Bank Data</h3>
-<p>Indicateurs de développement, population, santé et économie.</p>
-<a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">Accéder aux indicateurs ↗</a>
-</article>
-<article class="source">
-<h3>FEWS NET</h3>
-<p>Analyses et informations sur la sécurité alimentaire.</p>
-<a href="https://fews.net/" target="_blank" rel="noopener noreferrer">Accéder à FEWS NET ↗</a>
-</article>
-<article class="source">
-<h3>WHO/UNICEF JMP</h3>
-<p>Indicateurs sur l'eau, l'assainissement et l'hygiène.</p>
-<a href="https://washdata.org/" target="_blank" rel="noopener noreferrer">Accéder au JMP ↗</a>
-</article>
-<article class="source">
-<h3>WorldPop</h3>
-<p>Données géospatiales et estimations de population.</p>
-<a href="https://www.worldpop.org/" target="_blank" rel="noopener noreferrer">Accéder à WorldPop ↗</a>
-</article>
-<article class="source">
-<h3>Zenodo</h3>
-<p>Dépôt de jeux de données, publications et ressources scientifiques.</p>
-<a href="https://zenodo.org/" target="_blank" rel="noopener noreferrer">Accéder à Zenodo ↗</a>
-</article>
+<article class="source"><h3>OMS — Global Health Observatory</h3><p>Indicateurs sanitaires, nutrition, mortalité et santé publique.</p><a href="https://www.who.int/data/gho" target="_blank" rel="noopener noreferrer">Accéder à l'OMS ↗</a></article>
+<article class="source"><h3>UNICEF Data</h3><p>Enfants, femmes, nutrition, santé et conditions de vie.</p><a href="https://data.unicef.org/" target="_blank" rel="noopener noreferrer">Accéder à UNICEF Data ↗</a></article>
+<article class="source"><h3>FAOSTAT</h3><p>Agriculture, alimentation, production, élevage et commerce.</p><a href="https://www.fao.org/faostat/en/#data" target="_blank" rel="noopener noreferrer">Accéder à FAOSTAT ↗</a></article>
+<article class="source"><h3>PAM — HungerMap LIVE</h3><p>Faim, insécurité alimentaire et vulnérabilité.</p><a href="https://hungermap.wfp.org/" target="_blank" rel="noopener noreferrer">Accéder à HungerMap ↗</a></article>
+<article class="source"><h3>Humanitarian Data Exchange</h3><p>Jeux de données humanitaires et informations par pays.</p><a href="https://data.humdata.org/" target="_blank" rel="noopener noreferrer">Accéder à HDX ↗</a></article>
+<article class="source"><h3>Banque mondiale — Microdata</h3><p>Enquêtes ménages et microdonnées, avec modalités d'accès variables.</p><a href="https://microdata.worldbank.org/" target="_blank" rel="noopener noreferrer">Accéder à la bibliothèque ↗</a></article>
+<article class="source"><h3>DHS Program</h3><p>Enquêtes démographiques et de santé, rapports et microdonnées.</p><a href="https://dhsprogram.com/data/" target="_blank" rel="noopener noreferrer">Accéder aux enquêtes ↗</a></article>
+<article class="source"><h3>UNICEF MICS</h3><p>Enquêtes en grappes à indicateurs multiples.</p><a href="https://mics.unicef.org/" target="_blank" rel="noopener noreferrer">Accéder à MICS ↗</a></article>
+<article class="source"><h3>World Bank Data</h3><p>Indicateurs de développement, population, santé et économie.</p><a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer">Accéder aux indicateurs ↗</a></article>
+<article class="source"><h3>FEWS NET</h3><p>Analyses et informations sur la sécurité alimentaire.</p><a href="https://fews.net/" target="_blank" rel="noopener noreferrer">Accéder à FEWS NET ↗</a></article>
+<article class="source"><h3>WHO/UNICEF JMP</h3><p>Indicateurs sur l'eau, l'assainissement et l'hygiène.</p><a href="https://washdata.org/" target="_blank" rel="noopener noreferrer">Accéder au JMP ↗</a></article>
+<article class="source"><h3>WorldPop</h3><p>Données géospatiales et estimations de population.</p><a href="https://www.worldpop.org/" target="_blank" rel="noopener noreferrer">Accéder à WorldPop ↗</a></article>
+<article class="source"><h3>Zenodo</h3><p>Dépôt de jeux de données, publications et ressources scientifiques.</p><a href="https://zenodo.org/" target="_blank" rel="noopener noreferrer">Accéder à Zenodo ↗</a></article>
 </div>
 </section>
 
 <section class="container">
 <h2>Notre méthode documentaire</h2>
-<p class="lead">
-Une ressource repérée dans un catalogue n'est pas automatiquement une ressource
-validée. Son contenu, sa couverture et ses conditions d'utilisation doivent
-être vérifiés auprès du producteur.
-</p>
+<p class="lead">Une ressource repérée dans un catalogue n'est pas automatiquement une ressource validée. Son contenu, sa couverture et ses conditions d'utilisation doivent être vérifiés auprès du producteur.</p>
 <div class="principles">
 <div class="principle"><strong>Identification</strong>Producteur, pays, période et source originale.</div>
 <div class="principle"><strong>Méthodologie</strong>Population, échantillonnage, variables et définitions.</div>
@@ -440,11 +278,7 @@ validée. Son contenu, sa couverture et ses conditions d'utilisation doivent
 </div>
 <div class="notice">
 <strong>Important</strong>
-<p>
-Le Data Hub facilite le repérage et l'accès aux ressources. Il ne transforme
-pas automatiquement les données soumises à restriction en données ouvertes.
-Les licences et conditions du producteur restent applicables.
-</p>
+<p>Le Data Hub facilite le repérage et l'accès aux ressources. Il ne transforme pas automatiquement les données soumises à restriction en données ouvertes. Les licences et conditions du producteur restent applicables.</p>
 </div>
 </section>
 </main>
@@ -476,27 +310,42 @@ let activeSearch = false;
 let currentController = null;
 
 const domainTerms = {
-  nutrition: "nutrition malnutrition dietary diversity",
-  maternal: "maternal nutrition infant child nutrition breastfeeding",
-  food: "food security food insecurity livelihoods",
-  health: "public health epidemiology health",
-  agriculture: "agriculture food systems crops livestock",
-  all: ""
+  nutrition:"nutrition malnutrition dietary diversity",
+  maternal:"maternal nutrition infant child nutrition breastfeeding",
+  food:"food security food insecurity livelihoods",
+  health:"public health epidemiology health",
+  agriculture:"agriculture food systems crops livestock",
+  all:""
 };
 
-function setStatus(message, isError){
+// Décode les entités HTML sans injecter le contenu dans la page.
+function decodeEntities(value){
+  const textarea = document.createElement("textarea");
+  textarea.innerHTML = String(value ?? "");
+  return textarea.value;
+}
+
+// Nettoie le texte reçu des catalogues.
+function cleanText(value){
+  return decodeEntities(value)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function setStatus(message,isError){
   statusBox.textContent = message;
   statusBox.hidden = false;
-  statusBox.classList.toggle("error", Boolean(isError));
+  statusBox.classList.toggle("error",Boolean(isError));
 }
 
 function clearResults(){
   resultsBox.replaceChildren();
 }
 
-function addText(parent, tagName, text, className){
+function addText(parent,tagName,text,className){
   const element = document.createElement(tagName);
-  element.textContent = text;
+  element.textContent = cleanText(text);
   if(className) element.className = className;
   parent.appendChild(element);
   return element;
@@ -505,53 +354,73 @@ function addText(parent, tagName, text, className){
 function formatDate(value){
   if(!value) return "";
   const date = new Date(value);
-  if(Number.isNaN(date.getTime())) return String(value);
-  return new Intl.DateTimeFormat("fr-FR", {
-    day:"2-digit", month:"long", year:"numeric"
+  if(Number.isNaN(date.getTime())) return cleanText(value);
+  return new Intl.DateTimeFormat("fr-FR",{
+    day:"2-digit",month:"long",year:"numeric"
   }).format(date);
 }
 
-function getGeography(item, selectedCountry){
+function uniqueFormats(value){
+  const values = Array.isArray(value)
+    ? value
+    : String(value || "").split(",");
+
+  const seen = new Set();
+  const result = [];
+
+  values.forEach(function(entry){
+    const format = cleanText(entry);
+    if(!format) return;
+
+    const key = format.toLowerCase();
+
+    if(!seen.has(key)){
+      seen.add(key);
+      result.push(format.toUpperCase());
+    }
+  });
+
+  return result.join(", ");
+}
+
+function getGeography(item,selectedCountry){
   const box = document.createElement("div");
   box.className = "geo-box";
 
-  addText(box, "strong", "Couverture géographique");
+  addText(box,"strong","Couverture géographique");
 
-  const scope = item.geographic_scope;
-  const matched = Array.isArray(item.matched_countries)
-    ? item.matched_countries.filter(Boolean)
-    : [];
+  const scope = item.geographic_scope || item.geographic_status;
+  const evidence = cleanText(item.geographic_evidence || "");
 
-  if(scope === "national"){
-    addText(box, "span", "Ressource identifiée comme nationale dans les métadonnées.");
-  }else if(scope === "regional"){
+  if(scope === "regional"){
     box.classList.add("regional");
-    addText(box, "span", "Ressource régionale ou multic pays incluant le pays recherché.");
-  }else if(scope === "unverified"){
+    addText(box,"span","Ressource régionale ou multipays. Vérifier la liste des pays effectivement couverts.");
+  }else if(scope === "national"){
     box.classList.add("uncertain");
-    addText(box, "span", "La présence du pays est signalée, mais la couverture exacte reste à vérifier.");
+    addText(box,"span","Le pays est indiqué dans un champ géographique structuré. Cela ne démontre pas une couverture nationale ni une représentativité nationale.");
   }else{
     box.classList.add("uncertain");
-    addText(box, "span", selectedCountry
-      ? "Pays recherché : " + selectedCountry + ". La couverture exacte doit être vérifiée dans la fiche originale."
-      : "La couverture géographique doit être vérifiée dans la fiche originale.");
+    addText(box,"span","La présence du pays est signalée, mais la couverture géographique exacte reste à vérifier.");
   }
 
-  if(matched.length){
-    addText(box, "p", "Pays identifiés dans les métadonnées : " + matched.join(", "));
+  if(selectedCountry){
+    addText(box,"p","Pays recherché : " + selectedCountry + ".");
   }
 
-  if(typeof item.geographic_evidence === "string" && item.geographic_evidence.trim()){
-    addText(box, "p", "Indice géographique : " + item.geographic_evidence);
+  if(evidence){
+    addText(box,"p","Indice géographique : " + evidence);
   }
 
+  // Ne pas afficher matched_countries comme des pays confirmés :
+  // l'API actuelle peut y recopier simplement le pays demandé.
   return box;
 }
 
-function addResult(item, selectedCountry){
+function addResult(item,selectedCountry){
   if(!item || !item.url) return false;
 
   let resourceURL;
+
   try{
     resourceURL = new URL(item.url);
     if(resourceURL.protocol !== "https:") return false;
@@ -562,54 +431,57 @@ function addResult(item, selectedCountry){
   const article = document.createElement("article");
   article.className = "result-card";
 
-  addText(article, "h3", item.title || "Ressource sans titre");
+  addText(article,"h3",item.title || "Ressource sans titre");
 
-  const description = String(
+  const description = cleanText(
     item.description || "Aucune description détaillée fournie par le catalogue."
-  ).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  );
 
-  addText(article, "p", description.slice(0, 500));
+  addText(article,"p",description.slice(0,500));
 
   if(description.length > 500){
     const details = document.createElement("details");
     details.className = "description-details";
-    addText(details, "summary", "Lire la description complète");
-    addText(details, "p", description);
+    addText(details,"summary","Lire la description complète");
+    addText(details,"p",description);
     article.appendChild(details);
   }
 
   const tags = document.createElement("div");
   tags.className = "result-meta";
 
-  [item.source, item.organization, item.format].filter(Boolean).forEach(function(value){
-    addText(tags, "span", String(value), "tag");
+  const format = uniqueFormats(item.format);
+
+  [item.source,item.organization,format].filter(Boolean).forEach(function(value){
+    addText(tags,"span",value,"tag");
   });
 
   if(tags.childElementCount) article.appendChild(tags);
 
-  article.appendChild(getGeography(item, selectedCountry));
+  article.appendChild(getGeography(item,selectedCountry));
 
   const metadata = document.createElement("div");
   metadata.className = "metadata";
 
   if(item.organization){
     const p = document.createElement("p");
-    addText(p, "strong", "Producteur : ");
-    p.appendChild(document.createTextNode(String(item.organization)));
+    addText(p,"strong","Producteur : ");
+    p.appendChild(document.createTextNode(cleanText(item.organization)));
     metadata.appendChild(p);
   }
 
-  if(item.format){
+  if(format){
     const p = document.createElement("p");
-    addText(p, "strong", "Format signalé : ");
-    p.appendChild(document.createTextNode(String(item.format)));
+    addText(p,"strong","Format signalé : ");
+    p.appendChild(document.createTextNode(format));
     metadata.appendChild(p);
   }
 
   const updated = item.updated || item.modified;
+
   if(updated){
     const p = document.createElement("p");
-    addText(p, "strong", "Mise à jour signalée : ");
+    addText(p,"strong","Mise à jour signalée : ");
     p.appendChild(document.createTextNode(formatDate(updated)));
     metadata.appendChild(p);
   }
@@ -634,27 +506,29 @@ function addResult(item, selectedCountry){
   return true;
 }
 
-function displayResults(items, selectedCountry){
+function displayResults(items,selectedCountry){
   clearResults();
 
   const unique = new Map();
 
   items.forEach(function(item){
-    if(item && item.url && !unique.has(item.url)){
-      unique.set(item.url, item);
+    if(!item || !item.url) return;
+
+    if(!unique.has(item.url)){
+      unique.set(item.url,item);
     }
   });
 
   let displayed = 0;
-  Array.from(unique.values()).forEach(function(item){
-    if(addResult(item, selectedCountry)) displayed++;
+
+  unique.forEach(function(item){
+    if(addResult(item,selectedCountry)) displayed++;
   });
 
   if(displayed === 0){
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent =
-      "Aucun résultat exploitable n'a été retourné. Essaie d'autres mots-clés ou consulte les portails institutionnels.";
+    empty.textContent = "Aucun résultat exploitable n'a été retourné. Essaie d'autres mots-clés ou consulte les portails institutionnels.";
     resultsBox.appendChild(empty);
   }
 
@@ -668,13 +542,14 @@ function buildSearchParameters(){
   const selectedCountry = countryInput.value;
 
   const terms = [];
+
   if(userTerms) terms.push(userTerms);
   if(domain && domainTerms[domain]) terms.push(domainTerms[domain]);
 
-  parameters.set("q", terms.join(" ").trim());
+  parameters.set("q",terms.join(" ").trim());
 
   if(selectedCountry){
-    parameters.set("country", selectedCountry);
+    parameters.set("country",selectedCountry);
   }
 
   return parameters;
@@ -685,7 +560,7 @@ async function runSearch(){
   const selectedCountry = countryInput.value;
 
   if(!userTerms && !selectedCountry){
-    setStatus("Saisis un mot-clé ou sélectionne un pays pour lancer la recherche.", true);
+    setStatus("Saisis un mot-clé ou sélectionne un pays pour lancer la recherche.",true);
     queryInput.focus();
     return;
   }
@@ -698,21 +573,23 @@ async function runSearch(){
   searchBtn.textContent = "Recherche en cours…";
   clearResults();
 
-  setStatus("Interrogation des catalogues HDX et Zenodo en cours…", false);
+  setStatus("Interrogation des catalogues HDX et Zenodo en cours…",false);
 
   currentController = new AbortController();
+
+  const controller = currentController;
   const timeout = setTimeout(function(){
-    currentController.abort();
-  }, 20000);
+    controller.abort();
+  },20000);
 
   try{
     const parameters = buildSearchParameters();
     const requestURL = API_URL + "?" + parameters.toString();
 
-    const response = await fetch(requestURL, {
+    const response = await fetch(requestURL,{
       method:"GET",
       headers:{"Accept":"application/json"},
-      signal:currentController.signal
+      signal:controller.signal
     });
 
     if(!response.ok){
@@ -725,39 +602,34 @@ async function runSearch(){
       throw new Error("Format de réponse inattendu du serveur.");
     }
 
-    const count = displayResults(data.results, selectedCountry);
+    const count = displayResults(data.results,selectedCountry);
 
-    const sources = Array.isArray(data.sources) && data.sources.length
-      ? data.sources.join(" et ")
+    const sources = Array.isArray(data.sources_consulted)
+      ? data.sources_consulted.join(" et ")
       : "HDX et Zenodo";
 
     let message = "Recherche terminée : " + count +
       " ressource(s) affichée(s). Catalogues consultés : " + sources + ".";
 
-    if(data.total !== undefined && Number(data.total) !== count){
-      message += " Le serveur a retourné " + data.total +
-        " résultat(s) avant suppression des doublons et vérification des liens.";
-    }
-
     if(selectedCountry){
       message += " Pays ciblé : " + selectedCountry + ".";
     }
 
-    if(Array.isArray(data.errors) && data.errors.length){
-      message += " Avertissement : " + data.errors.join(" ");
+    if(Array.isArray(data.warnings) && data.warnings.length){
+      message += " " + data.warnings.map(cleanText).join(" ");
     }
 
     message += " Les résultats sont des ressources repérées, non des données automatiquement validées. Vérifie la couverture, la période, la méthodologie et la licence auprès du producteur.";
 
-    setStatus(message, false);
+    setStatus(message,false);
 
   }catch(error){
     clearResults();
 
     if(error.name === "AbortError"){
-      setStatus("La recherche a dépassé le délai autorisé. Réessaie avec des termes plus précis.", true);
+      setStatus("La recherche a dépassé le délai autorisé. Réessaie avec des termes plus précis.",true);
     }else{
-      setStatus("La recherche n'a pas abouti : " + error.message + ". Vérifie ta connexion ou réessaie plus tard.", true);
+      setStatus("La recherche n'a pas abouti : " + error.message + ". Vérifie ta connexion ou réessaie plus tard.",true);
     }
 
   }finally{
@@ -770,16 +642,16 @@ async function runSearch(){
   }
 }
 
-searchBtn.addEventListener("click", runSearch);
+searchBtn.addEventListener("click",runSearch);
 
-queryInput.addEventListener("keydown", function(event){
+queryInput.addEventListener("keydown",function(event){
   if(event.key === "Enter"){
     event.preventDefault();
     runSearch();
   }
 });
 
-resetBtn.addEventListener("click", function(){
+resetBtn.addEventListener("click",function(){
   if(activeSearch) return;
 
   queryInput.value = "";
