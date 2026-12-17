@@ -2,619 +2,737 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173b32">
-<title>ARSNH | Académie et recherche en nutrition humaine</title>
-<meta name="description" content="Portail scientifique ARSNH : laboratoire de nutrition, formations, recherche scientifique, outils, analyse des données et ressources en nutrition humaine.">
-<link rel="icon" href="logo_EwMO.svg" type="image/svg+xml">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ARSNH : Académie de Recherche en Nutrition Humaine. Explorez les ressources scientifiques, formations, outils et publications en nutrition et santé publique.">
+  <meta name="theme-color" content="#173b32">
+  <title>ARSNH | Académie de Recherche en Nutrition Humaine</title>
+<link rel="manifest" href="/arsnh/manifest.json">
+<link rel="apple-touch-icon" href="/arsnh/icon-192.png">
+  <style>
+    :root {
+      --green: #173b32;
+      --green2: #28634d;
+      --light: #edf5ef;
+      --gold: #d8a94e;
+      --ink: #24332d;
+      --muted: #65736b;
+      --white: #ffffff;
+      --line: #e1e9e3;
+    }
 
-<style>
-:root{
- --green:#173b32;--green2:#235647;--gold:#c49a42;
- --bg:#f7f5ef;--card:#fff;--text:#202722;
- --muted:#64716a;--border:#e1e4dc;--soft:#edf2ed;
-}
-:root[data-theme="dark"]{
- --bg:#101a16;--card:#192820;--text:#edf1eb;
- --muted:#b0bcb4;--border:#34463c;--soft:#24382e;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
- background:var(--bg);color:var(--text);line-height:1.65}
-a{color:inherit}
-button,input,textarea{font:inherit}
-.topbar{position:sticky;top:0;z-index:50;background:var(--green);
- color:#fff;border-bottom:2px solid var(--gold)}
-.navwrap{max-width:1280px;margin:auto;padding:10px 20px;
- display:flex;align-items:center;gap:15px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:190px}
-.brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
-.brand strong{display:block;color:var(--gold);letter-spacing:.09em}
-.brand small{display:block;font-size:10px;color:#e1e9e3}
-.navlinks{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:3px}
-.navlinks a{color:#fff;text-decoration:none;padding:7px 9px;border-radius:6px;font-size:12px}
-.navlinks a:hover{background:var(--green2)}
-.theme{background:transparent;border:1px solid var(--gold);color:var(--gold);
- padding:7px 10px;border-radius:7px;cursor:pointer}
-.hero{background:linear-gradient(125deg,#102e26,#235647);color:#fff;
- padding:75px 20px 65px;text-align:center}
-.hero-inner{max-width:950px;margin:auto}
-.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.16em;
- font-size:12px;font-weight:750}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:15px 0}
-.hero p{max-width:800px;margin:12px auto;color:#e4ece6}
-.hero .motto{color:var(--gold);font-style:italic;font-size:18px}
-.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{display:inline-block;padding:11px 19px;border-radius:7px;
- text-decoration:none;font-weight:700;font-size:14px}
-.btn-gold{background:var(--gold);color:#18251d}
-.btn-outline{border:1px solid #d5e1d8;color:white}
-.container{max-width:1200px;margin:auto;padding:0 20px}
-section{padding:48px 0 12px}
-.section-head{margin-bottom:20px}
-h2{color:var(--green);border-left:5px solid var(--gold);
- padding-left:13px;margin:0 0 7px;font-size:25px}
-:root[data-theme="dark"] h2{color:var(--gold)}
-.section-desc{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--border);
- border-radius:12px;padding:19px;min-width:0}
-.card h3{font-size:17px;margin:0 0 8px;color:var(--green)}
-:root[data-theme="dark"] .card h3{color:var(--gold)}
-.card p{font-size:14px;color:var(--muted);margin:7px 0}
-.card ul{padding-left:19px;font-size:13px;color:var(--muted)}
-.card li{margin:5px 0}
-.card-link{display:inline-block;margin-top:10px;color:var(--green);
- font-weight:750;font-size:13px;text-decoration:none}
-:root[data-theme="dark"] .card-link{color:var(--gold)}
-.card-link:hover{text-decoration:underline}
-.number{display:inline-flex;align-items:center;justify-content:center;
- width:32px;height:32px;border-radius:50%;background:var(--soft);
- color:var(--green);font-weight:800;margin-bottom:10px}
-:root[data-theme="dark"] .number{color:var(--gold)}
-.visual{min-height:105px;border-radius:9px;margin-bottom:14px;
- display:flex;align-items:center;justify-content:center;gap:12px;
- background:linear-gradient(135deg,#e6eee7,#f4ead1);font-size:43px}
-.visual span{font-size:34px}
-:root[data-theme="dark"] .visual{background:linear-gradient(135deg,#24382e,#354333)}
-.tag{display:inline-block;background:var(--soft);color:var(--green);
- padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;margin:2px}
-:root[data-theme="dark"] .tag{color:var(--gold)}
-.status{display:inline-block;padding:3px 9px;border-radius:20px;
- font-size:11px;font-weight:700;margin-bottom:9px}
-.status-live{background:#dcefe3;color:#175a36}
-.status-project{background:#f7edcf;color:#765500}
-.status-info{background:#e8eaf0;color:#45495a}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
-.tools input{flex:1;min-width:220px}
-.tools input,.tools select,.feedback textarea{
- padding:10px 12px;border:1px solid var(--border);border-radius:8px;
- background:var(--card);color:var(--text)}
-.empty{display:none;text-align:center;padding:24px;
- border:1px dashed var(--border);border-radius:9px;color:var(--muted)}
-.notice{padding:15px 18px;border-left:4px solid var(--gold);
- background:var(--card);border-radius:7px;font-size:14px;color:var(--muted)}
-.quicklinks{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.quicklinks a{background:var(--soft);padding:9px 13px;border-radius:7px;
- text-decoration:none;font-size:13px;font-weight:650}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid var(--border);padding:10px;text-align:left}
-th{background:var(--green);color:#fff}
-.progress{height:9px;background:var(--soft);border-radius:10px;overflow:hidden;margin:12px 0}
-.progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-.feedback{background:var(--card);border:1px solid var(--border);
- border-radius:12px;padding:20px}
-.feedback textarea{display:block;width:100%;min-height:125px;resize:vertical;margin:12px 0}
-.action{border:0;background:var(--green);color:#fff;padding:10px 16px;
- border-radius:7px;font-weight:700;cursor:pointer}
-.action:hover{background:var(--green2)}
-footer{margin-top:55px;background:var(--green);color:#e3eae5;padding:32px 20px}
-.footer-inner{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;
- justify-content:space-between;gap:20px}
-footer a{color:var(--gold);text-decoration:none}
-footer p{font-size:13px;margin:5px 0}
-@media(max-width:900px){
- .navwrap{flex-wrap:wrap}.navlinks{order:3;width:100%;margin:0}
- .brand{flex:1}
-}
-@media(max-width:540px){
- .hero{padding:52px 16px}.hero h1{font-size:30px}
- .container{padding:0 15px}section{padding-top:37px}
- h2{font-size:22px}.grid{grid-template-columns:1fr}
-}
-</style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #fbfdfb;
+      line-height: 1.65;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    nav a:hover { color: var(--green2); }
+
+    .nav-cta {
+      background: var(--green);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(216,169,78,.22), transparent 28%),
+        linear-gradient(125deg, #173b32, #28634d);
+      color: white;
+      padding: 88px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero-content { max-width: 760px; }
+
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.35);
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #f5d99e;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 62px);
+      line-height: 1.12;
+      margin: 23px 0 18px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      font-size: 17px;
+      color: #e1eee6;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #26352d;
+    }
+
+    .btn-light {
+      border: 1px solid rgba(255,255,255,.6);
+      color: white;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .intro {
+      padding: 62px 0 35px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: var(--green2);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      color: var(--green);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      margin: 10px 0 14px;
+    }
+
+    .intro p {
+      max-width: 760px;
+      margin: auto;
+      color: var(--muted);
+    }
+
+    .areas { padding: 28px 0 70px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 19px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 7px 22px rgba(20,55,40,.045);
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(20,55,40,.09);
+    }
+
+    .card-icon {
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      background: var(--light);
+      border-radius: 12px;
+      font-size: 23px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: var(--green);
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 15px;
+    }
+
+    .card a {
+      color: var(--green2);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .highlight {
+      background: var(--light);
+      padding: 65px 0;
+    }
+
+    .highlight-content {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .highlight p { color: var(--muted); }
+
+    .highlight-box {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+
+    .highlight-box ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .highlight-box li { margin: 9px 0; }
+
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      padding: 12px 15px;
+      margin-top: 22px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 65px 20px;
+      background: white;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #102b24;
+      color: #dce9e0;
+      padding: 35px 0 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    footer p, footer a {
+      color: #c3d4c9;
+      font-size: 13px;
+    }
+
+    footer a:hover { color: white; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.15);
+      margin-top: 25px;
+      padding-top: 15px;
+      font-size: 12px;
+      color: #a9beb0;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 0;
+      }
+
+      nav { gap: 12px; }
+
+      .grid { grid-template-columns: 1fr; }
+
+      .highlight-content { grid-template-columns: 1fr; }
+
+      .hero { padding: 65px 0; }
+
+      .hero p { font-size: 15px; }
+    }
+  </style>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARSNH">
 </head>
-
 <body>
-<header class="topbar">
- <div class="navwrap">
-  <a class="brand" href="index.html" aria-label="Accueil ARSNH">
-   <img src="logo_EwMO.svg" alt="Logo ARSNH">
-   <span><strong>ARSNH</strong><small>Académie et recherches scientifiques en Nutrition Humaine</small></span>
-  </a>
-  <nav class="navlinks" aria-label="Navigation principale">
-   <a href="#laboratoire">Laboratoire</a>
-   <a href="#formations">Formations</a>
-   <a href="#recherche">Recherche</a>
-   <a href="#donnees">Données</a>
-   <a href="#outils">Outils</a>
-   <a href="#ressources">Ressources</a>
-   <a href="a-propos.html">À propos</a>
-  </nav>
-  <button class="theme" id="themeButton" type="button">Thème</button>
- </div>
+
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        "/arsnh/service-worker.js",
+        { scope: "/arsnh/" }
+      );
+
+      await registration.update();
+
+      let updatePromptShown = false;
+      let reloadOnControllerChange = false;
+
+      function showUpdateMessage() {
+        if (updatePromptShown) return;
+        updatePromptShown = true;
+
+        const banner = document.createElement("div");
+        banner.setAttribute("role", "status");
+
+        banner.style.cssText = `
+          position:fixed;
+          bottom:20px;
+          left:50%;
+          transform:translateX(-50%);
+          width:calc(100% - 32px);
+          max-width:440px;
+          padding:16px;
+          background:#173b32;
+          color:white;
+          border-radius:12px;
+          box-shadow:0 4px 18px rgba(0,0,0,.25);
+          z-index:99999;
+          font-family:Arial,sans-serif;
+          text-align:center;
+        `;
+
+        const message = document.createElement("p");
+        message.textContent =
+          "Une nouvelle version d’ARSNH est disponible.";
+
+        message.style.margin = "0 0 12px";
+
+        const button = document.createElement("button");
+        button.textContent = "Actualiser ARSNH";
+        button.style.cssText = `
+          padding:10px 18px;
+          border:0;
+          border-radius:7px;
+          background:#d6b45b;
+          color:#173b32;
+          font-weight:bold;
+          cursor:pointer;
+        `;
+
+        button.addEventListener("click", () => {
+          const waitingWorker = registration.waiting;
+
+          if (!waitingWorker) {
+            window.location.reload();
+            return;
+          }
+
+          button.disabled = true;
+          button.textContent = "Mise à jour…";
+
+          reloadOnControllerChange = true;
+
+          waitingWorker.postMessage("SKIP_WAITING");
+        });
+
+        banner.append(message, button);
+        document.body.appendChild(banner);
+      }
+
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        showUpdateMessage();
+      }
+
+      registration.addEventListener("updatefound", () => {
+        const newWorker = registration.installing;
+        if (!newWorker) return;
+
+        newWorker.addEventListener("statechange", () => {
+          if (
+            newWorker.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            showUpdateMessage();
+          }
+        });
+      });
+
+      navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+          if (reloadOnControllerChange) {
+            window.location.reload();
+          }
+        }
+      );
+
+    } catch (error) {
+      console.error("ARSNH – Erreur de mise à jour :", error);
+    }
+  });
+}
+</script>
+
+  
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="logo_EwMO.svg" alt="Logo ARSNH">
+      <span>ARSNH<small>Nutrition humaine & recherche</small></span>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a href="skills.html">Compétences</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="outils-calcul.html">Outils de calcul</a>
+      <a href="evaluation-anthropometrique.html">Évaluation OMS</a>
+      <a href="diversite-alimentaire.html">Diversité alimentaire mère-enfant</a>
+      <a class="nav-cta" href="recherche-scientifique.html">Recherche scientifique</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-<section class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">Vocation africaine · Ouverture internationale</div>
-  <h1>Académie et recherches scientifiques en Nutrition Humaine</h1>
-  <p class="motto">« La rigueur scientifique au service de la nutrition et de la santé des populations. »</p>
-  <p>Un espace scientifique consacré à la formation, à la recherche, à l'analyse des données,
-  aux outils méthodologiques et au partage des connaissances en nutrition humaine.</p>
-  <div class="hero-actions">
-   <a class="btn btn-gold" href="#laboratoire">Explorer le laboratoire</a>
-   <a class="btn btn-outline" href="#formations">Accéder aux formations</a>
-  </div>
- </div>
-</section>
 
-<div class="container">
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="eyebrow">Académie de Recherche en Nutrition Humaine</span>
+     <h1>Comprendre la nutrition.<br>Faire avancer la science.</h1>
 
-<section id="laboratoire">
- <div class="section-head">
-  <h2>Laboratoire de nutrition humaine</h2>
-  <p class="section-desc">Explorer les grands domaines de la nutrition et des sciences associées.</p>
- </div>
- <div class="grid">
-  <article class="card">
-   <div class="visual" aria-hidden="true">🥗 <span>🍎</span> 🥦</div>
-   <h3>Sciences des aliments et nutrition</h3>
-   <p>Composition des aliments, groupes alimentaires, qualité nutritionnelle, transformation et valorisation des aliments.</p>
-   <span class="tag">Alimentation</span><span class="tag">Nutriments</span>
-   <a class="card-link" href="formations.html">Explorer les enseignements →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🤱 <span>👶</span> 🍼</div>
-   <h3>Nutrition maternelle et infantile</h3>
-   <p>Nutrition de la femme, grossesse, allaitement, alimentation complémentaire et croissance de l'enfant.</p>
-   <span class="tag">Mère-enfant</span><span class="tag">ANJE</span>
-   <a class="card-link" href="diversite-alimentaire.html">Diversité alimentaire →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🩺 <span>⚕️</span> ❤️</div>
-   <h3>Nutrition clinique et diététique</h3>
-   <p>Évaluation nutritionnelle, besoins, prise en charge diététique et liens entre nutrition et santé.</p>
-   <span class="tag">Diététique</span><span class="tag">Clinique</span>
-   <a class="card-link" href="evaluation-anthropométrique.html">Évaluation nutritionnelle →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🌍 <span>📊</span> 🌾</div>
-   <h3>Nutrition en santé publique</h3>
-   <p>Épidémiologie nutritionnelle, malnutrition, carences, surveillance et interventions de santé publique.</p>
-   <span class="tag">Épidémiologie</span><span class="tag">Santé publique</span>
-   <a class="card-link" href="recherche-scientifique.html">Consulter la recherche →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🧪 <span>🔬</span> ⚗️</div>
-   <h3>Toxicologie et sécurité sanitaire</h3>
-   <p>Contaminants, résidus, substances chimiques, risques alimentaires et évaluation toxicologique.</p>
-   <span class="tag">Toxicologie</span><span class="tag">Sécurité sanitaire</span>
-   <a class="card-link" href="formations.html">Voir les formations →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🌱 <span>🌾</span> 🍲</div>
-   <h3>Systèmes alimentaires et sécurité alimentaire</h3>
-   <p>Disponibilité, accès, utilisation des aliments, environnements alimentaires et durabilité des systèmes.</p>
-   <span class="tag">Systèmes alimentaires</span><span class="tag">Afrique</span>
-   <a class="card-link" href="data-hub.html">Explorer les données →</a>
-  </article>
- </div>
-</section>
+<p>ARSNH — Version 1.1</p>
 
-<section id="formations">
- <div class="section-head">
-  <h2>Académie et formations scientifiques</h2>
-  <p class="section-desc">Cours, modules pédagogiques, exercices et supports d'apprentissage.</p>
- </div>
- <div class="grid">
-  <article class="card">
-   <div class="number">01</div><h3>Catalogue pédagogique</h3>
-   <p>Présentation du référentiel pédagogique, des domaines de formation et des modules proposés par l'ARSNH.</p>
-   <a class="card-link" href="formations.html">Consulter les formations →</a>
-  </article>
-  <article class="card">
-   <div class="number">02</div><h3>Modules de formation</h3>
-   <p>Accès aux douze pages de modules actuellement présentes dans le dépôt.</p>
-   <a class="card-link" href="#modules">Voir les modules →</a>
-  </article>
-  <article class="card">
-   <div class="number">03</div><h3>Ressources pédagogiques</h3>
-   <p>Supports de cours, documentation scientifique et ressources disponibles en accès autorisé.</p>
-   <a class="card-link" href="ressources.html">Ouvrir la bibliothèque →</a>
-  </article>
- </div>
+<p>
+  Un espace de ressources, d'apprentissage et d'exploration scientifique
+  consacré à la nutrition humaine, à l'alimentation et à la santé publique.
+  Des connaissances fiables pour renforcer les compétences et soutenir la recherche.
+</p>
 
- <div id="modules" style="margin-top:22px">
-  <h3>Accès direct aux modules</h3>
-  <div class="grid" id="moduleGrid"></div>
-  <div class="notice" style="margin-top:15px">
-   Le référentiel pédagogique peut comporter davantage de modules que les pages actuellement publiées.
-   Les liens ci-dessus correspondent aux fichiers de modules présents dans le dépôt.
-  </div>
-  <div class="progress"><span id="progressBar"></span></div>
-  <p id="progressText" class="section-desc">Progression locale : 0 module marqué comme consulté.</p>
-  <button class="action" id="resetProgress" type="button">Réinitialiser ma progression sur cet appareil</button>
- </div>
-</section>
+    <div class="actions">
+  <a class="btn btn-primary" href="recherche-scientifique.html">
+    Explorer la recherche
+  </a>
 
-<section id="recherche">
- <div class="section-head">
-  <h2>Recherche scientifique</h2>
-  <p class="section-desc">Des ressources pour construire, documenter et valoriser les travaux scientifiques.</p>
- </div>
- <div class="grid">
-  <article class="card">
-   <div class="visual" aria-hidden="true">📚 <span>🔎</span> 📄</div>
-   <h3>Recherche bibliographique</h3>
-   <p>Repérage d'articles scientifiques et consultation de sources bibliographiques.</p>
-   <a class="card-link" href="recherche-scientifique.html">Ouvrir le moteur de recherche →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🧠 <span>📝</span> 📑</div>
-   <h3>Méthodologie et protocoles</h3>
-   <p>Question de recherche, objectifs, hypothèses, méthodes d'échantillonnage et collecte des données.</p>
-   <a class="card-link" href="formations.html">Accéder aux enseignements →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">📊 <span>✍️</span> 📖</div>
-   <h3>Analyse et rédaction scientifique</h3>
-   <p>Lecture critique, interprétation des résultats, rédaction et valorisation des travaux.</p>
-   <a class="card-link" href="ressources.html">Consulter les ressources →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🌐 <span>🔬</span> 🤝</div>
-   <h3>Recherche et coopération</h3>
-   <p>Découverte des axes scientifiques et des possibilités de collaboration à développer.</p>
-   <a class="card-link" href="recherche.html">Explorer cet espace →</a>
-  </article>
- </div>
-</section>
+  <a class="btn btn-light" href="formations.html">
+    Découvrir les formations
+  </a>
 
-<section id="donnees">
- <div class="section-head">
-  <h2>Laboratoire de données et Data Hub</h2>
-  <p class="section-desc">Repérer, organiser, documenter et analyser les données utiles à la nutrition et à la santé.</p>
- </div>
- <div class="grid">
-  <article class="card">
-   <div class="visual" aria-hidden="true">💻 <span>📈</span> 🗂️</div>
-   <h3>Laboratoire d'analyse des données</h3>
-   <p>Espace consacré aux démarches de gestion et d'analyse des données nutritionnelles.</p>
-   <ul><li>Préparation et contrôle des données</li><li>Analyses descriptives</li><li>Analyses statistiques</li><li>Interprétation des résultats</li></ul>
-   <a class="card-link" href="laboratoire-donnees.html">Accéder au laboratoire →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🌍 <span>🗃️</span> 📍</div>
-   <h3>ARSNH Data Hub</h3>
-   <p>Répertoire de repérage des données, institutions et ressources statistiques africaines.</p>
-   <a class="card-link" href="data-hub.html">Ouvrir le Data Hub →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">📉 <span>📊</span> 🧮</div>
-   <h3>Analyses statistiques</h3>
-   <p>Accès aux pages spécialisées pour les analyses et méthodes statistiques disponibles.</p>
-   <a class="card-link" href="analyse-descriptive.html">Analyse descriptive →</a>
-   <a class="card-link" href="regression-logistique.html">Régression logistique →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">👩‍👧 <span>🥗</span> 📋</div>
-   <h3>Analyse de concordance</h3>
-   <p>Outils dédiés à l'étude de la concordance des indicateurs et des pratiques alimentaires.</p>
-   <a class="card-link" href="analyse-concordance.html">Ouvrir l'analyse →</a>
-  </article>
- </div>
-</section>
+  <a class="btn btn-primary" href="academie-arsnh.html">
+    🎓 Accéder à l'Académie numérique
+  </a>
 
-<section id="outils">
- <div class="section-head">
-  <h2>Outils scientifiques et calculateurs</h2>
-  <p class="section-desc">Accès direct aux outils disponibles sur la plateforme.</p>
- </div>
- <div class="grid">
-  <article class="card">
-   <h3>Boîte à outils de calcul</h3>
-   <p>Accéder aux calculateurs et fonctionnalités regroupés dans l'espace outils.</p>
-   <a class="card-link" href="outils-calcul.html">Ouvrir les outils de calcul →</a>
-  </article>
-  <article class="card">
-   <h3>Évaluation anthropométrique</h3>
-   <p>Outils et méthodes d'évaluation des paramètres anthropométriques.</p>
-   <a class="card-link" href="evaluation-anthropométrique.html">Accéder à l'évaluation →</a>
-  </article>
-  <article class="card">
-   <h3>Diversité alimentaire</h3>
-   <p>Accès à l'espace consacré aux indicateurs de diversité alimentaire.</p>
-   <a class="card-link" href="diversite-alimentaire.html">Ouvrir l'outil →</a>
-  </article>
-  <article class="card">
-   <h3>Analyse de concordance</h3>
-   <p>Explorer les méthodes et outils disponibles pour l'analyse de concordance.</p>
-   <a class="card-link" href="analyse-concordance.html">Accéder à l'outil →</a>
-  </article>
- </div>
-</section>
-
-<section id="ressources">
- <div class="section-head">
-  <h2>Bibliothèque et ressources scientifiques</h2>
-  <p class="section-desc">Retrouver les ressources documentaires et pédagogiques proposées sur le site.</p>
- </div>
- <div class="grid">
-  <article class="card">
-   <div class="visual" aria-hidden="true">📚 <span>📂</span> 📥</div>
-   <h3>Bibliothèque ARSNH</h3>
-   <p>Documentation, références scientifiques et ressources en nutrition humaine.</p>
-   <a class="card-link" href="ressources.html">Consulter la bibliothèque →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">📄 <span>📘</span> 📥</div>
-   <h3>Supports de formation</h3>
-   <p>Accéder aux supports et documents pédagogiques publiés dans les modules.</p>
-   <a class="card-link" href="formations.html">Voir les supports →</a>
-  </article>
-  <article class="card">
-   <div class="visual" aria-hidden="true">🧭 <span>🌍</span> 📊</div>
-   <h3>Institutions et données africaines</h3>
-   <p>Explorer les ressources institutionnelles et les répertoires de données.</p>
-   <a class="card-link" href="data-hub.html">Explorer le répertoire →</a>
-  </article>
- </div>
-</section>
-
-<section id="skills">
- <div class="section-head">
-  <h2>Référentiel des 12 Skills</h2>
-  <p class="section-desc">Les compétences scientifiques et méthodologiques mobilisées dans les travaux de l'ARSNH.</p>
- </div>
- <div class="tablewrap">
-  <table>
-   <thead><tr><th>Identifiant</th><th>Compétence</th><th>Famille</th></tr></thead>
-   <tbody id="skillsTable"></tbody>
-  </table>
- </div>
- <a class="card-link" href="skills.html">Consulter l'espace Skills →</a>
-</section>
-
-<section id="poles">
- <div class="section-head">
-  <h2>Les six pôles de l'écosystème</h2>
-  <p class="section-desc">Les domaines d'organisation scientifique et fonctionnelle de l'ARSNH.</p>
- </div>
- <div class="grid" id="polesGrid"></div>
-</section>
-
-<section id="feedback">
- <div class="section-head">
-  <h2>Votre avis et vos suggestions</h2>
-  <p class="section-desc">Une remarque sur un cours, une difficulté rencontrée ou une proposition d'amélioration ?</p>
- </div>
- <div class="feedback">
-  <p><strong>Partagez votre retour avec l'ARSNH.</strong></p>
-  <label for="feedbackText">Votre appréciation ou suggestion</label>
-  <textarea id="feedbackText" placeholder="Indiquez le cours ou l'espace concerné, ce qui vous a été utile et ce qui pourrait être amélioré..."></textarea>
-  <button class="action" id="copyFeedback" type="button">Copier mon message</button>
-  <p id="feedbackMessage" class="section-desc" aria-live="polite"></p>
-  <p class="section-desc">Cette version du site ne possède pas encore de serveur de réception des avis. Le bouton copie votre texte afin que vous puissiez le transmettre via la page de contact.</p>
-  <a class="card-link" href="contact.html">Accéder à la page de contact →</a>
- </div>
-</section>
-
-<section id="institution">
- <div class="section-head">
-  <h2>À propos de l'ARSNH</h2>
-  <p class="section-desc">Une initiative scientifique à vocation africaine, tournée vers la rigueur et le partage des connaissances.</p>
- </div>
- <div class="notice">
-  L'ARSNH développe des activités internes de formation, de recherche et de diffusion des connaissances.
-  Ses activités pédagogiques ne confèrent ni diplôme national, ni grade universitaire, ni équivalence officielle.
-  Les partenariats, agréments et financements ne sont annoncés qu'après confirmation officielle.
- </div>
- <div class="quicklinks">
-  <a href="a-propos.html">Présentation institutionnelle</a>
-  <a href="academie-arsnh.html">Académie ARSNH</a>
-  <a href="recherche.html">Recherche</a>
-  <a href="contact.html">Contact</a>
-  <a href="skills.html">Skills</a>
- </div>
-</section>
-
+  <button class="btn btn-primary install-btn" id="installBtn" type="button">
+    ↓ INSTALLER ARSNH
+  </button>
 </div>
+
+<p id="installMessage" class="install-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="intro container">
+    <span class="section-label">Explorer ARSNH</span>
+    <h2>La science au service de la nutrition humaine</h2>
+    <p>
+      Découvrez des domaines scientifiques complémentaires, des outils
+      méthodologiques et des ressources documentaires pour apprendre,
+      analyser et contribuer à l'amélioration des connaissances en nutrition.
+    </p>
+  </section>
+
+  <section class="areas container">
+    <div class="grid">
+
+      <article class="card">
+        <div class="card-icon">🥗</div>
+        <h3>Nutrition humaine</h3>
+        <p>
+          Besoins nutritionnels, alimentation aux différents âges de la vie,
+          état nutritionnel et problématiques de santé publique.
+        </p>
+        <a href="skills.html">Explorer les compétences →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🍎</div>
+        <h3>Alimentation et diététique</h3>
+        <p>
+          Composition des aliments, qualité nutritionnelle, habitudes alimentaires
+          et principes de l'équilibre alimentaire.
+        </p>
+        <a href="module-03.html">Découvrir les sciences des aliments →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">🧪</div>
+        <h3>Toxicologie alimentaire</h3>
+        <p>
+          Dangers chimiques, contaminants alimentaires, exposition et
+          évaluation des risques pour la sécurité sanitaire des aliments.
+        </p>
+        <a href="module-04.html">Explorer le module de toxicologie →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📊</div>
+        <h3>Épidémiologie nutritionnelle</h3>
+        <p>
+          Étude des déterminants nutritionnels, indicateurs, enquêtes
+          populationnelles et analyse des données en santé.
+        </p>
+        <a href="module-05.html">Explorer le module →</a>
+      </article>
+
+      <article class="card">
+        <div class="card-icon">📈</div>
+        <h3>Biostatistique et données</h3>
+        <p>
+          Organisation des bases de données, statistiques descriptives,
+          analyses et interprétation des résultats.
+        </p>
+        <a href="module-07.html">Découvrir la biostatistique →</a>
+      </article>
+<article class="card">
+  <div class="card-icon">📏</div>
+  <h3>Évaluation anthropométrique OMS</h3>
+  <p>
+    Évaluation des indicateurs anthropométriques de l'enfant et de l'adulte :
+    poids, taille, IMC, poids-pour-taille et périmètre brachial.
+  </p>
+  <a href="evaluation-anthropometrique.html">
+    Accéder à l'outil OMS →
+  </a>
+</article>
+      <article class="card">
+        <div class="card-icon">🔬</div>
+        <h3>Recherche scientifique</h3>
+        <p>
+          Recherche documentaire, méthodologie scientifique, lecture critique
+          et accès aux publications scientifiques.
+        </p>
+        <a href="recherche-scientifique.html">Accéder à ARSNH Search →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="highlight">
+    <div class="container highlight-content">
+      <div>
+        <span class="section-label">Apprendre et progresser</span>
+        <h2>Développez vos compétences scientifiques</h2>
+        <p>
+          ARSNH propose un parcours de formation organisé en modules
+          thématiques pour accompagner les étudiants, chercheurs et
+          professionnels intéressés par la nutrition humaine.
+        </p>
+        <a class="btn btn-primary" href="formations.html">Voir les modules</a>
+      </div>
+
+      <div class="highlight-box">
+        <h3 style="color:#173b32;margin-top:0">Les ressources de la plateforme</h3>
+        <ul>
+          <li>Formations et modules pédagogiques</li>
+          <li>Outils de recherche bibliographique</li>
+          <li>Ressources scientifiques et documentaires</li>
+          <li>Compétences en collecte et analyse des données</li>
+          <li>Méthodes de rédaction scientifique</li>
+        </ul>
+        <div class="notice">
+          Les contenus ont une vocation pédagogique et documentaire.
+          Ils ne remplacent pas une formation diplômante ni les recommandations
+          des autorités sanitaires compétentes.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <span class="section-label">Une initiative scientifique ouverte</span>
+      <h2>La connaissance progresse lorsqu'elle est partagée.</h2>
+      <p>
+        Explorez les ressources ARSNH, développez vos compétences et
+        participez à la diffusion des connaissances en nutrition humaine.
+      </p>
+      <a class="btn btn-primary" href="a-propos.html">En savoir plus sur ARSNH</a>
+      <a class="btn" style="border:1px solid #dce6df" href="contact.html">Nous contacter</a>
+    </div>
+  </section>
+
 </main>
 
 <footer>
- <div class="footer-inner">
-  <div>
-   <strong style="color:#c49a42">ARSNH</strong>
-   <p>Académie et recherches scientifiques en Nutrition Humaine</p>
-   <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <strong>ARSNH</strong>
+        <p>Académie de Recherche en Nutrition Humaine</p>
+        <p>Nutrition humaine & recherche</p>
+      </div>
+
+      <div>
+        <strong>Navigation</strong>
+        <p><a href="a-propos.html">À propos</a></p>
+        <p><a href="formations.html">Formations</a></p>
+        <p><a href="ressources.html">Ressources scientifiques</a></p>
+        <p><a href="evaluation-anthropometrique.html">Évaluation anthropométrique OMS</a></p>
+        <p><a href="contact.html">Contact</a></p>
+        <a href="data-hub.html">Data Hub</a>
+      </div>
+
+      <div>
+        <strong>Contact</strong>
+        <p><a href="mailto:sabioub@gmail.com">sabioub@gmail.com</a></p>
+        <p><a href="recherche-scientifique.html">ARSNH Search</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> ARSNH — Académie de Recherche en Nutrition Humaine.
+      Initiative scientifique indépendante, non accréditée.
+    </div>
   </div>
-  <div>
-   <p><a href="laboratoire-donnees.html">Laboratoire de données</a></p>
-   <p><a href="formations.html">Formations</a></p>
-   <p><a href="recherche-scientifique.html">Recherche scientifique</a></p>
-   <p><a href="data-hub.html">Data Hub</a></p>
-   <p><a href="ressources.html">Ressources</a></p>
-  </div>
-  <div>
-   <p>Vocation africaine · Ouverture internationale</p>
-   <p>© <span id="year"></span> ARSNH — Tous droits réservés.</p>
-  </div>
- </div>
 </footer>
 
 <script>
-"use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
 
-const MODULES = [
- ["01","Fondements de la nutrition humaine"],
- ["02","Diététique et alimentation"],
- ["03","Sciences des aliments"],
- ["04","Toxicologie"],
- ["05","Épidémiologie nutritionnelle"],
- ["06","Méthodologie de recherche"],
- ["07","Biostatistiques"],
- ["08","Collecte des données avec KoboToolbox"],
- ["09","Analyse des données avec R et Python"],
- ["10","Rédaction scientifique et Zotero"],
- ["11","Évaluation nutritionnelle"],
- ["12","Nutrition et santé publique"]
-];
+  let deferredInstallPrompt = null;
 
-const SKILLS = [
- ["S01","Recherche bibliographique scientifique en nutrition humaine","A"],
- ["S02","Rédaction scientifique et structuration des manuscrits","B"],
- ["S03","Lecture critique et évaluation des preuves","A"],
- ["S04","Méthodologie de recherche et protocoles","B"],
- ["S05","Épidémiologie nutritionnelle","C"],
- ["S06","Biostatistiques et modélisation","C"],
- ["S07","Gestion, qualité et reproductibilité des données nutritionnelles","C"],
- ["S08","Nutrition maternelle, infantile et pratiques ANJE","D"],
- ["S09","Nutrition clinique et santé publique","D"],
- ["S10","Évaluation nutritionnelle et indicateurs","D"],
- ["S11","Sécurité alimentaire, systèmes alimentaires et nutrition","D"],
- ["S12","Communication, publication et valorisation scientifique","B"]
-];
+  const installBtn = document.getElementById("installBtn");
+  const installMessage = document.getElementById("installMessage");
 
-const POLES = [
- ["ARSNH Academy","Formation scientifique interne et développement des compétences."],
- ["ARSNH Research Institute","Recherche en nutrition humaine et santé publique."],
- ["ARSNH Scientific Publications","Valorisation et diffusion de productions scientifiques."],
- ["ARSNH Young Researchers Network","Développement scientifique et échanges entre jeunes chercheurs."],
- ["ARSNH Policy & Nutrition Observatory","Veille et analyse des enjeux nutritionnels."],
- ["ARSNH Innovation & Food Systems","Innovation alimentaire et systèmes alimentaires africains."]
-];
-
-function addCell(row,value){
- const cell=document.createElement("td");
- cell.textContent=value;
- row.appendChild(cell);
-}
-
-function renderModules(){
- const target=document.getElementById("moduleGrid");
- const saved=JSON.parse(localStorage.getItem("arsnh-modules-done")||"[]");
- MODULES.forEach(([number,name])=>{
-  const card=document.createElement("article");
-  card.className="card";
-  const heading=document.createElement("h3");
-  heading.textContent="Module "+number;
-  const desc=document.createElement("p");
-  desc.textContent=name;
-  const link=document.createElement("a");
-  link.className="card-link";
-  link.href="module-"+number+".html";
-  link.textContent="Ouvrir le module →";
-  const label=document.createElement("label");
-  label.style.display="block";
-  label.style.marginTop="12px";
-  label.style.fontSize="13px";
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.checked=saved.includes(number);
-  check.addEventListener("change",()=>{
-   const current=JSON.parse(localStorage.getItem("arsnh-modules-done")||"[]");
-   const next=check.checked
-    ? [...new Set([...current,number])]
-    : current.filter(x=>x!==number);
-   localStorage.setItem("arsnh-modules-done",JSON.stringify(next));
-   updateProgress();
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
   });
-  label.append(check,document.createTextNode(" Marquer comme consulté"));
-  card.append(heading,desc,link,label);
-  target.appendChild(card);
- });
- updateProgress();
-}
 
-function updateProgress(){
- const saved=JSON.parse(localStorage.getItem("arsnh-modules-done")||"[]");
- const count=saved.length;
- document.getElementById("progressBar").style.width=(count/MODULES.length*100)+"%";
- document.getElementById("progressText").textContent=
-  "Progression locale : "+count+" module(s) marqué(s) comme consulté(s) sur "+MODULES.length+".";
-}
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    installMessage.textContent = "ARSNH a été installée avec succès.";
+    installBtn.textContent = "ARSNH INSTALLÉE";
+    installBtn.disabled = true;
+  });
 
-function renderSkills(){
- const target=document.getElementById("skillsTable");
- SKILLS.forEach(skill=>{
-  const row=document.createElement("tr");
-  skill.forEach(value=>addCell(row,value));
-  target.appendChild(row);
- });
-}
+  installBtn.addEventListener("click", async () => {
 
-function renderPoles(){
- const target=document.getElementById("polesGrid");
- POLES.forEach(([name,description],index)=>{
-  const card=document.createElement("article");
-  card.className="card";
-  const number=document.createElement("div");
-  number.className="number";
-  number.textContent=String(index+1).padStart(2,"0");
-  const title=document.createElement("h3");
-  title.textContent=name;
-  const desc=document.createElement("p");
-  desc.textContent=description;
-  card.append(number,title,desc);
-  target.appendChild(card);
- });
-}
+    const isInstalled =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone === true;
 
-document.getElementById("themeButton").addEventListener("click",()=>{
- const root=document.documentElement;
- const next=root.dataset.theme==="dark"?"light":"dark";
- root.dataset.theme=next;
- try{localStorage.setItem("arsnh-theme",next)}catch(error){}
-});
+    if (isInstalled) {
+      installMessage.textContent = "ARSNH est déjà installée sur cet appareil.";
+      return;
+    }
 
-try{
- const savedTheme=localStorage.getItem("arsnh-theme");
- if(savedTheme==="dark"||savedTheme==="light"){
-  document.documentElement.dataset.theme=savedTheme;
- }
-}catch(error){}
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
 
-document.getElementById("resetProgress").addEventListener("click",()=>{
- if(!confirm("Effacer la progression enregistrée sur cet appareil ?"))return;
- localStorage.removeItem("arsnh-modules-done");
- document.querySelectorAll("#moduleGrid input[type=checkbox]").forEach(input=>input.checked=false);
- updateProgress();
-});
+      const choice = await deferredInstallPrompt.userChoice;
 
-document.getElementById("copyFeedback").addEventListener("click",async()=>{
- const text=document.getElementById("feedbackText").value.trim();
- const message=document.getElementById("feedbackMessage");
- if(!text){
-  message.textContent="Écrivez d'abord votre appréciation ou suggestion.";
-  return;
- }
- try{
-  await navigator.clipboard.writeText(text);
-  message.textContent="Votre message a été copié. Vous pouvez le transmettre depuis la page Contact.";
- }catch(error){
-  message.textContent="La copie automatique n'est pas disponible sur ce navigateur. Sélectionnez et copiez votre texte manuellement.";
- }
-});
+      if (choice.outcome === "accepted") {
+        installMessage.textContent = "Installation acceptée. Bienvenue sur ARSNH !";
+      } else {
+        installMessage.textContent = "Installation annulée. Vous pourrez réessayer.";
+      }
 
-document.getElementById("year").textContent=new Date().getFullYear();
-renderModules();
-renderSkills();
-renderPoles();
+      deferredInstallPrompt = null;
+      return;
+    }
+
+    const ua = navigator.userAgent || "";
+    const isIOS =
+      /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      installMessage.textContent =
+        "Sur iPhone ou iPad : ouvrez ARSNH dans Safari, touchez Partager, puis Sur l'écran d'accueil.";
+    } else {
+      installMessage.textContent =
+        "L'installation directe n'est pas disponible ici. Ouvrez ARSNH dans Chrome ou Edge et choisissez Installer ARSNH dans le menu.";
+    }
+  });
 </script>
 </body>
 </html>
