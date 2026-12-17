@@ -100,13 +100,25 @@
     "au","du","de","la","le","un","une","en","par",
     "qui","que","est","sont","the","and","of","to","in"
   ]);
+function decodeEntities(value) {
+  const textarea = document.createElement("textarea");
+  let result = String(value == null ? "" : value);
 
-  function clean(value) {
-    return String(value == null ? "" : value)
-      .replace(/\s+/g, " ")
-      .trim();
+  for (let i = 0; i < 5; i++) {
+    textarea.innerHTML = result;
+    const decoded = textarea.value;
+    if (decoded === result) break;
+    result = decoded;
   }
 
+  return result;
+}
+
+function clean(value) {
+  return decodeEntities(value)
+    .replace(/\s+/g, " ")
+    .trim();
+}
   function norm(value) {
     return clean(value)
       .normalize("NFD")
