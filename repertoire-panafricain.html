@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Répertoire panafricain ARSNH : institutions, plateformes, enquêtes, bases de données et ressources documentaires en nutrition, santé et domaines associés dans les 54 pays africains.">
+<title>Répertoire panafricain | ARSNH</title>
+
+<style>
+:root{
+  --green:#173b32;
+  --green2:#245648;
+  --gold:#d8a94e;
+  --bg:#f3f6f4;
+  --white:#fff;
+  --ink:#26352e;
+  --muted:#697970;
+  --line:#dce5df;
+  --blue:#e9f1f7;
+  --red:#f9e9e7;
+  --yellow:#fff4dc;
+  --radius:13px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6
+}
+a{color:var(--green2);overflow-wrap:anywhere}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:var(--green);color:white;padding:14px 5%;
+  border-bottom:3px solid var(--gold)
+}
+.nav{
+  max-width:1350px;margin:auto;display:flex;
+  justify-content:space-between;align-items:center;
+  gap:18px;flex-wrap:wrap
+}
+.brand{font-weight:800;font-size:20px;letter-spacing:.4px}
+.brand span{color:var(--gold)}
+.navlinks{display:flex;gap:17px;flex-wrap:wrap}
+.navlinks a{color:white;text-decoration:none;font-size:13px}
+.navlinks a:hover{text-decoration:underline;color:var(--gold)}
+.hero{
+  background:linear-gradient(120deg,#173b32,#28614d);
+  color:white;padding:55px 5%
+}
+.hero-inner{max-width:1350px;margin:auto}
+.eyebrow{
+  display:inline-block;border:1px solid #9bb9a9;
+  padding:5px 12px;border-radius:30px;
+  font-size:11px;letter-spacing:1px
+}
+.hero h1{
+  font-size:clamp(28px,4vw,45px);
+  line-height:1.15;max-width:850px;margin:17px 0
+}
+.hero p{max-width:850px;color:#e0ebe5;font-size:16px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  display:inline-block;border:0;border-radius:8px;
+  padding:11px 16px;font-weight:bold;text-decoration:none;
+  background:var(--gold);color:#26352e
+}
+.btn.secondary{background:transparent;color:white;border:1px solid #c3d3ca}
+main{max-width:1350px;margin:30px auto;padding:0 20px}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:13px
+}
+.stat,.panel,.source-card,.region-card{
+  background:white;border:1px solid var(--line);
+  border-radius:var(--radius)
+}
+.stat{padding:18px}
+.stat strong{display:block;font-size:27px;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+.section-title{color:var(--green);font-size:23px;margin:32px 0 13px}
+.section-intro{color:var(--muted);font-size:14px;margin-top:-7px}
+.panel{padding:20px}
+.regions{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px
+}
+.region-card{padding:13px;text-align:center}
+.region-card strong{display:block;color:var(--green);font-size:14px}
+.region-card span{font-size:12px;color:var(--muted)}
+.filters{
+  display:grid;
+  grid-template-columns:2fr repeat(3,1fr);
+  gap:12px;margin-bottom:13px
+}
+.filters.second{grid-template-columns:repeat(4,1fr)}
+input,select{
+  width:100%;padding:12px;border:1px solid #cbd8d0;
+  border-radius:8px;background:white;color:var(--ink);
+  min-width:0
+}
+input:focus,select:focus{
+  outline:2px solid #9ab7a7;border-color:var(--green2)
+}
+.filter-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.action{
+  padding:9px 13px;border:1px solid var(--line);
+  background:white;color:var(--green);border-radius:7px;
+  font-weight:bold;font-size:13px
+}
+.action.primary{background:var(--green);color:white}
+.results-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+  margin:20px 0 12px
+}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.source-card{padding:19px;min-width:0}
+.source-card h3{color:var(--green);font-size:18px;margin:8px 0}
+.source-card p{font-size:13px;margin:7px 0}
+.source-meta{font-size:12px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.pill{
+  background:#edf3ef;color:#315b48;
+  padding:4px 8px;border-radius:5px;font-size:11px
+}
+.status{
+  display:inline-block;padding:4px 9px;
+  border-radius:20px;font-size:11px;font-weight:bold
+}
+.status.verified{background:#e3f3e8;color:#21623c}
+.status.pending{background:var(--yellow);color:#805b17}
+.status.unavailable{background:var(--red);color:#973c36}
+.card-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:13px}
+.card-actions a,.card-actions button{
+  font-size:12px;font-weight:bold
+}
+.card-actions button{
+  border:0;background:none;color:var(--green2);padding:0
+}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+summary{font-size:12px;color:var(--green2);font-weight:bold;cursor:pointer}
+.details-content{padding-top:8px}
+.details-content p{font-size:12px}
+.empty{
+  grid-column:1/-1;background:white;border:1px dashed #bdcec3;
+  padding:30px;text-align:center;border-radius:12px;color:var(--muted)
+}
+.notice{
+  padding:15px 17px;border-left:4px solid var(--gold);
+  background:#fff8e9;border-radius:5px;margin:20px 0;font-size:13px
+}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.legend span{font-size:12px}
+.small{font-size:12px;color:var(--muted)}
+footer{
+  margin-top:50px;background:var(--green);
+  color:#e2ebe5;padding:27px 5%;text-align:center;font-size:13px
+}
+footer a{color:var(--gold)}
+.hidden{display:none!important}
+@media(max-width:950px){
+  .regions{grid-template-columns:repeat(3,1fr)}
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .filters.second{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .results{grid-template-columns:1fr}
+  .regions{grid-template-columns:repeat(2,1fr)}
+  .filters,.filters.second{grid-template-columns:1fr}
+  .navlinks{gap:10px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">ARSNH <span>| RÉPERTOIRE AFRIQUE</span></div>
+    <nav class="navlinks">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a href="recherche.html">Recherche</a>
+      <a href="laboratoire-donnees.html">Laboratoire</a>
+      <a href="data-hub.html">Data Hub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">OBSERVATOIRE DOCUMENTAIRE CONTINENTAL</span>
+    <h1>Répertoire panafricain des données en nutrition, santé et développement</h1>
+    <p>
+      Identifier, explorer et documenter les institutions, systèmes
+      d'information, plateformes nationales, enquêtes, bases de données,
+      rapports et ressources scientifiques des pays africains.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="#explorer">Explorer le répertoire</a>
+      <a class="btn secondary" href="#methodologie">Méthodologie documentaire</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="stats">
+    <div class="stat">
+      <strong>54</strong>
+      <span>Pays africains couverts par le périmètre</span>
+    </div>
+    <div class="stat">
+      <strong id="statSources">0</strong>
+      <span>Fiches documentaires chargées</span>
+    </div>
+    <div class="stat">
+      <strong id="statVerified">0</strong>
+      <span>Sources vérifiées</span>
+    </div>
+    <div class="stat">
+      <strong id="statCountries">0</strong>
+      <span>Pays disposant d'au moins une fiche</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">Couverture géographique</h2>
+  <p class="section-intro">
+    Le répertoire est organisé en cinq grandes régions africaines.
+    Les pays sont répertoriés même lorsque leurs sources restent à documenter.
+  </p>
+
+  <section class="regions" id="regions">
+    <div class="region-card"><strong>Afrique de l'Ouest</strong><span>16 pays</span></div>
+    <div class="region-card"><strong>Afrique centrale</strong><span>9 pays</span></div>
+    <div class="region-card"><strong>Afrique du Nord</strong><span>6 pays</span></div>
+    <div class="region-card"><strong>Afrique de l'Est</strong><span>18 pays</span></div>
+    <div class="region-card"><strong>Afrique australe</strong><span>5 pays</span></div>
+  </section>
+
+  <h2 class="section-title" id="explorer">Explorer les ressources documentaires</h2>
+  <p class="section-intro">
+    Recherche par pays, région, domaine, type de ressource ou niveau de vérification.
+  </p>
+
+  <section class="panel">
+    <div class="filters">
+      <input id="search" type="search"
+        placeholder="Rechercher : institution, enquête, indicateur, plateforme...">
+      <select id="regionFilter">
+        <option value="">Toutes les régions</option>
+        <option>Afrique de l'Ouest</option>
+        <option>Afrique centrale</option>
+        <option>Afrique du Nord</option>
+        <option>Afrique de l'Est</option>
+        <option>Afrique australe</option>
+      </select>
+      <select id="countryFilter">
+        <option value="">Tous les pays</option>
+      </select>
+      <select id="domainFilter">
+        <option value="">Tous les domaines</option>
+        <option>Nutrition</option>
+        <option>Santé</option>
+        <option>Agriculture</option>
+        <option>Sécurité alimentaire</option>
+        <option>Démographie et statistiques</option>
+        <option>Recherche scientifique</option>
+      </select>
+    </div>
+
+    <div class="filters second">
+      <select id="typeFilter">
+        <option value="">Tous les types de ressources</option>
+        <option>Plateforme nationale</option>
+        <option>Enquête nationale</option>
+        <option>Base de données</option>
+        <option>Institution</option>
+        <option>Rapport</option>
+        <option>Observatoire</option>
+        <option>Portail documentaire</option>
+        <option>Publication scientifique</option>
+        <option>Autre</option>
+      </select>
+
+      <select id="statusFilter">
+        <option value="">Tous les statuts</option>
+        <option value="verifiee">Vérifiée</option>
+        <option value="a_verifier">À vérifier</option>
+        <option value="indisponible">Indisponible</option>
+      </select>
+
+      <input id="yearFilter" type="number" min="1900" max="2100"
+        placeholder="Année concernée">
+      <select id="sortFilter">
+        <option value="country">Trier : pays</option>
+        <option value="name">Trier : nom</option>
+        <option value="domain">Trier : domaine</option>
+        <option value="recent">Trier : vérification récente</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button class="action primary" id="applyFilters">Appliquer les filtres</button>
+      <button class="action" id="resetFilters">Réinitialiser</button>
+      <button class="action" id="exportCsv">Exporter les résultats CSV</button>
+    </div>
+
+    <div class="results-head">
+      <strong id="resultCount">Chargement du catalogue...</strong>
+      <span class="small" id="databaseStatus">Connexion à la base documentaire...</span>
+    </div>
+
+    <div class="legend">
+      <span><span class="status verified">Vérifiée</span> Source contrôlée</span>
+      <span><span class="status pending">À vérifier</span> Contrôle nécessaire</span>
+      <span><span class="status unavailable">Indisponible</span> Accès non confirmé</span>
+    </div>
+
+    <div class="results" id="results">
+      <div class="empty">Chargement du répertoire...</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Domaines documentaires</h2>
+  <section class="panel">
+    <div class="pills">
+      <span class="pill">Nutrition humaine</span>
+      <span class="pill">Malnutrition aiguë et chronique</span>
+      <span class="pill">Diversité alimentaire</span>
+      <span class="pill">Alimentation du nourrisson et du jeune enfant</span>
+      <span class="pill">Santé publique</span>
+      <span class="pill">Épidémiologie</span>
+      <span class="pill">Agriculture et production alimentaire</span>
+      <span class="pill">Sécurité alimentaire</span>
+      <span class="pill">Résilience et vulnérabilité</span>
+      <span class="pill">Démographie</span>
+      <span class="pill">Statistiques nationales</span>
+      <span class="pill">Recherche scientifique</span>
+    </div>
+    <p class="small">
+      Les domaines peuvent être croisés dans les fiches lorsque les ressources
+      couvrent plusieurs secteurs.
+    </p>
+  </section>
+
+  <h2 class="section-title" id="methodologie">Méthodologie et qualité documentaire</h2>
+  <section class="panel">
+    <h3>Critères de documentation</h3>
+    <p>
+      Chaque ressource doit être documentée à partir de son institution
+      responsable ou d'une source documentaire fiable.
+    </p>
+    <ul>
+      <li>Nom officiel et organisme responsable.</li>
+      <li>Pays, région et couverture géographique.</li>
+      <li>Domaines, indicateurs et variables disponibles.</li>
+      <li>Type de données, population cible et période couverte.</li>
+      <li>Méthodes de collecte, échantillonnage et limites documentées.</li>
+      <li>Rapports, bases téléchargeables et références bibliographiques.</li>
+      <li>Modalités d'accès, licences et éventuelles restrictions.</li>
+      <li>URL officielle et date de dernière vérification.</li>
+    </ul>
+
+    <h3>Interprétation des statuts</h3>
+    <p>
+      <strong>Vérifiée :</strong> l'identité de la source, son institution
+      responsable et son adresse ont été contrôlées.
+    </p>
+    <p>
+      <strong>À vérifier :</strong> des informations existent, mais leur
+      confirmation documentaire est encore nécessaire.
+    </p>
+    <p>
+      <strong>Indisponible :</strong> l'accès à la ressource n'a pas pu être
+      confirmé lors du contrôle. Cela ne signifie pas nécessairement que
+      la ressource n'existe plus.
+    </p>
+
+    <div class="notice">
+      ARSNH est un répertoire documentaire indépendant. Il facilite
+      l'identification et l'accès aux sources, mais ne revendique ni la
+      propriété ni la production des données hébergées par les institutions
+      nationales et internationales.
+    </div>
+  </section>
+
+  <h2 class="section-title">Utilisation scientifique des données</h2>
+  <section class="panel">
+    <p>
+      Avant toute analyse, l'utilisateur doit consulter la documentation
+      méthodologique, vérifier la population cible, la représentativité,
+      les définitions des indicateurs, les périodes de collecte et les
+      conditions d'utilisation des données.
+    </p>
+    <p>
+      Les fichiers soumis à restriction ou contenant des informations
+      personnelles ne doivent pas être diffusés sans autorisation.
+      Les données individuelles doivent être utilisées conformément aux
+      règles éthiques, réglementaires et institutionnelles applicables.
+    </p>
+    <p>
+      <a href="laboratoire-donnees.html">Accéder au Laboratoire de données ARSNH</a>
+      pour les travaux de traitement et d'analyse lorsque les données
+      peuvent légalement être utilisées.
+    </p>
+  </section>
+
+  <p class="small" style="margin-top:22px">
+    Version de l'interface : 1.0 · Base documentaire externe :
+    repertoire-afrique.json
+  </p>
+</main>
+
+<footer>
+  <strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong><br>
+  La rigueur scientifique au service de la nutrition et de la santé des populations.<br>
+  <a href="index.html">Retour au site ARSNH</a>
+</footer>
+
+<script>
+"use strict";
+
+/* =====================================================
+   1. PÉRIMÈTRE DES 54 PAYS AFRICAINS
+===================================================== */
+
+const countryRegions = {
+  "Afrique de l'Ouest": [
+    "Bénin","Burkina Faso","Cap-Vert","Côte d'Ivoire",
+    "Gambie","Ghana","Guinée","Guinée-Bissau","Liberia",
+    "Mali","Mauritanie","Niger","Nigeria","Sénégal",
+    "Sierra Leone","Togo"
+  ],
+  "Afrique centrale": [
+    "Angola","Cameroun","République centrafricaine","Tchad",
+    "Congo","République démocratique du Congo",
+    "Guinée équatoriale","Gabon","Sao Tomé-et-Principe"
+  ],
+  "Afrique du Nord": [
+    "Algérie","Égypte","Libye","Maroc","Soudan","Tunisie"
+  ],
+  "Afrique de l'Est": [
+    "Burundi","Comores","Djibouti","Érythrée","Éthiopie",
+    "Kenya","Madagascar","Malawi","Maurice","Mozambique",
+    "Rwanda","Seychelles","Somalie","Soudan du Sud",
+    "Tanzanie","Ouganda","Zambie","Zimbabwe"
+  ],
+  "Afrique australe": [
+    "Afrique du Sud","Botswana","Eswatini","Lesotho","Namibie"
+  ]
+};
+
+const allCountries = Object.entries(countryRegions)
+  .flatMap(([region,countries]) =>
+    countries.map(country => ({country,region}))
+  );
+
+/* =====================================================
+   2. CONNEXION À LA BASE DOCUMENTAIRE JSON
+===================================================== */
+
+let sources = [];
+let filteredSources = [];
+
+const $ = id => document.getElementById(id);
+
+function normalize(value){
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase()
+    .trim();
+}
+
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function getRegion(country){
+  return allCountries.find(item=>item.country===country)?.region || "";
+}
+
+function normalizeStatus(status){
+  const value=normalize(status);
+  if(["verifiee","verifie","verified"].includes(value)) return "verifiee";
+  if(["indisponible","unavailable"].includes(value)) return "indisponible";
+  return "a_verifier";
+}
+
+function statusLabel(status){
+  const value=normalizeStatus(status);
+  if(value==="verifiee") return "Vérifiée";
+  if(value==="indisponible") return "Indisponible";
+  return "À vérifier";
+}
+
+function statusClass(status){
+  const value=normalizeStatus(status);
+  if(value==="verifiee") return "verified";
+  if(value==="indisponible") return "unavailable";
+  return "pending";
+}
+
+async function loadDatabase(){
+  try{
+    const response=await fetch("repertoire-afrique.json",{
+      cache:"no-store"
+    });
+
+    if(!response.ok){
+      throw new Error("Fichier JSON introuvable ou inaccessible.");
+    }
+
+    const data=await response.json();
+
+    if(!data || !Array.isArray(data.sources)){
+      throw new Error("Structure JSON incorrecte : tableau sources absent.");
+    }
+
+    sources=data.sources.map((source,index)=>({
+      ...source,
+      id:source.id || "source-"+(index+1),
+      region:source.region || getRegion(source.country),
+      domains:Array.isArray(source.domains)?source.domains:[],
+      indicators:Array.isArray(source.indicators)?source.indicators:[],
+      dataTypes:Array.isArray(source.dataTypes)?source.dataTypes:[],
+      years:Array.isArray(source.years)?source.years:[],
+      reports:Array.isArray(source.reports)?source.reports:[],
+      methods:source.methods || "",
+      limitations:source.limitations || "",
+      access:source.access || "",
+      license:source.license || "",
+      status:normalizeStatus(source.status)
+    }));
+
+    $("databaseStatus").textContent=
+      "Base chargée : "+(data.metadata?.version || "version non renseignée");
+
+    render();
+  }catch(error){
+    sources=[];
+    $("databaseStatus").textContent=
+      "Base documentaire non chargée : "+error.message;
+    render();
+
+    $("results").innerHTML=
+      '<div class="empty"><strong>Le catalogue documentaire doit encore être alimenté.</strong><br><br>'+
+      'Le fichier repertoire-afrique.json doit être présent à la racine du dépôt ARSNH.<br>'+
+      'Aucune source n’est inventée ou affichée comme vérifiée.</div>';
+  }
+}
+
+/* =====================================================
+   3. INITIALISATION DES FILTRES
+===================================================== */
+
+function initializeCountries(){
+  const select=$("countryFilter");
+
+  allCountries
+    .sort((a,b)=>a.country.localeCompare(b.country,"fr"))
+    .forEach(item=>{
+      const option=document.createElement("option");
+      option.value=item.country;
+      option.textContent=item.country;
+      select.appendChild(option);
+    });
+}
+
+/* =====================================================
+   4. RECHERCHE MULTICRITÈRE
+===================================================== */
+
+function sourceMatches(source){
+  const query=normalize($("search").value);
+  const region=$("regionFilter").value;
+  const country=$("countryFilter").value;
+  const domain=$("domainFilter").value;
+  const type=$("typeFilter").value;
+  const status=$("statusFilter").value;
+  const year=$("yearFilter").value.trim();
+
+  const searchable=[
+    source.name,source.institution,source.country,source.region,
+    source.description,source.type,source.coverage,
+    source.methods,source.access,source.license,
+    ...(source.domains||[]),
+    ...(source.indicators||[]),
+    ...(source.dataTypes||[]),
+    ...(source.years||[])
+  ].join(" ");
+
+  const matchesQuery=!query || normalize(searchable).includes(query);
+  const matchesRegion=!region || source.region===region;
+  const matchesCountry=!country || source.country===country;
+  const matchesDomain=!domain || source.domains.includes(domain);
+  const matchesType=!type || source.type===type;
+  const matchesStatus=!status || source.status===status;
+  const matchesYear=!year ||
+    (source.years||[]).some(y=>String(y).includes(year));
+
+  return matchesQuery && matchesRegion && matchesCountry &&
+    matchesDomain && matchesType && matchesStatus && matchesYear;
+}
+
+function sortSources(items){
+  const mode=$("sortFilter").value;
+  return [...items].sort((a,b)=>{
+    if(mode==="name") return (a.name||"").localeCompare(b.name||"","fr");
+    if(mode==="domain") return (a.domains?.[0]||"").localeCompare(b.domains?.[0]||"","fr");
+    if(mode==="recent") return (b.lastVerified||"").localeCompare(a.lastVerified||"");
+    return (a.country||"").localeCompare(b.country||"","fr");
+  });
+}
+
+/* =====================================================
+   5. AFFICHAGE DES FICHES DOCUMENTAIRES
+===================================================== */
+
+function createCard(source){
+  const card=document.createElement("article");
+  card.className="source-card";
+
+  const domains=(source.domains||[])
+    .map(d=>'<span class="pill">'+escapeHtml(d)+'</span>').join("");
+
+  const indicators=(source.indicators||[])
+    .map(d=>'<span class="pill">'+escapeHtml(d)+'</span>').join("");
+
+  const years=(source.years||[]).map(escapeHtml).join(", ") || "Non précisée";
+  const dataTypes=(source.dataTypes||[]).map(escapeHtml).join(", ") || "Non précisés";
+
+  const safeUrl=source.url && /^https?:\/\//i.test(source.url)
+    ? source.url : "";
+
+  card.innerHTML=`
+    <div class="source-meta">${escapeHtml(source.country)} · ${escapeHtml(source.region)}</div>
+    <h3>${escapeHtml(source.name || "Ressource sans nom")}</h3>
+    <p><strong>Institution :</strong> ${escapeHtml(source.institution || "À documenter")}</p>
+    <p>${escapeHtml(source.description || "Description documentaire à compléter.")}</p>
+    <div class="pills">${domains}</div>
+    <span class="status ${statusClass(source.status)}">${statusLabel(source.status)}</span>
+
+    <details>
+      <summary>Consulter la fiche documentaire complète</summary>
+      <div class="details-content">
+        <p><strong>Type :</strong> ${escapeHtml(source.type || "À documenter")}</p>
+        <p><strong>Couverture géographique :</strong> ${escapeHtml(source.coverage || "À documenter")}</p>
+        <p><strong>Types de données :</strong> ${dataTypes}</p>
+        <p><strong>Indicateurs :</strong></p>
+        <div class="pills">${indicators || "À documenter"}</div>
+        <p><strong>Périodes disponibles :</strong> ${years}</p>
+        <p><strong>Fréquence de mise à jour :</strong> ${escapeHtml(source.frequency || "Non documentée")}</p>
+        <p><strong>Méthodes :</strong> ${escapeHtml(source.methods || "À documenter")}</p>
+        <p><strong>Modalités d'accès :</strong> ${escapeHtml(source.access || "À documenter")}</p>
+        <p><strong>Licence et restrictions :</strong> ${escapeHtml(source.license || "À documenter")}</p>
+        <p><strong>Limites documentées :</strong> ${escapeHtml(source.limitations || "À documenter")}</p>
+        <p><strong>Documents et rapports :</strong> ${escapeHtml((source.reports||[]).join(" ; ") || "À documenter")}</p>
+        <p><strong>Dernière vérification :</strong> ${escapeHtml(source.lastVerified || "Non renseignée")}</p>
+        <p><strong>Référence :</strong> ${escapeHtml(source.reference || "À documenter")}</p>
+      </div>
+    </details>
+
+    <div class="card-actions">
+      ${safeUrl
+        ? '<a href="'+escapeHtml(safeUrl)+'" target="_blank" rel="noopener noreferrer">Consulter la source officielle ↗</a>'
+        : '<span class="small">Adresse officielle non confirmée</span>'}
+    </div>
+  `;
+
+  return card;
+}
+
+/* =====================================================
+   6. MISE À JOUR DES RÉSULTATS ET INDICATEURS
+===================================================== */
+
+function render(){
+  const filtered=sortSources(sources.filter(sourceMatches));
+  filteredSources=filtered;
+
+  const verified=sources.filter(s=>s.status==="verifiee");
+  const countriesWithSources=new Set(sources.map(s=>s.country).filter(Boolean));
+
+  $("statSources").textContent=sources.length;
+  $("statVerified").textContent=verified.length;
+  $("statCountries").textContent=countriesWithSources.size;
+  $("resultCount").textContent=filtered.length+" ressource(s) trouvée(s)";
+
+  const container=$("results");
+  container.replaceChildren();
+
+  if(filtered.length===0){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent=sources.length===0
+      ? "La base documentaire ne contient pas encore de fiches. Elle sera enrichie avec des sources documentées et vérifiées."
+      : "Aucune ressource ne correspond aux critères sélectionnés.";
+    container.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(source=>container.appendChild(createCard(source)));
+}
+
+/* =====================================================
+   7. RÉINITIALISATION
+===================================================== */
+
+function resetFilters(){
+  ["search","regionFilter","countryFilter","domainFilter",
+   "typeFilter","statusFilter","yearFilter"].forEach(id=>{
+    $(id).value="";
+  });
+  $("sortFilter").value="country";
+  render();
+}
+
+/* =====================================================
+   8. EXPORT DES RÉSULTATS EN CSV
+===================================================== */
+
+function exportCSV(){
+  if(filteredSources.length===0){
+    alert("Aucun résultat à exporter.");
+    return;
+  }
+
+  const headers=[
+    "Identifiant","Pays","Région","Nom","Institution","Type",
+    "Description","Domaines","Indicateurs","Types de données",
+    "Périodes","Couverture","Fréquence","Méthodes",
+    "Accès","Licence","Limites","Rapports",
+    "URL","Statut","Dernière vérification","Référence"
+  ];
+
+  const rows=filteredSources.map(s=>[
+    s.id,s.country,s.region,s.name,s.institution,s.type,
+    s.description,(s.domains||[]).join(" ; "),
+    (s.indicators||[]).join(" ; "),
+    (s.dataTypes||[]).join(" ; "),
+    (s.years||[]).join(" ; "),
+    s.coverage,s.frequency,s.methods,s.access,s.license,
+    s.limitations,(s.reports||[]).join(" ; "),
+    s.url,statusLabel(s.status),s.lastVerified,s.reference
+  ]);
+
+  const quote=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+  const csv="\uFEFF"+[headers,...rows]
+    .map(row=>row.map(quote).join(";")).join("\r\n");
+
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="arsnh-repertoire-afrique.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* =====================================================
+   9. ÉVÉNEMENTS
+===================================================== */
+
+initializeCountries();
+
+["search","yearFilter"].forEach(id=>{
+  $(id).addEventListener("input",render);
+});
+
+["regionFilter","countryFilter","domainFilter","typeFilter",
+ "statusFilter","sortFilter"].forEach(id=>{
+  $(id).addEventListener("change",render);
+});
+
+$("applyFilters").addEventListener("click",render);
+$("resetFilters").addEventListener("click",resetFilters);
+$("exportCsv").addEventListener("click",exportCSV);
+
+loadDatabase();
+</script>
+</body>
+</html>
