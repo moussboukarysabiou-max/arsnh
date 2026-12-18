@@ -1,0 +1,146 @@
+
+{
+  "metadata": {
+    "title": "Répertoire panafricain des données en nutrition et santé",
+    "institution": "ARSNH",
+    "version": "1.0.0",
+    "language": "fr",
+    "geographic_scope": "Afrique",
+    "country_count": 54,
+    "description": "Base documentaire panafricaine des institutions, plateformes, enquêtes, bases de données et ressources scientifiques.",
+    "created": "2026-12-18",
+    "last_updated": "2026-12-18",
+    "methodology": "Les ressources doivent être documentées à partir de sources institutionnelles ou documentaires fiables. Aucune adresse, disponibilité ou caractéristique ne doit être inventée.",
+    "verification_policy": {
+      "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
+      "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
+      "indisponible": "Accès non confirmé lors du dernier contrôle."
+    }
+  },
+  "domains": [
+    "Nutrition",
+    "Santé",
+    "Agriculture",
+    "Sécurité alimentaire",
+    "Démographie et statistiques",
+    "Recherche scientifique"
+  ],
+  "resource_types": [
+    "Plateforme nationale",
+    "Enquête nationale",
+    "Base de données",
+    "Institution",
+    "Rapport",
+    "Observatoire",
+    "Portail documentaire",
+    "Publication scientifique",
+    "Autre"
+  ],
+  "regions": [
+    {
+      "name": "Afrique de l'Ouest",
+      "country_count": 16
+    },
+    {
+      "name": "Afrique centrale",
+      "country_count": 9
+    },
+    {
+      "name": "Afrique du Nord",
+      "country_count": 6
+    },
+    {
+      "name": "Afrique de l'Est",
+      "country_count": 18
+    },
+    {
+      "name": "Afrique australe",
+      "country_count": 5
+    }
+  ],
+  "countries": [
+    {"name":"Bénin","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Burkina Faso","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Cap-Vert","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Côte d'Ivoire","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Gambie","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Ghana","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Guinée","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Guinée-Bissau","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Liberia","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Mali","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Mauritanie","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Niger","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Nigeria","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Sénégal","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Sierra Leone","region":"Afrique de l'Ouest","status":"a_documenter"},
+    {"name":"Togo","region":"Afrique de l'Ouest","status":"a_documenter"},
+
+    {"name":"Angola","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"Cameroun","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"République centrafricaine","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"Tchad","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"Congo","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"République démocratique du Congo","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"Guinée équatoriale","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"Gabon","region":"Afrique centrale","status":"a_documenter"},
+    {"name":"Sao Tomé-et-Principe","region":"Afrique centrale","status":"a_documenter"},
+
+    {"name":"Algérie","region":"Afrique du Nord","status":"a_documenter"},
+    {"name":"Égypte","region":"Afrique du Nord","status":"a_documenter"},
+    {"name":"Libye","region":"Afrique du Nord","status":"a_documenter"},
+    {"name":"Maroc","region":"Afrique du Nord","status":"a_documenter"},
+    {"name":"Soudan","region":"Afrique du Nord","status":"a_documenter"},
+    {"name":"Tunisie","region":"Afrique du Nord","status":"a_documenter"},
+
+    {"name":"Burundi","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Comores","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Djibouti","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Érythrée","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Éthiopie","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Kenya","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Madagascar","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Malawi","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Maurice","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Mozambique","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Rwanda","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Seychelles","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Somalie","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Soudan du Sud","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Tanzanie","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Ouganda","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Zambie","region":"Afrique de l'Est","status":"a_documenter"},
+    {"name":"Zimbabwe","region":"Afrique de l'Est","status":"a_documenter"},
+
+    {"name":"Afrique du Sud","region":"Afrique australe","status":"a_documenter"},
+    {"name":"Botswana","region":"Afrique australe","status":"a_documenter"},
+    {"name":"Eswatini","region":"Afrique australe","status":"a_documenter"},
+    {"name":"Lesotho","region":"Afrique australe","status":"a_documenter"},
+    {"name":"Namibie","region":"Afrique australe","status":"a_documenter"}
+  ],
+  "sources": [],
+  "source_record_schema": {
+    "id": "Identifiant unique et stable",
+    "name": "Nom officiel de la ressource",
+    "country": "Pays concerné",
+    "region": "Région africaine",
+    "institution": "Institution responsable",
+    "type": "Type de ressource",
+    "domains": ["Domaines couverts"],
+    "description": "Présentation précise de la ressource",
+    "url": "Adresse officielle contrôlée",
+    "coverage": "Couverture géographique",
+    "dataTypes": ["Types de données disponibles"],
+    "indicators": ["Indicateurs et variables documentés"],
+    "years": ["Années effectivement couvertes"],
+    "frequency": "Fréquence de mise à jour",
+    "methods": "Méthodes de collecte et d'analyse documentées",
+    "access": "Conditions d'accès et modalités de téléchargement",
+    "license": "Licence et restrictions d'utilisation",
+    "limitations": "Limites méthodologiques et documentaires",
+    "reports": ["Titres et liens des rapports disponibles"],
+    "reference": "Référence bibliographique ou institutionnelle",
+    "status": "verifiee, a_verifier ou indisponible",
+    "lastVerified": "Date du dernier contrôle au format AAAA-MM-JJ"
+  }
+}
