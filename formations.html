@@ -1,97 +1,908 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Référentiel pédagogique ARSNH : 15 modules en nutrition humaine, épidémiologie, méthodologie, biostatistique, science des données et production scientifique.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b32">
-<title>Formations | ARSNH</title>
+<meta name="description" content="Académie ARSNH : 36 modules de formation approfondie en nutrition humaine, sciences des aliments, nutrition clinique, santé publique, recherche et sciences des données.">
+<title>Formations scientifiques | ARSNH</title>
 <style>
-:root{--green:#173b32;--green2:#245d4d;--light:#eef5f0;--gold:#d6a84f;--ink:#20312c;--muted:#65746e;--white:#fff;--border:#e1e9e4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7faf8;line-height:1.65}a{text-decoration:none;color:inherit}.container{width:min(1120px,92%);margin:auto}
-.site-header{background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px}.brand img{width:43px;height:43px;object-fit:contain}.brand-copy{display:flex;flex-direction:column;line-height:1.25}.brand-name{font-size:21px;font-weight:800;color:var(--green)}.brand-sub{font-size:11px;color:var(--muted)}.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.nav a{font-size:13px;font-weight:600;color:#354b42}.nav a:hover,.nav a.active{color:#16805b}.nav-cta{background:var(--green)!important;color:white!important;padding:10px 15px;border-radius:8px}.menu-toggle{display:none;border:1px solid var(--border);background:white;padding:9px 12px;border-radius:8px}
-.hero{background:linear-gradient(125deg,#14382f,#28644f);color:white;padding:62px 0 52px}.hero-content{max-width:820px}.eyebrow{color:#e7c77d;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.13;margin:14px 0}.hero p{font-size:17px;color:#e4eee8;max-width:760px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;padding:12px 18px;border-radius:8px;font-weight:700;font-size:14px}.btn-light{background:white;color:var(--green)}.btn-outline{border:1px solid #b7d0c2;color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:32px;max-width:680px}.stat{background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:14px}.stat strong{display:block;font-size:25px;color:#f2d48e}.stat span{font-size:12px;color:#e3eee8}
-.section{padding:46px 0}.section-heading{max-width:790px;margin-bottom:23px}.section-heading h2{font-size:29px;color:var(--green);margin:0 0 8px}.section-heading p{color:var(--muted);margin:0}.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:34px}.info-panel,.notice{background:white;border:1px solid var(--border);border-radius:14px;padding:21px}.info-panel h3,.notice h3{margin-top:0;color:var(--green)}.notice{background:#fff9eb;border-color:#f0dfb8}.notice p{margin-bottom:0;color:#65573c}
-.domain-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 30px}.domain{background:white;border:1px solid var(--border);border-radius:11px;padding:14px}.domain strong{display:block;color:var(--green);font-size:14px}.domain span{font-size:12px;color:var(--muted)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.filter-btn{border:1px solid var(--border);background:white;padding:9px 13px;border-radius:30px;color:#42574d;font-weight:600;cursor:pointer}.filter-btn.active{background:var(--green);color:white;border-color:var(--green)}.module-list{display:grid;gap:13px}.module{background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}.module[hidden]{display:none}.module summary{list-style:none;cursor:pointer;padding:18px;display:flex;align-items:center;gap:15px}.module summary::-webkit-details-marker{display:none}.module summary:hover{background:#f8fbf9}.module-code{flex:0 0 52px;height:52px;border-radius:11px;background:var(--light);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:14px}.module-title{flex:1}.module-title h3{margin:0;color:var(--green);font-size:17px}.module-title p{margin:4px 0 0;color:var(--muted);font-size:13px}.module-arrow{font-size:22px;color:var(--green)}.module[open] .module-arrow{transform:rotate(180deg)}.module-content{padding:0 22px 22px 85px;border-top:1px solid var(--border)}.module-content h4{color:var(--green);margin:17px 0 5px}.module-content ul{padding-left:20px;margin:6px 0}.module-content li{margin:4px 0}.module-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tag{background:#eef5f0;color:#315c48;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:700}.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.level{background:#f6f9f7;border:1px solid var(--border);border-radius:9px;padding:12px}.level strong{color:var(--green);font-size:13px}.level p{margin:5px 0 0;font-size:13px}.practice{background:#fff9eb;border-left:3px solid var(--gold);padding:11px 14px;border-radius:0 8px 8px 0;margin-top:12px;font-size:14px}.course-link{display:inline-block;margin-top:15px;padding:10px 15px;background:var(--green);color:white;border-radius:8px;font-weight:700;font-size:13px}.course-link:hover{background:var(--green2)}.course-pending{display:inline-block;margin-top:15px;padding:9px 13px;background:#f1f3f2;color:#596760;border-radius:8px;font-size:13px;font-weight:700}
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.method-card{background:white;border:1px solid var(--border);border-radius:12px;padding:18px}.method-card h3{font-size:16px;color:var(--green);margin-top:0}.method-card p{font-size:14px;color:var(--muted);margin-bottom:0}.cta{background:var(--green);color:white;border-radius:16px;padding:30px;margin:12px 0 42px}.cta h2{margin:0 0 8px;font-size:25px}.cta p{color:#e0ebe5;max-width:720px}.cta a{display:inline-block;background:white;color:var(--green);padding:11px 17px;border-radius:8px;font-weight:700}footer{background:#112e27;color:#dce9e2;padding:28px 0;font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#f0d18c}
-@media(max-width:850px){.menu-toggle{display:block}.header-inner{flex-wrap:wrap;padding:12px 0}.nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:10px 0}.nav.open{display:flex}.nav a{padding:8px}.intro-grid{grid-template-columns:1fr}.domain-list{grid-template-columns:1fr 1fr}.method-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.hero{padding:43px 0}.stats{grid-template-columns:1fr}.domain-list,.method-grid,.level-grid{grid-template-columns:1fr}.module summary{padding:14px;gap:10px}.module-code{flex-basis:44px;height:44px}.module-title h3{font-size:15px}.module-content{padding:0 15px 18px}}
+:root{
+ --green:#173b32;--green2:#285b49;--gold:#d8a94e;
+ --cream:#f7f8f5;--white:#fff;--ink:#23312c;
+ --muted:#68766f;--line:#e1e8e2;--soft:#edf3ee;
+ --shadow:0 8px 28px rgba(23,59,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+ font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.65}
+a{color:inherit}
+header{background:var(--green);color:white}
+.topbar{max-width:1250px;margin:auto;padding:17px 22px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.3px}
+.brand img{width:48px;height:48px;object-fit:contain;background:white;border-radius:9px;padding:4px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#fff;font-size:.9rem;opacity:.92}
+nav a:hover{color:var(--gold)}
+.hero{max-width:1250px;margin:auto;padding:58px 22px 62px}
+.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;
+ max-width:850px;margin:12px 0}
+.hero p{max-width:800px;color:#e0e9e3;font-size:1.08rem}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:30px}
+.stat strong{display:block;color:var(--gold);font-size:1.7rem}
+.stat span{font-size:.85rem;color:#e0e9e3}
+main{max-width:1250px;margin:auto;padding:30px 22px 70px}
+.notice{border-left:4px solid var(--gold);background:#fff8e9;
+ padding:16px 19px;border-radius:8px;margin-bottom:27px;font-size:.94rem}
+.section-heading{margin:38px 0 18px}
+.section-heading h2{color:var(--green);font-size:1.7rem;margin:0 0 5px}
+.section-heading p{color:var(--muted);margin:0}
+.toolbar{background:white;border:1px solid var(--line);border-radius:13px;
+ padding:17px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;
+ box-shadow:var(--shadow)}
+input,select{width:100%;padding:13px 14px;border:1px solid #d5dfd7;
+ border-radius:8px;background:white;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid #b6cfbd;border-color:var(--green2)}
+.results-line{display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin:20px 0;color:var(--muted);font-size:.92rem}
+.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.domain{border:1px solid var(--line);background:white;padding:17px;
+ border-radius:11px;text-align:left;cursor:pointer;transition:.2s}
+.domain:hover,.domain.active{border-color:var(--green2);background:var(--soft)}
+.domain strong{display:block;color:var(--green);margin-bottom:4px}
+.domain span{font-size:.85rem;color:var(--muted)}
+.module-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.module-card{background:white;border:1px solid var(--line);border-radius:12px;
+ padding:19px;display:flex;flex-direction:column;min-height:250px;
+ box-shadow:0 3px 13px rgba(0,0,0,.025)}
+.module-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.module-code{font-size:.76rem;font-weight:800;color:var(--green2);
+ letter-spacing:1px}
+.module-card h3{font-size:1.08rem;line-height:1.35;margin:9px 0}
+.module-card p{font-size:.9rem;color:var(--muted);margin:0 0 14px}
+.card-bottom{margin-top:auto;display:flex;align-items:center;
+ justify-content:space-between;gap:10px}
+.tag{font-size:.74rem;background:var(--soft);color:var(--green);
+ border-radius:20px;padding:5px 9px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;background:var(--green);color:white;border-radius:8px;
+ padding:10px 15px;font-weight:700}
+.btn:hover{background:var(--green2)}
+.btn-outline{border:1px solid var(--green);background:white;color:var(--green);
+ border-radius:8px;padding:9px 13px;font-weight:700}
+.btn-outline:hover{background:var(--soft)}
+.empty{grid-column:1/-1;text-align:center;background:white;
+ border:1px dashed var(--line);padding:35px;border-radius:12px;color:var(--muted)}
+#detail{display:none;background:white;border:1px solid var(--line);
+ border-radius:14px;padding:clamp(18px,4vw,38px);margin-top:28px;
+ box-shadow:var(--shadow)}
+.detail-top{display:flex;justify-content:space-between;gap:20px;align-items:start}
+.detail-code{color:var(--green2);font-weight:800;letter-spacing:1px}
+#detail h2{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.2;
+ color:var(--green);margin:8px 0}
+.detail-intro{color:var(--muted);max-width:900px}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.panel{background:#f8faf8;border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h3{color:var(--green);margin:0 0 10px;font-size:1.05rem}
+.panel ul{padding-left:20px;margin:8px 0}
+.panel li{margin:5px 0}
+.lesson{margin-top:23px}
+.lesson h3{color:var(--green);font-size:1.25rem}
+.chapter{border-bottom:1px solid var(--line);padding:15px 0}
+.chapter:last-child{border-bottom:0}
+.chapter h4{margin:0 0 7px;color:var(--green2);font-size:1rem}
+.chapter p{margin:5px 0;color:#44534b}
+.chapter ul{margin:7px 0;padding-left:22px}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.level{border-radius:10px;padding:20px;border:1px solid var(--line)}
+.level.master{border-top:4px solid var(--green2)}
+.level.doctorat{border-top:4px solid var(--gold)}
+.level h3{margin:0 0 10px;color:var(--green)}
+.reference-note{font-size:.88rem;color:var(--muted);background:#f8faf8;
+ padding:14px;border-radius:8px;margin-top:15px}
+footer{background:#102c25;color:#e1eae4;padding:35px 22px}
+.footer-inner{max-width:1250px;margin:auto;display:flex;
+ justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:4px 0;font-size:.9rem}
+@media(max-width:900px){
+ .module-grid{grid-template-columns:repeat(2,1fr)}
+ .domain-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:620px){
+ .topbar{align-items:flex-start;flex-direction:column}
+ nav{gap:12px}
+ .toolbar,.module-grid,.domain-grid,.detail-layout,.levels{grid-template-columns:1fr}
+ .hero{padding-top:38px}
+ .detail-top{flex-direction:column}
+}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="container header-inner">
-<a class="brand" href="index.html" aria-label="ARSNH, accueil"><img src="logo_EwMO.svg" alt="Logo ARSNH"><span class="brand-copy"><span class="brand-name">ARSNH</span><span class="brand-sub">Nutrition humaine & recherche</span></span></a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
-<nav class="nav" id="navigation" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="a-propos.html">À propos</a><a class="active" href="formations.html">Formations</a><a href="recherche.html">Recherche</a><a href="recherche-scientifique.html">ARSNH Search</a><a href="skills.html">Nos 12 Skills</a><a href="ressources.html">Ressources</a><a class="nav-cta" href="contact.html">Nous contacter</a></nav>
-</div></header>
-<section class="hero"><div class="container hero-content">
-<div class="eyebrow">Référentiel pédagogique ARSNH</div><h1>Développez vos compétences scientifiques.</h1>
-<p>Un parcours structuré en nutrition humaine et recherche, organisé autour de 15 modules complémentaires couvrant les fondements disciplinaires, les méthodes, les données et la production scientifique.</p>
-<div class="hero-actions"><a class="btn btn-light" href="#catalogue">Explorer les 15 modules</a><a class="btn btn-outline" href="ressources.html">Accéder aux ressources</a></div>
-<div class="stats"><div class="stat"><strong>15</strong><span>Modules pédagogiques</span></div><div class="stat"><strong>6</strong><span>Domaines scientifiques</span></div><div class="stat"><strong>2</strong><span>Niveaux pédagogiques internes</span></div></div>
-</div></section>
-<main><section class="section"><div class="container">
-<div class="intro-grid">
-<div class="info-panel"><h3>Une progression scientifique cohérente</h3><p>Les modules associent connaissances théoriques, raisonnement méthodologique, exercices appliqués, analyse critique et production de livrables scientifiques. Ils sont conçus pour relier les apprentissages aux problématiques de nutrition et de santé des populations, notamment dans les contextes africains.</p></div>
-<div class="notice"><h3>Statut des niveaux et des formations</h3><p>Les niveaux Master et Doctorat indiquent des exigences pédagogiques internes. L’ARSNH est une initiative scientifique indépendante : elle ne délivre pas de diplôme universitaire, de grade académique ni d’équivalence officiellement reconnu. Les pages de cours détaillées sont déployées progressivement.</p></div>
-</div>
-<div class="section-heading"><h2>Les six domaines scientifiques</h2><p>Le référentiel répartit les 15 modules en six domaines complémentaires.</p></div>
-<div class="domain-list">
-<div class="domain"><strong>A — Fondements scientifiques de la nutrition</strong><span>M01 à M03 · Physiologie, nutrition aux âges de la vie et santé publique</span></div>
-<div class="domain"><strong>B — Méthodes et épidémiologie</strong><span>M04 à M06 · Recherche, épidémiologie et évaluation nutritionnelle</span></div>
-<div class="domain"><strong>C — Biostatistiques et science des données</strong><span>M07 à M10 · Statistiques, modélisation, gestion et programmation</span></div>
-<div class="domain"><strong>D — Documentation et preuves scientifiques</strong><span>M11 et M12 · Recherche bibliographique et lecture critique</span></div>
-<div class="domain"><strong>E — Enjeux alimentaires et nutritionnels</strong><span>M13 et M14 · Systèmes alimentaires et toxicologie</span></div>
-<div class="domain"><strong>F — Production et valorisation scientifiques</strong><span>M15 · Rédaction, publication et communication</span></div>
-</div>
-<div class="section-heading" id="catalogue"><h2>Catalogue des 15 modules</h2><p>Sélectionnez un module pour consulter ses objectifs, ses compétences et les attentes pédagogiques aux niveaux Master et Doctorat.</p></div>
-<div class="filters" aria-label="Filtrer les modules">
-<button class="filter-btn active" data-filter="all">Tous les modules</button><button class="filter-btn" data-filter="nutrition">Nutrition</button><button class="filter-btn" data-filter="methodes">Méthodes et épidémiologie</button><button class="filter-btn" data-filter="donnees">Données et statistiques</button><button class="filter-btn" data-filter="documentation">Documentation</button><button class="filter-btn" data-filter="alimentation">Alimentation et toxicologie</button><button class="filter-btn" data-filter="production">Production scientifique</button>
-</div>
-<div class="module-list" id="module-list">
-<details class="module" data-category="nutrition"><summary><span class="module-code">M01</span><span class="module-title"><h3>Physiologie, biochimie et métabolisme nutritionnels</h3><p>Comprendre la digestion, l’absorption, les fonctions des nutriments et les voies métaboliques.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine A</span><span class="tag">Physiologie</span><span class="tag">Biochimie</span></div><h4>Compétences visées</h4><ul><li>Décrire la digestion et l’absorption des nutriments.</li><li>Expliquer les fonctions physiologiques des macro- et micronutriments.</li><li>Relier les apports alimentaires aux principales voies métaboliques.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Expliquer les mécanismes essentiels de digestion, d’absorption et de métabolisme des nutriments et leurs fonctions physiologiques.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Analyser les mécanismes métaboliques complexes, discuter les interactions et critiquer les limites des connaissances disponibles.</p></div></div><div class="practice"><strong>Évaluation :</strong> étude de cas physiologique ou analyse critique d’un article portant sur le métabolisme nutritionnel.</div><a class="course-link" href="module-01.html">Consulter le cours disponible</a></div></details>
+<header>
+ <div class="topbar">
+  <div class="brand">
+   <img src="logo_EwMO.svg" alt="Logo ARSNH" onerror="this.style.display='none'">
+   <span>ARSNH</span>
+  </div>
+  <nav>
+   <a href="index.html">Accueil</a>
+   <a href="a-propos.html">À propos</a>
+   <a href="formations.html">Formations</a>
+   <a href="recherche.html">Recherche</a>
+   <a href="ressources.html">Ressources</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+ <section class="hero">
+  <div class="eyebrow">Académie scientifique · Nutrition humaine</div>
+  <h1>Un parcours scientifique structuré en 36 modules</h1>
+  <p>Développer les connaissances, les compétences méthodologiques et la capacité d'analyse nécessaires pour comprendre les enjeux de la nutrition humaine, conduire des recherches et contribuer à l'amélioration de la santé des populations.</p>
+  <div class="hero-stats">
+   <div class="stat"><strong>36</strong><span>Modules pédagogiques</span></div>
+   <div class="stat"><strong>6</strong><span>Domaines scientifiques</span></div>
+   <div class="stat"><strong>2</strong><span>Niveaux pédagogiques internes</span></div>
+  </div>
+ </section>
+</header>
 
-<details class="module" data-category="nutrition"><summary><span class="module-code">M02</span><span class="module-title"><h3>Nutrition maternelle, infantile et adolescente</h3><p>Étudier les besoins nutritionnels et les déterminants de la nutrition tout au long des périodes clés de la vie.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine A</span><span class="tag">Cycle de vie</span></div><h4>Compétences visées</h4><ul><li>Décrire les besoins nutritionnels pendant la grossesse, l’allaitement, la petite enfance et l’adolescence.</li><li>Expliquer les principes de l’allaitement et de l’alimentation complémentaire.</li><li>Identifier les déterminants biologiques, sociaux et environnementaux de la nutrition.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Appliquer les recommandations nutritionnelles et analyser des situations courantes de nutrition maternelle, infantile et adolescente.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Analyser les trajectoires nutritionnelles, les inégalités et les déterminants multiniveaux des problèmes nutritionnels.</p></div></div><div class="practice"><strong>Évaluation :</strong> analyse d’un cas ou proposition argumentée d’une intervention nutritionnelle adaptée à une population cible.</div><span class="course-pending">Page de cours détaillée en préparation</span></div></details>
+<main>
+ <div class="notice">
+  <strong>Cadre institutionnel :</strong> les niveaux Master et Doctorat désignent des niveaux internes d'approfondissement pédagogique. Les formations de l'ARSNH ne constituent pas, à elles seules, des diplômes nationaux ou des titres universitaires reconnus et ne confèrent aucune équivalence académique.
+ </div>
 
-<details class="module" data-category="nutrition"><summary><span class="module-code">M03</span><span class="module-title"><h3>Nutrition communautaire et santé publique</h3><p>Analyser les problèmes nutritionnels des populations, leurs déterminants et les réponses collectives.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine A</span><span class="tag">Santé publique</span></div><h4>Compétences visées</h4><ul><li>Décrire les problèmes nutritionnels et leurs déterminants dans une population.</li><li>Analyser les interventions de nutrition communautaire et de santé publique.</li><li>Relier les facteurs individuels, communautaires et structurels aux résultats nutritionnels.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Réaliser un diagnostic nutritionnel de population et décrire les principales stratégies de prévention et de prise en charge.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Mobiliser des cadres d’analyse multiniveaux et évaluer les interventions en tenant compte des environnements alimentaires et sanitaires.</p></div></div><div class="practice"><strong>Évaluation :</strong> diagnostic synthétique d’une situation nutritionnelle communautaire à partir de données documentées.</div><span class="course-pending">Page de cours détaillée en préparation</span></div></details>
+ <section>
+  <div class="section-heading">
+   <h2>Explorer les domaines scientifiques</h2>
+   <p>Les 36 modules sont organisés en six domaines complémentaires.</p>
+  </div>
+  <div class="domain-grid" id="domains"></div>
+ </section>
 
-<details class="module" data-category="methodes"><summary><span class="module-code">M04</span><span class="module-title"><h3>Méthodologie de recherche scientifique</h3><p>Construire une question, des objectifs, un protocole et un plan d’analyse cohérents.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine B</span><span class="tag">Protocole</span></div><h4>Compétences visées</h4><ul><li>Formuler une question de recherche et un cadre conceptuel.</li><li>Définir objectifs, hypothèses, variables et indicateurs.</li><li>Choisir un devis d’étude, une stratégie d’échantillonnage et des méthodes de collecte adaptées.</li><li>Justifier les choix méthodologiques et les considérations éthiques.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Élaborer un protocole comprenant question, objectifs, hypothèses, méthodes, population, échantillonnage et plan d’analyse.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Justifier les choix épistémologiques et méthodologiques, concevoir des dispositifs avancés et discuter validité interne et externe.</p></div></div><div class="practice"><strong>Évaluation :</strong> rédaction et soutenance argumentée d’un protocole de recherche.</div><a class="course-link" href="module-06.html">Consulter le cours de méthodologie</a></div></details>
+ <section>
+  <div class="section-heading">
+   <h2>Catalogue des formations</h2>
+   <p>Rechercher un module par titre, thème ou compétence.</p>
+  </div>
+  <div class="toolbar">
+   <input id="search" type="search" placeholder="Rechercher : épidémiologie, métabolisme, KoboToolbox…">
+   <select id="domainFilter"><option value="">Tous les domaines</option></select>
+   <select id="levelFilter">
+    <option value="">Tous les niveaux</option>
+    <option value="Master">Master</option>
+    <option value="Doctorat">Doctorat</option>
+    <option value="Master et Doctorat">Master et Doctorat</option>
+   </select>
+  </div>
+  <div class="results-line">
+   <span id="count">36 modules</span>
+   <button class="btn-outline" id="reset">Réinitialiser les filtres</button>
+  </div>
+  <div class="module-grid" id="modules"></div>
+ </section>
 
-<details class="module" data-category="methodes"><summary><span class="module-code">M05</span><span class="module-title"><h3>Épidémiologie nutritionnelle</h3><p>Étudier la distribution des problèmes nutritionnels et les associations entre expositions et résultats.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine B</span><span class="tag">Épidémiologie</span></div><h4>Compétences visées</h4><ul><li>Distinguer les principaux plans d’étude épidémiologique.</li><li>Mesurer et interpréter fréquence et association.</li><li>Identifier biais, confusion et limites d’interprétation.</li><li>Analyser les déterminants des phénomènes nutritionnels.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Décrire les études transversales, cohortes et cas-témoins, calculer les mesures usuelles et interpréter les associations.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Discuter l’inférence causale, les interactions, la confusion et les méthodes épidémiologiques avancées.</p></div></div><div class="practice"><strong>Évaluation :</strong> lecture critique d’un article d’épidémiologie nutritionnelle et interprétation de ses résultats.</div><a class="course-link" href="module-05.html">Consulter le cours d’épidémiologie</a></div></details>
-
-<details class="module" data-category="methodes"><summary><span class="module-code">M06</span><span class="module-title"><h3>Évaluation nutritionnelle et indicateurs</h3><p>Maîtriser les méthodes anthropométriques, alimentaires et les indicateurs nutritionnels.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine B</span><span class="tag">Mesure</span></div><h4>Compétences visées</h4><ul><li>Décrire les méthodes d’évaluation anthropométrique et alimentaire.</li><li>Calculer et interpréter les indicateurs nutritionnels selon les populations.</li><li>Apprécier la validité, la fiabilité et les limites des mesures.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Réaliser et interpréter les mesures et indicateurs usuels, notamment anthropométriques et de diversité alimentaire.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Évaluer la validité, la reproductibilité, les erreurs de mesure et l’incertitude associée aux indicateurs.</p></div></div><div class="practice"><strong>Évaluation :</strong> travaux pratiques de calcul et d’interprétation d’indicateurs sur un jeu de données documenté.</div><a class="course-link" href="module-11.html">Consulter le cours d’évaluation nutritionnelle</a></div></details>
-
-<details class="module" data-category="donnees"><summary><span class="module-code">M07</span><span class="module-title"><h3>Biostatistiques fondamentales et inférentielles</h3><p>Décrire les données, estimer des paramètres et réaliser des tests statistiques adaptés.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine C</span><span class="tag">Biostatistique</span></div><h4>Compétences visées</h4><ul><li>Identifier les types de variables et choisir les résumés statistiques adaptés.</li><li>Utiliser distributions, probabilités, estimation et intervalles de confiance.</li><li>Choisir et interpréter des tests statistiques usuels.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Réaliser des analyses descriptives et inférentielles de base et interpréter les résultats avec leurs limites.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Approfondir l’inférence, l’estimation, la puissance, la précision et les méthodes robustes.</p></div></div><div class="practice"><strong>Évaluation :</strong> analyse d’un jeu de données avec présentation des méthodes, résultats et interprétations.</div><a class="course-link" href="module-07.html">Consulter le cours de biostatistique</a></div></details>
-
-<details class="module" data-category="donnees"><summary><span class="module-code">M08</span><span class="module-title"><h3>Modélisation statistique et méthodes avancées</h3><p>Construire, vérifier et interpréter des modèles statistiques adaptés aux questions de recherche.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine C</span><span class="tag">Modélisation</span></div><h4>Compétences visées</h4><ul><li>Comprendre les modèles linéaires et logistiques.</li><li>Interpréter les paramètres et évaluer l’adéquation d’un modèle.</li><li>Découvrir les approches multivariées, multiniveaux, longitudinales et de survie.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Mettre en œuvre et interpréter des régressions linéaires et logistiques simples en justifiant les variables retenues.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Développer et critiquer des modèles avancés, vérifier leurs hypothèses et discuter leur robustesse.</p></div></div><div class="practice"><strong>Évaluation :</strong> projet d’analyse modélisée, documenté et reproductible.</div><span class="course-pending">Page de cours détaillée en préparation</span></div></details>
-
-<details class="module" data-category="donnees"><summary><span class="module-code">M09</span><span class="module-title"><h3>Gestion, qualité et science des données</h3><p>Organiser des bases fiables, documentées, sécurisées et traçables.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine C</span><span class="tag">Qualité des données</span></div><h4>Compétences visées</h4><ul><li>Élaborer un dictionnaire de données et structurer une base.</li><li>Détecter doublons, incohérences, valeurs manquantes et erreurs.</li><li>Documenter les transformations et assurer la traçabilité.</li><li>Appliquer les principes de confidentialité et de gouvernance des données.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Nettoyer, contrôler et documenter une base de données d’enquête en appliquant des règles explicites.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Concevoir des procédures reproductibles et automatisées de contrôle qualité, de gouvernance et de traçabilité.</p></div></div><div class="practice"><strong>Évaluation :</strong> audit d’une base de données et production d’un dictionnaire de variables.</div><span class="course-pending">Page de cours détaillée en préparation</span></div></details>
-
-<details class="module" data-category="donnees"><summary><span class="module-code">M10</span><span class="module-title"><h3>Programmation et outils numériques</h3><p>Utiliser les outils numériques pour collecter, traiter, analyser et automatiser les données.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine C</span><span class="tag">Excel · KoboToolbox · R · Python · PostgreSQL</span></div><h4>Compétences visées</h4><ul><li>Utiliser les tableurs et outils de collecte numérique.</li><li>S’initier à l’analyse avec R et Python.</li><li>Comprendre les principes des bases de données relationnelles et de SQL.</li><li>Automatiser et documenter des opérations courantes.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Utiliser Excel ou LibreOffice Calc, KoboToolbox et les fonctions de base de SPSS, R ou Python.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Développer des scripts avancés, utiliser PostgreSQL et construire des flux de traitement reproductibles.</p></div></div><div class="practice"><strong>Évaluation :</strong> réalisation d’un mini-projet numérique de collecte, traitement ou analyse documentée.</div><a class="course-link" href="module-08.html">Cours existant : collecte avec KoboToolbox</a><br><a class="course-link" href="module-09.html">Cours existant : analyse avec R et Python</a></div></details>
-
-<details class="module" data-category="documentation"><summary><span class="module-code">M11</span><span class="module-title"><h3>Recherche bibliographique et synthèse des connaissances</h3><p>Construire une recherche documentaire structurée, traçable et reproductible.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine D</span><span class="tag">Documentation scientifique</span></div><h4>Compétences visées</h4><ul><li>Identifier les bases documentaires scientifiques pertinentes.</li><li>Construire des équations de recherche et des critères de sélection.</li><li>Organiser les références bibliographiques avec un gestionnaire.</li><li>Synthétiser les connaissances et documenter la stratégie de recherche.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Rechercher des articles dans PubMed et d’autres bases, sélectionner des sources pertinentes et gérer les références avec Zotero.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Élaborer des stratégies systématiques et reproductibles, conduire une revue structurée et s’initier à la méta-analyse.</p></div></div><div class="practice"><strong>Évaluation :</strong> dossier documentaire ou protocole de recherche bibliographique avec équations et critères explicites.</div><span class="course-pending">Page de cours détaillée en préparation</span></div></details>
-
-<details class="module" data-category="documentation"><summary><span class="module-code">M12</span><span class="module-title"><h3>Lecture critique et évaluation des preuves</h3><p>Apprécier la qualité méthodologique, la cohérence et la portée des résultats scientifiques.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine D</span><span class="tag">Esprit critique</span></div><h4>Compétences visées</h4><ul><li>Analyser la question, les méthodes, les résultats et les limites d’un article.</li><li>Repérer les biais et les risques d’interprétation.</li><li>Apprécier la cohérence et la certitude des preuves.</li><li>Identifier les lacunes et les besoins de recherche.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Réaliser une lecture structurée d’un article et discuter la validité de ses conclusions.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Évaluer le risque de biais, la cohérence des résultats, la certitude des preuves et les lacunes scientifiques.</p></div></div><div class="practice"><strong>Évaluation :</strong> grille de lecture critique argumentée d’un article scientifique.</div><span class="course-pending">Page de cours détaillée en préparation</span></div></details>
-
-<details class="module" data-category="alimentation"><summary><span class="module-code">M13</span><span class="module-title"><h3>Sécurité alimentaire et systèmes alimentaires</h3><p>Analyser les dimensions de la sécurité alimentaire, les environnements alimentaires et les systèmes.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine E</span><span class="tag">Systèmes alimentaires</span></div><h4>Compétences visées</h4><ul><li>Expliquer les dimensions de la sécurité alimentaire.</li><li>Analyser l’accès, la disponibilité, l’utilisation et la stabilité alimentaires.</li><li>Relier systèmes alimentaires, comportements, politiques et résultats nutritionnels.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Décrire les indicateurs de sécurité alimentaire et analyser une situation de ménage ou de communauté.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Analyser les déterminants structurels des systèmes alimentaires et évaluer les politiques et interventions.</p></div></div><div class="practice"><strong>Évaluation :</strong> étude de cas contextualisée sur la sécurité alimentaire et nutritionnelle.</div><a class="course-link" href="module-12.html">Consulter le cours existant sur la sécurité alimentaire</a></div></details>
-
-<details class="module" data-category="alimentation"><summary><span class="module-code">M14</span><span class="module-title"><h3>Toxicologie alimentaire et nutrition environnementale</h3><p>Comprendre les dangers, l’exposition, les mécanismes toxiques et l’évaluation des risques.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine E</span><span class="tag">Toxicologie</span></div><h4>Compétences visées</h4><ul><li>Identifier les contaminants et les voies d’exposition pertinentes.</li><li>Comprendre les mécanismes de toxicité et les relations dose-réponse.</li><li>Distinguer caractérisation du danger, évaluation de l’exposition et caractérisation du risque.</li><li>Discuter les incertitudes et les mesures de prévention.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Décrire les principaux contaminants, leurs effets potentiels et les étapes générales de l’évaluation du risque.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Analyser l’exposition, la caractérisation du danger, les incertitudes et les méthodes avancées d’évaluation du risque.</p></div></div><div class="practice"><strong>Évaluation :</strong> analyse documentée d’un contaminant ou d’une exposition environnementale liée à l’alimentation.</div><a class="course-link" href="module-04.html">Consulter le cours existant de toxicologie</a></div></details>
-
-<details class="module" data-category="production"><summary><span class="module-code">M15</span><span class="module-title"><h3>Rédaction, publication et communication scientifique</h3><p>Produire et valoriser des travaux scientifiques dans le respect de l’intégrité académique.</p></span><span class="module-arrow">⌄</span></summary><div class="module-content"><div class="module-meta"><span class="tag">Domaine F</span><span class="tag">Rédaction scientifique</span></div><h4>Compétences visées</h4><ul><li>Structurer un mémoire, un article, un rapport ou un résumé scientifique.</li><li>Présenter les méthodes et résultats avec exactitude.</li><li>Citer les sources et gérer les références bibliographiques.</li><li>Préparer une communication orale, un poster ou une réponse aux évaluateurs.</li><li>Respecter les règles d’intégrité, d’attribution et de transparence.</li></ul><div class="level-grid"><div class="level"><strong>Niveau Master</strong><p>Rédiger les principales sections d’un travail scientifique et produire tableaux, figures et références correctement présentés.</p></div><div class="level"><strong>Niveau Doctorat</strong><p>Préparer un manuscrit original, répondre aux évaluateurs et définir une stratégie de publication et de valorisation.</p></div></div><div class="practice"><strong>Évaluation :</strong> production d’un manuscrit, poster ou exposé scientifique avec références vérifiables.</div><a class="course-link" href="module-10.html">Consulter le cours existant de rédaction scientifique</a></div></details>
-</div>
-</div></section>
-<section class="section" style="background:#eef5f0"><div class="container"><div class="section-heading"><h2>Une pédagogie fondée sur la pratique scientifique</h2><p>Chaque module doit associer objectifs mesurables, références vérifiables, activités pratiques et critères d’évaluation.</p></div><div class="method-grid"><div class="method-card"><h3>01. Comprendre</h3><p>Acquérir les notions et cadres conceptuels à partir de ressources scientifiques vérifiables.</p></div><div class="method-card"><h3>02. Appliquer</h3><p>Réaliser des exercices, études de cas, analyses de données et travaux méthodologiques.</p></div><div class="method-card"><h3>03. Évaluer</h3><p>Développer le raisonnement critique, justifier les choix et reconnaître les limites des résultats.</p></div></div></div></section>
-<section class="container"><div class="cta"><h2>Approfondir vos connaissances scientifiques</h2><p>Retrouvez des bases documentaires, des logiciels, des outils de collecte et des ressources utiles pour accompagner votre apprentissage.</p><a href="ressources.html">Explorer les ressources scientifiques</a></div></section>
+ <section id="detail">
+  <div class="detail-top">
+   <div>
+    <div class="detail-code" id="d-code"></div>
+    <h2 id="d-title"></h2>
+    <p class="detail-intro" id="d-intro"></p>
+   </div>
+   <button class="btn-outline" id="closeDetail">Fermer le cours</button>
+  </div>
+  <div class="detail-layout">
+   <div class="panel"><h3>Objectifs pédagogiques</h3><ul id="d-objectives"></ul></div>
+   <div class="panel"><h3>Compétences visées</h3><ul id="d-skills"></ul></div>
+   <div class="panel"><h3>Prérequis et notions fondamentales</h3><ul id="d-prereq"></ul></div>
+   <div class="panel"><h3>Travaux dirigés et pratiques</h3><ul id="d-practice"></ul></div>
+  </div>
+  <div class="lesson">
+   <h3>Programme scientifique détaillé</h3>
+   <div id="d-chapters"></div>
+  </div>
+  <div class="levels">
+   <div class="level master">
+    <h3>Approfondissement Master</h3>
+    <div id="d-master"></div>
+   </div>
+   <div class="level doctorat">
+    <h3>Expertise scientifique Doctorat</h3>
+    <div id="d-doctorat"></div>
+   </div>
+  </div>
+  <div class="detail-layout">
+   <div class="panel"><h3>Évaluation des apprentissages</h3><ul id="d-assessment"></ul></div>
+   <div class="panel"><h3>Livrable pédagogique attendu</h3><div id="d-deliverable"></div></div>
+  </div>
+  <div class="reference-note">
+   <strong>Références et documentation :</strong>
+   <span id="d-references"></span>
+   Les références sont des pistes documentaires à vérifier selon l'édition, la date et les recommandations en vigueur. Toute citation utilisée dans un travail doit être vérifiée dans sa source originale.
+  </div>
+ </section>
 </main>
-<footer><div class="container footer-inner"><div><strong>ARSNH</strong> — Nutrition humaine & recherche</div><div>Une initiative scientifique indépendante en développement.</div><div><a href="contact.html">Contact</a></div></div></footer>
+
+<footer>
+ <div class="footer-inner">
+  <div>
+   <strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong>
+   <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+  </div>
+  <div><p>Formation · Recherche · Analyse · Innovation</p>
+   <p>© ARSNH — Ressources pédagogiques internes</p></div>
+ </div>
+</footer>
+
 <script>
-const menuButton=document.querySelector('.menu-toggle');
-const navigation=document.querySelector('.nav');
-if(menuButton&&navigation){menuButton.addEventListener('click',()=>{const isOpen=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(isOpen));});}
-const filterButtons=document.querySelectorAll('.filter-btn');
-const modules=document.querySelectorAll('.module');
-filterButtons.forEach(button=>{button.addEventListener('click',()=>{filterButtons.forEach(item=>item.classList.remove('active'));button.classList.add('active');const category=button.dataset.filter;modules.forEach(module=>{module.hidden=category!=='all'&&module.dataset.category!==category;});});});
+const D=[
+{ id:"A",name:"Fondements scientifiques de la nutrition humaine",desc:"Bases biologiques, physiologiques et métaboliques de la nutrition."},
+{ id:"B",name:"Sciences des aliments, technologie et sécurité sanitaire",desc:"Composition, transformation, qualité et innocuité des aliments."},
+{ id:"C",name:"Nutrition au cours du cycle de vie",desc:"Besoins et enjeux nutritionnels aux différentes étapes de la vie."},
+{ id:"D",name:"Nutrition clinique et diététique",desc:"Évaluation nutritionnelle, diététique et soins nutritionnels."},
+{ id:"E",name:"Nutrition de santé publique et sécurité alimentaire",desc:"Épidémiologie, politiques, programmes et systèmes alimentaires."},
+{ id:"F",name:"Méthodologie scientifique, biostatistique et sciences des données",desc:"Recherche, statistiques, collecte, gestion et valorisation des données."}
+];
+
+const raw=[
+["M01","A","Fondements de la nutrition humaine","Définir la nutrition humaine, comprendre les nutriments, les aliments, les besoins et les déterminants biologiques et sociaux de l'alimentation.","nutrition humaine; nutriments; alimentation; besoins","Biochimie générale et biologie de base",
+["Concepts fondamentaux de nutrition, alimentation, nutriment, régime alimentaire et état nutritionnel.",
+"Macronutriments : glucides, lipides et protéines. Fonctions énergétiques, structurales et régulatrices.",
+"Micronutriments : vitamines, minéraux, oligoéléments et conséquences des apports insuffisants ou excessifs.",
+"Énergie alimentaire, densité énergétique, qualité nutritionnelle et équilibre alimentaire.",
+"Déterminants individuels, familiaux, économiques, culturels et environnementaux des comportements alimentaires."],
+["Construire une carte conceptuelle des nutriments et de leurs fonctions.","Analyser une journée alimentaire et identifier les principaux groupes d'aliments.","Comparer la qualité nutritionnelle de deux menus contextualisés."],
+"Maîtriser les concepts, classer les nutriments, expliquer leurs fonctions et analyser une situation alimentaire simple.",
+"Critiquer les modèles conceptuels de la nutrition, examiner les interactions entre déterminants et proposer un cadre de recherche.",
+"Quiz de connaissances, analyse d'un menu, synthèse scientifique.",
+"Fiche d'analyse nutritionnelle argumentée d'une journée alimentaire.",
+"FAO : ressources sur l'alimentation et la nutrition ; OMS : alimentation saine ; ouvrages de référence en nutrition humaine."],
+
+["M02","A","Biochimie nutritionnelle et métabolisme","Étudier les transformations biochimiques des nutriments, les voies métaboliques et leur régulation.","biochimie; métabolisme; enzymes; ATP","Chimie générale, biologie cellulaire",
+["Structure des biomolécules : glucides, lipides, protéines, acides nucléiques et coenzymes.",
+"Enzymologie : cinétique, spécificité, inhibition, cofacteurs et régulation enzymatique.",
+"Glycolyse, glycogénogenèse, glycogénolyse, néoglucogenèse et voie des pentoses phosphates.",
+"Oxydation des acides gras, lipogenèse, cétogenèse et métabolisme des lipoprotéines.",
+"Catabolisme des acides aminés, cycle de l'urée et renouvellement protéique.",
+"Cycle de Krebs, chaîne respiratoire, phosphorylation oxydative et production d'ATP.",
+"Intégration métabolique entre foie, muscle, tissu adipeux, cerveau et intestin."],
+["Tracer le devenir métabolique du glucose après un repas.","Comparer l'état postprandial et le jeûne.","Interpréter un schéma de régulation enzymatique."],
+"Expliquer les principales voies métaboliques, leur localisation et leur régulation physiologique.",
+"Évaluer les limites des modèles métaboliques, concevoir une étude de flux métabolique et discuter les méthodes analytiques.",
+"Exercices de voies métaboliques, interprétation de schémas, étude de cas.",
+"Schéma intégré du métabolisme en état nourri et à jeun.",
+"Biochimie de référence : Lehninger Principles of Biochemistry ; Harper's Illustrated Biochemistry ; publications de biochimie métabolique."],
+
+["M03","A","Physiologie de la digestion et de l'absorption intestinale","Comprendre la motricité digestive, les sécrétions, la digestion enzymatique, l'absorption et les interactions avec le microbiote.","digestion; intestin; absorption; microbiote","Anatomie, physiologie et biochimie",
+["Organisation fonctionnelle du tube digestif : muqueuse, sous-muqueuse, musculeuse, séreuse, villosités et microvillosités. Fonctions des entérocytes, cellules caliciformes, endocrines et de Paneth.",
+"Motricité digestive : déglutition, péristaltisme, segmentation, vidange gastrique, système nerveux entérique et cellules interstitielles de Cajal.",
+"Sécrétions digestives : salive, acide gastrique, pepsinogène, mucus, bicarbonates, enzymes pancréatiques, bile et sels biliaires.",
+"Digestion et absorption des glucides : amylases, enzymes de bordure en brosse, SGLT1, GLUT5 et GLUT2. Rôle du gradient sodique.",
+"Digestion et absorption des protéines : pepsine, protéases pancréatiques, peptidases, transport des acides aminés et transporteur PEPT1.",
+"Digestion des lipides : émulsification, micelles, lipase pancréatique, réestérification, chylomicrons et transport lymphatique.",
+"Absorption de l'eau et des électrolytes. Cotransport sodium-glucose et fondement physiologique de la solution de réhydratation orale.",
+"Absorption des micronutriments : fer, vitamine B12, calcium et vitamines liposolubles. Rôle de l'hepcidine et de la ferroportine.",
+"Régulation hormonale : gastrine, sécrétine, cholécystokinine, GLP-1, GIP et motiline.",
+"Microbiote intestinal, fermentation, acides gras à chaîne courte et limites de l'interprétation causale des études microbiomiques."],
+["Dessiner les sites de digestion et d'absorption des nutriments.","Comparer les transporteurs SGLT1, GLUT5 et GLUT2.","Analyser un cas de diarrhée et expliquer l'intérêt de la réhydratation orale.","Étudier les causes possibles d'une stéatorrhée."],
+"Expliquer les mécanismes de digestion et d'absorption, relier les fonctions intestinales aux manifestations physiologiques et reconnaître les mécanismes fondamentaux des troubles digestifs.",
+"Construire un protocole sur les relations alimentation–microbiote–santé intestinale ; définir exposition, méthode microbiologique, critères de jugement, facteurs de confusion, analyse et limites causales.",
+"Schéma fonctionnel, résolution de cas, analyse critique de trois articles.",
+"Rapport scientifique illustré sur un mécanisme digestif ou une situation clinique.",
+"Guyton and Hall Textbook of Medical Physiology ; Ganong's Review of Medical Physiology ; Sleisenger and Fordtran's Gastrointestinal and Liver Disease ; Physiology of the Gastrointestinal Tract."],
+
+["M04","A","Métabolisme énergétique et régulation hormonale","Analyser les dépenses énergétiques, l'homéostasie glucidique et lipidique et les régulations hormonales.","énergie; dépense énergétique; insuline; hormones","Physiologie et biochimie",
+["Composantes de la dépense énergétique : métabolisme de repos, thermogenèse alimentaire et activité physique.",
+"Calorimétrie directe et indirecte, quotient respiratoire et équivalents énergétiques.",
+"Homéostasie glucidique : insuline, glucagon, incrétines et régulation hépatique.",
+"Régulation du tissu adipeux, leptine, adiponectine et signaux de satiété.",
+"Adaptations métaboliques au jeûne, à l'exercice et à la suralimentation.",
+"Balance énergétique, limites du modèle simplifié et facteurs biologiques et environnementaux."],
+["Calculer une estimation de dépense énergétique à partir de données fournies.","Interpréter un profil glycémique pédagogique.","Comparer les adaptations au jeûne et à l'état postprandial."],
+"Décrire les composantes de la dépense énergétique et les mécanismes hormonaux de régulation.",
+"Discuter les modèles de balance énergétique et élaborer un protocole de mesure de la dépense énergétique.",
+"Exercices de calcul, interprétation de courbes, étude de cas.",
+"Note d'analyse des déterminants de la dépense énergétique.",
+"FAO/OMS/UNU : besoins énergétiques humains ; ouvrages de physiologie et d'endocrinologie."],
+
+["M05","A","Micronutriments : vitamines, minéraux et oligoéléments","Étudier les fonctions, sources, biodisponibilité, besoins et conséquences des déséquilibres en micronutriments.","vitamines; minéraux; carences; biodisponibilité","Biochimie et physiologie",
+["Classification des vitamines hydrosolubles et liposolubles.",
+"Fonctions biochimiques des vitamines et coenzymes.",
+"Minéraux majeurs et oligoéléments : fer, zinc, iode, calcium, sélénium et autres éléments essentiels.",
+"Absorption, transport, stockage, interactions et biodisponibilité.",
+"Carences, excès, groupes vulnérables et manifestations fonctionnelles.",
+"Évaluation des apports et biomarqueurs : avantages, limites et interprétation."],
+["Construire un tableau des sources alimentaires et fonctions des micronutriments.","Analyser les interactions fer–vitamine C et calcium–fer.","Interpréter un cas pédagogique de carence."],
+"Relier chaque micronutriment à ses fonctions, sources, mécanismes d'absorption et risques de déficience.",
+"Critiquer les biomarqueurs et concevoir une enquête sur le statut micronutritionnel.",
+"Études de cas, lecture d'étiquetage, analyse d'apports.",
+"Tableau comparatif des micronutriments et commentaire scientifique.",
+"OMS : micronutriments ; FAO : vitamines et minéraux dans la nutrition humaine ; NIH Office of Dietary Supplements."],
+
+["M06","A","Besoins nutritionnels et références nutritionnelles","Comprendre les références nutritionnelles, leur construction, leurs usages et leurs limites.","besoins; ANC; apports de référence; recommandations","Nutrition humaine et physiologie",
+["Besoin physiologique, besoin moyen, apport recommandé et limite supérieure tolérable.",
+"Variabilité interindividuelle et facteurs influençant les besoins.",
+"Méthodes d'établissement des références nutritionnelles.",
+"Références selon l'âge, le sexe, la grossesse, l'allaitement et les situations particulières.",
+"Utilisation des références dans l'évaluation des apports et la planification des régimes.",
+"Limites d'application des références à des populations hétérogènes."],
+["Comparer les références de plusieurs groupes d'âge.","Évaluer un apport alimentaire à l'aide de références documentées.","Discuter les limites d'une transposition entre populations."],
+"Utiliser correctement les références nutritionnelles et expliquer leur signification.",
+"Analyser les incertitudes des méthodes d'établissement et proposer une adaptation contextualisée.",
+"Exercices de comparaison, analyse de recommandations.",
+"Rapport de comparaison de références nutritionnelles.",
+"FAO/OMS ; EFSA Dietary Reference Values ; National Academies Dietary Reference Intakes."],
+
+["M07","B","Composition chimique et valeur nutritionnelle des aliments","Étudier la composition des aliments, leur valeur nutritionnelle, la qualité des protéines et la biodisponibilité.","composition alimentaire; tables; valeur nutritionnelle","Chimie alimentaire",
+["Eau, matière sèche, cendres et constituants majeurs.",
+"Glucides, lipides, protéines, fibres, vitamines et minéraux dans les aliments.",
+"Tables de composition des aliments : construction, sources, limites et représentativité.",
+"Qualité protéique, acides aminés indispensables et complémentarité alimentaire.",
+"Densité énergétique et densité nutritionnelle.",
+"Biodisponibilité des nutriments et facteurs antinutritionnels.",
+"Variabilité liée aux variétés, sols, saisons, stockage et préparation."],
+["Comparer la composition de deux aliments locaux.","Calculer une valeur nutritionnelle à partir d'une table documentée.","Évaluer la qualité d'une source de données de composition."],
+"Lire et exploiter une table de composition et caractériser la valeur nutritionnelle d'un aliment.",
+"Évaluer la représentativité des tables et concevoir une étude de composition alimentaire.",
+"Calculs de composition, comparaison d'aliments locaux, recherche documentaire.",
+"Fiche de caractérisation nutritionnelle d'un aliment.",
+"FAO/INFOODS Food Composition ; tables nationales de composition alimentaire lorsqu'elles sont disponibles."],
+
+["M08","B","Chimie et biochimie des aliments","Expliquer les réactions chimiques et biochimiques qui déterminent la qualité, la stabilité et les propriétés sensorielles des aliments.","chimie alimentaire; oxydation; brunissement; protéines","Chimie générale et biochimie",
+["Structure de l'eau et activité de l'eau dans les aliments.",
+"Glucides alimentaires, gélatinisation de l'amidon et rétrogradation.",
+"Protéines : dénaturation, coagulation, solubilité et propriétés fonctionnelles.",
+"Lipides : hydrolyse, oxydation et rancissement.",
+"Réactions de Maillard, caramélisation et brunissement enzymatique.",
+"Pigments, arômes, texture et modifications liées à la cuisson.",
+"Interactions entre procédés, nutriments et qualité sensorielle."],
+["Identifier les facteurs influençant l'oxydation des lipides.","Comparer des méthodes de cuisson sur un aliment.","Analyser les changements de texture et de couleur."],
+"Décrire les principales réactions et relier les transformations aux propriétés alimentaires.",
+"Développer une question expérimentale sur la stabilité ou la qualité biochimique d'un aliment.",
+"Observation expérimentale, comparaison de procédés, analyse de résultats.",
+"Compte rendu expérimental sur une transformation alimentaire.",
+"Belitz, Grosch and Schieberle : Food Chemistry ; ouvrages de technologie alimentaire."],
+
+["M09","B","Technologie et transformation des aliments","Étudier les opérations de transformation et leurs effets sur la conservation, la sécurité et la qualité nutritionnelle.","transformation; séchage; fermentation; procédés","Sciences des aliments",
+["Opérations unitaires : nettoyage, tri, broyage, mélange et séparation.",
+"Traitements thermiques : blanchiment, pasteurisation, stérilisation et cuisson.",
+"Séchage, concentration, réfrigération et congélation.",
+"Fermentation traditionnelle et industrielle.",
+"Transformation des céréales, légumineuses, racines et tubercules.",
+"Effets des procédés sur les nutriments, les antinutriments et la digestibilité.",
+"Conditionnement, emballage, traçabilité et qualité du produit fini."],
+["Cartographier une chaîne de transformation d'un aliment local.","Comparer les effets de deux procédés de conservation.","Identifier les points critiques d'une opération."],
+"Décrire les principaux procédés et évaluer leurs effets sur la qualité alimentaire.",
+"Concevoir un protocole de comparaison de procédés et discuter les compromis nutritionnels, sanitaires et économiques.",
+"Étude de chaîne de valeur, visite technique, analyse comparative.",
+"Fiche technique d'un procédé de transformation alimentaire.",
+"FAO : technologies alimentaires ; Codex Alimentarius ; ouvrages de technologie des aliments."],
+
+["M10","B","Hygiène alimentaire et sécurité sanitaire des aliments","Maîtriser les principes d'hygiène, l'analyse des dangers et la prévention des contaminations.","hygiène; HACCP; contamination; sécurité alimentaire","Microbiologie et technologie alimentaire",
+["Dangers biologiques, chimiques, physiques et allergéniques.",
+"Contamination, multiplication microbienne et facteurs de risque.",
+"Hygiène du personnel, des locaux, de l'eau et des équipements.",
+"Bonnes pratiques d'hygiène et de fabrication.",
+"Principes HACCP : analyse des dangers, points critiques et surveillance.",
+"Traçabilité, retrait, rappel et gestion des incidents.",
+"Cadre réglementaire et Codex Alimentarius."],
+["Construire un diagramme simplifié de fabrication.","Identifier les dangers et mesures de maîtrise.","Élaborer une fiche de contrôle d'hygiène."],
+"Identifier les dangers et appliquer les principes de prévention.",
+"Évaluer la robustesse d'un plan HACCP et concevoir un audit de maîtrise sanitaire.",
+"Étude de cas, inspection simulée, analyse de diagramme.",
+"Plan simplifié de maîtrise sanitaire d'une unité alimentaire.",
+"Codex Alimentarius : Principes généraux d'hygiène alimentaire ; OMS : sécurité sanitaire des aliments."],
+
+["M11","B","Microbiologie alimentaire et conservation","Comprendre les microorganismes alimentaires, les altérations, les pathogènes et les barrières de conservation.","microbiologie; pathogènes; conservation; fermentation","Microbiologie générale",
+["Bactéries, levures, moisissures et virus associés aux aliments.",
+"Croissance microbienne, facteurs intrinsèques et extrinsèques.",
+"Microorganismes pathogènes et maladies d'origine alimentaire.",
+"Altération microbiologique et indicateurs d'hygiène.",
+"Conservation par température, acidification, réduction de l'eau disponible et fermentation.",
+"Microbiologie des aliments fermentés traditionnels.",
+"Échantillonnage, analyses microbiologiques et interprétation des résultats."],
+["Construire une courbe de croissance microbienne pédagogique.","Comparer les barrières de conservation.","Analyser un scénario de contamination."],
+"Expliquer les conditions de croissance et les méthodes de maîtrise.",
+"Élaborer un plan d'échantillonnage microbiologique et discuter les limites analytiques.",
+"Analyse de scénarios, lecture de résultats microbiologiques.",
+"Rapport de maîtrise microbiologique d'un produit.",
+"ICMSF : Microorganisms in Foods ; Codex Alimentarius ; OMS."],
+
+["M12","B","Toxicologie alimentaire et environnementale","Étudier les dangers chimiques, les relations dose-réponse, l'exposition et l'évaluation du risque.","toxicologie; contaminants; pesticides; dose-réponse","Chimie, physiologie et bases de toxicologie",
+["Principes de toxicologie : danger, risque, exposition et toxicité.",
+"Absorption, distribution, métabolisme et élimination des xénobiotiques.",
+"Relations dose-réponse, seuils, NOAEL, LOAEL et incertitudes.",
+"Contaminants naturels, mycotoxines, métaux et résidus de pesticides.",
+"Contaminants issus des procédés et matériaux au contact des aliments.",
+"Évaluation de l'exposition alimentaire et caractérisation du risque.",
+"Facteurs de vulnérabilité, grossesse, enfance et exposition chronique.",
+"Lecture critique des études toxicologiques et limites de l'extrapolation."],
+["Analyser un scénario d'exposition alimentaire.","Calculer une exposition théorique avec données fournies.","Distinguer danger intrinsèque et risque dans un contexte précis."],
+"Comprendre les étapes de l'évaluation du risque et interpréter les indicateurs toxicologiques.",
+"Critiquer les modèles dose-réponse, analyser les incertitudes et concevoir une étude d'exposition.",
+"Étude de cas sur contaminants, calculs d'exposition, analyse d'article.",
+"Note d'évaluation préliminaire d'un risque chimique alimentaire.",
+"EFSA : guidance documents on risk assessment ; OMS : chemical risk assessment ; FAO/OMS JECFA."],
+
+["M13","C","Nutrition préconceptionnelle et nutrition maternelle","Analyser les déterminants nutritionnels avant la conception et les besoins spécifiques des femmes en âge de procréer.","préconception; santé maternelle; folates; nutrition","Physiologie humaine et nutrition",
+["État nutritionnel avant conception et santé reproductive.",
+"Poids, composition corporelle et déterminants métaboliques.",
+"Folates, fer, iode et autres micronutriments essentiels.",
+"Alimentation, infections, maladies chroniques et facteurs de risque.",
+"Conseil nutritionnel préconceptionnel et supplémentation selon recommandations.",
+"Déterminants sociaux et accès aux services de santé maternelle."],
+["Analyser une situation préconceptionnelle fictive.","Construire un support de conseil fondé sur des recommandations.","Identifier les facteurs de risque nutritionnel."],
+"Identifier les besoins et facteurs de risque avant la grossesse.",
+"Concevoir une étude sur les déterminants nutritionnels de la santé reproductive.",
+"Étude de cas, analyse de recommandations, exercice de conseil.",
+"Fiche de conseil préconceptionnel fondée sur des sources vérifiées.",
+"OMS : recommandations de soins prénatals et nutrition maternelle ; UNICEF : nutrition maternelle."],
+
+["M14","C","Nutrition pendant la grossesse et l'allaitement","Comprendre les adaptations physiologiques, les besoins nutritionnels et les enjeux de santé pendant la grossesse et l'allaitement.","grossesse; allaitement; besoins maternels","Physiologie reproductive et nutrition",
+["Adaptations physiologiques et métaboliques de la grossesse.",
+"Évolution des besoins énergétiques et nutritionnels.",
+"Fer, folates, iode, calcium, vitamine D et autres micronutriments.",
+"Prise de poids gestationnelle et suivi nutritionnel.",
+"Allaitement : physiologie de la lactation et facteurs associés.",
+"Nutrition maternelle, qualité du lait et déterminants de l'allaitement.",
+"Risques nutritionnels, anémie, diabète gestationnel et hypertension : approche nutritionnelle multidisciplinaire."],
+["Interpréter une situation nutritionnelle de grossesse.","Analyser un exemple de suivi de prise de poids.","Construire une fiche de conseil alimentaire adaptée."],
+"Expliquer les besoins et les adaptations de la grossesse et de l'allaitement.",
+"Évaluer les preuves relatives aux interventions nutritionnelles maternelles et concevoir une étude longitudinale.",
+"Cas pratiques, analyse de recommandations, revue d'articles.",
+"Plan d'éducation nutritionnelle pour une consultation prénatale.",
+"OMS : recommandations nutritionnelles maternelles ; UNICEF : infant and young child feeding."],
+
+["M15","C","Nutrition du nourrisson et alimentation du jeune enfant","Étudier l'allaitement, l'alimentation complémentaire, la diversité alimentaire et la croissance des enfants de 0 à 23 mois.","nourrisson; allaitement; alimentation complémentaire; MDD","Nutrition maternelle et infantile",
+["Nutrition du nourrisson : besoins, allaitement maternel et accompagnement de la mère.",
+"Alimentation complémentaire à partir de six mois : fréquence, texture, quantité, qualité et sécurité.",
+"Groupes alimentaires, densité nutritionnelle et diversité alimentaire minimale.",
+"Indicateurs OMS/UNICEF de l'alimentation du nourrisson et du jeune enfant : champ d'application et définition des indicateurs.",
+"Croissance, développement, infections et interactions avec l'état nutritionnel.",
+"Alimentation responsive, pratiques de soins et environnement alimentaire.",
+"Insécurité alimentaire du ménage et contraintes d'accès aux aliments.",
+"Évaluation des pratiques alimentaires par rappel de 24 heures et méthodes de collecte.",
+"Interventions communautaires et intégration de la nutrition dans les services de santé."],
+["Calculer un indicateur de diversité alimentaire de l'enfant à partir d'un rappel fictif.","Analyser un rappel alimentaire de 24 heures.","Comparer les pratiques d'alimentation complémentaire dans deux situations fictives.","Construire un message éducatif contextualisé."],
+"Maîtriser les recommandations d'alimentation du nourrisson et du jeune enfant et calculer les indicateurs selon leur définition officielle.",
+"Concevoir une étude sur les déterminants de la diversité alimentaire et discuter biais de rappel, saisonnalité, causalité et validité des indicateurs.",
+"Exercices de rappel alimentaire, calcul d'indicateurs, analyse de cas mère-enfant.",
+"Fiche d'analyse d'un couple mère-enfant à partir de données pédagogiques fictives.",
+"OMS/UNICEF : Indicators for assessing infant and young child feeding practices, 2021 ; OMS : alimentation du nourrisson et du jeune enfant."],
+
+["M16","C","Nutrition de l'enfant et de l'adolescent","Étudier la croissance, les besoins, les comportements alimentaires et les vulnérabilités nutritionnelles après la petite enfance.","enfant; adolescent; croissance; puberté","Nutrition et physiologie",
+["Croissance et développement de l'enfant.",
+"Modifications des besoins pendant l'enfance et la puberté.",
+"Fer, calcium, zinc, vitamine A et autres nutriments d'intérêt.",
+"Comportements alimentaires, environnement scolaire et influence des pairs.",
+"Surpoids, obésité, dénutrition et carences.",
+"Évaluation anthropométrique et interprétation selon les références adaptées."],
+["Interpréter des courbes de croissance pédagogiques.","Analyser un environnement alimentaire scolaire.","Proposer une intervention éducative adaptée."],
+"Évaluer les enjeux nutritionnels de l'enfant et de l'adolescent.",
+"Étudier les trajectoires de croissance et les déterminants de transition nutritionnelle.",
+"Analyse anthropométrique, étude de cas scolaire.",
+"Rapport d'évaluation nutritionnelle d'un groupe d'âge.",
+"OMS : Child Growth Standards ; OMS : Growth reference 5–19 years ; UNICEF."],
+
+["M17","C","Nutrition de l'adulte et de la personne âgée","Analyser les besoins nutritionnels, les changements liés à l'âge et les facteurs de risque chez l'adulte et la personne âgée.","adulte; vieillissement; sarcopénie; nutrition","Physiologie et nutrition",
+["Besoins nutritionnels de l'adulte et variabilité individuelle.",
+"Vieillissement physiologique, appétit, mastication et digestion.",
+"Sarcopénie, fragilité et risque de dénutrition.",
+"Hydratation, protéines et micronutriments chez la personne âgée.",
+"Polymédication, maladies chroniques et interactions nutritionnelles.",
+"Autonomie, isolement, précarité et environnement alimentaire."],
+["Analyser un cas de personne âgée à risque de dénutrition.","Identifier les facteurs sociaux et fonctionnels influençant les apports.","Proposer des mesures adaptées et réalistes."],
+"Identifier les besoins et facteurs de risque selon le parcours de vie.",
+"Concevoir une étude sur le vieillissement nutritionnel et discuter les biais de sélection et de mesure.",
+"Études de cas, analyse de menus, interprétation de données.",
+"Plan d'accompagnement nutritionnel contextualisé.",
+"OMS : Healthy ageing ; ESPEN guidelines on clinical nutrition and hydration in geriatrics."],
+
+["M18","C","Nutrition, activité physique et sport","Étudier les interactions entre alimentation, activité physique, performance, récupération et santé.","sport; activité physique; hydratation; énergie","Physiologie et métabolisme énergétique",
+["Physiologie de l'exercice et systèmes énergétiques.",
+"Évaluation de l'activité physique et de la dépense énergétique.",
+"Besoins glucidiques, protéiques et lipidiques selon l'activité.",
+"Hydratation, thermorégulation et électrolytes.",
+"Nutrition avant, pendant et après l'effort.",
+"Récupération, adaptation et disponibilité énergétique.",
+"Limites des compléments et risques des allégations non fondées."],
+["Construire une stratégie alimentaire pour un cas sportif fictif.","Analyser les besoins hydriques d'une situation d'exercice.","Évaluer la qualité scientifique d'une allégation."],
+"Adapter les principes nutritionnels à différents niveaux d'activité.",
+"Concevoir une étude d'intervention nutritionnelle et discuter les indicateurs de performance.",
+"Étude de cas, calculs, analyse critique de produits.",
+"Plan nutritionnel et hydrique argumenté pour un scénario sportif.",
+"ACSM : nutrition and athletic performance ; IOC consensus statements on sports nutrition."],
+
+["M19","D","Évaluation de l'état nutritionnel","Maîtriser les méthodes anthropométriques, cliniques, alimentaires, biochimiques et fonctionnelles d'évaluation nutritionnelle.","anthropométrie; IMC; MUAC; biomarqueurs","Physiologie et santé publique",
+["Objectifs et dimensions de l'évaluation nutritionnelle.",
+"Poids, taille, IMC, périmètres et mesures anthropométriques.",
+"Indices et références de croissance chez l'enfant.",
+"Évaluation clinique, signes physiques et limites diagnostiques.",
+"Enquêtes alimentaires : rappel de 24 heures, fréquence et histoire alimentaire.",
+"Biomarqueurs nutritionnels : prélèvement, validité et facteurs de confusion.",
+"Dépistage, diagnostic, suivi et qualité des mesures."],
+["Calculer et interpréter des indicateurs anthropométriques.","Comparer deux méthodes d'évaluation alimentaire.","Analyser les limites d'un biomarqueur."],
+"Choisir et appliquer une méthode d'évaluation adaptée à la population.",
+"Évaluer la validité, la reproductibilité et les erreurs de mesure d'un outil.",
+"Travaux anthropométriques, analyse de rappels, exercices de calcul.",
+"Rapport d'évaluation nutritionnelle avec limites méthodologiques.",
+"OMS : anthropometry ; UNICEF : nutrition assessment ; FAO : dietary assessment."],
+
+["M20","D","Diététique générale et planification alimentaire","Appliquer les principes de planification alimentaire en tenant compte des besoins, des préférences, des ressources et du contexte culturel.","diététique; menus; ration; planification","Bases de nutrition humaine",
+["Principes de l'alimentation équilibrée et adéquation nutritionnelle.",
+"Groupes d'aliments, portions et fréquence de consommation.",
+"Construction de menus et estimation des apports.",
+"Adaptation aux habitudes, saisons, budgets et disponibilités alimentaires.",
+"Lecture des étiquettes et allégations nutritionnelles.",
+"Conseil diététique, communication et objectifs réalistes.",
+"Évaluation et suivi de l'adhésion."],
+["Élaborer un menu hebdomadaire à budget donné.","Comparer les apports d'un menu aux références pertinentes.","Adapter un menu à une situation fictive."],
+"Élaborer et justifier des propositions alimentaires équilibrées.",
+"Évaluer la qualité d'un outil de planification et concevoir une intervention diététique.",
+"Planification de menus, calculs d'apports, étude de cas.",
+"Menu commenté et justification nutritionnelle.",
+"OMS : healthy diet ; FAO : guides alimentaires fondés sur les aliments."],
+
+["M21","D","Nutrition clinique et prise en charge diététique","Comprendre la démarche de soins nutritionnels, le dépistage, le diagnostic nutritionnel et le suivi multidisciplinaire.","nutrition clinique; diagnostic; soins; suivi","Évaluation nutritionnelle et physiopathologie",
+["Dépistage du risque nutritionnel et outils validés.",
+"Évaluation et diagnostic nutritionnel : démarche structurée.",
+"Objectifs de prise en charge, prescription et suivi dans le champ de compétence.",
+"Adaptation des apports et surveillance de la tolérance.",
+"Nutrition orale, entérale et parentérale : principes et indications générales.",
+"Coordination interprofessionnelle et sécurité du patient.",
+"Documentation clinique et évaluation des résultats."],
+["Construire une démarche de soins nutritionnels sur un cas fictif.","Identifier les informations manquantes dans un dossier.","Définir des indicateurs de suivi."],
+"Structurer une prise en charge nutritionnelle et documenter son suivi.",
+"Évaluer les preuves d'une intervention clinique et concevoir un essai ou une étude observationnelle.",
+"Cas cliniques simulés, analyse de dossier anonymisé.",
+"Plan de soins nutritionnels pédagogique.",
+"ESPEN guidelines ; ASPEN resources ; recommandations nationales applicables."],
+
+["M22","D","Nutrition et maladies métaboliques et cardiovasculaires","Analyser les liens entre alimentation, obésité, diabète, dyslipidémies, hypertension et maladies cardiovasculaires.","diabète; obésité; hypertension; cardiovasculaire","Physiopathologie et nutrition",
+["Physiopathologie du surpoids et de l'obésité.",
+"Résistance à l'insuline et diabète de type 2.",
+"Dyslipidémies, athérosclérose et risque cardiovasculaire.",
+"Hypertension et facteurs alimentaires.",
+"Fibres, qualité des lipides, sodium, potassium et profils alimentaires.",
+"Approches nutritionnelles et accompagnement multidisciplinaire.",
+"Évaluation des preuves et individualisation des recommandations."],
+["Analyser un cas fictif de risque cardiométabolique.","Comparer des modèles alimentaires documentés.","Interpréter des indicateurs biologiques pédagogiques."],
+"Relier facteurs alimentaires et risques cardiométaboliques et proposer une approche nutritionnelle fondée sur les recommandations.",
+"Critiquer les essais et études observationnelles et définir un protocole d'intervention.",
+"Cas pratiques, lecture critique, analyse de recommandations.",
+"Note de synthèse sur une pathologie cardiométabolique.",
+"OMS : diabetes and cardiovascular disease ; recommandations professionnelles actualisées."],
+
+["M23","D","Nutrition et pathologies digestives, rénales et hépatiques","Étudier les interactions entre pathologies digestives, rénales ou hépatiques et état nutritionnel.","digestif; rein; foie; nutrition clinique","Physiopathologie et nutrition clinique",
+["Malabsorption, diarrhées chroniques et maladies intestinales.",
+"Fonction rénale, équilibre hydrique et électrolytique.",
+"Maladie rénale chronique et enjeux nutritionnels.",
+"Fonctions hépatiques, métabolisme et pathologies du foie.",
+"Évaluation de la dénutrition et des apports dans les maladies chroniques.",
+"Principes d'adaptation diététique et limites des régimes restrictifs."],
+["Résoudre des cas pédagogiques digestifs, rénaux et hépatiques.","Identifier les paramètres nécessaires à une décision nutritionnelle.","Analyser une recommandation clinique."],
+"Expliquer les mécanismes physiopathologiques et les conséquences nutritionnelles.",
+"Comparer les preuves et élaborer un protocole d'évaluation nutritionnelle adapté.",
+"Cas cliniques simulés, recherche documentaire.",
+"Fiche de synthèse pathologie–conséquences nutritionnelles.",
+"ESPEN guidelines ; KDIGO clinical practice guidelines ; recommandations spécialisées actualisées."],
+
+["M24","D","Nutrition hospitalière, dénutrition et soins nutritionnels","Comprendre la dénutrition, sa prévention, le parcours de soins et l'organisation de la nutrition hospitalière.","dénutrition; hôpital; nutrition entérale; nutrition parentérale","Nutrition clinique",
+["Définition, dépistage et diagnostic de la dénutrition.",
+"Facteurs associés : maladie, inflammation, apports insuffisants et vulnérabilité.",
+"Évaluation des besoins et suivi de l'état nutritionnel.",
+"Enrichissement alimentaire et compléments nutritionnels oraux.",
+"Nutrition entérale et parentérale : principes, surveillance et risques.",
+"Organisation des repas, qualité des soins et lutte contre le gaspillage.",
+"Indicateurs de qualité et coordination des équipes."],
+["Analyser un parcours de dépistage hospitalier.","Construire un tableau de bord de suivi nutritionnel fictif.","Identifier les points critiques d'un circuit alimentaire."],
+"Identifier les risques de dénutrition et décrire les options de prise en charge.",
+"Évaluer un programme de dépistage et concevoir un audit de qualité des soins nutritionnels.",
+"Audit simulé, analyse de parcours, étude de cas.",
+"Plan d'amélioration de la prise en charge nutritionnelle hospitalière.",
+"GLIM criteria ; ESPEN ; ASPEN ; recommandations nationales en vigueur."],
+
+["M25","E","Épidémiologie nutritionnelle","Étudier les relations entre expositions alimentaires, état nutritionnel, maladies et facteurs individuels ou collectifs.","épidémiologie; exposition alimentaire; prévalence; risque","Statistiques de base et nutrition",
+["Concepts épidémiologiques : population, exposition, événement et fréquence.",
+"Plans d'étude descriptifs, transversaux, cas-témoins et cohortes.",
+"Mesure des expositions alimentaires et erreurs de mesure.",
+"Prévalence, incidence, risque relatif, odds ratio et intervalles de confiance.",
+"Confusion, biais de sélection, biais d'information et causalité.",
+"Épidémiologie nutritionnelle en contexte de transition alimentaire.",
+"Interprétation, validité externe et communication des résultats."],
+["Calculer une prévalence sur données fictives.","Comparer les mesures d'association selon le plan d'étude.","Identifier les biais dans un article."],
+"Choisir un plan d'étude et interpréter les mesures épidémiologiques.",
+"Élaborer un protocole analytique, un modèle causal et un plan de contrôle des biais.",
+"Analyse d'articles, exercices de mesures d'association.",
+"Protocole épidémiologique synthétique.",
+"Rothman, Greenland and Lash : Modern Epidemiology ; OMS : STEPS ; FAO : dietary assessment."],
+
+["M26","E","Malnutrition : dénutrition, carences et surcharge pondérale","Analyser les formes de malnutrition, leurs déterminants, leurs indicateurs et les réponses de santé publique.","malnutrition; émaciation; retard de croissance; surpoids","Nutrition et santé publique",
+["Cadre conceptuel de la malnutrition sous toutes ses formes.",
+"Dénutrition aiguë et chronique, émaciation, retard de croissance et insuffisance pondérale.",
+"Carences en micronutriments et manifestations de santé publique.",
+"Surpoids, obésité et risques associés.",
+"Indicateurs anthropométriques et seuils selon les standards applicables.",
+"Déterminants immédiats, sous-jacents et structurels.",
+"Prévention, prise en charge et approches multisectorielles."],
+["Interpréter des indicateurs nutritionnels fictifs.","Construire un arbre de déterminants de la malnutrition.","Comparer les réponses selon les formes de malnutrition."],
+"Différencier les formes de malnutrition et sélectionner les indicateurs adaptés.",
+"Analyser les transitions nutritionnelles et évaluer les effets d'une intervention.",
+"Études de cas, analyse de données, lecture de rapports.",
+"Rapport de situation nutritionnelle à partir de données fictives.",
+"UNICEF conceptual framework ; OMS : malnutrition ; enquêtes SMART et standards anthropométriques."],
+
+["M27","E","Sécurité alimentaire, systèmes alimentaires et nutrition","Comprendre les dimensions de la sécurité alimentaire et les relations entre systèmes alimentaires, environnement et nutrition.","sécurité alimentaire; systèmes alimentaires; résilience","Économie, nutrition et santé publique",
+["Disponibilité, accès, utilisation et stabilité alimentaires.",
+"Systèmes alimentaires : production, transformation, distribution, consommation et pertes.",
+"Environnement alimentaire et déterminants des choix.",
+"Chocs climatiques, conflits, marchés et vulnérabilité.",
+"Régimes alimentaires durables et qualité nutritionnelle.",
+"Indicateurs de sécurité alimentaire et limites de mesure.",
+"Approches territoriales et multisectorielles."],
+["Cartographier un système alimentaire local.","Analyser les effets d'un choc sur l'accès alimentaire.","Comparer plusieurs indicateurs de sécurité alimentaire."],
+"Décrire les dimensions de la sécurité alimentaire et analyser leurs interactions avec la nutrition.",
+"Construire un cadre d'analyse systémique et évaluer une intervention multisectorielle.",
+"Étude territoriale, cartographie d'acteurs, analyse de données.",
+"Diagnostic synthétique d'un système alimentaire local.",
+"FAO : State of Food Security and Nutrition ; HLPE ; Cadre conceptuel UNICEF."],
+
+["M28","E","Surveillance nutritionnelle et systèmes d'information","Comprendre la production, la qualité, l'analyse et l'utilisation des données de surveillance nutritionnelle.","surveillance; SIG; DHIS2; données nutritionnelles","Épidémiologie et informatique de base",
+["Objectifs et fonctions de la surveillance nutritionnelle.",
+"Systèmes de routine, enquêtes périodiques et systèmes d'alerte.",
+"Indicateurs, définitions opérationnelles et métadonnées.",
+"Collecte, transmission, validation et contrôle qualité.",
+"Analyse temporelle, saisonnalité et désagrégation géographique.",
+"Tableaux de bord, visualisation et diffusion.",
+"Protection des données, confidentialité et gouvernance."],
+["Construire un dictionnaire d'indicateurs.","Contrôler la cohérence d'un tableau de données fictives.","Élaborer un tableau de bord descriptif."],
+"Décrire un système de surveillance et contrôler la qualité des données.",
+"Concevoir une architecture d'information et évaluer la performance d'un système.",
+"Exercices de validation, tableau de bord, analyse de séries.",
+"Tableau de bord de surveillance nutritionnelle sur données simulées.",
+"OMS : nutrition surveillance ; UNICEF ; DHIS2 documentation ; FAO et instituts statistiques nationaux."],
+
+["M29","E","Programmes, politiques et interventions en nutrition","Étudier la conception, la mise en œuvre, le financement, le suivi et l'évaluation des politiques et programmes nutritionnels.","politiques; programmes; intervention; évaluation","Santé publique et gestion de projet",
+["Analyse des politiques publiques de nutrition.",
+"Identification des problèmes, priorisation et théorie du changement.",
+"Conception des interventions et cadre logique.",
+"Planification, budget, gouvernance et coordination multisectorielle.",
+"Suivi, évaluation, redevabilité et apprentissage.",
+"Équité, ciblage, couverture et qualité des services.",
+"Passage à l'échelle et pérennisation."],
+["Construire une théorie du changement.","Définir des indicateurs de suivi.","Analyser les risques d'implémentation d'un programme."],
+"Élaborer un cadre logique et distinguer suivi et évaluation.",
+"Concevoir une évaluation d'impact ou de processus et discuter les limites d'attribution.",
+"Étude de programme, planification, simulation budgétaire.",
+"Document de conception et suivi d'un programme nutritionnel.",
+"OMS : programme planning ; UNICEF : nutrition strategy ; FAO ; documents nationaux de politique nutritionnelle."],
+
+["M30","E","Promotion de la santé, éducation nutritionnelle et changement de comportement","Comprendre les déterminants comportementaux et concevoir des interventions éducatives adaptées aux communautés.","promotion santé; communication; comportements; éducation","Santé publique et sciences sociales",
+["Concepts de promotion de la santé et d'éducation nutritionnelle.",
+"Déterminants individuels, sociaux, culturels et environnementaux.",
+"Modèles de changement de comportement.",
+"Communication interpersonnelle, communautaire et médiatique.",
+"Conception de messages adaptés aux publics.",
+"Participation communautaire, genre et équité.",
+"Évaluation des changements de connaissances, pratiques et environnement."],
+["Élaborer un diagnostic éducatif fictif.","Construire des messages adaptés à différents publics.","Définir des indicateurs de changement."],
+"Concevoir une activité d'éducation nutritionnelle fondée sur un diagnostic.",
+"Évaluer les mécanismes de changement et concevoir une recherche d'implémentation.",
+"Jeux de rôle, création de supports, simulation communautaire.",
+"Mini-plan de communication et d'éducation nutritionnelle.",
+"OMS : health promotion ; UNICEF : social and behaviour change ; FAO : nutrition education."],
+
+["M31","F","Méthodologie de recherche scientifique","Maîtriser les étapes de formulation d'une question scientifique, de conception d'un protocole et de conduite d'une recherche éthique.","recherche; protocole; hypothèse; méthodologie","Lecture scientifique et raisonnement critique",
+["Fondements de la connaissance scientifique et démarche hypothético-déductive.",
+"Formulation d'un problème, question de recherche et justification.",
+"Objectif général, objectifs spécifiques et hypothèses.",
+"Revue de littérature, stratégie documentaire et synthèse critique.",
+"Choix du devis, population, critères d'inclusion et d'exclusion.",
+"Variables, définitions opérationnelles et outils de mesure.",
+"Échantillonnage, taille d'échantillon et gestion des biais.",
+"Éthique, consentement, confidentialité et autorisations.",
+"Plan d'analyse, faisabilité, calendrier et budget.",
+"Rédaction, préenregistrement et reproductibilité."],
+["Formuler une question selon un cadre adapté.","Rédiger des objectifs cohérents.","Construire un tableau des variables et un schéma méthodologique.","Élaborer une première version de protocole."],
+"Construire un protocole cohérent et justifier les choix méthodologiques.",
+"Développer une question originale, examiner les lacunes scientifiques et défendre un protocole robuste.",
+"Atelier de protocole, critique d'articles, exercices de cohérence.",
+"Protocole de recherche structuré et défendable.",
+"STROBE ; CONSORT ; PRISMA ; CIOMS ; Déclaration d'Helsinki ; EQUATOR Network."],
+
+["M32","F","Biostatistique appliquée à la nutrition","Appliquer les méthodes statistiques descriptives et inférentielles à l'analyse des données nutritionnelles.","biostatistique; tests; régression; intervalle confiance","Mathématiques de base",
+["Nature des variables et niveaux de mesure.",
+"Organisation des données, distributions et statistiques descriptives.",
+"Probabilités, échantillonnage et distributions d'échantillonnage.",
+"Estimation, intervalles de confiance et tests d'hypothèses.",
+"Comparaison de moyennes, proportions et distributions.",
+"Corrélation et régression linéaire.",
+"Régression logistique et interprétation des odds ratios.",
+"Confusion, interaction, colinéarité et diagnostics des modèles.",
+"Données manquantes, analyses de sensibilité et communication statistique."],
+["Produire des statistiques descriptives.","Choisir un test selon la question et le type de variable.","Interpréter une régression sur données fictives."],
+"Choisir les analyses adaptées et interpréter correctement les résultats.",
+"Développer un plan statistique avancé, diagnostiquer les modèles et justifier les analyses de sensibilité.",
+"Exercices sur données simulées, interprétation de sorties statistiques.",
+"Plan d'analyse statistique et rapport de résultats simulés.",
+"Altman : Practical Statistics for Medical Research ; Kirkwood and Sterne ; ressources R et biostatistique."],
+
+["M33","F","Échantillonnage, enquêtes et méthodes de collecte des données","Maîtriser les plans d'échantillonnage, les questionnaires, les mesures de terrain et les procédures de contrôle qualité.","échantillonnage; enquête; KoboToolbox; collecte","Méthodologie et statistiques de base",
+["Population cible, population source, unité statistique et base de sondage.",
+"Échantillonnage aléatoire simple, stratifié, en grappes et à plusieurs degrés.",
+"Échantillonnage non probabiliste et limites d'inférence.",
+"Calcul de taille d'échantillon et paramètres nécessaires.",
+"Questionnaire, formulation des questions et traduction.",
+"Rappel alimentaire de 24 heures, fréquence alimentaire et méthodes de mesure.",
+"Prétest, formation des enquêteurs, supervision et contrôle qualité.",
+"Collecte numérique, consentement, sécurité et synchronisation des données."],
+["Calculer une taille d'échantillon sur un scénario fourni.","Construire un questionnaire et un dictionnaire de variables.","Créer un formulaire numérique de démonstration."],
+"Choisir un plan de collecte et justifier les méthodes d'échantillonnage.",
+"Comparer les propriétés des plans, quantifier les effets de plan et concevoir une stratégie de qualité.",
+"Simulation d'enquête, prétest, exercice KoboToolbox.",
+"Protocole de collecte et manuel de procédures.",
+"OMS : STEPS ; FAO : dietary assessment ; DHS Program : manuals ; documentation KoboToolbox."],
+
+["M34","F","Gestion, nettoyage et analyse des données nutritionnelles","Maîtriser le cycle de vie des données, leur structuration, leur nettoyage, leur documentation et leur analyse.","données; nettoyage; qualité; base de données","Statistiques de base et outils informatiques",
+["Cycle de vie des données et principes de gestion.",
+"Structure des bases, identifiants, formats et dictionnaire de données.",
+"Contrôle de cohérence, valeurs impossibles et doublons.",
+"Gestion des valeurs manquantes et traçabilité des corrections.",
+"Codification, recodage et création d'indicateurs.",
+"Fusion, jointure et validation de jeux de données.",
+"Confidentialité, anonymisation, sauvegarde et contrôle d'accès.",
+"Analyse exploratoire, documentation et reproductibilité."],
+["Nettoyer un jeu de données fictif.","Construire un dictionnaire de données.","Documenter les transformations et produire un rapport de contrôle."],
+"Nettoyer, documenter et préparer un jeu de données pour l'analyse.",
+"Concevoir un pipeline reproductible, une stratégie de gouvernance et des contrôles automatisés.",
+"Atelier tableur, exercices de nettoyage, journal de modifications.",
+"Base propre, dictionnaire de données et rapport qualité.",
+"Documentation R ; PostgreSQL ; Open Data Kit ; KoboToolbox ; principes FAIR."],
+
+["M35","F","Outils numériques : KoboToolbox, Excel, R, Python et bases de données","Utiliser des outils numériques libres ou accessibles pour collecter, gérer, analyser et visualiser les données nutritionnelles.","KoboToolbox; Excel; R; Python; PostgreSQL","Informatique de base et méthodologie",
+["Conception de formulaires numériques et logique de validation dans KoboToolbox.",
+"Export, contrôle et structuration des données dans un tableur.",
+"Nettoyage et analyses descriptives avec R.",
+"Introduction à Python pour la manipulation et l'analyse des données.",
+"Principes relationnels, tables, clés et requêtes SQL.",
+"Introduction à PostgreSQL : création, importation et interrogation de bases.",
+"Visualisation, tableaux de bord et communication des résultats.",
+"Reproductibilité, scripts, documentation et gestion des versions.",
+"Confidentialité, sécurité et sauvegarde."],
+["Créer un formulaire d'enquête de démonstration.","Importer et nettoyer un jeu de données fictif.","Écrire des requêtes SQL simples.","Produire un graphique et un tableau de bord descriptif."],
+"Réaliser une chaîne de traitement de données depuis la collecte jusqu'à la visualisation.",
+"Concevoir une architecture de données, automatiser les traitements et discuter les limites des modèles prédictifs.",
+"TP KoboToolbox, tableur, R, Python et PostgreSQL.",
+"Mini-projet : pipeline documenté de collecte, traitement et visualisation.",
+"KoboToolbox documentation ; R Project ; Python documentation ; PostgreSQL documentation ; principes FAIR."],
+
+["M36","F","Rédaction scientifique, Zotero, publication et intégrité scientifique","Maîtriser la rédaction académique, la gestion bibliographique, la publication et les principes d'intégrité scientifique.","rédaction; Zotero; publication; intégrité","Méthodologie et lecture scientifique",
+["Structure d'un article scientifique : IMRaD et exigences éditoriales.",
+"Rédaction du titre, résumé, introduction, méthodes, résultats et discussion.",
+"Recherche documentaire et gestion des références avec Zotero.",
+"Citation, paraphrase, plagiat et attribution des contributions.",
+"Présentation des tableaux, figures et résultats statistiques.",
+"Choix d'une revue, instructions aux auteurs et processus éditorial.",
+"Réponse aux évaluateurs et révision du manuscrit.",
+"Prépublication, science ouverte, données et matériel supplémentaires.",
+"Intégrité scientifique, conflits d'intérêts et correction des erreurs."],
+["Construire une bibliothèque Zotero.","Rédiger un résumé structuré.","Transformer un rapport en manuscrit court.","Évaluer la conformité d'un manuscrit à une grille."],
+"Rédiger un document scientifique clair, référencé et conforme aux standards.",
+"Préparer un manuscrit original, défendre la robustesse des méthodes et gérer la transparence des données.",
+"Atelier de rédaction, bibliographie, relecture critique.",
+"Manuscrit ou rapport scientifique avec bibliographie vérifiée.",
+"ICMJE Recommendations ; COPE Core Practices ; EQUATOR Network ; Zotero documentation."]
+];
+
+const modules=raw.map(r=>({
+ code:r[0],domain:r[1],title:r[2],intro:r[3],keywords:r[4],
+ prereq:r[5],chapters:r[6],practice:r[7],master:r[8],
+ doctorat:r[9],assessment:r[10],deliverable:r[11],references:r[12],
+ objectives:[
+ "Comprendre les concepts, mécanismes et cadres scientifiques essentiels du module.",
+ "Appliquer les connaissances à des situations concrètes en nutrition humaine et santé publique.",
+ "Interpréter des informations scientifiques et argumenter les choix méthodologiques.",
+ "Communiquer une analyse rigoureuse en précisant les limites des données."
+ ],
+ skills:[
+ "Mobiliser un vocabulaire scientifique exact et des connaissances disciplinaires solides.",
+ "Analyser une situation ou un problème à partir de données et de références vérifiables.",
+ "Construire une démarche de travail structurée et reproductible.",
+ "Présenter des résultats et discuter leurs limites."
+ ]
+}));
+
+const domainNames=Object.fromEntries(D.map(x=>[x.id,x.name]));
+const domainsEl=document.getElementById("domains");
+const domainFilter=document.getElementById("domainFilter");
+let activeDomain="";
+
+D.forEach(d=>{
+ const b=document.createElement("button");
+ b.className="domain";b.dataset.id=d.id;
+ b.innerHTML=`<strong>${d.id} · ${d.name}</strong><span>${d.desc}</span>`;
+ b.addEventListener("click",()=>{
+  activeDomain=activeDomain===d.id?"":d.id;
+  renderDomains();domainFilter.value=activeDomain;renderModules();
+ });
+ domainsEl.appendChild(b);
+ const o=document.createElement("option");o.value=d.id;o.textContent=d.name;
+ domainFilter.appendChild(o);
+});
+
+function renderDomains(){
+ document.querySelectorAll(".domain").forEach(b=>{
+  b.classList.toggle("active",b.dataset.id===activeDomain);
+ });
+}
+function renderModules(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const dom=domainFilter.value;
+ const level=document.getElementById("levelFilter").value;
+ const found=modules.filter(m=>{
+  const searchable=[m.code,m.title,m.intro,m.keywords,m.prereq,m.chapters.join(" "),m.practice.join(" ")].join(" ").toLowerCase();
+  return (!q||searchable.includes(q))&&(!dom||m.domain===dom);
+ });
+ document.getElementById("count").textContent=`${found.length} module(s) affiché(s) sur ${modules.length}`;
+ const grid=document.getElementById("modules");grid.innerHTML="";
+ if(!found.length){
+  grid.innerHTML='<div class="empty">Aucun module ne correspond à cette recherche. Essayez un autre mot-clé ou réinitialisez les filtres.</div>';return;
+ }
+ found.forEach(m=>{
+  const card=document.createElement("article");card.className="module-card";
+  card.innerHTML=`<div class="module-code">${m.code} · DOMAINE ${m.domain}</div>
+   <h3>${m.title}</h3><p>${m.intro}</p>
+   <div class="card-bottom"><span class="tag">${domainNames[m.domain]}</span>
+   <button class="btn" type="button">Consulter le module</button></div>`;
+  card.querySelector("button").addEventListener("click",()=>showModule(m.code));
+  grid.appendChild(card);
+ });
+}
+function addList(id,items){
+ const el=document.getElementById(id);el.innerHTML="";
+ items.forEach(t=>{const li=document.createElement("li");li.textContent=t;el.appendChild(li)});
+}
+function showModule(code){
+ const m=modules.find(x=>x.code===code);if(!m)return;
+ document.getElementById("detail").style.display="block";
+ document.getElementById("d-code").textContent=`${m.code} · DOMAINE ${m.domain} — ${domainNames[m.domain]}`;
+ document.getElementById("d-title").textContent=m.title;
+ document.getElementById("d-intro").textContent=m.intro;
+ addList("d-objectives",m.objectives);
+ addList("d-skills",m.skills);
+ addList("d-prereq",[m.prereq]);
+ addList("d-practice",m.practice);
+ addList("d-assessment",[m.assessment]);
+ document.getElementById("d-master").textContent=m.master;
+ document.getElementById("d-doctorat").textContent=m.doctorat;
+ document.getElementById("d-deliverable").textContent=m.deliverable;
+ document.getElementById("d-references").textContent=m.references;
+ const chapters=document.getElementById("d-chapters");chapters.innerHTML="";
+ m.chapters.forEach((c,i)=>{
+  const div=document.createElement("div");div.className="chapter";
+  const h=document.createElement("h4");h.textContent=`Séquence ${i+1} — ${c.split(":")[0]}`;
+  const p=document.createElement("p");p.textContent=c;
+  div.append(h,p);chapters.appendChild(div);
+ });
+ document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("search").addEventListener("input",renderModules);
+domainFilter.addEventListener("change",()=>{
+ activeDomain=domainFilter.value;renderDomains();renderModules();
+});
+document.getElementById("levelFilter").addEventListener("change",renderModules);
+document.getElementById("reset").addEventListener("click",()=>{
+ document.getElementById("search").value="";
+ domainFilter.value="";document.getElementById("levelFilter").value="";
+ activeDomain="";renderDomains();renderModules();
+});
+document.getElementById("closeDetail").addEventListener("click",()=>{
+ document.getElementById("detail").style.display="none";
+ document.getElementById("modules").scrollIntoView({behavior:"smooth"});
+});
+renderModules();
 </script>
 </body>
 </html>
