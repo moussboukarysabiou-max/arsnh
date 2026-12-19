@@ -9,20 +9,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --green:#173b32;
-  --green2:#28634d;
-  --gold:#d8a94e;
-  --bg:#f4f6f3;
-  --white:#fff;
-  --text:#25332d;
-  --muted:#718078;
-  --border:#dfe6e0;
-  --red:#a63d3d;
+  --green:#173b32; --green2:#28634d; --gold:#d8a94e;
+  --bg:#f4f6f3; --white:#fff; --text:#25332d;
+  --muted:#718078; --border:#dfe6e0; --red:#a63d3d;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
 header{background:var(--green);color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{font-weight:bold;font-size:19px;letter-spacing:.5px}
+.brand{font-weight:bold;font-size:19px}
 .brand small{display:block;font-size:11px;font-weight:normal;color:#e6d19b;margin-top:5px}
 header button{background:transparent;color:white;border:1px solid #ffffff70}
 main{max-width:1150px;margin:35px auto;padding:0 18px}
@@ -50,7 +44,7 @@ button.gold{background:#b88732}
 .error{background:#fcebea;color:#8d2929}
 .success{background:#e5f4e9;color:#23643b}
 .info{background:#edf3f7;color:#315b75}
-table{width:100%;border-collapse:collapse;min-width:700px}
+table{width:100%;border-collapse:collapse;min-width:750px}
 th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}
 th{background:#f1f5f1;color:var(--green)}
 .table-wrap{overflow-x:auto}
@@ -113,7 +107,18 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
     <section id="requestPanel" class="panel">
       <h2>Nouvelle demande d'attestation</h2>
       <p class="subtitle">Renseignez les informations du bénéficiaire et de l'activité concernée.</p>
+
       <form id="requestForm">
+        <div id="adminDepartmentField" class="hidden">
+          <label for="departmentSelect">Département concerné *</label>
+          <select id="departmentSelect">
+            <option value="">Chargement des départements...</option>
+          </select>
+          <p class="muted">La Direction générale doit sélectionner le département responsable de l'activité.</p>
+        </div>
+
+        <div id="managerDepartmentInfo" class="message info hidden"></div>
+
         <div class="grid">
           <div>
             <label for="beneficiary">Nom complet du bénéficiaire *</label>
@@ -138,14 +143,19 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
             <input id="activityDate" type="date">
           </div>
         </div>
+
         <label for="certificateTitle">Intitulé de l'attestation *</label>
-        <input id="certificateTitle" required maxlength="250" placeholder="Ex. : Participation à un atelier scientifique">
+        <input id="certificateTitle" required maxlength="250"
+          placeholder="Ex. : Formation sur l'Alimentation du Nourrisson et du Jeune Enfant">
+
         <label for="certificateDescription">Description et précisions</label>
-        <textarea id="certificateDescription" maxlength="3000" placeholder="Précisez l'activité, la contribution ou la formation concernée."></textarea>
+        <textarea id="certificateDescription" maxlength="3000"
+          placeholder="Précisez le contenu de la formation, les activités réalisées, les compétences abordées ou la contribution concernée."></textarea>
+
         <div class="actions">
           <button type="submit" id="submitRequest">Enregistrer la demande</button>
         </div>
-        <p class="muted">La demande sera soumise à validation par la Direction générale. Aucune attestation officielle n'est délivrée automatiquement.</p>
+        <p class="muted">Toute demande est soumise à validation par la Direction générale. L'enregistrement ne constitue pas une délivrance automatique d'attestation.</p>
       </form>
     </section>
 
@@ -167,8 +177,8 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
               <th>Département</th>
               <th>Type</th>
               <th>Statut</th>
-              <th>Date</th>
-              <th id="actionHeader">Actions</th>
+              <th>Date d'activité</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="certificateRows">
@@ -193,7 +203,6 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 <script>
 const SUPABASE_URL = "https://srygxdxahdlypgylvkvx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
@@ -206,37 +215,29 @@ const $ = id => document.getElementById(id);
 function showMessage(target, message, type="info") {
   $(target).innerHTML = `<div class="message ${type}">${escapeHTML(message)}</div>`;
 }
-
 function clearMessage(target) {
   $(target).innerHTML = "";
 }
-
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
   })[char]);
 }
-
 function statusLabel(status) {
-  const labels = {
-    draft:"Brouillon",
-    pending:"En attente",
-    approved:"Approuvée",
-    rejected:"Rejetée",
-    revoked:"Révoquée"
-  };
-  return labels[status] || status;
+  return ({
+    draft:"Brouillon",pending:"En attente",approved:"Approuvée",
+    rejected:"Rejetée",revoked:"Révoquée"
+  })[status] || status;
 }
-
 function typeLabel(type) {
-  const labels = {
-    participation:"Participation",
-    formation:"Formation",
-    contribution:"Contribution",
-    intervention:"Intervention",
-    service:"Service"
-  };
-  return labels[type] || type;
+  return ({
+    participation:"Participation",formation:"Formation",
+    contribution:"Contribution",intervention:"Intervention",service:"Service"
+  })[type] || type;
+}
+function formatDate(value) {
+  if(!value) return "—";
+  return new Date(value+"T00:00:00").toLocaleDateString("fr-FR");
 }
 
 async function login(event) {
@@ -247,8 +248,7 @@ async function login(event) {
 
   const email = $("email").value.trim();
   const password = $("password").value;
-
-  const {data, error} = await db.auth.signInWithPassword({email,password});
+  const {data,error} = await db.auth.signInWithPassword({email,password});
 
   $("loginBtn").disabled = false;
   $("loginBtn").textContent = "Se connecter";
@@ -257,11 +257,9 @@ async function login(event) {
     showMessage("loginMessage","Connexion impossible : "+error.message,"error");
     return;
   }
-
   currentUser = data.user;
   await initializeApp();
 }
-
 $("loginForm").addEventListener("submit",login);
 
 async function logout() {
@@ -290,12 +288,17 @@ async function initializeApp() {
 
   if(!profile.active || !["admin","department_manager"].includes(profile.role)) {
     await db.auth.signOut();
-    showMessage("loginMessage","Votre compte n'est pas encore autorisé à accéder à cette plateforme.","error");
+    showMessage("loginMessage","Votre compte n'est pas autorisé à accéder à cette plateforme.","error");
+    return;
+  }
+
+  if(profile.role === "department_manager" && !profile.department_id) {
+    await db.auth.signOut();
+    showMessage("loginMessage","Votre compte responsable n'est associé à aucun département. Contactez la Direction générale.","error");
     return;
   }
 
   currentProfile = profile;
-
   $("loginSection").classList.add("hidden");
   $("appSection").classList.remove("hidden");
   $("logoutBtn").classList.remove("hidden");
@@ -309,10 +312,13 @@ async function initializeApp() {
     " — "+(profile.role === "admin" ? "Direction générale" : "Responsable de département");
 
   $("roleBadge").textContent = profile.role === "admin"
-    ? "ADMINISTRATEUR"
-    : "RESPONSABLE";
+    ? "ADMINISTRATEUR" : "RESPONSABLE";
 
   $("adminDepartmentPanel").classList.toggle("hidden",profile.role !== "admin");
+  $("adminDepartmentField").classList.toggle("hidden",profile.role !== "admin");
+  $("departmentSelect").required = profile.role === "admin";
+
+  $("managerDepartmentInfo").classList.toggle("hidden",profile.role !== "department_manager");
 
   await loadDepartments();
   await loadCertificates();
@@ -333,9 +339,21 @@ async function loadDepartments() {
   departments = data || [];
 
   if(currentProfile.role === "admin") {
-    $("departmentList").innerHTML = departments.map(d =>
-      `<div class="stat">${escapeHTML(d.name)}</div>`
-    ).join("");
+    $("departmentSelect").innerHTML =
+      '<option value="">Sélectionner un département</option>' +
+      departments.map(d =>
+        `<option value="${escapeHTML(d.id)}">${escapeHTML(d.name)}</option>`
+      ).join("");
+
+    $("departmentList").innerHTML = departments.length
+      ? departments.map(d =>
+          `<div class="stat">${escapeHTML(d.name)}</div>`
+        ).join("")
+      : '<p class="muted">Aucun département actif.</p>';
+  } else {
+    const department = departments.find(d => d.id === currentProfile.department_id);
+    $("managerDepartmentInfo").textContent =
+      "Département associé à votre compte : "+(department?.name || "Département non disponible");
   }
 }
 
@@ -364,16 +382,15 @@ function updateStats() {
 
 function renderCertificates() {
   const rows = $("certificateRows");
-
   if(!certificates.length) {
-    rows.innerHTML = `<tr><td colspan="8">Aucune demande enregistrée.</td></tr>`;
+    rows.innerHTML = '<tr><td colspan="8">Aucune demande enregistrée.</td></tr>';
     return;
   }
 
   rows.innerHTML = certificates.map(c => {
     const department = c.departments?.name || "—";
-    const date = c.created_at ? new Date(c.created_at).toLocaleDateString("fr-FR") : "—";
     const number = c.certificate_number || "En attente";
+    const activityDate = formatDate(c.issue_date);
     const canManage = currentProfile.role === "admin" &&
       ["pending","draft","approved"].includes(c.status);
 
@@ -381,11 +398,11 @@ function renderCertificates() {
     if(canManage && c.status !== "approved") {
       actions = `
         <div class="actions">
-          <button class="gold" onclick="approveCertificate('${c.id}')">Approuver</button>
-          <button class="danger" onclick="rejectCertificate('${c.id}')">Rejeter</button>
+          <button class="gold" onclick="approveCertificate('${escapeHTML(c.id)}')">Approuver</button>
+          <button class="danger" onclick="rejectCertificate('${escapeHTML(c.id)}')">Rejeter</button>
         </div>`;
     } else if(canManage && c.status === "approved") {
-      actions = `<button class="danger" onclick="revokeCertificate('${c.id}')">Révoquer</button>`;
+      actions = `<button class="danger" onclick="revokeCertificate('${escapeHTML(c.id)}')">Révoquer</button>`;
     }
 
     return `<tr>
@@ -395,7 +412,7 @@ function renderCertificates() {
       <td>${escapeHTML(department)}</td>
       <td>${escapeHTML(typeLabel(c.certificate_type))}</td>
       <td><span class="status ${escapeHTML(c.status)}">${escapeHTML(statusLabel(c.status))}</span></td>
-      <td>${escapeHTML(date)}</td>
+      <td>${escapeHTML(activityDate)}</td>
       <td>${actions}</td>
     </tr>`;
   }).join("");
@@ -409,16 +426,18 @@ $("requestForm").addEventListener("submit",async event=>{
   button.disabled = true;
   button.textContent = "Enregistrement...";
 
-  const departmentId = currentProfile.role === "department_manager"
-    ? currentProfile.department_id
-    : null;
+  let departmentId = null;
+
+  if(currentProfile.role === "department_manager") {
+    departmentId = currentProfile.department_id;
+  } else {
+    departmentId = $("departmentSelect").value;
+  }
 
   if(!departmentId) {
     button.disabled = false;
     button.textContent = "Enregistrer la demande";
-    showMessage("appMessage",
-      "Le compte administrateur doit sélectionner un département. Cette fonctionnalité sera ajoutée dans la prochaine version. Un responsable de département peut soumettre directement une demande.",
-      "info");
+    showMessage("appMessage","Veuillez sélectionner le département concerné avant d'enregistrer la demande.","error");
     return;
   }
 
@@ -461,7 +480,7 @@ async function approveCertificate(id) {
     return;
   }
 
-  showMessage("appMessage","Demande approuvée. La numérotation automatique a été déclenchée.","success");
+  showMessage("appMessage","Demande approuvée. Vérifiez que la numérotation automatique a bien été déclenchée.","success");
   await loadCertificates();
 }
 
@@ -493,7 +512,6 @@ async function revokeCertificate(id) {
     alert("Veuillez indiquer un motif de révocation.");
     return;
   }
-
   if(!confirm("Confirmer la révocation de cette attestation ?")) return;
 
   const {error} = await db.from("certificates")
