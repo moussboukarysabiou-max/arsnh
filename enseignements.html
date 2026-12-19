@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Enseignements spécialisés de l'ARSNH : cours approfondis, travaux dirigés, travaux pratiques, études de cas et évaluations en nutrition humaine et santé.">
+<meta name="theme-color" content="#173b32">
+<title>Enseignements spécialisés — ARSNH</title>
+
+<style>
+:root {
+  --green:#173b32;
+  --green2:#28634d;
+  --green3:#36785b;
+  --gold:#d8a94e;
+  --cream:#f5f6f0;
+  --white:#fff;
+  --text:#25352e;
+  --muted:#68766e;
+  --border:#dfe6df;
+  --shadow:0 12px 35px rgba(23,59,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:var(--cream);
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+.topbar{
+  background:var(--green);
+  color:#fff;
+  padding:9px 0;
+  font-size:13px;
+}
+.topbar .container{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+header{
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:50;
+  box-shadow:0 3px 15px rgba(0,0,0,.05);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:13px 0;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:57px;height:57px;object-fit:contain}
+.brand strong{display:block;color:var(--green);font-size:21px}
+.brand small{display:block;color:var(--muted);font-size:11px}
+.menu-button{
+  background:var(--green);color:white;border:0;
+  border-radius:9px;padding:11px 16px;font-weight:bold;
+}
+.menu-panel{
+  display:none;background:#fff;border-top:1px solid var(--border);
+  padding:15px 0 20px;
+}
+.menu-panel.open{display:block}
+.menu-links{
+  display:flex;flex-wrap:wrap;gap:9px;
+}
+.menu-links a{
+  padding:9px 13px;border-radius:8px;
+  background:#f2f5f1;color:var(--green);
+  font-size:13px;font-weight:600;
+}
+.menu-links a:hover{background:var(--green);color:#fff}
+
+.hero{
+  background:linear-gradient(120deg,rgba(15,48,39,.97),rgba(40,99,77,.92));
+  color:#fff;padding:76px 0 65px;
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;width:400px;height:400px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;right:-100px;top:-150px;
+  box-shadow:0 0 0 45px rgba(255,255,255,.035),
+             0 0 0 90px rgba(255,255,255,.025);
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.eyebrow{
+  color:#f1ca72;text-transform:uppercase;
+  letter-spacing:2px;font-size:12px;font-weight:bold;
+}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:15px 0}
+.hero p{max-width:760px;color:#e6eee8;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:8px;padding:12px 19px;
+  font-weight:bold;transition:.2s;
+}
+.btn-gold{background:var(--gold);color:#20362c}
+.btn-light{background:#fff;color:var(--green)}
+.btn-outline{background:transparent;border:1px solid #b9c9bf;color:#fff}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.section{padding:58px 0}
+.section-white{background:#fff}
+.section-heading{margin-bottom:28px}
+.section-heading .tag{
+  color:var(--green2);font-size:12px;
+  text-transform:uppercase;letter-spacing:1.5px;font-weight:bold;
+}
+.section-heading h2{
+  color:var(--green);font-size:clamp(25px,3vw,35px);
+  line-height:1.25;margin:7px 0;
+}
+.section-heading p{color:var(--muted);max-width:800px;margin:0}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-top:-28px;position:relative;z-index:2;
+}
+.stat{
+  background:#fff;border:1px solid var(--border);
+  padding:21px;border-radius:12px;box-shadow:var(--shadow);
+}
+.stat strong{display:block;color:var(--green);font-size:27px}
+.stat span{font-size:13px;color:var(--muted)}
+.intro-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  gap:30px;align-items:center;
+}
+.intro-image{
+  width:100%;height:310px;object-fit:cover;border-radius:15px;
+}
+.check-list{padding:0;list-style:none}
+.check-list li{padding:7px 0}
+.check-list li:before{content:"✓";color:var(--green2);font-weight:bold;margin-right:10px}
+.search-area{
+  background:#fff;padding:22px;border:1px solid var(--border);
+  border-radius:13px;margin-bottom:25px;
+}
+.search-controls{
+  display:grid;grid-template-columns:2fr 1fr;gap:12px;
+}
+.search-controls input,.search-controls select{
+  width:100%;padding:13px 14px;border:1px solid var(--border);
+  border-radius:8px;background:#fff;color:var(--text);
+}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filter-btn{
+  border:1px solid var(--border);background:#fff;color:var(--green);
+  padding:8px 13px;border-radius:30px;font-size:12px;font-weight:bold;
+}
+.filter-btn.active,.filter-btn:hover{
+  background:var(--green);border-color:var(--green);color:#fff;
+}
+.domain-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+}
+.domain-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;box-shadow:var(--shadow);
+  transition:.25s;
+}
+.domain-card:hover{transform:translateY(-3px)}
+.domain-top{
+  background:linear-gradient(120deg,var(--green),var(--green2));
+  color:#fff;padding:22px;
+}
+.domain-number{font-size:12px;color:#f3d48f;font-weight:bold}
+.domain-top h3{font-size:20px;line-height:1.3;margin:5px 0}
+.domain-top p{font-size:13px;color:#e1eee5;margin:0}
+.domain-body{padding:20px}
+.course-list{display:grid;gap:10px}
+.course-item{
+  border:1px solid var(--border);border-radius:9px;
+  padding:13px;background:#fbfcfa;
+}
+.course-item h4{margin:0 0 5px;color:var(--green);font-size:15px}
+.course-item p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.course-meta{display:flex;gap:7px;flex-wrap:wrap}
+.pill{
+  display:inline-block;background:#eaf1eb;color:var(--green);
+  border-radius:20px;padding:4px 9px;font-size:10px;font-weight:bold;
+}
+.course-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small-btn{
+  border:0;border-radius:6px;padding:8px 11px;
+  font-size:12px;font-weight:bold;
+}
+.small-btn.primary{background:var(--green);color:#fff}
+.small-btn.secondary{background:#eaf1eb;color:var(--green)}
+.no-result{
+  display:none;background:#fff;border:1px solid var(--border);
+  border-radius:10px;padding:25px;text-align:center;color:var(--muted);
+}
+.method-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.method-card{
+  padding:22px;background:#fff;border:1px solid var(--border);
+  border-radius:12px;
+}
+.method-icon{font-size:29px}
+.method-card h3{color:var(--green);font-size:17px;margin:8px 0}
+.method-card p{font-size:13px;color:var(--muted);margin:0}
+.process{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.process-item{
+  padding:19px;background:#fff;border-radius:10px;
+  border-top:3px solid var(--gold);
+}
+.process-item strong{color:var(--green);display:block;margin-bottom:6px}
+.process-item p{font-size:13px;color:var(--muted);margin:0}
+.reference-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+.reference{
+  padding:17px;background:#fff;border:1px solid var(--border);
+  border-radius:10px;
+}
+.reference strong{color:var(--green);display:block}
+.reference p{font-size:13px;color:var(--muted);margin:4px 0}
+.reference a{font-size:12px;color:var(--green2);font-weight:bold}
+.notice{
+  border-left:4px solid var(--gold);background:#fff8e9;
+  padding:17px 20px;border-radius:7px;font-size:13px;
+}
+footer{background:#102d25;color:#e8eee9;padding:38px 0 20px}
+.footer-grid{
+  display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:25px;
+}
+footer h3{color:#f0ca75;font-size:15px}
+footer p,footer a{font-size:13px;color:#d4e0d8}
+footer a{display:block;margin:5px 0}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.15);
+  margin-top:25px;padding-top:15px;font-size:12px;color:#b9c9bf;
+}
+.modal{
+  display:none;position:fixed;inset:0;background:rgba(9,28,22,.75);
+  z-index:100;overflow:auto;padding:25px 12px;
+}
+.modal.open{display:block}
+.modal-content{
+  background:#fff;max-width:900px;margin:20px auto;
+  border-radius:15px;overflow:hidden;
+}
+.modal-header{
+  background:var(--green);color:#fff;padding:22px 25px;
+  display:flex;justify-content:space-between;gap:15px;
+}
+.modal-header h2{margin:0;font-size:23px}
+.close-modal{
+  border:0;background:rgba(255,255,255,.15);color:#fff;
+  border-radius:7px;padding:8px 12px;height:38px;
+}
+.modal-body{padding:25px}
+.modal-body h3{color:var(--green);margin-top:23px}
+.modal-body li{margin:5px 0}
+.detail-box{
+  background:#f3f6f2;padding:15px;border-radius:9px;margin:12px 0;
+}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+@media(max-width:800px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .intro-grid{grid-template-columns:1fr}
+ .domain-grid{grid-template-columns:1fr}
+ .method-grid{grid-template-columns:repeat(2,1fr)}
+ .process{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .brand img{width:45px;height:45px}
+ .brand strong{font-size:17px}
+ .brand small{font-size:9px}
+ .hero{padding:53px 0}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:22px}
+ .search-controls{grid-template-columns:1fr}
+ .method-grid,.process,.reference-grid,.footer-grid{grid-template-columns:1fr}
+ .section{padding:43px 0}
+}
+@media print{
+ header,.topbar,.hero-actions,.search-area,.course-actions,
+ footer,.modal-actions,.close-modal,.no-print{display:none!important}
+ body{background:#fff;color:#000}
+ .hero{background:#fff;color:#000;padding:20px 0}
+ .hero p{color:#333}
+ .hero h1{color:var(--green)}
+ .section{padding:20px 0}
+ .domain-card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ <div class="container">
+  <span>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</span>
+  <span>Enseignement · Recherche · Pratique professionnelle</span>
+ </div>
+</div>
+
+<header>
+ <div class="container header-inner">
+  <a class="brand" href="index.html">
+   <img src="logo_EwMO.svg" alt="Logo ARSNH"
+        onerror="this.onerror=null;this.src='logo.svg';">
+   <span>
+    <strong>ARSNH</strong>
+    <small>Académie et recherches scientifiques en Nutrition Humaine</small>
+   </span>
+  </a>
+  <button class="menu-button" id="menuButton" aria-expanded="false">
+   ☰ MENU
+  </button>
+ </div>
+ <div class="menu-panel" id="menuPanel">
+  <nav class="container menu-links">
+   <a href="index.html">Accueil</a>
+   <a href="a-propos.html">À propos</a>
+   <a href="formations.html">Formations</a>
+   <a href="enseignements.html">Enseignements spécialisés</a>
+   <a href="recherche-scientifique.html">Recherche scientifique</a>
+   <a href="ressources.html">Ressources</a>
+   <a href="data-hub.html">Data Hub</a>
+   <a href="laboratoire-donnees.html">Laboratoire de données</a>
+   <a href="plateforme-attestations.html">Attestations</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container hero-content">
+  <div class="eyebrow">Pôle pédagogique et scientifique</div>
+  <h1>Enseignements spécialisés en nutrition humaine et santé</h1>
+  <p>
+   Un espace de formation approfondie consacré aux connaissances
+   scientifiques, aux pratiques professionnelles et aux applications
+   de la nutrition humaine. Retrouvez des programmes de cours,
+   des travaux dirigés, des travaux pratiques, des études de cas
+   et des évaluations.
+  </p>
+  <div class="hero-actions">
+   <a href="#catalogue" class="btn btn-gold">Explorer les enseignements</a>
+   <a href="#methodologie" class="btn btn-outline">Notre démarche pédagogique</a>
+  </div>
+ </div>
+</section>
+
+<div class="container">
+ <div class="stats">
+  <div class="stat"><strong>10</strong><span>Domaines spécialisés</span></div>
+  <div class="stat"><strong>30+</strong><span>Axes d'enseignement</span></div>
+  <div class="stat"><strong>4</strong><span>Formats pédagogiques</span></div>
+  <div class="stat"><strong>Master</strong><span>Orientation avancée et recherche</span></div>
+ </div>
+</div>
+
+<section class="section">
+ <div class="container intro-grid">
+  <div>
+   <div class="section-heading">
+    <div class="tag">Notre espace pédagogique</div>
+    <h2>Apprendre, comprendre et appliquer</h2>
+    <p>
+     Les enseignements de l'ARSNH visent à renforcer les compétences
+     théoriques, analytiques et pratiques dans les domaines de la
+     nutrition clinique, de la santé publique et de la recherche.
+    </p>
+   </div>
+   <ul class="check-list">
+    <li>Des cours organisés en chapitres et sous-chapitres.</li>
+    <li>Des explications scientifiques et des applications pratiques.</li>
+    <li>Des tableaux, schémas, illustrations et exemples.</li>
+    <li>Des exercices de calcul et d'interprétation.</li>
+    <li>Des études de cas cliniques et communautaires.</li>
+    <li>Des évaluations pour vérifier les acquis.</li>
+    <li>Des supports préparés pour l'impression et le téléchargement.</li>
+   </ul>
+  </div>
+  <img class="intro-image"
+       src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85"
+       alt="Environnement d'apprentissage et de santé"
+       loading="lazy">
+ </div>
+</section>
+
+<section class="section section-white" id="catalogue">
+ <div class="container">
+  <div class="section-heading">
+   <div class="tag">Catalogue des enseignements</div>
+   <h2>Les domaines de formation</h2>
+   <p>
+    Chaque domaine regroupe plusieurs enseignements. Ouvrez un cours
+    pour consulter ses objectifs, son programme indicatif, ses activités
+    pratiques et ses modalités d'évaluation.
+   </p>
+  </div>
+
+  <div class="search-area">
+   <div class="search-controls">
+    <input id="searchInput" type="search"
+      placeholder="Rechercher un cours, une maladie, un thème...">
+    <select id="levelFilter">
+     <option value="all">Tous les niveaux</option>
+     <option value="licence">Licence</option>
+     <option value="master">Master</option>
+     <option value="doctorat">Doctorat / approfondissement</option>
+    </select>
+   </div>
+   <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">Tous les domaines</button>
+    <button class="filter-btn" data-filter="clinique">Nutrition clinique</button>
+    <button class="filter-btn" data-filter="physio">Physiopathologie</button>
+    <button class="filter-btn" data-filter="mnt">Maladies chroniques</button>
+    <button class="filter-btn" data-filter="infectieux">VIH et tuberculose</button>
+    <button class="filter-btn" data-filter="aliments">Aliments</button>
+    <button class="filter-btn" data-filter="maternel">Nutrition maternelle</button>
+    <button class="filter-btn" data-filter="publique">Santé publique</button>
+    <button class="filter-btn" data-filter="evaluation">Évaluation</button>
+    <button class="filter-btn" data-filter="recherche">Recherche</button>
+   </div>
+  </div>
+
+  <div class="domain-grid" id="domainGrid"></div>
+  <div class="no-result" id="noResult">
+   Aucun enseignement ne correspond à votre recherche.
+   Essayez un autre mot-clé ou changez les filtres.
+  </div>
+ </div>
+</section>
+
+<section class="section" id="methodologie">
+ <div class="container">
+  <div class="section-heading">
+   <div class="tag">Organisation pédagogique</div>
+   <h2>Une formation fondée sur la théorie et la pratique</h2>
+   <p>
+    Chaque enseignement doit permettre de comprendre les mécanismes,
+    de maîtriser les outils et de mobiliser les connaissances dans
+    des situations professionnelles.
+   </p>
+  </div>
+  <div class="method-grid">
+   <div class="method-card">
+    <div class="method-icon">📖</div>
+    <h3>Cours magistraux</h3>
+    <p>
+     Définitions, concepts, bases physiologiques, mécanismes
+     physiopathologiques, recommandations et développement détaillé
+     des connaissances.
+    </p>
+   </div>
+   <div class="method-card">
+    <div class="method-icon">📝</div>
+    <h3>Travaux dirigés (TD)</h3>
+    <p>
+     Résolution de problèmes, calculs nutritionnels, interprétation
+     de résultats, analyses de situations et discussions scientifiques.
+    </p>
+   </div>
+   <div class="method-card">
+    <div class="method-icon">🧪</div>
+    <h3>Travaux pratiques (TP)</h3>
+    <p>
+     Exercices de mesure, utilisation des outils, analyse des aliments,
+     simulations, manipulation de données et exercices de terrain.
+    </p>
+   </div>
+   <div class="method-card">
+    <div class="method-icon">🏥</div>
+    <h3>Études de cas</h3>
+    <p>
+     Situations cliniques et communautaires contextualisées,
+     raisonnement professionnel, diagnostic nutritionnel et suivi.
+    </p>
+   </div>
+   <div class="method-card">
+    <div class="method-icon">📊</div>
+    <h3>Évaluations</h3>
+    <p>
+     QCM, questions ouvertes, exercices d'application, analyse de cas,
+     évaluations pratiques et examens de synthèse.
+    </p>
+   </div>
+   <div class="method-card">
+    <div class="method-icon">📚</div>
+    <h3>Documentation scientifique</h3>
+    <p>
+     Références bibliographiques, recommandations institutionnelles,
+     articles scientifiques et lecture critique.
+    </p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-white">
+ <div class="container">
+  <div class="section-heading">
+   <div class="tag">Construction des supports</div>
+   <h2>Structure recommandée d'un cours complet</h2>
+   <p>
+    Les supports approfondis seront construits selon une progression
+    pédagogique cohérente.
+   </p>
+  </div>
+  <div class="process">
+   <div class="process-item">
+    <strong>01. Fondements</strong>
+    <p>Introduction, contexte, définitions, objectifs et notions fondamentales.</p>
+   </div>
+   <div class="process-item">
+    <strong>02. Développement</strong>
+    <p>Chapitres détaillés, mécanismes, classifications, tableaux et illustrations.</p>
+   </div>
+   <div class="process-item">
+    <strong>03. Applications</strong>
+    <p>Prévention, diagnostic, prise en charge, TD, TP et études de cas.</p>
+   </div>
+   <div class="process-item">
+    <strong>04. Évaluation</strong>
+    <p>Exercices, QCM, questions de synthèse, corrigés et bibliographie.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <div class="section-heading">
+   <div class="tag">Références documentaires</div>
+   <h2>Institutions et ressources scientifiques</h2>
+   <p>
+    Les futurs supports devront s'appuyer sur des documents vérifiables,
+    des recommandations actualisées et des publications scientifiques.
+   </p>
+  </div>
+  <div class="reference-grid">
+   <div class="reference">
+    <strong>Organisation mondiale de la Santé (OMS)</strong>
+    <p>Recommandations sur la nutrition, les maladies, la santé publique et les soins.</p>
+    <a href="https://www.who.int/fr" target="_blank" rel="noopener">Consulter le site OMS ↗</a>
+   </div>
+   <div class="reference">
+    <strong>UNICEF</strong>
+    <p>Nutrition de l'enfant, alimentation du nourrisson et programmes de prévention.</p>
+    <a href="https://www.unicef.org/fr" target="_blank" rel="noopener">Consulter UNICEF ↗</a>
+   </div>
+   <div class="reference">
+    <strong>Organisation des Nations Unies pour l'alimentation et l'agriculture (FAO)</strong>
+    <p>Composition des aliments, sécurité alimentaire et nutrition.</p>
+    <a href="https://www.fao.org/home/fr" target="_blank" rel="noopener">Consulter la FAO ↗</a>
+   </div>
+   <div class="reference">
+    <strong>ONUSIDA</strong>
+    <p>Documentation sur le VIH, les traitements et les enjeux de santé publique.</p>
+    <a href="https://www.unaids.org/fr" target="_blank" rel="noopener">Consulter ONUSIDA ↗</a>
+   </div>
+   <div class="reference">
+    <strong>PubMed</strong>
+    <p>Base bibliographique de littérature biomédicale et scientifique.</p>
+    <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">Rechercher des publications ↗</a>
+   </div>
+   <div class="reference">
+    <strong>Organisation mondiale de la Santé — Tuberculose</strong>
+    <p>Normes, lignes directrices et documentation sur la tuberculose.</p>
+    <a href="https://www.who.int/fr/health-topics/tuberculosis" target="_blank" rel="noopener">Consulter les ressources ↗</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-white">
+ <div class="container">
+  <div class="notice">
+   <strong>Note pédagogique et scientifique :</strong>
+   les contenus de cette rubrique sont destinés à la formation et
+   à l'apprentissage. Les protocoles cliniques et recommandations
+   de prise en charge doivent toujours être vérifiés à partir des
+   directives nationales et internationales en vigueur. Les supports
+   de l'ARSNH ne remplacent pas les protocoles officiels ni la décision
+   d'un professionnel de santé habilité.
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>ARSNH</h3>
+    <p>Académie et recherches scientifiques en Nutrition Humaine.</p>
+    <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+   </div>
+   <div>
+    <h3>Navigation</h3>
+    <a href="index.html">Accueil</a>
+    <a href="formations.html">Formations</a>
+    <a href="recherche-scientifique.html">Recherche scientifique</a>
+    <a href="ressources.html">Ressources</a>
+   </div>
+   <div>
+    <h3>Espaces numériques</h3>
+    <a href="data-hub.html">ARSNH Data Hub</a>
+    <a href="laboratoire-donnees.html">Laboratoire de données</a>
+    <a href="plateforme-attestations.html">Plateforme des attestations</a>
+    <a href="contact.html">Contact</a>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © <span id="year"></span> ARSNH — Tous droits réservés.
+   <br>Les niveaux pédagogiques internes de l'ARSNH ne constituent pas
+   des diplômes d'État ni des équivalences universitaires.
+  </div>
+ </div>
+</footer>
+
+<div class="modal" id="courseModal" role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+ <div class="modal-content">
+  <div class="modal-header">
+   <h2 id="modalTitle">Programme de cours</h2>
+   <button class="close-modal" id="closeModal" aria-label="Fermer">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+ </div>
+</div>
+
+<script>
+const domains = [
+{
+ id:"clinique", number:"01", title:"Prévention et prise en charge de la malnutrition",
+ description:"Prévention, dépistage, diagnostic, traitement et suivi des formes de malnutrition.",
+ courses:[
+  {
+   title:"Malnutrition aiguë chez l'enfant",
+   level:"master",
+   description:"Comprendre les formes de malnutrition aiguë, les critères de dépistage et les principes de prise en charge.",
+   objectives:["Définir la malnutrition aiguë et ses différentes formes.","Expliquer les critères anthropométriques et cliniques.","Distinguer les formes modérées et sévères.","Décrire les principes de prise en charge et de suivi."],
+   chapters:["Définitions, ampleur et conséquences de la malnutrition aiguë.","Physiopathologie et modifications métaboliques.","Dépistage : périmètre brachial, poids-pour-taille, œdèmes bilatéraux.","Classification et évaluation des complications.","Principes de prise en charge selon les protocoles applicables.","Suivi, sortie du traitement et prévention des rechutes."],
+   td:["Classer des situations à partir de données anthropométriques fournies.","Interpréter des mesures de PB et des indices poids-pour-taille.","Analyser un dossier clinique pédagogique."],
+   tp:["Simulation de mesure du périmètre brachial.","Exercice de vérification des œdèmes bilatéraux.","Remplissage d'une fiche de suivi nutritionnel."],
+   evaluation:["QCM sur les définitions et critères.","Interprétation de cas anthropométriques.","Étude de cas intégrative."],
+   case:"Un enfant de 18 mois est reçu en consultation pour amaigrissement. Les apprenants doivent identifier les informations manquantes, interpréter les mesures fournies et proposer la conduite à tenir conformément au protocole national."
+  },
+  {
+   title:"Malnutrition chronique et retard de croissance",
+   level:"master",
+   description:"Déterminants, conséquences et stratégies de prévention du retard de croissance.",
+   objectives:["Comprendre l'indice taille-pour-âge.","Expliquer les mécanismes du retard de croissance.","Identifier les facteurs maternels, alimentaires et environnementaux.","Proposer des interventions préventives."],
+   chapters:["Définitions et concepts de retard de croissance.","Croissance linéaire et développement de l'enfant.","Étiologie multifactorielle et fenêtre des 1000 jours.","Conséquences à court et long terme.","Prévention, alimentation et environnement sanitaire.","Surveillance de la croissance et interprétation."],
+   td:["Interpréter des scores Z taille-pour-âge.","Analyser les déterminants d'un retard de croissance.","Construire un arbre de problèmes."],
+   tp:["Mesure de la longueur et de la taille.","Lecture de courbes de croissance.","Analyse d'un jeu de données anonymisé."],
+   evaluation:["Questions de cours.","Exercices d'interprétation anthropométrique.","Proposition d'un plan de prévention."],
+   case:"Une communauté présente une fréquence élevée de retard de croissance. Les étudiants analysent les facteurs alimentaires, infectieux, socio-économiques et environnementaux."
+  },
+  {
+   title:"Protocoles de prise en charge intégrée de la malnutrition",
+   level:"master",
+   description:"Organisation des services, parcours des patients, critères d'admission et de suivi.",
+   objectives:["Comprendre l'organisation des programmes de prise en charge.","Décrire le parcours des patients.","Identifier les rôles des structures sanitaires et communautaires.","Analyser les indicateurs de performance."],
+   chapters:["Principes de la prise en charge intégrée.","Dépistage communautaire et référencement.","Organisation des services et responsabilités.","Critères d'admission, de suivi et de sortie selon les protocoles.","Gestion des intrants et continuité des soins.","Supervision, qualité et indicateurs."],
+   td:["Construire un circuit de référencement.","Analyser un tableau de suivi d'activités.","Calculer des indicateurs à partir de données fictives."],
+   tp:["Simulation d'une séance de dépistage.","Remplissage de fiches de suivi.","Élaboration d'un tableau de bord simplifié."],
+   evaluation:["QCM de connaissances.","Exercice de gestion de cas.","Analyse d'indicateurs de programme."],
+   case:"Un centre de santé constate des ruptures de suivi. Les étudiants identifient les causes possibles et proposent des mesures d'amélioration."
+  }
+ ]
+},
+{
+ id:"physio",number:"02",title:"Physiologie et physiopathologie nutritionnelles",
+ description:"Fonctionnement de l'organisme, métabolisme et mécanismes des troubles nutritionnels.",
+ courses:[
+  {
+   title:"Physiologie digestive et absorption des nutriments",
+   level:"licence",
+   description:"Étude du tube digestif, des sécrétions, de la digestion et du transport des nutriments.",
+   objectives:["Décrire les organes digestifs.","Expliquer la digestion des macronutriments.","Identifier les sites d'absorption.","Comprendre les mécanismes de transport."],
+   chapters:["Anatomie fonctionnelle du système digestif.","Motricité et sécrétions digestives.","Digestion des glucides, lipides et protéines.","Absorption intestinale et transport.","Microbiote intestinal et fonctions digestives.","Troubles de la digestion et de l'absorption."],
+   td:["Associer les enzymes à leurs substrats.","Expliquer le devenir d'un repas.","Analyser des situations de malabsorption."],
+   tp:["Schématisation du parcours digestif.","Exercices sur la digestion des nutriments.","Interprétation de résultats biologiques pédagogiques."],
+   evaluation:["QCM d'anatomie fonctionnelle.","Questions sur les mécanismes d'absorption.","Schéma annoté."],
+   case:"Un patient présente une diarrhée chronique et une perte pondérale. Les apprenants discutent les mécanismes digestifs susceptibles d'expliquer les signes."
+  },
+  {
+   title:"Métabolisme énergétique et nutritionnel",
+   level:"master",
+   description:"Métabolisme énergétique, régulation hormonale et utilisation des substrats.",
+   objectives:["Expliquer le métabolisme énergétique.","Distinguer anabolisme et catabolisme.","Décrire les voies métaboliques majeures.","Interpréter les besoins énergétiques."],
+   chapters:["Homéostasie énergétique.","Métabolisme glucidique et glycémie.","Métabolisme lipidique et lipoprotéines.","Métabolisme protéique et équilibre azoté.","Régulation hormonale : insuline, glucagon et autres hormones.","Métabolisme à jeun, après repas et en situation de stress."],
+   td:["Calculer des besoins énergétiques à partir de données fournies.","Analyser le bilan énergétique.","Interpréter un bilan nutritionnel."],
+   tp:["Exercices de calcul énergétique.","Étude de profils métaboliques fictifs.","Construction d'un schéma des voies métaboliques."],
+   evaluation:["QCM de métabolisme.","Exercices de calcul.","Analyse d'une situation métabolique."],
+   case:"Comparer les réponses métaboliques après un repas et au cours d'un jeûne prolongé."
+  },
+  {
+   title:"Physiopathologie de la dénutrition",
+   level:"master",
+   description:"Réponses métaboliques et organiques à la carence énergétique et protéique.",
+   objectives:["Décrire les mécanismes de la dénutrition.","Expliquer les adaptations métaboliques.","Identifier les conséquences organiques.","Comprendre les risques de la renutrition."],
+   chapters:["Causes et mécanismes de la dénutrition.","Adaptations hormonales et métaboliques.","Fonte musculaire et altération fonctionnelle.","Conséquences immunitaires et digestives.","Carences micronutritionnelles associées.","Principes de renutrition et surveillance clinique."],
+   td:["Analyser des profils biologiques pédagogiques.","Expliquer les modifications métaboliques.","Identifier les risques d'une renutrition inadaptée."],
+   tp:["Étude de cas de dénutrition.","Calcul d'apports nutritionnels prescrits dans un exercice pédagogique.","Élaboration d'une grille de surveillance."],
+   evaluation:["Questions de synthèse.","QCM de physiopathologie.","Étude de cas."],
+   case:"Un adulte présentant une perte de poids importante est hospitalisé. Les apprenants discutent les mécanismes physiopathologiques et les précautions de renutrition."
+  }
+ ]
+},
+{
+ id:"mnt",number:"03",title:"Maladies non transmissibles et nutrition",
+ description:"Rôle de l'alimentation dans la prévention et l'accompagnement des maladies chroniques.",
+ courses:[
+  {
+   title:"Diabète et nutrition",
+   level:"master",
+   description:"Métabolisme glucidique, alimentation, évaluation nutritionnelle et accompagnement.",
+   objectives:["Distinguer les principaux types de diabète.","Comprendre la régulation glycémique.","Analyser les facteurs alimentaires.","Construire des conseils nutritionnels adaptés."],
+   chapters:["Définitions et classification du diabète.","Physiopathologie et résistance à l'insuline.","Diagnostic et surveillance glycémique.","Rôle des glucides et qualité de l'alimentation.","Planification alimentaire et individualisation.","Prévention des complications et éducation thérapeutique."],
+   td:["Analyser des profils glycémiques fictifs.","Calculer et discuter la répartition des glucides.","Évaluer un menu à partir de sa composition."],
+   tp:["Analyse d'une journée alimentaire.","Construction d'un menu équilibré adapté à un cas fictif.","Simulation d'un entretien éducatif."],
+   evaluation:["QCM sur la physiopathologie.","Étude de cas diététique.","Élaboration argumentée de conseils."],
+   case:"Une personne vivant avec un diabète de type 2 souhaite améliorer son alimentation. Les étudiants analysent son alimentation habituelle et élaborent des conseils individualisés."
+  },
+  {
+   title:"Obésité et prise en charge nutritionnelle",
+   level:"master",
+   description:"Déterminants, évaluation, complications et accompagnement nutritionnel de l'obésité.",
+   objectives:["Définir et classifier l'obésité.","Identifier ses déterminants.","Évaluer les risques associés.","Proposer un accompagnement adapté."],
+   chapters:["Définitions et indicateurs anthropométriques.","Physiologie du tissu adipeux.","Déterminants biologiques et environnementaux.","Comorbidités et risques métaboliques.","Intervention nutritionnelle et comportementale.","Suivi à long terme et prévention de la stigmatisation."],
+   td:["Calculer et interpréter l'IMC chez l'adulte.","Analyser des habitudes alimentaires.","Discuter les limites de l'IMC."],
+   tp:["Mesures anthropométriques.","Analyse de menus et portions.","Simulation d'un entretien motivationnel."],
+   evaluation:["QCM.","Interprétation d'un bilan anthropométrique.","Étude de cas."],
+   case:"Un adulte présente une obésité et plusieurs facteurs de risque cardiométabolique. Les étudiants proposent une démarche d'évaluation et d'accompagnement."
+  },
+  {
+   title:"Hypertension et maladies cardiovasculaires",
+   level:"master",
+   description:"Relations entre alimentation, pression artérielle et risque cardiovasculaire.",
+   objectives:["Comprendre les facteurs de risque cardiovasculaire.","Expliquer les relations alimentation-pression artérielle.","Évaluer les habitudes alimentaires.","Proposer des mesures de prévention."],
+   chapters:["Physiopathologie de l'hypertension.","Sodium, potassium et pression artérielle.","Graisses alimentaires et santé cardiovasculaire.","Modèles alimentaires protecteurs.","Évaluation du risque et accompagnement nutritionnel.","Prévention individuelle et populationnelle."],
+   td:["Analyser la teneur en sodium d'un menu.","Identifier les facteurs de risque.","Comparer des profils alimentaires."],
+   tp:["Lecture d'étiquettes alimentaires.","Calcul de teneur en sel à partir de données fournies.","Élaboration d'un menu pédagogique."],
+   evaluation:["QCM.","Exercice sur les étiquettes.","Cas pratique."],
+   case:"Un patient hypertendu consomme régulièrement des aliments très salés. Les apprenants analysent les sources de sodium et élaborent des conseils."
+  },
+  {
+   title:"Nutrition et cancer",
+   level:"doctorat",
+   description:"Nutrition, prévention, altérations métaboliques et accompagnement nutritionnel en oncologie.",
+   objectives:["Discuter les relations entre alimentation et risque de cancer.","Identifier les risques de dénutrition.","Comprendre les conséquences des traitements.","Décrire les principes du soutien nutritionnel."],
+   chapters:["Nutrition et facteurs de risque des cancers.","Métabolisme tumoral et inflammation.","Dénutrition et cachexie.","Conséquences nutritionnelles des traitements.","Évaluation et soutien nutritionnels.","Recherche et niveau de preuve en nutrition oncologique."],
+   td:["Critiquer une publication scientifique.","Analyser une situation de risque nutritionnel.","Discuter les limites des messages de prévention."],
+   tp:["Analyse d'un dossier nutritionnel fictif.","Construction d'une grille de suivi.","Recherche documentaire ciblée."],
+   evaluation:["Synthèse bibliographique.","QCM avancé.","Étude de cas."],
+   case:"Une personne en traitement oncologique présente une diminution des apports et une perte de poids. Les étudiants construisent une démarche d'évaluation et de suivi."
+  }
+ ]
+},
+{
+ id:"infectieux",number:"04",title:"VIH, tuberculose et nutrition",
+ description:"Interactions entre maladies infectieuses, état nutritionnel et interventions de soins.",
+ courses:[
+  {
+   title:"VIH et nutrition",
+   level:"master",
+   description:"Évaluation et accompagnement nutritionnel des personnes vivant avec le VIH.",
+   objectives:["Expliquer les interactions entre VIH et nutrition.","Évaluer l'état nutritionnel.","Identifier les facteurs de dégradation nutritionnelle.","Proposer un accompagnement adapté."],
+   chapters:["VIH et état nutritionnel : relations bidirectionnelles.","Inflammation, infections et métabolisme.","Évaluation anthropométrique, clinique et alimentaire.","Besoins nutritionnels et qualité de l'alimentation.","Traitements antirétroviraux et enjeux nutritionnels.","Accompagnement, observance et suivi."],
+   td:["Analyser un bilan nutritionnel fictif.","Identifier les facteurs de risque de dénutrition.","Discuter une stratégie de suivi."],
+   tp:["Réalisation d'une évaluation nutritionnelle simulée.","Analyse d'un rappel alimentaire de 24 heures.","Construction d'une fiche de suivi."],
+   evaluation:["QCM.","Étude de cas.","Proposition d'un plan de suivi nutritionnel."],
+   case:"Une personne vivant avec le VIH présente une perte pondérale et une baisse des apports alimentaires. Les étudiants construisent une démarche d'évaluation et d'accompagnement en coordination avec l'équipe soignante."
+  },
+  {
+   title:"Tuberculose et nutrition",
+   level:"master",
+   description:"Dénutrition associée à la tuberculose, dépistage et soutien nutritionnel.",
+   objectives:["Expliquer la relation entre tuberculose et dénutrition.","Identifier les facteurs de risque.","Évaluer l'état nutritionnel.","Décrire les principes du suivi nutritionnel."],
+   chapters:["Épidémiologie et mécanismes de la tuberculose.","Inflammation, catabolisme et perte de poids.","Dépistage et évaluation nutritionnelle.","Besoins nutritionnels et alimentation.","Soutien nutritionnel pendant le traitement.","Suivi, réhabilitation et prévention."],
+   td:["Interpréter des données anthropométriques.","Analyser les facteurs de dénutrition.","Construire un plan de suivi."],
+   tp:["Simulation d'une évaluation nutritionnelle.","Analyse d'une ration alimentaire.","Élaboration d'une fiche de suivi."],
+   evaluation:["QCM.","Étude de cas.","Questions de synthèse."],
+   case:"Une personne sous traitement antituberculeux présente un faible appétit et une perte de poids. Les apprenants proposent une démarche de suivi nutritionnel."
+  },
+  {
+   title:"Co-infection VIH-tuberculose et nutrition",
+   level:"doctorat",
+   description:"Interactions cliniques, métaboliques et nutritionnelles dans la co-infection.",
+   objectives:["Analyser les interactions entre les deux infections.","Identifier les risques nutritionnels cumulés.","Comprendre les enjeux de coordination des soins.","Évaluer les données scientifiques."],
+   chapters:["Épidémiologie et mécanismes de co-infection.","Inflammation et altérations métaboliques.","Dénutrition et complications.","Interactions thérapeutiques et surveillance.","Approche intégrée des soins et du soutien nutritionnel.","Recherche et analyse des données."],
+   td:["Analyser une situation complexe.","Discuter les priorités de suivi.","Critiquer un article scientifique."],
+   tp:["Construction d'un tableau de suivi multidimensionnel.","Analyse de données fictives.","Présentation d'un cas intégré."],
+   evaluation:["Examen de synthèse.","Présentation scientifique.","Étude de cas multidisciplinaire."],
+   case:"Une personne présentant une co-infection nécessite un suivi coordonné. Les étudiants identifient les dimensions nutritionnelles, cliniques et organisationnelles à prendre en compte."
+  }
+ ]
+},
+{
+ id:"aliments",number:"05",title:"Tables de composition alimentaire et science des aliments",
+ description:"Connaissance des aliments, composition nutritionnelle et calcul des apports.",
+ courses:[
+  {
+   title:"Tables de composition des aliments",
+   level:"master",
+   description:"Utilisation critique des tables alimentaires et calcul des apports nutritionnels.",
+   objectives:["Comprendre la structure d'une table de composition.","Identifier les nutriments disponibles.","Choisir une donnée adaptée à un aliment.","Calculer les apports alimentaires."],
+   chapters:["Définition et utilité des tables de composition.","Origine, échantillonnage et qualité des données.","Aliments crus, cuits et préparés.","Unités, portions et fractions comestibles.","Énergie et macronutriments.","Micronutriments et limites des données.","Adaptation aux aliments locaux et africains."],
+   td:["Calculer les apports d'une ration.","Comparer deux aliments.","Convertir des quantités consommées en apports nutritionnels."],
+   tp:["Recherche d'aliments dans une table.","Construction d'un tableau de composition.","Calcul des apports d'un menu."],
+   evaluation:["QCM sur les unités.","Exercice complet de calcul.","Analyse critique d'une table."],
+   case:"À partir d'un rappel alimentaire de 24 heures, les étudiants utilisent une table documentée pour estimer les apports en énergie et nutriments."
+  },
+  {
+   title:"Analyse des aliments et étiquetage nutritionnel",
+   level:"licence",
+   description:"Lecture des étiquettes, composition, qualité nutritionnelle et information du consommateur.",
+   objectives:["Lire une étiquette alimentaire.","Interpréter les valeurs nutritionnelles.","Comparer des produits.","Identifier les allégations à vérifier."],
+   chapters:["Composition et caractéristiques des aliments.","Étiquetage nutritionnel.","Portions et valeurs de référence.","Sucres, sel, graisses et fibres.","Allégations nutritionnelles et santé.","Qualité et sécurité des aliments."],
+   td:["Comparer des produits alimentaires.","Calculer l'apport d'une portion.","Repérer les informations obligatoires."],
+   tp:["Collecte et analyse d'étiquettes.","Classement de produits selon des critères définis.","Présentation d'une comparaison."],
+   evaluation:["QCM.","Analyse d'étiquette.","Exercice de comparaison."],
+   case:"Deux produits similaires affichent des profils nutritionnels différents. Les étudiants identifient les différences et discutent leur interprétation."
+  },
+  {
+   title:"Besoins nutritionnels et planification des rations",
+   level:"master",
+   description:"Détermination des besoins, planification des menus et analyse de la couverture nutritionnelle.",
+   objectives:["Identifier les besoins selon l'âge et la situation physiologique.","Calculer les apports.","Élaborer une ration équilibrée.","Évaluer l'adéquation nutritionnelle."],
+   chapters:["Besoins énergétiques et nutritionnels.","Facteurs de variation des besoins.","Groupes d'aliments et diversité alimentaire.","Planification des rations.","Calcul et vérification des apports.","Adaptation aux ressources et habitudes locales."],
+   td:["Calculer une ration à partir d'un profil.","Analyser la couverture des besoins.","Corriger une ration déséquilibrée."],
+   tp:["Construction d'un menu.","Utilisation d'une table de composition.","Évaluation nutritionnelle d'une ration."],
+   evaluation:["Exercices de calcul.","Étude de ration.","QCM."],
+   case:"Une famille souhaite améliorer la qualité nutritionnelle de ses repas avec un budget limité. Les étudiants proposent une ration diversifiée et argumentée."
+  }
+ ]
+},
+{
+ id:"maternel",number:"06",title:"Nutrition maternelle, infantile et adolescente",
+ description:"Nutrition aux différentes étapes de la vie et alimentation du jeune enfant.",
+ courses:[
+  {
+   title:"Nutrition de la femme enceinte et allaitante",
+   level:"master",
+   description:"Besoins nutritionnels, prévention des carences et accompagnement de la mère.",
+   objectives:["Décrire les besoins pendant la grossesse.","Identifier les risques de carences.","Comprendre les enjeux de l'allaitement.","Proposer des conseils alimentaires adaptés."],
+   chapters:["Modifications physiologiques de la grossesse.","Besoins énergétiques et micronutritionnels.","Fer, folates, iode et autres nutriments.","Prise de poids gestationnelle.","Nutrition et allaitement.","Prévention et accompagnement."],
+   td:["Analyser une ration de femme enceinte.","Identifier les risques nutritionnels.","Construire des conseils alimentaires."],
+   tp:["Évaluation alimentaire simulée.","Calcul des apports d'une journée.","Élaboration d'un menu adapté."],
+   evaluation:["QCM.","Étude de cas.","Exercice de planification alimentaire."],
+   case:"Une femme enceinte présente une alimentation peu diversifiée. Les étudiants identifient les priorités de conseil et de prévention."
+  },
+  {
+   title:"Allaitement maternel et alimentation complémentaire",
+   level:"master",
+   description:"Pratiques d'alimentation du nourrisson et du jeune enfant.",
+   objectives:["Décrire les recommandations d'allaitement.","Expliquer l'introduction des aliments complémentaires.","Évaluer les pratiques alimentaires.","Analyser la diversité alimentaire."],
+   chapters:["Physiologie de la lactation.","Allaitement exclusif et poursuite de l'allaitement.","Principes de l'alimentation complémentaire.","Fréquence, quantité, texture et diversité.","Hygiène alimentaire et alimentation responsive.","Indicateurs de pratiques alimentaires."],
+   td:["Analyser une journée alimentaire d'un enfant.","Calculer un indicateur de diversité selon la méthode applicable.","Discuter des pratiques d'alimentation."],
+   tp:["Réalisation d'un rappel alimentaire de 24 heures.","Classement des aliments par groupes.","Simulation de counseling."],
+   evaluation:["QCM.","Étude de cas mère-enfant.","Analyse d'une pratique alimentaire."],
+   case:"Une mère d'un enfant de 9 mois demande des conseils sur l'alimentation complémentaire. Les étudiants construisent une réponse basée sur les recommandations."
+  },
+  {
+   title:"Diversité alimentaire et indicateurs nutritionnels",
+   level:"master",
+   description:"Mesure de la diversité alimentaire chez les femmes et les enfants.",
+   objectives:["Comprendre le concept de diversité alimentaire.","Maîtriser les groupes alimentaires.","Calculer les indicateurs appropriés.","Interpréter les résultats avec prudence."],
+   chapters:["Concepts et fondements de la diversité alimentaire.","Groupes alimentaires et classification.","Indicateurs chez les enfants de 6 à 23 mois.","Indicateurs chez les femmes de 15 à 49 ans.","Collecte et rappel alimentaire de 24 heures.","Calcul, analyse et interprétation.","Limites et qualité des données."],
+   td:["Classer des aliments dans les groupes appropriés.","Calculer des scores de diversité.","Interpréter des résultats fictifs."],
+   tp:["Simulation d'un rappel multiple-pass.","Codification de données alimentaires.","Calcul de scores dans un tableur."],
+   evaluation:["QCM méthodologique.","Exercice de calcul.","Analyse d'un tableau de résultats."],
+   case:"Une enquête collecte les aliments consommés par des mères et leurs enfants. Les étudiants construisent les indicateurs appropriés et discutent leur interprétation."
+  }
+ ]
+},
+{
+ id:"publique",number:"07",title:"Nutrition communautaire et santé publique",
+ description:"Prévention, surveillance, sécurité alimentaire et interventions populationnelles.",
+ courses:[
+  {
+   title:"Surveillance nutritionnelle et systèmes d'information",
+   level:"master",
+   description:"Collecte, contrôle, analyse et utilisation des données nutritionnelles.",
+   objectives:["Décrire un système de surveillance.","Identifier les indicateurs pertinents.","Contrôler la qualité des données.","Interpréter les tendances."],
+   chapters:["Principes de surveillance nutritionnelle.","Sources et circuits des données.","Indicateurs nutritionnels.","Qualité, complétude et cohérence.","Analyse et visualisation des données.","Utilisation des résultats pour la décision."],
+   td:["Calculer des indicateurs.","Analyser une série de données fictives.","Identifier des incohérences."],
+   tp:["Nettoyage d'une base de données.","Construction d'un tableau de bord.","Production d'un rapport synthétique."],
+   evaluation:["Exercice de calcul.","Analyse de données.","Rapport d'interprétation."],
+   case:"Un district sanitaire observe une variation des admissions nutritionnelles. Les étudiants analysent les données et proposent des pistes d'investigation."
+  },
+  {
+   title:"Sécurité alimentaire et nutritionnelle",
+   level:"master",
+   description:"Disponibilité, accès, utilisation et stabilité des aliments.",
+   objectives:["Définir la sécurité alimentaire et nutritionnelle.","Analyser ses dimensions.","Comprendre les facteurs de vulnérabilité.","Identifier des interventions."],
+   chapters:["Concepts et dimensions de la sécurité alimentaire.","Disponibilité et systèmes alimentaires.","Accès économique et physique.","Utilisation biologique et nutritionnelle.","Stabilité et chocs.","Évaluation de l'insécurité alimentaire.","Réponses et politiques publiques."],
+   td:["Analyser une situation de vulnérabilité.","Interpréter un indicateur de sécurité alimentaire.","Construire un arbre à problèmes."],
+   tp:["Analyse d'un profil de ménage fictif.","Cartographie des facteurs de risque.","Construction d'une matrice d'intervention."],
+   evaluation:["QCM.","Étude de cas communautaire.","Proposition d'intervention."],
+   case:"Une zone rurale connaît une période de soudure difficile. Les apprenants analysent les déterminants alimentaires et nutritionnels."
+  },
+  {
+   title:"Prévention nutritionnelle et communication pour le changement social",
+   level:"master",
+   description:"Conception, mise en œuvre et suivi d'actions de prévention nutritionnelle.",
+   objectives:["Identifier les comportements prioritaires.","Analyser les déterminants du changement.","Construire des messages adaptés.","Évaluer une intervention."],
+   chapters:["Fondements de la prévention nutritionnelle.","Déterminants individuels et sociaux.","Communication interpersonnelle et communautaire.","Éducation nutritionnelle et counseling.","Conception d'une intervention.","Suivi et évaluation."],
+   td:["Formuler des objectifs de communication.","Adapter un message à une cible.","Construire une théorie du changement."],
+   tp:["Élaboration d'un support éducatif.","Simulation d'une séance communautaire.","Construction d'une grille d'observation."],
+   evaluation:["Présentation d'une intervention.","Analyse critique d'un message.","QCM."],
+   case:"Une communauté présente une faible diversité alimentaire. Les étudiants préparent une intervention de communication adaptée au contexte local."
+  }
+ ]
+},
+{
+ id:"evaluation",number:"08",title:"Évaluation nutritionnelle et diététique",
+ description:"Méthodes anthropométriques, cliniques, biochimiques et alimentaires.",
+ courses:[
+  {
+   title:"Anthropométrie nutritionnelle",
+   level:"master",
+   description:"Techniques de mesure, indices, scores Z et interprétation.",
+   objectives:["Maîtriser les principes anthropométriques.","Réaliser des mesures fiables.","Calculer et interpréter des indices.","Identifier les erreurs de mesure."],
+   chapters:["Principes de l'anthropométrie.","Poids, taille et longueur.","Périmètre brachial et autres mesures.","IMC et indices pédiatriques.","Références de croissance et scores Z.","Standardisation et contrôle qualité."],
+   td:["Calculer l'IMC.","Interpréter des scores Z fournis.","Identifier des erreurs dans des fiches de mesure."],
+   tp:["Mesure du poids et de la taille.","Mesure du PB.","Exercices de standardisation et de contrôle."],
+   evaluation:["Démonstration pratique.","QCM.","Interprétation de résultats."],
+   case:"Une équipe de collecte obtient des mesures incohérentes. Les étudiants recherchent les sources d'erreur et proposent un contrôle qualité."
+  },
+  {
+   title:"Enquêtes alimentaires et rappel de 24 heures",
+   level:"master",
+   description:"Méthodes de collecte des consommations et estimation des apports.",
+   objectives:["Comprendre les méthodes d'enquête alimentaire.","Conduire un rappel de 24 heures.","Identifier les biais.","Interpréter les données recueillies."],
+   chapters:["Méthodes d'évaluation des consommations.","Rappel de 24 heures et méthode multi-pass.","Fréquence de consommation.","Portions et quantités.","Codification et tables alimentaires.","Biais de mémoire et variabilité intra-individuelle."],
+   td:["Convertir des mesures ménagères.","Analyser un rappel alimentaire.","Repérer les informations manquantes."],
+   tp:["Simulation d'entretien alimentaire.","Codification d'un rappel.","Calcul des apports à partir d'une table."],
+   evaluation:["Entretien simulé.","Exercice de codification.","Analyse critique."],
+   case:"Un enquêteur réalise un rappel alimentaire incomplet. Les apprenants identifient les omissions et reconstruisent les informations nécessaires."
+  },
+  {
+   title:"Diagnostic diététique et plan alimentaire",
+   level:"master",
+   description:"Démarche d'évaluation, formulation des problèmes et suivi diététique.",
+   objectives:["Réaliser une évaluation nutritionnelle.","Identifier les problèmes alimentaires.","Définir des objectifs individualisés.","Construire un suivi."],
+   chapters:["Recueil des informations nutritionnelles.","Analyse des données anthropométriques et alimentaires.","Identification des problèmes nutritionnels.","Définition des objectifs.","Planification des interventions.","Suivi et réévaluation."],
+   td:["Analyser un dossier diététique.","Formuler un diagnostic nutritionnel pédagogique.","Définir des objectifs mesurables."],
+   tp:["Simulation de consultation.","Élaboration d'un plan alimentaire.","Rédaction d'une fiche de suivi."],
+   evaluation:["Étude de cas.","Consultation simulée.","Rapport diététique."],
+   case:"Un patient présente plusieurs habitudes alimentaires défavorables. Les étudiants conduisent une démarche d'évaluation et proposent des objectifs réalistes."
+  }
+ ]
+},
+{
+ id:"recherche",number:"09",title:"Méthodologie de recherche et analyse des données",
+ description:"Conception d'études, statistiques, recherche documentaire et rédaction scientifique.",
+ courses:[
+  {
+   title:"Méthodologie des études en nutrition",
+   level:"master",
+   description:"Question de recherche, objectifs, hypothèses, échantillonnage et protocole.",
+   objectives:["Formuler une question scientifique.","Choisir un devis d'étude.","Définir une population et un échantillon.","Construire un protocole cohérent."],
+   chapters:["Problématique et justification.","Question de recherche et cadre conceptuel.","Objectifs et hypothèses.","Devis et population d'étude.","Échantillonnage et taille d'échantillon.","Variables et outils de collecte.","Éthique et gestion des données."],
+   td:["Transformer un thème en question de recherche.","Construire des objectifs spécifiques.","Choisir un plan d'étude."],
+   tp:["Élaboration d'une fiche de collecte.","Construction d'un dictionnaire de variables.","Préparation d'un protocole."],
+   evaluation:["Exercice de problématisation.","Présentation d'un protocole.","QCM méthodologique."],
+   case:"Un étudiant souhaite étudier la diversité alimentaire mère-enfant. Les apprenants construisent une proposition méthodologique cohérente."
+  },
+  {
+   title:"Statistiques appliquées à la nutrition",
+   level:"master",
+   description:"Statistiques descriptives, tests, associations et interprétation.",
+   objectives:["Décrire une population.","Choisir un test statistique adapté.","Interpréter les résultats.","Présenter des résultats correctement."],
+   chapters:["Types de variables et niveaux de mesure.","Statistiques descriptives.","Échantillonnage et estimation.","Tests de comparaison.","Tests d'association.","Régression et facteurs associés.","Interprétation, biais et limites."],
+   td:["Calculer des proportions et moyennes.","Choisir un test selon la situation.","Interpréter une valeur p et un intervalle de confiance."],
+   tp:["Analyse d'une base fictive.","Construction de tableaux de résultats.","Interprétation de sorties statistiques."],
+   evaluation:["Exercices de calcul.","QCM de choix des tests.","Rapport d'analyse."],
+   case:"Une étude compare deux groupes nutritionnels. Les étudiants identifient les variables, choisissent les analyses et interprètent les résultats fournis."
+  },
+  {
+   title:"Lecture critique et rédaction scientifique",
+   level:"doctorat",
+   description:"Évaluation des preuves, analyse des publications et communication scientifique.",
+   objectives:["Rechercher des publications fiables.","Évaluer la qualité d'une étude.","Identifier les biais.","Rédiger une synthèse scientifique."],
+   chapters:["Recherche documentaire structurée.","Bases bibliographiques et équations de recherche.","Types d'études et niveaux de preuve.","Biais, confusion et validité.","Lecture critique des résultats.","Rédaction scientifique et références.","Éthique et intégrité scientifique."],
+   td:["Analyser un article publié.","Identifier les limites méthodologiques.","Comparer deux études."],
+   tp:["Recherche dans PubMed.","Construction d'une grille de lecture critique.","Rédaction d'un résumé structuré."],
+   evaluation:["Présentation critique d'un article.","Synthèse documentaire.","Exercice de rédaction."],
+   case:"Deux articles présentent des résultats différents sur une intervention nutritionnelle. Les étudiants examinent les méthodes et discutent les divergences."
+  }
+ ]
+},
+{
+ id:"professionnel",number:"10",title:"Nutrition appliquée et pratique professionnelle",
+ description:"Approches intégrées, qualité des services et compétences professionnelles.",
+ courses:[
+  {
+   title:"Conseil nutritionnel et éducation thérapeutique",
+   level:"master",
+   description:"Communication, counseling et accompagnement des changements alimentaires.",
+   objectives:["Conduire un entretien nutritionnel.","Adapter les conseils aux besoins.","Définir des objectifs réalistes.","Évaluer la progression."],
+   chapters:["Principes de communication en santé.","Écoute active et entretien motivationnel.","Évaluation des besoins et préférences.","Élaboration des conseils individualisés.","Barrières au changement et solutions.","Suivi et évaluation des progrès."],
+   td:["Analyser des situations de counseling.","Formuler des objectifs comportementaux.","Adapter un message à un public."],
+   tp:["Jeu de rôle de consultation.","Simulation d'un entretien.","Élaboration d'une fiche de conseils."],
+   evaluation:["Observation d'un entretien simulé.","Étude de cas.","QCM."],
+   case:"Une personne sait quels changements alimentaires effectuer mais rencontre des difficultés à les appliquer. Les étudiants construisent un accompagnement adapté."
+  },
+  {
+   title:"Gestion des programmes et projets de nutrition",
+   level:"master",
+   description:"Planification, mise en œuvre, suivi et évaluation des interventions.",
+   objectives:["Construire un cadre logique.","Définir des indicateurs.","Planifier les activités.","Évaluer les résultats."],
+   chapters:["Analyse de situation.","Théorie du changement et cadre logique.","Objectifs et résultats attendus.","Planification opérationnelle et budgétaire.","Indicateurs de suivi et évaluation.","Rapportage et apprentissage."],
+   td:["Construire un arbre à problèmes.","Élaborer un cadre logique.","Définir des indicateurs SMART."],
+   tp:["Construction d'un chronogramme.","Élaboration d'un tableau de bord.","Simulation d'une revue de projet."],
+   evaluation:["Dossier de projet.","Présentation orale.","Exercice d'analyse d'indicateurs."],
+   case:"Un programme de prévention de la malnutrition doit être déployé dans plusieurs communes. Les étudiants construisent un dispositif de planification et de suivi."
+  },
+  {
+   title:"Éthique, qualité et sécurité des pratiques nutritionnelles",
+   level:"doctorat",
+   description:"Responsabilité professionnelle, qualité des interventions et intégrité scientifique.",
+   objectives:["Identifier les enjeux éthiques.","Comprendre la confidentialité des données.","Appliquer les principes de qualité.","Prévenir les pratiques non fondées."],
+   chapters:["Éthique en nutrition et santé.","Consentement et confidentialité.","Protection des données personnelles.","Sécurité des pratiques et limites professionnelles.","Qualité et amélioration continue.","Intégrité scientifique et conflits d'intérêts."],
+   td:["Analyser un dilemme éthique.","Identifier les risques liés aux données.","Discuter une pratique non fondée."],
+   tp:["Analyse d'un scénario éthique.","Audit pédagogique d'un support.","Construction d'une grille qualité."],
+   evaluation:["Dissertation.","Étude de cas éthique.","Présentation argumentée."],
+   case:"Un professionnel souhaite diffuser des résultats individuels sans autorisation. Les étudiants analysent les enjeux de confidentialité et les responsabilités."
+  }
+ ]
+}
+];
+
+let activeFilter = "all";
+
+const grid = document.getElementById("domainGrid");
+const searchInput = document.getElementById("searchInput");
+const levelFilter = document.getElementById("levelFilter");
+const noResult = document.getElementById("noResult");
+
+function normalize(value){
+ return String(value || "").toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function renderDomains(){
+ const query = normalize(searchInput.value.trim());
+ const level = levelFilter.value;
+ let html = "";
+ let visibleCount = 0;
+
+ domains.forEach(domain=>{
+  if(activeFilter !== "all" && domain.id !== activeFilter) return;
+
+  const courses = domain.courses.filter(course=>{
+   const text = normalize([
+    course.title,course.description,domain.title,
+    ...course.objectives,...course.chapters,
+    ...course.td,...course.tp
+   ].join(" "));
+   const matchText = !query || text.includes(query);
+   const matchLevel = level === "all" || course.level === level;
+   return matchText && matchLevel;
+  });
+
+  if(!courses.length) return;
+  visibleCount++;
+
+  html += `
+   <article class="domain-card">
+    <div class="domain-top">
+     <div class="domain-number">DOMAINE ${domain.number}</div>
+     <h3>${domain.title}</h3>
+     <p>${domain.description}</p>
+    </div>
+    <div class="domain-body">
+     <div class="course-list">
+      ${courses.map(course=>{
+       const index = domain.courses.indexOf(course);
+       return `
+        <div class="course-item">
+         <h4>${course.title}</h4>
+         <p>${course.description}</p>
+         <div class="course-meta">
+          <span class="pill">${course.level.toUpperCase()}</span>
+          <span class="pill">COURS · TD · TP</span>
+         </div>
+         <div class="course-actions">
+          <button class="small-btn primary"
+           onclick="openCourse('${domain.id}',${index})">
+           Consulter le programme
+          </button>
+          <button class="small-btn secondary"
+           onclick="downloadProgram('${domain.id}',${index})">
+           Télécharger le programme
+          </button>
+         </div>
+        </div>`;
+      }).join("")}
+     </div>
+    </div>
+   </article>`;
+ });
+
+ grid.innerHTML = html;
+ noResult.style.display = visibleCount ? "none" : "block";
+}
+
+function getCourse(domainId,index){
+ const domain = domains.find(d=>d.id===domainId);
+ return domain ? {domain,course:domain.courses[index]} : null;
+}
+
+function listHtml(items){
+ return `<ul>${items.map(item=>`<li>${item}</li>`).join("")}</ul>`;
+}
+
+function openCourse(domainId,index){
+ const found = getCourse(domainId,index);
+ if(!found) return;
+ const {domain,course} = found;
+
+ document.getElementById("modalTitle").textContent = course.title;
+ document.getElementById("modalBody").innerHTML = `
+  <div class="course-meta">
+   <span class="pill">${domain.title}</span>
+   <span class="pill">${course.level.toUpperCase()}</span>
+  </div>
+  <p>${course.description}</p>
+
+  <div class="detail-box">
+   <strong>Finalité pédagogique</strong>
+   <p>Acquérir des connaissances structurées et développer la capacité
+   à analyser et appliquer les concepts de cet enseignement dans des
+   situations professionnelles ou scientifiques.</p>
+  </div>
+
+  <h3>1. Objectifs pédagogiques</h3>
+  ${listHtml(course.objectives)}
+
+  <h3>2. Programme indicatif détaillé</h3>
+  ${listHtml(course.chapters)}
+
+  <h3>3. Travaux dirigés (TD)</h3>
+  ${listHtml(course.td)}
+
+  <h3>4. Travaux pratiques (TP)</h3>
+  ${listHtml(course.tp)}
+
+  <h3>5. Étude de cas pédagogique</h3>
+  <div class="detail-box">${course.case}</div>
+
+  <h3>6. Modalités d'évaluation</h3>
+  ${listHtml(course.evaluation)}
+
+  <h3>7. Ressources et références à mobiliser</h3>
+  <p>Le support complet de cet enseignement devra comporter des
+  références bibliographiques vérifiables, des recommandations
+  institutionnelles actualisées, des illustrations scientifiques,
+  des tableaux explicatifs et des exemples adaptés au contexte
+  africain lorsque les données disponibles le permettent.</p>
+
+  <div class="notice">
+   Ce programme est une trame pédagogique. Il ne constitue pas à lui
+   seul un protocole clinique. Les conduites de prise en charge doivent
+   être vérifiées dans les directives officielles en vigueur.
+  </div>
+
+  <div class="modal-actions">
+   <button class="btn btn-gold" onclick="downloadProgram('${domainId}',${index})">
+    Télécharger le programme
+   </button>
+   <button class="btn btn-light" onclick="window.print()">
+    Imprimer cette page
+   </button>
+  </div>
+ `;
+ document.getElementById("courseModal").classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function downloadProgram(domainId,index){
+ const found = getCourse(domainId,index);
+ if(!found) return;
+ const {domain,course} = found;
+
+ const sections = [
+  ["OBJECTIFS PÉDAGOGIQUES",course.objectives],
+  ["PROGRAMME DÉTAILLÉ",course.chapters],
+  ["TRAVAUX DIRIGÉS",course.td],
+  ["TRAVAUX PRATIQUES",course.tp],
+  ["MODALITÉS D'ÉVALUATION",course.evaluation]
+ ];
+
+ let content = `
+ARSNH
+ACADÉMIE ET RECHERCHES SCIENTIFIQUES EN NUTRITION HUMAINE
+
+${course.title}
+Domaine : ${domain.title}
+Niveau indicatif : ${course.level}
+
+PRÉSENTATION
+${course.description}
+
+`;
+
+ sections.forEach(([title,items])=>{
+  content += "\n" + title + "\n";
+  items.forEach((item,i)=>content += `${i+1}. ${item}\n`);
+ });
+
+ content += `
+ÉTUDE DE CAS PÉDAGOGIQUE
+${course.case}
+
+NOTE
+Ce document présente un programme indicatif et non un cours complet.
+Les supports scientifiques et protocoles doivent être documentés et
+vérifiés à partir de références fiables et actualisées.
+
+ARSNH — La rigueur scientifique au service de la nutrition
+et de la santé des populations.
+`;
+
+ const blob = new Blob(["\ufeff"+content],{type:"text/plain;charset=utf-8"});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = normalize(course.title).replace(/[^a-z0-9]+/g,"-")+".txt";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+}
+
+document.querySelectorAll(".filter-btn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  activeFilter = button.dataset.filter;
+  renderDomains();
+ });
+});
+
+searchInput.addEventListener("input",renderDomains);
+levelFilter.addEventListener("change",renderDomains);
+
+document.getElementById("menuButton").addEventListener("click",()=>{
+ const panel=document.getElementById("menuPanel");
+ const isOpen=panel.classList.toggle("open");
+ document.getElementById("menuButton").setAttribute("aria-expanded",isOpen);
+});
+
+document.getElementById("menuPanel").querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("menuPanel").classList.remove("open");
+ });
+});
+
+function closeModal(){
+ document.getElementById("courseModal").classList.remove("open");
+ document.body.style.overflow="";
+}
+
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("courseModal").addEventListener("click",event=>{
+ if(event.target.id==="courseModal") closeModal();
+});
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape") closeModal();
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+renderDomains();
+</script>
+
+</body>
+</html>
