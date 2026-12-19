@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b32">
+<title>Gestion des attestations — ARSNH</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --green:#173b32;
+  --green2:#28634d;
+  --gold:#d8a94e;
+  --bg:#f4f6f3;
+  --white:#fff;
+  --text:#25332d;
+  --muted:#718078;
+  --border:#dfe6e0;
+  --red:#a63d3d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+header{background:var(--green);color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-weight:bold;font-size:19px;letter-spacing:.5px}
+.brand small{display:block;font-size:11px;font-weight:normal;color:#e6d19b;margin-top:5px}
+header button{background:transparent;color:white;border:1px solid #ffffff70}
+main{max-width:1150px;margin:35px auto;padding:0 18px}
+h1,h2,h3{color:var(--green)}
+h1{font-size:27px}
+.subtitle{color:var(--muted);line-height:1.6}
+.panel{background:white;border:1px solid var(--border);border-radius:12px;padding:24px;margin:20px 0;box-shadow:0 3px 12px #173b3209}
+.login{max-width:470px;margin:55px auto}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd6ce;border-radius:7px;font:inherit;background:white}
+textarea{min-height:90px;resize:vertical}
+button{background:var(--green2);color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+button:hover{opacity:.9}
+button:disabled{opacity:.5;cursor:wait}
+button.secondary{background:#e8eee9;color:var(--green)}
+button.danger{background:var(--red)}
+button.gold{background:#b88732}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.stat{padding:17px;border-radius:9px;background:#edf3ee}
+.stat strong{display:block;font-size:25px;color:var(--green);margin-top:7px}
+.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+.message{padding:12px;border-radius:7px;margin:12px 0;line-height:1.5}
+.error{background:#fcebea;color:#8d2929}
+.success{background:#e5f4e9;color:#23643b}
+.info{background:#edf3f7;color:#315b75}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}
+th{background:#f1f5f1;color:var(--green)}
+.table-wrap{overflow-x:auto}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#edf0ed}
+.status.approved{background:#e1f3e6;color:#23643b}
+.status.pending{background:#fff2d7;color:#875c13}
+.status.rejected,.status.revoked{background:#fce8e8;color:#9c3030}
+.status.draft{background:#edf0ed;color:#53645a}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
+@media(max-width:600px){main{margin:18px auto}.panel{padding:17px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    ARSNH ◆
+    <small>Plateforme de gestion des attestations</small>
+  </div>
+  <button id="logoutBtn" class="hidden" onclick="logout()">Déconnexion</button>
+</header>
+
+<main>
+  <section id="loginSection" class="panel login">
+    <h1>Connexion</h1>
+    <p class="subtitle">Espace sécurisé de la Direction générale et des responsables de départements.</p>
+    <div id="loginMessage"></div>
+    <form id="loginForm">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="actions">
+        <button type="submit" id="loginBtn">Se connecter</button>
+      </div>
+    </form>
+    <p class="muted">L'accès est réservé aux utilisateurs autorisés par la Direction générale de l'ARSNH.</p>
+  </section>
+
+  <section id="appSection" class="hidden">
+    <div class="section-head">
+      <div>
+        <h1 id="welcomeTitle">Tableau de bord</h1>
+        <p class="subtitle" id="userDescription"></p>
+      </div>
+      <span class="status approved" id="roleBadge"></span>
+    </div>
+
+    <div id="appMessage"></div>
+
+    <div class="grid">
+      <div class="panel stat">Total des demandes<strong id="countTotal">0</strong></div>
+      <div class="panel stat">En attente<strong id="countPending">0</strong></div>
+      <div class="panel stat">Approuvées<strong id="countApproved">0</strong></div>
+      <div class="panel stat">Rejetées<strong id="countRejected">0</strong></div>
+    </div>
+
+    <section id="requestPanel" class="panel">
+      <h2>Nouvelle demande d'attestation</h2>
+      <p class="subtitle">Renseignez les informations du bénéficiaire et de l'activité concernée.</p>
+      <form id="requestForm">
+        <div class="grid">
+          <div>
+            <label for="beneficiary">Nom complet du bénéficiaire *</label>
+            <input id="beneficiary" required maxlength="200">
+          </div>
+          <div>
+            <label for="beneficiaryEmail">E-mail du bénéficiaire</label>
+            <input id="beneficiaryEmail" type="email">
+          </div>
+          <div>
+            <label for="certificateType">Type d'attestation *</label>
+            <select id="certificateType" required>
+              <option value="participation">Attestation de participation</option>
+              <option value="formation">Attestation de suivi de formation</option>
+              <option value="contribution">Attestation de contribution</option>
+              <option value="intervention">Attestation d'intervention</option>
+              <option value="service">Attestation de service</option>
+            </select>
+          </div>
+          <div>
+            <label for="activityDate">Date de l'activité</label>
+            <input id="activityDate" type="date">
+          </div>
+        </div>
+        <label for="certificateTitle">Intitulé de l'attestation *</label>
+        <input id="certificateTitle" required maxlength="250" placeholder="Ex. : Participation à un atelier scientifique">
+        <label for="certificateDescription">Description et précisions</label>
+        <textarea id="certificateDescription" maxlength="3000" placeholder="Précisez l'activité, la contribution ou la formation concernée."></textarea>
+        <div class="actions">
+          <button type="submit" id="submitRequest">Enregistrer la demande</button>
+        </div>
+        <p class="muted">La demande sera soumise à validation par la Direction générale. Aucune attestation officielle n'est délivrée automatiquement.</p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <div>
+          <h2>Registre des demandes</h2>
+          <p class="subtitle">Suivi des demandes et de leur état de traitement.</p>
+        </div>
+        <button class="secondary" onclick="loadCertificates()">Actualiser</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Numéro</th>
+              <th>Bénéficiaire</th>
+              <th>Intitulé</th>
+              <th>Département</th>
+              <th>Type</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th id="actionHeader">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="certificateRows">
+            <tr><td colspan="8">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="adminDepartmentPanel" class="panel hidden">
+      <h2>Départements ARSNH</h2>
+      <p class="subtitle">Liste des départements enregistrés dans la base centrale.</p>
+      <div id="departmentList" class="grid"></div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://srygxdxahdlypgylvkvx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentProfile = null;
+let departments = [];
+let certificates = [];
+
+const $ = id => document.getElementById(id);
+
+function showMessage(target, message, type="info") {
+  $(target).innerHTML = `<div class="message ${type}">${escapeHTML(message)}</div>`;
+}
+
+function clearMessage(target) {
+  $(target).innerHTML = "";
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function statusLabel(status) {
+  const labels = {
+    draft:"Brouillon",
+    pending:"En attente",
+    approved:"Approuvée",
+    rejected:"Rejetée",
+    revoked:"Révoquée"
+  };
+  return labels[status] || status;
+}
+
+function typeLabel(type) {
+  const labels = {
+    participation:"Participation",
+    formation:"Formation",
+    contribution:"Contribution",
+    intervention:"Intervention",
+    service:"Service"
+  };
+  return labels[type] || type;
+}
+
+async function login(event) {
+  event.preventDefault();
+  clearMessage("loginMessage");
+  $("loginBtn").disabled = true;
+  $("loginBtn").textContent = "Connexion...";
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  const {data, error} = await db.auth.signInWithPassword({email,password});
+
+  $("loginBtn").disabled = false;
+  $("loginBtn").textContent = "Se connecter";
+
+  if(error) {
+    showMessage("loginMessage","Connexion impossible : "+error.message,"error");
+    return;
+  }
+
+  currentUser = data.user;
+  await initializeApp();
+}
+
+$("loginForm").addEventListener("submit",login);
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser = null;
+  currentProfile = null;
+  $("appSection").classList.add("hidden");
+  $("loginSection").classList.remove("hidden");
+  $("logoutBtn").classList.add("hidden");
+  $("password").value = "";
+  clearMessage("loginMessage");
+}
+
+async function initializeApp() {
+  const {data:profile,error} = await db
+    .from("profiles")
+    .select("id,full_name,email,role,department_id,active")
+    .eq("id",currentUser.id)
+    .single();
+
+  if(error || !profile) {
+    await db.auth.signOut();
+    showMessage("loginMessage","Profil utilisateur introuvable. Contactez la Direction générale.","error");
+    return;
+  }
+
+  if(!profile.active || !["admin","department_manager"].includes(profile.role)) {
+    await db.auth.signOut();
+    showMessage("loginMessage","Votre compte n'est pas encore autorisé à accéder à cette plateforme.","error");
+    return;
+  }
+
+  currentProfile = profile;
+
+  $("loginSection").classList.add("hidden");
+  $("appSection").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+
+  $("welcomeTitle").textContent = profile.role === "admin"
+    ? "Administration générale"
+    : "Espace responsable de département";
+
+  $("userDescription").textContent =
+    (profile.full_name || profile.email || "Utilisateur")+
+    " — "+(profile.role === "admin" ? "Direction générale" : "Responsable de département");
+
+  $("roleBadge").textContent = profile.role === "admin"
+    ? "ADMINISTRATEUR"
+    : "RESPONSABLE";
+
+  $("adminDepartmentPanel").classList.toggle("hidden",profile.role !== "admin");
+
+  await loadDepartments();
+  await loadCertificates();
+}
+
+async function loadDepartments() {
+  const {data,error} = await db
+    .from("departments")
+    .select("id,name,active")
+    .eq("active",true)
+    .order("name");
+
+  if(error) {
+    showMessage("appMessage","Erreur de chargement des départements : "+error.message,"error");
+    return;
+  }
+
+  departments = data || [];
+
+  if(currentProfile.role === "admin") {
+    $("departmentList").innerHTML = departments.map(d =>
+      `<div class="stat">${escapeHTML(d.name)}</div>`
+    ).join("");
+  }
+}
+
+async function loadCertificates() {
+  const {data,error} = await db
+    .from("certificates")
+    .select("*,departments(name)")
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    showMessage("appMessage","Impossible de charger le registre : "+error.message,"error");
+    return;
+  }
+
+  certificates = data || [];
+  renderCertificates();
+  updateStats();
+}
+
+function updateStats() {
+  $("countTotal").textContent = certificates.length;
+  $("countPending").textContent = certificates.filter(c=>c.status==="pending").length;
+  $("countApproved").textContent = certificates.filter(c=>c.status==="approved").length;
+  $("countRejected").textContent = certificates.filter(c=>c.status==="rejected").length;
+}
+
+function renderCertificates() {
+  const rows = $("certificateRows");
+
+  if(!certificates.length) {
+    rows.innerHTML = `<tr><td colspan="8">Aucune demande enregistrée.</td></tr>`;
+    return;
+  }
+
+  rows.innerHTML = certificates.map(c => {
+    const department = c.departments?.name || "—";
+    const date = c.created_at ? new Date(c.created_at).toLocaleDateString("fr-FR") : "—";
+    const number = c.certificate_number || "En attente";
+    const canManage = currentProfile.role === "admin" &&
+      ["pending","draft","approved"].includes(c.status);
+
+    let actions = "—";
+    if(canManage && c.status !== "approved") {
+      actions = `
+        <div class="actions">
+          <button class="gold" onclick="approveCertificate('${c.id}')">Approuver</button>
+          <button class="danger" onclick="rejectCertificate('${c.id}')">Rejeter</button>
+        </div>`;
+    } else if(canManage && c.status === "approved") {
+      actions = `<button class="danger" onclick="revokeCertificate('${c.id}')">Révoquer</button>`;
+    }
+
+    return `<tr>
+      <td>${escapeHTML(number)}</td>
+      <td>${escapeHTML(c.beneficiary_name)}</td>
+      <td>${escapeHTML(c.title)}</td>
+      <td>${escapeHTML(department)}</td>
+      <td>${escapeHTML(typeLabel(c.certificate_type))}</td>
+      <td><span class="status ${escapeHTML(c.status)}">${escapeHTML(statusLabel(c.status))}</span></td>
+      <td>${escapeHTML(date)}</td>
+      <td>${actions}</td>
+    </tr>`;
+  }).join("");
+}
+
+$("requestForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  clearMessage("appMessage");
+
+  const button = $("submitRequest");
+  button.disabled = true;
+  button.textContent = "Enregistrement...";
+
+  const departmentId = currentProfile.role === "department_manager"
+    ? currentProfile.department_id
+    : null;
+
+  if(!departmentId) {
+    button.disabled = false;
+    button.textContent = "Enregistrer la demande";
+    showMessage("appMessage",
+      "Le compte administrateur doit sélectionner un département. Cette fonctionnalité sera ajoutée dans la prochaine version. Un responsable de département peut soumettre directement une demande.",
+      "info");
+    return;
+  }
+
+  const payload = {
+    department_id:departmentId,
+    beneficiary_name:$("beneficiary").value.trim(),
+    beneficiary_email:$("beneficiaryEmail").value.trim() || null,
+    certificate_type:$("certificateType").value,
+    title:$("certificateTitle").value.trim(),
+    description:$("certificateDescription").value.trim() || null,
+    issue_date:$("activityDate").value || null,
+    status:"pending",
+    requested_by:currentUser.id
+  };
+
+  const {error} = await db.from("certificates").insert(payload);
+
+  button.disabled = false;
+  button.textContent = "Enregistrer la demande";
+
+  if(error) {
+    showMessage("appMessage","Erreur lors de l'enregistrement : "+error.message,"error");
+    return;
+  }
+
+  $("requestForm").reset();
+  showMessage("appMessage","Demande enregistrée et transmise à la Direction générale.","success");
+  await loadCertificates();
+});
+
+async function approveCertificate(id) {
+  if(!confirm("Confirmer l'approbation de cette demande ?")) return;
+
+  const {error} = await db.from("certificates")
+    .update({status:"approved"})
+    .eq("id",id);
+
+  if(error) {
+    showMessage("appMessage","Approbation impossible : "+error.message,"error");
+    return;
+  }
+
+  showMessage("appMessage","Demande approuvée. La numérotation automatique a été déclenchée.","success");
+  await loadCertificates();
+}
+
+async function rejectCertificate(id) {
+  const reason = prompt("Motif du rejet :");
+  if(reason === null) return;
+  if(!reason.trim()) {
+    alert("Veuillez indiquer un motif de rejet.");
+    return;
+  }
+
+  const {error} = await db.from("certificates")
+    .update({status:"rejected",rejection_reason:reason.trim()})
+    .eq("id",id);
+
+  if(error) {
+    showMessage("appMessage","Rejet impossible : "+error.message,"error");
+    return;
+  }
+
+  showMessage("appMessage","Demande rejetée.","success");
+  await loadCertificates();
+}
+
+async function revokeCertificate(id) {
+  const reason = prompt("Motif de révocation :");
+  if(reason === null) return;
+  if(!reason.trim()) {
+    alert("Veuillez indiquer un motif de révocation.");
+    return;
+  }
+
+  if(!confirm("Confirmer la révocation de cette attestation ?")) return;
+
+  const {error} = await db.from("certificates")
+    .update({status:"revoked",revocation_reason:reason.trim()})
+    .eq("id",id);
+
+  if(error) {
+    showMessage("appMessage","Révocation impossible : "+error.message,"error");
+    return;
+  }
+
+  showMessage("appMessage","Attestation révoquée.","success");
+  await loadCertificates();
+}
+
+// Restaurer une session existante
+(async function restoreSession(){
+  const {data:{session}} = await db.auth.getSession();
+  if(session) {
+    currentUser = session.user;
+    await initializeApp();
+  }
+})();
+</script>
+</body>
+</html>
