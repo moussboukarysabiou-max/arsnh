@@ -9,6 +9,1438 @@
 <title>Outils de calcul scientifique | ARSNH</title>
 
 <style>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boîte à outils scientifique de l'ARSNH : calculs épidémiologiques, taille d'échantillon, prévalence, IMC, diversité alimentaire MDD et MDD-W, risque relatif et odds ratio.">
+<meta name="theme-color" content="#173b32">
+<title>Boîte à outils scientifique | ARSNH</title>
+
+<style>
+:root{
+  --green:#173b32;
+  --green2:#28634d;
+  --green3:#eaf3ed;
+  --gold:#d8a94e;
+  --bg:#f4f7f5;
+  --white:#fff;
+  --text:#26352d;
+  --muted:#68766e;
+  --border:#dce6df;
+  --red:#a12a2a;
+  --redbg:#fff0f0;
+  --blue:#245b78;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+a{color:var(--green2)}
+header{
+  background:var(--green);
+  color:white;
+  padding:28px 5% 25px;
+}
+.header-inner,main,.footer-inner{
+  max-width:1180px;
+  margin:auto;
+}
+.brand{
+  color:#e5d29c;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+header h1{
+  font-size:clamp(25px,4vw,36px);
+  line-height:1.2;
+  margin:15px 0 8px;
+}
+header p{margin:0;color:#e1eee6;max-width:850px}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 19px;
+  margin-top:22px;
+  padding-top:15px;
+  border-top:1px solid #ffffff2c;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover{color:#e5d29c}
+main{padding:28px 16px 55px}
+section{scroll-margin-top:15px}
+.panel,.tool,.resource{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:24px;
+  margin-bottom:21px;
+  box-shadow:0 3px 12px #173b3208;
+}
+h2{
+  color:var(--green);
+  font-size:22px;
+  line-height:1.3;
+  margin:0 0 12px;
+}
+h3{
+  color:var(--green);
+  font-size:17px;
+  margin:19px 0 8px;
+}
+h4{color:var(--green);margin:14px 0 5px}
+p{margin:8px 0 13px}
+.tag{
+  display:inline-block;
+  background:var(--green3);
+  color:var(--green);
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:.4px;
+  margin-bottom:12px;
+}
+.lead{font-size:16px;color:#42554a}
+.muted,.description{color:var(--muted)}
+.description{font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin-top:17px;
+}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+.field input,.field select{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd8cf;
+  border-radius:7px;
+  background:white;
+  font-size:15px;
+  color:var(--text);
+}
+.field input:focus,.field select:focus{
+  outline:2px solid #a5cbb2;
+  border-color:var(--green2);
+}
+.field .small{display:block;margin-top:4px}
+.formula{
+  background:#f8faf8;
+  border-left:4px solid var(--gold);
+  padding:13px 16px;
+  margin:15px 0;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.formula strong{color:var(--green)}
+button{
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:13px;
+  cursor:pointer;
+  margin:14px 8px 0 0;
+}
+button:hover{background:var(--green2)}
+button.secondary{
+  color:var(--green);
+  background:var(--green3);
+  border:1px solid #cbded0;
+}
+button.secondary:hover{background:#dcebe0}
+button:focus-visible,a:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.result{
+  background:#f1f7f2;
+  border:1px solid #cbded0;
+  border-radius:9px;
+  padding:18px;
+  margin-top:19px;
+}
+.result h3{margin-top:0}
+.result-main{
+  font-size:27px;
+  line-height:1.3;
+  font-weight:bold;
+  color:var(--green);
+  margin:7px 0;
+  overflow-wrap:anywhere;
+}
+.result p{font-size:14px}
+.error{
+  color:var(--red);
+  background:var(--redbg);
+  border:1px solid #edcaca;
+  border-radius:7px;
+  padding:12px;
+  margin-top:14px;
+  font-size:13px;
+}
+.warning{
+  background:#fff8e9;
+  border-left:4px solid var(--gold);
+  padding:13px 15px;
+  margin:15px 0;
+  border-radius:5px;
+  font-size:13px;
+}
+.info{
+  background:#eef5fa;
+  border-left:4px solid var(--blue);
+  padding:13px 15px;
+  margin:15px 0;
+  border-radius:5px;
+  font-size:13px;
+}
+.definition{
+  background:#f8faf8;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:13px 15px;
+  margin:12px 0;
+  font-size:14px;
+}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.tool-nav{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:17px;
+}
+.tool-nav a{
+  display:block;
+  background:#f7faf7;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px;
+  text-decoration:none;
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+}
+.tool-nav a:hover{background:var(--green3)}
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:14px;
+}
+.check-item{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  font-size:13px;
+  background:#fbfcfb;
+}
+.check-item input{margin-top:4px;accent-color:var(--green2)}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:13px 0;
+  font-size:13px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:var(--green3);color:var(--green)}
+.table-wrap{overflow-x:auto}
+hr{border:0;border-top:1px solid var(--border);margin:23px 0}
+footer{
+  background:#102b24;
+  color:#dce9e0;
+  padding:25px 16px;
+  text-align:center;
+  font-size:13px;
+}
+footer a{color:#e5d29c}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  .grid,.check-grid{grid-template-columns:1fr}
+  .tool-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel,.tool,.resource{padding:17px}
+  header{padding:23px 17px}
+  nav{gap:12px}
+}
+@media(max-width:400px){
+  .tool-nav{grid-template-columns:1fr}
+}
+@media print{
+  header nav,button,footer{display:none!important}
+  body{background:white}
+  .panel,.tool,.resource{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">ARSNH · NUTRITION HUMAINE & RECHERCHE</a>
+    <h1>Boîte à outils de calcul scientifique</h1>
+    <p>
+      Un espace méthodologique consacré aux calculs, aux indicateurs
+      nutritionnels et aux mesures épidémiologiques. Des outils pratiques
+      accompagnés de leurs fondements, de leurs conditions d'utilisation
+      et de leurs limites d'interprétation.
+    </p>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="#outils">Calculs scientifiques</a>
+      <a href="#methodologie">Méthodologie</a>
+      <a href="#references">Références</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="panel">
+  <span class="tag">PLATEFORME MÉTHODOLOGIQUE</span>
+  <h2>Calculer avec rigueur, interpréter avec discernement</h2>
+  <p class="lead">
+    La qualité d'une recherche dépend non seulement de la collecte des
+    données, mais également de la pertinence des indicateurs, de la
+    justesse des calculs et de l'interprétation des résultats.
+  </p>
+  <p>
+    Cette boîte à outils est destinée aux étudiants, chercheurs,
+    enseignants, professionnels de la nutrition et acteurs de santé
+    publique. Elle accompagne différentes étapes d'un travail scientifique :
+    préparation d'une enquête, dimensionnement d'un échantillon,
+    description d'une situation nutritionnelle, calcul d'indicateurs
+    alimentaires et analyse de mesures d'association.
+  </p>
+  <div class="warning">
+    <strong>Principe d'utilisation :</strong> un calculateur fournit un
+    résultat mathématique à partir des données saisies. Il ne remplace
+    ni le protocole de recherche, ni le plan d'analyse statistique, ni
+    l'expertise méthodologique. Chaque résultat doit être interprété
+    en fonction de la population, du plan d'étude et de la qualité des données.
+  </div>
+
+  <h3>Accès direct aux calculateurs</h3>
+  <div class="tool-nav">
+    <a href="#echantillon">01 · Taille d'échantillon</a>
+    <a href="#prevalence">02 · Prévalence et IC</a>
+    <a href="#imc">03 · IMC adulte</a>
+    <a href="#diversite">04 · Diversité alimentaire</a>
+    <a href="#association">05 · RR et Odds ratio</a>
+    <a href="#proportion">06 · Comparaison de proportions</a>
+  </div>
+</section>
+
+<section id="outils">
+
+<!-- OUTIL 1 -->
+
+<section class="tool" id="echantillon">
+  <span class="tag">OUTIL 01 · ÉPIDÉMIOLOGIE</span>
+  <h2>Calcul de la taille d'échantillon — Formule de Cochran</h2>
+  <p class="description">
+    Dimensionnement d'une enquête transversale destinée à estimer une
+    proportion ou une prévalence dans une population.
+  </p>
+
+  <h3>Fondement méthodologique</h3>
+  <p>
+    La taille d'échantillon représente le nombre minimal de participants
+    nécessaires pour estimer un paramètre avec une précision définie,
+    sous certaines hypothèses statistiques. Une taille insuffisante
+    entraîne généralement une imprécision importante. Une taille
+    excessivement élevée peut augmenter les coûts et les contraintes
+    de terrain sans apporter un bénéfice proportionnel.
+  </p>
+
+  <div class="formula">
+    <strong>Formule initiale de Cochran :</strong><br>
+    n₀ = Z² × p × (1 − p) / d²<br><br>
+    <strong>Correction pour population finie :</strong><br>
+    n = n₀ / [1 + (n₀ − 1) / N]<br><br>
+    <strong>Ajustement pour non-réponse :</strong><br>
+    n final = n / (1 − r)
+  </div>
+
+  <div class="definition">
+    <strong>Signification des paramètres :</strong>
+    <ul>
+      <li><strong>Z :</strong> valeur correspondant au niveau de confiance choisi.</li>
+      <li><strong>p :</strong> proportion attendue, exprimée entre 0 et 1.</li>
+      <li><strong>d :</strong> marge d'erreur absolue souhaitée, exprimée entre 0 et 1.</li>
+      <li><strong>N :</strong> taille de la population source connue.</li>
+      <li><strong>r :</strong> proportion anticipée de non-réponse.</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="proportion">Proportion attendue p (%)</label>
+      <input id="proportion" type="number" min="0.01" max="99.99" step="0.1" value="50">
+      <span class="small">50 % est une hypothèse prudente en l'absence d'estimation préalable.</span>
+    </div>
+    <div class="field">
+      <label for="precision">Précision souhaitée d (%)</label>
+      <input id="precision" type="number" min="0.01" max="99.99" step="0.1" value="5">
+      <span class="small">Une précision de 5 % signifie une marge de ±5 points de pourcentage.</span>
+    </div>
+    <div class="field">
+      <label for="confidence">Niveau de confiance</label>
+      <select id="confidence">
+        <option value="1.645">90 %</option>
+        <option value="1.96" selected>95 %</option>
+        <option value="2.576">99 %</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="population">Population totale N (facultatif)</label>
+      <input id="population" type="number" min="1" step="1" placeholder="Ex. : 19624">
+      <span class="small">Indiquer la population réellement accessible et éligible.</span>
+    </div>
+    <div class="field">
+      <label for="nonresponse">Taux de non-réponse anticipé (%)</label>
+      <input id="nonresponse" type="number" min="0" max="99.99" step="0.1" value="10">
+    </div>
+  </div>
+
+  <button type="button" id="sampleButton">Calculer la taille d'échantillon</button>
+  <button type="button" class="secondary" id="sampleReset">Réinitialiser</button>
+  <div id="sampleError" class="error" hidden role="alert"></div>
+
+  <div id="sampleResult" class="result" hidden aria-live="polite">
+    <h3>Résultats du dimensionnement</h3>
+    <div id="sampleMain" class="result-main"></div>
+    <p id="sampleDetails"></p>
+    <div id="sampleWarning" class="warning" hidden></div>
+    <button type="button" class="secondary" data-copy="sampleResult">Copier le résultat</button>
+  </div>
+
+  <h3>Comment interpréter le résultat ?</h3>
+  <p>
+    La valeur finale correspond au nombre de personnes à solliciter
+    pour obtenir l'effectif théorique souhaité après prise en compte
+    des non-réponses. Elle doit être arrondie à l'entier supérieur.
+  </p>
+  <p>
+    La formule simple de Cochran concerne l'estimation d'une proportion
+    avec un échantillonnage aléatoire simple. Elle ne tient pas
+    automatiquement compte d'un sondage en grappes, d'une stratification,
+    d'un effet de plan, d'une allocation par strate ou d'une analyse
+    multivariée.
+  </p>
+  <div class="warning">
+    Si le recrutement est non probabiliste, la taille calculée peut
+    servir de repère de planification, mais elle ne garantit pas la
+    représentativité statistique de l'échantillon.
+  </div>
+</section>
+
+<!-- OUTIL 2 -->
+
+<section class="tool" id="prevalence">
+  <span class="tag">OUTIL 02 · INDICATEURS ÉPIDÉMIOLOGIQUES</span>
+  <h2>Prévalence et intervalle de confiance à 95 %</h2>
+  <p class="description">
+    Estimation de la proportion de personnes présentant une
+    caractéristique ou un événement dans une population étudiée.
+  </p>
+
+  <h3>Fondement méthodologique</h3>
+  <p>
+    La prévalence est une mesure de fréquence qui décrit la proportion
+    d'individus présentant une maladie, un état nutritionnel ou une
+    caractéristique à un moment donné ou pendant une période définie.
+    Elle est particulièrement utilisée dans les enquêtes transversales.
+  </p>
+  <div class="formula">
+    Prévalence (%) = (Nombre de cas / Effectif total) × 100
+  </div>
+  <p>
+    L'intervalle de confiance de Wilson est utilisé ici pour quantifier
+    l'incertitude autour de la proportion estimée. Il présente de
+    meilleures propriétés que l'approximation normale simple dans
+    plusieurs situations, notamment lorsque la proportion est proche
+    de 0 ou de 1.
+  </p>
+
+  <div class="grid">
+    <div class="field">
+      <label for="cases">Nombre de cas observés</label>
+      <input id="cases" type="number" min="0" step="1" placeholder="Ex. : 45">
+    </div>
+    <div class="field">
+      <label for="total">Effectif total étudié</label>
+      <input id="total" type="number" min="1" step="1" placeholder="Ex. : 300">
+    </div>
+  </div>
+
+  <button type="button" id="prevalenceButton">Calculer la prévalence</button>
+  <button type="button" class="secondary" id="prevalenceReset">Réinitialiser</button>
+  <div id="prevalenceError" class="error" hidden role="alert"></div>
+
+  <div id="prevalenceResult" class="result" hidden aria-live="polite">
+    <h3>Résultat</h3>
+    <div id="prevalenceMain" class="result-main"></div>
+    <p id="prevalenceDetails"></p>
+    <p id="prevalenceInterpretation"></p>
+    <button type="button" class="secondary" data-copy="prevalenceResult">Copier le résultat</button>
+  </div>
+
+  <h3>Précautions d'interprétation</h3>
+  <ul>
+    <li>Le numérateur et le dénominateur doivent concerner la même population de référence.</li>
+    <li>Les cas doivent être définis selon des critères diagnostiques ou opérationnels explicites.</li>
+    <li>Les données manquantes ne doivent pas être intégrées artificiellement au dénominateur.</li>
+    <li>Une prévalence élevée ne signifie pas nécessairement une incidence élevée.</li>
+    <li>L'intervalle de Wilson suppose notamment des observations indépendantes dans le cadre du modèle binomial simple.</li>
+  </ul>
+</section>
+
+<!-- OUTIL 3 -->
+
+<section class="tool" id="imc">
+  <span class="tag">OUTIL 03 · ANTHROPOMÉTRIE</span>
+  <h2>Indice de masse corporelle — Adulte</h2>
+  <p class="description">
+    Calcul de l'IMC à partir du poids et de la taille chez l'adulte.
+  </p>
+
+  <h3>Définition et principe</h3>
+  <p>
+    L'indice de masse corporelle est un indicateur anthropométrique
+    calculé à partir du poids et de la taille. Il est utilisé pour
+    catégoriser la corpulence des adultes et réaliser des analyses
+    descriptives en santé publique.
+  </p>
+  <div class="formula">
+    <strong>IMC = Poids (kg) / Taille² (m²)</strong>
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="weight">Poids (kg)</label>
+      <input id="weight" type="number" min="1" max="500" step="0.1" placeholder="Ex. : 65">
+    </div>
+    <div class="field">
+      <label for="height">Taille (cm)</label>
+      <input id="height" type="number" min="50" max="250" step="0.1" placeholder="Ex. : 170">
+    </div>
+  </div>
+
+  <button type="button" id="bmiButton">Calculer l'IMC</button>
+  <button type="button" class="secondary" id="bmiReset">Réinitialiser</button>
+  <div id="bmiError" class="error" hidden role="alert"></div>
+
+  <div id="bmiResult" class="result" hidden aria-live="polite">
+    <h3>Résultat anthropométrique</h3>
+    <div id="bmiMain" class="result-main"></div>
+    <p id="bmiClassification"></p>
+    <p id="bmiDetails"></p>
+    <button type="button" class="secondary" data-copy="bmiResult">Copier le résultat</button>
+  </div>
+
+  <h3>Classification de l'IMC chez l'adulte</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>IMC (kg/m²)</th><th>Classification</th></tr></thead>
+      <tbody>
+        <tr><td>Inférieur à 16</td><td>Maigreur sévère</td></tr>
+        <tr><td>16 à moins de 17</td><td>Maigreur modérée</td></tr>
+        <tr><td>17 à moins de 18,5</td><td>Maigreur légère</td></tr>
+        <tr><td>18,5 à moins de 25</td><td>Corpulence normale</td></tr>
+        <tr><td>25 à moins de 30</td><td>Surpoids</td></tr>
+        <tr><td>30 à moins de 35</td><td>Obésité de classe I</td></tr>
+        <tr><td>35 à moins de 40</td><td>Obésité de classe II</td></tr>
+        <tr><td>40 et plus</td><td>Obésité de classe III</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warning">
+    Cette classification standard est destinée aux adultes. Elle ne
+    doit pas être utilisée pour interpréter l'état nutritionnel des
+    enfants et adolescents, qui nécessite des indicateurs rapportés
+    à l'âge et au sexe. Chez la femme enceinte, l'interprétation de
+    l'IMC nécessite également un cadre spécifique. L'IMC ne mesure pas
+    directement la composition corporelle ni la répartition de la masse grasse.
+  </div>
+</section>
+
+<!-- OUTIL 4 -->
+
+<section class="tool" id="diversite">
+  <span class="tag">OUTIL 04 · NUTRITION ET DIVERSITÉ ALIMENTAIRE</span>
+  <h2>Scores de diversité alimentaire : MDD et MDD-W</h2>
+  <p class="description">
+    Calcul des indicateurs de diversité alimentaire minimale chez
+    l'enfant de 6 à 23 mois et chez la femme en âge de procréer.
+  </p>
+
+  <h3>Pourquoi mesurer la diversité alimentaire ?</h3>
+  <p>
+    La diversité alimentaire est un indicateur de la variété des groupes
+    alimentaires consommés. Elle est utilisée pour caractériser la
+    qualité alimentaire à partir d'un rappel de consommation, généralement
+    sur les dernières 24 heures.
+  </p>
+  <p>
+    Les indicateurs MDD et MDD-W sont des indicateurs de diversité
+    alimentaire minimale. Ils ne mesurent pas directement l'adéquation
+    nutritionnelle individuelle, les quantités consommées, les apports
+    énergétiques ou la couverture de tous les besoins en micronutriments.
+  </p>
+
+  <div class="formula">
+    <strong>MDD enfant :</strong> au moins 5 groupes alimentaires sur 8.<br>
+    <strong>MDD-W femme :</strong> au moins 5 groupes alimentaires sur 10.
+  </div>
+
+  <div class="field">
+    <label for="diversityType">Choisir l'indicateur</label>
+    <select id="diversityType">
+      <option value="child">MDD — Enfant de 6 à 23 mois (5/8)</option>
+      <option value="woman">MDD-W — Femme de 15 à 49 ans (5/10)</option>
+    </select>
+  </div>
+
+  <div id="childAgeField" class="field" style="margin-top:14px">
+    <label for="childAge">Âge de l'enfant en mois révolus</label>
+    <input id="childAge" type="number" min="6" max="23" step="1" value="12">
+    <span class="small">L'indicateur MDD enfant présenté ici concerne les enfants de 6 à 23 mois.</span>
+  </div>
+
+  <h3 id="diversityInstruction">Groupes alimentaires consommés au cours des dernières 24 heures</h3>
+  <p class="description" id="diversityDescription">
+    Cochez chaque groupe consommé par l'enfant. Un groupe est compté
+    une seule fois, quelle que soit la quantité consommée.
+  </p>
+
+  <div id="childGroups" class="check-grid">
+    <label class="check-item"><input type="checkbox" value="Lait maternel"> Lait maternel</label>
+    <label class="check-item"><input type="checkbox" value="Céréales, racines, tubercules et plantains"> Céréales, racines, tubercules et plantains</label>
+    <label class="check-item"><input type="checkbox" value="Légumineuses, noix et graines"> Légumineuses, noix et graines</label>
+    <label class="check-item"><input type="checkbox" value="Produits laitiers"> Produits laitiers</label>
+    <label class="check-item"><input type="checkbox" value="Viande, poisson et abats"> Viande, poisson et abats</label>
+    <label class="check-item"><input type="checkbox" value="Œufs"> Œufs</label>
+    <label class="check-item"><input type="checkbox" value="Fruits et légumes riches en vitamine A"> Fruits et légumes riches en vitamine A</label>
+    <label class="check-item"><input type="checkbox" value="Autres fruits et légumes"> Autres fruits et légumes</label>
+  </div>
+
+  <div id="womanGroups" class="check-grid" hidden>
+    <label class="check-item"><input type="checkbox" value="Céréales, racines blanches, tubercules et plantains"> Céréales, racines blanches, tubercules et plantains</label>
+    <label class="check-item"><input type="checkbox" value="Légumineuses"> Légumineuses</label>
+    <label class="check-item"><input type="checkbox" value="Noix et graines"> Noix et graines</label>
+    <label class="check-item"><input type="checkbox" value="Produits laitiers"> Produits laitiers</label>
+    <label class="check-item"><input type="checkbox" value="Viande, volaille et poisson"> Viande, volaille et poisson</label>
+    <label class="check-item"><input type="checkbox" value="Œufs"> Œufs</label>
+    <label class="check-item"><input type="checkbox" value="Légumes à feuilles vert foncé"> Légumes à feuilles vert foncé</label>
+    <label class="check-item"><input type="checkbox" value="Autres fruits et légumes riches en vitamine A"> Autres fruits et légumes riches en vitamine A</label>
+    <label class="check-item"><input type="checkbox" value="Autres légumes"> Autres légumes</label>
+    <label class="check-item"><input type="checkbox" value="Autres fruits"> Autres fruits</label>
+  </div>
+
+  <button type="button" id="diversityButton">Calculer le score de diversité</button>
+  <button type="button" class="secondary" id="diversityReset">Réinitialiser les groupes</button>
+  <div id="diversityError" class="error" hidden role="alert"></div>
+
+  <div id="diversityResult" class="result" hidden aria-live="polite">
+    <h3>Résultat de l'évaluation alimentaire</h3>
+    <div id="diversityMain" class="result-main"></div>
+    <p id="diversityClassification"></p>
+    <p id="diversityDetails"></p>
+    <h4>Groupes alimentaires comptabilisés</h4>
+    <ul id="diversityList"></ul>
+    <button type="button" class="secondary" data-copy="diversityResult">Copier le résultat</button>
+  </div>
+
+  <h3>Conditions d'utilisation</h3>
+  <ul>
+    <li>Utiliser un rappel alimentaire de 24 heures conduit selon une procédure standardisée.</li>
+    <li>Pour chaque groupe, vérifier la consommation effective d'au moins un aliment appartenant à ce groupe.</li>
+    <li>Éviter de compter plusieurs fois un même groupe alimentaire.</li>
+    <li>Utiliser les classifications et règles de codification officielles pour les aliments composites et les recettes locales.</li>
+    <li>Documenter la personne interrogée, la période de rappel et les éventuelles difficultés de mémoire.</li>
+  </ul>
+
+  <div class="warning">
+    Cet outil est un calculateur pédagogique de score à partir de groupes
+    déjà identifiés. Il ne remplace pas le codage alimentaire détaillé,
+    le protocole de rappel multiple-pass ni les règles officielles de
+    classification des aliments. Le résultat individuel ne doit pas
+    être extrapolé à une population sans plan d'échantillonnage adapté.
+  </div>
+</section>
+
+<!-- OUTIL 5 -->
+
+<section class="tool" id="association">
+  <span class="tag">OUTIL 05 · ANALYSE ÉPIDÉMIOLOGIQUE</span>
+  <h2>Risque relatif et Odds ratio — Tableau 2 × 2</h2>
+  <p class="description">
+    Calcul de deux mesures classiques d'association entre une exposition
+    et un événement de santé.
+  </p>
+
+  <h3>Organisation des données</h3>
+  <p>
+    Le tableau de contingence croise le statut d'exposition avec la
+    présence ou l'absence d'un événement. Il peut être utilisé pour
+    décrire une association dans différents plans d'étude, mais le
+    choix de la mesure dépend du dessin de l'étude.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Événement présent</th><th>Événement absent</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Exposés</th><td>a</td><td>b</td></tr>
+        <tr><th>Non exposés</th><td>c</td><td>d</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <strong>Risque chez les exposés :</strong> a / (a + b)<br>
+    <strong>Risque chez les non-exposés :</strong> c / (c + d)<br>
+    <strong>Risque relatif (RR) :</strong> [a / (a + b)] / [c / (c + d)]<br>
+    <strong>Odds ratio (OR) :</strong> (a × d) / (b × c)
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="cellA">a — Exposés avec événement</label>
+      <input id="cellA" type="number" min="0" step="1" placeholder="Ex. : 40">
+    </div>
+    <div class="field">
+      <label for="cellB">b — Exposés sans événement</label>
+      <input id="cellB" type="number" min="0" step="1" placeholder="Ex. : 60">
+    </div>
+    <div class="field">
+      <label for="cellC">c — Non-exposés avec événement</label>
+      <input id="cellC" type="number" min="0" step="1" placeholder="Ex. : 20">
+    </div>
+    <div class="field">
+      <label for="cellD">d — Non-exposés sans événement</label>
+      <input id="cellD" type="number" min="0" step="1" placeholder="Ex. : 80">
+    </div>
+  </div>
+
+  <button type="button" id="associationButton">Calculer RR et OR</button>
+  <button type="button" class="secondary" id="associationReset">Réinitialiser</button>
+  <div id="associationError" class="error" hidden role="alert"></div>
+
+  <div id="associationResult" class="result" hidden aria-live="polite">
+    <h3>Résultats de l'analyse</h3>
+    <div id="rrMain" class="result-main"></div>
+    <p id="rrDetails"></p>
+    <div id="orMain" class="result-main"></div>
+    <p id="orDetails"></p>
+    <p id="associationInterpretation"></p>
+    <div id="associationWarning" class="warning" hidden></div>
+    <button type="button" class="secondary" data-copy="associationResult">Copier le résultat</button>
+  </div>
+
+  <h3>Interprétation scientifique</h3>
+  <ul>
+    <li><strong>RR = 1 :</strong> absence d'association mesurée entre exposition et événement selon cette mesure.</li>
+    <li><strong>RR supérieur à 1 :</strong> risque observé plus élevé chez les exposés.</li>
+    <li><strong>RR inférieur à 1 :</strong> risque observé plus faible chez les exposés.</li>
+    <li><strong>OR = 1 :</strong> absence d'association mesurée selon l'odds ratio.</li>
+  </ul>
+  <div class="warning">
+    Le risque relatif est généralement adapté aux études de cohorte et
+    aux essais lorsque les risques peuvent être estimés. L'odds ratio
+    est notamment utilisé dans les études cas-témoins et les modèles
+    logistiques. Dans une étude transversale, il ne doit pas être
+    automatiquement interprété comme un risque relatif. Lorsque
+    l'événement est fréquent, l'OR peut s'éloigner sensiblement du RR.
+  </div>
+  <p class="small">
+    Les intervalles de confiance calculés ici utilisent une approximation
+    logarithmique. Si une cellule est nulle, une correction de 0,5 est
+    appliquée aux quatre cellules pour les estimations et intervalles
+    concernés. Cette correction doit être signalée dans le rapport.
+    Le calcul ne remplace pas une analyse ajustée sur les facteurs de confusion.
+  </p>
+</section>
+
+<!-- OUTIL 6 -->
+
+<section class="tool" id="proportion">
+  <span class="tag">OUTIL 06 · COMPARAISON DE PROPORTIONS</span>
+  <h2>Différence entre deux proportions</h2>
+  <p class="description">
+    Calcul descriptif de la différence absolue entre deux proportions
+    indépendantes et de son intervalle de confiance approximatif à 95 %.
+  </p>
+
+  <h3>Principe statistique</h3>
+  <p>
+    La comparaison de deux proportions peut être utilisée pour examiner
+    des différences entre deux groupes, par exemple selon le sexe,
+    une catégorie d'âge, une zone géographique ou une exposition.
+    L'interprétation dépend de la méthode d'échantillonnage et de
+    l'indépendance des observations.
+  </p>
+
+  <div class="formula">
+    Différence = p₁ − p₂<br>
+    Erreur standard = √[p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂]<br>
+    IC 95 % approximatif = Différence ± 1,96 × erreur standard
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="group1Cases">Groupe 1 — Nombre de cas</label>
+      <input id="group1Cases" type="number" min="0" step="1" placeholder="Ex. : 45">
+    </div>
+    <div class="field">
+      <label for="group1Total">Groupe 1 — Effectif total</label>
+      <input id="group1Total" type="number" min="1" step="1" placeholder="Ex. : 100">
+    </div>
+    <div class="field">
+      <label for="group2Cases">Groupe 2 — Nombre de cas</label>
+      <input id="group2Cases" type="number" min="0" step="1" placeholder="Ex. : 30">
+    </div>
+    <div class="field">
+      <label for="group2Total">Groupe 2 — Effectif total</label>
+      <input id="group2Total" type="number" min="1" step="1" placeholder="Ex. : 100">
+    </div>
+  </div>
+
+  <button type="button" id="differenceButton">Calculer la différence</button>
+  <button type="button" class="secondary" id="differenceReset">Réinitialiser</button>
+  <div id="differenceError" class="error" hidden role="alert"></div>
+
+  <div id="differenceResult" class="result" hidden aria-live="polite">
+    <h3>Résultat de la comparaison</h3>
+    <div id="differenceMain" class="result-main"></div>
+    <p id="differenceDetails"></p>
+    <p id="differenceInterpretation"></p>
+    <button type="button" class="secondary" data-copy="differenceResult">Copier le résultat</button>
+  </div>
+
+  <div class="warning">
+    L'intervalle proposé repose sur une approximation normale. Il peut
+    être inadapté lorsque les effectifs ou les nombres d'événements
+    sont faibles, ou lorsque les proportions sont proches de 0 ou 1.
+    Pour une analyse inférentielle, envisager des méthodes adaptées
+    telles que les intervalles de score ou des tests exacts, selon le
+    contexte et le plan d'étude. Cette différence descriptive n'est
+    pas, à elle seule, une preuve de causalité.
+  </div>
+</section>
+
+</section>
+
+<!-- METHODOLOGIE -->
+
+<section class="panel" id="methodologie">
+  <span class="tag">APPUI MÉTHODOLOGIQUE</span>
+  <h2>Bien choisir et utiliser un indicateur scientifique</h2>
+  <p>
+    Un indicateur n'a de sens que s'il correspond à une question de
+    recherche clairement formulée. Avant d'utiliser un calculateur,
+    le chercheur doit préciser le phénomène étudié, la population
+    concernée, la période d'observation et les règles de mesure.
+  </p>
+
+  <h3>1. Définir la question de recherche</h3>
+  <p>
+    La question doit préciser la population, l'exposition ou le
+    phénomène étudié, l'événement ou le résultat attendu et,
+    lorsque cela est pertinent, le contexte temporel et géographique.
+    Une définition imprécise entraîne des erreurs de sélection
+    des variables et d'interprétation.
+  </p>
+
+  <h3>2. Définir les variables et leurs modalités</h3>
+  <p>
+    Chaque variable doit être documentée dans un dictionnaire de données :
+    nom, définition opérationnelle, type, unité, modalités, méthode de
+    collecte, règles de codification et traitement des valeurs manquantes.
+    Les variables anthropométriques nécessitent une attention particulière
+    aux unités, à l'étalonnage des instruments et à la qualité des mesures.
+  </p>
+
+  <h3>3. Choisir une méthode adaptée au plan d'étude</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Plan d'étude</th><th>Mesures courantes</th><th>Points de vigilance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Étude transversale</td>
+          <td>Prévalence, proportions, associations</td>
+          <td>Temporalité, biais de sélection, confusion</td>
+        </tr>
+        <tr>
+          <td>Étude de cohorte</td>
+          <td>Incidence, risque relatif, taux d'incidence</td>
+          <td>Perdus de vue, durée de suivi, temporalité</td>
+        </tr>
+        <tr>
+          <td>Étude cas-témoins</td>
+          <td>Odds ratio</td>
+          <td>Sélection des témoins, biais de mémorisation</td>
+        </tr>
+        <tr>
+          <td>Essai contrôlé</td>
+          <td>Différence de risques, RR, différences de moyennes</td>
+          <td>Randomisation, adhésion, analyse selon le protocole</td>
+        </tr>
+        <tr>
+          <td>Étude qualitative</td>
+          <td>Thèmes, catégories, analyse de contenu</td>
+          <td>Traçabilité, réflexivité, saturation et crédibilité</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. Vérifier la qualité des données</h3>
+  <ul>
+    <li>Contrôler les valeurs impossibles et les incohérences.</li>
+    <li>Identifier les doublons et les enregistrements incomplets.</li>
+    <li>Vérifier les unités de mesure et les conversions.</li>
+    <li>Documenter les exclusions et les corrections effectuées.</li>
+    <li>Conserver les données originales et tracer les transformations.</li>
+  </ul>
+
+  <h3>5. Présenter les résultats de manière transparente</h3>
+  <p>
+    Un résultat scientifique doit être accompagné de son dénominateur,
+    de son unité, de sa période de référence, de sa méthode de calcul
+    et, lorsqu'il s'agit d'une estimation, d'une mesure d'incertitude.
+    La seule présentation d'une valeur numérique ne suffit pas.
+  </p>
+  <div class="info">
+    <strong>Exemple de rédaction :</strong> « La prévalence observée
+    était de X %, sur N participants évalués (IC à 95 % : X–X %).
+    L'estimation a été obtenue à partir de la définition opérationnelle
+    retenue dans le protocole. »
+    Les valeurs X doivent être remplacées par les résultats réellement obtenus.
+  </div>
+</section>
+
+<!-- LIMITES ET REFERENCES -->
+
+<section class="panel" id="references">
+  <span class="tag">RÉFÉRENCES ET DOCUMENTATION</span>
+  <h2>Sources scientifiques et guides de référence</h2>
+  <p>
+    Les méthodes et indicateurs doivent être utilisés conformément aux
+    documents techniques de référence. Les ressources ci-dessous
+    permettent d'approfondir les fondements méthodologiques et les
+    définitions des indicateurs.
+  </p>
+
+  <h3>Nutrition, anthropométrie et diversité alimentaire</h3>
+  <ul>
+    <li><a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">Organisation mondiale de la Santé (OMS)</a> — recommandations, indicateurs de santé et normes anthropométriques.</li>
+    <li><a href="https://www.who.int/tools/child-growth-standards" target="_blank" rel="noopener noreferrer">OMS — Child Growth Standards</a> — normes de croissance de l'enfant.</li>
+    <li><a href="https://www.fao.org/" target="_blank" rel="noopener noreferrer">Organisation des Nations Unies pour l'alimentation et l'agriculture (FAO)</a> — méthodes et indicateurs alimentaires.</li>
+    <li><a href="https://www.fao.org/nutrition/assessment/en/" target="_blank" rel="noopener noreferrer">FAO — évaluation nutritionnelle</a> — ressources sur les méthodes d'évaluation.</li>
+    <li><a href="https://www.unicef.org/" target="_blank" rel="noopener noreferrer">UNICEF</a> — nutrition maternelle et infantile, alimentation du nourrisson et du jeune enfant.</li>
+  </ul>
+
+  <h3>Méthodes épidémiologiques et recherche documentaire</h3>
+  <ul>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed</a> — littérature biomédicale et sanitaire.</li>
+    <li><a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a> — littérature scientifique en sciences de la vie et santé.</li>
+    <li><a href="https://www.cochrane.org/" target="_blank" rel="noopener noreferrer">Cochrane</a> — synthèses de preuves et méthodes d'évaluation.</li>
+    <li><a href="https://www.equator-network.org/" target="_blank" rel="noopener noreferrer">EQUATOR Network</a> — recommandations de rédaction et de transparence des études.</li>
+  </ul>
+
+  <h3>Recommandations de rédaction scientifique</h3>
+  <ul>
+    <li><a href="https://www.strobe-statement.org/" target="_blank" rel="noopener noreferrer">STROBE</a> — études observationnelles.</li>
+    <li><a href="https://www.prisma-statement.org/" target="_blank" rel="noopener noreferrer">PRISMA</a> — revues systématiques et méta-analyses.</li>
+    <li><a href="https://www.consort-spirit.org/" target="_blank" rel="noopener noreferrer">CONSORT</a> — essais randomisés.</li>
+  </ul>
+
+  <div class="warning">
+    Les calculateurs de cette page constituent des outils pédagogiques
+    et méthodologiques. Les références institutionnelles doivent être
+    consultées pour vérifier les versions en vigueur, les définitions
+    opérationnelles et les recommandations spécifiques à chaque étude.
+  </div>
+</section>
+
+<section class="panel">
+  <span class="tag">ENGAGEMENT SCIENTIFIQUE</span>
+  <h2>Rigueur, transparence et reproductibilité</h2>
+  <p>
+    L'ARSNH promeut une utilisation responsable des méthodes quantitatives
+    et des indicateurs nutritionnels. Les résultats doivent être
+    reproductibles, les hypothèses explicites et les limites clairement
+    présentées. Les outils numériques ne remplacent jamais le jugement
+    scientifique : ils contribuent à structurer et sécuriser les calculs.
+  </p>
+  <p class="small">
+    Cette page fonctionne localement dans le navigateur. Les données
+    saisies dans les calculateurs ne sont pas transmises à un serveur
+    par les fonctionnalités de cette page.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong><br>
+    La rigueur scientifique au service de la nutrition et de la santé des populations.<br>
+    <span class="small" style="color:#cbded0">Boîte à outils de calcul scientifique · Ressources pédagogiques</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const fmt = (value, digits=2) =>
+  Number(value).toLocaleString("fr-FR",{
+    minimumFractionDigits:digits,
+    maximumFractionDigits:digits
+  });
+
+function error(id,message){
+  const el=$(id);
+  el.textContent=message;
+  el.hidden=false;
+}
+function clearError(id){
+  const el=$(id);
+  el.textContent="";
+  el.hidden=true;
+}
+function validInteger(value){
+  return Number.isSafeInteger(value);
+}
+function resetResult(id){
+  $(id).hidden=true;
+}
+function readInteger(id,label,min=0){
+  const raw=$(id).value.trim();
+  if(raw==="") throw new Error("Veuillez renseigner : "+label+".");
+  const value=Number(raw);
+  if(!validInteger(value)||value<min){
+    throw new Error(label+" doit être un entier supérieur ou égal à "+min+".");
+  }
+  return value;
+}
+function runSafely(errorId,callback){
+  clearError(errorId);
+  try{callback();}
+  catch(e){error(errorId,e.message||"Une erreur est survenue.");}
+}
+
+/* 01 — TAILLE D'ÉCHANTILLON */
+
+function calculateSample(){
+  runSafely("sampleError",()=>{
+    resetResult("sampleResult");
+    $("sampleWarning").hidden=true;
+
+    const pPercent=Number($("proportion").value);
+    const dPercent=Number($("precision").value);
+    const z=Number($("confidence").value);
+    const nr=Number($("nonresponse").value);
+    const popText=$("population").value.trim();
+
+    if(!Number.isFinite(pPercent)||pPercent<=0||pPercent>=100)
+      throw new Error("La proportion attendue doit être comprise strictement entre 0 et 100 %.");
+    if(!Number.isFinite(dPercent)||dPercent<=0||dPercent>=100)
+      throw new Error("La précision doit être comprise strictement entre 0 et 100 %.");
+    if(!Number.isFinite(nr)||nr<0||nr>=100)
+      throw new Error("Le taux de non-réponse doit être compris entre 0 % inclus et 100 % exclu.");
+
+    let N=null;
+    if(popText!==""){
+      N=Number(popText);
+      if(!validInteger(N)||N<=0)
+        throw new Error("La population totale doit être un entier strictement positif.");
+    }
+
+    const p=pPercent/100;
+    const d=dPercent/100;
+    const n0=(z*z*p*(1-p))/(d*d);
+    let n=n0;
+    let correction="Aucune correction pour population finie n'a été appliquée.";
+
+    if(N!==null){
+      n=n0/(1+((n0-1)/N));
+      correction="Après correction pour population finie : "+fmt(n)+" sujets.";
+    }
+
+    const final=n/(1-nr/100);
+    const rounded=Math.ceil(final);
+
+    $("sampleMain").textContent=rounded.toLocaleString("fr-FR")+" sujets à recruter";
+    $("sampleDetails").textContent=
+      "Taille initiale de Cochran : "+fmt(n0)+
+      " (arrondie à "+Math.ceil(n0)+"). "+
+      correction+" Taille après ajustement pour non-réponse : "+
+      fmt(final)+" (arrondie à "+rounded+").";
+
+    if(N!==null && rounded>N){
+      $("sampleWarning").textContent=
+        "Attention : l'effectif à recruter dépasse la population totale renseignée. Vérifiez la population éligible, les hypothèses et la faisabilité du recrutement.";
+      $("sampleWarning").hidden=false;
+    }
+    $("sampleResult").hidden=false;
+  });
+}
+$("sampleButton").addEventListener("click",calculateSample);
+$("sampleReset").addEventListener("click",()=>{
+  $("proportion").value=50;
+  $("precision").value=5;
+  $("confidence").value="1.96";
+  $("population").value="";
+  $("nonresponse").value=10;
+  clearError("sampleError");
+  resetResult("sampleResult");
+});
+
+/* 02 — PRÉVALENCE ET WILSON */
+
+function calculatePrevalence(){
+  runSafely("prevalenceError",()=>{
+    resetResult("prevalenceResult");
+    const cases=readInteger("cases","Le nombre de cas");
+    const total=readInteger("total","L'effectif total",1);
+    if(cases>total) throw new Error("Le nombre de cas ne peut pas dépasser l'effectif total.");
+
+    const z=1.96;
+    const p=cases/total;
+    const z2=z*z;
+    const denominator=1+z2/total;
+    const center=(p+z2/(2*total))/denominator;
+    const margin=(z*Math.sqrt(p*(1-p)/total+z2/(4*total*total)))/denominator;
+    const lower=Math.max(0,center-margin);
+    const upper=Math.min(1,center+margin);
+
+    $("prevalenceMain").textContent=fmt(p*100)+" %";
+    $("prevalenceDetails").textContent=
+      cases+" cas sur "+total+" participants. "+
+      "Intervalle de confiance de Wilson à 95 % : ["+
+      fmt(lower*100)+" % ; "+fmt(upper*100)+" %].";
+    $("prevalenceInterpretation").textContent=
+      "L'estimation ponctuelle est de "+fmt(p*100)+
+      " %. L'intervalle traduit l'incertitude statistique liée à l'effectif observé.";
+    $("prevalenceResult").hidden=false;
+  });
+}
+$("prevalenceButton").addEventListener("click",calculatePrevalence);
+$("prevalenceReset").addEventListener("click",()=>{
+  $("cases").value="";
+  $("total").value="";
+  clearError("prevalenceError");
+  resetResult("prevalenceResult");
+});
+
+/* 03 — IMC ADULTE */
+
+function calculateBMI(){
+  runSafely("bmiError",()=>{
+    resetResult("bmiResult");
+    const weight=Number($("weight").value);
+    const heightCm=Number($("height").value);
+
+    if($("weight").value.trim()===""||!Number.isFinite(weight)||weight<=0||weight>500)
+      throw new Error("Saisissez un poids valide compris entre 0 et 500 kg.");
+    if($("height").value.trim()===""||!Number.isFinite(heightCm)||heightCm<50||heightCm>250)
+      throw new Error("Saisissez une taille valide comprise entre 50 et 250 cm.");
+
+    const h=heightCm/100;
+    const bmi=weight/(h*h);
+    let classification="";
+
+    if(bmi<16) classification="Maigreur sévère";
+    else if(bmi<17) classification="Maigreur modérée";
+    else if(bmi<18.5) classification="Maigreur légère";
+    else if(bmi<25) classification="Corpulence normale";
+    else if(bmi<30) classification="Surpoids";
+    else if(bmi<35) classification="Obésité de classe I";
+    else if(bmi<40) classification="Obésité de classe II";
+    else classification="Obésité de classe III";
+
+    $("bmiMain").textContent=fmt(bmi)+" kg/m²";
+    $("bmiClassification").textContent="Classification indicative : "+classification+".";
+    $("bmiDetails").textContent=
+      "Poids : "+fmt(weight)+" kg. Taille : "+fmt(heightCm)+
+      " cm. Calcul : "+fmt(weight)+" / ("+fmt(h)+" × "+fmt(h)+").";
+    $("bmiResult").hidden=false;
+  });
+}
+$("bmiButton").addEventListener("click",calculateBMI);
+$("bmiReset").addEventListener("click",()=>{
+  $("weight").value="";
+  $("height").value="";
+  clearError("bmiError");
+  resetResult("bmiResult");
+});
+
+/* 04 — MDD ENFANT ET MDD-W */
+
+const diversityType=$("diversityType");
+const childGroups=$("childGroups");
+const womanGroups=$("womanGroups");
+
+function updateDiversityType(){
+  const isChild=diversityType.value==="child";
+  childGroups.hidden=!isChild;
+  womanGroups.hidden=isChild;
+  $("childAgeField").hidden=!isChild;
+  $("diversityInstruction").textContent=isChild
+    ?"Groupes alimentaires consommés par l'enfant au cours des dernières 24 heures"
+    :"Groupes alimentaires consommés par la femme au cours des dernières 24 heures";
+  $("diversityDescription").textContent=isChild
+    ?"Cochez les groupes consommés par l'enfant. Chaque groupe est compté une seule fois."
+    :"Cochez les groupes consommés par la femme. Chaque groupe est compté une seule fois.";
+  resetResult("diversityResult");
+  clearError("diversityError");
+}
+diversityType.addEventListener("change",updateDiversityType);
+
+function calculateDiversity(){
+  runSafely("diversityError",()=>{
+    resetResult("diversityResult");
+    const isChild=diversityType.value==="child";
+    if(isChild){
+      const age=Number($("childAge").value);
+      if(!validInteger(age)||age<6||age>23)
+        throw new Error("L'indicateur MDD enfant concerne ici les enfants âgés de 6 à 23 mois révolus.");
+    }
+
+    const container=isChild?childGroups:womanGroups;
+    const checked=[...container.querySelectorAll('input[type="checkbox"]:checked')];
+    const count=checked.length;
+    const total=isChild?8:10;
+    const threshold=5;
+    const score=count/total*100;
+    const attained=count>=threshold;
+
+    $("diversityMain").textContent=count+" / "+total+" groupes alimentaires";
+    $("diversityClassification").textContent=
+      (isChild?"MDD enfant":"MDD-W femme")+" : "+
+      (attained?"seuil de diversité alimentaire minimale atteint":"seuil de diversité alimentaire minimale non atteint")+
+      " (seuil : au moins 5 groupes).";
+    $("diversityDetails").textContent=
+      "Proportion des groupes comptabilisés : "+fmt(score)+
+      " %. Nombre de groupes retenus : "+count+" sur "+total+". "+
+      (isChild?"Population de référence : enfant de 6 à 23 mois.":"Population de référence : femme de 15 à 49 ans.");
+
+    const list=$("diversityList");
+    list.replaceChildren();
+    if(checked.length===0){
+      const li=document.createElement("li");
+      li.textContent="Aucun groupe alimentaire n'a été sélectionné.";
+      list.appendChild(li);
+    }else{
+      checked.forEach(item=>{
+        const li=document.createElement("li");
+        li.textContent=item.value;
+        list.appendChild(li);
+      });
+    }
+    $("diversityResult").hidden=false;
+  });
+}
+$("diversityButton").addEventListener("click",calculateDiversity);
+$("diversityReset").addEventListener("click",()=>{
+  document.querySelectorAll("#childGroups input,#womanGroups input").forEach(x=>x.checked=false);
+  $("childAge").value=12;
+  clearError("diversityError");
+  resetResult("diversityResult");
+});
+
+/* 05 — RR ET OR */
+
+function calculateAssociation(){
+  runSafely("associationError",()=>{
+    resetResult("associationResult");
+
+    const a=readInteger("cellA","Cellule a");
+    const b=readInteger("cellB","Cellule b");
+    const c=readInteger("cellC","Cellule c");
+    const d=readInteger("cellD","Cellule d");
+
+    if(a+b===0||c+d===0)
+      throw new Error("Chaque groupe doit contenir au moins un participant.");
+    if(a+c===0)
+      throw new Error("Aucun événement n'est observé dans les deux groupes : les mesures d'association ne peuvent pas être estimées de manière informative.");
+    if(b+d===0)
+      throw new Error("Aucun participant sans événement n'est observé : vérifiez les données.");
+
+    const correction=[a,b,c,d].some(v=>v===0);
+    const aa=correction?a+0.5:a;
+    const bb=correction?b+0.5:b;
+    const cc=correction?c+0.5:c;
+    const dd=correction?d+0.5:d;
+
+    const riskE=aa/(aa+bb);
+    const riskNE=cc/(cc+dd);
+    const rr=riskE/riskNE;
+    const or=(aa*dd)/(bb*cc);
+
+    const seRR=Math.sqrt(1/aa-1/(aa+bb)+1/cc-1/(cc+dd));
+    const seOR=Math.sqrt(1/aa+1/bb+1/cc+1/dd);
+
+    const rrLow=Math.exp(Math.log(rr)-1.96*seRR);
+    const rrHigh=Math.exp(Math.log(rr)+1.96*seRR);
+    const orLow=Math.exp(Math.log(or)-1.96*seOR);
+    const orHigh=Math.exp(Math.log(or)+1.96*seOR);
+
+    $("rrMain").textContent="Risque relatif (RR) : "+fmt(rr);
+    $("rrDetails").textContent=
+      "Risque chez les exposés : "+fmt(riskE*100)+" %. "+
+      "Risque chez les non-exposés : "+fmt(riskNE*100)+
+      " %. IC 95 % approximatif du RR : ["+fmt(rrLow)+" ; "+fmt(rrHigh)+"].";
+
+    $("orMain").textContent="Odds ratio (OR) : "+fmt(or);
+    $("orDetails").textContent=
+      "IC 95 % approximatif de l'OR : ["+fmt(orLow)+" ; "+fmt(orHigh)+"].";
+
+    let interpretation="";
+    if(rr>1) interpretation="Le risque observé est plus élevé dans le groupe exposé.";
+    else if(rr<1) interpretation="Le risque observé est plus faible dans le groupe exposé.";
+    else interpretation="Les risques observés sont identiques dans les deux groupes.";
+
+    $("associationInterpretation").textContent=interpretation+
+      " Cette association ne démontre pas, à elle seule, une relation causale.";
+
+    $("associationWarning").hidden=!correction;
+    if(correction){
+      $("associationWarning").textContent=
+        "Au moins une cellule est nulle. Une correction de 0,5 a été ajoutée à chacune des quatre cellules pour le calcul du RR, de l'OR et de leurs intervalles de confiance. Cette approximation doit être signalée et justifiée.";
+    }
+    $("associationResult").hidden=false;
+  });
+}
+$("associationButton").addEventListener("click",calculateAssociation);
+$("associationReset").addEventListener("click",()=>{
+  ["cellA","cellB","cellC","cellD"].forEach(id=>$(id).value="");
+  clearError("associationError");
+  resetResult("associationResult");
+});
+
+/* 06 — DIFFÉRENCE DE PROPORTIONS */
+
+function calculateDifference(){
+  runSafely("differenceError",()=>{
+    resetResult("differenceResult");
+    const a=readInteger("group1Cases","Le nombre de cas du groupe 1");
+    const n1=readInteger("group1Total","L'effectif du groupe 1",1);
+    const c=readInteger("group2Cases","Le nombre de cas du groupe 2");
+    const n2=readInteger("group2Total","L'effectif du groupe 2",1);
+
+    if(a>n1||c>n2)
+      throw new Error("Le nombre de cas ne peut pas dépasser l'effectif total de son groupe.");
+
+    const p1=a/n1;
+    const p2=c/n2;
+    const diff=p1-p2;
+    const se=Math.sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2);
+    const low=diff-1.96*se;
+    const high=diff+1.96*se;
+
+    $("differenceMain").textContent=fmt(diff*100)+" points de pourcentage";
+    $("differenceDetails").textContent=
+      "Groupe 1 : "+fmt(p1*100)+" % ("+a+"/"+n1+"). "+
+      "Groupe 2 : "+fmt(p2*100)+" % ("+c+"/"+n2+"). "+
+      "IC 95 % approximatif de la différence : ["+
+      fmt(low*100)+" ; "+fmt(high*100)+"] points de pourcentage.";
+
+    let interpretation="";
+    if(low>0) interpretation="L'intervalle estimé est entièrement positif.";
+    else if(high<0) interpretation="L'intervalle estimé est entièrement négatif.";
+    else interpretation="L'intervalle estimé inclut zéro.";
+
+    $("differenceInterpretation").textContent=
+      interpretation+" Il s'agit d'une approximation descriptive, non d'une analyse ajustée.";
+    $("differenceResult").hidden=false;
+  });
+}
+$("differenceButton").addEventListener("click",calculateDifference);
+$("differenceReset").addEventListener("click",()=>{
+  ["group1Cases","group1Total","group2Cases","group2Total"].forEach(id=>$(id).value="");
+  clearError("differenceError");
+  resetResult("differenceResult");
+});
+
+/* COPIE DES RÉSULTATS */
+
+document.querySelectorAll("[data-copy]").forEach(button=>{
+  button.addEventListener("click",async()=>{
+    const target=$(button.dataset.copy);
+    const textContent=target.innerText;
+    try{
+      await navigator.clipboard.writeText(textContent);
+      const original=button.textContent;
+      button.textContent="Résultat copié";
+      setTimeout(()=>button.textContent=original,1800);
+    }catch(e){
+      const area=document.createElement("textarea");
+      area.value=textContent;
+      document.body.appendChild(area);
+      area.select();
+      try{
+        document.execCommand("copy");
+        button.textContent="Résultat copié";
+        setTimeout(()=>button.textContent="Copier le résultat",1800);
+      }catch(err){
+        button.textContent="Copie indisponible";
+      }
+      area.remove();
+    }
+  });
+});
+
+updateDiversityType();
+</script>
+
+</body>
+</html>
+
 :root {
   --green:#173b32;
   --green2:#28634d;
