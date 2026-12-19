@@ -242,7 +242,7 @@ let certificates = [];
 const $ = id => document.getElementById(id);
 
 /* =====================================================
-   CHARGEMENT FIABLE DES BIBLIOTHÈQUES PDF ET QR CODE
+   CHARGEMENT DE LA BIBLIOTHÈQUE PDF UNIQUEMENT
    ===================================================== */
 
 function loadScriptFromSources(sources, test, libraryName) {
@@ -301,26 +301,15 @@ let librariesPromise = null;
 function ensurePdfLibraries() {
   if (librariesPromise) return librariesPromise;
 
-  librariesPromise = (async () => {
-    await loadScriptFromSources(
-      [
-        "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js",
-        "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",
-        "https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"
-      ],
-      () => !!(window.jspdf && window.jspdf.jsPDF),
-      "jsPDF"
-    );
-
-    await loadScriptFromSources(
-      [
-        "https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js",
-        "https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"
-      ],
-      () => !!(window.QRCode && window.QRCode.toDataURL),
-      "QRCode"
-    );
-  })().catch(error => {
+  librariesPromise = loadScriptFromSources(
+    [
+      "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js",
+      "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",
+      "https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"
+    ],
+    () => !!(window.jspdf && window.jspdf.jsPDF),
+    "jsPDF"
+  ).catch(error => {
     librariesPromise = null;
     throw error;
   });
@@ -706,7 +695,7 @@ async function revokeCertificate(id) {
 }
 
 /* =====================================================
-   GÉNÉRATION DU CERTIFICAT PDF
+   GÉNÉRATION DU CERTIFICAT PDF — SANS QR CODE
    ===================================================== */
 
 async function downloadCertificate(id) {
@@ -723,7 +712,7 @@ async function downloadCertificate(id) {
   }
 
   try {
-    showMessage("appMessage","Chargement des outils de génération du PDF...","info");
+    showMessage("appMessage","Préparation du document PDF...","info");
 
     await ensurePdfLibraries();
 
@@ -764,7 +753,7 @@ async function downloadCertificate(id) {
     pdf.setLineWidth(0.35);
     pdf.rect(15,15,180,267);
 
-    // En-tête
+    // En-tête institutionnel
     pdf.setTextColor(...green);
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(21);
@@ -782,7 +771,7 @@ async function downloadCertificate(id) {
     pdf.setLineWidth(0.8);
     pdf.line(30,51,180,51);
 
-    // Titre
+    // Titre de l'attestation
     pdf.setTextColor(...green);
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(19);
@@ -795,7 +784,7 @@ async function downloadCertificate(id) {
     pdf.setFontSize(11);
     pdf.text("La Direction générale de l'ARSNH atteste que :",pageW/2,83,{align:"center"});
 
-    // Bénéficiaire
+    // Nom du bénéficiaire
     pdf.setFont("helvetica","bold");
     pdf.setTextColor(...green);
     pdf.setFontSize(20);
@@ -812,6 +801,7 @@ async function downloadCertificate(id) {
 
     y += 13;
 
+    // Intitulé de l'activité
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(13);
     pdf.setTextColor(...green);
@@ -821,6 +811,7 @@ async function downloadCertificate(id) {
 
     y += activityLines.length*7 + 8;
 
+    // Description
     if(description) {
       pdf.setFont("helvetica","normal");
       pdf.setFontSize(9);
@@ -831,7 +822,7 @@ async function downloadCertificate(id) {
       y += descLines.length*5 + 8;
     }
 
-    // Tableau d'informations
+    // Tableau des informations
     y = Math.min(Math.max(y,155),175);
 
     const details = [
@@ -854,17 +845,20 @@ async function downloadCertificate(id) {
 
       pdf.setFont("helvetica","normal");
       pdf.setTextColor(...dark);
-      pdf.text(pdf.splitTextToSize(String(item[1]),85),90,lineY);
+
+      const valueLines = pdf.splitTextToSize(String(item[1]),85);
+      pdf.text(valueLines,90,lineY);
     });
 
     y += details.length*11+20;
 
+    // Lieu et date d'émission
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(10);
     pdf.setTextColor(...dark);
     pdf.text("Fait à Ouagadougou, le "+new Date().toLocaleDateString("fr-FR"),pageW/2,y,{align:"center"});
 
-    // Signature manuscrite laissée vide
+    // Espace réservé à la signature manuscrite
     const signY = 218;
 
     pdf.setFont("helvetica","bold");
@@ -888,7 +882,7 @@ async function downloadCertificate(id) {
     pdf.setTextColor(...muted);
     pdf.text(DIRECTOR_TITLE+" — ARSNH",52,signY+43,{align:"center"});
 
-    // Modèle graphique de cachet, à valider avant usage officiel
+    // Cachet graphique indicatif de l'ARSNH
     const cx = 151;
     const cy = signY+20;
 
@@ -919,33 +913,11 @@ async function downloadCertificate(id) {
     pdf.setFontSize(6);
     pdf.text("ARSNH",cx,cy+13,{align:"center"});
 
-    // QR code avec les données de référence
-    const qrPayload = JSON.stringify({
-      organisme:"ARSNH",
-      numero:number,
-      beneficiaire:beneficiary,
-      activite:activity,
-      departement:department,
-      statut:"approved"
-    });
-
-    const qrData = await window.QRCode.toDataURL(qrPayload,{
-      width:300,
-      margin:1,
-      errorCorrectionLevel:"M"
-    });
-
-    pdf.addImage(qrData,"PNG",157,250,23,23);
-
-    pdf.setFont("helvetica","normal");
-    pdf.setFontSize(6.5);
-    pdf.setTextColor(...muted);
-    pdf.text("Référence QR",168.5,276,{align:"center"});
-
     // Pied de page
     pdf.setDrawColor(...gold);
     pdf.line(25,282,185,282);
 
+    pdf.setFont("helvetica","normal");
     pdf.setFontSize(6.5);
     pdf.setTextColor(...muted);
     pdf.text(
@@ -953,6 +925,7 @@ async function downloadCertificate(id) {
       pageW/2,288,{align:"center"}
     );
 
+    // Enregistrement du PDF
     pdf.save("ARSNH-"+number+".pdf");
 
     showMessage(
