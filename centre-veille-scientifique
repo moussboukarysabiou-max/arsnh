@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Centre de veille scientifique et bibliographique de l'ARSNH : surveillance des publications, recherche documentaire, analyse critique des preuves et valorisation de la recherche en nutrition humaine.">
+<meta name="theme-color" content="#173b32">
+<title>Centre de veille scientifique et bibliographique | ARSNH</title>
+
+<style>
+:root{
+  --forest:#173b32;
+  --forest2:#214c40;
+  --forest3:#2d6553;
+  --gold:#c48a45;
+  --gold2:#ead8bd;
+  --ink:#172824;
+  --muted:#65756f;
+  --cream:#f6f5ef;
+  --paper:#fffefa;
+  --line:#e4e7df;
+  --sage:#e8eee8;
+  --red:#a94343;
+  --blue:#315f83;
+  --shadow:0 12px 36px rgba(23,59,50,.08);
+  --radius:17px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.68;
+}
+a{color:var(--forest3);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+.container{width:min(1220px,calc(100% - 36px));margin:auto}
+.eyebrow{
+  color:var(--gold);font-size:.75rem;font-weight:850;
+  letter-spacing:.15em;text-transform:uppercase
+}
+.masthead{
+  background:var(--forest);color:white;padding:13px 0;
+  border-bottom:3px solid var(--gold)
+}
+.masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:13px;color:white}
+.brand-mark{
+  width:48px;height:48px;border:1px solid rgba(255,255,255,.35);
+  border-radius:14px;display:grid;place-items:center;
+  color:var(--gold2);font-weight:900;font-size:1.15rem;
+  letter-spacing:-.08em
+}
+.brand-name{font-weight:850;line-height:1.2}
+.brand-sub{font-size:.72rem;color:#c9d7d0}
+.top-meta{font-size:.78rem;color:#d6e1db;text-align:right}
+.nav-wrap{
+  position:sticky;top:0;z-index:50;background:rgba(255,254,250,.96);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)
+}
+.nav{
+  display:flex;align-items:center;gap:5px;overflow-x:auto;
+  padding:10px 0;scrollbar-width:thin
+}
+.nav a{
+  white-space:nowrap;padding:8px 11px;border-radius:9px;
+  font-size:.8rem;font-weight:750;color:var(--forest)
+}
+.nav a:hover{background:var(--sage);text-decoration:none}
+.hero{
+  background:
+    radial-gradient(circle at 85% 18%,rgba(196,138,69,.2),transparent 27%),
+    linear-gradient(120deg,#173b32,#214c40 72%,#2d6553);
+  color:white;padding:78px 0 70px;position:relative;overflow:hidden
+}
+.hero:after{
+  content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;right:-150px;bottom:-260px;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02)
+}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero h1{
+  font-family:Georgia,serif;font-size:clamp(2.2rem,5vw,4.3rem);
+  line-height:1.08;letter-spacing:-.04em;margin:15px 0 20px
+}
+.hero p{font-size:1.08rem;color:#e0e9e3;max-width:780px}
+.hero .eyebrow{color:#e8c18c}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid transparent;border-radius:10px;padding:11px 16px;
+  font-weight:800;font-size:.88rem;transition:.2s
+}
+.btn-primary{background:var(--gold);color:#201b13}
+.btn-primary:hover{background:#d9a15c;text-decoration:none}
+.btn-light{background:white;color:var(--forest)}
+.btn-outline{border-color:var(--line);background:white;color:var(--forest)}
+.btn-outline:hover{background:var(--sage)}
+.btn-dark{background:var(--forest);color:white}
+.btn-small{padding:7px 10px;font-size:.78rem}
+.section{padding:66px 0}
+.section-white{background:var(--paper)}
+.section-head{max-width:850px;margin-bottom:30px}
+.section-head h2{
+  font-family:Georgia,serif;font-size:clamp(1.8rem,3vw,2.6rem);
+  line-height:1.2;color:var(--forest);margin:8px 0 12px
+}
+.section-head p{color:var(--muted);margin:0}
+h3{color:var(--forest);line-height:1.3;margin-top:0}
+h4{color:var(--forest);margin-bottom:7px}
+p{margin-top:0}
+.lead{font-size:1.08rem;color:#42534c}
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:23px;box-shadow:var(--shadow)
+}
+.card h3{margin:0 0 10px;font-size:1.08rem}
+.card p:last-child{margin-bottom:0}
+.card-icon{
+  width:43px;height:43px;border-radius:12px;background:var(--sage);
+  display:grid;place-items:center;color:var(--forest);font-size:1.25rem;
+  margin-bottom:15px
+}
+.mini-label{
+  display:inline-block;padding:4px 9px;border-radius:99px;
+  background:var(--sage);color:var(--forest);font-size:.72rem;
+  font-weight:800;margin:3px 3px 3px 0
+}
+.callout{
+  border-left:4px solid var(--gold);background:#f8f1e7;
+  padding:17px 20px;border-radius:0 12px 12px 0;margin:20px 0
+}
+.callout strong{color:var(--forest)}
+.notice{
+  border:1px solid #e8d4b8;background:#fff9ef;padding:16px 18px;
+  border-radius:12px;color:#59452d
+}
+.muted{color:var(--muted)}
+.small{font-size:.83rem}
+.kpi{
+  background:white;border:1px solid var(--line);border-radius:14px;
+  padding:17px
+}
+.kpi strong{display:block;font-size:1.75rem;color:var(--forest)}
+.kpi span{font-size:.8rem;color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;background:white}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--sage);color:var(--forest);font-size:.8rem}
+td{font-size:.88rem}
+tr:last-child td{border-bottom:0}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.module{
+  background:white;border:1px solid var(--line);border-radius:13px;
+  padding:17px
+}
+.module .num{color:var(--gold);font-size:.74rem;font-weight:900;letter-spacing:.1em}
+.module h3{font-size:.98rem;margin:5px 0}
+.module p{font-size:.83rem;color:var(--muted);margin:0}
+.steps{counter-reset:step;display:grid;gap:14px}
+.step{
+  counter-increment:step;display:grid;grid-template-columns:46px 1fr;
+  gap:14px;background:white;border:1px solid var(--line);
+  padding:17px;border-radius:13px
+}
+.step:before{
+  content:counter(step,decimal-leading-zero);width:42px;height:42px;
+  border-radius:12px;background:var(--forest);color:white;
+  display:grid;place-items:center;font-weight:900
+}
+.search-panel{
+  background:white;border:1px solid var(--line);border-radius:18px;
+  padding:22px;box-shadow:var(--shadow)
+}
+.form-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.77rem;font-weight:850;color:var(--forest)}
+.field input,.field select,.field textarea{
+  border:1px solid #d9dfd8;background:#fffefa;border-radius:9px;
+  padding:11px 12px;min-width:0;color:var(--ink);outline:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--forest3);box-shadow:0 0 0 3px rgba(45,101,83,.1)
+}
+.search-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.search-status{font-size:.83rem;color:var(--muted);margin:15px 0}
+.results{display:grid;gap:13px;margin-top:15px}
+.result{
+  border:1px solid var(--line);background:white;border-radius:13px;padding:18px
+}
+.result h3{font-size:1rem;margin:5px 0 8px}
+.result-meta{font-size:.78rem;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}
+.result-abstract{font-size:.87rem;color:#46574f;margin:10px 0}
+.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.source-tag{
+  display:inline-block;background:#edf2ed;color:var(--forest);
+  border-radius:5px;padding:3px 7px;font-size:.7rem;font-weight:850
+}
+.empty{
+  padding:35px;text-align:center;color:var(--muted);
+  border:1px dashed #cbd5cc;border-radius:13px;background:#fff
+}
+.saved-list{display:grid;gap:10px}
+.saved-item{
+  display:flex;justify-content:space-between;gap:12px;align-items:flex-start;
+  background:white;border:1px solid var(--line);padding:13px;border-radius:10px
+}
+.saved-item strong{font-size:.88rem;color:var(--forest)}
+.saved-item small{display:block;color:var(--muted)}
+details{
+  background:white;border:1px solid var(--line);border-radius:12px;
+  padding:15px 17px;margin:10px 0
+}
+summary{cursor:pointer;font-weight:850;color:var(--forest)}
+details p,details ul{margin-bottom:5px}
+.code-example{
+  background:#172824;color:#e3eee6;padding:18px;border-radius:12px;
+  overflow-x:auto;font: .82rem/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;
+  white-space:pre-wrap
+}
+.footer{background:#112e27;color:#dce7e0;padding:45px 0 25px}
+.footer h3{color:white}
+.footer a{color:#e8c18c}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:30px;padding-top:18px;font-size:.78rem;color:#b8c9bf}
+.backtop{
+  position:fixed;right:18px;bottom:18px;background:var(--gold);
+  color:#1e211a;width:43px;height:43px;border:0;border-radius:50%;
+  font-weight:900;box-shadow:var(--shadow);z-index:40
+}
+.progress{
+  height:7px;background:#e6ebe5;border-radius:20px;overflow:hidden
+}
+.progress span{display:block;height:100%;background:var(--forest3);width:0}
+@media(max-width:900px){
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3,.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-grid .wide{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .container{width:min(100% - 24px,1220px)}
+  .hero{padding:55px 0}
+  .section{padding:48px 0}
+  .grid-2,.grid-3,.grid-4,.module-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
+  .masthead-inner{align-items:flex-start}
+  .top-meta{display:none}
+  .footer-grid{grid-template-columns:1fr}
+  .card{padding:18px}
+}
+@media print{
+  .nav-wrap,.hero-actions,.search-panel,.backtop,.btn{display:none!important}
+  body{background:white}
+  .section{padding:25px 0;break-inside:avoid}
+  .card{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header class="masthead">
+  <div class="container masthead-inner">
+    <a class="brand" href="#accueil" aria-label="Accueil ARSNH">
+      <div class="brand-mark">ARS</div>
+      <div>
+        <div class="brand-name">ARSNH</div>
+        <div class="brand-sub">Académie et recherches scientifiques en Nutrition Humaine</div>
+      </div>
+    </a>
+    <div class="top-meta">
+      Centre scientifique spécialisé<br>
+      Veille · Documentation · Analyse des preuves
+    </div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <nav class="container nav" aria-label="Navigation principale">
+    <a href="#presentation">Présentation</a>
+    <a href="#missions">Missions</a>
+    <a href="#domaines">Domaines</a>
+    <a href="#recherche">Recherche</a>
+    <a href="#veille">Veille</a>
+    <a href="#preuves">Preuves</a>
+    <a href="#bibliotheque">Bibliothèque</a>
+    <a href="#bulletins">Bulletins</a>
+    <a href="#afrique">Afrique</a>
+    <a href="#methodologie">Méthodologie</a>
+    <a href="#gouvernance">Gouvernance</a>
+    <a href="#ressources">Ressources</a>
+  </nav>
+</div>
+
+<main id="accueil">
+
+<section class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow">Une infrastructure documentaire au service de la recherche</div>
+    <h1>Centre de veille scientifique et bibliographique</h1>
+    <p>
+      Surveiller les avancées scientifiques, repérer les publications pertinentes,
+      organiser les connaissances et contribuer à une recherche en nutrition humaine
+      rigoureuse, documentée et fondée sur les données probantes.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#recherche">Explorer les publications →</a>
+      <a class="btn btn-light" href="#presentation">Découvrir le Centre</a>
+    </div>
+    <p class="small" style="color:#cbdcd2;margin-top:25px">
+      CVSB-ARSNH · Nutrition humaine · Santé publique · Sciences alimentaires · Recherche africaine
+    </p>
+  </div>
+</section>
+
+<section class="section" id="presentation">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">01 · Identité institutionnelle</div>
+      <h2>Une structure spécialisée dans la surveillance et la valorisation des connaissances scientifiques</h2>
+      <p>
+        Le Centre de veille scientifique et bibliographique de l'ARSNH est conçu
+        comme un dispositif méthodologique et documentaire destiné à organiser
+        l'accès aux publications, à suivre les évolutions de la littérature et à
+        soutenir la production scientifique en nutrition humaine.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <div class="card-icon">⌖</div>
+        <h3>Dénomination officielle</h3>
+        <p><strong>Centre de veille scientifique et bibliographique de l'ARSNH</strong></p>
+        <p class="muted small">Sigle : CVSB-ARSNH</p>
+        <p>
+          Unité spécialisée dans l'identification, la surveillance, l'organisation,
+          l'analyse documentaire et la valorisation des connaissances scientifiques
+          relatives à la nutrition humaine et aux disciplines connexes.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">◎</div>
+        <h3>Positionnement scientifique</h3>
+        <p>
+          Le CVSB intervient en amont et en appui des activités de formation,
+          de recherche et d'analyse scientifique de l'ARSNH. Il fournit un
+          environnement structuré pour identifier les connaissances disponibles,
+          comprendre leur origine et documenter leur évolution.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">✦</div>
+        <h3>Vision</h3>
+        <p>
+          Contribuer à l'émergence d'un environnement africain de recherche
+          documentaire performant, ouvert, méthodologiquement rigoureux et
+          capable de rapprocher les connaissances scientifiques des réalités
+          nutritionnelles et sanitaires des populations.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⌁</div>
+        <h3>Devise</h3>
+        <p style="font-family:Georgia,serif;font-size:1.2rem;color:var(--forest)">
+          « Surveiller les connaissances, analyser les preuves, faire progresser la science. »
+        </p>
+      </article>
+    </div>
+
+    <div class="callout">
+      <strong>Articulation avec les autres structures de l'ARSNH.</strong>
+      Le CVSB assure la veille, la recherche documentaire, la gestion des références
+      et la valorisation de la littérature. Le laboratoire d'analyse des données
+      intervient sur les jeux de données, les traitements statistiques, les
+      indicateurs, les tableaux de bord et les analyses quantitatives. Les deux
+      structures sont complémentaires et ne doivent pas être confondues.
+    </div>
+
+    <h3>Principes fondateurs</h3>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Rigueur scientifique</h3>
+        <p>Les informations doivent être vérifiables, contextualisées et accompagnées de références traçables.</p>
+      </article>
+      <article class="card">
+        <h3>Transparence</h3>
+        <p>Les méthodes de recherche, les dates d'interrogation et les limites documentaires doivent être explicites.</p>
+      </article>
+      <article class="card">
+        <h3>Ouverture scientifique</h3>
+        <p>Le Centre privilégie les ressources accessibles légalement, les standards ouverts et la circulation des connaissances.</p>
+      </article>
+      <article class="card">
+        <h3>Neutralité documentaire</h3>
+        <p>La sélection des références repose sur des critères explicites et non sur des préférences institutionnelles ou commerciales.</p>
+      </article>
+      <article class="card">
+        <h3>Responsabilité éditoriale</h3>
+        <p>Les synthèses distinguent les résultats publiés, leur interprétation et les éventuelles recommandations.</p>
+      </article>
+      <article class="card">
+        <h3>Ancrage africain</h3>
+        <p>Les recherches conduites en Afrique et les problématiques nutritionnelles régionales bénéficient d'une attention structurée.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="missions">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">02 · Missions et objectifs</div>
+      <h2>Les missions scientifiques du Centre</h2>
+      <p>
+        Le CVSB ne se limite pas à afficher des résultats de recherche. Il organise
+        un processus documentaire allant de l'identification d'une question
+        scientifique à la diffusion d'une synthèse traçable.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="card-icon">⌕</div>
+        <h3>Identifier</h3>
+        <p>
+          Repérer les publications, rapports, recommandations, revues systématiques,
+          essais et autres productions documentaires pertinentes pour les champs
+          scientifiques suivis par l'ARSNH.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">◷</div>
+        <h3>Surveiller</h3>
+        <p>
+          Observer les nouvelles publications, les évolutions des thèmes de recherche,
+          les débats scientifiques, les changements de recommandations et les
+          domaines où les connaissances progressent.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▤</div>
+        <h3>Organiser</h3>
+        <p>
+          Structurer les références par domaine, population, zone géographique,
+          période, type d'étude et nature de la publication afin de constituer
+          des corpus documentaires exploitables.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Évaluer</h3>
+        <p>
+          Faciliter l'examen critique des méthodes, des populations, des instruments,
+          des analyses, des biais et des limites des travaux scientifiques.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▧</div>
+        <h3>Synthétiser</h3>
+        <p>
+          Produire des bulletins, dossiers thématiques et synthèses documentaires
+          qui présentent les connaissances disponibles sans déformer les résultats
+          des études originales.
+        </p>
+      </article>
+      <article class="card">
+        <div class="card-icon">↗</div>
+        <h3>Valoriser</h3>
+        <p>
+          Rendre les connaissances plus accessibles aux étudiants, chercheurs,
+          professionnels, décideurs et institutions qui travaillent sur les
+          problématiques de nutrition et de santé.
+        </p>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Objectifs opérationnels</h3>
+      <ol>
+        <li>Développer des stratégies de recherche documentaire reproductibles.</li>
+        <li>Interroger des bases bibliographiques reconnues et diversifiées.</li>
+        <li>Améliorer la pertinence thématique des résultats collectés.</li>
+        <li>Réduire les doublons et les erreurs bibliographiques.</li>
+        <li>Faciliter l'accès aux publications en texte intégral lorsque celui-ci est légalement disponible.</li>
+        <li>Constituer des bibliographies organisées et exportables.</li>
+        <li>Suivre les nouvelles publications selon des thématiques définies.</li>
+        <li>Documenter les évolutions de la recherche en nutrition humaine.</li>
+        <li>Renforcer les compétences en recherche documentaire et en lecture critique.</li>
+        <li>Produire des synthèses périodiques utiles à la recherche et à la formation.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="domaines">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">03 · Périmètre scientifique</div>
+      <h2>Domaines et axes thématiques de surveillance</h2>
+      <p>
+        Le périmètre scientifique doit être suffisamment large pour couvrir
+        les déterminants de la nutrition humaine, mais assez précis pour éviter
+        l'accumulation de publications sans pertinence nutritionnelle.
+      </p>
+    </div>
+
+    <div class="module-grid">
+      <article class="module">
+        <div class="num">AXE 01</div>
+        <h3>Nutrition humaine fondamentale</h3>
+        <p>Besoins nutritionnels, digestion, absorption, métabolisme énergétique, régulation physiologique, équilibre nutritionnel et interactions nutriments-organisme.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 02</div>
+        <h3>Nutrition maternelle</h3>
+        <p>Nutrition préconceptionnelle, grossesse, allaitement, besoins maternels, statut nutritionnel, micronutriments et déterminants de l'alimentation des femmes.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 03</div>
+        <h3>Nutrition du nourrisson et du jeune enfant</h3>
+        <p>Allaitement, alimentation complémentaire, diversité alimentaire, pratiques d'alimentation, croissance, développement et prévention de la malnutrition.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 04</div>
+        <h3>Épidémiologie nutritionnelle</h3>
+        <p>Prévalence, incidence, facteurs associés, déterminants sociaux, enquêtes nutritionnelles, mesures alimentaires et relations entre alimentation et santé.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 05</div>
+        <h3>Santé publique nutritionnelle</h3>
+        <p>Interventions communautaires, politiques nutritionnelles, prévention, surveillance nutritionnelle, programmes de prise en charge et évaluation des interventions.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 06</div>
+        <h3>Micronutriments</h3>
+        <p>Fer, zinc, iode, vitamine A, folates, vitamine B12, vitamine D, biomarqueurs, carences, supplémentation et fortification alimentaire.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 07</div>
+        <h3>Sécurité alimentaire et nutritionnelle</h3>
+        <p>Disponibilité, accès, utilisation, stabilité, insécurité alimentaire des ménages, résilience, vulnérabilité et liens avec les résultats nutritionnels.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 08</div>
+        <h3>Sciences des aliments</h3>
+        <p>Composition, qualité nutritionnelle, transformation, conservation, sécurité sanitaire, propriétés fonctionnelles et procédés agroalimentaires.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 09</div>
+        <h3>Toxicologie alimentaire</h3>
+        <p>Contaminants chimiques, métaux, résidus, mycotoxines, pesticides, exposition alimentaire, évaluation des risques et prévention.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 10</div>
+        <h3>Nutrition clinique</h3>
+        <p>Dénutrition, pathologies associées à la nutrition, prise en charge diététique, nutrition thérapeutique et suivi nutritionnel.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 11</div>
+        <h3>Nutrition, environnement et climat</h3>
+        <p>Systèmes alimentaires durables, changement climatique, biodiversité, environnement alimentaire, ressources naturelles et résilience nutritionnelle.</p>
+      </article>
+      <article class="module">
+        <div class="num">AXE 12</div>
+        <h3>Méthodes et sciences de la recherche</h3>
+        <p>Épidémiologie, biostatistique, méthodes qualitatives, outils de collecte, analyse critique, rédaction scientifique et intégrité de la recherche.</p>
+      </article>
+    </div>
+
+    <div class="callout">
+      <strong>Règle de pertinence.</strong>
+      Une publication n'est pas automatiquement une publication de nutrition humaine
+      parce qu'elle contient un terme alimentaire. La classification doit tenir
+      compte de la question étudiée, des variables mesurées, des populations et
+      des résultats nutritionnels ou sanitaires.
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="recherche">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">04 · Outil documentaire</div>
+      <h2>Moteur de recherche bibliographique</h2>
+      <p>
+        Interrogez plusieurs sources bibliographiques à partir d'une même interface.
+        Les résultats sont récupérés auprès des services externes disponibles et
+        doivent être vérifiés avant toute utilisation dans un travail académique.
+      </p>
+    </div>
+
+    <div class="search-panel">
+      <div class="form-grid">
+        <div class="field wide">
+          <label for="query">Mots-clés, titre, auteur ou DOI</label>
+          <input id="query" type="search" placeholder="Ex. dietary diversity mother child Niger">
+        </div>
+        <div class="field">
+          <label for="source">Source bibliographique</label>
+          <select id="source">
+            <option value="all">Toutes les sources disponibles</option>
+            <option value="europe">Europe PMC</option>
+            <option value="crossref">Crossref</option>
+            <option value="openalex">OpenAlex</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="yearFrom">Année de début</label>
+          <input id="yearFrom" type="number" min="1900" max="2100" placeholder="2018">
+        </div>
+        <div class="field">
+          <label for="yearTo">Année de fin</label>
+          <input id="yearTo" type="number" min="1900" max="2100" placeholder="2026">
+        </div>
+        <div class="field">
+          <label for="studyType">Type de publication</label>
+          <select id="studyType">
+            <option value="">Tous les types</option>
+            <option value="review">Revue / synthèse</option>
+            <option value="clinical">Essai / étude clinique</option>
+            <option value="observational">Étude observationnelle</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Ordre d'affichage</label>
+          <select id="sort">
+            <option value="date">Plus récent d'abord</option>
+            <option value="relevance">Pertinence textuelle</option>
+            <option value="title">Titre alphabétique</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-actions">
+        <button class="btn btn-primary" id="searchBtn">Rechercher les publications</button>
+        <button class="btn btn-outline" id="clearBtn">Effacer les filtres</button>
+      </div>
+      <div class="search-status" id="searchStatus" aria-live="polite">
+        Saisissez une question documentaire puis lancez la recherche.
+      </div>
+      <div class="notice small">
+        <strong>Information méthodologique :</strong> les résultats dépendent des
+        métadonnées indexées, des capacités des API et des règles de chaque base.
+        Cette interface ne remplace pas une stratégie exhaustive de revue
+        systématique et ne garantit pas l'exhaustivité d'une recherche.
+      </div>
+    </div>
+
+    <div id="results" class="results">
+      <div class="empty">
+        <strong>Votre espace de recherche est prêt.</strong>
+        <p>Les résultats s'afficheront ici après interrogation des sources bibliographiques.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:38px">Comment exploiter correctement les résultats ?</h3>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Vérifier la référence</h3>
+        <p>Contrôler le titre, les auteurs, la revue, l'année, le DOI et la page de l'éditeur ou de l'archive.</p>
+      </article>
+      <article class="card">
+        <h3>Examiner le contenu</h3>
+        <p>Lire le résumé puis le texte intégral lorsque disponible. Vérifier la population, les méthodes et les résultats.</p>
+      </article>
+      <article class="card">
+        <h3>Documenter la sélection</h3>
+        <p>Conserver les équations, les dates, les bases consultées, les filtres et les raisons d'exclusion.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">05 · Écosystème documentaire</div>
+      <h2>Sources bibliographiques et institutionnelles</h2>
+      <p>
+        Les sources sont complémentaires. Une base bibliographique indexe des
+        références, un répertoire décrit des revues, une archive héberge des textes
+        et une organisation institutionnelle publie des rapports ou recommandations.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Europe PMC</h3>
+        <p>Ressource bibliographique en sciences de la vie et biomédecine. Elle donne accès à des métadonnées, résumés et, selon les droits, à des textes intégraux.</p>
+        <a href="https://europepmc.org/" target="_blank" rel="noopener">Accéder à Europe PMC ↗</a>
+      </article>
+      <article class="card">
+        <h3>PubMed</h3>
+        <p>Base de références biomédicales de la National Library of Medicine. Elle permet notamment l'exploitation du vocabulaire contrôlé MeSH.</p>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">Accéder à PubMed ↗</a>
+      </article>
+      <article class="card">
+        <h3>OpenAlex</h3>
+        <p>Catalogue ouvert de métadonnées scientifiques permettant d'explorer les publications, auteurs, institutions, sources et relations documentaires.</p>
+        <a href="https://openalex.org/" target="_blank" rel="noopener">Accéder à OpenAlex ↗</a>
+      </article>
+      <article class="card">
+        <h3>Crossref</h3>
+        <p>Infrastructure de métadonnées et d'identifiants DOI. Elle facilite la vérification et la récupération d'informations bibliographiques.</p>
+        <a href="https://www.crossref.org/" target="_blank" rel="noopener">Accéder à Crossref ↗</a>
+      </article>
+      <article class="card">
+        <h3>DOAJ</h3>
+        <p>Répertoire de revues en accès ouvert. Sa présence ne dispense pas d'examiner les pratiques éditoriales et la qualité des articles.</p>
+        <a href="https://doaj.org/" target="_blank" rel="noopener">Accéder au DOAJ ↗</a>
+      </article>
+      <article class="card">
+        <h3>African Journals Online</h3>
+        <p>Plateforme qui rassemble des revues scientifiques publiées en Afrique et contribue à leur visibilité documentaire.</p>
+        <a href="https://www.ajol.info/" target="_blank" rel="noopener">Accéder à AJOL ↗</a>
+      </article>
+      <article class="card">
+        <h3>Organisation mondiale de la Santé</h3>
+        <p>Recommandations, lignes directrices, rapports techniques et publications de santé publique.</p>
+        <a href="https://www.who.int/publications" target="_blank" rel="noopener">Publications de l'OMS ↗</a>
+      </article>
+      <article class="card">
+        <h3>Organisation des Nations unies pour l'alimentation et l'agriculture</h3>
+        <p>Rapports et ressources sur les systèmes alimentaires, la sécurité alimentaire, l'agriculture et la nutrition.</p>
+        <a href="https://www.fao.org/publications/" target="_blank" rel="noopener">Publications de la FAO ↗</a>
+      </article>
+      <article class="card">
+        <h3>UNICEF</h3>
+        <p>Rapports, données et documents techniques relatifs aux enfants, à la nutrition maternelle et infantile et aux interventions.</p>
+        <a href="https://www.unicef.org/reports" target="_blank" rel="noopener">Rapports UNICEF ↗</a>
+      </article>
+    </div>
+
+    <div class="notice" style="margin-top:20px">
+      <strong>Précaution sur les sources :</strong> la présence d'une référence dans
+      une base ne constitue pas une validation scientifique de son contenu.
+      Les bases ont des périmètres, des règles d'indexation et des niveaux de
+      couverture différents. Les rapports institutionnels doivent être identifiés
+      comme tels et ne doivent pas être confondus avec des articles évalués par les pairs.
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="veille">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">06 · Surveillance continue</div>
+      <h2>Dispositif de veille scientifique thématique</h2>
+      <p>
+        La veille transforme la recherche ponctuelle en observation régulière.
+        Elle repose sur des questions documentaires définies, des équations
+        reproductibles, des fréquences d'actualisation et des procédures de validation.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Veille nutrition maternelle</h3>
+        <p>Suivre les publications relatives aux besoins nutritionnels des femmes, à la grossesse, à l'allaitement, aux carences, aux déterminants alimentaires et aux interventions nutritionnelles.</p>
+        <span class="mini-label">Femmes</span><span class="mini-label">Grossesse</span><span class="mini-label">Allaitement</span>
+      </article>
+      <article class="card">
+        <h3>Veille nutrition du jeune enfant</h3>
+        <p>Surveiller l'allaitement, l'alimentation complémentaire, la diversité alimentaire, les pratiques alimentaires, la croissance et les interventions pendant les 1 000 premiers jours.</p>
+        <span class="mini-label">6–23 mois</span><span class="mini-label">MDD</span><span class="mini-label">Croissance</span>
+      </article>
+      <article class="card">
+        <h3>Veille sécurité alimentaire</h3>
+        <p>Documenter l'insécurité alimentaire, les stratégies d'adaptation, les chocs, la disponibilité des aliments, l'accès économique et les liens avec l'état nutritionnel.</p>
+        <span class="mini-label">Ménages</span><span class="mini-label">Résilience</span>
+      </article>
+      <article class="card">
+        <h3>Veille micronutriments</h3>
+        <p>Suivre les carences, les biomarqueurs, la biofortification, la supplémentation, l'enrichissement des aliments et l'évaluation des interventions.</p>
+        <span class="mini-label">Fer</span><span class="mini-label">Zinc</span><span class="mini-label">Vitamine A</span>
+      </article>
+      <article class="card">
+        <h3>Veille toxicologique</h3>
+        <p>Surveiller les contaminants alimentaires, les mycotoxines, les métaux, les pesticides, les expositions et les évaluations des risques sanitaires.</p>
+        <span class="mini-label">Contaminants</span><span class="mini-label">Exposition</span>
+      </article>
+      <article class="card">
+        <h3>Veille systèmes alimentaires</h3>
+        <p>Suivre les liens entre production, transformation, distribution, environnement alimentaire, comportements de consommation et qualité des régimes alimentaires.</p>
+        <span class="mini-label">Alimentation</span><span class="mini-label">Environnement</span>
+      </article>
+    </div>
+
+    <h3 style="margin-top:34px">Calendrier opérationnel recommandé</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Fréquence</th><th>Activité</th><th>Production attendue</th><th>Contrôle</th></tr></thead>
+        <tbody>
+          <tr><td>À chaque interrogation</td><td>Récupération et normalisation des métadonnées</td><td>Résultats documentés</td><td>Contrôle des erreurs et doublons</td></tr>
+          <tr><td>Hebdomadaire</td><td>Examen des nouvelles références par thème</td><td>Sélection hebdomadaire</td><td>Pertinence thématique</td></tr>
+          <tr><td>Mensuelle</td><td>Synthèse des nouvelles publications</td><td>Bulletin mensuel</td><td>Relecture scientifique</td></tr>
+          <tr><td>Trimestrielle</td><td>Analyse des tendances et lacunes</td><td>Dossier de veille</td><td>Traçabilité des indicateurs</td></tr>
+          <tr><td>Annuelle</td><td>Bilan des domaines et productions suivis</td><td>Rapport annuel de veille</td><td>Validation institutionnelle</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      Les fréquences indiquées sont des objectifs organisationnels. Une actualisation
+      automatique dépend de la disponibilité des API, de leurs quotas, des conditions
+      d'utilisation et de la mise en place d'un service serveur planifié.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="preuves">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">07 · Lecture critique</div>
+      <h2>Analyse critique et appréciation des preuves scientifiques</h2>
+      <p>
+        L'accumulation de références ne suffit pas à produire une connaissance
+        fiable. Il faut examiner la manière dont les résultats ont été obtenus,
+        les incertitudes associées et les limites de leur interprétation.
+      </p>
+    </div>
+
+    <h3>Typologie des publications et des plans d'étude</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Finalité principale</th><th>Points d'attention</th></tr></thead>
+        <tbody>
+          <tr><td>Étude transversale</td><td>Décrire une situation ou étudier des associations à un moment donné.</td><td>Temporalité, biais de sélection, mesure et causalité.</td></tr>
+          <tr><td>Étude cas-témoins</td><td>Comparer rétrospectivement des expositions entre groupes.</td><td>Sélection des témoins, biais de mémoire, confusion.</td></tr>
+          <tr><td>Cohorte</td><td>Suivre des sujets dans le temps et étudier l'apparition d'événements.</td><td>Pertes de suivi, confusion, temporalité, mesure des expositions.</td></tr>
+          <tr><td>Essai randomisé</td><td>Évaluer l'effet d'une intervention dans des conditions définies.</td><td>Randomisation, adhésion, aveugle, attrition et analyse.</td></tr>
+          <tr><td>Étude qualitative</td><td>Comprendre expériences, perceptions, pratiques et mécanismes sociaux.</td><td>Échantillonnage, réflexivité, saturation et transparence analytique.</td></tr>
+          <tr><td>Revue systématique</td><td>Répondre à une question en synthétisant les études éligibles.</td><td>Protocole, recherche, sélection, biais et hétérogénéité.</td></tr>
+          <tr><td>Méta-analyse</td><td>Combiner quantitativement des estimations compatibles.</td><td>Hétérogénéité, modèle statistique, biais de publication.</td></tr>
+          <tr><td>Rapport institutionnel</td><td>Présenter données, recommandations ou analyses techniques.</td><td>Méthodes, mandat, transparence et conflits d'intérêts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:34px">Grille d'examen critique d'une publication</h3>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>A. Question et pertinence</h3>
+        <ul>
+          <li>La question de recherche est-elle clairement formulée ?</li>
+          <li>La population est-elle précisément définie ?</li>
+          <li>L'exposition, l'intervention ou le phénomène est-il décrit ?</li>
+          <li>Les résultats étudiés sont-ils pertinents ?</li>
+          <li>Le contexte est-il suffisamment documenté ?</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>B. Méthodes et données</h3>
+        <ul>
+          <li>Le plan d'étude répond-il à la question ?</li>
+          <li>La méthode d'échantillonnage est-elle justifiée ?</li>
+          <li>Les instruments de mesure sont-ils adaptés ?</li>
+          <li>Les données manquantes sont-elles décrites ?</li>
+          <li>Les procédures sont-elles reproductibles ?</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>C. Analyse et interprétation</h3>
+        <ul>
+          <li>Les analyses sont-elles cohérentes avec le plan d'étude ?</li>
+          <li>Les facteurs de confusion sont-ils considérés ?</li>
+          <li>Les estimations sont-elles accompagnées d'incertitude ?</li>
+          <li>Les conclusions respectent-elles les résultats ?</li>
+          <li>Les limites sont-elles suffisamment discutées ?</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>D. Intégrité et transférabilité</h3>
+        <ul>
+          <li>Les approbations éthiques sont-elles indiquées ?</li>
+          <li>Les financements et conflits d'intérêts sont-ils déclarés ?</li>
+          <li>Les résultats sont-ils applicables au contexte considéré ?</li>
+          <li>Les données ou protocoles sont-ils accessibles lorsque possible ?</li>
+          <li>Des corrections ou rétractations existent-elles ?</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 style="margin-top:30px">Référentiels de reporting et d'évaluation</h3>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>STROBE</h3>
+        <p>Recommandations de rapport pour les études observationnelles, notamment les études de cohorte, cas-témoins et transversales.</p>
+        <a href="https://www.strobe-statement.org/" target="_blank" rel="noopener">Consulter STROBE ↗</a>
+      </article>
+      <article class="card">
+        <h3>CONSORT</h3>
+        <p>Recommandations de rapport des essais contrôlés randomisés.</p>
+        <a href="https://www.consort-spirit.org/" target="_blank" rel="noopener">Consulter CONSORT ↗</a>
+      </article>
+      <article class="card">
+        <h3>PRISMA</h3>
+        <p>Recommandations de rapport des revues systématiques et méta-analyses.</p>
+        <a href="https://www.prisma-statement.org/" target="_blank" rel="noopener">Consulter PRISMA ↗</a>
+      </article>
+      <article class="card">
+        <h3>COREQ</h3>
+        <p>Liste de contrôle de rapport pour les recherches qualitatives fondées notamment sur les entretiens et groupes de discussion.</p>
+        <a href="https://www.equator-network.org/reporting-guidelines/coreq/" target="_blank" rel="noopener">Consulter COREQ ↗</a>
+      </article>
+      <article class="card">
+        <h3>JBI</h3>
+        <p>Ressources méthodologiques pour l'évaluation critique et les synthèses de preuves.</p>
+        <a href="https://jbi.global/critical-appraisal-tools" target="_blank" rel="noopener">Outils JBI ↗</a>
+      </article>
+      <article class="card">
+        <h3>GRADE</h3>
+        <p>Approche structurée d'appréciation de la certitude des preuves et de la force des recommandations.</p>
+        <a href="https://www.gradeworkinggroup.org/" target="_blank" rel="noopener">Consulter GRADE ↗</a>
+      </article>
+    </div>
+
+    <div class="notice" style="margin-top:20px">
+      Les guides de reporting ne sont pas des certificats de qualité. Une publication
+      peut respecter une liste de contrôle tout en présentant des limites importantes.
+      L'évaluation doit toujours être adaptée à la question, au plan d'étude et au
+      contexte de recherche.
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="bibliotheque">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">08 · Organisation documentaire</div>
+      <h2>Bibliothèque scientifique et gestion des références</h2>
+      <p>
+        La bibliothèque du Centre vise à organiser les références sélectionnées
+        par les utilisateurs et à faciliter leur réutilisation dans les mémoires,
+        thèses, protocoles, rapports et articles scientifiques.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Fonctions documentaires</h3>
+        <ul>
+          <li>Sauvegarde locale des références sélectionnées.</li>
+          <li>Classement par domaine et collection.</li>
+          <li>Consultation des métadonnées.</li>
+          <li>Accès au DOI et à la source d'origine.</li>
+          <li>Exportation des références en RIS.</li>
+          <li>Exportation en BibTeX.</li>
+          <li>Exportation tabulaire en CSV.</li>
+          <li>Copie d'une citation bibliographique de base.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Organisation recommandée des collections</h3>
+        <ul>
+          <li>Mémoire et travaux universitaires.</li>
+          <li>Nutrition maternelle et infantile.</li>
+          <li>Diversité alimentaire et qualité du régime.</li>
+          <li>Épidémiologie et santé publique.</li>
+          <li>Sécurité alimentaire et résilience.</li>
+          <li>Micronutriments et biomarqueurs.</li>
+          <li>Toxicologie et sécurité sanitaire.</li>
+          <li>Méthodologie et biostatistique.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3>Références sauvegardées sur cet appareil</h3>
+      <p class="muted small">
+        Les références enregistrées ici sont conservées dans le stockage local
+        du navigateur. Elles ne sont pas synchronisées entre appareils et ne
+        constituent pas une bibliothèque institutionnelle centralisée.
+      </p>
+      <div class="search-actions">
+        <button class="btn btn-outline btn-small" id="exportRIS">Exporter RIS</button>
+        <button class="btn btn-outline btn-small" id="exportBib">Exporter BibTeX</button>
+        <button class="btn btn-outline btn-small" id="exportCSV">Exporter CSV</button>
+      </div>
+      <div id="savedCount" class="search-status">0 référence sauvegardée.</div>
+      <div id="savedReferences" class="saved-list">
+        <div class="empty">Aucune référence sauvegardée pour le moment.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:30px">Compatibilité bibliographique</h3>
+    <p>
+      Le Centre recommande l'utilisation d'un gestionnaire bibliographique pour
+      les travaux de recherche de grande ampleur. Les formats RIS et BibTeX
+      facilitent le transfert des métadonnées vers des outils spécialisés.
+    </p>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Zotero</h3>
+        <p>Gestion des références, collections, citations et bibliographies.</p>
+        <a href="https://www.zotero.org/" target="_blank" rel="noopener">Site officiel ↗</a>
+      </article>
+      <article class="card">
+        <h3>JabRef</h3>
+        <p>Gestion bibliographique orientée BibTeX et travaux scientifiques.</p>
+        <a href="https://www.jabref.org/" target="_blank" rel="noopener">Site officiel ↗</a>
+      </article>
+      <article class="card">
+        <h3>EndNote</h3>
+        <p>Gestion bibliographique et intégration aux flux de rédaction scientifique.</p>
+        <a href="https://endnote.com/" target="_blank" rel="noopener">Site officiel ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bulletins">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">09 · Production scientifique</div>
+      <h2>Bulletins et dossiers de veille scientifique</h2>
+      <p>
+        Les productions éditoriales constituent l'un des principaux moyens de
+        valorisation du travail documentaire. Elles doivent rendre compte des
+        publications pertinentes sans substituer une interprétation non vérifiée
+        aux résultats originaux.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Flash scientifique</h3>
+        <p>
+          Format court consacré à une sélection de nouvelles publications.
+          Il présente la référence, la question étudiée, la population, la méthode
+          et le principal résultat rapporté par les auteurs.
+        </p>
+        <span class="mini-label">Format court</span><span class="mini-label">Sélection ponctuelle</span>
+      </article>
+      <article class="card">
+        <h3>Bulletin mensuel</h3>
+        <p>
+          Document périodique présentant les principales publications identifiées
+          pendant la période, classées par domaine, avec des résumés documentaires
+          et les liens vers les sources.
+        </p>
+        <span class="mini-label">Périodique</span><span class="mini-label">Synthèse documentaire</span>
+      </article>
+      <article class="card">
+        <h3>Dossier thématique</h3>
+        <p>
+          Analyse structurée d'une question scientifique : état des connaissances,
+          résultats convergents, divergences, limites méthodologiques et besoins
+          de recherche complémentaires.
+        </p>
+        <span class="mini-label">Approfondissement</span><span class="mini-label">Analyse critique</span>
+      </article>
+      <article class="card">
+        <h3>Rapport annuel de veille</h3>
+        <p>
+          Bilan des domaines surveillés, des volumes documentaires, des sources,
+          des tendances, des productions et des limites du dispositif sur une
+          période annuelle.
+        </p>
+        <span class="mini-label">Bilan institutionnel</span><span class="mini-label">Indicateurs</span>
+      </article>
+    </div>
+
+    <h3 style="margin-top:32px">Structure obligatoire d'un bulletin</h3>
+    <div class="steps">
+      <div class="step"><div><h4>Identification</h4><p>Nom du Centre, numéro du bulletin, période couverte, date de publication et responsables éditoriaux.</p></div></div>
+      <div class="step"><div><h4>Objectif de la veille</h4><p>Question documentaire, domaines concernés, population ou contexte et justification de la surveillance.</p></div></div>
+      <div class="step"><div><h4>Méthode de recherche</h4><p>Bases interrogées, dates, équations, filtres, critères de sélection et processus de déduplication.</p></div></div>
+      <div class="step"><div><h4>Résultats documentaires</h4><p>Références retenues, types de publications, périodes, zones géographiques et caractéristiques des études.</p></div></div>
+      <div class="step"><div><h4>Synthèse scientifique</h4><p>Résultats rapportés, cohérences, divergences, limites et incertitudes, sans généralisation abusive.</p></div></div>
+      <div class="step"><div><h4>Perspectives</h4><p>Questions non résolues, besoins de recherche et implications potentielles, clairement distingués des résultats.</p></div></div>
+      <div class="step"><div><h4>Références et traçabilité</h4><p>Références complètes, DOI, liens, date de consultation et éventuelles corrections éditoriales.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="tendances">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">10 · Cartographie de la recherche</div>
+      <h2>Tendances scientifiques et indicateurs documentaires</h2>
+      <p>
+        La cartographie permet d'observer la structure d'un corpus de publications.
+        Elle doit être interprétée avec prudence : les volumes indexés reflètent
+        aussi les pratiques de publication et les limites de couverture des bases.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Production temporelle</h3>
+        <p>Nombre de références par année, évolution des thèmes et périodes d'accélération ou de ralentissement.</p>
+      </article>
+      <article class="card">
+        <h3>Répartition thématique</h3>
+        <p>Distribution des publications par domaine, sous-domaine, population et question scientifique.</p>
+      </article>
+      <article class="card">
+        <h3>Géographie de la recherche</h3>
+        <p>Pays d'étude, régions, institutions et collaborations, selon les métadonnées disponibles.</p>
+      </article>
+      <article class="card">
+        <h3>Typologie des études</h3>
+        <p>Répartition des plans d'étude, revues, essais, études observationnelles et documents institutionnels.</p>
+      </article>
+      <article class="card">
+        <h3>Sources et revues</h3>
+        <p>Origine des références, revues représentées et couverture documentaire des sources interrogées.</p>
+      </article>
+      <article class="card">
+        <h3>Lacunes documentaires</h3>
+        <p>Thèmes, populations ou régions peu documentés dans le corpus analysé, sous réserve des limites d'indexation.</p>
+      </article>
+    </div>
+
+    <div class="notice" style="margin-top:20px">
+      Les indicateurs bibliométriques ne mesurent pas directement la qualité
+      scientifique, l'utilité sociale ou la validité d'une étude. Les citations,
+      le nombre de publications et la visibilité d'une revue doivent être
+      interprétés dans leur contexte.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="afrique">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">11 · Recherche africaine</div>
+      <h2>Valoriser les connaissances produites en Afrique</h2>
+      <p>
+        Le CVSB accorde une attention particulière aux recherches portant sur
+        les réalités nutritionnelles africaines, aux institutions de recherche
+        régionales et aux productions scientifiques parfois moins visibles dans
+        les grandes bases internationales.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Axes de surveillance régionale</h3>
+        <ul>
+          <li>Nutrition maternelle et infantile au Sahel.</li>
+          <li>Diversité alimentaire des femmes et des enfants.</li>
+          <li>Malnutrition aiguë et chronique.</li>
+          <li>Carences en micronutriments.</li>
+          <li>Insécurité alimentaire des ménages.</li>
+          <li>Résilience et systèmes alimentaires.</li>
+          <li>Évaluation des interventions nutritionnelles.</li>
+          <li>Qualité sanitaire et toxicologique des aliments.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Principes de classement géographique</h3>
+        <p>
+          Le pays dans lequel une étude a été conduite doit être distingué du pays
+          d'affiliation de ses auteurs. Une publication écrite par des chercheurs
+          affiliés à une institution européenne peut porter sur une population
+          nigérienne ; inversement, une affiliation africaine ne prouve pas que
+          l'étude a été conduite en Afrique.
+        </p>
+        <p>
+          Le classement géographique doit donc s'appuyer sur le lieu de collecte,
+          la population étudiée, le contexte décrit et les informations des
+          métadonnées, en signalant les données manquantes.
+        </p>
+      </article>
+    </div>
+
+    <h3 style="margin-top:30px">Périmètre géographique prioritaire</h3>
+    <div class="card">
+      <span class="mini-label">Niger</span>
+      <span class="mini-label">Burkina Faso</span>
+      <span class="mini-label">Mali</span>
+      <span class="mini-label">Tchad</span>
+      <span class="mini-label">Sénégal</span>
+      <span class="mini-label">Bénin</span>
+      <span class="mini-label">Togo</span>
+      <span class="mini-label">Côte d'Ivoire</span>
+      <span class="mini-label">Afrique de l'Ouest</span>
+      <span class="mini-label">Afrique subsaharienne</span>
+      <span class="mini-label">Afrique entière</span>
+      <p class="muted small" style="margin-top:15px">
+        Cette liste définit des priorités de surveillance et non une restriction
+        d'accès aux publications provenant d'autres régions du monde.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="methodologie">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">12 · Méthodologie documentaire</div>
+      <h2>Procédure normalisée de recherche bibliographique</h2>
+      <p>
+        La qualité d'une recherche documentaire dépend de la formulation de la
+        question, du choix des sources, de la construction des équations et de
+        la transparence des procédures de sélection.
+      </p>
+    </div>
+
+    <h3>Étape 1 — Définir la question documentaire</h3>
+    <p>
+      La question doit être suffisamment précise pour guider la recherche.
+      Il convient de définir le domaine, la population, le phénomène étudié,
+      le contexte et les résultats d'intérêt.
+    </p>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>PICO</h3>
+        <p>Population, Intervention, Comparateur, Outcome. Cadre utile pour les questions portant sur les effets d'interventions.</p>
+      </article>
+      <article class="card">
+        <h3>PECO</h3>
+        <p>Population, Exposition, Comparateur, Outcome. Cadre adapté à de nombreuses questions d'exposition et d'épidémiologie.</p>
+      </article>
+      <article class="card">
+        <h3>SPIDER</h3>
+        <p>Sample, Phenomenon of Interest, Design, Evaluation, Research type. Cadre utile pour certaines questions qualitatives et mixtes.</p>
+      </article>
+    </div>
+
+    <h3 style="margin-top:30px">Étape 2 — Identifier les concepts et synonymes</h3>
+    <p>
+      Pour chaque concept, identifier les termes en français et en anglais,
+      les synonymes, les variantes orthographiques, les expressions équivalentes
+      et, lorsque cela est pertinent, les descripteurs contrôlés.
+    </p>
+
+    <h3>Étape 3 — Construire l'équation documentaire</h3>
+    <div class="code-example">("dietary diversity" OR "minimum dietary diversity"
+ OR "maternal dietary diversity" OR "child dietary diversity")
+AND
+(mother OR maternal OR women OR child OR children)
+AND
+(Africa OR Sahel OR Niger OR "Burkina Faso")</div>
+    <p class="muted small">
+      Exemple pédagogique à adapter à la syntaxe de chaque base. Les champs,
+      opérateurs, troncatures et descripteurs ne sont pas identiques d'une
+      plateforme à l'autre.
+    </p>
+
+    <h3>Étape 4 — Interroger plusieurs sources</h3>
+    <p>
+      Les bases doivent être sélectionnées selon la question. Pour une recherche
+      biomédicale, PubMed et Europe PMC peuvent être pertinents. Crossref et
+      OpenAlex apportent des métadonnées complémentaires. Les sources africaines
+      et institutionnelles peuvent être nécessaires pour réduire certains angles
+      morts documentaires.
+    </p>
+
+    <h3>Étape 5 — Dédupliquer les références</h3>
+    <p>
+      Le DOI constitue un identifiant utile lorsqu'il est présent et correctement
+      renseigné. En son absence, le rapprochement peut s'appuyer sur le titre
+      normalisé, les auteurs, l'année et la revue. Les rapprochements incertains
+      doivent être vérifiés manuellement.
+    </p>
+
+    <h3>Étape 6 — Sélectionner les publications</h3>
+    <div class="steps">
+      <div class="step"><div><h4>Identification</h4><p>Récupérer les références issues des sources documentaires retenues.</p></div></div>
+      <div class="step"><div><h4>Déduplication</h4><p>Repérer les références identiques ou très proches et documenter les décisions de fusion.</p></div></div>
+      <div class="step"><div><h4>Présélection</h4><p>Examiner les titres et résumés selon les critères d'inclusion et d'exclusion.</p></div></div>
+      <div class="step"><div><h4>Évaluation documentaire</h4><p>Consulter les textes intégraux disponibles et vérifier la pertinence des méthodes et résultats.</p></div></div>
+      <div class="step"><div><h4>Constitution du corpus</h4><p>Enregistrer les références retenues et les raisons d'exclusion des références non retenues.</p></div></div>
+      <div class="step"><div><h4>Synthèse</h4><p>Organiser les résultats en fonction de la question et présenter les limites des données.</p></div></div>
+    </div>
+
+    <h3 style="margin-top:32px">Étape 7 — Assurer la traçabilité</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Élément à documenter</th><th>Information attendue</th></tr></thead>
+        <tbody>
+          <tr><td>Question documentaire</td><td>Question précise et objectif de recherche</td></tr>
+          <tr><td>Sources</td><td>Nom exact des bases et plateformes interrogées</td></tr>
+          <tr><td>Date</td><td>Date de chaque interrogation</td></tr>
+          <tr><td>Équation</td><td>Chaîne complète utilisée dans chaque source</td></tr>
+          <tr><td>Filtres</td><td>Période, langue, type de document et autres limites</td></tr>
+          <tr><td>Résultats</td><td>Nombre de références récupérées par source</td></tr>
+          <tr><td>Déduplication</td><td>Nombre de doublons identifiés et méthode appliquée</td></tr>
+          <tr><td>Sélection</td><td>Critères d'inclusion, d'exclusion et motifs de rejet</td></tr>
+          <tr><td>Limites</td><td>Restrictions d'accès, défauts d'indexation et limites de couverture</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      Une recherche documentaire destinée à une revue systématique doit suivre
+      un protocole spécifique, avec une stratégie exhaustive, des critères
+      préétablis, une sélection rigoureuse et une documentation complète.
+      Le moteur du CVSB est un outil d'appui ; il ne remplace pas à lui seul
+      les exigences méthodologiques d'une revue systématique.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gouvernance">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">13 · Organisation institutionnelle</div>
+      <h2>Gouvernance scientifique, responsabilités et assurance qualité</h2>
+      <p>
+        La gouvernance du Centre doit garantir la cohérence des orientations,
+        la qualité des productions, la transparence des méthodes et la bonne
+        utilisation des ressources documentaires.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Direction du Centre</h3>
+        <p>
+          Définit les orientations générales, valide le programme de veille,
+          supervise les productions institutionnelles et veille à la cohérence
+          des activités avec les missions de l'ARSNH.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Responsabilité de veille</h3>
+        <p>
+          Organise les thèmes surveillés, planifie les interrogations, contrôle
+          les stratégies de recherche et coordonne l'identification des nouvelles
+          publications.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Responsabilité bibliographique</h3>
+        <p>
+          Contrôle les métadonnées, les DOI, les doublons, la normalisation des
+          références et la qualité des exports bibliographiques.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Référent méthodologique</h3>
+        <p>
+          Examine la cohérence des stratégies documentaires, les critères de
+          sélection, les grilles de lecture critique et les limites des synthèses.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Responsabilité technique</h3>
+        <p>
+          Assure la maintenance de l'interface, les connecteurs API, la sécurité
+          des services, la gestion des erreurs et l'évolution technique.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Comité scientifique</h3>
+        <p>
+          Contribue à l'examen des dossiers thématiques, à la relecture des
+          bulletins et à la validation des productions selon les procédures
+          institutionnelles.
+        </p>
+      </article>
+    </div>
+
+    <h3 style="margin-top:32px">Statuts de validation des informations</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Statut</th><th>Définition</th><th>Ce que le statut ne signifie pas</th></tr></thead>
+        <tbody>
+          <tr><td><span class="mini-label">Repérée</span></td><td>La référence a été identifiée dans une source.</td><td>Elle n'a pas encore été contrôlée.</td></tr>
+          <tr><td><span class="mini-label">Vérifiée</span></td><td>Les principales métadonnées ont été contrôlées.</td><td>Le contenu scientifique n'a pas nécessairement été évalué.</td></tr>
+          <tr><td><span class="mini-label">Texte consulté</span></td><td>Le texte intégral a été effectivement examiné.</td><td>Cela ne constitue pas une validation des conclusions.</td></tr>
+          <tr><td><span class="mini-label">Analysée</span></td><td>Une lecture critique méthodologique a été réalisée.</td><td>Il ne s'agit pas nécessairement d'une évaluation indépendante.</td></tr>
+          <tr><td><span class="mini-label">Validée</span></td><td>La synthèse a suivi la procédure de relecture définie.</td><td>Elle ne remplace pas la publication originale.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="notice" style="margin-top:18px">
+      Les fonctions présentées décrivent une organisation cible. Elles ne valent
+      ni nomination de responsables ni confirmation de l'existence d'un comité
+      constitué. Les responsabilités effectives devront être attribuées par
+      les instances compétentes de l'ARSNH.
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="ethique">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">14 · Éthique et responsabilité</div>
+      <h2>Intégrité scientifique, droits d'auteur et protection des données</h2>
+      <p>
+        L'accès à l'information scientifique doit être organisé dans le respect
+        des droits des auteurs, des conditions d'utilisation des plateformes et
+        des exigences d'intégrité de la recherche.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Droits d'auteur et accès aux textes</h3>
+        <ul>
+          <li>Respecter les licences et conditions des éditeurs.</li>
+          <li>Ne pas contourner les paywalls ou restrictions d'accès.</li>
+          <li>Ne pas redistribuer un texte protégé sans autorisation.</li>
+          <li>Privilégier les versions légalement accessibles.</li>
+          <li>Conserver les liens vers les sources originales.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Intégrité scientifique</h3>
+        <ul>
+          <li>Ne pas fabriquer de références ou de résultats.</li>
+          <li>Ne pas modifier le sens des conclusions des auteurs.</li>
+          <li>Signaler les incertitudes et les limites.</li>
+          <li>Identifier les corrections et rétractations connues.</li>
+          <li>Déclarer les conflits d'intérêts pertinents.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Protection des données</h3>
+        <ul>
+          <li>Ne pas collecter de données personnelles inutiles.</li>
+          <li>Protéger les comptes et informations des membres.</li>
+          <li>Limiter les accès selon les responsabilités.</li>
+          <li>Protéger les clés et secrets techniques.</li>
+          <li>Prévoir des procédures de sauvegarde et de restauration.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Transparence éditoriale</h3>
+        <ul>
+          <li>Identifier les auteurs des synthèses.</li>
+          <li>Indiquer les dates de recherche documentaire.</li>
+          <li>Présenter les sources et les critères de sélection.</li>
+          <li>Corriger les erreurs signalées et vérifiées.</li>
+          <li>Distinguer faits, interprétations et recommandations.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ressources">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">15 · Formation documentaire</div>
+      <h2>Renforcement des compétences en recherche scientifique</h2>
+      <p>
+        Le Centre a également une vocation pédagogique : accompagner les
+        utilisateurs dans l'acquisition de compétences documentaires et
+        méthodologiques nécessaires à une recherche de qualité.
+      </p>
+    </div>
+
+    <div class="module-grid">
+      <article class="module">
+        <div class="num">FORMATION 01</div>
+        <h3>Introduction à la recherche documentaire</h3>
+        <p>Typologie des sources, bases bibliographiques, moteurs de recherche et différence entre information scientifique et information générale.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 02</div>
+        <h3>Formulation d'une question scientifique</h3>
+        <p>Délimitation du sujet, concepts, population, phénomènes, résultats et cadres PICO, PECO ou SPIDER.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 03</div>
+        <h3>Stratégies de recherche avancée</h3>
+        <p>Opérateurs booléens, expressions exactes, troncatures, champs, descripteurs et adaptation des équations aux bases.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 04</div>
+        <h3>Utilisation des bases bibliographiques</h3>
+        <p>Interrogation de PubMed, Europe PMC, Crossref, OpenAlex et autres ressources documentaires.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 05</div>
+        <h3>Gestion des références</h3>
+        <p>Importation, déduplication, classement, citation et production de bibliographies avec un gestionnaire spécialisé.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 06</div>
+        <h3>Lecture critique</h3>
+        <p>Compréhension des plans d'étude, biais, validité interne, validité externe et interprétation des résultats.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 07</div>
+        <h3>Revue de littérature</h3>
+        <p>Organisation du corpus, synthèse narrative, identification des convergences, divergences et lacunes scientifiques.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 08</div>
+        <h3>Revue systématique</h3>
+        <p>Protocoles, critères d'éligibilité, recherche exhaustive, sélection, extraction, évaluation des biais et synthèse.</p>
+      </article>
+      <article class="module">
+        <div class="num">FORMATION 09</div>
+        <h3>Rédaction scientifique</h3>
+        <p>Structure IMRaD, citation, argumentation, présentation des résultats, discussion et gestion des références.</p>
+      </article>
+    </div>
+
+    <div class="callout">
+      Les contenus pédagogiques du CVSB complètent les formations de l'ARSNH.
+      Ils ne constituent pas, à eux seuls, des diplômes reconnus ou des équivalences
+      académiques. Les niveaux pédagogiques internes de l'ARSNH doivent être
+      présentés conformément à sa charte institutionnelle.
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="architecture">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">16 · Architecture et développement</div>
+      <h2>Infrastructure numérique et évolution technique</h2>
+      <p>
+        La plateforme doit évoluer progressivement d'une interface documentaire
+        vers un système de veille structuré, tout en conservant une séparation
+        claire entre interface publique, services de données et stockage.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Interface publique</h3>
+        <p>HTML, CSS et JavaScript pour l'affichage, la navigation, les recherches et les interactions locales.</p>
+      </article>
+      <article class="card">
+        <h3>Connecteurs bibliographiques</h3>
+        <p>Services API permettant d'interroger les sources, de normaliser les métadonnées et de traiter les erreurs.</p>
+      </article>
+      <article class="card">
+        <h3>Stockage structuré</h3>
+        <p>PostgreSQL ou une solution équivalente pour conserver les références, collections, utilisateurs et historiques.</p>
+      </article>
+      <article class="card">
+        <h3>Automatisation</h3>
+        <p>Services planifiés pour actualiser les requêtes, détecter les nouveautés et préparer les alertes.</p>
+      </article>
+    </div>
+
+    <h3 style="margin-top:30px">Modèle de données cible</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Entité</th><th>Informations principales</th><th>Utilité</th></tr></thead>
+        <tbody>
+          <tr><td>Publication</td><td>Identifiant, titre, auteurs, année, revue, DOI, résumé, URL</td><td>Référence scientifique centrale</td></tr>
+          <tr><td>Source</td><td>Nom, type, API, conditions, date d'interrogation</td><td>Traçabilité de la provenance</td></tr>
+          <tr><td>Thématique</td><td>Nom, définition, synonymes, mots-clés</td><td>Classification documentaire</td></tr>
+          <tr><td>Recherche</td><td>Question, équation, filtres, date, utilisateur</td><td>Reproductibilité</td></tr>
+          <tr><td>Collection</td><td>Nom, propriétaire, références associées</td><td>Organisation bibliographique</td></tr>
+          <tr><td>Évaluation</td><td>Critères, commentaires, évaluateur, statut</td><td>Lecture critique</td></tr>
+          <tr><td>Bulletin</td><td>Période, références, synthèse, validation</td><td>Production éditoriale</td></tr>
+          <tr><td>Utilisateur</td><td>Identifiant, rôle, paramètres d'accès</td><td>Gestion des services membres</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:30px">Arborescence cible du dossier</h3>
+    <div class="code-example">centre-veille-scientifique/
+│
+├── index.html
+├── README.md
+│
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── search.js
+│   │   ├── sources.js
+│   │   ├── filters.js
+│   │   ├── deduplication.js
+│   │   ├── bibliography.js
+│   │   ├── alerts.js
+│   │   └── dashboard.js
+│   ├── images/
+│   └── icons/
+│
+├── pages/
+│   ├── actualites.html
+│   ├── recherche.html
+│   ├── veille-thematique.html
+│   ├── bibliotheque.html
+│   ├── analyse-preuves.html
+│   ├── bulletins.html
+│   ├── tendances.html
+│   ├── sources-africaines.html
+│   ├── methodologie.html
+│   └── formation-documentaire.html
+│
+├── data/
+│   ├── thematiques.json
+│   ├── sources.json
+│   └── types-etudes.json
+│
+├── docs/
+│   ├── charte-scientifique.md
+│   ├── protocole-de-veille.md
+│   ├── politique-de-selection.md
+│   ├── politique-qualite.md
+│   ├── politique-donnees.md
+│   └── guide-utilisateur.md
+│
+└── backend/
+    ├── api/
+    ├── database/
+    ├── services/
+    └── scheduler/</div>
+
+    <div class="notice" style="margin-top:18px">
+      Dans la présente version monofichier, l'interface et les contenus sont
+      regroupés dans index.html. L'arborescence ci-dessus décrit une évolution
+      modulaire possible ; elle ne signifie pas que les fichiers séparés existent
+      déjà.
+    </div>
+  </div>
+</section>
+
+<section class="section" id="deploiement">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">17 · Feuille de route</div>
+      <h2>Plan de développement et critères de mise en service</h2>
+      <p>
+        La priorité est de livrer un socle stable, puis d'ajouter les services
+        qui nécessitent une infrastructure plus avancée.
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div><h4>Phase 1 — Socle institutionnel</h4><p>Finaliser l'identité, les contenus, la navigation, la présentation scientifique et les règles éditoriales.</p></div></div>
+      <div class="step"><div><h4>Phase 2 — Recherche bibliographique</h4><p>Tester les API, améliorer les filtres, vérifier les métadonnées, gérer les erreurs et renforcer la déduplication.</p></div></div>
+      <div class="step"><div><h4>Phase 3 — Gestion documentaire</h4><p>Développer les collections, les exports, les notes de lecture et la gestion bibliographique structurée.</p></div></div>
+      <div class="step"><div><h4>Phase 4 — Veille automatisée</h4><p>Déployer les tâches planifiées, l'historique des requêtes, les alertes et les notifications.</p></div></div>
+      <div class="step"><div><h4>Phase 5 — Production éditoriale</h4><p>Mettre en place le circuit de rédaction, de relecture, de validation et de publication des bulletins.</p></div></div>
+      <div class="step"><div><h4>Phase 6 — Services membres</h4><p>Créer une authentification sécurisée, des comptes, des espaces personnels et des fonctions collaboratives.</p></div></div>
+      <div class="step"><div><h4>Phase 7 — Audit et maintenance</h4><p>Tester l'accessibilité, la sécurité, les performances, la fiabilité documentaire et la compatibilité mobile.</p></div></div>
+    </div>
+
+    <h3 style="margin-top:35px">Critères d'acceptation avant déclaration opérationnelle</h3>
+    <div class="card">
+      <div id="auditList"></div>
+      <div class="progress" style="margin-top:15px"><span id="auditProgress"></span></div>
+      <p class="small muted" id="auditText" style="margin-top:8px">0 critère validé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="documents">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">18 · Référentiel documentaire interne</div>
+      <h2>Documents institutionnels à maintenir</h2>
+      <p>
+        Le fonctionnement du Centre doit être soutenu par des documents de
+        référence contrôlés, datés et révisés selon une procédure institutionnelle.
+      </p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Charte scientifique</h3>
+        <p>Définit l'identité, la mission, le périmètre, les principes, les responsabilités et les limites du Centre.</p>
+      </article>
+      <article class="card">
+        <h3>Protocole opérationnel de veille</h3>
+        <p>Décrit les thèmes, équations, bases, fréquences, critères de sélection et procédures de mise à jour.</p>
+      </article>
+      <article class="card">
+        <h3>Politique de qualité bibliographique</h3>
+        <p>Définit les contrôles des métadonnées, des DOI, des doublons, des liens et des statuts de validation.</p>
+      </article>
+      <article class="card">
+        <h3>Guide méthodologique documentaire</h3>
+        <p>Présente la formulation des questions, les opérateurs, les vocabulaires, les équations et la traçabilité.</p>
+      </article>
+      <article class="card">
+        <h3>Politique éditoriale</h3>
+        <p>Organise la rédaction, la relecture, la validation, la citation et la correction des bulletins.</p>
+      </article>
+      <article class="card">
+        <h3>Politique de protection des données</h3>
+        <p>Précise les informations collectées, leur finalité, les durées de conservation, les accès et les mesures de sécurité.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="limites">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">19 · Transparence et limites</div>
+      <h2>Ce que le Centre garantit et ce qu'il ne prétend pas garantir</h2>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <h3>Engagements du Centre</h3>
+        <ul>
+          <li>Présenter les sources de ses références.</li>
+          <li>Documenter les méthodes de recherche.</li>
+          <li>Signaler les limites de couverture.</li>
+          <li>Distinguer les références des synthèses.</li>
+          <li>Faciliter la vérification des publications.</li>
+          <li>Promouvoir une lecture critique et responsable.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Limites à reconnaître</h3>
+        <ul>
+          <li>Aucune base ne couvre toute la littérature scientifique.</li>
+          <li>Les métadonnées peuvent être incomplètes ou erronées.</li>
+          <li>Les API peuvent être indisponibles ou limitées.</li>
+          <li>Les textes intégraux ne sont pas toujours accessibles.</li>
+          <li>La recherche automatisée ne remplace pas le jugement scientifique.</li>
+          <li>Les indicateurs bibliométriques ne prouvent pas la qualité des études.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">20 · Identité et contact institutionnel</div>
+      <h2>Centre de veille scientifique et bibliographique — ARSNH</h2>
+      <p>
+        Un dispositif au service de la recherche, de la formation et de la
+        diffusion rigoureuse des connaissances en nutrition humaine.
+      </p>
+    </div>
+    <div class="card">
+      <h3>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</h3>
+      <p><strong>Devise institutionnelle :</strong> La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+      <p><strong>Mission du Centre :</strong> Surveiller les connaissances, analyser les preuves et faire progresser la science.</p>
+      <p class="muted small">
+        Les coordonnées, adresses électroniques et responsables du Centre devront
+        être renseignés uniquement après validation des canaux officiels de l'ARSNH.
+      </p>
+      <a class="btn btn-dark" href="https://moussboukarysabiou-max.github.io/arsnh/">Visiter le site institutionnel de l'ARSNH ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>CVSB-ARSNH</h3>
+        <p>
+          Centre de veille scientifique et bibliographique de l'Académie et
+          recherches scientifiques en Nutrition Humaine.
+        </p>
+        <p style="color:#e8c18c;font-family:Georgia,serif">
+          « Surveiller les connaissances, analyser les preuves, faire progresser la science. »
+        </p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <p><a href="#presentation">Présentation</a></p>
+        <p><a href="#recherche">Recherche documentaire</a></p>
+        <p><a href="#methodologie">Méthodologie</a></p>
+        <p><a href="#gouvernance">Gouvernance</a></p>
+      </div>
+      <div>
+        <h3>Sources utiles</h3>
+        <p><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a></p>
+        <p><a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a></p>
+        <p><a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a></p>
+        <p><a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> ARSNH — Centre de veille scientifique et bibliographique.
+      Les informations bibliographiques doivent être vérifiées auprès des sources originales.
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Retour en haut">↑</button>
+
+<script>
+"use strict";
+
+/* =========================================================
+   1. PARAMÈTRES GÉNÉRAUX
+   ========================================================= */
+
+const API = {
+  europe: "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+  crossref: "https://api.crossref.org/works",
+  openalex: "https://api.openalex.org/works"
+};
+
+const STORAGE_KEY = "arsnh_cvsb_saved_references_v1";
+let currentResults = [];
+let savedReferences = loadSaved();
+
+/* =========================================================
+   2. OUTILS DE NORMALISATION ET DE SÉCURITÉ
+   ========================================================= */
+
+function clean(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function normalizeTitle(value) {
+  return clean(value).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^\p{L}\p{N}]+/gu," ");
+}
+
+function validYear(value) {
+  const year = Number(value);
+  return Number.isInteger(year) && year >= 1800 && year <= 2100 ? year : null;
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["http:","https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function makeDOIURL(doi) {
+  const value = clean(doi).replace(/^https?:\/\/doi\.org\//i,"");
+  return value ? "https://doi.org/" + encodeURIComponent(value).replace(/%2F/gi,"/") : "";
+}
+
+function authorsToString(authors) {
+  if (!Array.isArray(authors)) return "";
+  return authors.map(a => {
+    if (typeof a === "string") return a;
+    return clean([a.given,a.family].filter(Boolean).join(" "));
+  }).filter(Boolean).join(", ");
+}
+
+/* =========================================================
+   3. NORMALISATION DES RÉFÉRENCES
+   ========================================================= */
+
+function normalizeEurope(item) {
+  const doi = clean(item.doi);
+  return {
+    id: doi ? "doi:" + doi.toLowerCase() :
+      "epmc:" + clean(item.id || item.pmid || item.pmcid || item.title),
+    title: clean(item.title),
+    authors: clean(item.authorString),
+    year: validYear(item.firstPublicationDate?.slice(0,4) || item.pubYear),
+    journal: clean(item.journalTitle),
+    doi,
+    abstract: clean(item.abstractText),
+    url: doi ? makeDOIURL(doi) :
+      item.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + encodeURIComponent(item.pmid) + "/" :
+      item.id ? "https://europepmc.org/article/MED/" + encodeURIComponent(item.id) : "",
+    source: "Europe PMC",
+    type: clean(item.pubTypeList?.pubType?.[0] || item.pubType),
+    openAccess: item.isOpenAccess === "Y"
+  };
+}
+
+function normalizeCrossref(item) {
+  const title = Array.isArray(item.title) ? item.title[0] : "";
+  const authors = Array.isArray(item.author)
+    ? item.author.map(a => clean([a.given,a.family].filter(Boolean).join(" "))).join(", ")
+    : "";
+  const dateParts = item.published?.["date-parts"]?.[0]
+    || item["published-print"]?.["date-parts"]?.[0]
+    || item.created?.["date-parts"]?.[0];
+  const year = validYear(dateParts?.[0]);
+  const doi = clean(item.DOI);
+  const abstract = clean(item.abstract).replace(/<[^>]*>/g," ");
+  return {
+    id: doi ? "doi:" + doi.toLowerCase() : "crossref:" + normalizeTitle(title),
+    title: clean(title),
+    authors,
+    year,
+    journal: clean(item["container-title"]?.[0]),
+    doi,
+    abstract,
+    url: makeDOIURL(doi) || safeURL(item.URL),
+    source: "Crossref",
+    type: clean(item.type),
+    openAccess: false
+  };
+}
+
+function normalizeOpenAlex(item) {
+  const doi = clean(item.doi).replace(/^https?:\/\/doi\.org\//i,"");
+  const authors = Array.isArray(item.authorships)
+    ? item.authorships.map(a => clean(a.author?.display_name)).filter(Boolean).join(", ")
+    : "";
+  return {
+    id: doi ? "doi:" + doi.toLowerCase() : "openalex:" + clean(item.id),
+    title: clean(item.title),
+    authors,
+    year: validYear(item.publication_year),
+    journal: clean(item.primary_location?.source?.display_name),
+    doi,
+    abstract: reconstructAbstract(item.abstract_inverted_index),
+    url: makeDOIURL(doi) || safeURL(item.primary_location?.landing_page_url) || safeURL(item.id),
+    source: "OpenAlex",
+    type: clean(item.type),
+    openAccess: Boolean(item.open_access?.is_oa)
+  };
+}
+
+function reconstructAbstract(index) {
+  if (!index || typeof index !== "object") return "";
+  const words = [];
+  for (const [word, positions] of Object.entries(index)) {
+    if (!Array.isArray(positions)) continue;
+    for (const position of positions) words[position] = word;
+  }
+  return clean(words.filter(Boolean).join(" "));
+}
+
+/* =========================================================
+   4. INTERROGATION DES API
+   ========================================================= */
+
+async function fetchJSON(url) {
+  const response = await fetch(url, {
+    method:"GET",
+    headers:{"Accept":"application/json"}
+  });
+  if (!response.ok) {
+    throw new Error("Réponse HTTP " + response.status);
+  }
+  return response.json();
+}
+
+async function searchEuropePMC(query, from, to) {
+  let expression = query;
+  if (from) expression += " AND FIRST_PDATE:[" + from + " TO 2100]";
+  if (to) expression += " AND FIRST_PDATE:[1800 TO " + to + "]";
+  const params = new URLSearchParams({
+    query:expression,
+    format:"json",
+    pageSize:"35",
+    resultType:"core"
+  });
+  const data = await fetchJSON(API.europe + "?" + params.toString());
+  return (data.resultList?.result || []).map(normalizeEurope);
+}
+
+async function searchCrossref(query, from, to) {
+  const params = new URLSearchParams({
+    query,
+    rows:"35",
+    select:"DOI,title,author,published,created,container-title,abstract,URL,type"
+  });
+  if (from || to) {
+    params.set("filter",
+      "from-pub-date:" + (from || "1800") + ",until-pub-date:" + (to || "2100")
+    );
+  }
+  const data = await fetchJSON(API.crossref + "?" + params.toString());
+  return (data.message?.items || []).map(normalizeCrossref);
+}
+
+async function searchOpenAlex(query, from, to) {
+  const params = new URLSearchParams({
+    search:query,
+    "per-page":"35",
+    "select":"id,doi,title,publication_year,authorships,primary_location,abstract_inverted_index,type,open_access"
+  });
+  const filters = [];
+  if (from) filters.push("from_publication_date:" + from + "-01-01");
+  if (to) filters.push("to_publication_date:" + to + "-12-31");
+  if (filters.length) params.set("filter",filters.join(","));
+  const data = await fetchJSON(API.openalex + "/?" + params.toString());
+  return (data.results || []).map(normalizeOpenAlex);
+}
+
+/* =========================================================
+   5. FILTRAGE, DÉDOUBLONNAGE ET TRI
+   ========================================================= */
+
+function deduplicate(items) {
+  const map = new Map();
+  for (const item of items) {
+    if (!item.title) continue;
+    const key = item.doi
+      ? "doi:" + item.doi.toLowerCase()
+      : "title:" + normalizeTitle(item.title) + "|" + (item.year || "");
+    if (!map.has(key)) {
+      map.set(key,item);
+    } else {
+      const old = map.get(key);
+      map.set(key,{
+        ...old,
+        authors:old.authors || item.authors,
+        journal:old.journal || item.journal,
+        abstract:old.abstract || item.abstract,
+        doi:old.doi || item.doi,
+        url:old.url || item.url,
+        year:old.year || item.year,
+        sources:[...new Set([...(old.sources || [old.source]),item.source])]
+      });
+    }
+  }
+  return [...map.values()];
+}
+
+function matchesStudyType(item, type) {
+  if (!type) return true;
+  const text = (item.type + " " + item.title + " " + item.abstract).toLowerCase();
+  if (type === "review") return /review|systematic|meta-analysis|meta analysis|revue|méta-analyse/.test(text);
+  if (type === "clinical") return /clinical trial|randomized|randomised|controlled trial|clinical study|essai clinique/.test(text);
+  if (type === "observational") return /cohort|cross-sectional|case-control|observational|transversal|cas-témoin/.test(text);
+  return true;
+}
+
+function relevanceScore(item, query) {
+  const q = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const title = (item.title || "").toLowerCase();
+  const abstract = (item.abstract || "").toLowerCase();
+  return q.reduce((score,term) =>
+    score + (title.includes(term) ? 4 : 0) + (abstract.includes(term) ? 1 : 0),0
+  );
+}
+
+/* =========================================================
+   6. AFFICHAGE DES RÉSULTATS
+   ========================================================= */
+
+function renderResults(items) {
+  const container = document.getElementById("results");
+  if (!items.length) {
+    container.innerHTML = '<div class="empty"><strong>Aucun résultat affichable.</strong><p>Essayez une expression plus large, retirez certains filtres ou consultez directement les bases.</p></div>';
+    return;
+  }
+
+  container.innerHTML = items.map((item,index) => {
+    const title = escapeHTML(item.title || "Titre non disponible");
+    const authors = escapeHTML(item.authors || "Auteurs non renseignés");
+    const journal = escapeHTML(item.journal || "Source éditoriale non renseignée");
+    const year = item.year || "Année non renseignée";
+    const abstract = escapeHTML((item.abstract || "Résumé non disponible dans les métadonnées récupérées.").slice(0,850));
+    const doi = escapeHTML(item.doi || "");
+    const url = safeURL(item.url);
+    const sources = (item.sources || [item.source]).map(escapeHTML).join(" · ");
+    const saved = savedReferences.some(r => r.id === item.id);
+    return `
+      <article class="result">
+        <span class="source-tag">${sources}</span>
+        <h3>${title}</h3>
+        <div class="result-meta">
+          <span>${authors}</span><span>•</span>
+          <span>${year}</span><span>•</span>
+          <span>${journal}</span>
+        </div>
+        <p class="result-abstract">${abstract}</p>
+        ${doi ? `<p class="small muted">DOI : ${doi}</p>` : ""}
+        <div class="result-actions">
+          ${url ? `<a class="btn btn-outline btn-small" href="${escapeHTML(url)}" target="_blank" rel="noopener">Consulter la source ↗</a>` : ""}
+          <button class="btn btn-dark btn-small" data-save="${index}">${saved ? "Déjà sauvegardée" : "Sauvegarder la référence"}</button>
+        </div>
+      </article>`;
+  }).join("");
+
+  container.querySelectorAll("[data-save]").forEach(button => {
+    button.addEventListener("click",() => {
+      const item = currentResults[Number(button.dataset.save)];
+      if (item) saveReference(item);
+    });
+  });
+}
+
+/* =========================================================
+   7. LANCEMENT DE LA RECHERCHE
+   ========================================================= */
+
+async function runSearch() {
+  const query = clean(document.getElementById("query").value);
+  const source = document.getElementById("source").value;
+  const from = validYear(document.getElementById("yearFrom").value);
+  const to = validYear(document.getElementById("yearTo").value);
+  const type = document.getElementById("studyType").value;
+  const sort = document.getElementById("sort").value;
+  const status = document.getElementById("searchStatus");
+  const button = document.getElementById("searchBtn");
+
+  if (query.length < 3) {
+    status.textContent = "Veuillez saisir au moins trois caractères pour lancer la recherche.";
+    return;
+  }
+  if (from && to && from > to) {
+    status.textContent = "La période est invalide : l'année de début doit précéder l'année de fin.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Recherche en cours…";
+  status.textContent = "Interrogation des sources bibliographiques. Veuillez patienter.";
+  document.getElementById("results").innerHTML =
+    '<div class="empty">Connexion aux sources bibliographiques en cours…</div>';
+
+  const jobs = [];
+  if (source === "all" || source === "europe") {
+    jobs.push({name:"Europe PMC",run:() => searchEuropePMC(query,from,to)});
+  }
+  if (source === "all" || source === "crossref") {
+    jobs.push({name:"Crossref",run:() => searchCrossref(query,from,to)});
+  }
+  if (source === "all" || source === "openalex") {
+    jobs.push({name:"OpenAlex",run:() => searchOpenAlex(query,from,to)});
+  }
+
+  const settled = await Promise.allSettled(jobs.map(job => job.run()));
+  let combined = [];
+  const errors = [];
+  let successfulSources = 0;
+
+  settled.forEach((result,index) => {
+    if (result.status === "fulfilled") {
+      successfulSources++;
+      combined.push(...result.value);
+    } else {
+      errors.push(jobs[index].name + " : " + result.reason.message);
+    }
+  });
+
+  combined = deduplicate(combined);
+
+  if (from) combined = combined.filter(x => !x.year || x.year >= from);
+  if (to) combined = combined.filter(x => !x.year || x.year <= to);
+  combined = combined.filter(x => matchesStudyType(x,type));
+
+  if (sort === "date") {
+    combined.sort((a,b) => (b.year || 0) - (a.year || 0));
+  } else if (sort === "title") {
+    combined.sort((a,b) => a.title.localeCompare(b.title));
+  } else {
+    combined.sort((a,b) => relevanceScore(b,query) - relevanceScore(a,query));
+  }
+
+  currentResults = combined;
+  renderResults(currentResults);
+
+  let message = successfulSources + "/" + jobs.length +
+    " source(s) interrogée(s) avec succès · " +
+    combined.length + " référence(s) affichée(s) après déduplication et filtres.";
+  if (errors.length) message += " Erreurs : " + errors.join(" | ");
+  status.textContent = message;
+  button.disabled = false;
+  button.textContent = "Rechercher les publications";
+}
+
+document.getElementById("searchBtn").addEventListener("click",runSearch);
+document.getElementById("query").addEventListener("keydown",event => {
+  if (event.key === "Enter") runSearch();
+});
+
+document.getElementById("clearBtn").addEventListener("click",() => {
+  ["query","yearFrom","yearTo"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("source").value = "all";
+  document.getElementById("studyType").value = "";
+  document.getElementById("sort").value = "date";
+  currentResults = [];
+  document.getElementById("searchStatus").textContent = "Filtres effacés.";
+  document.getElementById("results").innerHTML =
+    '<div class="empty">Saisissez une question documentaire puis lancez la recherche.</div>';
+});
+
+/* =========================================================
+   8. BIBLIOTHÈQUE LOCALE
+   ========================================================= */
+
+function loadSaved() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistSaved() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(savedReferences));
+  } catch {
+    alert("Le navigateur ne permet pas de sauvegarder les références localement.");
+  }
+}
+
+function saveReference(item) {
+  if (savedReferences.some(r => r.id === item.id)) {
+    alert("Cette référence est déjà présente dans votre bibliothèque locale.");
+    return;
+  }
+  savedReferences.unshift({
+    ...item,
+    savedAt:new Date().toISOString()
+  });
+  persistSaved();
+  renderSaved();
+  renderResults(currentResults);
+}
+
+function removeReference(id) {
+  savedReferences = savedReferences.filter(r => r.id !== id);
+  persistSaved();
+  renderSaved();
+  renderResults(currentResults);
+}
+
+function renderSaved() {
+  const container = document.getElementById("savedReferences");
+  document.getElementById("savedCount").textContent =
+    savedReferences.length + " référence(s) sauvegardée(s) sur cet appareil.";
+
+  if (!savedReferences.length) {
+    container.innerHTML = '<div class="empty">Aucune référence sauvegardée pour le moment.</div>';
+    return;
+  }
+
+  container.innerHTML = savedReferences.map(item => `
+    <div class="saved-item">
+      <div>
+        <strong>${escapeHTML(item.title)}</strong>
+        <small>${escapeHTML(item.authors)} · ${item.year || "Année non renseignée"} · ${escapeHTML(item.source)}</small>
+        ${item.doi ? `<small>DOI : ${escapeHTML(item.doi)}</small>` : ""}
+        ${safeURL(item.url) ? `<small><a href="${escapeHTML(safeURL(item.url))}" target="_blank" rel="noopener">Ouvrir la source ↗</a></small>` : ""}
+      </div>
+      <button class="btn btn-outline btn-small" data-remove="${escapeHTML(item.id)}">Retirer</button>
+    </div>
+  `).join("");
+
+  container.querySelectorAll("[data-remove]").forEach(button => {
+    button.addEventListener("click",() => removeReference(button.dataset.remove));
+  });
+}
+
+/* =========================================================
+   9. EXPORT RIS, BIBTEX ET CSV
+   ========================================================= */
+
+function downloadFile(filename,content,mime) {
+  const blob = new Blob([content],{type:mime});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function risEscape(value) {
+  return clean(value).replace(/\n/g," ");
+}
+
+function exportRIS() {
+  if (!savedReferences.length) return alert("Aucune référence à exporter.");
+  const content = savedReferences.map(item => {
+    const type = /review|journal|article/i.test(item.type) ? "JOUR" : "GEN";
+    const lines = [
+      "TY  - " + type,
+      "TI  - " + risEscape(item.title),
+      "AU  - " + risEscape(item.authors),
+      "PY  - " + (item.year || ""),
+      "JO  - " + risEscape(item.journal),
+      item.doi ? "DO  - " + item.doi : "",
+      item.url ? "UR  - " + item.url : "",
+      item.abstract ? "AB  - " + risEscape(item.abstract) : "",
+      "ER  - "
+    ].filter(Boolean);
+    return lines.join("\r\n");
+  }).join("\r\n\r\n");
+  downloadFile("bibliotheque-cvsb-arsnh.ris",content,"application/x-research-info-systems;charset=utf-8");
+}
+
+function bibEscape(value) {
+  return clean(value).replace(/[{}]/g,"");
+}
+
+function exportBibTeX() {
+  if (!savedReferences.length) return alert("Aucune référence à exporter.");
+  const content = savedReferences.map((item,index) => {
+    const key = (item.authors.split(",")[0] || "arsnh")
+      .replace(/[^a-z0-9]/gi,"") + (item.year || "nd") + index;
+    return `@article{${key},
+  title = {${bibEscape(item.title)}},
+  author = {${bibEscape(item.authors)}},
+  journal = {${bibEscape(item.journal)}},
+  year = {${item.year || ""}},
+  doi = {${bibEscape(item.doi)}},
+  url = {${bibEscape(item.url)}}
+}`;
+  }).join("\n\n");
+  downloadFile("bibliotheque-cvsb-arsnh.bib",content,"application/x-bibtex;charset=utf-8");
+}
+
+function exportCSV() {
+  if (!savedReferences.length) return alert("Aucune référence à exporter.");
+  const headers = ["Titre","Auteurs","Année","Revue","DOI","URL","Source","Type"];
+  const rows = savedReferences.map(item => [
+    item.title,item.authors,item.year,item.journal,item.doi,item.url,item.source,item.type
+  ]);
+  const quote = value => '"' + String(value ?? "").replace(/"/g,'""') + '"';
+  const content = [headers,...rows].map(row => row.map(quote).join(";")).join("\r\n");
+  downloadFile("bibliotheque-cvsb-arsnh.csv","\uFEFF" + content,"text/csv;charset=utf-8");
+}
+
+document.getElementById("exportRIS").addEventListener("click",exportRIS);
+document.getElementById("exportBib").addEventListener("click",exportBibTeX);
+document.getElementById("exportCSV").addEventListener("click",exportCSV);
+
+/* =========================================================
+   10. AUDIT DE MISE EN SERVICE
+   ========================================================= */
+
+const auditCriteria = [
+  "Le dossier du Centre est présent dans le dépôt institutionnel.",
+  "La page est accessible sur ordinateur, tablette et téléphone.",
+  "Les douze espaces fonctionnels sont correctement présentés.",
+  "Les sources bibliographiques sont réellement interrogées.",
+  "Les erreurs de connexion aux API sont clairement signalées.",
+  "Les résultats sont dédupliqués sans fusion abusive.",
+  "Les métadonnées bibliographiques sont contrôlées.",
+  "Les liens DOI et les liens sources sont vérifiables.",
+  "Les filtres produisent les effets attendus.",
+  "Les exports RIS, BibTeX et CSV sont testés.",
+  "Les références sauvegardées sont conservées localement.",
+  "Les limites de la recherche sont visibles.",
+  "Les alertes automatiques ne sont annoncées qu'après leur déploiement.",
+  "Les comptes et services membres sont sécurisés avant ouverture.",
+  "Les documents scientifiques internes sont validés.",
+  "Les mentions de droits d'auteur et de protection des données sont présentes."
+];
+
+function renderAudit() {
+  const container = document.getElementById("auditList");
+  container.innerHTML = auditCriteria.map((item,index) => `
+    <label style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.87rem">
+      <input type="checkbox" class="audit-check" data-index="${index}" style="margin-top:5px">
+      <span>${escapeHTML(item)}</span>
+    </label>
+  `).join("");
+
+  container.querySelectorAll(".audit-check").forEach(box => {
+    box.addEventListener("change",updateAudit);
+  });
+  updateAudit();
+}
+
+function updateAudit() {
+  const checks = [...document.querySelectorAll(".audit-check")];
+  const done = checks.filter(x => x.checked).length;
+  const percent = checks.length ? Math.round(done/checks.length*100) : 0;
+  document.getElementById("auditProgress").style.width = percent + "%";
+  document.getElementById("auditText").textContent =
+    done + " critère(s) validé(s) sur " + checks.length + " · " + percent + "%.";
+}
+
+/* =========================================================
+   11. INITIALISATION
+   ========================================================= */
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderSaved();
+renderAudit();
+</script>
+
+</body>
+</html>
