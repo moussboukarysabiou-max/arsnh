@@ -4,843 +4,2101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Outils de calcul scientifique ARSNH : taille d'échantillon, prévalence, intervalle de confiance et IMC adulte.">
 <meta name="theme-color" content="#173b32">
-<meta name="description" content="Enseignements scientifiques approfondis de l'Académie de Recherche en Nutrition Humaine.">
-<title>Enseignements | ARSNH</title>
+<title>Outils de calcul scientifique | ARSNH</title>
+
+<style>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Boîte à outils scientifique de l'ARSNH : calculs épidémiologiques, taille d'échantillon, prévalence, IMC, diversité alimentaire MDD et MDD-W, risque relatif et odds ratio.">
+<meta name="theme-color" content="#173b32">
+<title>Boîte à outils scientifique | ARSNH</title>
+
 <style>
 :root{
- --green:#173b32;--green2:#28634d;--gold:#d8a94e;
- --cream:#f6f7f3;--white:#fff;--ink:#23332d;
- --muted:#65746c;--line:#dce5dd;--soft:#eaf1eb;
+  --green:#173b32;
+  --green2:#28634d;
+  --green3:#eaf3ed;
+  --gold:#d8a94e;
+  --bg:#f4f7f5;
+  --white:#fff;
+  --text:#26352d;
+  --muted:#68766e;
+  --border:#dce6df;
+  --red:#a12a2a;
+  --redbg:#fff0f0;
+  --blue:#245b78;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);
- font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
 a{color:var(--green2)}
-button,input{font:inherit}
-.topbar{background:var(--green);color:white;padding:14px 5%;
- display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-size:19px;font-weight:800;letter-spacing:.4px}
-.brand small{display:block;font-size:11px;font-weight:400;color:#e5d5a9}
-.nav{display:flex;gap:16px;flex-wrap:wrap}
-.nav a{color:white;text-decoration:none;font-size:13px}
-.hero{background:linear-gradient(120deg,#173b32,#28634d);
- color:white;padding:55px 6% 48px}
-.hero-inner{max-width:1150px;margin:auto}
-.eyebrow{color:#f1d18a;font-size:12px;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.13;margin:12px 0}
-.hero p{max-width:800px;color:#e7eee8}
-.hero-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:25px}
-.hero-stats strong{display:block;font-size:25px;color:#f1d18a}
-.hero-stats span{font-size:12px;color:#e0e9e2}
-.container{max-width:1200px;margin:auto;padding:32px 5% 65px}
-.intro{background:white;border:1px solid var(--line);border-radius:14px;
- padding:22px;margin-bottom:25px}
-.intro h2{color:var(--green);margin-top:0}
-.notice{background:#fff8e8;border-left:4px solid var(--gold);
- padding:13px 16px;margin:18px 0;border-radius:5px;font-size:13px}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
-.toolbar input{flex:1;min-width:220px;padding:13px 15px;border:1px solid var(--line);
- border-radius:9px;background:white}
-.toolbar select{padding:13px;border:1px solid var(--line);
- border-radius:9px;background:white}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
-.course-card{background:white;border:1px solid var(--line);border-radius:14px;
- overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.course-card:hover{transform:translateY(-3px);box-shadow:0 9px 25px #173b3215}
-.illustration{height:145px;background:linear-gradient(135deg,#eaf1eb,#dce9df);
- display:flex;align-items:center;justify-content:center}
-.illustration svg{width:115px;height:105px}
-.card-content{padding:18px;display:flex;flex-direction:column;flex:1}
-.number{color:#a77b27;font-size:11px;font-weight:bold;letter-spacing:1px}
-.card-content h3{color:var(--green);font-size:18px;line-height:1.3;margin:8px 0}
-.card-content p{font-size:13px;color:var(--muted);flex:1}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 15px}
-.tag{background:var(--soft);color:var(--green2);padding:4px 8px;
- border-radius:20px;font-size:10px}
-.btn{border:0;border-radius:8px;background:var(--green);color:white;
- padding:11px 15px;cursor:pointer;font-weight:bold}
-.btn:hover{background:var(--green2)}
-.btn.gold{background:#a77b27}
-.btn.light{background:var(--soft);color:var(--green)}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.modal{display:none;position:fixed;inset:0;background:#071b15d9;
- z-index:20;overflow:auto;padding:20px}
-.modal.open{display:block}
-.modal-panel{max-width:1000px;margin:20px auto;background:white;
- border-radius:15px;overflow:hidden}
-.modal-head{background:var(--green);color:white;padding:25px 28px;
- position:relative}
-.modal-head h2{font-size:26px;line-height:1.25;margin:8px 45px 8px 0}
-.modal-head p{color:#e0e9e2;margin-bottom:0}
-.close{position:absolute;right:18px;top:16px;background:#ffffff20;
- color:white;border:1px solid #ffffff55;border-radius:50%;
- width:38px;height:38px;font-size:23px;cursor:pointer}
-.course-body{padding:25px 30px}
-.course-body h3{color:var(--green);border-bottom:2px solid var(--soft);
- padding-bottom:7px;margin-top:30px}
-.course-body h4{color:var(--green2);margin-bottom:5px}
-.course-body p{margin-top:5px}
-.chapter{border:1px solid var(--line);border-radius:10px;
- padding:16px;margin:13px 0;background:#fff}
-.chapter h4{margin-top:0}
-.learning-list li{margin:7px 0}
-.case{background:#f2f6f1;border-left:4px solid var(--green2);
- padding:15px;margin:15px 0;border-radius:5px}
-.exercise{background:#fff9eb;border:1px solid #f0dfb7;
- padding:16px;border-radius:10px;margin:13px 0}
-.answer{display:none;background:#edf5ee;padding:12px;
- border-radius:7px;margin-top:10px}
-.answer.show{display:block}
-.quiz-question{padding:12px 0;border-bottom:1px solid var(--line)}
-.quiz-question button{margin:5px 5px 0 0}
-.refs li{margin:8px 0;overflow-wrap:anywhere}
-.footer{background:var(--green);color:#e5eee7;text-align:center;
- padding:25px;font-size:12px}
-.empty{display:none;padding:30px;text-align:center;color:var(--muted)}
-@media(max-width:600px){
- .topbar{padding:13px 5%}.nav{gap:10px}.hero{padding:40px 6%}
- .course-body{padding:18px}.modal{padding:7px}
- .modal-panel{margin:5px auto}.modal-head{padding:22px 18px}
+header{
+  background:var(--green);
+  color:white;
+  padding:28px 5% 25px;
+}
+.header-inner,main,.footer-inner{
+  max-width:1180px;
+  margin:auto;
+}
+.brand{
+  color:#e5d29c;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+header h1{
+  font-size:clamp(25px,4vw,36px);
+  line-height:1.2;
+  margin:15px 0 8px;
+}
+header p{margin:0;color:#e1eee6;max-width:850px}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 19px;
+  margin-top:22px;
+  padding-top:15px;
+  border-top:1px solid #ffffff2c;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+nav a:hover{color:#e5d29c}
+main{padding:28px 16px 55px}
+section{scroll-margin-top:15px}
+.panel,.tool,.resource{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:24px;
+  margin-bottom:21px;
+  box-shadow:0 3px 12px #173b3208;
+}
+h2{
+  color:var(--green);
+  font-size:22px;
+  line-height:1.3;
+  margin:0 0 12px;
+}
+h3{
+  color:var(--green);
+  font-size:17px;
+  margin:19px 0 8px;
+}
+h4{color:var(--green);margin:14px 0 5px}
+p{margin:8px 0 13px}
+.tag{
+  display:inline-block;
+  background:var(--green3);
+  color:var(--green);
+  border-radius:20px;
+  padding:5px 11px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:.4px;
+  margin-bottom:12px;
+}
+.lead{font-size:16px;color:#42554a}
+.muted,.description{color:var(--muted)}
+.description{font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin-top:17px;
+}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+.field input,.field select{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd8cf;
+  border-radius:7px;
+  background:white;
+  font-size:15px;
+  color:var(--text);
+}
+.field input:focus,.field select:focus{
+  outline:2px solid #a5cbb2;
+  border-color:var(--green2);
+}
+.field .small{display:block;margin-top:4px}
+.formula{
+  background:#f8faf8;
+  border-left:4px solid var(--gold);
+  padding:13px 16px;
+  margin:15px 0;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.formula strong{color:var(--green)}
+button{
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:13px;
+  cursor:pointer;
+  margin:14px 8px 0 0;
+}
+button:hover{background:var(--green2)}
+button.secondary{
+  color:var(--green);
+  background:var(--green3);
+  border:1px solid #cbded0;
+}
+button.secondary:hover{background:#dcebe0}
+button:focus-visible,a:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.result{
+  background:#f1f7f2;
+  border:1px solid #cbded0;
+  border-radius:9px;
+  padding:18px;
+  margin-top:19px;
+}
+.result h3{margin-top:0}
+.result-main{
+  font-size:27px;
+  line-height:1.3;
+  font-weight:bold;
+  color:var(--green);
+  margin:7px 0;
+  overflow-wrap:anywhere;
+}
+.result p{font-size:14px}
+.error{
+  color:var(--red);
+  background:var(--redbg);
+  border:1px solid #edcaca;
+  border-radius:7px;
+  padding:12px;
+  margin-top:14px;
+  font-size:13px;
+}
+.warning{
+  background:#fff8e9;
+  border-left:4px solid var(--gold);
+  padding:13px 15px;
+  margin:15px 0;
+  border-radius:5px;
+  font-size:13px;
+}
+.info{
+  background:#eef5fa;
+  border-left:4px solid var(--blue);
+  padding:13px 15px;
+  margin:15px 0;
+  border-radius:5px;
+  font-size:13px;
+}
+.definition{
+  background:#f8faf8;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:13px 15px;
+  margin:12px 0;
+  font-size:14px;
+}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.tool-nav{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin-top:17px;
+}
+.tool-nav a{
+  display:block;
+  background:#f7faf7;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:11px;
+  text-decoration:none;
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+}
+.tool-nav a:hover{background:var(--green3)}
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+  margin-top:14px;
+}
+.check-item{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  font-size:13px;
+  background:#fbfcfb;
+}
+.check-item input{margin-top:4px;accent-color:var(--green2)}
+table{
+  border-collapse:collapse;
+  width:100%;
+  margin:13px 0;
+  font-size:13px;
+}
+th,td{
+  border:1px solid var(--border);
+  padding:10px;
+  text-align:left;
+}
+th{background:var(--green3);color:var(--green)}
+.table-wrap{overflow-x:auto}
+hr{border:0;border-top:1px solid var(--border);margin:23px 0}
+footer{
+  background:#102b24;
+  color:#dce9e0;
+  padding:25px 16px;
+  text-align:center;
+  font-size:13px;
+}
+footer a{color:#e5d29c}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  .grid,.check-grid{grid-template-columns:1fr}
+  .tool-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel,.tool,.resource{padding:17px}
+  header{padding:23px 17px}
+  nav{gap:12px}
+}
+@media(max-width:400px){
+  .tool-nav{grid-template-columns:1fr}
 }
 @media print{
- body{background:white}.topbar,.hero,.container,.footer,.modal-head .close,
- .btn-row,.toolbar{display:none!important}
- .modal{display:block!important;position:static;background:white;padding:0}
- .modal-panel{margin:0;box-shadow:none;max-width:none}
- .modal-head{background:white!important;color:black;padding:10px}
- .modal-head p{color:#333}
- .course-body{padding:10px 20px}
- .chapter,.case,.exercise{break-inside:avoid}
- a{color:black;text-decoration:none}
+  header nav,button,footer{display:none!important}
+  body{background:white}
+  .panel,.tool,.resource{box-shadow:none;break-inside:avoid}
 }
 </style>
 </head>
+
 <body>
 
-<header class="topbar">
- <div class="brand">ARSNH ◆<small>Académie de Recherche en Nutrition Humaine</small></div>
- <nav class="nav">
-  <a href="index.html">Accueil</a>
-  <a href="a-propos.html">À propos</a>
-  <a href="formations.html">Formations</a>
-  <a href="recherche-scientifique.html">Recherche</a>
-  <a href="ressources.html">Ressources</a>
- </nav>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">ARSNH · NUTRITION HUMAINE & RECHERCHE</a>
+    <h1>Boîte à outils de calcul scientifique</h1>
+    <p>
+      Un espace méthodologique consacré aux calculs, aux indicateurs
+      nutritionnels et aux mesures épidémiologiques. Des outils pratiques
+      accompagnés de leurs fondements, de leurs conditions d'utilisation
+      et de leurs limites d'interprétation.
+    </p>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="#outils">Calculs scientifiques</a>
+      <a href="#methodologie">Méthodologie</a>
+      <a href="#references">Références</a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
- <div class="hero-inner">
-  <div class="eyebrow">FORMATION • SCIENCE • PRATIQUE • RECHERCHE</div>
-  <h1>Enseignements scientifiques en nutrition humaine</h1>
-  <p>Un espace pédagogique consacré à l'acquisition approfondie des connaissances, des méthodes et des compétences pratiques en nutrition humaine, santé publique, diététique et recherche scientifique.</p>
-  <div class="hero-stats">
-   <div><strong>10</strong><span>Domaines d'enseignement</span></div>
-   <div><strong>50+</strong><span>Unités thématiques</span></div>
-   <div><strong>TD • TP</strong><span>Apprentissage appliqué</span></div>
-   <div><strong>ARSNH</strong><span>Rigueur scientifique</span></div>
+<main>
+
+<section class="panel">
+  <span class="tag">PLATEFORME MÉTHODOLOGIQUE</span>
+  <h2>Calculer avec rigueur, interpréter avec discernement</h2>
+  <p class="lead">
+    La qualité d'une recherche dépend non seulement de la collecte des
+    données, mais également de la pertinence des indicateurs, de la
+    justesse des calculs et de l'interprétation des résultats.
+  </p>
+  <p>
+    Cette boîte à outils est destinée aux étudiants, chercheurs,
+    enseignants, professionnels de la nutrition et acteurs de santé
+    publique. Elle accompagne différentes étapes d'un travail scientifique :
+    préparation d'une enquête, dimensionnement d'un échantillon,
+    description d'une situation nutritionnelle, calcul d'indicateurs
+    alimentaires et analyse de mesures d'association.
+  </p>
+  <div class="warning">
+    <strong>Principe d'utilisation :</strong> un calculateur fournit un
+    résultat mathématique à partir des données saisies. Il ne remplace
+    ni le protocole de recherche, ni le plan d'analyse statistique, ni
+    l'expertise méthodologique. Chaque résultat doit être interprété
+    en fonction de la population, du plan d'étude et de la qualité des données.
   </div>
- </div>
+
+  <h3>Accès direct aux calculateurs</h3>
+  <div class="tool-nav">
+    <a href="#echantillon">01 · Taille d'échantillon</a>
+    <a href="#prevalence">02 · Prévalence et IC</a>
+    <a href="#imc">03 · IMC adulte</a>
+    <a href="#diversite">04 · Diversité alimentaire</a>
+    <a href="#association">05 · RR et Odds ratio</a>
+    <a href="#proportion">06 · Comparaison de proportions</a>
+  </div>
 </section>
 
-<main class="container">
- <section class="intro">
-  <h2>Organisation pédagogique</h2>
-  <p>Les enseignements sont organisés en dix domaines complémentaires. Chaque domaine associe les connaissances fondamentales, les applications professionnelles, les situations cliniques ou communautaires, les méthodes d'analyse et les activités d'évaluation.</p>
-  <div class="notice"><strong>Cadre pédagogique :</strong> les contenus de l'ARSNH constituent des ressources de formation et de perfectionnement. Ils ne confèrent pas, à eux seuls, un diplôme d'État, un grade universitaire reconnu par l'État ou une équivalence académique. Les décisions cliniques doivent respecter les protocoles nationaux en vigueur et être prises sous la responsabilité de professionnels habilités.</div>
- </section>
+<section id="outils">
 
- <div class="toolbar">
-  <input id="searchCourse" type="search" placeholder="Rechercher un enseignement, une maladie, une méthode…">
-  <select id="levelFilter">
-   <option value="">Tous les domaines</option>
-   <option value="fondamental">Fondamentaux</option>
-   <option value="clinique">Nutrition clinique</option>
-   <option value="public">Santé publique</option>
-   <option value="recherche">Recherche et données</option>
-  </select>
- </div>
+<!-- OUTIL 1 -->
 
- <div class="grid" id="courseGrid"></div>
- <div class="empty" id="emptyState">Aucun enseignement ne correspond à votre recherche.</div>
+<section class="tool" id="echantillon">
+  <span class="tag">OUTIL 01 · ÉPIDÉMIOLOGIE</span>
+  <h2>Calcul de la taille d'échantillon — Formule de Cochran</h2>
+  <p class="description">
+    Dimensionnement d'une enquête transversale destinée à estimer une
+    proportion ou une prévalence dans une population.
+  </p>
+
+  <h3>Fondement méthodologique</h3>
+  <p>
+    La taille d'échantillon représente le nombre minimal de participants
+    nécessaires pour estimer un paramètre avec une précision définie,
+    sous certaines hypothèses statistiques. Une taille insuffisante
+    entraîne généralement une imprécision importante. Une taille
+    excessivement élevée peut augmenter les coûts et les contraintes
+    de terrain sans apporter un bénéfice proportionnel.
+  </p>
+
+  <div class="formula">
+    <strong>Formule initiale de Cochran :</strong><br>
+    n₀ = Z² × p × (1 − p) / d²<br><br>
+    <strong>Correction pour population finie :</strong><br>
+    n = n₀ / [1 + (n₀ − 1) / N]<br><br>
+    <strong>Ajustement pour non-réponse :</strong><br>
+    n final = n / (1 − r)
+  </div>
+
+  <div class="definition">
+    <strong>Signification des paramètres :</strong>
+    <ul>
+      <li><strong>Z :</strong> valeur correspondant au niveau de confiance choisi.</li>
+      <li><strong>p :</strong> proportion attendue, exprimée entre 0 et 1.</li>
+      <li><strong>d :</strong> marge d'erreur absolue souhaitée, exprimée entre 0 et 1.</li>
+      <li><strong>N :</strong> taille de la population source connue.</li>
+      <li><strong>r :</strong> proportion anticipée de non-réponse.</li>
+    </ul>
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="proportion">Proportion attendue p (%)</label>
+      <input id="proportion" type="number" min="0.01" max="99.99" step="0.1" value="50">
+      <span class="small">50 % est une hypothèse prudente en l'absence d'estimation préalable.</span>
+    </div>
+    <div class="field">
+      <label for="precision">Précision souhaitée d (%)</label>
+      <input id="precision" type="number" min="0.01" max="99.99" step="0.1" value="5">
+      <span class="small">Une précision de 5 % signifie une marge de ±5 points de pourcentage.</span>
+    </div>
+    <div class="field">
+      <label for="confidence">Niveau de confiance</label>
+      <select id="confidence">
+        <option value="1.645">90 %</option>
+        <option value="1.96" selected>95 %</option>
+        <option value="2.576">99 %</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="population">Population totale N (facultatif)</label>
+      <input id="population" type="number" min="1" step="1" placeholder="Ex. : 19624">
+      <span class="small">Indiquer la population réellement accessible et éligible.</span>
+    </div>
+    <div class="field">
+      <label for="nonresponse">Taux de non-réponse anticipé (%)</label>
+      <input id="nonresponse" type="number" min="0" max="99.99" step="0.1" value="10">
+    </div>
+  </div>
+
+  <button type="button" id="sampleButton">Calculer la taille d'échantillon</button>
+  <button type="button" class="secondary" id="sampleReset">Réinitialiser</button>
+  <div id="sampleError" class="error" hidden role="alert"></div>
+
+  <div id="sampleResult" class="result" hidden aria-live="polite">
+    <h3>Résultats du dimensionnement</h3>
+    <div id="sampleMain" class="result-main"></div>
+    <p id="sampleDetails"></p>
+    <div id="sampleWarning" class="warning" hidden></div>
+    <button type="button" class="secondary" data-copy="sampleResult">Copier le résultat</button>
+  </div>
+
+  <h3>Comment interpréter le résultat ?</h3>
+  <p>
+    La valeur finale correspond au nombre de personnes à solliciter
+    pour obtenir l'effectif théorique souhaité après prise en compte
+    des non-réponses. Elle doit être arrondie à l'entier supérieur.
+  </p>
+  <p>
+    La formule simple de Cochran concerne l'estimation d'une proportion
+    avec un échantillonnage aléatoire simple. Elle ne tient pas
+    automatiquement compte d'un sondage en grappes, d'une stratification,
+    d'un effet de plan, d'une allocation par strate ou d'une analyse
+    multivariée.
+  </p>
+  <div class="warning">
+    Si le recrutement est non probabiliste, la taille calculée peut
+    servir de repère de planification, mais elle ne garantit pas la
+    représentativité statistique de l'échantillon.
+  </div>
+</section>
+
+<!-- OUTIL 2 -->
+
+<section class="tool" id="prevalence">
+  <span class="tag">OUTIL 02 · INDICATEURS ÉPIDÉMIOLOGIQUES</span>
+  <h2>Prévalence et intervalle de confiance à 95 %</h2>
+  <p class="description">
+    Estimation de la proportion de personnes présentant une
+    caractéristique ou un événement dans une population étudiée.
+  </p>
+
+  <h3>Fondement méthodologique</h3>
+  <p>
+    La prévalence est une mesure de fréquence qui décrit la proportion
+    d'individus présentant une maladie, un état nutritionnel ou une
+    caractéristique à un moment donné ou pendant une période définie.
+    Elle est particulièrement utilisée dans les enquêtes transversales.
+  </p>
+  <div class="formula">
+    Prévalence (%) = (Nombre de cas / Effectif total) × 100
+  </div>
+  <p>
+    L'intervalle de confiance de Wilson est utilisé ici pour quantifier
+    l'incertitude autour de la proportion estimée. Il présente de
+    meilleures propriétés que l'approximation normale simple dans
+    plusieurs situations, notamment lorsque la proportion est proche
+    de 0 ou de 1.
+  </p>
+
+  <div class="grid">
+    <div class="field">
+      <label for="cases">Nombre de cas observés</label>
+      <input id="cases" type="number" min="0" step="1" placeholder="Ex. : 45">
+    </div>
+    <div class="field">
+      <label for="total">Effectif total étudié</label>
+      <input id="total" type="number" min="1" step="1" placeholder="Ex. : 300">
+    </div>
+  </div>
+
+  <button type="button" id="prevalenceButton">Calculer la prévalence</button>
+  <button type="button" class="secondary" id="prevalenceReset">Réinitialiser</button>
+  <div id="prevalenceError" class="error" hidden role="alert"></div>
+
+  <div id="prevalenceResult" class="result" hidden aria-live="polite">
+    <h3>Résultat</h3>
+    <div id="prevalenceMain" class="result-main"></div>
+    <p id="prevalenceDetails"></p>
+    <p id="prevalenceInterpretation"></p>
+    <button type="button" class="secondary" data-copy="prevalenceResult">Copier le résultat</button>
+  </div>
+
+  <h3>Précautions d'interprétation</h3>
+  <ul>
+    <li>Le numérateur et le dénominateur doivent concerner la même population de référence.</li>
+    <li>Les cas doivent être définis selon des critères diagnostiques ou opérationnels explicites.</li>
+    <li>Les données manquantes ne doivent pas être intégrées artificiellement au dénominateur.</li>
+    <li>Une prévalence élevée ne signifie pas nécessairement une incidence élevée.</li>
+    <li>L'intervalle de Wilson suppose notamment des observations indépendantes dans le cadre du modèle binomial simple.</li>
+  </ul>
+</section>
+
+<!-- OUTIL 3 -->
+
+<section class="tool" id="imc">
+  <span class="tag">OUTIL 03 · ANTHROPOMÉTRIE</span>
+  <h2>Indice de masse corporelle — Adulte</h2>
+  <p class="description">
+    Calcul de l'IMC à partir du poids et de la taille chez l'adulte.
+  </p>
+
+  <h3>Définition et principe</h3>
+  <p>
+    L'indice de masse corporelle est un indicateur anthropométrique
+    calculé à partir du poids et de la taille. Il est utilisé pour
+    catégoriser la corpulence des adultes et réaliser des analyses
+    descriptives en santé publique.
+  </p>
+  <div class="formula">
+    <strong>IMC = Poids (kg) / Taille² (m²)</strong>
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="weight">Poids (kg)</label>
+      <input id="weight" type="number" min="1" max="500" step="0.1" placeholder="Ex. : 65">
+    </div>
+    <div class="field">
+      <label for="height">Taille (cm)</label>
+      <input id="height" type="number" min="50" max="250" step="0.1" placeholder="Ex. : 170">
+    </div>
+  </div>
+
+  <button type="button" id="bmiButton">Calculer l'IMC</button>
+  <button type="button" class="secondary" id="bmiReset">Réinitialiser</button>
+  <div id="bmiError" class="error" hidden role="alert"></div>
+
+  <div id="bmiResult" class="result" hidden aria-live="polite">
+    <h3>Résultat anthropométrique</h3>
+    <div id="bmiMain" class="result-main"></div>
+    <p id="bmiClassification"></p>
+    <p id="bmiDetails"></p>
+    <button type="button" class="secondary" data-copy="bmiResult">Copier le résultat</button>
+  </div>
+
+  <h3>Classification de l'IMC chez l'adulte</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>IMC (kg/m²)</th><th>Classification</th></tr></thead>
+      <tbody>
+        <tr><td>Inférieur à 16</td><td>Maigreur sévère</td></tr>
+        <tr><td>16 à moins de 17</td><td>Maigreur modérée</td></tr>
+        <tr><td>17 à moins de 18,5</td><td>Maigreur légère</td></tr>
+        <tr><td>18,5 à moins de 25</td><td>Corpulence normale</td></tr>
+        <tr><td>25 à moins de 30</td><td>Surpoids</td></tr>
+        <tr><td>30 à moins de 35</td><td>Obésité de classe I</td></tr>
+        <tr><td>35 à moins de 40</td><td>Obésité de classe II</td></tr>
+        <tr><td>40 et plus</td><td>Obésité de classe III</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warning">
+    Cette classification standard est destinée aux adultes. Elle ne
+    doit pas être utilisée pour interpréter l'état nutritionnel des
+    enfants et adolescents, qui nécessite des indicateurs rapportés
+    à l'âge et au sexe. Chez la femme enceinte, l'interprétation de
+    l'IMC nécessite également un cadre spécifique. L'IMC ne mesure pas
+    directement la composition corporelle ni la répartition de la masse grasse.
+  </div>
+</section>
+
+<!-- OUTIL 4 -->
+
+<section class="tool" id="diversite">
+  <span class="tag">OUTIL 04 · NUTRITION ET DIVERSITÉ ALIMENTAIRE</span>
+  <h2>Scores de diversité alimentaire : MDD et MDD-W</h2>
+  <p class="description">
+    Calcul des indicateurs de diversité alimentaire minimale chez
+    l'enfant de 6 à 23 mois et chez la femme en âge de procréer.
+  </p>
+
+  <h3>Pourquoi mesurer la diversité alimentaire ?</h3>
+  <p>
+    La diversité alimentaire est un indicateur de la variété des groupes
+    alimentaires consommés. Elle est utilisée pour caractériser la
+    qualité alimentaire à partir d'un rappel de consommation, généralement
+    sur les dernières 24 heures.
+  </p>
+  <p>
+    Les indicateurs MDD et MDD-W sont des indicateurs de diversité
+    alimentaire minimale. Ils ne mesurent pas directement l'adéquation
+    nutritionnelle individuelle, les quantités consommées, les apports
+    énergétiques ou la couverture de tous les besoins en micronutriments.
+  </p>
+
+  <div class="formula">
+    <strong>MDD enfant :</strong> au moins 5 groupes alimentaires sur 8.<br>
+    <strong>MDD-W femme :</strong> au moins 5 groupes alimentaires sur 10.
+  </div>
+
+  <div class="field">
+    <label for="diversityType">Choisir l'indicateur</label>
+    <select id="diversityType">
+      <option value="child">MDD — Enfant de 6 à 23 mois (5/8)</option>
+      <option value="woman">MDD-W — Femme de 15 à 49 ans (5/10)</option>
+    </select>
+  </div>
+
+  <div id="childAgeField" class="field" style="margin-top:14px">
+    <label for="childAge">Âge de l'enfant en mois révolus</label>
+    <input id="childAge" type="number" min="6" max="23" step="1" value="12">
+    <span class="small">L'indicateur MDD enfant présenté ici concerne les enfants de 6 à 23 mois.</span>
+  </div>
+
+  <h3 id="diversityInstruction">Groupes alimentaires consommés au cours des dernières 24 heures</h3>
+  <p class="description" id="diversityDescription">
+    Cochez chaque groupe consommé par l'enfant. Un groupe est compté
+    une seule fois, quelle que soit la quantité consommée.
+  </p>
+
+  <div id="childGroups" class="check-grid">
+    <label class="check-item"><input type="checkbox" value="Lait maternel"> Lait maternel</label>
+    <label class="check-item"><input type="checkbox" value="Céréales, racines, tubercules et plantains"> Céréales, racines, tubercules et plantains</label>
+    <label class="check-item"><input type="checkbox" value="Légumineuses, noix et graines"> Légumineuses, noix et graines</label>
+    <label class="check-item"><input type="checkbox" value="Produits laitiers"> Produits laitiers</label>
+    <label class="check-item"><input type="checkbox" value="Viande, poisson et abats"> Viande, poisson et abats</label>
+    <label class="check-item"><input type="checkbox" value="Œufs"> Œufs</label>
+    <label class="check-item"><input type="checkbox" value="Fruits et légumes riches en vitamine A"> Fruits et légumes riches en vitamine A</label>
+    <label class="check-item"><input type="checkbox" value="Autres fruits et légumes"> Autres fruits et légumes</label>
+  </div>
+
+  <div id="womanGroups" class="check-grid" hidden>
+    <label class="check-item"><input type="checkbox" value="Céréales, racines blanches, tubercules et plantains"> Céréales, racines blanches, tubercules et plantains</label>
+    <label class="check-item"><input type="checkbox" value="Légumineuses"> Légumineuses</label>
+    <label class="check-item"><input type="checkbox" value="Noix et graines"> Noix et graines</label>
+    <label class="check-item"><input type="checkbox" value="Produits laitiers"> Produits laitiers</label>
+    <label class="check-item"><input type="checkbox" value="Viande, volaille et poisson"> Viande, volaille et poisson</label>
+    <label class="check-item"><input type="checkbox" value="Œufs"> Œufs</label>
+    <label class="check-item"><input type="checkbox" value="Légumes à feuilles vert foncé"> Légumes à feuilles vert foncé</label>
+    <label class="check-item"><input type="checkbox" value="Autres fruits et légumes riches en vitamine A"> Autres fruits et légumes riches en vitamine A</label>
+    <label class="check-item"><input type="checkbox" value="Autres légumes"> Autres légumes</label>
+    <label class="check-item"><input type="checkbox" value="Autres fruits"> Autres fruits</label>
+  </div>
+
+  <button type="button" id="diversityButton">Calculer le score de diversité</button>
+  <button type="button" class="secondary" id="diversityReset">Réinitialiser les groupes</button>
+  <div id="diversityError" class="error" hidden role="alert"></div>
+
+  <div id="diversityResult" class="result" hidden aria-live="polite">
+    <h3>Résultat de l'évaluation alimentaire</h3>
+    <div id="diversityMain" class="result-main"></div>
+    <p id="diversityClassification"></p>
+    <p id="diversityDetails"></p>
+    <h4>Groupes alimentaires comptabilisés</h4>
+    <ul id="diversityList"></ul>
+    <button type="button" class="secondary" data-copy="diversityResult">Copier le résultat</button>
+  </div>
+
+  <h3>Conditions d'utilisation</h3>
+  <ul>
+    <li>Utiliser un rappel alimentaire de 24 heures conduit selon une procédure standardisée.</li>
+    <li>Pour chaque groupe, vérifier la consommation effective d'au moins un aliment appartenant à ce groupe.</li>
+    <li>Éviter de compter plusieurs fois un même groupe alimentaire.</li>
+    <li>Utiliser les classifications et règles de codification officielles pour les aliments composites et les recettes locales.</li>
+    <li>Documenter la personne interrogée, la période de rappel et les éventuelles difficultés de mémoire.</li>
+  </ul>
+
+  <div class="warning">
+    Cet outil est un calculateur pédagogique de score à partir de groupes
+    déjà identifiés. Il ne remplace pas le codage alimentaire détaillé,
+    le protocole de rappel multiple-pass ni les règles officielles de
+    classification des aliments. Le résultat individuel ne doit pas
+    être extrapolé à une population sans plan d'échantillonnage adapté.
+  </div>
+</section>
+
+<!-- OUTIL 5 -->
+
+<section class="tool" id="association">
+  <span class="tag">OUTIL 05 · ANALYSE ÉPIDÉMIOLOGIQUE</span>
+  <h2>Risque relatif et Odds ratio — Tableau 2 × 2</h2>
+  <p class="description">
+    Calcul de deux mesures classiques d'association entre une exposition
+    et un événement de santé.
+  </p>
+
+  <h3>Organisation des données</h3>
+  <p>
+    Le tableau de contingence croise le statut d'exposition avec la
+    présence ou l'absence d'un événement. Il peut être utilisé pour
+    décrire une association dans différents plans d'étude, mais le
+    choix de la mesure dépend du dessin de l'étude.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Événement présent</th><th>Événement absent</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Exposés</th><td>a</td><td>b</td></tr>
+        <tr><th>Non exposés</th><td>c</td><td>d</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula">
+    <strong>Risque chez les exposés :</strong> a / (a + b)<br>
+    <strong>Risque chez les non-exposés :</strong> c / (c + d)<br>
+    <strong>Risque relatif (RR) :</strong> [a / (a + b)] / [c / (c + d)]<br>
+    <strong>Odds ratio (OR) :</strong> (a × d) / (b × c)
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="cellA">a — Exposés avec événement</label>
+      <input id="cellA" type="number" min="0" step="1" placeholder="Ex. : 40">
+    </div>
+    <div class="field">
+      <label for="cellB">b — Exposés sans événement</label>
+      <input id="cellB" type="number" min="0" step="1" placeholder="Ex. : 60">
+    </div>
+    <div class="field">
+      <label for="cellC">c — Non-exposés avec événement</label>
+      <input id="cellC" type="number" min="0" step="1" placeholder="Ex. : 20">
+    </div>
+    <div class="field">
+      <label for="cellD">d — Non-exposés sans événement</label>
+      <input id="cellD" type="number" min="0" step="1" placeholder="Ex. : 80">
+    </div>
+  </div>
+
+  <button type="button" id="associationButton">Calculer RR et OR</button>
+  <button type="button" class="secondary" id="associationReset">Réinitialiser</button>
+  <div id="associationError" class="error" hidden role="alert"></div>
+
+  <div id="associationResult" class="result" hidden aria-live="polite">
+    <h3>Résultats de l'analyse</h3>
+    <div id="rrMain" class="result-main"></div>
+    <p id="rrDetails"></p>
+    <div id="orMain" class="result-main"></div>
+    <p id="orDetails"></p>
+    <p id="associationInterpretation"></p>
+    <div id="associationWarning" class="warning" hidden></div>
+    <button type="button" class="secondary" data-copy="associationResult">Copier le résultat</button>
+  </div>
+
+  <h3>Interprétation scientifique</h3>
+  <ul>
+    <li><strong>RR = 1 :</strong> absence d'association mesurée entre exposition et événement selon cette mesure.</li>
+    <li><strong>RR supérieur à 1 :</strong> risque observé plus élevé chez les exposés.</li>
+    <li><strong>RR inférieur à 1 :</strong> risque observé plus faible chez les exposés.</li>
+    <li><strong>OR = 1 :</strong> absence d'association mesurée selon l'odds ratio.</li>
+  </ul>
+  <div class="warning">
+    Le risque relatif est généralement adapté aux études de cohorte et
+    aux essais lorsque les risques peuvent être estimés. L'odds ratio
+    est notamment utilisé dans les études cas-témoins et les modèles
+    logistiques. Dans une étude transversale, il ne doit pas être
+    automatiquement interprété comme un risque relatif. Lorsque
+    l'événement est fréquent, l'OR peut s'éloigner sensiblement du RR.
+  </div>
+  <p class="small">
+    Les intervalles de confiance calculés ici utilisent une approximation
+    logarithmique. Si une cellule est nulle, une correction de 0,5 est
+    appliquée aux quatre cellules pour les estimations et intervalles
+    concernés. Cette correction doit être signalée dans le rapport.
+    Le calcul ne remplace pas une analyse ajustée sur les facteurs de confusion.
+  </p>
+</section>
+
+<!-- OUTIL 6 -->
+
+<section class="tool" id="proportion">
+  <span class="tag">OUTIL 06 · COMPARAISON DE PROPORTIONS</span>
+  <h2>Différence entre deux proportions</h2>
+  <p class="description">
+    Calcul descriptif de la différence absolue entre deux proportions
+    indépendantes et de son intervalle de confiance approximatif à 95 %.
+  </p>
+
+  <h3>Principe statistique</h3>
+  <p>
+    La comparaison de deux proportions peut être utilisée pour examiner
+    des différences entre deux groupes, par exemple selon le sexe,
+    une catégorie d'âge, une zone géographique ou une exposition.
+    L'interprétation dépend de la méthode d'échantillonnage et de
+    l'indépendance des observations.
+  </p>
+
+  <div class="formula">
+    Différence = p₁ − p₂<br>
+    Erreur standard = √[p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂]<br>
+    IC 95 % approximatif = Différence ± 1,96 × erreur standard
+  </div>
+
+  <div class="grid">
+    <div class="field">
+      <label for="group1Cases">Groupe 1 — Nombre de cas</label>
+      <input id="group1Cases" type="number" min="0" step="1" placeholder="Ex. : 45">
+    </div>
+    <div class="field">
+      <label for="group1Total">Groupe 1 — Effectif total</label>
+      <input id="group1Total" type="number" min="1" step="1" placeholder="Ex. : 100">
+    </div>
+    <div class="field">
+      <label for="group2Cases">Groupe 2 — Nombre de cas</label>
+      <input id="group2Cases" type="number" min="0" step="1" placeholder="Ex. : 30">
+    </div>
+    <div class="field">
+      <label for="group2Total">Groupe 2 — Effectif total</label>
+      <input id="group2Total" type="number" min="1" step="1" placeholder="Ex. : 100">
+    </div>
+  </div>
+
+  <button type="button" id="differenceButton">Calculer la différence</button>
+  <button type="button" class="secondary" id="differenceReset">Réinitialiser</button>
+  <div id="differenceError" class="error" hidden role="alert"></div>
+
+  <div id="differenceResult" class="result" hidden aria-live="polite">
+    <h3>Résultat de la comparaison</h3>
+    <div id="differenceMain" class="result-main"></div>
+    <p id="differenceDetails"></p>
+    <p id="differenceInterpretation"></p>
+    <button type="button" class="secondary" data-copy="differenceResult">Copier le résultat</button>
+  </div>
+
+  <div class="warning">
+    L'intervalle proposé repose sur une approximation normale. Il peut
+    être inadapté lorsque les effectifs ou les nombres d'événements
+    sont faibles, ou lorsque les proportions sont proches de 0 ou 1.
+    Pour une analyse inférentielle, envisager des méthodes adaptées
+    telles que les intervalles de score ou des tests exacts, selon le
+    contexte et le plan d'étude. Cette différence descriptive n'est
+    pas, à elle seule, une preuve de causalité.
+  </div>
+</section>
+
+</section>
+
+<!-- METHODOLOGIE -->
+
+<section class="panel" id="methodologie">
+  <span class="tag">APPUI MÉTHODOLOGIQUE</span>
+  <h2>Bien choisir et utiliser un indicateur scientifique</h2>
+  <p>
+    Un indicateur n'a de sens que s'il correspond à une question de
+    recherche clairement formulée. Avant d'utiliser un calculateur,
+    le chercheur doit préciser le phénomène étudié, la population
+    concernée, la période d'observation et les règles de mesure.
+  </p>
+
+  <h3>1. Définir la question de recherche</h3>
+  <p>
+    La question doit préciser la population, l'exposition ou le
+    phénomène étudié, l'événement ou le résultat attendu et,
+    lorsque cela est pertinent, le contexte temporel et géographique.
+    Une définition imprécise entraîne des erreurs de sélection
+    des variables et d'interprétation.
+  </p>
+
+  <h3>2. Définir les variables et leurs modalités</h3>
+  <p>
+    Chaque variable doit être documentée dans un dictionnaire de données :
+    nom, définition opérationnelle, type, unité, modalités, méthode de
+    collecte, règles de codification et traitement des valeurs manquantes.
+    Les variables anthropométriques nécessitent une attention particulière
+    aux unités, à l'étalonnage des instruments et à la qualité des mesures.
+  </p>
+
+  <h3>3. Choisir une méthode adaptée au plan d'étude</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Plan d'étude</th><th>Mesures courantes</th><th>Points de vigilance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Étude transversale</td>
+          <td>Prévalence, proportions, associations</td>
+          <td>Temporalité, biais de sélection, confusion</td>
+        </tr>
+        <tr>
+          <td>Étude de cohorte</td>
+          <td>Incidence, risque relatif, taux d'incidence</td>
+          <td>Perdus de vue, durée de suivi, temporalité</td>
+        </tr>
+        <tr>
+          <td>Étude cas-témoins</td>
+          <td>Odds ratio</td>
+          <td>Sélection des témoins, biais de mémorisation</td>
+        </tr>
+        <tr>
+          <td>Essai contrôlé</td>
+          <td>Différence de risques, RR, différences de moyennes</td>
+          <td>Randomisation, adhésion, analyse selon le protocole</td>
+        </tr>
+        <tr>
+          <td>Étude qualitative</td>
+          <td>Thèmes, catégories, analyse de contenu</td>
+          <td>Traçabilité, réflexivité, saturation et crédibilité</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>4. Vérifier la qualité des données</h3>
+  <ul>
+    <li>Contrôler les valeurs impossibles et les incohérences.</li>
+    <li>Identifier les doublons et les enregistrements incomplets.</li>
+    <li>Vérifier les unités de mesure et les conversions.</li>
+    <li>Documenter les exclusions et les corrections effectuées.</li>
+    <li>Conserver les données originales et tracer les transformations.</li>
+  </ul>
+
+  <h3>5. Présenter les résultats de manière transparente</h3>
+  <p>
+    Un résultat scientifique doit être accompagné de son dénominateur,
+    de son unité, de sa période de référence, de sa méthode de calcul
+    et, lorsqu'il s'agit d'une estimation, d'une mesure d'incertitude.
+    La seule présentation d'une valeur numérique ne suffit pas.
+  </p>
+  <div class="info">
+    <strong>Exemple de rédaction :</strong> « La prévalence observée
+    était de X %, sur N participants évalués (IC à 95 % : X–X %).
+    L'estimation a été obtenue à partir de la définition opérationnelle
+    retenue dans le protocole. »
+    Les valeurs X doivent être remplacées par les résultats réellement obtenus.
+  </div>
+</section>
+
+<!-- LIMITES ET REFERENCES -->
+
+<section class="panel" id="references">
+  <span class="tag">RÉFÉRENCES ET DOCUMENTATION</span>
+  <h2>Sources scientifiques et guides de référence</h2>
+  <p>
+    Les méthodes et indicateurs doivent être utilisés conformément aux
+    documents techniques de référence. Les ressources ci-dessous
+    permettent d'approfondir les fondements méthodologiques et les
+    définitions des indicateurs.
+  </p>
+
+  <h3>Nutrition, anthropométrie et diversité alimentaire</h3>
+  <ul>
+    <li><a href="https://www.who.int/" target="_blank" rel="noopener noreferrer">Organisation mondiale de la Santé (OMS)</a> — recommandations, indicateurs de santé et normes anthropométriques.</li>
+    <li><a href="https://www.who.int/tools/child-growth-standards" target="_blank" rel="noopener noreferrer">OMS — Child Growth Standards</a> — normes de croissance de l'enfant.</li>
+    <li><a href="https://www.fao.org/" target="_blank" rel="noopener noreferrer">Organisation des Nations Unies pour l'alimentation et l'agriculture (FAO)</a> — méthodes et indicateurs alimentaires.</li>
+    <li><a href="https://www.fao.org/nutrition/assessment/en/" target="_blank" rel="noopener noreferrer">FAO — évaluation nutritionnelle</a> — ressources sur les méthodes d'évaluation.</li>
+    <li><a href="https://www.unicef.org/" target="_blank" rel="noopener noreferrer">UNICEF</a> — nutrition maternelle et infantile, alimentation du nourrisson et du jeune enfant.</li>
+  </ul>
+
+  <h3>Méthodes épidémiologiques et recherche documentaire</h3>
+  <ul>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed</a> — littérature biomédicale et sanitaire.</li>
+    <li><a href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC</a> — littérature scientifique en sciences de la vie et santé.</li>
+    <li><a href="https://www.cochrane.org/" target="_blank" rel="noopener noreferrer">Cochrane</a> — synthèses de preuves et méthodes d'évaluation.</li>
+    <li><a href="https://www.equator-network.org/" target="_blank" rel="noopener noreferrer">EQUATOR Network</a> — recommandations de rédaction et de transparence des études.</li>
+  </ul>
+
+  <h3>Recommandations de rédaction scientifique</h3>
+  <ul>
+    <li><a href="https://www.strobe-statement.org/" target="_blank" rel="noopener noreferrer">STROBE</a> — études observationnelles.</li>
+    <li><a href="https://www.prisma-statement.org/" target="_blank" rel="noopener noreferrer">PRISMA</a> — revues systématiques et méta-analyses.</li>
+    <li><a href="https://www.consort-spirit.org/" target="_blank" rel="noopener noreferrer">CONSORT</a> — essais randomisés.</li>
+  </ul>
+
+  <div class="warning">
+    Les calculateurs de cette page constituent des outils pédagogiques
+    et méthodologiques. Les références institutionnelles doivent être
+    consultées pour vérifier les versions en vigueur, les définitions
+    opérationnelles et les recommandations spécifiques à chaque étude.
+  </div>
+</section>
+
+<section class="panel">
+  <span class="tag">ENGAGEMENT SCIENTIFIQUE</span>
+  <h2>Rigueur, transparence et reproductibilité</h2>
+  <p>
+    L'ARSNH promeut une utilisation responsable des méthodes quantitatives
+    et des indicateurs nutritionnels. Les résultats doivent être
+    reproductibles, les hypothèses explicites et les limites clairement
+    présentées. Les outils numériques ne remplacent jamais le jugement
+    scientifique : ils contribuent à structurer et sécuriser les calculs.
+  </p>
+  <p class="small">
+    Cette page fonctionne localement dans le navigateur. Les données
+    saisies dans les calculateurs ne sont pas transmises à un serveur
+    par les fonctionnalités de cette page.
+  </p>
+</section>
+
 </main>
 
-<div class="modal" id="courseModal" aria-hidden="true">
- <div class="modal-panel">
-  <div class="modal-head">
-   <button class="close" onclick="closeCourse()" aria-label="Fermer">×</button>
-   <div class="eyebrow">ENSEIGNEMENT ARSNH</div>
-   <h2 id="modalTitle"></h2>
-   <p id="modalSubtitle"></p>
+<footer>
+  <div class="footer-inner">
+    <strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong><br>
+    La rigueur scientifique au service de la nutrition et de la santé des populations.<br>
+    <span class="small" style="color:#cbded0">Boîte à outils de calcul scientifique · Ressources pédagogiques</span>
   </div>
-  <div class="course-body" id="courseContent"></div>
- </div>
-</div>
-
-<footer class="footer">
- <strong>ARSNH — Académie de Recherche en Nutrition Humaine</strong>
- <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
- <p>Comprendre la nutrition. Faire avancer la science.</p>
 </footer>
 
 <script>
-(function(){
 "use strict";
 
-const courses = [
+const $ = id => document.getElementById(id);
 
-{
-id:1,category:"clinique",title:"Prévention et prise en charge de la malnutrition",
-short:"Comprendre les formes de malnutrition, les mécanismes, le dépistage, l'orientation, le traitement et le suivi nutritionnel.",
-level:"Fondamental à avancé",
-keywords:"malnutrition aiguë chronique retard croissance émaciation oedèmes PB MUAC PCIMA",
-objectives:[
-"Définir et distinguer les différentes formes de malnutrition.",
-"Expliquer les causes immédiates, sous-jacentes et structurelles de la malnutrition.",
-"Maîtriser les principes du dépistage anthropométrique et clinique.",
-"Interpréter les indicateurs nutritionnels selon l'âge et le sexe.",
-"Comprendre les principes de prise en charge communautaire et hospitalière.",
-"Organiser le suivi, la référence et l'évaluation des programmes."
-],
-chapters:[
-["Fondements et classifications de la malnutrition",
-"La malnutrition désigne un état résultant d'une inadéquation entre les besoins nutritionnels et les apports, l'utilisation biologique ou les pertes de nutriments. Elle comprend la dénutrition, les carences en micronutriments, le surpoids et l'obésité. Ces formes peuvent coexister au sein d'une même population, d'un même ménage ou parfois d'un même individu.",
-"Il faut distinguer l'émaciation, qui traduit une maigreur par rapport à la taille, le retard de croissance staturale, qui traduit une taille insuffisante pour l'âge, et l'insuffisance pondérale, qui traduit un poids insuffisant pour l'âge. Ces indicateurs ne sont pas interchangeables."],
-["Causes et cadre conceptuel",
-"Les causes immédiates sont principalement l'insuffisance des apports alimentaires et la maladie. Elles interagissent : une infection peut diminuer l'appétit, augmenter les besoins et réduire l'absorption intestinale ; la dénutrition peut ensuite affaiblir les défenses immunitaires.",
-"Les causes sous-jacentes comprennent l'insécurité alimentaire, les pratiques de soins, l'accès à l'eau potable, l'assainissement, les services de santé et les ressources du ménage. Les causes structurelles relèvent notamment de la pauvreté, des inégalités, des politiques et des déterminants sociaux."],
-["Anthropométrie et dépistage",
-"Chez les enfants, le poids, la longueur ou taille, le périmètre brachial et la recherche d'œdèmes bilatéraux sont des mesures complémentaires. Le poids-pour-taille ou poids-pour-longueur apprécie l'émaciation ; la taille-pour-âge apprécie le retard de croissance ; le poids-pour-âge apprécie l'insuffisance pondérale.",
-"Chez les enfants de 6 à 59 mois, une émaciation sévère peut être identifiée par un poids-pour-taille inférieur à -3 écarts-types, un périmètre brachial inférieur à 115 mm, ou la présence d'œdèmes bilatéraux d'origine nutritionnelle. Les œdèmes bilatéraux constituent à eux seuls un critère de malnutrition aiguë sévère. Les critères doivent être appliqués selon les protocoles en vigueur.",
-"Une valeur anthropométrique isolée doit être contrôlée. Il faut vérifier l'âge, la qualité de la mesure, la position de l'enfant, l'étalonnage de la balance et la cohérence des données. Les nourrissons de moins de six mois relèvent d'une évaluation et d'un parcours spécifiques."],
-["Prise en charge de la malnutrition aiguë",
-"La prise en charge commence par une évaluation clinique et nutritionnelle complète : état général, appétit selon le protocole, complications médicales, hydratation, alimentation, antécédents et contexte familial.",
-"Les enfants présentant des complications médicales, des signes de gravité ou nécessitant des soins hospitaliers doivent être référés vers une structure appropriée. Les enfants éligibles à une prise en charge ambulatoire sont suivis selon les critères nationaux. Les aliments thérapeutiques, les traitements associés et les modalités de suivi sont utilisés exclusivement selon les protocoles officiels et la prescription des professionnels habilités.",
-"La prise en charge ne se limite pas à la distribution d'un produit nutritionnel. Elle comprend l'identification des causes, le traitement des maladies associées, l'accompagnement des aidants, la continuité des soins et la prévention des rechutes."],
-["Prévention, suivi et programmes",
-"La prévention repose sur la nutrition maternelle, l'allaitement, l'alimentation complémentaire adéquate, la vaccination, la prévention des infections, l'eau, l'hygiène, l'assainissement, la sécurité alimentaire et l'accès aux soins.",
-"Le suivi d'un programme peut inclure la couverture du dépistage, le nombre d'enfants référés, l'admission, les abandons, les transferts, les guérisons selon les définitions nationales, les décès, les rechutes et la qualité des données. Les indicateurs doivent toujours être accompagnés de leur définition, période et dénominateur."]
-],
-case:"Un centre de santé constate une augmentation des enfants présentant une maigreur importante pendant la période de soudure. L'équipe doit organiser le dépistage communautaire, vérifier les mesures anthropométriques, rechercher les œdèmes bilatéraux, identifier les complications et appliquer les critères nationaux d'orientation. L'analyse doit aussi examiner l'accès alimentaire, les maladies saisonnières, l'eau et les pratiques de soins.",
-td:"1. Distinguer émaciation, retard de croissance et insuffisance pondérale. 2. Expliquer pourquoi un enfant peut présenter simultanément plusieurs formes de malnutrition. 3. Construire un arbre de décision de dépistage et d'orientation pour les enfants de 6 à 59 mois, en se référant aux directives nationales. 4. Proposer trois actions préventives au niveau communautaire.",
-tp:"Réaliser une simulation de mesure du poids, de la taille et du périmètre brachial sur matériel pédagogique. Vérifier la précision des instruments, répéter les mesures, consigner les résultats, calculer les indicateurs avec un logiciel adapté et discuter les erreurs possibles. Ne pas utiliser de données réelles identifiantes.",
-quiz:[
-["Quel indicateur apprécie principalement l'émaciation ?",["Taille-pour-âge","Poids-pour-taille","Périmètre crânien"],1,"Le poids-pour-taille ou poids-pour-longueur apprécie l'émaciation."],
-["Chez les enfants de 6 à 59 mois, un PB inférieur à 115 mm correspond à quel critère ?",["Critère de malnutrition aiguë sévère","Critère de retard statural","Critère de surpoids"],0,"Il s'agit d'un critère de malnutrition aiguë sévère dans cette tranche d'âge."],
-["Les œdèmes bilatéraux d'origine nutritionnelle doivent-ils être évalués ?",["Non, si le poids est normal","Oui, ils constituent un signe de gravité","Uniquement après deux mois"],1,"Les œdèmes bilatéraux constituent un critère de malnutrition aiguë sévère et nécessitent une évaluation urgente."]
-],
-refs:[
-["OMS — Guideline on the prevention and management of wasting and nutritional oedema in infants and children under 5 years (2023)","https://www.who.int/publications/i/item/9789240082830"],
-["OMS — Child Growth Standards","https://www.who.int/tools/child-growth-standards"],
-["UNICEF — Conceptual Framework on Maternal and Child Nutrition (2020)","https://www.unicef.org/documents/conceptual-framework-nutrition"]
-]
-},
-
-{
-id:2,category:"fondamental",title:"Physiologie et physiopathologie nutritionnelles",
-short:"Étudier la digestion, l'absorption, le métabolisme énergétique, les nutriments, les organes et les dérèglements métaboliques.",
-level:"Fondamental à avancé",
-keywords:"physiologie digestion absorption métabolisme protéines lipides glucides hormones",
-objectives:[
-"Décrire l'organisation et les fonctions du système digestif.",
-"Expliquer la digestion et l'absorption des macronutriments et micronutriments.",
-"Comprendre le métabolisme énergétique et la régulation hormonale.",
-"Analyser les mécanismes physiopathologiques liés aux déséquilibres nutritionnels.",
-"Relier les mécanismes biologiques aux manifestations cliniques."
-],
-chapters:[
-["Organisation du système digestif",
-"Le système digestif comprend le tube digestif et les organes annexes. La bouche assure la mastication et le mélange des aliments avec la salive. L'estomac participe au stockage, au brassage et à la digestion initiale des protéines. L'intestin grêle constitue le principal site de digestion terminale et d'absorption. Le côlon récupère notamment l'eau et les électrolytes et héberge un microbiote important.",
-"Le foie transforme, stocke et redistribue de nombreux nutriments. Le pancréas exocrine sécrète des enzymes digestives et des bicarbonates ; sa fonction endocrine participe à la régulation de la glycémie."],
-["Digestion et absorption des glucides",
-"Les glucides alimentaires comprennent notamment l'amidon, les sucres et les fibres. Les enzymes salivaires et pancréatiques contribuent à l'hydrolyse de l'amidon. Les enzymes de la bordure en brosse achèvent la digestion des disaccharides. Le glucose et le galactose sont absorbés notamment par un transporteur dépendant du sodium, tandis que le fructose utilise un mécanisme de transport facilité.",
-"Après absorption, les glucides circulent principalement sous forme de glucose. Celui-ci peut être utilisé immédiatement, stocké sous forme de glycogène ou orienté vers d'autres voies métaboliques."],
-["Protéines et métabolisme azoté",
-"Les protéines sont dénaturées dans l'estomac et hydrolysées par des protéases gastriques, pancréatiques et intestinales. Les acides aminés et petits peptides sont absorbés puis utilisés pour la synthèse des protéines corporelles, des enzymes, des hormones et d'autres molécules.",
-"Contrairement aux glucides et aux lipides, les acides aminés ne disposent pas d'un stockage spécialisé. Leur excès peut être désaminé ; l'azote est principalement éliminé sous forme d'urée. Les besoins dépendent de l'âge, de l'état physiologique, de la croissance, de l'activité et de l'état pathologique."],
-["Lipides, vitamines et minéraux",
-"Les lipides sont émulsionnés par les sels biliaires puis hydrolysés par les lipases. Les produits de digestion sont absorbés par les entérocytes et transportés sous différentes formes, notamment dans les chylomicrons. Les acides gras fournissent de l'énergie, participent aux membranes et interviennent dans la signalisation cellulaire.",
-"Les vitamines liposolubles A, D, E et K suivent des mécanismes d'absorption associés aux lipides. Les vitamines hydrosolubles possèdent des mécanismes spécifiques. Les minéraux tels que le fer, le calcium, le zinc et l'iode ont des fonctions structurales, enzymatiques ou hormonales."],
-["Homéostasie énergétique et physiopathologie",
-"L'équilibre énergétique résulte de l'interaction entre les apports et les dépenses. Les dépenses comprennent le métabolisme de repos, l'effet thermique des aliments et l'activité physique. Les hormones et signaux nerveux participent à la régulation de la faim, de la satiété et du métabolisme.",
-"La résistance à l'insuline, les anomalies du métabolisme lipidique, l'inflammation chronique de bas grade et les perturbations endocriniennes interviennent dans plusieurs maladies métaboliques. La physiopathologie doit être comprise comme une interaction de mécanismes et non comme une relation simpliste entre un aliment et une maladie."]
-],
-case:"Un adulte présente une glycémie élevée, une adiposité abdominale et une fatigue persistante. L'étudiant doit expliquer le rôle de l'insuline, du foie, du muscle et du tissu adipeux dans la régulation du glucose, puis distinguer mécanisme physiologique, anomalie biologique et diagnostic médical.",
-td:"1. Comparer digestion et absorption. 2. Décrire le devenir métabolique du glucose après un repas. 3. Expliquer le rôle de l'insuline et du glucagon. 4. Décrire le transport des lipides alimentaires. 5. Expliquer pourquoi les protéines ne constituent pas une réserve énergétique spécialisée.",
-tp:"Construire une carte conceptuelle du devenir des glucides, lipides et protéines. Analyser un schéma de villosité intestinale et identifier les principales structures d'absorption. Interpréter un jeu de données biologiques fictives sans poser de diagnostic individuel.",
-quiz:[
-["Quel organe produit la bile ?",["Le foie","Le rein","La rate"],0,"Le foie produit la bile ; la vésicule biliaire la stocke et la concentre."],
-["Quelle hormone favorise la diminution de la glycémie ?",["Glucagon","Insuline","Adrénaline"],1,"L'insuline favorise l'utilisation et le stockage du glucose."],
-["Quel est le principal site d'absorption des nutriments ?",["Estomac","Intestin grêle","Œsophage"],1,"La majorité des nutriments sont absorbés dans l'intestin grêle."]
-],
-refs:[
-["OpenStax — Anatomy and Physiology","https://openstax.org/details/books/anatomy-and-physiology-2e"],
-["NCBI Bookshelf — Physiology","https://www.ncbi.nlm.nih.gov/books/"],
-["FAO — Human energy requirements","https://www.fao.org/"]
-]
-},
-
-{
-id:3,category:"clinique",title:"Maladies non transmissibles et nutrition",
-short:"Approche nutritionnelle du diabète, de l'hypertension, des maladies cardiovasculaires, de l'obésité et des cancers.",
-level:"Intermédiaire à avancé",
-keywords:"diabète hypertension cardiovasculaire cancer obésité dyslipidémie sel sucre",
-objectives:[
-"Identifier les principaux facteurs nutritionnels associés aux maladies non transmissibles.",
-"Comprendre les mécanismes métaboliques et cardiovasculaires essentiels.",
-"Évaluer les habitudes alimentaires et les facteurs de risque.",
-"Construire des conseils nutritionnels individualisés et réalistes.",
-"Participer à la prévention et à l'éducation thérapeutique en équipe."
-],
-chapters:[
-["Épidémiologie et déterminants",
-"Les maladies non transmissibles comprennent notamment les maladies cardiovasculaires, les cancers, le diabète et les maladies respiratoires chroniques. Leur apparition dépend d'interactions entre facteurs génétiques, environnementaux, comportementaux, sociaux et métaboliques.",
-"Les habitudes alimentaires, l'inactivité physique, le tabagisme et l'usage nocif de l'alcool sont des facteurs modifiables importants. Les politiques alimentaires, l'urbanisation, la publicité, le prix des aliments et l'accès aux soins influencent également les risques."],
-["Diabète et nutrition",
-"Le diabète est caractérisé par une hyperglycémie chronique liée à une insuffisance de sécrétion d'insuline, à une résistance à son action ou à une combinaison de mécanismes. La prise en charge nutritionnelle tient compte du type de diabète, du traitement, des horaires, de l'activité physique, des préférences et des ressources.",
-"L'éducation porte notamment sur la qualité des glucides, les portions, les fibres, la régularité des repas selon le traitement, la prévention de l'hypoglycémie et la compréhension des étiquettes. Il faut éviter les interdictions alimentaires générales et les régimes extrêmes."],
-["Hypertension et santé cardiovasculaire",
-"La pression artérielle dépend notamment du débit cardiaque, des résistances vasculaires, du volume circulant, de la fonction rénale et de mécanismes hormonaux. Une consommation excessive de sodium peut contribuer à l'élévation de la pression artérielle chez les personnes sensibles.",
-"Une alimentation diversifiée, riche en fruits, légumes, légumineuses et aliments peu transformés, associée à une réduction adaptée du sodium et à une activité physique régulière, peut contribuer à la prévention cardiovasculaire. Les conseils doivent tenir compte des comorbidités et des traitements."],
-["Obésité et santé métabolique",
-"L'obésité est une maladie chronique complexe caractérisée par une accumulation excessive de tissu adipeux pouvant nuire à la santé. L'indice de masse corporelle est un outil de dépistage chez l'adulte, mais ne décrit pas à lui seul la composition corporelle ni la distribution de la graisse.",
-"L'approche doit éviter la stigmatisation. Elle prend en compte les déterminants sociaux, le sommeil, l'activité physique, les médicaments, les facteurs psychologiques, les habitudes alimentaires et les complications associées."],
-["Nutrition et cancer",
-"Les relations entre alimentation et cancer varient selon les localisations, les expositions et les niveaux de preuve. La prévention repose sur un ensemble de comportements favorables : alimentation diversifiée, limitation des viandes transformées, maintien d'un poids favorable, activité physique et réduction de l'alcool.",
-"Chez une personne atteinte de cancer, la priorité peut être le maintien des apports, la prévention de la dénutrition et la gestion des symptômes. Les conseils doivent être individualisés avec l'équipe d'oncologie ; les régimes restrictifs non validés peuvent être dangereux."]
-],
-case:"Une personne vivant avec un diabète de type 2 et une hypertension consomme fréquemment des boissons sucrées, des aliments très salés et peu de légumes. L'analyse doit identifier les habitudes modifiables, les contraintes financières, les traitements et les objectifs définis avec l'équipe soignante.",
-td:"1. Expliquer la différence entre facteur de risque et cause unique. 2. Décrire les effets possibles d'un excès de sodium. 3. Proposer une stratégie d'éducation nutritionnelle accessible. 4. Expliquer les limites de l'IMC. 5. Identifier les risques des régimes amaigrissants extrêmes.",
-tp:"Analyser des étiquettes alimentaires fictives : portion, sucres, sodium, matières grasses et liste d'ingrédients. Construire une journée alimentaire indicative avec des aliments locaux, en justifiant les choix et en tenant compte du budget.",
-quiz:[
-["L'IMC permet-il à lui seul de diagnostiquer toutes les complications de l'obésité ?",["Oui","Non"],1,"L'IMC est un outil de dépistage, à compléter par une évaluation clinique."],
-["Quel comportement contribue à réduire le risque cardiovasculaire ?",["Augmenter les aliments très salés","Privilégier une alimentation diversifiée et peu transformée","Supprimer tous les glucides"],1,"La qualité globale du régime alimentaire compte davantage qu'une interdiction simpliste."],
-["La prise en charge nutritionnelle du diabète doit-elle être individualisée ?",["Oui","Non"],0,"Elle tient compte du traitement, du mode de vie, des préférences et de l'état clinique."]
-],
-refs:[
-["OMS — Noncommunicable diseases","https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases"],
-["OMS — Healthy diet","https://www.who.int/news-room/fact-sheets/detail/healthy-diet"],
-["OMS — STEPwise approach to NCD risk factor surveillance","https://www.who.int/teams/noncommunicable-diseases/surveillance/systems-tools/steps"]
-]
-},
-
-{
-id:4,category:"clinique",title:"VIH et nutrition",
-short:"Évaluer l'état nutritionnel des personnes vivant avec le VIH, prévenir la dénutrition et intégrer le soutien nutritionnel aux soins.",
-level:"Intermédiaire à avancé",
-keywords:"VIH sida nutrition immunité antirétroviral infection sécurité alimentaire",
-objectives:[
-"Comprendre les interactions entre infection par le VIH et état nutritionnel.",
-"Identifier les facteurs de dénutrition et de vulnérabilité alimentaire.",
-"Réaliser une évaluation nutritionnelle adaptée.",
-"Comprendre les principes d'accompagnement alimentaire pendant le traitement.",
-"Intégrer la confidentialité, la dignité et la lutte contre la stigmatisation."
-],
-chapters:[
-["VIH : bases biologiques et nutritionnelles",
-"Le VIH infecte des cellules du système immunitaire, notamment les lymphocytes T CD4. Sans traitement, l'infection peut entraîner une immunodépression progressive et favoriser les infections opportunistes. Le traitement antirétroviral permet de contrôler la réplication virale et d'améliorer le pronostic.",
-"Le lien entre VIH et nutrition est bidirectionnel. La maladie peut réduire les apports par anorexie, douleurs buccales, nausées ou diarrhée. L'inflammation et les infections peuvent augmenter les besoins ou perturber l'utilisation des nutriments. La dénutrition peut à son tour aggraver la vulnérabilité."],
-["Évaluation nutritionnelle",
-"L'évaluation comprend l'histoire pondérale, l'évolution du poids, l'appétit, les symptômes digestifs, les habitudes alimentaires, les ressources du ménage et l'examen clinique. Les mesures anthropométriques doivent être interprétées selon l'âge, le sexe, la grossesse éventuelle et le contexte clinique.",
-"Chez l'enfant, la croissance doit être suivie avec les références appropriées. Chez l'adulte, la perte de poids involontaire, la fonte musculaire et les difficultés alimentaires sont des signaux nécessitant une évaluation."],
-["Alimentation, symptômes et traitement",
-"Le soutien nutritionnel vise à maintenir ou restaurer un état nutritionnel satisfaisant, assurer une alimentation diversifiée et gérer les symptômes qui limitent les apports. Les conseils doivent être adaptés aux ressources locales, aux préférences, aux comorbidités et au traitement.",
-"Certains médicaments peuvent avoir des effets indésirables digestifs ou des interactions avec certains aliments ou compléments. Les professionnels doivent vérifier les recommandations spécifiques du traitement prescrit et ne jamais modifier un traitement antirétroviral sur la seule base d'un conseil alimentaire."],
-["Sécurité alimentaire et prévention des infections",
-"Les personnes immunodéprimées peuvent nécessiter une attention particulière à l'hygiène des mains, à l'eau potable, au lavage des aliments, à la cuisson et à la conservation. Les recommandations doivent être adaptées au contexte local et aux consignes de l'équipe médicale.",
-"La sécurité alimentaire concerne également la disponibilité, l'accès économique et la stabilité des aliments. Une personne peut connaître une insécurité alimentaire même si elle comprend parfaitement les conseils nutritionnels."],
-["Accompagnement psychosocial et approche intégrée",
-"La confidentialité du statut sérologique est fondamentale. L'accompagnement doit éviter toute stigmatisation, respecter le consentement et tenir compte des contraintes familiales, économiques et psychologiques.",
-"Le soutien nutritionnel complète les soins médicaux et le traitement antirétroviral. Il ne remplace jamais les antirétroviraux, le suivi médical ou la prise en charge des infections opportunistes."]
-],
-case:"Une personne sous traitement antirétroviral signale une perte d'appétit, des diarrhées répétées et une diminution de poids. L'intervenant doit rechercher les causes, documenter l'évolution pondérale, évaluer les apports, vérifier les effets indésirables possibles avec l'équipe médicale et organiser une prise en charge coordonnée.",
-td:"1. Expliquer la relation bidirectionnelle entre VIH et nutrition. 2. Décrire les éléments d'une évaluation nutritionnelle. 3. Identifier quatre causes possibles d'une baisse des apports. 4. Expliquer pourquoi le soutien nutritionnel ne remplace pas le traitement antirétroviral.",
-tp:"Construire une fiche de suivi nutritionnel anonymisée comprenant évolution du poids, appétit, symptômes, apports, accès alimentaire et orientation. Simuler un entretien respectueux et confidentiel.",
-quiz:[
-["Le soutien nutritionnel remplace-t-il le traitement antirétroviral ?",["Oui","Non"],1,"Il constitue un complément aux soins et ne remplace jamais les antirétroviraux."],
-["Quel élément doit être suivi dans le temps ?",["Uniquement la taille","L'évolution pondérale et les symptômes","Uniquement la couleur des aliments"],1,"L'évolution du poids et des symptômes aide à repérer une détérioration nutritionnelle."],
-["La confidentialité du statut VIH est-elle essentielle ?",["Oui","Non"],0,"Elle est indispensable au respect des droits et de la dignité."]
-],
-refs:[
-["OMS — HIV/AIDS","https://www.who.int/health-topics/hiv-aids"],
-["ONUSIDA — Ressources et données","https://www.unaids.org/"],
-["OMS — Nutrition","https://www.who.int/health-topics/nutrition"]
-]
-},
-
-{
-id:5,category:"clinique",title:"Tuberculose et nutrition",
-short:"Étudier la relation entre tuberculose, inflammation, perte pondérale, dénutrition, traitement et réhabilitation nutritionnelle.",
-level:"Intermédiaire à avancé",
-keywords:"tuberculose TB nutrition perte poids infection inflammation dépistage",
-objectives:[
-"Expliquer les mécanismes de la tuberculose et ses conséquences nutritionnelles.",
-"Identifier les facteurs de risque de dénutrition chez les personnes atteintes.",
-"Réaliser une évaluation nutritionnelle et alimentaire.",
-"Comprendre l'accompagnement nutritionnel pendant le traitement antituberculeux.",
-"Développer une approche intégrée avec les services de lutte contre la tuberculose."
-],
-chapters:[
-["Comprendre la tuberculose",
-"La tuberculose est une maladie infectieuse causée par des bactéries du complexe Mycobacterium tuberculosis. Elle touche principalement les poumons, mais peut atteindre d'autres organes. La transmission se fait principalement par voie aérienne dans certaines conditions d'exposition.",
-"Le diagnostic et le traitement relèvent des services compétents. L'identification précoce, l'observance thérapeutique, la recherche des contacts selon les recommandations et la prévention de la transmission sont essentiels."],
-["Mécanismes de dénutrition",
-"La tuberculose peut provoquer une réponse inflammatoire, une fièvre, une fatigue, une perte d'appétit et une augmentation des besoins. La toux, les difficultés respiratoires, les nausées et les contraintes sociales peuvent réduire les apports alimentaires.",
-"La perte de poids et la dénutrition peuvent être présentes avant le diagnostic et persister pendant le traitement. Elles sont associées à une vulnérabilité accrue et nécessitent une évaluation attentive."],
-["Évaluation nutritionnelle",
-"Le bilan comprend l'histoire pondérale, les apports, l'appétit, les symptômes, les mesures anthropométriques, les comorbidités et les conditions socioéconomiques. Il convient de rechercher également le diabète, le VIH et d'autres facteurs susceptibles d'influencer l'état nutritionnel.",
-"Une perte de poids involontaire doit être documentée et suivie. L'interprétation des mesures tient compte de l'âge, du sexe, de l'état clinique et des éventuelles rétentions hydriques."],
-["Accompagnement alimentaire pendant le traitement",
-"L'objectif est de soutenir les apports énergétiques et protéiques, de favoriser une alimentation diversifiée et de corriger les carences identifiées. Les repas peuvent être fractionnés en cas de faible appétit. Les aliments proposés doivent être accessibles, acceptables culturellement et compatibles avec les consignes médicales.",
-"Les interactions entre médicaments antituberculeux et aliments ou compléments doivent être vérifiées à partir des recommandations du traitement prescrit. Le patient ne doit jamais interrompre ou modifier son traitement sans avis médical."],
-["Prévention, suivi et réhabilitation",
-"Le suivi nutritionnel doit être intégré au suivi médical de la tuberculose. Il porte sur le poids, les symptômes, l'appétit, la tolérance du traitement, la disponibilité des aliments et les difficultés sociales.",
-"Les actions de soutien peuvent comprendre l'éducation nutritionnelle, l'orientation vers des dispositifs d'aide alimentaire et l'accompagnement psychosocial. Elles doivent respecter les politiques nationales et les critères d'éligibilité."]
-],
-case:"Un patient traité pour une tuberculose pulmonaire présente une perte pondérale importante et un appétit réduit. Le travail consiste à organiser un bilan nutritionnel, identifier les symptômes limitant les apports, rechercher les comorbidités et proposer un suivi coordonné.",
-td:"1. Expliquer pourquoi la tuberculose peut entraîner une perte de poids. 2. Proposer les composantes d'un bilan nutritionnel. 3. Identifier les risques d'une interruption du traitement. 4. Construire un plan de suivi nutritionnel adapté aux ressources locales.",
-tp:"Élaborer un carnet de suivi fictif sur quatre consultations : poids, appétit, symptômes, apports, difficultés et actions proposées. Identifier les situations qui nécessitent une orientation médicale.",
-quiz:[
-["La tuberculose peut-elle augmenter le risque de dénutrition ?",["Oui","Non"],0,"L'inflammation, les symptômes et la baisse des apports peuvent favoriser la dénutrition."],
-["Le patient peut-il arrêter seul son traitement si son appétit revient ?",["Oui","Non"],1,"Le traitement doit être poursuivi selon la prescription et les recommandations médicales."],
-["Le suivi nutritionnel doit-il être coordonné avec le suivi médical ?",["Oui","Non"],0,"Une approche intégrée améliore la continuité des soins."]
-],
-refs:[
-["OMS — Global Tuberculosis Programme","https://www.who.int/teams/global-tuberculosis-programme"],
-["OMS — Tuberculosis","https://www.who.int/news-room/fact-sheets/detail/tuberculosis"],
-["OMS — Nutrition","https://www.who.int/health-topics/nutrition"]
-]
-},
-
-{
-id:6,category:"fondamental",title:"Tables de composition alimentaire et science des aliments",
-short:"Maîtriser la composition des aliments, les bases de données nutritionnelles, les calculs de recettes et l'interprétation des valeurs.",
-level:"Fondamental à avancé",
-keywords:"composition alimentaire aliments nutriments tables FAO INFOODS énergie recette rendement",
-objectives:[
-"Comprendre la composition chimique et nutritionnelle des aliments.",
-"Utiliser correctement une table de composition alimentaire.",
-"Calculer les apports nutritionnels d'une recette ou d'un repas.",
-"Comprendre les effets de la transformation et de la cuisson.",
-"Évaluer la qualité et les limites des données de composition."
-],
-chapters:[
-["Composition chimique des aliments",
-"Les aliments contiennent de l'eau, des glucides, des protéines, des lipides, des fibres, des vitamines, des minéraux et divers composés bioactifs. Leur composition dépend de l'espèce, de la variété, du sol, du climat, de la maturité, du stockage et de la transformation.",
-"Il faut distinguer composition brute, composition nutritionnelle et biodisponibilité. La présence d'un nutriment dans un aliment ne signifie pas qu'il sera intégralement absorbé ou utilisé par l'organisme."],
-["Tables de composition alimentaire",
-"Une table de composition rassemble des valeurs moyennes pour des aliments identifiés. Elle précise idéalement le nom de l'aliment, son état cru ou cuit, la partie comestible, la base de calcul, les unités, la méthode analytique, la source et les éventuelles valeurs manquantes.",
-"Une valeur exprimée pour 100 g de partie comestible ne peut pas être appliquée directement à une portion de 250 g sans conversion. Il faut également distinguer poids brut, poids net et poids après cuisson."],
-["Calcul des apports d'une recette",
-"Pour calculer l'apport d'un nutriment provenant d'un ingrédient, on multiplie la quantité comestible utilisée par la valeur nutritionnelle pour 100 g, puis on divise par 100. Les contributions des ingrédients sont additionnées.",
-"Pour obtenir la valeur par portion, le total de la recette est divisé par le nombre de portions. Si l'on calcule une concentration pour 100 g de préparation, il faut utiliser le poids final réel de la préparation et préciser les hypothèses retenues."],
-["Transformation, cuisson et conservation",
-"La cuisson peut modifier la teneur en eau, la texture, la digestibilité et la disponibilité de certains nutriments. La cuisson dans l'eau peut entraîner des pertes de vitamines hydrosolubles si l'eau est éliminée. D'autres procédés peuvent améliorer la digestibilité ou réduire certains facteurs antinutritionnels.",
-"La fermentation, le séchage, le broyage, le trempage et la germination peuvent modifier les caractéristiques nutritionnelles et microbiologiques. Le résultat dépend du procédé, de la durée, de la température et de l'aliment."],
-["Qualité des données et bases régionales",
-"Les tables internationales ne reflètent pas toujours les variétés, recettes et procédés locaux. Les aliments composés, plats traditionnels et produits transformés peuvent nécessiter des données spécifiques.",
-"Il faut documenter les sources, les correspondances entre aliments, les unités, les facteurs de conversion et les limites d'extrapolation. Les bases FAO/INFOODS constituent une ressource importante pour le développement et l'harmonisation des données."]
-],
-case:"Une équipe souhaite estimer la teneur énergétique et protéique d'une préparation locale composée de céréales, légumineuses, huile et légumes. Elle doit identifier chaque ingrédient, déterminer les quantités comestibles, choisir des valeurs adaptées à l'état de préparation et documenter les conversions.",
-td:"1. Expliquer la différence entre poids brut et poids comestible. 2. Pourquoi faut-il distinguer un aliment cru d'un aliment cuit ? 3. Décrire les informations minimales d'une table fiable. 4. Expliquer les limites d'une valeur moyenne appliquée à toutes les variétés.",
-tp:"Créer une fiche de recette : ingrédients, quantités brutes, quantités comestibles, pertes, poids final, nombre de portions et calcul des nutriments. Comparer deux sources de composition et expliquer les écarts.",
-quiz:[
-["Une table exprimée pour 100 g se rapporte généralement à quelle base ?",["100 g de partie alimentaire définie par la source","Une portion familiale","Un kilogramme"],0,"La base et la partie comestible doivent être vérifiées."],
-["Peut-on utiliser sans vérification une valeur d'aliment cru pour un aliment cuit ?",["Oui","Non"],1,"La cuisson peut modifier la teneur en eau et la composition."],
-["Quelle organisation héberge INFOODS ?",["FAO","FIFA","OMC"],0,"FAO/INFOODS soutient les données et tables de composition alimentaire."]
-],
-refs:[
-["FAO/INFOODS — Tables and databases","https://www.fao.org/infoods/infoods/tables-and-databases/en/"],
-["FAO/INFOODS — Food composition","https://www.fao.org/infoods/"],
-["FAO — Food-based dietary guidelines","https://www.fao.org/nutrition/education/food-dietary-guidelines/"]
-]
-},
-
-{
-id:7,category:"public",title:"Nutrition maternelle, nourrisson et jeune enfant",
-short:"Étudier les besoins pendant la grossesse et l'allaitement, la croissance, l'allaitement maternel et l'alimentation complémentaire.",
-level:"Fondamental à avancé",
-keywords:"nutrition maternelle grossesse allaitement nourrisson enfant 6 23 mois diversification MDD",
-objectives:[
-"Identifier les besoins nutritionnels pendant la grossesse et l'allaitement.",
-"Expliquer les bénéfices de l'allaitement maternel.",
-"Décrire les principes de l'alimentation complémentaire.",
-"Évaluer la diversité alimentaire et les pratiques d'alimentation.",
-"Concevoir des interventions adaptées aux familles et aux ressources locales."
-],
-chapters:[
-["Nutrition avant et pendant la grossesse",
-"L'état nutritionnel avant la conception et pendant la grossesse influence la santé maternelle et le développement fœtal. Les besoins évoluent avec la grossesse. Les interventions doivent considérer l'alimentation, les micronutriments, les infections, l'accès aux soins et les déterminants sociaux.",
-"Le suivi prénatal permet de dépister les situations à risque et d'appliquer les recommandations nationales concernant la supplémentation, le suivi du poids et les examens nécessaires. Les suppléments doivent être prescrits selon les directives applicables."],
-["Allaitement maternel",
-"L'allaitement maternel contribue à la nutrition, à l'immunité et au développement du nourrisson. Les recommandations internationales préconisent l'allaitement exclusif pendant les six premiers mois, puis la poursuite de l'allaitement avec des aliments complémentaires appropriés jusqu'à deux ans ou au-delà.",
-"L'accompagnement repose sur une information correcte, l'observation de la position et de la prise du sein, la prévention des difficultés et l'orientation vers un professionnel lorsque cela est nécessaire. Les situations particulières exigent une évaluation individualisée."],
-["Alimentation complémentaire de 6 à 23 mois",
-"À partir de six mois, le lait maternel seul ne couvre plus tous les besoins du jeune enfant. Les aliments complémentaires doivent être suffisamment diversifiés, denses en nutriments, adaptés à la texture et à la capacité de l'enfant, préparés dans de bonnes conditions d'hygiène et donnés avec patience.",
-"La fréquence, la quantité et la texture évoluent avec l'âge. Les aliments riches en fer, les légumineuses, les produits animaux lorsque disponibles, les fruits et légumes variés et les aliments énergétiques contribuent à la qualité du régime."],
-["Diversité alimentaire et indicateurs",
-"La diversité alimentaire minimale est un indicateur de la consommation d'un nombre minimal de groupes alimentaires au cours des dernières 24 heures. Les définitions doivent être choisies selon la population et le référentiel utilisé.",
-"Pour les enfants de 6 à 23 mois, l'indicateur MDD de l'OMS/UNICEF utilise au moins 5 groupes sur 8. Pour les femmes de 15 à 49 ans, le MDD-W utilise au moins 5 groupes sur 10. Il faut respecter les listes de groupes, les règles de calcul et les populations de référence. Une mesure de diversité ne résume pas à elle seule la qualité complète du régime."],
-["Alimentation réactive, hygiène et sécurité",
-"L'alimentation réactive consiste à reconnaître les signaux de faim et de satiété de l'enfant, à l'encourager avec patience et à éviter la contrainte. L'adulte accompagne l'enfant en tenant compte de son développement et de son autonomie progressive.",
-"L'hygiène comprend le lavage des mains, l'eau sûre, la propreté des ustensiles, la cuisson suffisante et la conservation adaptée. Les conseils doivent être réalisables dans les conditions du ménage."]
-],
-case:"Une mère d'un enfant de 10 mois rapporte que l'enfant reçoit principalement une bouillie céréalière peu enrichie. L'évaluation explore les groupes alimentaires consommés, la fréquence des repas, la texture, les quantités, l'allaitement, les ressources du ménage et les pratiques d'hygiène.",
-td:"1. Expliquer pourquoi l'alimentation complémentaire commence autour de six mois. 2. Citer les principes d'une alimentation diversifiée. 3. Distinguer MDD-E et MDD-W. 4. Expliquer les limites d'un rappel alimentaire de 24 heures. 5. Proposer un conseil réalisable à partir d'aliments locaux.",
-tp:"Réaliser un rappel alimentaire de 24 heures simulé auprès d'un parent fictif. Classer les aliments selon les groupes du référentiel OMS/UNICEF applicable, calculer l'indicateur et discuter les oublis, les aliments composés et les variations journalières.",
-quiz:[
-["L'allaitement exclusif est recommandé pendant :",["Les six premiers mois","Deux semaines","Trois ans sans autre aliment"],0,"La recommandation internationale est l'allaitement exclusif pendant les six premiers mois."],
-["Le seuil MDD-E est :",["3 groupes sur 10","5 groupes sur 8","8 groupes sur 8"],1,"Le seuil est au moins 5 groupes alimentaires sur 8 pour les enfants de 6 à 23 mois."],
-["Le MDD-W concerne principalement :",["Les femmes de 15 à 49 ans","Les enfants de moins de 5 ans","Les hommes de plus de 70 ans"],0,"Le MDD-W est l'indicateur de diversité alimentaire minimale des femmes de 15 à 49 ans."]
-],
-refs:[
-["OMS — Complementary feeding guideline (2023)","https://www.who.int/publications/i/item/9789240081864"],
-["OMS/UNICEF — Indicators for assessing infant and young child feeding practices (2021)","https://www.who.int/publications/i/item/9789240018389"],
-["UNICEF — Conceptual Framework on Maternal and Child Nutrition","https://www.unicef.org/documents/conceptual-framework-nutrition"]
-]
-},
-
-{
-id:8,category:"public",title:"Nutrition communautaire et santé publique",
-short:"Analyser les déterminants nutritionnels des populations, concevoir des programmes, mobiliser les communautés et évaluer les interventions.",
-level:"Intermédiaire à avancé",
-keywords:"santé publique nutrition communautaire sécurité alimentaire programme enquête surveillance plaidoyer",
-objectives:[
-"Analyser les déterminants sociaux, économiques et environnementaux de la nutrition.",
-"Concevoir un diagnostic communautaire.",
-"Planifier une intervention nutritionnelle fondée sur les données.",
-"Organiser la mobilisation communautaire et la coordination multisectorielle.",
-"Définir des indicateurs de suivi et d'évaluation."
-],
-chapters:[
-["Fondements de la nutrition en santé publique",
-"La nutrition en santé publique vise à améliorer l'état nutritionnel des populations par des actions organisées, collectives et durables. Elle mobilise les secteurs de la santé, de l'agriculture, de l'éducation, de l'eau, de l'assainissement, de la protection sociale et de la gouvernance.",
-"L'analyse doit distinguer les déterminants individuels, familiaux, communautaires et structurels. Une intervention limitée à l'éducation alimentaire ne peut pas résoudre seule une insécurité alimentaire liée à la pauvreté ou à un accès insuffisant aux ressources."],
-["Diagnostic communautaire",
-"Le diagnostic identifie les problèmes prioritaires, les groupes vulnérables, les ressources, les services disponibles et les facteurs de risque. Il combine données quantitatives, entretiens, observations, cartographie et consultations communautaires.",
-"Les données doivent être datées, documentées et désagrégées lorsque cela est pertinent. Les différences entre villages, saisons, groupes d'âge et catégories socioéconomiques doivent être examinées."],
-["Sécurité alimentaire et systèmes alimentaires",
-"La sécurité alimentaire repose sur la disponibilité, l'accès, l'utilisation et la stabilité. La disponibilité concerne la présence des aliments ; l'accès concerne les moyens physiques et économiques de les obtenir ; l'utilisation concerne la qualité nutritionnelle, la préparation, l'eau et la santé ; la stabilité concerne la continuité dans le temps.",
-"Les systèmes alimentaires relient production, transformation, transport, commercialisation, consommation et gestion des pertes. Ils influencent le prix, la diversité, la qualité et la durabilité des régimes alimentaires."],
-["Conception d'un programme nutritionnel",
-"Un programme doit partir d'un problème clairement défini, d'une population cible et d'une analyse causale. Il précise les objectifs, les résultats attendus, les activités, les ressources, les responsabilités, les hypothèses et les risques.",
-"Le cadre logique ou la théorie du changement permet de relier les ressources aux activités, aux produits, aux effets et à l'impact attendu. Les indicateurs doivent être mesurables et associés à une source de vérification."],
-["Suivi, évaluation et redevabilité",
-"Le suivi vérifie régulièrement la réalisation des activités et l'évolution des indicateurs. L'évaluation examine la pertinence, la cohérence, l'efficacité, l'efficience, l'impact et la durabilité selon le cadre retenu.",
-"La participation communautaire, la transparence, les mécanismes de plainte et la restitution des résultats renforcent la redevabilité. Les données doivent être protégées et utilisées de manière responsable."]
-],
-case:"Un district sanitaire souhaite réduire la malnutrition chez les enfants de moins de cinq ans. Le diagnostic révèle des problèmes d'accès alimentaire, des épisodes diarrhéiques, des pratiques d'alimentation inadéquates et une couverture inégale des services. Les étudiants doivent proposer une réponse multisectorielle.",
-td:"1. Construire un arbre à problèmes. 2. Identifier les déterminants immédiats, sous-jacents et structurels. 3. Élaborer un objectif général et trois objectifs spécifiques. 4. Proposer cinq indicateurs avec leurs sources de vérification. 5. Décrire un mécanisme de participation communautaire.",
-tp:"Élaborer une matrice de cadre logique fictive : problème, objectifs, résultats, activités, indicateurs, sources de vérification, hypothèses et responsables. Présenter un budget simplifié et un calendrier d'exécution.",
-quiz:[
-["La sécurité alimentaire comprend :",["Disponibilité, accès, utilisation et stabilité","Production uniquement","Consommation uniquement"],0,"Ces quatre dimensions structurent l'analyse de la sécurité alimentaire."],
-["Un indicateur de programme doit être :",["Vague","Défini et mesurable","Sans période de référence"],1,"Un indicateur utile possède une définition, une unité, une source et une périodicité."],
-["La nutrition communautaire est-elle multisectorielle ?",["Oui","Non"],0,"Les déterminants nutritionnels dépassent largement le seul secteur de la santé."]
-],
-refs:[
-["UNICEF — Conceptual Framework on Maternal and Child Nutrition","https://www.unicef.org/documents/conceptual-framework-nutrition"],
-["FAO — Food security","https://www.fao.org/food-security/"],
-["OMS — Nutrition","https://www.who.int/health-topics/nutrition"]
-]
-},
-
-{
-id:9,category:"clinique",title:"Évaluation nutritionnelle, anthropométrie et diététique",
-short:"Maîtriser l'enquête alimentaire, les mesures anthropométriques, les indicateurs, le diagnostic nutritionnel et le conseil diététique.",
-level:"Fondamental à avancé",
-keywords:"anthropométrie IMC poids taille PB enquête alimentaire rappel 24h diagnostic diététique",
-objectives:[
-"Conduire une évaluation nutritionnelle structurée.",
-"Réaliser et contrôler des mesures anthropométriques.",
-"Interpréter les indicateurs selon les références appropriées.",
-"Analyser les apports et les habitudes alimentaires.",
-"Élaborer un plan de conseil nutritionnel individualisé."
-],
-chapters:[
-["Démarche d'évaluation nutritionnelle",
-"L'évaluation nutritionnelle associe l'histoire médicale, l'histoire alimentaire, les mesures anthropométriques, les données biologiques disponibles, l'examen clinique et le contexte socioéconomique. Les éléments sont interprétés ensemble.",
-"Il faut distinguer dépistage, évaluation approfondie et diagnostic médical. Un outil de dépistage repère un risque ; il ne remplace pas l'évaluation complète."],
-["Anthropométrie chez l'adulte",
-"Le poids et la taille permettent de calculer l'indice de masse corporelle : IMC = poids en kilogrammes divisé par la taille en mètres au carré. Chez l'adulte, l'IMC constitue un indicateur de dépistage, mais il doit être interprété avec le contexte clinique et la composition corporelle.",
-"Le tour de taille peut compléter l'évaluation du risque cardiométabolique. Les seuils d'interprétation dépendent du sexe, des populations de référence et des recommandations retenues. Les femmes enceintes, les personnes présentant des œdèmes et certaines populations nécessitent une interprétation spécifique."],
-["Anthropométrie de l'enfant",
-"Les indicateurs de croissance comprennent poids-pour-âge, taille-pour-âge, poids-pour-taille ou poids-pour-longueur et IMC-pour-âge. Ils sont interprétés à partir des standards de croissance de l'OMS, en tenant compte de l'âge exact et du sexe.",
-"La qualité de la mesure est déterminante. Il faut utiliser du matériel adapté, vérifier le zéro, respecter la position et répéter les mesures lorsque nécessaire. Une erreur de date de naissance ou de longueur peut modifier la classification."],
-["Enquêtes alimentaires",
-"Le rappel de 24 heures recueille les aliments et boissons consommés la veille, avec une méthode structurée de relance. L'enquêteur explore les heures, les occasions alimentaires, les ingrédients, les quantités, les méthodes de cuisson et les ajouts.",
-"Le questionnaire de fréquence alimentaire décrit la fréquence habituelle sur une période définie. Le carnet alimentaire consigne les consommations au moment où elles surviennent. Chaque méthode présente des biais : mémoire, désirabilité sociale, estimation des portions, saisonnalité et variabilité quotidienne."],
-["Interprétation et conseil diététique",
-"Le conseil diététique doit être fondé sur l'évaluation, les objectifs, les préférences, les habitudes culturelles, le budget et l'environnement alimentaire. Il s'appuie sur des changements progressifs et mesurables.",
-"Un plan nutritionnel doit préciser les objectifs, les actions, les indicateurs de suivi et la date de réévaluation. Il doit éviter la culpabilisation, les prescriptions non justifiées et les restrictions excessives."]
-],
-case:"Une personne adulte consulte pour une fatigue persistante et une modification de poids. L'évaluation doit documenter l'évolution pondérale, l'appétit, les habitudes alimentaires, les symptômes, les antécédents et les données cliniques disponibles. Les signes d'alerte nécessitent une orientation médicale.",
-td:"1. Calculer l'IMC d'un adulte fictif de 72 kg et 1,70 m. 2. Expliquer les limites de cet indicateur. 3. Comparer rappel de 24 heures et questionnaire de fréquence. 4. Identifier cinq sources d'erreur anthropométrique.",
-tp:"Effectuer une simulation de rappel de 24 heures avec relances multiples, estimation des portions et codification des aliments. Réaliser des mesures anthropométriques sur matériel pédagogique et remplir une fiche de contrôle qualité.",
-quiz:[
-["La formule de l'IMC est :",["Poids / taille²","Taille / poids","Poids × taille"],0,"L'IMC correspond au poids en kg divisé par la taille en mètres au carré."],
-["Le rappel de 24 heures mesure :",["La consommation de la veille","La consommation de toute l'année avec certitude","Le besoin énergétique exact"],0,"Il décrit les consommations d'une journée et ne représente pas nécessairement l'habitude habituelle."],
-["Une mesure anthropométrique doit être :",["Contrôlée et standardisée","Réalisée sans matériel adapté","Estimée visuellement"],0,"La standardisation réduit les erreurs de mesure."]
-],
-refs:[
-["OMS — Child Growth Standards","https://www.who.int/tools/child-growth-standards"],
-["OMS — BMI classification","https://www.who.int/"],
-["FAO — Dietary assessment","https://www.fao.org/nutrition/assessment/"]
-]
-},
-
-{
-id:10,category:"recherche",title:"Méthodologie de recherche, biostatistiques et analyse des données nutritionnelles",
-short:"Construire un protocole, formuler des hypothèses, concevoir une enquête, gérer les données et réaliser des analyses statistiques.",
-level:"Intermédiaire à avancé",
-keywords:"recherche scientifique protocole échantillonnage statistique SPSS R Excel Kobo régression",
-objectives:[
-"Formuler une question de recherche précise et pertinente.",
-"Construire des objectifs, hypothèses et méthodes cohérents.",
-"Choisir un plan d'étude et une stratégie d'échantillonnage.",
-"Élaborer des outils de collecte et un plan de gestion des données.",
-"Choisir et interpréter des analyses statistiques appropriées.",
-"Rédiger et présenter des résultats sans extrapolation abusive."
-],
-chapters:[
-["Problématique et question de recherche",
-"Une recherche scientifique part d'un problème documenté. La problématique expose le contexte, les connaissances disponibles, les lacunes, les conséquences du problème et l'intérêt de l'étude.",
-"Une question de recherche doit préciser la population, le phénomène étudié, le contexte et, lorsque cela est pertinent, la relation recherchée. Les objectifs doivent être formulés avec des verbes observables et rester cohérents avec la question."],
-["Revue de littérature et cadre conceptuel",
-"La revue de littérature identifie les travaux pertinents, compare leurs méthodes, synthétise leurs résultats et met en évidence les lacunes. Elle ne consiste pas à juxtaposer des résumés.",
-"Les sources doivent être évaluées selon leur pertinence, leur qualité méthodologique, leur date, leur population et leur contexte. Les références doivent être vérifiables et citées de manière cohérente.",
-"Le cadre conceptuel décrit les relations attendues entre les variables. Il aide à identifier les facteurs de confusion, les médiateurs et les variables de contrôle."],
-["Plans d'étude et échantillonnage",
-"Les études descriptives décrivent un phénomène. Les études analytiques examinent des associations. Les études transversales mesurent les variables à un moment donné ; les études de cohorte suivent des participants dans le temps ; les études cas-témoins comparent des sujets selon leur statut de maladie ou d'exposition ; les essais évaluent une intervention selon un protocole défini.",
-"L'échantillonnage peut être probabiliste ou non probabiliste. Le calcul de taille d'échantillon dépend de l'objectif principal, de la prévalence ou différence attendue, de la précision, du niveau de confiance, de la puissance, du plan de sondage et des non-réponses. Une formule ne doit jamais être choisie sans justifier ses hypothèses."],
-["Variables, collecte et gestion des données",
-"Une variable doit être définie de façon opérationnelle : nom, définition, type, unité, modalités, source et méthode de mesure. Les questionnaires doivent être testés avant la collecte.",
-"La gestion des données comprend la conception du dictionnaire, les contrôles de cohérence, la validation des plages, la gestion des valeurs manquantes, la documentation des corrections et la sécurisation des fichiers.",
-"Les outils numériques comme KoboToolbox, Excel, R, SPSS ou PostgreSQL peuvent contribuer à différentes étapes. Le choix dépend des besoins, des compétences, du budget, de la sécurité et de la reproductibilité."],
-["Statistiques descriptives et inférentielles",
-"Les statistiques descriptives résument les données. Les variables quantitatives peuvent être décrites par la moyenne et l'écart-type lorsque cela est approprié, ou par la médiane et l'intervalle interquartile lorsque la distribution le justifie. Les variables qualitatives sont décrites par les effectifs et proportions.",
-"Les tests statistiques doivent être choisis selon la question, le type de variable, le plan d'étude et les hypothèses. Le test du chi carré examine certaines associations entre variables qualitatives ; le test exact de Fisher est utile dans certaines situations avec faibles effectifs attendus ; les tests t comparent des moyennes sous leurs hypothèses ; les méthodes non paramétriques peuvent être indiquées dans d'autres contextes.",
-"La régression permet d'étudier des associations en tenant compte de plusieurs variables. Une association statistique ne démontre pas automatiquement une causalité. Les estimations doivent être accompagnées d'intervalles de confiance et interprétées en tenant compte du biais, de la confusion et de la précision."],
-["Éthique, rédaction et diffusion",
-"La recherche impliquant des personnes doit respecter les principes d'éthique, la confidentialité, le consentement libre et éclairé, la minimisation des risques et les procédures d'autorisation applicables.",
-"Le rapport scientifique présente les méthodes de manière suffisamment précise pour permettre l'évaluation de la validité. Les résultats doivent être rapportés sans fabrication, falsification ni omission sélective. Les limites doivent être exposées clairement.",
-"Les recommandations STROBE concernent le rapport des études observationnelles. CONSORT concerne les essais randomisés. Ces référentiels améliorent la transparence du rapport mais ne remplacent pas une bonne conception méthodologique."]
-],
-case:"Une équipe souhaite étudier la concordance entre la diversité alimentaire des mères et celle de leurs enfants de 6 à 23 mois. Elle doit définir les populations, les critères d'inclusion, les indicateurs, les méthodes de rappel alimentaire, le plan d'analyse et les limites d'une étude transversale.",
-td:"1. Transformer un thème général en question de recherche. 2. Formuler un objectif général et trois objectifs spécifiques. 3. Distinguer variable dépendante, variable indépendante et facteur de confusion. 4. Comparer étude transversale, cohorte et cas-témoins. 5. Justifier le choix d'un test statistique pour deux variables qualitatives. 6. Expliquer pourquoi une association ne prouve pas la causalité.",
-tp:"Créer un dictionnaire de données pour une enquête nutritionnelle. Construire un formulaire de collecte, importer un jeu de données fictif, contrôler les doublons et valeurs impossibles, produire un tableau descriptif, réaliser une analyse adaptée et rédiger une interprétation prudente.",
-quiz:[
-["Une étude transversale mesure généralement les variables :",["À un moment donné","Pendant plusieurs décennies obligatoirement","Uniquement après une intervention"],0,"Une étude transversale observe les variables sur une période ou un moment défini."],
-["Le test du chi carré est utilisé principalement pour :",["Examiner une association entre variables qualitatives","Calculer une moyenne","Mesurer directement la causalité"],0,"Le chi carré examine l'indépendance ou l'association entre variables qualitatives, sous certaines conditions."],
-["Une association statistique prouve-t-elle une causalité ?",["Oui","Non"],1,"La causalité exige une argumentation et un cadre méthodologique plus exigeants."],
-["Quel référentiel concerne le rapport des études observationnelles ?",["STROBE","CONSORT uniquement","PRISMA uniquement"],0,"STROBE est un référentiel de rapport des études observationnelles."]
-],
-refs:[
-["STROBE Statement","https://www.strobe-statement.org/"],
-["CONSORT","https://www.consort-spirit.org/"],
-["EQUATOR Network","https://www.equator-network.org/"],
-["OMS — Research ethics","https://www.who.int/health-topics/ethics"],
-["FAO — Nutrition assessment","https://www.fao.org/nutrition/assessment/"]
-]
-}
-
-];
-
-const icons=[
-`<circle cx="60" cy="52" r="34" fill="#d8a94e"/><path d="M42 48h36M60 30v36M47 66l13-10 13 10" stroke="#173b32" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-`<path d="M60 12v24M60 36c-25-17-40 4-24 23 7 8 17 10 24 10 7 0 17-2 24-10 16-19 1-40-24-23Z" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M60 36v48" stroke="#173b32" stroke-width="5"/>`,
-`<path d="M60 14 91 31v37L60 86 29 68V31Z" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M60 28v44M42 50h36" stroke="#173b32" stroke-width="5"/>`,
-`<circle cx="60" cy="48" r="28" fill="#d8a94e"/><path d="M44 48h32M60 32v32" stroke="#173b32" stroke-width="5"/><path d="M26 83c17-13 51-13 68 0" fill="none" stroke="#173b32" stroke-width="5"/>`,
-`<path d="M60 12 89 27v29c0 18-15 28-29 34C46 84 31 74 31 56V27Z" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M45 51h30M60 36v30" stroke="#173b32" stroke-width="5"/>`,
-`<path d="M30 72 48 26h24l18 46Z" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M42 59h36M49 43h22" stroke="#173b32" stroke-width="4"/>`,
-`<path d="M60 16c-25 0-36 20-29 43 5 17 17 25 29 25s24-8 29-25c7-23-4-43-29-43Z" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M60 28v42M42 49h36" stroke="#173b32" stroke-width="4"/>`,
-`<circle cx="60" cy="49" r="31" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M60 18v62M29 49h62" stroke="#173b32" stroke-width="4"/>`,
-`<path d="M28 78 60 18l32 60Z" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><circle cx="60" cy="57" r="8" fill="#173b32"/>`,
-`<rect x="28" y="18" width="64" height="66" rx="7" fill="#d8a94e" stroke="#173b32" stroke-width="4"/><path d="M42 36h36M42 49h36M42 62h23" stroke="#173b32" stroke-width="4"/>`
-];
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function renderCards(){
- const query=document.getElementById("searchCourse").value.toLowerCase();
- const category=document.getElementById("levelFilter").value;
- const grid=document.getElementById("courseGrid");
- const filtered=courses.filter(c=>{
-  const text=(c.title+" "+c.short+" "+c.keywords).toLowerCase();
-  return text.includes(query)&&(!category||c.category===category);
- });
- grid.innerHTML=filtered.map(c=>`
- <article class="course-card">
-  <div class="illustration">
-   <svg viewBox="0 0 120 100" role="img" aria-label="Illustration pédagogique">
-    ${icons[c.id-1]}
-   </svg>
-  </div>
-  <div class="card-content">
-   <div class="number">DOMAINE ${String(c.id).padStart(2,"0")}</div>
-   <h3>${escapeHTML(c.title)}</h3>
-   <p>${escapeHTML(c.short)}</p>
-   <div class="tags">
-    <span class="tag">${escapeHTML(c.level)}</span>
-    <span class="tag">${c.chapters.length} chapitres</span>
-    <span class="tag">TD • TP • Évaluation</span>
-   </div>
-   <button class="btn" onclick="openCourse(${c.id})">Consulter le cours →</button>
-  </div>
- </article>`).join("");
- document.getElementById("emptyState").style.display=filtered.length?"none":"block";
-}
-
-function list(items){
- return "<ul class='learning-list'>"+items.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+"</ul>";
-}
-
-function showAnswer(id){
- const el=document.getElementById(id);
- if(el)el.classList.toggle("show");
-}
-
-function openCourse(id){
- const c=courses.find(x=>x.id===id);
- if(!c)return;
- document.getElementById("modalTitle").textContent=c.title;
- document.getElementById("modalSubtitle").textContent=
- "Domaine "+String(c.id).padStart(2,"0")+" • "+c.level+
- " • "+c.chapters.length+" chapitres";
- let html=`
- <div class="btn-row">
-  <button class="btn" onclick="downloadCourse(${c.id})">Télécharger le cours en HTML</button>
-  <button class="btn gold" onclick="window.print()">Imprimer / enregistrer en PDF</button>
- </div>
- <h3>1. Présentation générale</h3>
- <p>${escapeHTML(c.short)}</p>
- <h3>2. Objectifs pédagogiques</h3>
- ${list(c.objectives)}
- <h3>3. Cours détaillé</h3>`;
- c.chapters.forEach((ch,i)=>{
-  html+=`<section class="chapter">
-   <h4>Chapitre ${i+1} — ${escapeHTML(ch[0])}</h4>
-   <p>${escapeHTML(ch[1])}</p>
-   <p>${escapeHTML(ch[2])}</p>
-  </section>`;
- });
- html+=`
- <h3>4. Étude de cas appliquée</h3>
- <div class="case"><strong>Situation pédagogique</strong><p>${escapeHTML(c.case)}</p></div>
- <h3>5. Travaux dirigés (TD)</h3>
- <div class="exercise"><strong>Consignes de travail</strong><p>${escapeHTML(c.td)}</p></div>
- <h3>6. Travaux pratiques (TP)</h3>
- <div class="exercise"><strong>Protocole pédagogique</strong><p>${escapeHTML(c.tp)}</p></div>
- <h3>7. Évaluation des connaissances</h3>
- <p>Répondez aux questions puis consultez les explications. Ces questions constituent une autoévaluation formative et ne remplacent pas une évaluation académique encadrée.</p>`;
- c.quiz.forEach((q,i)=>{
-  const aid="answer-"+c.id+"-"+i;
-  html+=`<div class="quiz-question">
-   <strong>${i+1}. ${escapeHTML(q[0])}</strong><br>`;
-  q[1].forEach((opt,j)=>{
-   html+=`<button class="btn light" onclick="checkQuiz(${c.id},${i},${j})">${escapeHTML(opt)}</button>`;
+const fmt = (value, digits=2) =>
+  Number(value).toLocaleString("fr-FR",{
+    minimumFractionDigits:digits,
+    maximumFractionDigits:digits
   });
-  html+=`<div class="answer" id="${aid}"></div></div>`;
- });
- html+=`
- <h3>8. Références scientifiques et ressources</h3>
- <ul class="refs">`;
- c.refs.forEach(r=>{
-  html+=`<li><a href="${escapeHTML(r[1])}" target="_blank" rel="noopener noreferrer">${escapeHTML(r[0])}</a></li>`;
- });
- html+=`</ul>
- <div class="notice"><strong>Exigence scientifique :</strong> les recommandations, seuils et pratiques doivent être confrontés aux directives nationales, aux publications les plus récentes et au contexte de la population étudiée. Les exemples sont pédagogiques et ne constituent pas une prescription médicale individuelle.</div>
- <div class="btn-row">
-  <button class="btn" onclick="downloadCourse(${c.id})">Télécharger ce cours</button>
-  <button class="btn gold" onclick="window.print()">Imprimer / PDF</button>
- </div>`;
- document.getElementById("courseContent").innerHTML=html;
- const modal=document.getElementById("courseModal");
- modal.classList.add("open");
- modal.setAttribute("aria-hidden","false");
- document.body.style.overflow="hidden";
- modal.scrollTop=0;
+
+function error(id,message){
+  const el=$(id);
+  el.textContent=message;
+  el.hidden=false;
+}
+function clearError(id){
+  const el=$(id);
+  el.textContent="";
+  el.hidden=true;
+}
+function validInteger(value){
+  return Number.isSafeInteger(value);
+}
+function resetResult(id){
+  $(id).hidden=true;
+}
+function readInteger(id,label,min=0){
+  const raw=$(id).value.trim();
+  if(raw==="") throw new Error("Veuillez renseigner : "+label+".");
+  const value=Number(raw);
+  if(!validInteger(value)||value<min){
+    throw new Error(label+" doit être un entier supérieur ou égal à "+min+".");
+  }
+  return value;
+}
+function runSafely(errorId,callback){
+  clearError(errorId);
+  try{callback();}
+  catch(e){error(errorId,e.message||"Une erreur est survenue.");}
 }
 
-window.openCourse=openCourse;
+/* 01 — TAILLE D'ÉCHANTILLON */
 
-window.closeCourse=function(){
- const modal=document.getElementById("courseModal");
- modal.classList.remove("open");
- modal.setAttribute("aria-hidden","true");
- document.body.style.overflow="";
-};
+function calculateSample(){
+  runSafely("sampleError",()=>{
+    resetResult("sampleResult");
+    $("sampleWarning").hidden=true;
 
-window.checkQuiz=function(courseId,qIndex,choice){
- const c=courses.find(x=>x.id===courseId);
- const q=c.quiz[qIndex];
- const box=document.getElementById("answer-"+courseId+"-"+qIndex);
- const correct=choice===q[2];
- box.className="answer show";
- box.innerHTML=(correct?"<strong>Bonne réponse.</strong> ":"<strong>Réponse incorrecte.</strong> ")+
- escapeHTML(q[3]);
-};
+    const pPercent=Number($("proportion").value);
+    const dPercent=Number($("precision").value);
+    const z=Number($("confidence").value);
+    const nr=Number($("nonresponse").value);
+    const popText=$("population").value.trim();
 
-function courseDocument(c){
- let body=`<h1>${escapeHTML(c.title)}</h1>
- <p><strong>ARSNH — Enseignement scientifique</strong></p>
- <h2>Présentation</h2><p>${escapeHTML(c.short)}</p>
- <h2>Objectifs pédagogiques</h2>${list(c.objectives)}`;
- c.chapters.forEach((ch,i)=>{
-  body+=`<h2>Chapitre ${i+1} — ${escapeHTML(ch[0])}</h2>
-  <p>${escapeHTML(ch[1])}</p><p>${escapeHTML(ch[2])}</p>`;
- });
- body+=`<h2>Étude de cas</h2><p>${escapeHTML(c.case)}</p>
- <h2>Travaux dirigés</h2><p>${escapeHTML(c.td)}</p>
- <h2>Travaux pratiques</h2><p>${escapeHTML(c.tp)}</p>
- <h2>Autoévaluation et corrigés</h2>`;
- c.quiz.forEach((q,i)=>{
-  body+=`<h3>${i+1}. ${escapeHTML(q[0])}</h3>
-  <ol>${q[1].map(o=>"<li>"+escapeHTML(o)+"</li>").join("")}</ol>
-  <p><strong>Réponse :</strong> ${escapeHTML(q[1][q[2]])}.
-  ${escapeHTML(q[3])}</p>`;
- });
- body+="<h2>Références</h2><ul>";
- c.refs.forEach(r=>body+="<li>"+escapeHTML(r[0])+" — "+escapeHTML(r[1])+"</li>");
- body+="</ul><p><em>Support pédagogique ARSNH. Vérifier les recommandations et protocoles nationaux applicables.</em></p>";
- return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
- <meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${escapeHTML(c.title)} — ARSNH</title>
- <style>body{font-family:Arial;line-height:1.7;max-width:900px;margin:35px auto;padding:0 20px;color:#23332d}
- h1,h2,h3{color:#173b32}h1{border-bottom:4px solid #d8a94e;padding-bottom:15px}
- h2{margin-top:30px;border-bottom:1px solid #ddd;padding-bottom:7px}
- li{margin:7px 0}@media print{body{margin:10mm}}</style>
- </head><body>${body}</body></html>`;
+    if(!Number.isFinite(pPercent)||pPercent<=0||pPercent>=100)
+      throw new Error("La proportion attendue doit être comprise strictement entre 0 et 100 %.");
+    if(!Number.isFinite(dPercent)||dPercent<=0||dPercent>=100)
+      throw new Error("La précision doit être comprise strictement entre 0 et 100 %.");
+    if(!Number.isFinite(nr)||nr<0||nr>=100)
+      throw new Error("Le taux de non-réponse doit être compris entre 0 % inclus et 100 % exclu.");
+
+    let N=null;
+    if(popText!==""){
+      N=Number(popText);
+      if(!validInteger(N)||N<=0)
+        throw new Error("La population totale doit être un entier strictement positif.");
+    }
+
+    const p=pPercent/100;
+    const d=dPercent/100;
+    const n0=(z*z*p*(1-p))/(d*d);
+    let n=n0;
+    let correction="Aucune correction pour population finie n'a été appliquée.";
+
+    if(N!==null){
+      n=n0/(1+((n0-1)/N));
+      correction="Après correction pour population finie : "+fmt(n)+" sujets.";
+    }
+
+    const final=n/(1-nr/100);
+    const rounded=Math.ceil(final);
+
+    $("sampleMain").textContent=rounded.toLocaleString("fr-FR")+" sujets à recruter";
+    $("sampleDetails").textContent=
+      "Taille initiale de Cochran : "+fmt(n0)+
+      " (arrondie à "+Math.ceil(n0)+"). "+
+      correction+" Taille après ajustement pour non-réponse : "+
+      fmt(final)+" (arrondie à "+rounded+").";
+
+    if(N!==null && rounded>N){
+      $("sampleWarning").textContent=
+        "Attention : l'effectif à recruter dépasse la population totale renseignée. Vérifiez la population éligible, les hypothèses et la faisabilité du recrutement.";
+      $("sampleWarning").hidden=false;
+    }
+    $("sampleResult").hidden=false;
+  });
 }
-
-window.downloadCourse=function(id){
- const c=courses.find(x=>x.id===id);
- if(!c)return;
- const blob=new Blob([courseDocument(c)],{type:"text/html;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="ARSNH-domaine-"+String(c.id).padStart(2,"0")+".html";
- document.body.appendChild(a);
- a.click();
- a.remove();
- URL.revokeObjectURL(url);
-};
-
-document.getElementById("searchCourse").addEventListener("input",renderCards);
-document.getElementById("levelFilter").addEventListener("change",renderCards);
-document.getElementById("courseModal").addEventListener("click",e=>{
- if(e.target.id==="courseModal")closeCourse();
+$("sampleButton").addEventListener("click",calculateSample);
+$("sampleReset").addEventListener("click",()=>{
+  $("proportion").value=50;
+  $("precision").value=5;
+  $("confidence").value="1.96";
+  $("population").value="";
+  $("nonresponse").value=10;
+  clearError("sampleError");
+  resetResult("sampleResult");
 });
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeCourse();
-});
-renderCards();
 
-})();
+/* 02 — PRÉVALENCE ET WILSON */
+
+function calculatePrevalence(){
+  runSafely("prevalenceError",()=>{
+    resetResult("prevalenceResult");
+    const cases=readInteger("cases","Le nombre de cas");
+    const total=readInteger("total","L'effectif total",1);
+    if(cases>total) throw new Error("Le nombre de cas ne peut pas dépasser l'effectif total.");
+
+    const z=1.96;
+    const p=cases/total;
+    const z2=z*z;
+    const denominator=1+z2/total;
+    const center=(p+z2/(2*total))/denominator;
+    const margin=(z*Math.sqrt(p*(1-p)/total+z2/(4*total*total)))/denominator;
+    const lower=Math.max(0,center-margin);
+    const upper=Math.min(1,center+margin);
+
+    $("prevalenceMain").textContent=fmt(p*100)+" %";
+    $("prevalenceDetails").textContent=
+      cases+" cas sur "+total+" participants. "+
+      "Intervalle de confiance de Wilson à 95 % : ["+
+      fmt(lower*100)+" % ; "+fmt(upper*100)+" %].";
+    $("prevalenceInterpretation").textContent=
+      "L'estimation ponctuelle est de "+fmt(p*100)+
+      " %. L'intervalle traduit l'incertitude statistique liée à l'effectif observé.";
+    $("prevalenceResult").hidden=false;
+  });
+}
+$("prevalenceButton").addEventListener("click",calculatePrevalence);
+$("prevalenceReset").addEventListener("click",()=>{
+  $("cases").value="";
+  $("total").value="";
+  clearError("prevalenceError");
+  resetResult("prevalenceResult");
+});
+
+/* 03 — IMC ADULTE */
+
+function calculateBMI(){
+  runSafely("bmiError",()=>{
+    resetResult("bmiResult");
+    const weight=Number($("weight").value);
+    const heightCm=Number($("height").value);
+
+    if($("weight").value.trim()===""||!Number.isFinite(weight)||weight<=0||weight>500)
+      throw new Error("Saisissez un poids valide compris entre 0 et 500 kg.");
+    if($("height").value.trim()===""||!Number.isFinite(heightCm)||heightCm<50||heightCm>250)
+      throw new Error("Saisissez une taille valide comprise entre 50 et 250 cm.");
+
+    const h=heightCm/100;
+    const bmi=weight/(h*h);
+    let classification="";
+
+    if(bmi<16) classification="Maigreur sévère";
+    else if(bmi<17) classification="Maigreur modérée";
+    else if(bmi<18.5) classification="Maigreur légère";
+    else if(bmi<25) classification="Corpulence normale";
+    else if(bmi<30) classification="Surpoids";
+    else if(bmi<35) classification="Obésité de classe I";
+    else if(bmi<40) classification="Obésité de classe II";
+    else classification="Obésité de classe III";
+
+    $("bmiMain").textContent=fmt(bmi)+" kg/m²";
+    $("bmiClassification").textContent="Classification indicative : "+classification+".";
+    $("bmiDetails").textContent=
+      "Poids : "+fmt(weight)+" kg. Taille : "+fmt(heightCm)+
+      " cm. Calcul : "+fmt(weight)+" / ("+fmt(h)+" × "+fmt(h)+").";
+    $("bmiResult").hidden=false;
+  });
+}
+$("bmiButton").addEventListener("click",calculateBMI);
+$("bmiReset").addEventListener("click",()=>{
+  $("weight").value="";
+  $("height").value="";
+  clearError("bmiError");
+  resetResult("bmiResult");
+});
+
+/* 04 — MDD ENFANT ET MDD-W */
+
+const diversityType=$("diversityType");
+const childGroups=$("childGroups");
+const womanGroups=$("womanGroups");
+
+function updateDiversityType(){
+  const isChild=diversityType.value==="child";
+  childGroups.hidden=!isChild;
+  womanGroups.hidden=isChild;
+  $("childAgeField").hidden=!isChild;
+  $("diversityInstruction").textContent=isChild
+    ?"Groupes alimentaires consommés par l'enfant au cours des dernières 24 heures"
+    :"Groupes alimentaires consommés par la femme au cours des dernières 24 heures";
+  $("diversityDescription").textContent=isChild
+    ?"Cochez les groupes consommés par l'enfant. Chaque groupe est compté une seule fois."
+    :"Cochez les groupes consommés par la femme. Chaque groupe est compté une seule fois.";
+  resetResult("diversityResult");
+  clearError("diversityError");
+}
+diversityType.addEventListener("change",updateDiversityType);
+
+function calculateDiversity(){
+  runSafely("diversityError",()=>{
+    resetResult("diversityResult");
+    const isChild=diversityType.value==="child";
+    if(isChild){
+      const age=Number($("childAge").value);
+      if(!validInteger(age)||age<6||age>23)
+        throw new Error("L'indicateur MDD enfant concerne ici les enfants âgés de 6 à 23 mois révolus.");
+    }
+
+    const container=isChild?childGroups:womanGroups;
+    const checked=[...container.querySelectorAll('input[type="checkbox"]:checked')];
+    const count=checked.length;
+    const total=isChild?8:10;
+    const threshold=5;
+    const score=count/total*100;
+    const attained=count>=threshold;
+
+    $("diversityMain").textContent=count+" / "+total+" groupes alimentaires";
+    $("diversityClassification").textContent=
+      (isChild?"MDD enfant":"MDD-W femme")+" : "+
+      (attained?"seuil de diversité alimentaire minimale atteint":"seuil de diversité alimentaire minimale non atteint")+
+      " (seuil : au moins 5 groupes).";
+    $("diversityDetails").textContent=
+      "Proportion des groupes comptabilisés : "+fmt(score)+
+      " %. Nombre de groupes retenus : "+count+" sur "+total+". "+
+      (isChild?"Population de référence : enfant de 6 à 23 mois.":"Population de référence : femme de 15 à 49 ans.");
+
+    const list=$("diversityList");
+    list.replaceChildren();
+    if(checked.length===0){
+      const li=document.createElement("li");
+      li.textContent="Aucun groupe alimentaire n'a été sélectionné.";
+      list.appendChild(li);
+    }else{
+      checked.forEach(item=>{
+        const li=document.createElement("li");
+        li.textContent=item.value;
+        list.appendChild(li);
+      });
+    }
+    $("diversityResult").hidden=false;
+  });
+}
+$("diversityButton").addEventListener("click",calculateDiversity);
+$("diversityReset").addEventListener("click",()=>{
+  document.querySelectorAll("#childGroups input,#womanGroups input").forEach(x=>x.checked=false);
+  $("childAge").value=12;
+  clearError("diversityError");
+  resetResult("diversityResult");
+});
+
+/* 05 — RR ET OR */
+
+function calculateAssociation(){
+  runSafely("associationError",()=>{
+    resetResult("associationResult");
+
+    const a=readInteger("cellA","Cellule a");
+    const b=readInteger("cellB","Cellule b");
+    const c=readInteger("cellC","Cellule c");
+    const d=readInteger("cellD","Cellule d");
+
+    if(a+b===0||c+d===0)
+      throw new Error("Chaque groupe doit contenir au moins un participant.");
+    if(a+c===0)
+      throw new Error("Aucun événement n'est observé dans les deux groupes : les mesures d'association ne peuvent pas être estimées de manière informative.");
+    if(b+d===0)
+      throw new Error("Aucun participant sans événement n'est observé : vérifiez les données.");
+
+    const correction=[a,b,c,d].some(v=>v===0);
+    const aa=correction?a+0.5:a;
+    const bb=correction?b+0.5:b;
+    const cc=correction?c+0.5:c;
+    const dd=correction?d+0.5:d;
+
+    const riskE=aa/(aa+bb);
+    const riskNE=cc/(cc+dd);
+    const rr=riskE/riskNE;
+    const or=(aa*dd)/(bb*cc);
+
+    const seRR=Math.sqrt(1/aa-1/(aa+bb)+1/cc-1/(cc+dd));
+    const seOR=Math.sqrt(1/aa+1/bb+1/cc+1/dd);
+
+    const rrLow=Math.exp(Math.log(rr)-1.96*seRR);
+    const rrHigh=Math.exp(Math.log(rr)+1.96*seRR);
+    const orLow=Math.exp(Math.log(or)-1.96*seOR);
+    const orHigh=Math.exp(Math.log(or)+1.96*seOR);
+
+    $("rrMain").textContent="Risque relatif (RR) : "+fmt(rr);
+    $("rrDetails").textContent=
+      "Risque chez les exposés : "+fmt(riskE*100)+" %. "+
+      "Risque chez les non-exposés : "+fmt(riskNE*100)+
+      " %. IC 95 % approximatif du RR : ["+fmt(rrLow)+" ; "+fmt(rrHigh)+"].";
+
+    $("orMain").textContent="Odds ratio (OR) : "+fmt(or);
+    $("orDetails").textContent=
+      "IC 95 % approximatif de l'OR : ["+fmt(orLow)+" ; "+fmt(orHigh)+"].";
+
+    let interpretation="";
+    if(rr>1) interpretation="Le risque observé est plus élevé dans le groupe exposé.";
+    else if(rr<1) interpretation="Le risque observé est plus faible dans le groupe exposé.";
+    else interpretation="Les risques observés sont identiques dans les deux groupes.";
+
+    $("associationInterpretation").textContent=interpretation+
+      " Cette association ne démontre pas, à elle seule, une relation causale.";
+
+    $("associationWarning").hidden=!correction;
+    if(correction){
+      $("associationWarning").textContent=
+        "Au moins une cellule est nulle. Une correction de 0,5 a été ajoutée à chacune des quatre cellules pour le calcul du RR, de l'OR et de leurs intervalles de confiance. Cette approximation doit être signalée et justifiée.";
+    }
+    $("associationResult").hidden=false;
+  });
+}
+$("associationButton").addEventListener("click",calculateAssociation);
+$("associationReset").addEventListener("click",()=>{
+  ["cellA","cellB","cellC","cellD"].forEach(id=>$(id).value="");
+  clearError("associationError");
+  resetResult("associationResult");
+});
+
+/* 06 — DIFFÉRENCE DE PROPORTIONS */
+
+function calculateDifference(){
+  runSafely("differenceError",()=>{
+    resetResult("differenceResult");
+    const a=readInteger("group1Cases","Le nombre de cas du groupe 1");
+    const n1=readInteger("group1Total","L'effectif du groupe 1",1);
+    const c=readInteger("group2Cases","Le nombre de cas du groupe 2");
+    const n2=readInteger("group2Total","L'effectif du groupe 2",1);
+
+    if(a>n1||c>n2)
+      throw new Error("Le nombre de cas ne peut pas dépasser l'effectif total de son groupe.");
+
+    const p1=a/n1;
+    const p2=c/n2;
+    const diff=p1-p2;
+    const se=Math.sqrt(p1*(1-p1)/n1+p2*(1-p2)/n2);
+    const low=diff-1.96*se;
+    const high=diff+1.96*se;
+
+    $("differenceMain").textContent=fmt(diff*100)+" points de pourcentage";
+    $("differenceDetails").textContent=
+      "Groupe 1 : "+fmt(p1*100)+" % ("+a+"/"+n1+"). "+
+      "Groupe 2 : "+fmt(p2*100)+" % ("+c+"/"+n2+"). "+
+      "IC 95 % approximatif de la différence : ["+
+      fmt(low*100)+" ; "+fmt(high*100)+"] points de pourcentage.";
+
+    let interpretation="";
+    if(low>0) interpretation="L'intervalle estimé est entièrement positif.";
+    else if(high<0) interpretation="L'intervalle estimé est entièrement négatif.";
+    else interpretation="L'intervalle estimé inclut zéro.";
+
+    $("differenceInterpretation").textContent=
+      interpretation+" Il s'agit d'une approximation descriptive, non d'une analyse ajustée.";
+    $("differenceResult").hidden=false;
+  });
+}
+$("differenceButton").addEventListener("click",calculateDifference);
+$("differenceReset").addEventListener("click",()=>{
+  ["group1Cases","group1Total","group2Cases","group2Total"].forEach(id=>$(id).value="");
+  clearError("differenceError");
+  resetResult("differenceResult");
+});
+
+/* COPIE DES RÉSULTATS */
+
+document.querySelectorAll("[data-copy]").forEach(button=>{
+  button.addEventListener("click",async()=>{
+    const target=$(button.dataset.copy);
+    const textContent=target.innerText;
+    try{
+      await navigator.clipboard.writeText(textContent);
+      const original=button.textContent;
+      button.textContent="Résultat copié";
+      setTimeout(()=>button.textContent=original,1800);
+    }catch(e){
+      const area=document.createElement("textarea");
+      area.value=textContent;
+      document.body.appendChild(area);
+      area.select();
+      try{
+        document.execCommand("copy");
+        button.textContent="Résultat copié";
+        setTimeout(()=>button.textContent="Copier le résultat",1800);
+      }catch(err){
+        button.textContent="Copie indisponible";
+      }
+      area.remove();
+    }
+  });
+});
+
+updateDiversityType();
 </script>
+
+</body>
+</html>
+
+:root {
+  --green:#173b32;
+  --green2:#28634d;
+  --light:#edf5ef;
+  --bg:#f5f8f6;
+  --text:#26352d;
+  --muted:#68766e;
+  --border:#dce6df;
+  --gold:#d8a94e;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+}
+
+header {
+  background:var(--green);
+  color:white;
+  padding:23px 5%;
+}
+
+.header-inner, main {
+  max-width:1100px;
+  margin:auto;
+}
+
+.brand {
+  color:#e5d29c;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+header h1 {
+  font-size:29px;
+  margin:12px 0 5px;
+}
+
+header p {
+  margin:0;
+  color:#e1eee6;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:17px;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+
+nav a:hover { color:#e5d29c; }
+
+main { padding:28px 16px 55px; }
+
+.intro, .calculator {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px;
+  margin-bottom:20px;
+}
+
+h2 {
+  color:var(--green);
+  font-size:21px;
+  margin:0 0 12px;
+}
+
+h3 {
+  color:var(--green);
+  font-size:16px;
+}
+
+.description {
+  color:var(--muted);
+  font-size:14px;
+}
+
+.tag {
+  display:inline-block;
+  background:var(--light);
+  color:var(--green);
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:12px;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:18px;
+}
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:6px;
+}
+
+.field input, .field select {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd8cf;
+  border-radius:7px;
+  background:white;
+  font-size:15px;
+  color:var(--text);
+}
+
+.field input:focus, .field select:focus {
+  outline:2px solid #a5cbb2;
+  border-color:var(--green2);
+}
+
+button {
+  border:0;
+  padding:12px 19px;
+  border-radius:7px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:17px;
+}
+
+button:hover { background:var(--green2); }
+
+.result {
+  background:#f1f7f2;
+  border:1px solid #cbded0;
+  border-radius:9px;
+  padding:18px;
+  margin-top:20px;
+}
+
+.result h3 {
+  margin-top:0;
+}
+
+.result strong {
+  color:var(--green);
+}
+
+.result-main {
+  font-size:28px;
+  font-weight:bold;
+  color:var(--green);
+  margin:5px 0;
+}
+
+.formula {
+  background:#f8faf8;
+  border-left:3px solid var(--gold);
+  padding:12px 15px;
+  margin-top:15px;
+  font-size:13px;
+  color:#59675e;
+  overflow-wrap:anywhere;
+}
+
+.warning {
+  background:#fff8e9;
+  border-left:4px solid var(--gold);
+  padding:13px;
+  margin-top:15px;
+  border-radius:5px;
+  font-size:13px;
+}
+
+.error {
+  color:#a12a2a;
+  background:#fff0f0;
+  border:1px solid #edcaca;
+  border-radius:7px;
+  padding:12px;
+  margin-top:15px;
+  font-size:13px;
+}
+
+.small {
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background:#102b24;
+  color:#dce9e0;
+  font-size:13px;
+}
+
+[hidden] { display:none !important; }
+
+@media(max-width:650px) {
+  header h1 { font-size:24px; }
+  .fields { grid-template-columns:1fr; }
+  .intro, .calculator { padding:17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      ARSNH · NUTRITION HUMAINE & RECHERCHE
+    </a>
+
+    <h1>Boîte à outils de calcul scientifique</h1>
+    <p>Des calculateurs pratiques pour les étudiants, chercheurs et professionnels de la nutrition humaine.</p>
+
+    <nav aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="formations.html">Formations</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="recherche-scientifique.html">ARSNH Search</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <span class="tag">OUTILS MÉTHODOLOGIQUES</span>
+    <h2>Calculer, analyser et interpréter</h2>
+
+    <p class="description">
+      Cette boîte à outils met à disposition des calculateurs
+      destinés aux travaux de recherche en nutrition humaine,
+      épidémiologie et santé publique.
+    </p>
+
+    <div class="warning">
+      Les résultats sont fournis à titre pédagogique et méthodologique.
+      Ils doivent être confrontés au protocole d'étude, aux hypothèses
+      statistiques et aux recommandations scientifiques applicables.
+    </div>
+  </section>
+
+  <!-- CALCULATEUR 1 : COCHRAN -->
+
+  <section class="calculator">
+    <span class="tag">OUTIL 01</span>
+    <h2>Taille de l'échantillon — Formule de Cochran</h2>
+
+    <p class="description">
+      Estimez le nombre de sujets à inclure dans une enquête
+      transversale à partir de la proportion attendue, de la précision
+      et du niveau de confiance.
+    </p>
+
+    <div class="formula">
+      n₀ = Z² × p × (1 − p) / d²
+      <br>
+      Correction pour population finie :
+      n = n₀ / [1 + (n₀ − 1) / N]
+      <br>
+      Ajustement pour non-réponse :
+      n final = n / (1 − taux de non-réponse)
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="proportion">Proportion attendue p (%)</label>
+        <input id="proportion" type="number" min="0" max="100"
+          step="0.1" value="50">
+        <div class="small">50 % par défaut en l'absence d'estimation préalable.</div>
+      </div>
+
+      <div class="field">
+        <label for="precision">Précision souhaitée d (%)</label>
+        <input id="precision" type="number" min="0.1" max="50"
+          step="0.1" value="5">
+        <div class="small">Exemple : 5 correspond à une précision de ±5 points.</div>
+      </div>
+
+      <div class="field">
+        <label for="confidence">Niveau de confiance</label>
+        <select id="confidence">
+          <option value="1.645">90 %</option>
+          <option value="1.96" selected>95 %</option>
+          <option value="2.576">99 %</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="population">Population totale N (facultatif)</label>
+        <input id="population" type="number" min="1" step="1"
+          placeholder="Ex. : 19624">
+        <div class="small">Laisser vide si la population est très grande ou inconnue.</div>
+      </div>
+
+      <div class="field">
+        <label for="nonresponse">Taux de non-réponse (%)</label>
+        <input id="nonresponse" type="number" min="0" max="99"
+          step="1" value="10">
+      </div>
+    </div>
+
+    <button id="sampleButton" type="button">
+      Calculer la taille de l'échantillon
+    </button>
+
+    <div id="sampleError" class="error" hidden></div>
+
+    <div id="sampleResult" class="result" hidden aria-live="polite">
+      <h3>Résultat du calcul</h3>
+      <div id="sampleMain" class="result-main"></div>
+      <p id="sampleDetails"></p>
+      <div id="sampleWarning" class="warning" hidden></div>
+    </div>
+  </section>
+
+  <!-- CALCULATEUR 2 : PREVALENCE -->
+
+  <section class="calculator">
+    <span class="tag">OUTIL 02</span>
+    <h2>Prévalence et intervalle de confiance à 95 %</h2>
+
+    <p class="description">
+      Calculez la prévalence d'un événement observé dans une population
+      étudiée et obtenez son intervalle de confiance à 95 %.
+    </p>
+
+    <div class="formula">
+      Prévalence (%) = (Nombre de cas / Effectif étudié) × 100
+      <br>
+      Intervalle de confiance : méthode de Wilson à 95 %.
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="cases">Nombre de cas observés</label>
+        <input id="cases" type="number" min="0" step="1"
+          placeholder="Ex. : 45">
+      </div>
+
+      <div class="field">
+        <label for="total">Effectif total étudié</label>
+        <input id="total" type="number" min="1" step="1"
+          placeholder="Ex. : 300">
+      </div>
+    </div>
+
+    <button id="prevalenceButton" type="button">
+      Calculer la prévalence
+    </button>
+
+    <div id="prevalenceError" class="error" hidden></div>
+
+    <div id="prevalenceResult" class="result" hidden aria-live="polite">
+      <h3>Résultat du calcul</h3>
+      <div id="prevalenceMain" class="result-main"></div>
+      <p id="prevalenceDetails"></p>
+      <div class="formula">
+        Méthode : intervalle de confiance de Wilson à 95 %.
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATEUR 3 : IMC -->
+
+  <section class="calculator">
+    <span class="tag">OUTIL 03</span>
+    <h2>Indice de masse corporelle (IMC) — Adulte</h2>
+
+    <p class="description">
+      Calculez l'IMC à partir du poids et de la taille chez un adulte.
+      Le résultat est comparé aux seuils de classification usuels de l'OMS.
+    </p>
+
+    <div class="formula">
+      IMC = Poids (kg) / Taille² (m²)
+    </div>
+
+    <div class="fields">
+      <div class="field">
+        <label for="weight">Poids (kg)</label>
+        <input id="weight" type="number" min="1" max="500"
+          step="0.1" placeholder="Ex. : 65">
+      </div>
+
+      <div class="field">
+        <label for="height">Taille (cm)</label>
+        <input id="height" type="number" min="50" max="250"
+          step="0.1" placeholder="Ex. : 170">
+      </div>
+    </div>
+
+    <button id="bmiButton" type="button">
+      Calculer l'IMC
+    </button>
+
+    <div id="bmiError" class="error" hidden></div>
+
+    <div id="bmiResult" class="result" hidden aria-live="polite">
+      <h3>Résultat du calcul</h3>
+      <div id="bmiMain" class="result-main"></div>
+      <p id="bmiClassification"></p>
+      <p id="bmiDetails"></p>
+    </div>
+
+    <div class="warning">
+      La classification standard de l'IMC concerne les adultes de 18 ans
+      et plus. Elle ne doit pas être utilisée pour classer les enfants,
+      les adolescents ou les femmes enceintes. L'IMC est un indicateur
+      de dépistage et ne constitue pas, à lui seul, un diagnostic clinique.
+    </div>
+  </section>
+
+  <section class="intro">
+    <h2>Une boîte à outils évolutive</h2>
+    <p class="description">
+      De nouveaux outils seront progressivement intégrés :
+      indicateurs anthropométriques de l'enfant, scores de diversité
+      alimentaire, indicateurs de sécurité alimentaire et calculs
+      épidémiologiques complémentaires.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  ARSNH — Académie de Recherche en Nutrition Humaine<br>
+  Outils pédagogiques de calcul scientifique.
+</footer>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const formatNumber = (value, digits = 2) =>
+  Number(value).toLocaleString("fr-FR", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits
+  });
+
+function showError(id, message) {
+  $(id).textContent = message;
+  $(id).hidden = false;
+}
+
+function clearError(id) {
+  $(id).textContent = "";
+  $(id).hidden = true;
+}
+
+/* OUTIL 01 : TAILLE D'ÉCHANTILLON */
+
+$("sampleButton").addEventListener("click", () => {
+  clearError("sampleError");
+  $("sampleResult").hidden = true;
+  $("sampleWarning").hidden = true;
+
+  const pPercent = Number($("proportion").value);
+  const dPercent = Number($("precision").value);
+  const z = Number($("confidence").value);
+  const populationText = $("population").value.trim();
+  const nonresponse = Number($("nonresponse").value);
+
+  if (!Number.isFinite(pPercent) || pPercent <= 0 || pPercent >= 100) {
+    showError("sampleError", "La proportion attendue doit être strictement supérieure à 0 % et inférieure à 100 %.");
+    return;
+  }
+
+  if (!Number.isFinite(dPercent) || dPercent <= 0 || dPercent >= 100) {
+    showError("sampleError", "La précision doit être strictement supérieure à 0 % et inférieure à 100 %.");
+    return;
+  }
+
+  if (!Number.isFinite(nonresponse) || nonresponse < 0 || nonresponse >= 100) {
+    showError("sampleError", "Le taux de non-réponse doit être compris entre 0 % inclus et 100 % exclu.");
+    return;
+  }
+
+  let population = null;
+
+  if (populationText !== "") {
+    population = Number(populationText);
+
+    if (!Number.isSafeInteger(population) || population <= 0) {
+      showError("sampleError", "La population totale doit être un entier strictement positif.");
+      return;
+    }
+  }
+
+  const p = pPercent / 100;
+  const d = dPercent / 100;
+
+  const n0 = (z * z * p * (1 - p)) / (d * d);
+
+  let nCorrected = n0;
+  let correctionText = "Aucune correction pour population finie appliquée.";
+
+  if (population !== null) {
+    nCorrected = n0 / (1 + ((n0 - 1) / population));
+    correctionText =
+      "Après correction pour population finie : " +
+      formatNumber(nCorrected) + " sujets.";
+  }
+
+  const nFinal = nCorrected / (1 - nonresponse / 100);
+  const n0Rounded = Math.ceil(n0);
+  const correctedRounded = Math.ceil(nCorrected);
+  const finalRounded = Math.ceil(nFinal);
+
+  $("sampleMain").textContent =
+    finalRounded.toLocaleString("fr-FR") + " sujets à recruter";
+
+  $("sampleDetails").textContent =
+    "Taille initiale de Cochran : " + formatNumber(n0) +
+    " (arrondie à " + n0Rounded + "). " +
+    correctionText + " " +
+    "Taille après prise en compte des non-réponses : " +
+    formatNumber(nFinal) + " (arrondie à " + finalRounded + ").";
+
+  if (population !== null && finalRounded > population) {
+    $("sampleWarning").textContent =
+      "Attention : le nombre de sujets à recruter dépasse la population totale indiquée. Un recensement ou une révision des hypothèses peut être nécessaire.";
+    $("sampleWarning").hidden = false;
+  }
+
+  if (population !== null && correctedRounded > population) {
+    $("sampleWarning").textContent =
+      "La taille calculée avant correction dépasse la population indiquée. Vérifiez les paramètres de l'étude et la pertinence de la correction pour population finie.";
+    $("sampleWarning").hidden = false;
+  }
+
+  $("sampleResult").hidden = false;
+});
+
+/* OUTIL 02 : PRÉVALENCE ET IC WILSON À 95 % */
+
+$("prevalenceButton").addEventListener("click", () => {
+  clearError("prevalenceError");
+  $("prevalenceResult").hidden = true;
+
+  const cases = Number($("cases").value);
+  const total = Number($("total").value);
+
+  if (!Number.isSafeInteger(cases) || cases < 0) {
+    showError("prevalenceError", "Le nombre de cas doit être un entier positif ou nul.");
+    return;
+  }
+
+  if (!Number.isSafeInteger(total) || total <= 0) {
+    showError("prevalenceError", "L'effectif total doit être un entier strictement positif.");
+    return;
+  }
+
+  if (cases > total) {
+    showError("prevalenceError", "Le nombre de cas ne peut pas dépasser l'effectif total.");
+    return;
+  }
+
+  const z = 1.96;
+  const p = cases / total;
+  const z2 = z * z;
+
+  const denominator = 1 + z2 / total;
+  const center = (p + z2 / (2 * total)) / denominator;
+
+  const margin = (
+    z * Math.sqrt(
+      (p * (1 - p) / total) +
+      (z2 / (4 * total * total))
+    )
+  ) / denominator;
+
+  const lower = Math.max(0, center - margin);
+  const upper = Math.min(1, center + margin);
+
+  $("prevalenceMain").textContent =
+    formatNumber(p * 100) + " %";
+
+ $("prevalenceDetails").textContent =
+  cases + " cas sur " + total +
+  " sujets. Intervalle de confiance à 95 % : [" +
+  formatNumber(lower * 100) + " % ; " +
+  formatNumber(upper * 100) + " %].";
+
+  $("prevalenceResult").hidden = false;
+});
+
+/* OUTIL 03 : IMC ADULTE */
+
+$("bmiButton").addEventListener("click", () => {
+  clearError("bmiError");
+  $("bmiResult").hidden = true;
+
+  const weight = Number($("weight").value);
+  const heightCm = Number($("height").value);
+
+  if (!Number.isFinite(weight) || weight <= 0 || weight > 500) {
+    showError("bmiError", "Saisissez un poids valide en kilogrammes.");
+    return;
+  }
+
+  if (!Number.isFinite(heightCm) || heightCm < 50 || heightCm > 250) {
+    showError("bmiError", "Saisissez une taille valide en centimètres.");
+    return;
+  }
+
+  const heightM = heightCm / 100;
+  const bmi = weight / (heightM * heightM);
+
+  let classification = "";
+
+  if (bmi < 16) {
+    classification = "Maigreur sévère";
+  } else if (bmi < 17) {
+    classification = "Maigreur modérée";
+  } else if (bmi < 18.5) {
+    classification = "Maigreur légère";
+  } else if (bmi < 25) {
+    classification = "Corpulence normale";
+  } else if (bmi < 30) {
+    classification = "Surpoids";
+  } else if (bmi < 35) {
+    classification = "Obésité de classe I";
+  } else if (bmi < 40) {
+    classification = "Obésité de classe II";
+  } else {
+    classification = "Obésité de classe III";
+  }
+
+  $("bmiMain").textContent = formatNumber(bmi) + " kg/m²";
+  $("bmiClassification").textContent =
+    "Classification indicative : " + classification + ".";
+
+  $("bmiDetails").textContent =
+    "Poids : " + formatNumber(weight) + " kg. Taille : " +
+    formatNumber(heightCm) + " cm.";
+
+  $("bmiResult").hidden = false;
+});
+</script>
+
 </body>
 </html>
