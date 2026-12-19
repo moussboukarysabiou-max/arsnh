@@ -8,8 +8,6 @@
 <title>Gestion des attestations — ARSNH</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
 
 <style>
 :root {
@@ -219,8 +217,17 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 </footer>
 
 <script>
+"use strict";
+
 const SUPABASE_URL = "https://srygxdxahdlypgylvkvx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
+
+if (!window.supabase) {
+  document.getElementById("loginMessage").innerHTML =
+    '<div class="message error">Le service de connexion est indisponible. Actualisez la page et vérifiez votre connexion.</div>';
+  throw new Error("Supabase JS non chargé.");
+}
+
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const DIRECTOR_NAME = "MOUSSA BOUKARY Sabiou";
@@ -233,6 +240,97 @@ let departments = [];
 let certificates = [];
 
 const $ = id => document.getElementById(id);
+
+/* =====================================================
+   CHARGEMENT FIABLE DES BIBLIOTHÈQUES PDF ET QR CODE
+   ===================================================== */
+
+function loadScriptFromSources(sources, test, libraryName) {
+  return new Promise(async (resolve, reject) => {
+    if (test()) {
+      resolve();
+      return;
+    }
+
+    for (const url of sources) {
+      try {
+        await new Promise((res, rej) => {
+          const script = document.createElement("script");
+          script.src = url;
+          script.async = true;
+
+          const timeout = setTimeout(() => {
+            script.remove();
+            rej(new Error("Délai de chargement dépassé"));
+          }, 15000);
+
+          script.onload = () => {
+            clearTimeout(timeout);
+            if (test()) res();
+            else rej(new Error("Bibliothèque non détectée"));
+          };
+
+          script.onerror = () => {
+            clearTimeout(timeout);
+            script.remove();
+            rej(new Error("Adresse inaccessible"));
+          };
+
+          document.head.appendChild(script);
+        });
+
+        resolve();
+        return;
+      } catch (error) {
+        console.warn(
+          "Échec du chargement de " + libraryName + " depuis " + url,
+          error
+        );
+      }
+    }
+
+    reject(new Error(
+      "Impossible de charger " + libraryName +
+      " depuis les sources disponibles."
+    ));
+  });
+}
+
+let librariesPromise = null;
+
+function ensurePdfLibraries() {
+  if (librariesPromise) return librariesPromise;
+
+  librariesPromise = (async () => {
+    await loadScriptFromSources(
+      [
+        "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js",
+        "https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",
+        "https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"
+      ],
+      () => !!(window.jspdf && window.jspdf.jsPDF),
+      "jsPDF"
+    );
+
+    await loadScriptFromSources(
+      [
+        "https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js",
+        "https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"
+      ],
+      () => !!(window.QRCode && window.QRCode.toDataURL),
+      "QRCode"
+    );
+  })().catch(error => {
+    librariesPromise = null;
+    throw error;
+  });
+
+  return librariesPromise;
+}
+
+/* =====================================================
+   OUTILS GÉNÉRAUX
+   ===================================================== */
 
 function showMessage(target,message,type="info") {
   $(target).innerHTML = `<div class="message ${type}">${escapeHTML(message)}</div>`;
@@ -280,27 +378,33 @@ function dateLongue(value) {
   });
 }
 
+/* =====================================================
+   AUTHENTIFICATION
+   ===================================================== */
+
 async function login(event) {
   event.preventDefault();
   clearMessage("loginMessage");
   $("loginBtn").disabled = true;
   $("loginBtn").textContent = "Connexion...";
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
+  try {
+    const email = $("email").value.trim();
+    const password = $("password").value;
 
-  const {data,error} = await db.auth.signInWithPassword({email,password});
+    const {data,error} = await db.auth.signInWithPassword({email,password});
 
-  $("loginBtn").disabled = false;
-  $("loginBtn").textContent = "Se connecter";
+    if(error) throw error;
 
-  if(error) {
+    currentUser = data.user;
+    await initializeApp();
+
+  } catch(error) {
     showMessage("loginMessage","Connexion impossible : "+error.message,"error");
-    return;
+  } finally {
+    $("loginBtn").disabled = false;
+    $("loginBtn").textContent = "Se connecter";
   }
-
-  currentUser = data.user;
-  await initializeApp();
 }
 
 $("loginForm").addEventListener("submit",login);
@@ -317,55 +421,64 @@ async function logout() {
 }
 
 async function initializeApp() {
-  const {data:profile,error} = await db
-    .from("profiles")
-    .select("id,full_name,email,role,department_id,active")
-    .eq("id",currentUser.id)
-    .single();
+  try {
+    const {data:profile,error} = await db
+      .from("profiles")
+      .select("id,full_name,email,role,department_id,active")
+      .eq("id",currentUser.id)
+      .single();
 
-  if(error || !profile) {
-    await db.auth.signOut();
-    showMessage("loginMessage","Profil utilisateur introuvable. Contactez la Direction générale.","error");
-    return;
+    if(error || !profile) {
+      await db.auth.signOut();
+      showMessage("loginMessage","Profil utilisateur introuvable. Contactez la Direction générale.","error");
+      return;
+    }
+
+    if(!profile.active || !["admin","department_manager"].includes(profile.role)) {
+      await db.auth.signOut();
+      showMessage("loginMessage","Votre compte n'est pas autorisé à accéder à cette plateforme.","error");
+      return;
+    }
+
+    if(profile.role==="department_manager" && !profile.department_id) {
+      await db.auth.signOut();
+      showMessage("loginMessage","Votre compte responsable n'est associé à aucun département.","error");
+      return;
+    }
+
+    currentProfile = profile;
+
+    $("loginSection").classList.add("hidden");
+    $("appSection").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+
+    $("welcomeTitle").textContent = profile.role==="admin"
+      ? "Administration générale"
+      : "Espace responsable de département";
+
+    $("userDescription").textContent =
+      (profile.full_name || profile.email || "Utilisateur")+" — "+
+      (profile.role==="admin" ? "Direction générale":"Responsable de département");
+
+    $("roleBadge").textContent = profile.role==="admin"
+      ? "ADMINISTRATEUR":"RESPONSABLE";
+
+    $("adminDepartmentPanel").classList.toggle("hidden",profile.role!=="admin");
+    $("adminDepartmentField").classList.toggle("hidden",profile.role!=="admin");
+    $("departmentSelect").required = profile.role==="admin";
+    $("managerDepartmentInfo").classList.toggle("hidden",profile.role!=="department_manager");
+
+    await loadDepartments();
+    await loadCertificates();
+
+  } catch(error) {
+    showMessage("loginMessage","Erreur d'initialisation : "+error.message,"error");
   }
-
-  if(!profile.active || !["admin","department_manager"].includes(profile.role)) {
-    await db.auth.signOut();
-    showMessage("loginMessage","Votre compte n'est pas autorisé à accéder à cette plateforme.","error");
-    return;
-  }
-
-  if(profile.role==="department_manager" && !profile.department_id) {
-    await db.auth.signOut();
-    showMessage("loginMessage","Votre compte responsable n'est associé à aucun département.","error");
-    return;
-  }
-
-  currentProfile = profile;
-
-  $("loginSection").classList.add("hidden");
-  $("appSection").classList.remove("hidden");
-  $("logoutBtn").classList.remove("hidden");
-
-  $("welcomeTitle").textContent = profile.role==="admin"
-    ? "Administration générale"
-    : "Espace responsable de département";
-
-  $("userDescription").textContent =
-    (profile.full_name || profile.email || "Utilisateur")+" — "+
-    (profile.role==="admin" ? "Direction générale":"Responsable de département");
-
-  $("roleBadge").textContent = profile.role==="admin"
-    ? "ADMINISTRATEUR":"RESPONSABLE";
-
-  $("adminDepartmentPanel").classList.toggle("hidden",profile.role!=="admin");
-  $("adminDepartmentField").classList.toggle("hidden",profile.role!=="admin");
-  $("departmentSelect").required = profile.role==="admin";
-  $("managerDepartmentInfo").classList.toggle("hidden",profile.role!=="department_manager");
-
-  await loadDepartments();
-  await loadCertificates();
 }
+
+/* =====================================================
+   DÉPARTEMENTS
+   ===================================================== */
 
 async function loadDepartments() {
   const {data,error} = await db
@@ -397,6 +510,10 @@ async function loadDepartments() {
       "Département associé à votre compte : "+(department?.name || "Département non disponible");
   }
 }
+
+/* =====================================================
+   REGISTRE DES ATTESTATIONS
+   ===================================================== */
 
 async function loadCertificates() {
   const {data,error} = await db
@@ -470,6 +587,10 @@ function renderCertificates() {
   }).join("");
 }
 
+/* =====================================================
+   NOUVELLE DEMANDE
+   ===================================================== */
+
 $("requestForm").addEventListener("submit",async event=>{
   event.preventDefault();
   clearMessage("appMessage");
@@ -478,47 +599,49 @@ $("requestForm").addEventListener("submit",async event=>{
   button.disabled = true;
   button.textContent = "Enregistrement...";
 
-  let departmentId = null;
+  try {
+    let departmentId = null;
 
-  if(currentProfile.role==="department_manager") {
-    departmentId = currentProfile.department_id;
-  } else {
-    departmentId = $("departmentSelect").value;
-  }
+    if(currentProfile.role==="department_manager") {
+      departmentId = currentProfile.department_id;
+    } else {
+      departmentId = $("departmentSelect").value;
+    }
 
-  if(!departmentId) {
+    if(!departmentId) {
+      throw new Error("Veuillez sélectionner le département concerné.");
+    }
+
+    const payload = {
+      department_id:departmentId,
+      beneficiary_name:$("beneficiary").value.trim(),
+      beneficiary_email:$("beneficiaryEmail").value.trim() || null,
+      certificate_type:$("certificateType").value,
+      title:$("certificateTitle").value.trim(),
+      description:$("certificateDescription").value.trim() || null,
+      issue_date:$("activityDate").value || null,
+      status:"pending",
+      requested_by:currentUser.id
+    };
+
+    const {error} = await db.from("certificates").insert(payload);
+    if(error) throw error;
+
+    $("requestForm").reset();
+    showMessage("appMessage","Demande enregistrée et transmise à la Direction générale.","success");
+    await loadCertificates();
+
+  } catch(error) {
+    showMessage("appMessage","Erreur lors de l'enregistrement : "+error.message,"error");
+  } finally {
     button.disabled = false;
     button.textContent = "Enregistrer la demande";
-    showMessage("appMessage","Veuillez sélectionner le département concerné.","error");
-    return;
   }
-
-  const payload = {
-    department_id:departmentId,
-    beneficiary_name:$("beneficiary").value.trim(),
-    beneficiary_email:$("beneficiaryEmail").value.trim() || null,
-    certificate_type:$("certificateType").value,
-    title:$("certificateTitle").value.trim(),
-    description:$("certificateDescription").value.trim() || null,
-    issue_date:$("activityDate").value || null,
-    status:"pending",
-    requested_by:currentUser.id
-  };
-
-  const {error} = await db.from("certificates").insert(payload);
-
-  button.disabled = false;
-  button.textContent = "Enregistrer la demande";
-
-  if(error) {
-    showMessage("appMessage","Erreur lors de l'enregistrement : "+error.message,"error");
-    return;
-  }
-
-  $("requestForm").reset();
-  showMessage("appMessage","Demande enregistrée et transmise à la Direction générale.","success");
-  await loadCertificates();
 });
+
+/* =====================================================
+   APPROBATION, REJET ET RÉVOCATION
+   ===================================================== */
 
 async function approveCertificate(id) {
   if(!confirm("Confirmer l'approbation de cette demande ?")) return;
@@ -583,7 +706,7 @@ async function revokeCertificate(id) {
 }
 
 /* =====================================================
-   GÉNÉRATION DU PDF
+   GÉNÉRATION DU CERTIFICAT PDF
    ===================================================== */
 
 async function downloadCertificate(id) {
@@ -599,14 +722,17 @@ async function downloadCertificate(id) {
     return;
   }
 
-  if(!window.jspdf || !window.QRCode) {
-    alert("Les bibliothèques PDF ou QR code ne sont pas chargées. Vérifiez votre connexion Internet et actualisez la page.");
-    return;
-  }
-
   try {
+    showMessage("appMessage","Chargement des outils de génération du PDF...","info");
+
+    await ensurePdfLibraries();
+
     const {jsPDF} = window.jspdf;
-    const pdf = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+    const pdf = new jsPDF({
+      orientation:"portrait",
+      unit:"mm",
+      format:"a4"
+    });
 
     const green = [23,59,50];
     const gold = [216,169,78];
@@ -638,7 +764,7 @@ async function downloadCertificate(id) {
     pdf.setLineWidth(0.35);
     pdf.rect(15,15,180,267);
 
-    // En-tête institutionnel
+    // En-tête
     pdf.setTextColor(...green);
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(21);
@@ -660,15 +786,14 @@ async function downloadCertificate(id) {
     pdf.setTextColor(...green);
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(19);
+
     const title = "ATTESTATION DE "+typeLabel(cert.certificate_type).toUpperCase();
     pdf.text(title,pageW/2,66,{align:"center"});
 
     pdf.setFont("helvetica","normal");
     pdf.setTextColor(...dark);
     pdf.setFontSize(11);
-
-    const intro = "La Direction générale de l'ARSNH atteste que :";
-    pdf.text(intro,pageW/2,83,{align:"center"});
+    pdf.text("La Direction générale de l'ARSNH atteste que :",pageW/2,83,{align:"center"});
 
     // Bénéficiaire
     pdf.setFont("helvetica","bold");
@@ -690,6 +815,7 @@ async function downloadCertificate(id) {
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(13);
     pdf.setTextColor(...green);
+
     const activityLines = pdf.splitTextToSize(activity,150);
     pdf.text(activityLines,pageW/2,y,{align:"center"});
 
@@ -699,13 +825,14 @@ async function downloadCertificate(id) {
       pdf.setFont("helvetica","normal");
       pdf.setFontSize(9);
       pdf.setTextColor(...dark);
-      const descLines = pdf.splitTextToSize(description,145);
+
+      const descLines = pdf.splitTextToSize(description,145).slice(0,5);
       pdf.text(descLines,pageW/2,y,{align:"center"});
       y += descLines.length*5 + 8;
     }
 
     // Tableau d'informations
-    y = Math.max(y,155);
+    y = Math.min(Math.max(y,155),175);
 
     const details = [
       ["Département",department],
@@ -719,6 +846,7 @@ async function downloadCertificate(id) {
 
     details.forEach((item,i)=>{
       const lineY = y+9+i*11;
+
       pdf.setFont("helvetica","bold");
       pdf.setFontSize(9);
       pdf.setTextColor(...green);
@@ -726,7 +854,7 @@ async function downloadCertificate(id) {
 
       pdf.setFont("helvetica","normal");
       pdf.setTextColor(...dark);
-      pdf.text(String(item[1]),90,lineY);
+      pdf.text(pdf.splitTextToSize(String(item[1]),85),90,lineY);
     });
 
     y += details.length*11+20;
@@ -736,7 +864,7 @@ async function downloadCertificate(id) {
     pdf.setTextColor(...dark);
     pdf.text("Fait à Ouagadougou, le "+new Date().toLocaleDateString("fr-FR"),pageW/2,y,{align:"center"});
 
-    // Zone signature et cachet
+    // Signature manuscrite laissée vide
     const signY = 218;
 
     pdf.setFont("helvetica","bold");
@@ -744,21 +872,23 @@ async function downloadCertificate(id) {
     pdf.setTextColor(...green);
     pdf.text("LE DIRECTEUR GÉNÉRAL",52,signY,{align:"center"});
 
+    pdf.setDrawColor(190,200,192);
+    pdf.setLineWidth(0.35);
+    pdf.line(22,signY+31,82,signY+31);
+
     pdf.setFont("helvetica","normal");
+    pdf.setFontSize(7);
+    pdf.text("Signature manuscrite",52,signY+27,{align:"center"});
+
     pdf.setFontSize(9);
+    pdf.setTextColor(...dark);
     pdf.text(DIRECTOR_NAME,52,signY+37,{align:"center"});
+
     pdf.setFontSize(8);
     pdf.setTextColor(...muted);
     pdf.text(DIRECTOR_TITLE+" — ARSNH",52,signY+43,{align:"center"});
 
-    // Espace blanc de signature manuscrite
-    pdf.setDrawColor(190,200,192);
-    pdf.setLineWidth(0.35);
-    pdf.line(22,signY+31,82,signY+31);
-    pdf.setFontSize(7);
-    pdf.text("Signature manuscrite",52,signY+27,{align:"center"});
-
-    // Cachet graphique circulaire
+    // Modèle graphique de cachet, à valider avant usage officiel
     const cx = 151;
     const cy = signY+20;
 
@@ -784,12 +914,12 @@ async function downloadCertificate(id) {
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(5.5);
     pdf.text("NUTRITION HUMAINE",cx,cy+9,{align:"center"});
+
     pdf.setFont("helvetica","bold");
     pdf.setFontSize(6);
     pdf.text("ARSNH",cx,cy+13,{align:"center"});
 
-    // QR code : référence et données de l'attestation.
-    // Il ne remplace pas une page publique de vérification.
+    // QR code avec les données de référence
     const qrPayload = JSON.stringify({
       organisme:"ARSNH",
       numero:number,
@@ -799,7 +929,7 @@ async function downloadCertificate(id) {
       statut:"approved"
     });
 
-    const qrData = await QRCode.toDataURL(qrPayload,{
+    const qrData = await window.QRCode.toDataURL(qrPayload,{
       width:300,
       margin:1,
       errorCorrectionLevel:"M"
@@ -818,24 +948,47 @@ async function downloadCertificate(id) {
 
     pdf.setFontSize(6.5);
     pdf.setTextColor(...muted);
-    pdf.text("Cette attestation ne constitue pas un diplôme ni une équivalence académique.",pageW/2,288,{align:"center"});
+    pdf.text(
+      "Cette attestation ne constitue pas un diplôme ni une équivalence académique.",
+      pageW/2,288,{align:"center"}
+    );
 
     pdf.save("ARSNH-"+number+".pdf");
 
-    showMessage("appMessage","Le PDF a été généré. Vous pouvez maintenant l'ouvrir, l'imprimer et signer dans l'espace réservé.","success");
+    showMessage(
+      "appMessage",
+      "Le PDF a été généré. Vous pouvez maintenant l'ouvrir, l'imprimer et signer dans l'espace réservé.",
+      "success"
+    );
 
   } catch(error) {
-    console.error(error);
-    alert("Erreur pendant la création du PDF : "+error.message);
+    console.error("Erreur de génération PDF :",error);
+    showMessage(
+      "appMessage",
+      "Échec de génération du PDF : "+error.message+
+      ". Vérifiez votre connexion Internet et réessayez.",
+      "error"
+    );
   }
 }
 
-// Restaurer une session existante
+/* =====================================================
+   RESTAURATION DE SESSION
+   ===================================================== */
+
 (async function restoreSession(){
-  const {data:{session}} = await db.auth.getSession();
-  if(session) {
-    currentUser = session.user;
-    await initializeApp();
+  try {
+    const {data:{session},error} = await db.auth.getSession();
+
+    if(error) throw error;
+
+    if(session) {
+      currentUser = session.user;
+      await initializeApp();
+    }
+  } catch(error) {
+    console.error("Restauration de session impossible :",error);
+    showMessage("loginMessage","Impossible de restaurer la session : "+error.message,"error");
   }
 })();
 </script>
