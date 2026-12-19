@@ -1,0 +1,1720 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Boîte à outils du chercheur ARSNH : méthodologie, protocoles, collecte, biostatistiques, analyse des données, rédaction scientifique, éthique et modèles pratiques en nutrition humaine et santé publique.">
+<meta name="theme-color" content="#173b32">
+<title>Boîte à outils du chercheur | ARSNH</title>
+
+<style>
+:root{
+  --green:#173b32;
+  --green2:#214c40;
+  --green3:#2d6654;
+  --gold:#c48a45;
+  --gold2:#d8a94e;
+  --ink:#26332e;
+  --muted:#65736c;
+  --bg:#f4f7f4;
+  --white:#fff;
+  --border:#dce6df;
+  --soft:#eaf1ec;
+  --shadow:0 10px 30px rgba(23,59,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+}
+a{color:var(--green2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1180px,92%);margin:auto}
+header{
+  background:var(--green);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px rgba(0,0,0,.15);
+}
+.nav{
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+  font-weight:800;
+  white-space:nowrap;
+}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand small{display:block;font-size:10px;font-weight:400;color:#d9e7df}
+nav{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:5px;
+}
+nav a{
+  color:white;
+  font-size:12px;
+  padding:8px 9px;
+  border-radius:5px;
+}
+nav a:hover,nav a.active{background:rgba(255,255,255,.14);text-decoration:none}
+nav .nav-cta{background:var(--gold);color:#17251e;font-weight:bold}
+.menu-toggle{
+  display:none;
+  border:1px solid rgba(255,255,255,.35);
+  background:transparent;
+  color:white;
+  border-radius:6px;
+  padding:8px 12px;
+  font-size:20px;
+}
+.hero{
+  background:linear-gradient(120deg,#173b32,#285b49);
+  color:white;
+  padding:65px 0 55px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  right:-100px;top:-180px;
+  box-shadow:0 0 0 45px rgba(255,255,255,.025),0 0 0 90px rgba(255,255,255,.02);
+}
+.eyebrow{
+  color:#f0c77f;
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.15;margin:15px 0}
+.hero p{max-width:850px;color:#e0ebe4;font-size:17px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:11px 17px;
+  border-radius:6px;
+  border:1px solid transparent;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:13px;
+}
+.btn-primary{background:var(--gold);color:#17251e}
+.btn-light{background:white;color:var(--green)}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--green)}
+.btn:hover{filter:brightness(.96);text-decoration:none}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:30px;
+  max-width:850px;
+}
+.stat{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:9px;
+  padding:13px;
+}
+.stat strong{display:block;font-size:23px;color:#f1c779}
+.stat span{font-size:12px;color:#e1e9e4}
+.section{padding:48px 0}
+.section-heading{margin-bottom:25px}
+.section-label{
+  color:var(--gold);
+  text-transform:uppercase;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+h2{color:var(--green);font-size:27px;line-height:1.3;margin:7px 0 12px}
+h3{color:var(--green);margin-top:0}
+.lead{color:var(--muted);max-width:900px}
+.notice{
+  border-left:4px solid var(--gold);
+  background:#fff8ed;
+  padding:15px 18px;
+  border-radius:5px;
+  margin:20px 0;
+}
+.search-panel{
+  background:white;
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:12px;
+  padding:20px;
+  margin-top:-25px;
+  position:relative;
+  z-index:2;
+}
+.search-controls{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd8ce;
+  border-radius:6px;
+  font:inherit;
+  background:white;
+  color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #c48a45;
+  border-color:var(--gold);
+}
+.results-count{font-size:12px;color:var(--muted);margin-top:10px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:21px;
+  box-shadow:0 4px 15px rgba(23,59,50,.035);
+  display:flex;
+  flex-direction:column;
+  min-height:245px;
+}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);transition:.2s}
+.card-icon{font-size:28px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted);margin-top:0}
+.card ul{padding-left:18px;font-size:13px;color:var(--ink)}
+.card .card-link{margin-top:auto;font-weight:bold;font-size:13px}
+.tag{
+  display:inline-block;
+  background:var(--soft);
+  color:var(--green);
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
+  margin:2px 3px 8px 0;
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:23px;
+  margin-bottom:18px;
+}
+.panel p,.panel li{font-size:14px}
+.panel ul,.panel ol{padding-left:22px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:white;font-size:13px}
+th,td{border:1px solid var(--border);padding:11px;text-align:left;vertical-align:top}
+th{background:var(--green);color:white}
+tr:nth-child(even){background:#f7faf7}
+.download-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.download-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px;background:white;border:1px solid var(--border);border-radius:7px;
+}
+.download-item strong{font-size:13px;color:var(--green)}
+.download-item small{display:block;color:var(--muted);font-size:11px}
+.small-btn{
+  border:0;background:var(--green);color:white;padding:8px 10px;
+  border-radius:5px;cursor:pointer;font-size:11px;font-weight:bold;
+  white-space:nowrap;
+}
+.small-btn:hover{background:var(--green3)}
+.workflow{
+  counter-reset:step;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.workflow-item{
+  background:white;border:1px solid var(--border);border-radius:8px;padding:16px;
+}
+.workflow-item:before{
+  counter-increment:step;content:counter(step);
+  display:grid;place-items:center;width:30px;height:30px;
+  border-radius:50%;background:var(--green);color:white;font-weight:bold;margin-bottom:10px;
+}
+.workflow-item strong{display:block;color:var(--green);font-size:13px}
+.workflow-item p{font-size:12px;color:var(--muted);margin-bottom:0}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.resource{
+  padding:16px;background:white;border:1px solid var(--border);border-radius:8px;
+}
+.resource strong{display:block;color:var(--green);font-size:14px}
+.resource p{font-size:12px;color:var(--muted)}
+.resource a{font-weight:bold;font-size:12px}
+.checklist{list-style:none;padding:0!important}
+.checklist li{padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.checklist input{width:auto;margin-right:9px}
+.progress-track{height:9px;background:#e5ece7;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--gold);transition:.2s}
+.progress-text{font-size:12px;color:var(--muted);margin:7px 0}
+footer{background:#102b24;color:#dce7e0;padding:35px 0 20px;margin-top:35px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+footer a{color:#e4c17e}
+footer p,footer li{font-size:12px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:15px;margin-top:22px;font-size:11px;color:#b8c9bf}
+.hidden{display:none!important}
+@media(max-width:1000px){
+  .nav{align-items:flex-start}
+  nav{gap:2px}
+  nav a{font-size:11px;padding:7px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+  .nav{align-items:center}
+  .menu-toggle{display:block}
+  nav{
+    display:none;position:absolute;left:0;right:0;top:68px;
+    background:var(--green);padding:12px 4%;
+    align-items:stretch;flex-direction:column;
+    max-height:75vh;overflow:auto;
+  }
+  nav.open{display:flex}
+  nav a{font-size:13px;padding:10px}
+  .hero{padding:45px 0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .search-controls,.two-col,.footer-grid{grid-template-columns:1fr}
+  .grid,.resource-grid{grid-template-columns:1fr}
+  .download-list{grid-template-columns:1fr}
+  .workflow{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+  header,.hero-actions,.search-panel,.small-btn,footer{display:none!important}
+  body{background:white}
+  .section{padding:15px 0}
+  .card,.panel{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="index.html">
+      <img src="logo_EwMO.svg" alt="Logo ARSNH">
+      <span>ARSNH<small>Nutrition humaine &amp; recherche</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+    <nav id="mainNav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="formations.html">Formations</a>
+      <a class="active" href="boite-a-outils.html">Boîte à outils</a>
+      <a href="skills.html">Compétences</a>
+      <a href="ressources.html">Ressources</a>
+      <a href="laboratoire-donnees.html">Laboratoire des données</a>
+      <a href="https://moussboukarysabiou-max.github.io/arsnh/centre-veille-scientifique/">Centre de veille</a>
+      <a href="outils-calcul.html">Outils de calcul</a>
+      <a href="evaluation-anthropometrique.html">Évaluation OMS</a>
+      <a href="diversite-alimentaire.html">Diversité alimentaire mère-enfant</a>
+      <a class="nav-cta" href="recherche-scientifique.html">Recherche scientifique</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">ARSNH · Centre pratique de méthodologie scientifique</span>
+    <h1>Boîte à outils du chercheur</h1>
+    <p>
+      Un environnement méthodologique et documentaire pour concevoir,
+      conduire, analyser et valoriser des travaux scientifiques en nutrition
+      humaine, alimentation, épidémiologie et santé publique.
+    </p>
+    <p>
+      Des guides structurés, des modèles de travail, des procédures,
+      des ressources institutionnelles et des outils pratiques pour
+      améliorer la qualité et la reproductibilité de la recherche.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#catalogue">Explorer les outils</a>
+      <a class="btn btn-light" href="#modeles">Accéder aux modèles</a>
+      <a class="btn btn-light" href="#workflow">Suivre les étapes d'une recherche</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>10</strong><span>Domaines d'accompagnement</span></div>
+      <div class="stat"><strong>8</strong><span>Étapes du parcours de recherche</span></div>
+      <div class="stat"><strong>12+</strong><span>Modèles et canevas pratiques</span></div>
+      <div class="stat"><strong>100 %</strong><span>Orientation méthodologique</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="search-panel">
+    <h3>Rechercher dans la boîte à outils</h3>
+    <div class="search-controls">
+      <input id="toolSearch" type="search" placeholder="Ex. protocole, échantillonnage, KoboToolbox, biais, Zotero...">
+      <select id="categoryFilter">
+        <option value="all">Toutes les catégories</option>
+        <option value="conception">Conception de recherche</option>
+        <option value="methodes">Méthodologie</option>
+        <option value="collecte">Collecte des données</option>
+        <option value="analyse">Analyse des données</option>
+        <option value="redaction">Rédaction scientifique</option>
+        <option value="evaluation">Évaluation critique</option>
+        <option value="ethique">Éthique et intégrité</option>
+        <option value="publication">Publication scientifique</option>
+      </select>
+      <select id="levelFilter">
+        <option value="all">Tous les niveaux</option>
+        <option value="initiation">Initiation</option>
+        <option value="intermediaire">Intermédiaire</option>
+        <option value="avance">Avancé</option>
+      </select>
+    </div>
+    <div class="results-count" id="resultsCount" aria-live="polite">Affichage de toutes les rubriques.</div>
+  </div>
+</div>
+
+<section class="section container" id="presentation">
+  <div class="section-heading">
+    <span class="section-label">Positionnement</span>
+    <h2>Un espace de travail scientifique structuré</h2>
+    <p class="lead">
+      La qualité d'une recherche ne dépend pas uniquement de la maîtrise
+      d'un logiciel ou de la rédaction d'un document. Elle repose sur une
+      chaîne cohérente de décisions : question pertinente, méthode adaptée,
+      données fiables, analyse appropriée, interprétation prudente et
+      diffusion transparente.
+    </p>
+  </div>
+
+  <div class="notice">
+    <strong>Principe directeur :</strong> chaque outil doit répondre à un
+    besoin méthodologique clairement identifié. Un modèle ne remplace pas
+    le jugement scientifique, et une procédure standardisée ne dispense
+    jamais de justifier les choix propres à chaque étude.
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h3>Mission de la boîte à outils</h3>
+      <p>
+        Mettre à disposition des ressources opérationnelles permettant aux
+        étudiants, chercheurs, enseignants et professionnels de mieux
+        planifier leurs travaux, documenter leurs décisions, limiter les
+        erreurs méthodologiques et produire des résultats interprétables.
+      </p>
+      <ul>
+        <li>Faciliter la conception des protocoles de recherche.</li>
+        <li>Harmoniser les pratiques de collecte et de gestion des données.</li>
+        <li>Renforcer la qualité des analyses statistiques.</li>
+        <li>Améliorer la rédaction et la présentation des résultats.</li>
+        <li>Promouvoir la transparence et l'intégrité scientifiques.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Publics concernés</h3>
+      <ul>
+        <li>Étudiants en Licence, Master et Doctorat.</li>
+        <li>Jeunes chercheurs et doctorants.</li>
+        <li>Enseignants et encadreurs scientifiques.</li>
+        <li>Professionnels de la nutrition et de la santé publique.</li>
+        <li>Équipes de recherche et organisations de développement.</li>
+        <li>Responsables de programmes et gestionnaires de données.</li>
+      </ul>
+      <p>
+        Les ressources sont conçues pour être adaptées aux contextes
+        universitaires, sanitaires et communautaires, notamment en Afrique
+        de l'Ouest.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="catalogue">
+  <div class="section-heading">
+    <span class="section-label">Catalogue opérationnel</span>
+    <h2>Les domaines de la boîte à outils</h2>
+    <p class="lead">
+      Chaque domaine présente les principales opérations à maîtriser,
+      les documents à produire et les points de vigilance à vérifier.
+    </p>
+  </div>
+
+  <div class="grid" id="toolGrid">
+
+    <article class="card tool-card" data-category="conception" data-level="initiation intermediaire avance">
+      <div class="card-icon">🎯</div>
+      <span class="tag">Conception</span>
+      <h3>01 · Formulation de la question de recherche</h3>
+      <p>Transformer un problème général en une question scientifique précise, pertinente, faisable et documentée.</p>
+      <ul>
+        <li>Délimitation du problème et justification.</li>
+        <li>Cadre conceptuel et revue préliminaire.</li>
+        <li>Question PICO, PECO ou SPIDER selon le sujet.</li>
+        <li>Objectif général, objectifs spécifiques et hypothèses.</li>
+        <li>Définition des concepts et variables principales.</li>
+      </ul>
+      <a class="card-link" href="#question">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="methodes" data-level="initiation intermediaire avance">
+      <div class="card-icon">🧭</div>
+      <span class="tag">Méthodologie</span>
+      <h3>02 · Plans d'étude et protocoles</h3>
+      <p>Choisir un dispositif d'étude cohérent avec la question, la population, les contraintes et le niveau de preuve recherché.</p>
+      <ul>
+        <li>Études transversales, cohortes et cas-témoins.</li>
+        <li>Essais expérimentaux et études quasi expérimentales.</li>
+        <li>Études qualitatives et méthodes mixtes.</li>
+        <li>Critères d'inclusion et de non-inclusion.</li>
+        <li>Procédure de recrutement et calendrier.</li>
+      </ul>
+      <a class="card-link" href="#protocoles">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="methodes" data-level="intermediaire avance">
+      <div class="card-icon">🧮</div>
+      <span class="tag">Échantillonnage</span>
+      <h3>03 · Population et taille d'échantillon</h3>
+      <p>Définir la population cible, la population source, l'unité statistique et une stratégie d'échantillonnage justifiée.</p>
+      <ul>
+        <li>Échantillonnage probabiliste et non probabiliste.</li>
+        <li>Calcul pour estimation d'une proportion.</li>
+        <li>Calcul pour comparaison de groupes.</li>
+        <li>Effet de grappe et correction de population finie.</li>
+        <li>Prise en compte de la non-réponse.</li>
+      </ul>
+      <a class="card-link" href="#echantillonnage">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="collecte" data-level="initiation intermediaire">
+      <div class="card-icon">📋</div>
+      <span class="tag">Collecte</span>
+      <h3>04 · Questionnaires et outils de terrain</h3>
+      <p>Construire des instruments de collecte cohérents avec les objectifs et les indicateurs de l'étude.</p>
+      <ul>
+        <li>Questionnaires structurés et guides d'entretien.</li>
+        <li>Définition des modalités de réponse.</li>
+        <li>Filtres, contrôles et sauts logiques.</li>
+        <li>Prétest, traduction et adaptation culturelle.</li>
+        <li>Manuel enquêteur et supervision.</li>
+      </ul>
+      <a class="card-link" href="#collecte">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="collecte" data-level="intermediaire avance">
+      <div class="card-icon">📱</div>
+      <span class="tag">Collecte numérique</span>
+      <h3>05 · KoboToolbox et collecte mobile</h3>
+      <p>Concevoir des formulaires numériques, sécuriser la collecte et contrôler la qualité des données recueillies.</p>
+      <ul>
+        <li>Structure XLSForm et types de questions.</li>
+        <li>Contraintes, pertinence et calculs automatiques.</li>
+        <li>Gestion des utilisateurs et droits d'accès.</li>
+        <li>Tests avant déploiement.</li>
+        <li>Export et documentation des données.</li>
+      </ul>
+      <a class="card-link" href="#kobo">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="analyse" data-level="intermediaire avance">
+      <div class="card-icon">🗃️</div>
+      <span class="tag">Gestion des données</span>
+      <h3>06 · Organisation et nettoyage des bases</h3>
+      <p>Structurer les fichiers, documenter les variables et identifier les incohérences avant toute analyse.</p>
+      <ul>
+        <li>Dictionnaire de données et codification.</li>
+        <li>Valeurs manquantes et doublons.</li>
+        <li>Contrôles de cohérence et valeurs aberrantes.</li>
+        <li>Traçabilité des transformations.</li>
+        <li>Sauvegarde et versionnement des fichiers.</li>
+      </ul>
+      <a class="card-link" href="#gestion">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="analyse" data-level="initiation intermediaire avance">
+      <div class="card-icon">📊</div>
+      <span class="tag">Statistiques</span>
+      <h3>07 · Biostatistiques et analyses</h3>
+      <p>Choisir les méthodes statistiques selon le type de variable, le plan d'étude et la question analytique.</p>
+      <ul>
+        <li>Statistiques descriptives et distributions.</li>
+        <li>Tests d'association et comparaison.</li>
+        <li>Intervalles de confiance et tailles d'effet.</li>
+        <li>Régression linéaire et logistique.</li>
+        <li>Confusion, interaction et analyses ajustées.</li>
+      </ul>
+      <a class="card-link" href="#statistiques">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="redaction" data-level="initiation intermediaire avance">
+      <div class="card-icon">✍️</div>
+      <span class="tag">Rédaction</span>
+      <h3>08 · Mémoire, thèse et article scientifique</h3>
+      <p>Organiser un manuscrit selon les exigences scientifiques, argumenter les choix et présenter les résultats sans extrapolation.</p>
+      <ul>
+        <li>Structure IMRaD et logique argumentative.</li>
+        <li>Introduction et problématique.</li>
+        <li>Matériels et méthodes reproductibles.</li>
+        <li>Résultats, tableaux et figures.</li>
+        <li>Discussion, limites et conclusion.</li>
+      </ul>
+      <a class="card-link" href="#redaction">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="evaluation" data-level="intermediaire avance">
+      <div class="card-icon">🔍</div>
+      <span class="tag">Lecture critique</span>
+      <h3>09 · Évaluation de la qualité scientifique</h3>
+      <p>Examiner la validité interne, les biais, la précision, la cohérence et la transférabilité des résultats.</p>
+      <ul>
+        <li>Risque de biais de sélection et d'information.</li>
+        <li>Facteurs de confusion.</li>
+        <li>Validité interne et externe.</li>
+        <li>Précision et interprétation des estimations.</li>
+        <li>Outils de lecture critique adaptés au plan d'étude.</li>
+      </ul>
+      <a class="card-link" href="#critique">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="ethique" data-level="initiation intermediaire avance">
+      <div class="card-icon">⚖️</div>
+      <span class="tag">Éthique</span>
+      <h3>10 · Éthique, intégrité et protection des données</h3>
+      <p>Protéger les participants, garantir la confidentialité et prévenir les pratiques scientifiques inappropriées.</p>
+      <ul>
+        <li>Information et consentement éclairé.</li>
+        <li>Confidentialité et minimisation des données.</li>
+        <li>Autorisations éthiques et administratives.</li>
+        <li>Conflits d'intérêts et transparence.</li>
+        <li>Plagiat, fabrication et falsification.</li>
+      </ul>
+      <a class="card-link" href="#ethique">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="publication" data-level="intermediaire avance">
+      <div class="card-icon">📚</div>
+      <span class="tag">Documentation</span>
+      <h3>11 · Recherche bibliographique et références</h3>
+      <p>Construire une stratégie documentaire reproductible, gérer les références et assurer la traçabilité des sources.</p>
+      <ul>
+        <li>PubMed, Europe PMC, OpenAlex et Crossref.</li>
+        <li>Descripteurs MeSH et mots-clés libres.</li>
+        <li>Opérateurs booléens et équations de recherche.</li>
+        <li>Déduplication et sélection documentaire.</li>
+        <li>Zotero, RIS et BibTeX.</li>
+      </ul>
+      <a class="card-link" href="#bibliographie">Consulter le guide ↓</a>
+    </article>
+
+    <article class="card tool-card" data-category="publication" data-level="intermediaire avance">
+      <div class="card-icon">🌍</div>
+      <span class="tag">Valorisation</span>
+      <h3>12 · Publication et diffusion scientifique</h3>
+      <p>Préparer la soumission d'un manuscrit, choisir une revue pertinente et valoriser les résultats de façon responsable.</p>
+      <ul>
+        <li>Choix de la revue et adéquation éditoriale.</li>
+        <li>Instructions aux auteurs.</li>
+        <li>Résumé structuré et mots-clés.</li>
+        <li>Réponse aux évaluateurs.</li>
+        <li>Diffusion, archivage et science ouverte.</li>
+      </ul>
+      <a class="card-link" href="#publication">Consulter le guide ↓</a>
+    </article>
+
+  </div>
+  <p id="noResults" class="notice hidden">Aucune rubrique ne correspond à cette recherche. Essayez un autre terme ou réinitialisez les filtres.</p>
+</section>
+
+<section class="section container" id="workflow">
+  <div class="section-heading">
+    <span class="section-label">Parcours scientifique</span>
+    <h2>Les huit étapes d'un travail de recherche</h2>
+    <p class="lead">Une recherche rigoureuse suit une progression logique. Chaque étape produit des documents et des décisions qui doivent pouvoir être vérifiés.</p>
+  </div>
+  <div class="workflow">
+    <div class="workflow-item"><strong>Identifier le problème</strong><p>Décrire le contexte, les connaissances disponibles, les lacunes et la pertinence scientifique.</p></div>
+    <div class="workflow-item"><strong>Formuler la question</strong><p>Définir la question, les objectifs, les hypothèses et les concepts principaux.</p></div>
+    <div class="workflow-item"><strong>Construire le protocole</strong><p>Choisir le plan d'étude, la population, l'échantillonnage et les méthodes de mesure.</p></div>
+    <div class="workflow-item"><strong>Préparer les instruments</strong><p>Élaborer les questionnaires, dictionnaires, procédures et outils de collecte.</p></div>
+    <div class="workflow-item"><strong>Collecter les données</strong><p>Former les enquêteurs, prétester, superviser et contrôler la qualité du terrain.</p></div>
+    <div class="workflow-item"><strong>Analyser les données</strong><p>Nettoyer, décrire, analyser et documenter les résultats selon le plan prévu.</p></div>
+    <div class="workflow-item"><strong>Interpréter les résultats</strong><p>Discuter les résultats, les biais, les limites, la cohérence et la transférabilité.</p></div>
+    <div class="workflow-item"><strong>Rédiger et valoriser</strong><p>Produire un mémoire, un article, un rapport ou une communication scientifique.</p></div>
+  </div>
+</section>
+
+<section class="section container" id="question">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 01</span>
+    <h2>Formuler une question de recherche pertinente</h2>
+  </div>
+  <div class="panel">
+    <h3>De l'observation au problème scientifique</h3>
+    <p>
+      Une problématique scientifique ne se limite pas à présenter un thème
+      général. Elle doit établir un problème documenté, identifier ce qui
+      reste incertain et expliquer pourquoi une investigation supplémentaire
+      est nécessaire. La question doit être suffisamment précise pour orienter
+      le choix du plan d'étude, des variables et de l'analyse.
+    </p>
+    <h3>Cadres de formulation à mobiliser</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Cadre</th><th>Composantes</th><th>Usage recommandé</th></tr>
+        <tr><td>PICO</td><td>Population, Intervention, Comparateur, Outcome</td><td>Questions d'intervention et essais comparatifs.</td></tr>
+        <tr><td>PECO</td><td>Population, Exposition, Comparateur, Outcome</td><td>Questions d'exposition et études observationnelles.</td></tr>
+        <tr><td>SPIDER</td><td>Sample, Phenomenon of Interest, Design, Evaluation, Research type</td><td>Questions qualitatives et méthodes mixtes.</td></tr>
+      </table>
+    </div>
+    <h3>Contrôle de qualité d'une question</h3>
+    <ul>
+      <li>La population concernée est-elle clairement définie ?</li>
+      <li>Le phénomène, l'exposition ou l'intervention est-il mesurable ?</li>
+      <li>Le résultat principal est-il défini sans ambiguïté ?</li>
+      <li>La question est-elle pertinente au regard des connaissances existantes ?</li>
+      <li>Les ressources, le temps et les compétences permettent-ils d'y répondre ?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section container" id="protocoles">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 02</span>
+    <h2>Construire un protocole de recherche</h2>
+  </div>
+  <div class="panel">
+    <p>Le protocole est le document de référence qui décrit à l'avance ce qui sera étudié, pourquoi, auprès de qui, comment et selon quelles méthodes d'analyse.</p>
+    <h3>Structure recommandée</h3>
+    <ol>
+      <li>Titre précis et informations administratives.</li>
+      <li>Résumé structuré et mots-clés.</li>
+      <li>Contexte, justification et problématique.</li>
+      <li>Question, objectif général, objectifs spécifiques et hypothèses.</li>
+      <li>Revue de littérature et cadre conceptuel.</li>
+      <li>Type et période de l'étude, cadre géographique.</li>
+      <li>Population cible, population source et unité statistique.</li>
+      <li>Critères d'inclusion, de non-inclusion et d'exclusion.</li>
+      <li>Échantillonnage, calcul de taille et recrutement.</li>
+      <li>Variables, définitions opérationnelles et indicateurs.</li>
+      <li>Outils, procédures de collecte et assurance qualité.</li>
+      <li>Gestion, sécurisation et analyse des données.</li>
+      <li>Considérations éthiques et gestion des risques.</li>
+      <li>Limites anticipées, calendrier et budget.</li>
+      <li>Références bibliographiques et annexes.</li>
+    </ol>
+    <div class="notice"><strong>Point de vigilance :</strong> les objectifs, les variables, les outils de collecte et le plan d'analyse doivent être cohérents entre eux. Une variable qui ne répond à aucun objectif ne devrait pas être collectée sans justification.</div>
+  </div>
+</section>
+
+<section class="section container" id="echantillonnage">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 03</span>
+    <h2>Population, échantillonnage et taille d'échantillon</h2>
+  </div>
+  <div class="panel">
+    <h3>Notions fondamentales</h3>
+    <ul>
+      <li><strong>Population cible :</strong> ensemble auquel les résultats sont destinés à s'appliquer.</li>
+      <li><strong>Population source :</strong> ensemble accessible à partir duquel les participants sont recrutés.</li>
+      <li><strong>Unité statistique :</strong> élément sur lequel les observations sont réalisées.</li>
+      <li><strong>Base de sondage :</strong> liste ou dispositif permettant d'identifier les unités éligibles.</li>
+      <li><strong>Échantillon :</strong> sous-ensemble effectivement sélectionné ou recruté.</li>
+    </ul>
+    <h3>Formule usuelle pour estimer une proportion</h3>
+    <p>Pour un échantillonnage aléatoire simple et une estimation de proportion :</p>
+    <p><strong>n₀ = Z² × p × (1 − p) / d²</strong></p>
+    <ul>
+      <li>Z : valeur correspondant au niveau de confiance retenu.</li>
+      <li>p : proportion attendue, issue d'une étude antérieure ou d'une hypothèse justifiée.</li>
+      <li>d : précision absolue souhaitée.</li>
+    </ul>
+    <p>Le calcul doit ensuite être adapté au plan réel : effet de grappe, correction de population finie si applicable, non-réponse attendue et éventuelle stratification.</p>
+    <div class="notice"><strong>Attention :</strong> cette formule ne convient pas automatiquement à tous les objectifs. Une étude de comparaison, une régression, une enquête en grappes ou une étude de cohorte peuvent nécessiter d'autres hypothèses et méthodes de calcul.</div>
+    <h3>Choix de la méthode d'échantillonnage</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Méthode</th><th>Principe</th><th>Limite à considérer</th></tr>
+        <tr><td>Aléatoire simple</td><td>Chaque unité possède une probabilité connue de sélection.</td><td>Nécessite une base de sondage adaptée.</td></tr>
+        <tr><td>Systématique</td><td>Sélection à intervalle régulier après un départ aléatoire.</td><td>Risque lié à une périodicité de la liste.</td></tr>
+        <tr><td>Stratifié</td><td>Sélection dans des sous-groupes définis à l'avance.</td><td>Exige une information fiable sur les strates.</td></tr>
+        <tr><td>En grappes</td><td>Sélection de groupes puis d'unités au sein des groupes.</td><td>Prendre en compte la corrélation intragrappe.</td></tr>
+        <tr><td>Consécutif</td><td>Inclusion successive des sujets éligibles pendant une période.</td><td>Généralisabilité limitée selon le contexte.</td></tr>
+        <tr><td>Raisonné</td><td>Sélection selon des critères pertinents pour la question.</td><td>Ne permet pas une inférence probabiliste classique.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="collecte">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 04</span>
+    <h2>Conception des questionnaires et collecte de terrain</h2>
+  </div>
+  <div class="two-col">
+    <div class="panel">
+      <h3>Avant la collecte</h3>
+      <ul>
+        <li>Relier chaque question à un objectif ou une variable.</li>
+        <li>Définir les périodes de rappel et unités de mesure.</li>
+        <li>Éviter les formulations suggestives et ambiguës.</li>
+        <li>Prévoir les modalités « ne sait pas » ou « non applicable » si nécessaires.</li>
+        <li>Organiser les filtres et les sauts logiques.</li>
+        <li>Traduire et vérifier les versions linguistiques.</li>
+        <li>Prétester auprès d'un groupe comparable à la population cible.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Pendant la collecte</h3>
+      <ul>
+        <li>Former les enquêteurs sur les définitions et procédures.</li>
+        <li>Utiliser un manuel de collecte harmonisé.</li>
+        <li>Vérifier quotidiennement les formulaires reçus.</li>
+        <li>Suivre les non-réponses et les valeurs incohérentes.</li>
+        <li>Documenter les incidents et modifications.</li>
+        <li>Protéger les identifiants et supports de collecte.</li>
+        <li>Organiser une supervision et des retours aux équipes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Exemple de matrice de cohérence</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Objectif</th><th>Variable</th><th>Indicateur</th><th>Source / outil</th><th>Analyse prévue</th></tr>
+        <tr><td>Décrire la diversité alimentaire</td><td>Groupes alimentaires consommés</td><td>Nombre de groupes consommés sur la période de rappel définie</td><td>Rappel alimentaire standardisé</td><td>Fréquences, proportions et score</td></tr>
+        <tr><td>Étudier les facteurs associés</td><td>Facteurs sociodémographiques et économiques</td><td>Variables définies dans le protocole</td><td>Questionnaire ménage</td><td>Analyses bivariées puis modèle ajusté si approprié</td></tr>
+        <tr><td>Évaluer une association</td><td>Exposition et résultat</td><td>Mesure définie a priori</td><td>Outil correspondant à chaque variable</td><td>Mesure d'association et intervalle de confiance</td></tr>
+      </table>
+    </div>
+    <p><small>Exemple pédagogique : les indicateurs et seuils doivent être adaptés aux référentiels validés correspondant à la population étudiée.</small></p>
+  </div>
+</section>
+
+<section class="section container" id="kobo">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 05</span>
+    <h2>KoboToolbox et collecte numérique</h2>
+  </div>
+  <div class="panel">
+    <p>KoboToolbox permet de concevoir des formulaires numériques, de collecter des données sur appareils mobiles et de suivre la progression d'une enquête. La qualité du dispositif dépend de la conception du formulaire et de la formation des utilisateurs.</p>
+    <h3>Éléments à maîtriser</h3>
+    <ul>
+      <li>Structure XLSForm : survey, choices et settings.</li>
+      <li>Types de questions : text, integer, decimal, select_one, select_multiple, date, geopoint, calculate.</li>
+      <li>Contraintes de saisie et messages d'erreur compréhensibles.</li>
+      <li>Logique conditionnelle et pertinence des questions.</li>
+      <li>Calculs automatiques et contrôles de cohérence.</li>
+      <li>Gestion des identifiants et des champs obligatoires.</li>
+      <li>Test sur appareil avant déploiement.</li>
+      <li>Export, dictionnaire et archivage des versions.</li>
+    </ul>
+    <div class="notice">Un formulaire numérique bien construit ne garantit pas, à lui seul, la validité des mesures. Les définitions opérationnelles, la formation des enquêteurs et le prétest restent indispensables.</div>
+    <p><a href="https://www.kobotoolbox.org/" target="_blank" rel="noopener">Accéder au site officiel de KoboToolbox ↗</a></p>
+    <p><a href="https://xlsform.org/" target="_blank" rel="noopener">Consulter la documentation XLSForm ↗</a></p>
+  </div>
+</section>
+
+<section class="section container" id="gestion">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 06</span>
+    <h2>Gestion, nettoyage et documentation des données</h2>
+  </div>
+  <div class="panel">
+    <h3>Principes de structuration</h3>
+    <ul>
+      <li>Une ligne représente une unité d'observation selon le modèle de données retenu.</li>
+      <li>Une colonne représente une variable clairement définie.</li>
+      <li>Les identifiants doivent être uniques et non directement identifiants lorsque possible.</li>
+      <li>Les modalités catégorielles doivent être documentées dans un dictionnaire.</li>
+      <li>Les données brutes doivent être conservées sans écrasement.</li>
+      <li>Chaque transformation doit être décrite et reproductible.</li>
+    </ul>
+    <h3>Contrôles à réaliser</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Contrôle</th><th>Question à poser</th><th>Action documentée</th></tr>
+        <tr><td>Doublons</td><td>Existe-t-il plusieurs enregistrements pour une même unité ?</td><td>Vérifier les identifiants et la règle de dédoublonnage.</td></tr>
+        <tr><td>Valeurs manquantes</td><td>Quelles variables sont incomplètes et pourquoi ?</td><td>Décrire l'ampleur et le traitement retenu.</td></tr>
+        <tr><td>Valeurs aberrantes</td><td>Les valeurs sont-elles plausibles dans le contexte ?</td><td>Vérifier la source avant toute correction.</td></tr>
+        <tr><td>Cohérence logique</td><td>Les réponses sont-elles compatibles entre elles ?</td><td>Appliquer des règles définies et conserver une trace.</td></tr>
+        <tr><td>Codification</td><td>Les modalités sont-elles uniformes ?</td><td>Harmoniser avec un dictionnaire documenté.</td></tr>
+      </table>
+    </div>
+    <div class="notice"><strong>Règle de traçabilité :</strong> ne jamais supprimer ou modifier silencieusement une observation. Conserver la donnée source, la règle appliquée, la date et la justification de chaque correction.</div>
+  </div>
+</section>
+
+<section class="section container" id="statistiques">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 07</span>
+    <h2>Biostatistiques : choisir et interpréter les analyses</h2>
+  </div>
+  <div class="panel">
+    <h3>Commencer par identifier la nature des variables</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Type de variable</th><th>Exemples</th><th>Résumé descriptif usuel</th></tr>
+        <tr><td>Qualitative nominale</td><td>Sexe, région, catégorie professionnelle</td><td>Effectifs et proportions</td></tr>
+        <tr><td>Qualitative ordinale</td><td>Niveau de satisfaction, classes de sévérité</td><td>Effectifs, proportions et distribution ordonnée</td></tr>
+        <tr><td>Quantitative discrète</td><td>Nombre d'enfants, nombre de groupes alimentaires</td><td>Moyenne, écart-type ou médiane et étendue</td></tr>
+        <tr><td>Quantitative continue</td><td>Poids, taille, âge, concentration biologique</td><td>Moyenne et écart-type ou médiane et intervalle interquartile</td></tr>
+      </table>
+    </div>
+    <h3>Quelques méthodes et leurs conditions</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Question analytique</th><th>Méthode possible</th><th>Précaution</th></tr>
+        <tr><td>Comparer deux proportions</td><td>Chi-deux ou test exact de Fisher</td><td>Vérifier les effectifs attendus et le plan d'étude.</td></tr>
+        <tr><td>Comparer deux moyennes</td><td>Test t ou méthode non paramétrique adaptée</td><td>Examiner les distributions et hypothèses.</td></tr>
+        <tr><td>Étudier une association binaire</td><td>Régression logistique</td><td>Vérifier codage, confusion, ajustement et adéquation du modèle.</td></tr>
+        <tr><td>Étudier un résultat continu</td><td>Régression linéaire</td><td>Examiner linéarité, résidus, variance et observations influentes.</td></tr>
+        <tr><td>Étudier le temps jusqu'à un événement</td><td>Kaplan-Meier et modèles de Cox</td><td>Vérifier la censure et les hypothèses du modèle.</td></tr>
+      </table>
+    </div>
+    <h3>Interpréter correctement les résultats</h3>
+    <ul>
+      <li>Présenter les estimations avec leurs intervalles de confiance.</li>
+      <li>Ne pas confondre significativité statistique et importance pratique ou sanitaire.</li>
+      <li>Ne pas interpréter une association observationnelle comme une preuve de causalité.</li>
+      <li>Décrire les variables introduites dans les modèles ajustés et justifier leur sélection.</li>
+      <li>Examiner les données manquantes, la colinéarité et les hypothèses statistiques.</li>
+      <li>Présenter les analyses secondaires et exploratoires comme telles.</li>
+    </ul>
+    <div class="notice">Le choix du test ne doit jamais être fait uniquement à partir d'une habitude logicielle. Il doit découler de la question, du plan d'étude, de la nature des variables et des hypothèses statistiques.</div>
+    <p><a href="laboratoire-donnees.html">Accéder au Laboratoire des données ARSNH ↗</a></p>
+  </div>
+</section>
+
+<section class="section container" id="redaction">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 08</span>
+    <h2>Rédaction d'un mémoire, d'une thèse ou d'un article</h2>
+  </div>
+  <div class="panel">
+    <h3>La structure IMRaD</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Partie</th><th>Question à laquelle elle répond</th><th>Contenu attendu</th></tr>
+        <tr><td>Introduction</td><td>Pourquoi cette étude est-elle nécessaire ?</td><td>Contexte, connaissances, lacune, justification et objectifs.</td></tr>
+        <tr><td>Méthodes</td><td>Comment l'étude a-t-elle été réalisée ?</td><td>Plan, population, mesures, collecte, analyse et éthique.</td></tr>
+        <tr><td>Résultats</td><td>Qu'a-t-on observé ?</td><td>Résultats factuels, tableaux et figures cohérents avec les objectifs.</td></tr>
+        <tr><td>Discussion</td><td>Que signifient les résultats ?</td><td>Interprétation, comparaison, explications, forces et limites.</td></tr>
+      </table>
+    </div>
+    <h3>Règles de qualité rédactionnelle</h3>
+    <ul>
+      <li>Utiliser des termes scientifiques précis et définis.</li>
+      <li>Éviter les affirmations sans source ou sans résultat justificatif.</li>
+      <li>Distinguer les résultats de leur interprétation.</li>
+      <li>Présenter les limites sans minimisation ni dramatisation.</li>
+      <li>Vérifier la correspondance entre citations dans le texte et bibliographie.</li>
+      <li>Respecter les consignes de l'établissement ou de la revue.</li>
+      <li>Ne jamais inventer une référence, un résultat ou une donnée.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section container" id="critique">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 09</span>
+    <h2>Lecture critique et appréciation des preuves</h2>
+  </div>
+  <div class="panel">
+    <h3>Les dimensions à examiner</h3>
+    <ol>
+      <li><strong>Pertinence :</strong> la question est-elle claire et utile ?</li>
+      <li><strong>Plan d'étude :</strong> le dispositif permet-il de répondre à la question ?</li>
+      <li><strong>Sélection :</strong> les participants sont-ils représentatifs de la population visée ?</li>
+      <li><strong>Mesure :</strong> les variables et outils sont-ils valides et fiables ?</li>
+      <li><strong>Biais :</strong> les biais de sélection, d'information et de confusion sont-ils discutés ?</li>
+      <li><strong>Analyse :</strong> les méthodes statistiques sont-elles appropriées ?</li>
+      <li><strong>Résultats :</strong> les estimations, incertitudes et données manquantes sont-elles présentées ?</li>
+      <li><strong>Interprétation :</strong> les conclusions restent-elles proportionnées aux résultats ?</li>
+      <li><strong>Transférabilité :</strong> les résultats sont-ils applicables à d'autres contextes ?</li>
+    </ol>
+    <h3>Référentiels utiles</h3>
+    <div class="resource-grid">
+      <div class="resource"><strong>STROBE</strong><p>Rapport des études observationnelles.</p><a href="https://www.strobe-statement.org/" target="_blank" rel="noopener">Site officiel ↗</a></div>
+      <div class="resource"><strong>CONSORT</strong><p>Rapport des essais randomisés.</p><a href="https://www.consort-spirit.org/" target="_blank" rel="noopener">Site officiel ↗</a></div>
+      <div class="resource"><strong>PRISMA</strong><p>Rapport des revues systématiques et méta-analyses.</p><a href="https://www.prisma-statement.org/" target="_blank" rel="noopener">Site officiel ↗</a></div>
+      <div class="resource"><strong>COREQ</strong><p>Rapport des recherches qualitatives par entretiens et groupes de discussion.</p><a href="https://www.equator-network.org/reporting-guidelines/coreq/" target="_blank" rel="noopener">Consulter ↗</a></div>
+      <div class="resource"><strong>JBI</strong><p>Outils d'appréciation critique selon les types d'études.</p><a href="https://jbi.global/critical-appraisal-tools" target="_blank" rel="noopener">Outils JBI ↗</a></div>
+      <div class="resource"><strong>GRADE</strong><p>Appréciation de la certitude des preuves et de la force des recommandations.</p><a href="https://www.gradeworkinggroup.org/" target="_blank" rel="noopener">Site officiel ↗</a></div>
+    </div>
+    <div class="notice">Les lignes directrices de rapport (STROBE, CONSORT, PRISMA, COREQ) améliorent la transparence du compte rendu. Elles ne constituent pas, à elles seules, une certification de qualité méthodologique.</div>
+  </div>
+</section>
+
+<section class="section container" id="ethique">
+  <div class="section-heading">
+    <span class="section-label">Guide méthodologique 10</span>
+    <h2>Éthique, intégrité et protection des participants</h2>
+  </div>
+  <div class="panel">
+    <h3>Exigences fondamentales</h3>
+    <ul>
+      <li>Justifier la valeur scientifique et sociale de l'étude.</li>
+      <li>Identifier les risques et bénéfices attendus pour les participants.</li>
+      <li>Obtenir les autorisations éthiques et administratives requises avant le recrutement.</li>
+      <li>Fournir une information compréhensible et recueillir un consentement libre et éclairé.</li>
+      <li>Respecter le droit de refuser ou de se retirer sans conséquence injustifiée.</li>
+      <li>Limiter les données collectées à ce qui est nécessaire.</li>
+      <li>Définir les personnes autorisées à accéder aux données.</li>
+      <li>Protéger les fichiers, sauvegardes et supports de transfert.</li>
+      <li>Prévoir les modalités de conservation et de destruction des données.</li>
+    </ul>
+    <h3>Intégrité scientifique</h3>
+    <p>La fabrication de données, la falsification, le plagiat, la dissimulation de résultats défavorables et la manipulation trompeuse des analyses sont incompatibles avec une pratique scientifique responsable.</p>
+    <div class="notice"><strong>Protection des données :</strong> ne déposez pas de données nominatives ou sensibles dans des outils en ligne sans avoir vérifié leur conformité, leurs conditions d'utilisation et les autorisations applicables à votre étude.</div>
+  </div>
+</section>
+
+<section class="section container" id="bibliographie">
+  <div class="section-heading">
+    <span class="section-label">Documentation scientifique</span>
+    <h2>Recherche bibliographique et gestion des références</h2>
+  </div>
+  <div class="panel">
+    <h3>Construire une recherche reproductible</h3>
+    <ol>
+      <li>Décomposer la question en concepts principaux.</li>
+      <li>Identifier les synonymes, variantes orthographiques et termes contrôlés.</li>
+      <li>Rechercher les descripteurs MeSH lorsque la base les utilise.</li>
+      <li>Combiner les termes avec AND, OR et NOT de manière raisonnée.</li>
+      <li>Adapter la syntaxe à chaque base bibliographique.</li>
+      <li>Enregistrer la date, la base, l'équation et les filtres appliqués.</li>
+      <li>Exporter les références et supprimer les doublons selon une procédure documentée.</li>
+      <li>Examiner les titres, résumés puis textes intégraux selon les critères d'éligibilité.</li>
+    </ol>
+    <h3>Exemple pédagogique d'équation</h3>
+    <pre style="white-space:pre-wrap;background:#f1f5f2;padding:15px;border-radius:6px;font-size:12px">("dietary diversity" OR "food diversity")
+AND (maternal OR mother OR women)
+AND (child OR infant OR toddler)
+AND (Africa OR "West Africa")</pre>
+    <p>Cette équation est un point de départ à adapter. Elle ne garantit pas l'exhaustivité et doit être testée dans chaque base.</p>
+    <h3>Principales bases et outils</h3>
+    <div class="resource-grid">
+      <div class="resource"><strong>PubMed</strong><p>Base biomédicale avec recherche par descripteurs MeSH et mots libres.</p><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">Accéder à PubMed ↗</a></div>
+      <div class="resource"><strong>Europe PMC</strong><p>Littérature biomédicale, résumés et textes intégraux accessibles selon les droits.</p><a href="https://europepmc.org/" target="_blank" rel="noopener">Accéder ↗</a></div>
+      <div class="resource"><strong>OpenAlex</strong><p>Catalogue ouvert de travaux, auteurs, institutions et sources scientifiques.</p><a href="https://openalex.org/" target="_blank" rel="noopener">Accéder ↗</a></div>
+      <div class="resource"><strong>Crossref</strong><p>Métadonnées bibliographiques et identifiants DOI.</p><a href="https://www.crossref.org/" target="_blank" rel="noopener">Accéder ↗</a></div>
+      <div class="resource"><strong>AJOL</strong><p>Portail de revues scientifiques africaines.</p><a href="https://ajol.info/" target="_blank" rel="noopener">Accéder ↗</a></div>
+      <div class="resource"><strong>Zotero</strong><p>Gestion des références, collections, citations et bibliographies.</p><a href="https://www.zotero.org/" target="_blank" rel="noopener">Accéder ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" id="publication">
+  <div class="section-heading">
+    <span class="section-label">Valorisation scientifique</span>
+    <h2>Préparer une publication scientifique</h2>
+  </div>
+  <div class="panel">
+    <h3>Avant la soumission</h3>
+    <ul>
+      <li>Vérifier que la revue couvre réellement le sujet de l'article.</li>
+      <li>Consulter les instructions officielles aux auteurs.</li>
+      <li>Vérifier le type d'article accepté et la structure attendue.</li>
+      <li>Examiner les politiques d'éthique, de données et de conflits d'intérêts.</li>
+      <li>Vérifier les frais éventuels et les modalités d'accès ouvert.</li>
+      <li>Préparer les tableaux, figures, annexes et déclarations.</li>
+      <li>Ne pas soumettre simultanément le même manuscrit à plusieurs revues lorsque cela est interdit.</li>
+    </ul>
+    <h3>Après l'évaluation</h3>
+    <p>Répondre point par point aux commentaires, indiquer précisément les modifications réalisées et justifier respectueusement les propositions qui ne sont pas retenues.</p>
+    <div class="notice">La présence d'un DOI, d'un comité éditorial affiché ou d'une indexation revendiquée ne suffit pas à établir la qualité d'une revue. Vérifiez les informations auprès des organismes et répertoires officiels.</div>
+  </div>
+</section>
+
+<section class="section container" id="modeles">
+  <div class="section-heading">
+    <span class="section-label">Documents pratiques</span>
+    <h2>Modèles et canevas téléchargeables</h2>
+    <p class="lead">Les documents ci-dessous sont des canevas de travail modifiables. Ils doivent être adaptés au protocole, aux exigences institutionnelles et aux autorisations applicables.</p>
+  </div>
+
+  <div class="download-list">
+    <div class="download-item"><div><strong>01 · Canevas de protocole</strong><small>Structure complète pour préparer un projet de recherche.</small></div><button class="small-btn" onclick="downloadTemplate('protocol')">Télécharger</button></div>
+    <div class="download-item"><div><strong>02 · Matrice objectifs-variables</strong><small>Relier objectifs, variables, indicateurs et analyses.</small></div><button class="small-btn" onclick="downloadTemplate('matrix')">Télécharger</button></div>
+    <div class="download-item"><div><strong>03 · Dictionnaire de données CSV</strong><small>Décrire les variables, types, unités et modalités.</small></div><button class="small-btn" onclick="downloadTemplate('dictionary')">Télécharger</button></div>
+    <div class="download-item"><div><strong>04 · Fiche de lecture critique</strong><small>Examiner question, méthode, biais et résultats.</small></div><button class="small-btn" onclick="downloadTemplate('critical')">Télécharger</button></div>
+    <div class="download-item"><div><strong>05 · Journal de recherche bibliographique</strong><small>Tracer les bases, équations, dates et résultats.</small></div><button class="small-btn" onclick="downloadTemplate('searchlog')">Télécharger</button></div>
+    <div class="download-item"><div><strong>06 · Plan de gestion des données</strong><small>Documenter accès, sécurité, stockage et conservation.</small></div><button class="small-btn" onclick="downloadTemplate('dmp')">Télécharger</button></div>
+    <div class="download-item"><div><strong>07 · Fiche de prétest</strong><small>Évaluer compréhension, durée et fonctionnement d'un questionnaire.</small></div><button class="small-btn" onclick="downloadTemplate('pretest')">Télécharger</button></div>
+    <div class="download-item"><div><strong>08 · Plan d'analyse statistique</strong><small>Décrire les analyses prévues avant l'exploitation des données.</small></div><button class="small-btn" onclick="downloadTemplate('analysis')">Télécharger</button></div>
+    <div class="download-item"><div><strong>09 · Grille de suivi de collecte</strong><small>Suivre les inclusions, formulaires et contrôles de terrain.</small></div><button class="small-btn" onclick="downloadTemplate('field')">Télécharger</button></div>
+    <div class="download-item"><div><strong>10 · Trame de rapport scientifique</strong><small>Organiser le compte rendu d'une étude.</small></div><button class="small-btn" onclick="downloadTemplate('report')">Télécharger</button></div>
+    <div class="download-item"><div><strong>11 · Fiche de suivi des modifications</strong><small>Tracer les changements du protocole et de la base.</small></div><button class="small-btn" onclick="downloadTemplate('changes')">Télécharger</button></div>
+    <div class="download-item"><div><strong>12 · Liste de contrôle avant soumission</strong><small>Vérifier la cohérence et la complétude du manuscrit.</small></div><button class="small-btn" onclick="downloadTemplate('submission')">Télécharger</button></div>
+  </div>
+</section>
+
+<section class="section container" id="checklist">
+  <div class="section-heading">
+    <span class="section-label">Auto-évaluation</span>
+    <h2>Vérifier la préparation de votre recherche</h2>
+    <p class="lead">Cochez les éléments déjà réalisés. Votre progression est calculée dans votre navigateur.</p>
+  </div>
+  <div class="panel">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="progress-text" id="progressText">0 élément sur 20 réalisé.</p>
+    <ul class="checklist" id="researchChecklist">
+      <li><label><input type="checkbox"> Le problème de recherche est clairement documenté.</label></li>
+      <li><label><input type="checkbox"> La question de recherche est précise et faisable.</label></li>
+      <li><label><input type="checkbox"> L'objectif général et les objectifs spécifiques sont cohérents.</label></li>
+      <li><label><input type="checkbox"> Les hypothèses sont justifiées lorsqu'elles sont nécessaires.</label></li>
+      <li><label><input type="checkbox"> Le plan d'étude répond à la question.</label></li>
+      <li><label><input type="checkbox"> La population et l'unité statistique sont définies.</label></li>
+      <li><label><input type="checkbox"> Les critères d'éligibilité sont explicités.</label></li>
+      <li><label><input type="checkbox"> La taille d'échantillon est justifiée.</label></li>
+      <li><label><input type="checkbox"> Les variables et indicateurs sont opérationnalisés.</label></li>
+      <li><label><input type="checkbox"> Les instruments de collecte sont préparés.</label></li>
+      <li><label><input type="checkbox"> Le prétest est planifié ou réalisé.</label></li>
+      <li><label><input type="checkbox"> Les enquêteurs et superviseurs sont formés.</label></li>
+      <li><label><input type="checkbox"> Les procédures de contrôle qualité sont définies.</label></li>
+      <li><label><input type="checkbox"> Le plan de gestion et de sécurisation des données est défini.</label></li>
+      <li><label><input type="checkbox"> Le plan d'analyse est documenté.</label></li>
+      <li><label><input type="checkbox"> Les autorisations éthiques et administratives sont vérifiées.</label></li>
+      <li><label><input type="checkbox"> Le consentement et l'information des participants sont prévus.</label></li>
+      <li><label><input type="checkbox"> Les références bibliographiques sont vérifiées.</label></li>
+      <li><label><input type="checkbox"> Les limites potentielles sont identifiées.</label></li>
+      <li><label><input type="checkbox"> Le calendrier et les responsabilités sont établis.</label></li>
+    </ul>
+    <button class="btn btn-outline" id="resetChecklist" type="button">Réinitialiser la liste</button>
+    <p><small>Les cases cochées sont conservées localement dans le navigateur de cet appareil. Elles ne sont pas transmises à l'ARSNH.</small></p>
+  </div>
+</section>
+
+<section class="section container" id="ressources">
+  <div class="section-heading">
+    <span class="section-label">Références institutionnelles</span>
+    <h2>Répertoires et ressources de référence</h2>
+  </div>
+  <div class="resource-grid">
+    <div class="resource"><strong>OMS</strong><p>Recommandations, rapports et données de santé publique.</p><a href="https://www.who.int/" target="_blank" rel="noopener">Organisation mondiale de la Santé ↗</a></div>
+    <div class="resource"><strong>FAO</strong><p>Nutrition, alimentation, agriculture et sécurité alimentaire.</p><a href="https://www.fao.org/" target="_blank" rel="noopener">Organisation des Nations Unies pour l'alimentation et l'agriculture ↗</a></div>
+    <div class="resource"><strong>UNICEF</strong><p>Nutrition maternelle, infantile et indicateurs de santé de l'enfant.</p><a href="https://www.unicef.org/" target="_blank" rel="noopener">UNICEF ↗</a></div>
+    <div class="resource"><strong>Equator Network</strong><p>Guides de rapport pour améliorer la transparence des publications.</p><a href="https://www.equator-network.org/" target="_blank" rel="noopener">Consulter ↗</a></div>
+    <div class="resource"><strong>ICMJE</strong><p>Recommandations pour la conduite, la rédaction et la publication des travaux médicaux.</p><a href="https://www.icmje.org/" target="_blank" rel="noopener">Consulter ↗</a></div>
+    <div class="resource"><strong>COPE</strong><p>Principes et ressources en matière d'éthique de publication.</p><a href="https://publicationethics.org/" target="_blank" rel="noopener">Consulter ↗</a></div>
+  </div>
+</section>
+
+<section class="section container" id="limites">
+  <div class="section-heading">
+    <span class="section-label">Transparence institutionnelle</span>
+    <h2>Conditions d'utilisation et limites</h2>
+  </div>
+  <div class="panel">
+    <p>
+      La Boîte à outils du chercheur est un espace pédagogique et documentaire
+      de l'ARSNH. Les modèles proposés sont des supports de travail génériques.
+      Ils ne constituent ni une validation scientifique automatique, ni une
+      autorisation éthique, ni une certification institutionnelle.
+    </p>
+    <ul>
+      <li>Les protocoles doivent être adaptés au contexte et soumis aux instances compétentes.</li>
+      <li>Les outils de mesure doivent être sélectionnés et validés selon leur usage.</li>
+      <li>Les recommandations et référentiels doivent être vérifiés dans leur version en vigueur.</li>
+      <li>Les utilisateurs restent responsables de leurs analyses, interprétations et décisions.</li>
+      <li>Les liens externes conduisent vers des ressources dont le contenu et la disponibilité dépendent de leurs éditeurs.</li>
+    </ul>
+    <div class="notice">
+      <strong>Statut de l'ARSNH :</strong> les niveaux Master et Doctorat évoqués
+      dans les activités pédagogiques de l'Académie sont des niveaux internes
+      d'organisation des contenus. Ils ne confèrent pas de diplôme universitaire
+      reconnu, de grade académique ni d'équivalence officielle.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong>ARSNH — Boîte à outils du chercheur</strong>
+        <p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p>
+        <p>Un espace méthodologique au service des étudiants, chercheurs et professionnels.</p>
+      </div>
+      <div>
+        <strong>Navigation</strong>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="ressources.html">Ressources</a></li>
+          <li><a href="laboratoire-donnees.html">Laboratoire des données</a></li>
+          <li><a href="recherche-scientifique.html">Recherche scientifique</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Ressources utiles</strong>
+        <ul>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a></li>
+          <li><a href="https://www.zotero.org/" target="_blank" rel="noopener">Zotero</a></li>
+          <li><a href="https://www.equator-network.org/" target="_blank" rel="noopener">EQUATOR Network</a></li>
+          <li><a href="https://www.who.int/" target="_blank" rel="noopener">OMS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> ARSNH — Académie de Recherche en Nutrition Humaine.
+      Initiative scientifique indépendante, non accréditée.
+    </div>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* Navigation mobile */
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  const opened = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(opened));
+  menuToggle.textContent = opened ? "✕" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* Recherche et filtres du catalogue */
+const toolSearch = document.getElementById("toolSearch");
+const categoryFilter = document.getElementById("categoryFilter");
+const levelFilter = document.getElementById("levelFilter");
+const toolCards = [...document.querySelectorAll(".tool-card")];
+const resultsCount = document.getElementById("resultsCount");
+const noResults = document.getElementById("noResults");
+
+function filterTools(){
+  const query = toolSearch.value.trim().toLocaleLowerCase("fr");
+  const category = categoryFilter.value;
+  const level = levelFilter.value;
+  let visible = 0;
+
+  toolCards.forEach(card => {
+    const text = card.innerText.toLocaleLowerCase("fr");
+    const categories = card.dataset.category.split(" ");
+    const levels = card.dataset.level.split(" ");
+    const matchesQuery = !query || text.includes(query);
+    const matchesCategory = category === "all" || categories.includes(category);
+    const matchesLevel = level === "all" || levels.includes(level);
+    const show = matchesQuery && matchesCategory && matchesLevel;
+
+    card.classList.toggle("hidden", !show);
+    if(show) visible++;
+  });
+
+  resultsCount.textContent = visible + " rubrique(s) affichée(s) sur " + toolCards.length + ".";
+  noResults.classList.toggle("hidden", visible !== 0);
+}
+toolSearch.addEventListener("input", filterTools);
+categoryFilter.addEventListener("change", filterTools);
+levelFilter.addEventListener("change", filterTools);
+
+/* Génération locale des modèles téléchargeables */
+const templates = {
+  protocol: {
+    name:"ARSNH_canevas_protocole_recherche.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — CANEVAS DE PROTOCOLE DE RECHERCHE
+
+1. TITRE
+Titre provisoire :
+Chercheur / équipe :
+Institution :
+Version et date :
+
+2. RÉSUMÉ
+Contexte :
+Objectif :
+Méthodes :
+Résultats attendus / utilité :
+
+3. CONTEXTE ET JUSTIFICATION
+Contexte général :
+État des connaissances :
+Lacune scientifique :
+Justification :
+
+4. PROBLÉMATIQUE ET QUESTION
+Problématique :
+Question de recherche :
+
+5. OBJECTIFS
+Objectif général :
+Objectifs spécifiques :
+Hypothèses, si pertinentes :
+
+6. MÉTHODES
+Type et plan d'étude :
+Cadre et période :
+Population cible :
+Population source :
+Unité statistique :
+Critères d'inclusion :
+Critères de non-inclusion :
+Critères d'exclusion :
+Méthode d'échantillonnage :
+Calcul de la taille :
+Procédure de recrutement :
+
+7. VARIABLES ET MESURES
+Variable principale :
+Variables secondaires :
+Définitions opérationnelles :
+Indicateurs :
+Instruments de mesure :
+
+8. COLLECTE ET QUALITÉ
+Procédure :
+Formation :
+Prétest :
+Supervision :
+Contrôle qualité :
+
+9. GESTION ET ANALYSE
+Saisie :
+Nettoyage :
+Gestion des valeurs manquantes :
+Analyses descriptives :
+Analyses analytiques :
+Logiciels et versions :
+
+10. ÉTHIQUE
+Autorisations :
+Information et consentement :
+Confidentialité :
+Gestion des risques :
+Conservation des données :
+
+11. LIMITES ANTICIPÉES
+
+12. CALENDRIER ET BUDGET
+
+13. RÉFÉRENCES
+
+14. ANNEXES
+Questionnaire :
+Fiche d'information :
+Formulaire de consentement :
+Autres documents :`
+  },
+  matrix: {
+    name:"ARSNH_matrice_objectifs_variables.csv",
+    type:"text/csv;charset=utf-8",
+    content:`Objectif spécifique,Question de recherche,Variable,Définition opérationnelle,Indicateur,Type de variable,Source de données,Outil de collecte,Analyse prévue
+Objectif 1,,,,,,,,
+Objectif 2,,,,,,,,
+Objectif 3,,,,,,,,`
+  },
+  dictionary: {
+    name:"ARSNH_dictionnaire_donnees.csv",
+    type:"text/csv;charset=utf-8",
+    content:`Nom_variable,Libellé,Définition,Type,Unité,Modalités,Codage,Valeurs_manquantes,Source,Contrôle_qualité
+id_participant,Identifiant participant,Identifiant non nominatif,Texte,,,,,,
+age,Âge,Âge selon définition du protocole,Numérique,Années,,,,,
+sexe,Sexe,Modalité définie par le protocole,Catégorielle,,,,,,
+`
+  },
+  critical: {
+    name:"ARSNH_fiche_lecture_critique.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — FICHE DE LECTURE CRITIQUE
+
+Référence complète :
+DOI / URL :
+Date de lecture :
+
+A. QUESTION ET PERTINENCE
+Question clairement formulée :
+Population / exposition / intervention :
+Résultat principal :
+Pertinence pour le contexte :
+
+B. MÉTHODES
+Plan d'étude :
+Méthode de recrutement :
+Taille et caractéristiques de l'échantillon :
+Définition des variables :
+Qualité des mesures :
+Gestion des données manquantes :
+
+C. RISQUE DE BIAIS
+Biais de sélection :
+Biais d'information :
+Facteurs de confusion :
+Autres limites :
+
+D. ANALYSE ET RÉSULTATS
+Méthodes statistiques :
+Estimations principales :
+Intervalles de confiance :
+Précision :
+Cohérence des résultats :
+
+E. INTERPRÉTATION
+Les conclusions sont-elles proportionnées ?
+Les limites sont-elles discutées ?
+La causalité est-elle justifiée ?
+Les résultats sont-ils transférables ?
+
+F. APPRÉCIATION GLOBALE
+Forces :
+Faiblesses :
+Utilité pour mon travail :
+Questions restant ouvertes :`
+  },
+  searchlog: {
+    name:"ARSNH_journal_recherche_bibliographique.csv",
+    type:"text/csv;charset=utf-8",
+    content:`Date,Base_de_donnees,Question_ou_concept,Equation_de_recherche,Filtres,Nombre_de_resultats,Nombre_exporte,Format_export,Commentaires
+,,,,,,,,
+`
+  },
+  dmp: {
+    name:"ARSNH_plan_gestion_donnees.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — PLAN DE GESTION DES DONNÉES
+
+1. IDENTIFICATION DU PROJET
+Titre :
+Responsable :
+Institution :
+Version :
+
+2. TYPES DE DONNÉES
+Données collectées :
+Formats :
+Données sensibles ou personnelles :
+Métadonnées :
+
+3. COLLECTE ET DOCUMENTATION
+Outils :
+Dictionnaire :
+Procédures de contrôle :
+Documentation des transformations :
+
+4. STOCKAGE ET SÉCURITÉ
+Emplacement :
+Sauvegardes :
+Chiffrement :
+Contrôle des accès :
+Responsable de l'accès :
+
+5. PARTAGE ET ACCÈS
+Données partageables :
+Restrictions :
+Procédure d'anonymisation :
+Autorisations nécessaires :
+
+6. CONSERVATION
+Durée :
+Support :
+Archivage :
+Destruction sécurisée :
+
+7. RESPONSABILITÉS ET VALIDATION
+Responsable :
+Date :
+Version approuvée :`
+  },
+  pretest: {
+    name:"ARSNH_fiche_pretest_questionnaire.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — FICHE DE PRÉTEST
+
+Projet :
+Version du questionnaire :
+Date :
+Lieu :
+Nombre de personnes testées :
+Langue :
+
+1. COMPRÉHENSION
+Questions mal comprises :
+Termes ambigus :
+Difficultés de traduction :
+
+2. FONCTIONNEMENT
+Filtres :
+Sauts logiques :
+Modalités de réponse :
+Champs obligatoires :
+Contraintes :
+
+3. DURÉE
+Durée minimale :
+Durée moyenne :
+Durée maximale :
+
+4. OBSERVATIONS
+Questions sensibles :
+Fatigue :
+Ordre des questions :
+Problèmes techniques :
+
+5. MODIFICATIONS
+Question / élément :
+Problème identifié :
+Correction proposée :
+Décision :
+Responsable :
+
+6. VALIDATION
+Version finale :
+Date de validation :
+Responsable :`
+  },
+  analysis: {
+    name:"ARSNH_plan_analyse_statistique.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — PLAN D'ANALYSE STATISTIQUE
+
+1. QUESTION ET OBJECTIFS
+Question principale :
+Objectif principal :
+Objectifs secondaires :
+
+2. POPULATION ANALYTIQUE
+Population :
+Critères :
+Exclusions :
+Gestion des observations répétées :
+
+3. VARIABLES
+Résultat principal :
+Expositions :
+Covariables :
+Variables de stratification :
+
+4. PRÉPARATION
+Contrôles :
+Doublons :
+Valeurs manquantes :
+Valeurs aberrantes :
+Recodages prévus :
+
+5. ANALYSES DESCRIPTIVES
+Méthodes selon la nature des variables :
+
+6. ANALYSES PRINCIPALES
+Méthode :
+Mesure d'association :
+Intervalle de confiance :
+Variables d'ajustement :
+Hypothèses à vérifier :
+
+7. ANALYSES SECONDAIRES
+Sous-groupes :
+Analyses de sensibilité :
+
+8. LOGICIELS
+Logiciel :
+Version :
+Scripts :
+Traçabilité :
+
+9. PRÉSENTATION
+Tableaux :
+Figures :
+Seuil statistique si pertinent :
+Précautions d'interprétation :`
+  },
+  field: {
+    name:"ARSNH_suivi_collecte_terrain.csv",
+    type:"text/csv;charset=utf-8",
+    content:`Date,Site,Enqueteur,Formulaires_attendus,Formulaires_recus,Formulaires_complets,Formulaires_a_verifier,Incidents,Mesures_correctives,Superviseur
+,,,,,,,,,
+`
+  },
+  report: {
+    name:"ARSNH_trame_rapport_scientifique.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — TRAME DE RAPPORT SCIENTIFIQUE
+
+PAGE DE GARDE
+Titre :
+Auteurs :
+Institution :
+Date :
+
+RÉSUMÉ
+Contexte :
+Objectif :
+Méthodes :
+Résultats :
+Conclusion :
+Mots-clés :
+
+1. INTRODUCTION
+Contexte :
+Problématique :
+Justification :
+Objectifs :
+
+2. MÉTHODES
+Plan :
+Cadre :
+Population :
+Échantillonnage :
+Variables :
+Collecte :
+Analyse :
+Éthique :
+
+3. RÉSULTATS
+Description de la population :
+Résultat principal :
+Résultats secondaires :
+Tableaux et figures :
+
+4. DISCUSSION
+Résultat principal :
+Comparaison avec la littérature :
+Interprétation :
+Forces :
+Limites :
+Implications :
+
+5. CONCLUSION ET RECOMMANDATIONS
+
+RÉFÉRENCES
+
+ANNEXES`
+  },
+  changes: {
+    name:"ARSNH_journal_modifications.csv",
+    type:"text/csv;charset=utf-8",
+    content:`Date,Version,Document_ou_fichier,Élément_modifié,Ancienne_version,Nouvelle_version,Justification,Responsable,Validation
+,,,,,,,,
+`
+  },
+  submission: {
+    name:"ARSNH_checklist_soumission.txt",
+    type:"text/plain;charset=utf-8",
+    content:`ARSNH — LISTE DE CONTRÔLE AVANT SOUMISSION
+
+MANUSCRIT
+[ ] Le titre reflète le contenu.
+[ ] Le résumé est structuré selon les consignes.
+[ ] Les objectifs sont explicites.
+[ ] Les méthodes sont reproductibles.
+[ ] Les résultats répondent aux objectifs.
+[ ] La discussion distingue résultats et interprétations.
+[ ] Les limites sont présentées.
+[ ] Les tableaux et figures sont numérotés et cités.
+[ ] Les références sont vérifiées.
+
+ÉTHIQUE ET TRANSPARENCE
+[ ] Autorisation éthique mentionnée si applicable.
+[ ] Consentement décrit si applicable.
+[ ] Conflits d'intérêts déclarés.
+[ ] Financement déclaré.
+[ ] Contributions des auteurs précisées.
+[ ] Disponibilité des données déclarée selon la politique applicable.
+
+REVUE
+[ ] La revue correspond au champ de l'étude.
+[ ] Les instructions aux auteurs sont respectées.
+[ ] Le format du manuscrit est conforme.
+[ ] Les frais éventuels ont été vérifiés.
+[ ] Les fichiers annexes sont complets.
+
+VALIDATION FINALE
+Responsable :
+Date :
+Version du manuscrit :`
+  }
+};
+
+function downloadTemplate(key){
+  const item = templates[key];
+  if(!item) return;
+  const blob = new Blob(["\uFEFF", item.content], {type:item.type});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = item.name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* Checklist et progression locale */
+const checklist = document.getElementById("researchChecklist");
+const checkboxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
+const progressFill = document.getElementById("progressFill");
+const progressText = document.getElementById("progressText");
+const storageKey = "arsnh_research_toolbox_checklist_v1";
+
+function updateProgress(){
+  const completed = checkboxes.filter(box => box.checked).length;
+  const total = checkboxes.length;
+  const percentage = total ? completed / total * 100 : 0;
+  progressFill.style.width = percentage + "%";
+  progressText.textContent = completed + " élément(s) sur " + total + " réalisé(s) (" + Math.round(percentage) + " %).";
+  try{
+    localStorage.setItem(storageKey, JSON.stringify(checkboxes.map(box => box.checked)));
+  }catch(error){
+    /* La checklist reste utilisable même si le stockage local est indisponible. */
+  }
+}
+
+try{
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  checkboxes.forEach((box,index) => box.checked = saved[index] === true);
+}catch(error){
+  /* Utilisation sans sauvegarde locale si nécessaire. */
+}
+
+checkboxes.forEach(box => box.addEventListener("change", updateProgress));
+updateProgress();
+
+document.getElementById("resetChecklist").addEventListener("click", () => {
+  checkboxes.forEach(box => box.checked = false);
+  updateProgress();
+});
+
+/* Impression et année */
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
