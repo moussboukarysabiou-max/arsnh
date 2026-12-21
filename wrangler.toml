@@ -1,0 +1,6 @@
+name = "arsnh-acsp-api"
+main = "workers/acsp-worker.js"
+compatibility_date = "2026-12-22"
+
+[vars]
+ALLOWED_ORIGIN = "https://moussboukarysabiou-max.github.io"
