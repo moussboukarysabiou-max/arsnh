@@ -324,6 +324,29 @@ function ensurePdfLibraries() {
   return librariesPromise;
 }
 
+/* Convertit le logo SVG officiel en PNG pour l'intégrer au PDF jsPDF. */
+async function loadOfficialLogoPng() {
+  const response = await fetch(new URL("logo_EwMO.svg", window.location.href), {cache:"no-store"});
+  if (!response.ok) throw new Error("Logo ARSNH introuvable (" + response.status + ").");
+  const svgText = await response.text();
+  const blob = new Blob([svgText], {type:"image/svg+xml;charset=utf-8"});
+  const objectUrl = URL.createObjectURL(blob);
+  try {
+    const image = new Image();
+    image.src = objectUrl;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = 600;
+    canvas.height = 600;
+    const context = canvas.getContext("2d");
+    context.clearRect(0,0,600,600);
+    context.drawImage(image,0,0,600,600);
+    return canvas.toDataURL("image/png");
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 /* =====================================================
    OUTILS GÉNÉRAUX
    ===================================================== */
@@ -544,7 +567,7 @@ function renderCertificates() {
 
   rows.innerHTML = certificates.map(c=>{
     const department = c.departments?.name || "—";
-    const number = c.certificate_number || "En attente";
+    const number = c.certificate_number || (c.status==="approved" ? "NUMÉRO MANQUANT" : "En attente");
     const activityDate = formatDate(c.issue_date);
 
     const canManage = currentProfile.role==="admin" &&
@@ -651,8 +674,13 @@ async function approveCertificate(id) {
     return;
   }
 
-  showMessage("appMessage","Demande approuvée. Vérifiez le numéro automatique avant le téléchargement.","success");
   await loadCertificates();
+  const approved = certificates.find(c=>c.id===id);
+  if (approved?.certificate_number) {
+    showMessage("appMessage","Demande approuvée et numérotée : "+approved.certificate_number+". Vous pouvez générer le PDF.","success");
+  } else {
+    showMessage("appMessage","Demande approuvée, mais aucun numéro d'attestation n'a été attribué par la base. Le téléchargement reste bloqué : vérifiez le déclencheur de numérotation dans Supabase.","error");
+  }
 }
 
 async function rejectCertificate(id) {
@@ -756,9 +784,13 @@ async function downloadCertificate(id) {
     pdf.setLineWidth(0.3);
     pdf.rect(12,12,273,186);
 
-    // Logo officiel ARSNH converti en PNG intégré : aucun chargement externe requis.
-    const logoPng = "data:image/png;base64,__PNG_BASE64__";
-    if (logoPng && !logoPng.includes("__PNG_BASE64__")) pdf.addImage(logoPng,"PNG",20,15,25,25,undefined,"FAST");
+    // Logo officiel ARSNH : conversion locale du SVG en PNG pour jsPDF.
+    try {
+      const logoPng = await loadOfficialLogoPng();
+      pdf.addImage(logoPng,"PNG",20,15,25,25,undefined,"FAST");
+    } catch (logoError) {
+      console.warn("Logo ARSNH non intégré au PDF :",logoError);
+    }
 
     // En-tête institutionnel
     pdf.setTextColor(...green);
