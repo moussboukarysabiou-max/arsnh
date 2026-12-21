@@ -1,16 +1,15 @@
-
 {
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
-    "description": "Base documentaire panafricaine des institutions, plateformes, enquêtes, bases de données et ressources scientifiques.",
+    "description": "Catalogue documentaire panafricain : ressources nationales et portails multi-pays. Les fiches à vérifier sont explicitement signalées et ne sont pas comptées comme sources vérifiées.",
     "created": "2026-12-18",
-    "last_updated": "2026-12-18",
-    "methodology": "Les ressources doivent être documentées à partir de sources institutionnelles ou documentaires fiables. Aucune adresse, disponibilité ou caractéristique ne doit être inventée.",
+    "last_updated": "2026-12-22",
+    "methodology": "Les fiches sont décrites à partir de l'identité institutionnelle connue et des portails officiels. En l'absence de contrôle d'accès récent, le statut reste a_verifier. Une fiche multi-pays ne garantit pas que tous les pays ou indicateurs soient couverts. Vérifier la page du jeu de données, sa date, sa méthodologie, sa licence et ses conditions d'accès avant réutilisation.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -59,258 +58,1147 @@
     }
   ],
   "countries": [
-    {"name":"Bénin","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Burkina Faso","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Cap-Vert","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Côte d'Ivoire","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Gambie","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Ghana","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Guinée","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Guinée-Bissau","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Liberia","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Mali","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Mauritanie","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Niger","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Nigeria","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Sénégal","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Sierra Leone","region":"Afrique de l'Ouest","status":"a_documenter"},
-    {"name":"Togo","region":"Afrique de l'Ouest","status":"a_documenter"},
-
-    {"name":"Angola","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"Cameroun","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"République centrafricaine","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"Tchad","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"Congo","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"République démocratique du Congo","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"Guinée équatoriale","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"Gabon","region":"Afrique centrale","status":"a_documenter"},
-    {"name":"Sao Tomé-et-Principe","region":"Afrique centrale","status":"a_documenter"},
-
-    {"name":"Algérie","region":"Afrique du Nord","status":"a_documenter"},
-    {"name":"Égypte","region":"Afrique du Nord","status":"a_documenter"},
-    {"name":"Libye","region":"Afrique du Nord","status":"a_documenter"},
-    {"name":"Maroc","region":"Afrique du Nord","status":"a_documenter"},
-    {"name":"Soudan","region":"Afrique du Nord","status":"a_documenter"},
-    {"name":"Tunisie","region":"Afrique du Nord","status":"a_documenter"},
-
-    {"name":"Burundi","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Comores","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Djibouti","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Érythrée","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Éthiopie","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Kenya","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Madagascar","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Malawi","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Maurice","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Mozambique","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Rwanda","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Seychelles","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Somalie","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Soudan du Sud","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Tanzanie","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Ouganda","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Zambie","region":"Afrique de l'Est","status":"a_documenter"},
-    {"name":"Zimbabwe","region":"Afrique de l'Est","status":"a_documenter"},
-
-    {"name":"Afrique du Sud","region":"Afrique australe","status":"a_documenter"},
-    {"name":"Botswana","region":"Afrique australe","status":"a_documenter"},
-    {"name":"Eswatini","region":"Afrique australe","status":"a_documenter"},
-    {"name":"Lesotho","region":"Afrique australe","status":"a_documenter"},
-    {"name":"Namibie","region":"Afrique australe","status":"a_documenter"}
+    {
+      "name": "Bénin",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Cap-Vert",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Côte d'Ivoire",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Gambie",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Ghana",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Guinée",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Guinée-Bissau",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Liberia",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Mali",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Mauritanie",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Niger",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Nigeria",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Sénégal",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Sierra Leone",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Togo",
+      "region": "Afrique de l'Ouest",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Angola",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Cameroun",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "République centrafricaine",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Tchad",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Congo",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "République démocratique du Congo",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Guinée équatoriale",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Gabon",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Sao Tomé-et-Principe",
+      "region": "Afrique centrale",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Algérie",
+      "region": "Afrique du Nord",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Égypte",
+      "region": "Afrique du Nord",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Libye",
+      "region": "Afrique du Nord",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Maroc",
+      "region": "Afrique du Nord",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Soudan",
+      "region": "Afrique du Nord",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Tunisie",
+      "region": "Afrique du Nord",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Burundi",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Comores",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Djibouti",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Érythrée",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Éthiopie",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Kenya",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Madagascar",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Malawi",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Maurice",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Mozambique",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Rwanda",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Seychelles",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Somalie",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Soudan du Sud",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Tanzanie",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Ouganda",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Zambie",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Zimbabwe",
+      "region": "Afrique de l'Est",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Afrique du Sud",
+      "region": "Afrique australe",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Botswana",
+      "region": "Afrique australe",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Eswatini",
+      "region": "Afrique australe",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Lesotho",
+      "region": "Afrique australe",
+      "status": "a_documenter"
+    },
+    {
+      "name": "Namibie",
+      "region": "Afrique australe",
+      "status": "a_documenter"
+    }
   ],
-  
-
-[
-  {
-    "id": "NER-SMART-2022",
-    "name": "Enquête nutritionnelle et de mortalité rétrospective au Niger — SMART 2022",
-    "country": "Niger",
-    "region": "Afrique de l'Ouest",
-    "institution": "Institut National de la Statistique du Niger, Direction de la Nutrition et Ministère de la Santé",
-    "type": "Enquête nationale",
-    "domains": ["Nutrition", "Santé", "Démographie et statistiques"],
-    "description": "Enquête nationale SMART portant sur la situation nutritionnelle et la mortalité rétrospective. Collecte réalisée du 20 août au 26 septembre 2022.",
-    "url": "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf",
-    "coverage": "Niger",
-    "dataTypes": ["Rapport d'enquête", "Données anthropométriques", "Données de mortalité rétrospective"],
-    "indicators": ["Malnutrition aiguë", "Malnutrition chronique", "Insuffisance pondérale", "État nutritionnel des femmes en âge de procréer", "Mortalité rétrospective"],
-    "years": ["2022"],
-    "frequency": "Surveillance nationale périodique",
-    "methods": ["Méthodologie SMART", "Enquête transversale", "Collecte auprès des ménages"],
-    "access": "Rapport accessible publiquement ; accès aux données individuelles à vérifier",
-    "license": "Conditions de réutilisation à vérifier auprès du producteur",
-    "limitations": "Le rapport consulté ne constitue pas à lui seul un fichier de microdonnées.",
-    "reports": ["https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf"],
-    "reference": "INS Niger, Rapport SMART 2022",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  },
-  {
-    "id": "NER-SMART-ARCHIVE",
-    "name": "Archives des enquêtes nationales de nutrition SMART du Niger",
-    "country": "Niger",
-    "region": "Afrique de l'Ouest",
-    "institution": "Institut National de la Statistique du Niger",
-    "type": "Portail documentaire",
-    "domains": ["Nutrition", "Santé"],
-    "description": "Page documentaire de l'INS répertoriant plusieurs éditions des enquêtes nationales de nutrition et de survie de l'enfant, notamment 2007 à 2022.",
-    "url": "https://www.stat-niger.org/?rapport_enquete=enquete-nutrition-smart",
-    "coverage": "Niger, niveaux national et régional selon les éditions",
-    "dataTypes": ["Rapports d'enquête", "Séries historiques", "Indicateurs nutritionnels"],
-    "indicators": ["Malnutrition aiguë", "Malnutrition chronique", "Insuffisance pondérale", "Survie de l'enfant", "Mortalité"],
-    "years": ["2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2016", "2018", "2019", "2020", "2022"],
-    "frequency": "Éditions périodiques",
-    "methods": ["Enquêtes nationales", "Méthodologie SMART selon les éditions"],
-    "access": "Rapports accessibles depuis la page documentaire",
-    "license": "Conditions propres à chaque rapport",
-    "limitations": "Les fichiers et indicateurs disponibles diffèrent selon les années.",
-    "reports": [
-      "https://www.stat-niger.org/wp-content/uploads/nutrition/RAPPORT_SMART_NUTRITION_Niger_2022_INS.pdf",
-      "https://www.stat-niger.org/wp-content/uploads/nutrition/RAPPORT_SMART_Niger_2020_VF.pdf",
-      "http://stat-niger.org/wp-content/uploads/2020/06/Rapport_Enquete_Smart_2019.pdf",
-      "http://stat-niger.org/wp-content/uploads/2020/06/Rapport_Enquete_Smart_2018.pdf"
-    ],
-    "reference": "INS Niger, Archives Enquête Nutrition SMART",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  },
-  {
-    "id": "NER-EDS-ARCHIVE",
-    "name": "Archives des Enquêtes démographiques et de santé du Niger",
-    "country": "Niger",
-    "region": "Afrique de l'Ouest",
-    "institution": "Institut National de la Statistique du Niger",
-    "type": "Portail documentaire",
-    "domains": ["Nutrition", "Santé", "Démographie et statistiques"],
-    "description": "Collection de rapports d'enquêtes démographiques et de santé documentant la fécondité, la santé maternelle et infantile, la nutrition et la mortalité.",
-    "url": "https://www.stat-niger.org/?rapport_enquete=enquetes-demographiques-et-de-sante-eds",
-    "coverage": "Niger",
-    "dataTypes": ["Rapports d'enquête", "Indicateurs démographiques", "Indicateurs sanitaires"],
-    "indicators": ["Santé maternelle", "Santé infantile", "Nutrition", "Fécondité", "Mortalité infanto-juvénile"],
-    "years": ["1992", "1998", "2006", "2012", "2021"],
-    "frequency": "Éditions périodiques",
-    "methods": ["Enquêtes nationales par sondage"],
-    "access": "Rapports accessibles publiquement ; microdonnées à vérifier",
-    "license": "Conditions propres aux rapports et fichiers",
-    "limitations": "Les contenus et formats varient selon les éditions.",
-    "reports": [
-      "http://stat-niger.org/wp-content/uploads/rapport_enquete/Rapport_ENAFEME_2021.pdf",
-      "https://stat-niger.org/wp-content/uploads/rapport_enquete/4/EDSN_MICS_IV_2012_D%C3%A9pliant_VIH.pdf",
-      "http://stat-niger.org/wp-content/uploads/2020/06/EDSN_MICSIV2012Rapportdesynthese.pdf",
-      "http://stat-niger.org/wp-content/uploads/2020/06/EDS8MICS2006.pdf"
-    ],
-    "reference": "INS Niger, Archives EDS",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  },
-  {
-    "id": "BFA-ENN-2018",
-    "name": "Enquête Nutritionnelle Nationale du Burkina Faso 2018",
-    "country": "Burkina Faso",
-    "region": "Afrique de l'Ouest",
-    "institution": "Direction de la Nutrition, Ministère de la Santé",
-    "type": "Enquête nationale",
-    "domains": ["Nutrition", "Santé"],
-    "description": "Enquête nationale visant à évaluer la situation nutritionnelle des enfants de 0 à 59 mois dans toutes les régions administratives du Burkina Faso.",
-    "url": "https://microdata.insd.bf/index.php/catalog/72",
-    "coverage": "Toutes les régions administratives du Burkina Faso",
-    "dataTypes": ["Microdonnées sous conditions", "Métadonnées DDI", "Dictionnaire de données", "Rapport et documentation"],
-    "indicators": ["Poids", "Taille", "Âge", "Sexe", "Périmètre brachial", "Œdèmes", "Morbidité", "Allaitement", "Alimentation du nourrisson et du jeune enfant"],
-    "years": ["2018"],
-    "frequency": "Enquête nationale",
-    "methods": ["Échantillonnage stratifié", "Anthropométrie", "Questionnaires ménages et ANJE", "Pondération"],
-    "access": "Microdonnées accessibles sur demande et sous licence",
-    "license": "Engagement de confidentialité et conditions d'utilisation du catalogue INSD",
-    "limitations": "L'accès aux fichiers individuels est soumis à autorisation.",
-    "reports": [
-      "https://microdata.insd.bf/index.php/catalog/72/study-description",
-      "https://microdata.insd.bf/index.php/catalog/72/data-dictionary",
-      "https://microdata.insd.bf/index.php/catalog/72/get-microdata",
-      "https://microdata.insd.bf/index.php/metadata/export/72/json"
-    ],
-    "reference": "Direction de la Nutrition, ENN Burkina Faso 2018, identifiant ENN-2018",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  },
-  {
-    "id": "BFA-ENN-2019",
-    "name": "Enquête Nutritionnelle Nationale du Burkina Faso 2019",
-    "country": "Burkina Faso",
-    "region": "Afrique de l'Ouest",
-    "institution": "Direction de la Nutrition, Ministère de la Santé",
-    "type": "Enquête nationale",
-    "domains": ["Nutrition", "Santé"],
-    "description": "Enquête nutritionnelle nationale couvrant les régions administratives du Burkina Faso, avec documentation méthodologique et catalogue de microdonnées.",
-    "url": "https://microdata.insd.bf/index.php/catalog/71",
-    "coverage": "Toutes les régions administratives du Burkina Faso",
-    "dataTypes": ["Microdonnées sous conditions", "Métadonnées DDI", "Dictionnaire de données"],
-    "indicators": ["Anthropométrie", "Morbidité", "Allaitement", "Alimentation du nourrisson et du jeune enfant"],
-    "years": ["2019"],
-    "frequency": "Enquête nationale",
-    "methods": ["Échantillonnage stratifié", "Anthropométrie", "Questionnaires ménages et ANJE", "Pondération"],
-    "access": "Microdonnées accessibles sur demande et sous conditions",
-    "license": "Conditions de confidentialité du catalogue INSD",
-    "limitations": "L'accès aux fichiers individuels est soumis à autorisation.",
-    "reports": [
-      "https://microdata.insd.bf/index.php/catalog/71/study-description",
-      "https://microdata.insd.bf/index.php/catalog/71/data-dictionary",
-      "https://microdata.insd.bf/index.php/catalog/71/get-microdata",
-      "https://microdata.insd.bf/index.php/metadata/export/71/json"
-    ],
-    "reference": "Direction de la Nutrition, ENN Burkina Faso 2019, identifiant ENN-2019",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  },
-  {
-    "id": "BFA-EDS-2021",
-    "name": "Enquête Démographique et de Santé du Burkina Faso 2021",
-    "country": "Burkina Faso",
-    "region": "Afrique de l'Ouest",
-    "institution": "Institut National de la Statistique et de la Démographie et Institut National de Santé Publique",
-    "type": "Enquête nationale",
-    "domains": ["Nutrition", "Santé", "Démographie et statistiques"],
-    "description": "Cinquième Enquête Démographique et de Santé du Burkina Faso, réalisée du 30 juillet au 30 novembre 2021.",
-    "url": "https://www.insd.bf/sites/default/files/2023-09/EDS%20Burkina%20Faso%202021_VF_07-09-23.pdf",
-    "coverage": "Burkina Faso",
-    "dataTypes": ["Rapport national", "Données d'enquête", "Indicateurs sanitaires et démographiques"],
-    "indicators": ["Anthropométrie des enfants", "Anémie", "Paludisme", "Santé maternelle", "Santé infantile", "Fécondité", "Mortalité"],
-    "years": ["2021"],
-    "frequency": "Enquête périodique",
-    "methods": ["Enquête auprès des ménages", "Questionnaires individuels", "Mesures anthropométriques", "Prélèvements biologiques"],
-    "access": "Rapport public ; accès aux microdonnées selon les règles DHS",
-    "license": "Conditions INSD et DHS Program",
-    "limitations": "Le rapport PDF est librement consultable ; les fichiers individuels relèvent d'une procédure d'accès distincte.",
-    "reports": ["https://www.insd.bf/sites/default/files/2023-09/EDS%20Burkina%20Faso%202021_VF_07-09-23.pdf"],
-    "reference": "INSD et ICF, Enquête Démographique et de Santé du Burkina Faso 2021, publication 2023",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  },
-  {
-    "id": "ZAF-NFNSS-2024",
-    "name": "National Food and Nutrition Security Survey — rapport national",
-    "country": "Afrique du Sud",
-    "region": "Afrique australe",
-    "institution": "Human Sciences Research Council et Department of Agriculture, Land Reform and Rural Development",
-    "type": "Rapport",
-    "domains": ["Nutrition", "Agriculture", "Sécurité alimentaire", "Démographie et statistiques"],
-    "description": "Rapport national de l'enquête sur la sécurité alimentaire et nutritionnelle en Afrique du Sud, publié en 2024.",
-    "url": "https://www.nda.gov.za/phocadownloadpap/General_Reports/2021-2025/nfnss-report_october-2024.pdf",
-    "coverage": "Afrique du Sud, avec analyses nationales et infranationales",
-    "dataTypes": ["Rapport d'enquête", "Indicateurs de sécurité alimentaire", "Analyses nutritionnelles"],
-    "indicators": ["Insécurité alimentaire des ménages", "HFIAS", "Hunger Household Scale", "Indicateurs nutritionnels", "Pratiques alimentaires"],
-    "years": ["2024"],
-    "frequency": "Enquête nationale ponctuelle",
-    "methods": ["Enquête auprès des ménages", "Household Economy Approach", "Analyse des indicateurs de sécurité alimentaire et nutritionnelle"],
-    "access": "Rapport PDF accessible publiquement ; microdonnées non confirmées",
-    "license": "Droits d'auteur du Department of Agriculture, Land Reform and Rural Development",
-    "limitations": "Le rapport consulté ne permet pas de confirmer la disponibilité publique des fichiers de microdonnées.",
-    "reports": ["https://www.nda.gov.za/phocadownloadpap/General_Reports/2021-2025/nfnss-report_october-2024.pdf"],
-    "reference": "Simelane et al., National Food and Nutrition Security Survey: National Report, HSRC, 2024",
-    "status": "verifiee",
-    "lastVerified": "2026-12-18"
-  }
-]
-
+  "sources": [
+    {
+      "id": "NER-SMART-2022",
+      "name": "Enquête nutritionnelle et de mortalité rétrospective au Niger — SMART 2022",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique du Niger, Direction de la Nutrition et Ministère de la Santé",
+      "type": "Enquête nationale",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Enquête nationale SMART portant sur la situation nutritionnelle et la mortalité rétrospective. Collecte réalisée du 20 août au 26 septembre 2022.",
+      "url": "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf",
+      "coverage": "Niger",
+      "dataTypes": [
+        "Rapport d'enquête",
+        "Données anthropométriques",
+        "Données de mortalité rétrospective"
+      ],
+      "indicators": [
+        "Malnutrition aiguë",
+        "Malnutrition chronique",
+        "Insuffisance pondérale",
+        "État nutritionnel des femmes en âge de procréer",
+        "Mortalité rétrospective"
+      ],
+      "years": [
+        "2022"
+      ],
+      "frequency": "Surveillance nationale périodique",
+      "methods": [
+        "Méthodologie SMART",
+        "Enquête transversale",
+        "Collecte auprès des ménages"
+      ],
+      "access": "Rapport accessible publiquement ; accès aux données individuelles à vérifier",
+      "license": "Conditions de réutilisation à vérifier auprès du producteur",
+      "limitations": "Le rapport consulté ne constitue pas à lui seul un fichier de microdonnées.",
+      "reports": [
+        "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf"
+      ],
+      "reference": "INS Niger, Rapport SMART 2022",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "NER-SMART-ARCHIVE",
+      "name": "Archives des enquêtes nationales de nutrition SMART du Niger",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique du Niger",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Page documentaire de l'INS répertoriant plusieurs éditions des enquêtes nationales de nutrition et de survie de l'enfant, notamment 2007 à 2022.",
+      "url": "https://www.stat-niger.org/?rapport_enquete=enquete-nutrition-smart",
+      "coverage": "Niger, niveaux national et régional selon les éditions",
+      "dataTypes": [
+        "Rapports d'enquête",
+        "Séries historiques",
+        "Indicateurs nutritionnels"
+      ],
+      "indicators": [
+        "Malnutrition aiguë",
+        "Malnutrition chronique",
+        "Insuffisance pondérale",
+        "Survie de l'enfant",
+        "Mortalité"
+      ],
+      "years": [
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2016",
+        "2018",
+        "2019",
+        "2020",
+        "2022"
+      ],
+      "frequency": "Éditions périodiques",
+      "methods": [
+        "Enquêtes nationales",
+        "Méthodologie SMART selon les éditions"
+      ],
+      "access": "Rapports accessibles depuis la page documentaire",
+      "license": "Conditions propres à chaque rapport",
+      "limitations": "Les fichiers et indicateurs disponibles diffèrent selon les années.",
+      "reports": [
+        "https://www.stat-niger.org/wp-content/uploads/nutrition/RAPPORT_SMART_NUTRITION_Niger_2022_INS.pdf",
+        "https://www.stat-niger.org/wp-content/uploads/nutrition/RAPPORT_SMART_Niger_2020_VF.pdf",
+        "http://stat-niger.org/wp-content/uploads/2020/06/Rapport_Enquete_Smart_2019.pdf",
+        "http://stat-niger.org/wp-content/uploads/2020/06/Rapport_Enquete_Smart_2018.pdf"
+      ],
+      "reference": "INS Niger, Archives Enquête Nutrition SMART",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "NER-EDS-ARCHIVE",
+      "name": "Archives des Enquêtes démographiques et de santé du Niger",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique du Niger",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Collection de rapports d'enquêtes démographiques et de santé documentant la fécondité, la santé maternelle et infantile, la nutrition et la mortalité.",
+      "url": "https://www.stat-niger.org/?rapport_enquete=enquetes-demographiques-et-de-sante-eds",
+      "coverage": "Niger",
+      "dataTypes": [
+        "Rapports d'enquête",
+        "Indicateurs démographiques",
+        "Indicateurs sanitaires"
+      ],
+      "indicators": [
+        "Santé maternelle",
+        "Santé infantile",
+        "Nutrition",
+        "Fécondité",
+        "Mortalité infanto-juvénile"
+      ],
+      "years": [
+        "1992",
+        "1998",
+        "2006",
+        "2012",
+        "2021"
+      ],
+      "frequency": "Éditions périodiques",
+      "methods": [
+        "Enquêtes nationales par sondage"
+      ],
+      "access": "Rapports accessibles publiquement ; microdonnées à vérifier",
+      "license": "Conditions propres aux rapports et fichiers",
+      "limitations": "Les contenus et formats varient selon les éditions.",
+      "reports": [
+        "http://stat-niger.org/wp-content/uploads/rapport_enquete/Rapport_ENAFEME_2021.pdf",
+        "https://stat-niger.org/wp-content/uploads/rapport_enquete/4/EDSN_MICS_IV_2012_D%C3%A9pliant_VIH.pdf",
+        "http://stat-niger.org/wp-content/uploads/2020/06/EDSN_MICSIV2012Rapportdesynthese.pdf",
+        "http://stat-niger.org/wp-content/uploads/2020/06/EDS8MICS2006.pdf"
+      ],
+      "reference": "INS Niger, Archives EDS",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "BFA-ENN-2018",
+      "name": "Enquête Nutritionnelle Nationale du Burkina Faso 2018",
+      "country": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "institution": "Direction de la Nutrition, Ministère de la Santé",
+      "type": "Enquête nationale",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Enquête nationale visant à évaluer la situation nutritionnelle des enfants de 0 à 59 mois dans toutes les régions administratives du Burkina Faso.",
+      "url": "https://microdata.insd.bf/index.php/catalog/72",
+      "coverage": "Toutes les régions administratives du Burkina Faso",
+      "dataTypes": [
+        "Microdonnées sous conditions",
+        "Métadonnées DDI",
+        "Dictionnaire de données",
+        "Rapport et documentation"
+      ],
+      "indicators": [
+        "Poids",
+        "Taille",
+        "Âge",
+        "Sexe",
+        "Périmètre brachial",
+        "Œdèmes",
+        "Morbidité",
+        "Allaitement",
+        "Alimentation du nourrisson et du jeune enfant"
+      ],
+      "years": [
+        "2018"
+      ],
+      "frequency": "Enquête nationale",
+      "methods": [
+        "Échantillonnage stratifié",
+        "Anthropométrie",
+        "Questionnaires ménages et ANJE",
+        "Pondération"
+      ],
+      "access": "Microdonnées accessibles sur demande et sous licence",
+      "license": "Engagement de confidentialité et conditions d'utilisation du catalogue INSD",
+      "limitations": "L'accès aux fichiers individuels est soumis à autorisation.",
+      "reports": [
+        "https://microdata.insd.bf/index.php/catalog/72/study-description",
+        "https://microdata.insd.bf/index.php/catalog/72/data-dictionary",
+        "https://microdata.insd.bf/index.php/catalog/72/get-microdata",
+        "https://microdata.insd.bf/index.php/metadata/export/72/json"
+      ],
+      "reference": "Direction de la Nutrition, ENN Burkina Faso 2018, identifiant ENN-2018",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "BFA-ENN-2019",
+      "name": "Enquête Nutritionnelle Nationale du Burkina Faso 2019",
+      "country": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "institution": "Direction de la Nutrition, Ministère de la Santé",
+      "type": "Enquête nationale",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Enquête nutritionnelle nationale couvrant les régions administratives du Burkina Faso, avec documentation méthodologique et catalogue de microdonnées.",
+      "url": "https://microdata.insd.bf/index.php/catalog/71",
+      "coverage": "Toutes les régions administratives du Burkina Faso",
+      "dataTypes": [
+        "Microdonnées sous conditions",
+        "Métadonnées DDI",
+        "Dictionnaire de données"
+      ],
+      "indicators": [
+        "Anthropométrie",
+        "Morbidité",
+        "Allaitement",
+        "Alimentation du nourrisson et du jeune enfant"
+      ],
+      "years": [
+        "2019"
+      ],
+      "frequency": "Enquête nationale",
+      "methods": [
+        "Échantillonnage stratifié",
+        "Anthropométrie",
+        "Questionnaires ménages et ANJE",
+        "Pondération"
+      ],
+      "access": "Microdonnées accessibles sur demande et sous conditions",
+      "license": "Conditions de confidentialité du catalogue INSD",
+      "limitations": "L'accès aux fichiers individuels est soumis à autorisation.",
+      "reports": [
+        "https://microdata.insd.bf/index.php/catalog/71/study-description",
+        "https://microdata.insd.bf/index.php/catalog/71/data-dictionary",
+        "https://microdata.insd.bf/index.php/catalog/71/get-microdata",
+        "https://microdata.insd.bf/index.php/metadata/export/71/json"
+      ],
+      "reference": "Direction de la Nutrition, ENN Burkina Faso 2019, identifiant ENN-2019",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "BFA-EDS-2021",
+      "name": "Enquête Démographique et de Santé du Burkina Faso 2021",
+      "country": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique et de la Démographie et Institut National de Santé Publique",
+      "type": "Enquête nationale",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Cinquième Enquête Démographique et de Santé du Burkina Faso, réalisée du 30 juillet au 30 novembre 2021.",
+      "url": "https://www.insd.bf/sites/default/files/2023-09/EDS%20Burkina%20Faso%202021_VF_07-09-23.pdf",
+      "coverage": "Burkina Faso",
+      "dataTypes": [
+        "Rapport national",
+        "Données d'enquête",
+        "Indicateurs sanitaires et démographiques"
+      ],
+      "indicators": [
+        "Anthropométrie des enfants",
+        "Anémie",
+        "Paludisme",
+        "Santé maternelle",
+        "Santé infantile",
+        "Fécondité",
+        "Mortalité"
+      ],
+      "years": [
+        "2021"
+      ],
+      "frequency": "Enquête périodique",
+      "methods": [
+        "Enquête auprès des ménages",
+        "Questionnaires individuels",
+        "Mesures anthropométriques",
+        "Prélèvements biologiques"
+      ],
+      "access": "Rapport public ; accès aux microdonnées selon les règles DHS",
+      "license": "Conditions INSD et DHS Program",
+      "limitations": "Le rapport PDF est librement consultable ; les fichiers individuels relèvent d'une procédure d'accès distincte.",
+      "reports": [
+        "https://www.insd.bf/sites/default/files/2023-09/EDS%20Burkina%20Faso%202021_VF_07-09-23.pdf"
+      ],
+      "reference": "INSD et ICF, Enquête Démographique et de Santé du Burkina Faso 2021, publication 2023",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "ZAF-NFNSS-2024",
+      "name": "National Food and Nutrition Security Survey — rapport national",
+      "country": "Afrique du Sud",
+      "region": "Afrique australe",
+      "institution": "Human Sciences Research Council et Department of Agriculture, Land Reform and Rural Development",
+      "type": "Rapport",
+      "domains": [
+        "Nutrition",
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Rapport national de l'enquête sur la sécurité alimentaire et nutritionnelle en Afrique du Sud, publié en 2024.",
+      "url": "https://www.nda.gov.za/phocadownloadpap/General_Reports/2021-2025/nfnss-report_october-2024.pdf",
+      "coverage": "Afrique du Sud, avec analyses nationales et infranationales",
+      "dataTypes": [
+        "Rapport d'enquête",
+        "Indicateurs de sécurité alimentaire",
+        "Analyses nutritionnelles"
+      ],
+      "indicators": [
+        "Insécurité alimentaire des ménages",
+        "HFIAS",
+        "Hunger Household Scale",
+        "Indicateurs nutritionnels",
+        "Pratiques alimentaires"
+      ],
+      "years": [
+        "2024"
+      ],
+      "frequency": "Enquête nationale ponctuelle",
+      "methods": [
+        "Enquête auprès des ménages",
+        "Household Economy Approach",
+        "Analyse des indicateurs de sécurité alimentaire et nutritionnelle"
+      ],
+      "access": "Rapport PDF accessible publiquement ; microdonnées non confirmées",
+      "license": "Droits d'auteur du Department of Agriculture, Land Reform and Rural Development",
+      "limitations": "Le rapport consulté ne permet pas de confirmer la disponibilité publique des fichiers de microdonnées.",
+      "reports": [
+        "https://www.nda.gov.za/phocadownloadpap/General_Reports/2021-2025/nfnss-report_october-2024.pdf"
+      ],
+      "reference": "Simelane et al., National Food and Nutrition Security Survey: National Report, HSRC, 2024",
+      "status": "verifiee",
+      "lastVerified": "2026-12-18"
+    },
+    {
+      "id": "PAN-DHS-PROGRAM",
+      "name": "The DHS Program — Enquêtes démographiques et de santé",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "The DHS Program / ICF et partenaires nationaux",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques",
+        "Recherche scientifique"
+      ],
+      "description": "Portail international de rapports, questionnaires, tableaux et microdonnées d'enquêtes DHS. Les pays, vagues, modules et conditions d'accès doivent être vérifiés étude par étude.",
+      "url": "https://dhsprogram.com/",
+      "coverage": "Plusieurs pays africains selon les enquêtes disponibles",
+      "dataTypes": [
+        "Rapports",
+        "Indicateurs d'enquête",
+        "Microdonnées sous conditions",
+        "Questionnaires"
+      ],
+      "indicators": [
+        "Anthropométrie",
+        "Santé maternelle et infantile",
+        "Alimentation du nourrisson et du jeune enfant",
+        "Mortalité",
+        "Eau et assainissement"
+      ],
+      "years": [],
+      "frequency": "Selon le calendrier des enquêtes nationales",
+      "methods": [
+        "Enquêtes auprès des ménages",
+        "Échantillonnage en grappes stratifié"
+      ],
+      "access": "Rapports consultables ; inscription et approbation requises pour certaines microdonnées",
+      "license": "Conditions d'utilisation DHS applicables aux fichiers téléchargés",
+      "limitations": "Ne pas supposer qu'un indicateur ou module existe dans toutes les vagues ou tous les pays.",
+      "reports": [],
+      "reference": "The DHS Program — Demographic and Health Surveys",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-UNICEF-MICS",
+      "name": "UNICEF — Multiple Indicator Cluster Surveys (MICS)",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "UNICEF et bureaux nationaux de statistique",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques",
+        "Recherche scientifique"
+      ],
+      "description": "Programme international d'enquêtes auprès des ménages produisant des données comparables sur les enfants, les femmes et les ménages. Explorer le catalogue pour identifier les pays, cycles, rapports et microdonnées disponibles.",
+      "url": "https://mics.unicef.org/",
+      "coverage": "Pays africains participants, selon les cycles",
+      "dataTypes": [
+        "Rapports",
+        "Tableaux de résultats",
+        "Questionnaires",
+        "Microdonnées et documentation"
+      ],
+      "indicators": [
+        "Nutrition de l'enfant",
+        "Allaitement",
+        "Alimentation du jeune enfant",
+        "Santé maternelle",
+        "Eau, hygiène et assainissement"
+      ],
+      "years": [],
+      "frequency": "Cycles d'enquête nationaux",
+      "methods": [
+        "Enquêtes auprès des ménages",
+        "Questionnaires standardisés MICS"
+      ],
+      "access": "Rapports publics ; accès aux microdonnées soumis aux modalités UNICEF",
+      "license": "Conditions de diffusion et de réutilisation UNICEF à consulter",
+      "limitations": "Les modules, définitions et périodes de collecte peuvent varier selon les cycles.",
+      "reports": [],
+      "reference": "UNICEF — Multiple Indicator Cluster Surveys",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-FAOSTAT",
+      "name": "FAOSTAT — Base statistique de la FAO",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "Organisation des Nations Unies pour l'alimentation et l'agriculture (FAO)",
+      "type": "Base de données",
+      "domains": [
+        "Nutrition",
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Base internationale de statistiques sur l'alimentation et l'agriculture, incluant production, disponibilité alimentaire, commerce et indicateurs de sécurité alimentaire. Les séries et métadonnées doivent être consultées séparément.",
+      "url": "https://www.fao.org/faostat/en/",
+      "coverage": "Pays et territoires couverts par les séries FAO, dont les pays africains",
+      "dataTypes": [
+        "Séries statistiques",
+        "Métadonnées",
+        "Données téléchargeables"
+      ],
+      "indicators": [
+        "Production agricole",
+        "Bilans alimentaires",
+        "Disponibilité alimentaire",
+        "Indicateurs de sécurité alimentaire"
+      ],
+      "years": [],
+      "frequency": "Variable selon le domaine statistique",
+      "methods": [
+        "Collecte auprès des pays",
+        "Compilation et harmonisation statistique"
+      ],
+      "access": "Consultation et téléchargement en ligne",
+      "license": "Consulter les conditions de licence et de réutilisation FAO",
+      "limitations": "Les données de disponibilité alimentaire ne mesurent pas directement la consommation individuelle.",
+      "reports": [],
+      "reference": "FAO — FAOSTAT",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-WHO-GHO",
+      "name": "OMS — Global Health Observatory (GHO)",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "Organisation mondiale de la Santé (OMS)",
+      "type": "Base de données",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail de données sanitaires mondiales de l'OMS, avec indicateurs, profils et métadonnées. Vérifier la définition, la source primaire, l'année et la couverture géographique de chaque série.",
+      "url": "https://www.who.int/data/gho",
+      "coverage": "Pays membres de l'OMS, selon les indicateurs",
+      "dataTypes": [
+        "Indicateurs sanitaires",
+        "Séries temporelles",
+        "Métadonnées"
+      ],
+      "indicators": [
+        "Santé maternelle et infantile",
+        "Mortalité",
+        "Maladies non transmissibles",
+        "Indicateurs nutritionnels disponibles"
+      ],
+      "years": [],
+      "frequency": "Selon l'indicateur et la source",
+      "methods": [
+        "Compilation de données nationales et estimations OMS"
+      ],
+      "access": "Consultation en ligne ; modalités d'export selon les jeux de données",
+      "license": "Conditions OMS de réutilisation à consulter",
+      "limitations": "Les estimations modélisées doivent être distinguées des observations nationales.",
+      "reports": [],
+      "reference": "WHO — Global Health Observatory",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-WB-DATA",
+      "name": "Banque mondiale — World Development Indicators et DataBank",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "Banque mondiale",
+      "type": "Base de données",
+      "domains": [
+        "Santé",
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail de données comparatives sur le développement, l'économie, la population, la santé et l'agriculture. Les indicateurs nutritionnels sont à interpréter selon leurs sources et métadonnées.",
+      "url": "https://data.worldbank.org/",
+      "coverage": "Pays et économies couverts par les séries, dont les pays africains",
+      "dataTypes": [
+        "Indicateurs harmonisés",
+        "Séries temporelles",
+        "Métadonnées",
+        "API"
+      ],
+      "indicators": [
+        "Pauvreté",
+        "Population",
+        "Santé",
+        "Agriculture",
+        "Sécurité alimentaire et nutrition selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Variable selon les indicateurs",
+      "methods": [
+        "Compilation de sources nationales et internationales"
+      ],
+      "access": "Données consultables et téléchargeables ; API disponible",
+      "license": "Consulter les conditions de réutilisation propres aux jeux de données",
+      "limitations": "La présence d'un indicateur dépend de la disponibilité et de la comparabilité des sources.",
+      "reports": [],
+      "reference": "World Bank — World Development Indicators",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-HDX",
+      "name": "Humanitarian Data Exchange (HDX)",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "United Nations Office for the Coordination of Humanitarian Affairs (OCHA)",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Plateforme de partage de jeux de données humanitaires, y compris des données pays, limites administratives, populations et indicateurs sectoriels. Chaque jeu doit être évalué selon sa source, sa date, sa licence et sa qualité.",
+      "url": "https://data.humdata.org/",
+      "coverage": "Données humanitaires multi-pays, dont l'Afrique",
+      "dataTypes": [
+        "Jeux de données CSV/XLSX/GeoJSON",
+        "Métadonnées",
+        "Données géospatiales"
+      ],
+      "indicators": [
+        "Population affectée",
+        "Sécurité alimentaire",
+        "Santé",
+        "Nutrition selon les jeux disponibles"
+      ],
+      "years": [],
+      "frequency": "Variable selon les producteurs",
+      "methods": [
+        "Agrégation et partage de jeux produits par des organisations partenaires"
+      ],
+      "access": "Téléchargement généralement public selon les conditions propres à chaque jeu",
+      "license": "Licence indiquée sur chaque fiche de jeu de données",
+      "limitations": "HDX est un catalogue de données de producteurs multiples, pas une source primaire unique.",
+      "reports": [],
+      "reference": "OCHA — Humanitarian Data Exchange",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-WAHO",
+      "name": "Organisation Ouest Africaine de la Santé (OOAS / WAHO)",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "Organisation Ouest Africaine de la Santé — CEDEAO",
+      "type": "Institution",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Recherche scientifique"
+      ],
+      "description": "Institution régionale de santé publique de la CEDEAO. Portail institutionnel pour repérer publications, programmes, rapports et initiatives régionales ; chaque document doit être cité individuellement.",
+      "url": "https://www.wahooas.org/",
+      "coverage": "États membres de la CEDEAO",
+      "dataTypes": [
+        "Rapports institutionnels",
+        "Publications",
+        "Informations de programmes"
+      ],
+      "indicators": [],
+      "years": [],
+      "frequency": "Publications selon les activités institutionnelles",
+      "methods": [
+        "Coordination régionale et coopération sanitaire"
+      ],
+      "access": "Documents et publications selon leur disponibilité sur le portail",
+      "license": "Conditions de réutilisation à vérifier pour chaque publication",
+      "limitations": "L'institution ne constitue pas en soi une base de microdonnées nutritionnelles.",
+      "reports": [],
+      "reference": "OOAS / WAHO — portail institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-AGRHYMET",
+      "name": "AGRHYMET — Centre régional de formation et d'application en agro-météorologie et hydrologie opérationnelle",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "Centre régional AGRHYMET / CILSS",
+      "type": "Institution",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Centre régional spécialisé dans l'information agro-hydro-climatique, la sécurité alimentaire et la résilience au Sahel et en Afrique de l'Ouest. Rechercher les bulletins et produits régionaux datés.",
+      "url": "https://agrhymet.cilss.int/",
+      "coverage": "Sahel et Afrique de l'Ouest selon les programmes et produits",
+      "dataTypes": [
+        "Bulletins",
+        "Données agro-météorologiques",
+        "Cartes",
+        "Rapports"
+      ],
+      "indicators": [
+        "Pluviométrie",
+        "Végétation",
+        "Campagnes agricoles",
+        "Vulnérabilité et sécurité alimentaire selon les produits"
+      ],
+      "years": [],
+      "frequency": "Selon les bulletins et systèmes d'information",
+      "methods": [
+        "Observation agro-météorologique",
+        "Télédétection",
+        "Analyse régionale"
+      ],
+      "access": "Produits institutionnels consultables selon leur disponibilité",
+      "license": "Conditions de diffusion à vérifier pour chaque produit",
+      "limitations": "Les indicateurs agroclimatiques ne mesurent pas directement l'état nutritionnel des individus.",
+      "reports": [],
+      "reference": "AGRHYMET / CILSS — portail institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-CILSS",
+      "name": "CILSS — Comité permanent Inter-États de Lutte contre la Sécheresse dans le Sahel",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "CILSS",
+      "type": "Institution",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Nutrition"
+      ],
+      "description": "Organisation régionale intervenant dans la sécurité alimentaire, la résilience et la gestion des ressources naturelles au Sahel. Portail de repérage des rapports, bulletins et dispositifs régionaux.",
+      "url": "https://www.cilss.int/",
+      "coverage": "États membres et espaces d'intervention du CILSS",
+      "dataTypes": [
+        "Rapports régionaux",
+        "Bulletins",
+        "Données et analyses sectorielles"
+      ],
+      "indicators": [
+        "Sécurité alimentaire",
+        "Production agricole",
+        "Vulnérabilité",
+        "Résilience"
+      ],
+      "years": [],
+      "frequency": "Selon les publications et campagnes",
+      "methods": [
+        "Analyse régionale et coordination inter-États"
+      ],
+      "access": "Documents accessibles selon publication",
+      "license": "Conditions de réutilisation à vérifier",
+      "limitations": "Vérifier la couverture exacte de chaque publication ; elle ne correspond pas nécessairement à tous les pays d'Afrique.",
+      "reports": [],
+      "reference": "CILSS — portail institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-FEWSNET",
+      "name": "FEWS NET — Famine Early Warning Systems Network",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "FEWS NET et partenaires techniques",
+      "type": "Observatoire",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Santé"
+      ],
+      "description": "Système d'alerte précoce produisant analyses de sécurité alimentaire, perspectives et alertes pour plusieurs pays africains. Consulter les analyses par pays et période et vérifier les hypothèses.",
+      "url": "https://fews.net/",
+      "coverage": "Pays suivis par FEWS NET en Afrique, selon les périodes",
+      "dataTypes": [
+        "Alertes",
+        "Perspectives",
+        "Cartes",
+        "Rapports d'analyse"
+      ],
+      "indicators": [
+        "Insécurité alimentaire aiguë",
+        "Disponibilité et accès alimentaire",
+        "Prix des denrées"
+      ],
+      "years": [],
+      "frequency": "Mises à jour périodiques selon pays",
+      "methods": [
+        "Cadre de l'analyse de l'insécurité alimentaire",
+        "Suivi de marché et analyse multisectorielle"
+      ],
+      "access": "Rapports et cartes consultables en ligne",
+      "license": "Conditions d'utilisation FEWS NET à consulter",
+      "limitations": "Les classifications et projections doivent être lues avec leurs périodes, hypothèses et niveaux de confiance.",
+      "reports": [],
+      "reference": "FEWS NET — portail officiel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-WFP-VAM",
+      "name": "PAM — Vulnerability Analysis and Mapping (VAM)",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "Programme alimentaire mondial (PAM / WFP)",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail du PAM consacré à l'analyse de la sécurité alimentaire et de la vulnérabilité. Les rapports et données sont à repérer par pays, date, méthode et population cible.",
+      "url": "https://www.wfp.org/publications",
+      "coverage": "Pays d'intervention du PAM, selon les publications",
+      "dataTypes": [
+        "Rapports d'analyse",
+        "Évaluations",
+        "Cartes",
+        "Données de sécurité alimentaire selon disponibilité"
+      ],
+      "indicators": [
+        "Consommation alimentaire",
+        "Stratégies d'adaptation",
+        "Vulnérabilité des ménages",
+        "Insécurité alimentaire"
+      ],
+      "years": [],
+      "frequency": "Selon les évaluations et publications",
+      "methods": [
+        "Enquêtes ménages",
+        "Analyse de la consommation alimentaire",
+        "Méthodes d'analyse de la vulnérabilité"
+      ],
+      "access": "Publications consultables ; accès aux microdonnées à vérifier",
+      "license": "Conditions du PAM et des producteurs à vérifier",
+      "limitations": "Les indicateurs et méthodes varient selon les opérations et les pays.",
+      "reports": [],
+      "reference": "WFP — publications et analyses VAM",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-AFRICACDC",
+      "name": "Africa CDC — African Union public health data and publications",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Est",
+      "institution": "Africa Centres for Disease Control and Prevention (Africa CDC)",
+      "type": "Institution",
+      "domains": [
+        "Santé",
+        "Recherche scientifique",
+        "Démographie et statistiques"
+      ],
+      "description": "Agence de santé publique de l'Union africaine. Portail institutionnel pour les données, rapports, stratégies et publications de santé publique continentales.",
+      "url": "https://africacdc.org/",
+      "coverage": "États membres de l'Union africaine",
+      "dataTypes": [
+        "Rapports",
+        "Bulletins",
+        "Données de santé publique selon les programmes"
+      ],
+      "indicators": [
+        "Surveillance épidémiologique",
+        "Maladies transmissibles",
+        "Systèmes de santé"
+      ],
+      "years": [],
+      "frequency": "Selon les programmes et publications",
+      "methods": [
+        "Surveillance et coordination de santé publique"
+      ],
+      "access": "Ressources consultables selon disponibilité",
+      "license": "Conditions de réutilisation à vérifier pour chaque ressource",
+      "limitations": "Les ressources nutritionnelles peuvent être indirectes ou spécifiques à certains programmes.",
+      "reports": [],
+      "reference": "Africa CDC — portail institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "PAN-IFPRI",
+      "name": "IFPRI — International Food Policy Research Institute",
+      "country": "Multi-pays",
+      "region": "Afrique de l'Ouest",
+      "institution": "International Food Policy Research Institute (IFPRI)",
+      "type": "Institution",
+      "domains": [
+        "Nutrition",
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Recherche scientifique"
+      ],
+      "description": "Institut de recherche produisant analyses, publications et jeux de données sur les systèmes alimentaires, l'agriculture, la pauvreté et la nutrition. Chaque publication doit être citée avec ses auteurs, année et identifiant.",
+      "url": "https://www.ifpri.org/",
+      "coverage": "Recherche multi-pays, avec travaux sur plusieurs pays africains",
+      "dataTypes": [
+        "Articles scientifiques",
+        "Rapports",
+        "Documents de travail",
+        "Jeux de données selon publication"
+      ],
+      "indicators": [
+        "Régimes alimentaires",
+        "Sécurité alimentaire",
+        "Politiques agricoles",
+        "Nutrition et pauvreté"
+      ],
+      "years": [],
+      "frequency": "Publications continues",
+      "methods": [
+        "Recherche quantitative et qualitative",
+        "Évaluations de politiques",
+        "Analyses économiques"
+      ],
+      "access": "Nombreuses publications en accès libre ; données selon projet",
+      "license": "Conditions propres à chaque publication ou jeu de données",
+      "limitations": "Ne pas attribuer à l'IFPRI la production primaire de toutes les données qu'il analyse.",
+      "reports": [],
+      "reference": "IFPRI — portail institutionnel",
+      "status": "a_verifier"
+    }
+  ],
   "source_record_schema": {
     "id": "Identifiant unique et stable",
     "name": "Nom officiel de la ressource",
@@ -318,19 +1206,29 @@
     "region": "Région africaine",
     "institution": "Institution responsable",
     "type": "Type de ressource",
-    "domains": ["Domaines couverts"],
+    "domains": [
+      "Domaines couverts"
+    ],
     "description": "Présentation précise de la ressource",
     "url": "Adresse officielle contrôlée",
     "coverage": "Couverture géographique",
-    "dataTypes": ["Types de données disponibles"],
-    "indicators": ["Indicateurs et variables documentés"],
-    "years": ["Années effectivement couvertes"],
+    "dataTypes": [
+      "Types de données disponibles"
+    ],
+    "indicators": [
+      "Indicateurs et variables documentés"
+    ],
+    "years": [
+      "Années effectivement couvertes"
+    ],
     "frequency": "Fréquence de mise à jour",
     "methods": "Méthodes de collecte et d'analyse documentées",
     "access": "Conditions d'accès et modalités de téléchargement",
     "license": "Licence et restrictions d'utilisation",
     "limitations": "Limites méthodologiques et documentaires",
-    "reports": ["Titres et liens des rapports disponibles"],
+    "reports": [
+      "Titres et liens des rapports disponibles"
+    ],
     "reference": "Référence bibliographique ou institutionnelle",
     "status": "verifiee, a_verifier ou indisponible",
     "lastVerified": "Date du dernier contrôle au format AAAA-MM-JJ"
