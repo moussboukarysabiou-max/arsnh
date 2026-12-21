@@ -71,4 +71,7 @@ function openModule(code,tab='cours'){const m=MODULES.find(x=>x.code===code);if(
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&ACTIVE)renderTab(ACTIVE,b.dataset.tab)});document.querySelectorAll('[data-level]').forEach(b=>b.addEventListener('click',()=>{STATE.level=b.dataset.level;save();document.querySelectorAll('[data-level]').forEach(x=>x.classList.toggle('active',x===b));if(ACTIVE)renderTab(ACTIVE,ACTIVE_TAB)}));
 $('#backCatalog').addEventListener('click',()=>{$('#workspace').classList.remove('active');$('#domaines').scrollIntoView({behavior:'smooth'})});$('#backDomain').addEventListener('click',()=>{$('#workspace').classList.remove('active');const el=$('#domain-'+STATE.activeDomain);if(el)el.scrollIntoView({behavior:'smooth'})});$('#search').addEventListener('input',renderCatalogue);$('#filter').addEventListener('change',renderCatalogue);$('#reset').addEventListener('click',()=>{if(confirm('Effacer la progression et les scores enregistrés sur ce navigateur ?')){STATE={visited:[],quizzes:{},level:'Master',activeDomain:'A'};save();renderDashboard();renderCatalogue();if(ACTIVE){$('#workspace').classList.remove('active');ACTIVE=null;}}});
 renderOverview();renderDashboard();renderCatalogue();
+const requestedModule=new URLSearchParams(window.location.search).get('module');
+if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) openModule(requestedModule.toUpperCase(),'cours');
+
 </script></body></html>
