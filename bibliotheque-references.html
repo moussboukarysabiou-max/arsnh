@@ -13,6 +13,18 @@ main{padding:28px 0 60px}.intro{font-size:1.05rem;max-width:900px}.notice{border
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.tools input,.tools select{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:white}.tools input{flex:1;min-width:220px}
 .group{background:white;border:1px solid var(--line);border-radius:15px;margin:18px 0;padding:22px}.group h2{color:var(--g);font-size:1.35rem;margin:0 0 5px}.group .scope{color:var(--muted);font-size:.9rem;margin:0 0 15px}.ref{padding:15px 0;border-top:1px solid var(--line)}.ref:first-of-type{border-top:0}.ref h3{font-size:1rem;margin:0 0 4px;color:var(--g)}.ref p{margin:5px 0;color:var(--muted);font-size:.94rem}.meta{font-size:.82rem;color:var(--muted)}.pill{display:inline-block;background:#eaf3ed;color:var(--g);padding:2px 8px;border-radius:30px;font-size:.75rem;font-weight:700;margin-right:5px}.ref[hidden]{display:none}.empty{display:none;background:white;padding:20px;border:1px dashed #aabbb0;border-radius:10px}
 footer{background:#102b24;color:#e5eee8;padding:25px 0;font-size:.9rem}footer a{color:#f2d99f}
+
+.online-form{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.online-form input{flex:1;min-width:220px;font:inherit;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.online-form button{font:inherit;font-weight:700;color:#fff;background:var(--g2);border:0;border-radius:9px;padding:12px 17px;cursor:pointer}
+.online-form button:disabled{opacity:.65;cursor:wait}
+.online-shortcuts{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:.88rem}
+.online-result{padding:15px 0;border-top:1px solid var(--line)}
+.online-result h3{font-size:1rem;margin:0 0 5px;color:var(--g)}
+.online-result p{margin:4px 0;color:var(--muted);font-size:.9rem}
+.online-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:8px;font-size:.9rem;font-weight:650}
+.online-note{background:#f2f6f2;padding:12px;border-radius:9px;font-size:.88rem;color:var(--muted)}
+.online-tag{display:inline-block;font-size:.74rem;background:#eaf3ed;color:var(--g);padding:2px 8px;border-radius:20px;margin-right:5px}
 @media(max-width:600px){.group{padding:16px}.hero{padding:36px 0}}
 </style>
 </head>
@@ -23,6 +35,26 @@ footer{background:#102b24;color:#e5eee8;padding:25px 0;font-size:.9rem}footer a{
 </div></header>
 <section class="hero"><div class="wrap"><span class="eyebrow">Documentation vérifiable · 36 modules</span><h1>Bibliothèque de références scientifiques</h1><p>Un point d’accès aux documents normatifs, guides techniques et outils méthodologiques utiles aux enseignements de nutrition humaine. Les références sont reliées aux domaines pédagogiques ; elles ne remplacent pas la lecture du document original ni la vérification de son applicabilité nationale.</p></div></section>
 <main class="wrap">
+
+<section class="group" id="onlineLibrary" aria-labelledby="onlineTitle">
+<h2 id="onlineTitle">Recherche documentaire en ligne</h2>
+<p class="scope">Saisissez un titre, un sujet, un auteur ou quelques mots-clés. La recherche consulte des bases bibliographiques ouvertes et repère les textes intégraux accessibles.</p>
+<form id="onlineSearchForm" class="online-form">
+<input id="onlineQuery" type="search" placeholder="Ex. : biochimie alimentaire, dietary diversity, malnutrition…" aria-label="Titre ou sujet du document" required>
+<button id="onlineSearchButton" type="submit">Rechercher les documents</button>
+</form>
+<div class="online-shortcuts">
+<a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a>
+<a href="https://europepmc.org/" target="_blank" rel="noopener">Europe PMC</a>
+<a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>
+<a href="https://search.crossref.org/" target="_blank" rel="noopener">Crossref</a>
+<a href="https://openknowledge.fao.org/" target="_blank" rel="noopener">FAO Open Knowledge</a>
+<a href="https://iris.who.int/" target="_blank" rel="noopener">OMS IRIS</a>
+</div>
+<p id="onlineStatus" class="meta" role="status" aria-live="polite">La recherche en ligne est prête. Les résultats dépendent de l'indexation des bases interrogées.</p>
+<div id="onlineResults" aria-live="polite"></div>
+<p class="online-note"><strong>Accès aux documents :</strong> un lien PDF n'est affiché que lorsqu'une base signale un fichier intégral accessible. Les notices bibliographiques, résumés et DOI ne sont pas des PDF. Les articles sous abonnement restent soumis aux conditions de leur éditeur.</p>
+</section>
 <p class="intro"><strong>Règle documentaire :</strong> chaque référence doit être consultée avant d’être citée dans un mémoire, un cours ou un rapport. La date de publication, la version, la population cible, le contexte géographique et les éventuelles mises à jour doivent être vérifiés. Un lien vers une institution ne signifie pas que cette institution approuve l’ARSNH.</p>
 <div class="notice"><strong>Transparence sur le statut :</strong> cette bibliothèque est une sélection initiale de sources primaires et de guides de méthode. Elle ne constitue pas encore une bibliographie exhaustive de chaque chapitre des 36 modules. Les références génériques présentes dans certains modules doivent être remplacées progressivement par des références précises, directement liées aux notions enseignées.</div>
 <div class="tools"><input id="q" type="search" placeholder="Rechercher un sujet, organisme, titre ou module…" aria-label="Rechercher dans la bibliothèque"><select id="domain" aria-label="Filtrer par domaine"><option value="all">Tous les domaines</option><option value="A">A · Fondements</option><option value="B">B · Sciences des aliments</option><option value="C">C · Cycle de vie</option><option value="D">D · Clinique</option><option value="E">E · Santé publique</option><option value="F">F · Recherche</option></select></div>
@@ -95,5 +127,72 @@ function run(){
 }
 q.addEventListener('input',run);d.addEventListener('change',run);run();
 })();
+
+const onlineForm=document.getElementById('onlineSearchForm');
+if(onlineForm){
+ const onlineInput=document.getElementById('onlineQuery');
+ const onlineStatus=document.getElementById('onlineStatus');
+ const onlineResults=document.getElementById('onlineResults');
+ const onlineButton=document.getElementById('onlineSearchButton');
+ const clean=s=>String(s||'').replace(/\\s+/g,' ').trim();
+ const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+ const addLink=(parent,url,label)=>{if(!url)return;const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';parent.appendChild(a);};
+ function card(item){
+  const article=make('article','online-result');
+  const h=make('h3','',item.title||'Titre non renseigné');article.appendChild(h);
+  const meta=make('p','', [item.authors,item.year,item.source].filter(Boolean).join(' · '));article.appendChild(meta);
+  if(item.abstract)article.appendChild(make('p','',item.abstract.slice(0,430)+(item.abstract.length>430?'…':'')));
+  const tags=make('p','');tags.appendChild(make('span','online-tag',item.sourceName||'Base documentaire'));
+  tags.appendChild(make('span','online-tag',item.open?'Texte intégral signalé en accès ouvert':'Notice / accès à vérifier'));article.appendChild(tags);
+  const actions=make('div','online-actions');
+  if(item.pdf)addLink(actions,item.pdf,'Ouvrir le PDF');
+  if(item.full)addLink(actions,item.full,'Lire le texte intégral');
+  if(item.doi)addLink(actions,item.doi,'Voir le DOI / éditeur');
+  if(item.url && item.url!==item.full && item.url!==item.doi)addLink(actions,item.url,'Voir la notice');
+  if(!actions.childNodes.length)actions.appendChild(make('span','meta','Aucun lien de texte intégral identifié dans les métadonnées récupérées.'));
+  article.appendChild(actions);return article;
+ }
+ async function search(e){
+  e.preventDefault();const term=clean(onlineInput.value);if(!term)return;
+  onlineButton.disabled=true;onlineStatus.textContent='Recherche en cours dans les bases documentaires…';onlineResults.replaceChildren();
+  const q=encodeURIComponent(term);
+  const requests=[
+   fetch('https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent('('+term+')')+'&format=json&pageSize=12&resultType=core').then(r=>{if(!r.ok)throw Error('Europe PMC HTTP '+r.status);return r.json();}),
+   fetch('https://api.openalex.org/works?search='+q+'&per-page=12&select=id,doi,display_name,publication_year,authorships,best_oa_location,open_access,primary_location').then(r=>{if(!r.ok)throw Error('OpenAlex HTTP '+r.status);return r.json();}),
+   fetch('https://api.crossref.org/works?query.title='+q+'&rows=12&select=DOI,title,author,published,container-title,type,URL').then(r=>{if(!r.ok)throw Error('Crossref HTTP '+r.status);return r.json();})
+  ];
+  const settled=await Promise.allSettled(requests);const items=new Map();let okSources=0;
+  const key=(title,doi)=>clean(doi||title).toLowerCase();
+  const put=item=>{if(!item.title)return;const k=key(item.title,item.doi);const prev=items.get(k);if(!prev)items.set(k,item);else{items.set(k,{...prev,...item,pdf:item.pdf||prev.pdf,full:item.full||prev.full,abstract:item.abstract||prev.abstract,open:!!(item.open||prev.open)});}};
+  if(settled[0].status==='fulfilled'){
+   okSources++;for(const x of settled[0].value.resultList?.result||[]){
+    const urls=x.fullTextUrlList?.fullTextUrl||[];const pdf=urls.find(u=>String(u.documentStyle||'').toLowerCase().includes('pdf')||/\\.pdf(?:$|\\?)/i.test(u.url||''))?.url;
+    const full=urls.find(u=>!u.documentStyle||String(u.documentStyle).toLowerCase()!=='pdf')?.url;
+    const doi=x.doi?'https://doi.org/'+x.doi:null;
+    put({title:x.title,authors:x.authorString,year:x.firstPublicationDate||x.pubYear,source:x.journalTitle||'Europe PMC',sourceName:'Europe PMC',doi,abstract:x.abstractText||'',pdf,full:full|| (x.pmcid?'https://europepmc.org/articles/'+x.pmcid:null),url:x.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+x.pmid+'/':doi,open:x.isOpenAccess==='Y'||!!pdf||!!full});
+   }
+  }
+  if(settled[1].status==='fulfilled'){
+   okSources++;for(const x of settled[1].value.results||[]){
+    const loc=x.best_oa_location||x.primary_location||{};const oa=x.open_access||{};const pdf=loc.pdf_url||null;const full=loc.landing_page_url||null;
+    put({title:x.display_name,authors:(x.authorships||[]).slice(0,4).map(a=>a.author?.display_name).filter(Boolean).join(', '),year:x.publication_year,source:loc.source?.display_name||'OpenAlex',sourceName:'OpenAlex',doi:x.doi||null,abstract:'',pdf,full,url:x.doi||x.id,open:!!(oa.is_oa||pdf)});
+   }
+  }
+  if(settled[2].status==='fulfilled'){
+   okSources++;for(const x of settled[2].value.message?.items||[]){
+    const title=Array.isArray(x.title)?x.title[0]:x.title;const authors=(x.author||[]).slice(0,4).map(a=>[a.given,a.family].filter(Boolean).join(' ')).join(', ');
+    const date=x.published?.['date-parts']?.[0]?.join('-')||'';
+    const doi=x.DOI?'https://doi.org/'+x.DOI:null;
+    put({title,authors,year:date,source:Array.isArray(x['container-title'])?x['container-title'][0]:'Crossref',sourceName:'Crossref',doi,url:doi,open:false});
+   }
+  }
+  const found=[...items.values()].sort((a,b)=>(b.open?1:0)-(a.open?1:0));
+  if(found.length){found.forEach(x=>onlineResults.appendChild(card(x)));onlineStatus.textContent=found.length+' notice(s) trouvée(s) à partir de '+okSources+' base(s) interrogée(s). Vérifiez le titre et l'édition avant utilisation.';}
+  else if(okSources===0){onlineStatus.textContent='Les bases documentaires ne répondent pas actuellement depuis votre navigateur. Réessayez plus tard ou utilisez les accès directs ci-dessus.';}
+  else{onlineStatus.textContent='Aucun résultat correspondant n’a été retourné. Essayez le titre exact, un auteur, un DOI ou des mots-clés plus courts.';}
+  onlineButton.disabled=false;
+ }
+ onlineForm.addEventListener('submit',search);
+}
 </script>
 </body></html>
