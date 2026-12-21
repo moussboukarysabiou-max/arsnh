@@ -460,11 +460,17 @@ footer strong {color:var(--gold)}
       </div>
 
       <div id="resultContent">
+        <div class="notice" style="margin:0 0 14px"><strong>Statut scientifique :</strong> réponse de travail générée par l'assistant. Les références et affirmations ne sont pas vérifiées automatiquement par le serveur à ce stade. Contrôlez les sources avant toute utilisation académique ou professionnelle.</div>
         <div class="result-heading">
           <h3>Réponse de l'assistant ARSNH</h3>
           <span class="result-meta" id="resultMeta">Analyse scientifique</span>
         </div>
         <div class="answer" id="answer"></div>
+        <div class="process" style="margin-top:14px;padding:16px">
+          <h3 style="margin:0 0 8px;color:var(--green)">Vérifier la documentation</h3>
+          <p class="panel-description">Ces liens lancent une recherche indépendante sur le thème saisi. Ils ne signifient pas que les résultats soutiennent automatiquement la réponse.</p>
+          <div class="result-actions" id="sourceSearchLinks"></div>
+        </div>
         <div class="result-actions">
           <button type="button" class="secondary" id="copyButton">
             Copier la réponse
@@ -551,6 +557,7 @@ const resultContent = document.getElementById("resultContent");
 const resultMeta = document.getElementById("resultMeta");
 const copyButton = document.getElementById("copyButton");
 const newButton = document.getElementById("newButton");
+const sourceSearchLinks = document.getElementById("sourceSearchLinks");
 
 const stageNames = {
   diagnostic: "Diagnostic du thème",
@@ -607,7 +614,18 @@ form.addEventListener("submit", async function(event) {
       body: JSON.stringify({
         theme: theme,
         stage: stage,
-        context: context
+        context: context,
+        qualityRequirements: {
+          language: "fr",
+          directAnswer: true,
+          noFabricatedFactsOrReferences: true,
+          citeOnlyActuallyConsultedSources: true,
+          distinguishEvidenceFromInterpretation: true,
+          discloseUncertaintyAndMissingData: true,
+          noCausalClaimsFromObservationalAssociation: true,
+          prioritizeOfficialGuidelinesAndPeerReviewedResearch: true,
+          noFillerOrOffTopicContent: true
+        }
       })
     });
 
@@ -635,6 +653,25 @@ form.addEventListener("submit", async function(event) {
      * de code HTML provenant de la réponse du modèle.
      */
     answerBox.textContent = data.answer;
+    sourceSearchLinks.replaceChildren();
+    const encodedTheme = encodeURIComponent(theme);
+    const sourceLinks = [
+      ["PubMed", "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodedTheme],
+      ["Europe PMC", "https://europepmc.org/search?query=" + encodedTheme],
+      ["Crossref", "https://search.crossref.org/?q=" + encodedTheme],
+      ["OpenAlex", "https://openalex.org/works?search=" + encodedTheme],
+      ["OMS / WHO", "https://www.who.int/search?query=" + encodedTheme],
+      ["FAO", "https://www.fao.org/search/en/?q=" + encodedTheme]
+    ];
+    sourceLinks.forEach(function(item) {
+      const a = document.createElement("a");
+      a.href = item[1];
+      a.textContent = item[0];
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "secondary";
+      sourceSearchLinks.appendChild(a);
+    });
     resultMeta.textContent =
       (stageNames[stage] || stage) +
       (data.model ? " · " + data.model : "");
