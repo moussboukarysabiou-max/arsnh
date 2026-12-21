@@ -785,12 +785,8 @@ async function downloadCertificate(id) {
     pdf.rect(12,12,273,186);
 
     // Logo officiel ARSNH : conversion locale du SVG en PNG pour jsPDF.
-    try {
-      const logoPng = await loadOfficialLogoPng();
-      pdf.addImage(logoPng,"PNG",20,15,25,25,undefined,"FAST");
-    } catch (logoError) {
-      console.warn("Logo ARSNH non intégré au PDF :",logoError);
-    }
+    const logoPng = await loadOfficialLogoPng();
+    pdf.addImage(logoPng,"PNG",20,15,25,25,undefined,"FAST");
 
     // En-tête institutionnel
     pdf.setTextColor(...green);
@@ -832,7 +828,14 @@ async function downloadCertificate(id) {
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(10);
     pdf.setTextColor(...dark);
-    pdf.text("a réalisé la contribution / participé à l'activité suivante :",pageW/2,y,{align:"center"});
+    const introductoryPhrase = ({
+      contribution:"a apporté sa contribution aux activités suivantes :",
+      participation:"a participé à l'activité suivante :",
+      formation:"a suivi la formation intitulée :",
+      intervention:"est intervenu(e) dans le cadre de l'activité suivante :",
+      service:"a assuré les prestations suivantes :"
+    })[cert.certificate_type] || "a pris part à l'activité suivante :";
+    pdf.text(introductoryPhrase,pageW/2,y,{align:"center"});
     y += 8;
 
     pdf.setFont("helvetica","bold");
@@ -857,11 +860,27 @@ async function downloadCertificate(id) {
     }
 
     if(description) {
+      // Bloc de description aligné à gauche pour une lecture institutionnelle.
+      const descBoxX = 39;
+      const descBoxW = 219;
+      const descTextLines = pdf.splitTextToSize(description,descBoxW-12);
+      const descBoxH = descTextLines.length*4.2 + 9;
+      if (y + descBoxH + 8 > 140) {
+        throw new Error("La description est trop longue pour tenir proprement sur une page A4 paysage. Veuillez la synthétiser.");
+      }
+      pdf.setFillColor(246,248,246);
+      pdf.setDrawColor(222,231,224);
+      pdf.setLineWidth(0.25);
+      pdf.roundedRect(descBoxX,y-4,descBoxW,descBoxH,2,2,"FD");
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(7);
+      pdf.setTextColor(...green);
+      pdf.text("DESCRIPTION DE LA CONTRIBUTION",descBoxX+6,y+1);
       pdf.setFont("helvetica","normal");
       pdf.setFontSize(descFontSize);
       pdf.setTextColor(...dark);
-      pdf.text(descLines,pageW/2,y,{align:"center",lineHeightFactor:1.25});
-      y += descLines.length*4.1 + 5;
+      pdf.text(descTextLines,descBoxX+6,y+6,{lineHeightFactor:1.25});
+      y += descBoxH + 3;
     }
 
     // Formule de clôture standard, placée sous la description.
