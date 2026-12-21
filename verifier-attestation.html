@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b32"><title>Vérification — ARSNH</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#173b32;--g2:#28634d;--bg:#f4f6f3;--muted:#718078}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px Arial,sans-serif;color:#25332d;line-height:1.6}header{background:var(--g);color:white;padding:24px;text-align:center}header strong{font-size:22px}header p{margin:5px;color:#e6d19b;font-size:13px}main{max-width:720px;margin:38px auto;padding:0 16px}.card{background:white;border:1px solid #dfe6e0;border-radius:14px;padding:26px}h1{color:var(--g);font-size:25px}.muted{color:var(--muted)}label{display:block;font-weight:bold;margin:16px 0 7px}input{width:100%;padding:13px;border:1px solid #cbd6ce;border-radius:8px;font-size:16px}button{margin-top:14px;background:var(--g2);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}.result{margin-top:22px;padding:18px;border-radius:10px;background:#f0f4f0}.valid{border-left:5px solid #27834a}.invalid{border-left:5px solid #a63d3d}.row{padding:9px 0;border-bottom:1px solid #e4eae5}.row b{display:block;color:var(--g);font-size:12px;text-transform:uppercase}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+</style></head><body><header><strong>ARSNH ◆</strong><p>Académie de Recherche en Nutrition Humaine</p></header>
+<main><section class="card"><h1>Vérification d’une attestation</h1><p class="muted">Saisissez la référence du document ou ouvrez cette page depuis son QR code.</p><label for="ref">Numéro de référence</label><input id="ref" placeholder="Référence ARSNH"><button id="verifyBtn">Vérifier l’attestation</button><div id="result" aria-live="polite"></div></section></main>
+<footer>ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations.<br>sabioumb@gmail.com · +227 88 25 04 53 · +226 44 04 03 73</footer>
+<script>
+"use strict";
+const db=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
+const el=id=>document.getElementById(id);
+function showResult(title,fields,valid){
+ const box=document.createElement("div");box.className="result "+(valid?"valid":"invalid");
+ const heading=document.createElement("strong");heading.textContent=title;box.appendChild(heading);
+ for(const [label,value] of fields){const row=document.createElement("div");row.className="row";const b=document.createElement("b");b.textContent=label;const span=document.createElement("span");span.textContent=value??"—";row.append(b,span);box.appendChild(row);}
+ el("result").replaceChildren(box);
+}
+async function verify(){
+ const ref=el("ref").value.trim();if(!ref)return;
+ el("verifyBtn").disabled=true;el("result").textContent="Vérification en cours…";
+ try{
+  const {data,error}=await db.rpc("verify_arsnh_certificate",{certificate_ref:ref});if(error)throw error;
+  const x=Array.isArray(data)?data[0]:data;
+  if(!x){showResult("Référence introuvable",[],false);return;}
+  const ok=x.status==="approved";
+  showResult(ok?"ATTESTATION AUTHENTIFIÉE — APPROUVÉE":"ATTENTION — ATTESTATION RÉVOQUÉE",[
+   ["Référence",x.certificate_number],["Bénéficiaire",x.beneficiary_name],["Intitulé",x.title],
+   ["Type",x.certificate_type],["Département",x.department_name],["Date d’activité",x.issue_date],["Statut",x.status]
+  ],ok);
+ }catch(e){showResult("Vérification indisponible — fonction SQL à installer dans Supabase", [["Détail",e.message]],false);}
+ finally{el("verifyBtn").disabled=false;}
+}
+el("verifyBtn").addEventListener("click",verify);
+const ref=new URLSearchParams(location.search).get("ref");if(ref){el("ref").value=ref;verify();}
+</script></body></html>
