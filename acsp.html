@@ -467,6 +467,11 @@ footer strong {color:var(--gold)}
         </div>
         <div class="answer" id="answer"></div>
         <div class="process" style="margin-top:14px;padding:16px">
+          <h3 style="margin:0 0 8px;color:var(--green)">Sources effectivement interrogées</h3>
+          <p class="panel-description">Les références ci-dessous proviennent des bases appelées par le serveur pour cette demande. Leur présence ne constitue pas une validation de leur qualité méthodologique.</p>
+          <div id="returnedSources" class="source-list"></div>
+        </div>
+        <div class="process" style="margin-top:14px;padding:16px">
           <h3 style="margin:0 0 8px;color:var(--green)">Vérifier la documentation</h3>
           <p class="panel-description">Ces liens lancent une recherche indépendante sur le thème saisi. Ils ne signifient pas que les résultats soutiennent automatiquement la réponse.</p>
           <div class="result-actions" id="sourceSearchLinks"></div>
@@ -558,6 +563,7 @@ const resultMeta = document.getElementById("resultMeta");
 const copyButton = document.getElementById("copyButton");
 const newButton = document.getElementById("newButton");
 const sourceSearchLinks = document.getElementById("sourceSearchLinks");
+const returnedSources = document.getElementById("returnedSources");
 
 const stageNames = {
   diagnostic: "Diagnostic du thème",
@@ -654,6 +660,24 @@ form.addEventListener("submit", async function(event) {
      */
     answerBox.textContent = data.answer;
     sourceSearchLinks.replaceChildren();
+    returnedSources.replaceChildren();
+    (Array.isArray(data.sources) ? data.sources : []).forEach(function(source) {
+      const item = document.createElement("div");
+      item.className = "source-item";
+      const title = document.createElement("a");
+      title.href = source.url || "#";
+      title.target = "_blank";
+      title.rel = "noopener noreferrer";
+      title.textContent = "[" + (source.id || "?") + "] " + (source.title || "Titre non renseigné");
+      item.appendChild(title);
+      const meta = document.createElement("p");
+      meta.textContent = [source.authors, source.year, source.journal, source.database, source.doi ? "DOI : " + source.doi : ""].filter(Boolean).join(" · ");
+      item.appendChild(meta);
+      returnedSources.appendChild(item);
+    });
+    if (!returnedSources.children.length) {
+      returnedSources.textContent = "Aucune référence n'a été retournée par les bases pour cette demande. La réponse doit le signaler et ne doit pas présenter de références comme consultées.";
+    }
     const encodedTheme = encodeURIComponent(theme);
     const sourceLinks = [
       ["PubMed", "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodedTheme],
@@ -679,7 +703,7 @@ form.addEventListener("submit", async function(event) {
     placeholder.style.display = "none";
     resultContent.style.display = "block";
 
-    showStatus("Analyse reçue. Examinez les propositions et les points à vérifier.", "success");
+    showStatus("Réponse reçue. Les références réellement retournées sont affichées ci-dessous ; vérifiez leur pertinence et leur texte intégral.", "success");
 
     resultContent.scrollIntoView({
       behavior: "smooth",
