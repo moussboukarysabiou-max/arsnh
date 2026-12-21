@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "arsnh-static-v4";
+const CACHE_NAME = "arsnh-static-v5";
 const APP_ROOT = "/arsnh/";
 const CACHE_PREFIX = "arsnh-static-";
 
