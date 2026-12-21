@@ -846,29 +846,37 @@ async function downloadCertificate(id) {
     pdf.text(activityLines,pageW/2,y,{align:"center"});
     y += activityLines.length*5.5 + 3;
 
-    // La description est conservée intégralement : aucun tronquage silencieux.
+    // Description intégrale avec adaptation automatique de la largeur et de la taille.
+    // Le contenu n'est jamais tronqué silencieusement.
     const closingText = "La présente attestation est délivrée à l'intéressé(e) pour servir et valoir ce que de droit.";
-    const descFontSize = 8;
-    const descLines = description
-      ? pdf.splitTextToSize(description,215)
-      : [];
-    const closingLines = pdf.splitTextToSize(closingText,215);
-    const availableTextHeight = 136 - y;
-    const requiredTextHeight = descLines.length*4.1 + 5 + closingLines.length*4.1;
-
-    if (requiredTextHeight > availableTextHeight) {
-      throw new Error("Le texte de description est trop long pour une attestation sur une page. Veuillez le raccourcir tout en conservant les informations essentielles.");
-    }
+    const closingLines = pdf.splitTextToSize(closingText,245);
+    let closingY = y;
 
     if(description) {
-      // Bloc de description aligné à gauche pour une lecture institutionnelle.
-      const descBoxX = 39;
-      const descBoxW = 219;
-      const descTextLines = pdf.splitTextToSize(description,descBoxW-12);
-      const descBoxH = descTextLines.length*4.2 + 9;
-      if (y + descBoxH + 8 > 140) {
-        throw new Error("La description est trop longue pour tenir proprement sur une page A4 paysage. Veuillez la synthétiser.");
+      const descBoxX = 25;
+      const descBoxW = 247;
+      const descTextW = descBoxW - 12;
+      const maxBottom = 140; // réserve la zone administrative et la signature
+      let descFontSize = 8;
+      let descLineHeight = 3.4;
+      let descTextLines = [];
+      let descBoxH = 0;
+
+      // Réduit progressivement la police jusqu'à trouver une mise en page lisible.
+      while (descFontSize >= 5.8) {
+        pdf.setFont("helvetica","normal");
+        pdf.setFontSize(descFontSize);
+        descTextLines = pdf.splitTextToSize(description,descTextW);
+        descLineHeight = Math.max(2.55,descFontSize*0.43);
+        descBoxH = 10 + descTextLines.length*descLineHeight;
+        if (y + descBoxH + 8 <= maxBottom) break;
+        descFontSize = Math.round((descFontSize-0.4)*10)/10;
       }
+
+      if (y + descBoxH + 8 > maxBottom) {
+        throw new Error("La description dépasse encore la capacité d'une attestation A4 paysage, même après adaptation automatique. Réduisez légèrement le texte tout en conservant les faits essentiels.");
+      }
+
       pdf.setFillColor(246,248,246);
       pdf.setDrawColor(222,231,224);
       pdf.setLineWidth(0.25);
@@ -880,15 +888,15 @@ async function downloadCertificate(id) {
       pdf.setFont("helvetica","normal");
       pdf.setFontSize(descFontSize);
       pdf.setTextColor(...dark);
-      pdf.text(descTextLines,descBoxX+6,y+6,{lineHeightFactor:1.35});
-      y += descBoxH + 5;
+      pdf.text(descTextLines,descBoxX+6,y+6,{lineHeightFactor:1.15});
+      closingY = y + descBoxH + 3;
     }
 
-    // Formule de clôture standard, placée sous la description.
+    // Formule de clôture standard, conservée sous la description.
     pdf.setFont("helvetica","italic");
-    pdf.setFontSize(8);
+    pdf.setFontSize(7.5);
     pdf.setTextColor(...green);
-    pdf.text(closingLines,pageW/2,y+1,{align:"center",lineHeightFactor:1.3});
+    pdf.text(closingLines,pageW/2,closingY+1,{align:"center",lineHeightFactor:1.2});
 
     // Références administratives, en colonne gauche
     const details = [
