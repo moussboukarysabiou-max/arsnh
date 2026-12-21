@@ -62,5 +62,33 @@ $$;
 revoke all on function public.verify_arsnh_certificate(text) from public;
 grant execute on function public.verify_arsnh_certificate(text) to anon, authenticated;
 
+-- Recalage de la séquence sur les numéros déjà délivrés, pour éviter une collision.
+select setval(
+  'public.arsnh_certificate_number_seq',
+  greatest(
+    coalesce((
+      select max((regexp_match(certificate_number::text, '-([0-9]+)
+))[1]::bigint)
+      from public.certificates
+      where certificate_number::text ~ '^ARSNH-[0-9]{4}-[0-9]+
+
+    ), 0),
+    1
+  ),
+  coalesce((
+    select max((regexp_match(certificate_number::text, '-([0-9]+)
+))[1]::bigint) > 0
+    from public.certificates
+    where certificate_number::text ~ '^ARSNH-[0-9]{4}-[0-9]+
+
+  ), false)
+);
+
+-- Numérote aussi les attestations déjà approuvées qui n'auraient pas de numéro.
+update public.certificates
+set status = 'approved'
+where status = 'approved'
+  and (certificate_number is null or btrim(certificate_number::text) = '');
+
 -- Empêche les utilisateurs publics d'appeler le mécanisme interne de numérotation.
 revoke all on function public.assign_arsnh_certificate_number() from public, anon, authenticated;
