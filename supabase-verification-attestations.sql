@@ -63,26 +63,17 @@ revoke all on function public.verify_arsnh_certificate(text) from public;
 grant execute on function public.verify_arsnh_certificate(text) to anon, authenticated;
 
 -- Recalage de la séquence sur les numéros déjà délivrés, pour éviter une collision.
+with existing_numbers as (
+  select max(substring(certificate_number::text from '-([0-9]+)$')::bigint) as max_number
+  from public.certificates
+  where certificate_number::text ~ '^ARSNH-[0-9]{4}-[0-9]+$'
+)
 select setval(
   'public.arsnh_certificate_number_seq',
-  greatest(
-    coalesce((
-      select max((regexp_match(certificate_number::text, '-([0-9]+)
-))[1]::bigint)
-      from public.certificates
-      where certificate_number::text ~ '^ARSNH-[0-9]{4}-[0-9]+
-
-    ), 0),
-    1
-  ),
-  coalesce((
-    select max((regexp_match(certificate_number::text, '-([0-9]+)
-))[1]::bigint) > 0
-    from public.certificates
-    where certificate_number::text ~ '^ARSNH-[0-9]{4}-[0-9]+
-
-  ), false)
-);
+  greatest(coalesce(max_number, 1), 1),
+  max_number is not null
+)
+from existing_numbers;
 
 -- Numérote aussi les attestations déjà approuvées qui n'auraient pas de numéro.
 update public.certificates
