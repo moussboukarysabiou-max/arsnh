@@ -748,6 +748,22 @@ async function downloadCertificate(id) {
     pdf.setLineWidth(0.3);
     pdf.rect(12,12,273,186);
 
+    // Logo officiel ARSNH : conversion SVG vers PNG pour intégration fiable dans jsPDF
+    const logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="#173b32"/><path d="M27 70 L49.5 25 L73 70" fill="none" stroke="#ead8bd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 53 H63" fill="none" stroke="#c48a45" stroke-width="6" stroke-linecap="round"/><path d="M50 52 C43 42 43 34 50 29 C58 36 58 44 50 52Z" fill="#c48a45"/><path d="M50 49 C53 42 58 39 63 39 C61 46 56 50 50 51" fill="#e8c99f"/></svg>';
+    const logoDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(logoSvg);
+    const logoImage = await new Promise((resolve,reject)=>{
+      const image = new Image();
+      image.onload = ()=>resolve(image);
+      image.onerror = ()=>reject(new Error("Le logo officiel ARSNH n'a pas pu être chargé."));
+      image.src = logoDataUrl;
+    });
+    const logoCanvas = document.createElement("canvas");
+    logoCanvas.width = 300;
+    logoCanvas.height = 300;
+    const logoContext = logoCanvas.getContext("2d");
+    logoContext.drawImage(logoImage,0,0,300,300);
+    pdf.addImage(logoCanvas.toDataURL("image/png"),"PNG",22,16,22,22);
+
     // En-tête institutionnel
     pdf.setTextColor(...green);
     pdf.setFont("helvetica","bold");
