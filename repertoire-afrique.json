@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
-    "description": "Catalogue documentaire panafricain : ressources nationales et portails multi-pays. Les fiches à vérifier sont explicitement signalées et ne sont pas comptées comme sources vérifiées.",
+    "description": "Catalogue documentaire panafricain avec premiers portails nationaux du Niger et du Burkina Faso et ressources multi-pays. Les fiches non contrôlées sont explicitement signalées.",
     "created": "2026-12-18",
     "last_updated": "2026-12-22",
-    "methodology": "Les fiches sont décrites à partir de l'identité institutionnelle connue et des portails officiels. En l'absence de contrôle d'accès récent, le statut reste a_verifier. Une fiche multi-pays ne garantit pas que tous les pays ou indicateurs soient couverts. Vérifier la page du jeu de données, sa date, sa méthodologie, sa licence et ses conditions d'accès avant réutilisation.",
+    "methodology": "Les portails nationaux sont répertoriés comme points d'entrée documentaires, non comme preuve de disponibilité de chaque rapport ou microdonnée. Le statut a_verifier est conservé tant que l'adresse, le document précis, la version et les conditions d'accès n'ont pas été contrôlés en direct. Citer les documents primaires individuellement.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -1196,6 +1196,161 @@
       "limitations": "Ne pas attribuer à l'IFPRI la production primaire de toutes les données qu'il analyse.",
       "reports": [],
       "reference": "IFPRI — portail institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "NER-INS-PORTAL",
+      "name": "Institut National de la Statistique du Niger — portail institutionnel et publications",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique du Niger (INS)",
+      "type": "Portail institutionnel",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Nutrition"
+      ],
+      "description": "Point d'entrée institutionnel pour repérer les publications statistiques, rapports d'enquêtes et séries nationales. Identifier chaque rapport par son titre exact, son année, son producteur et sa méthodologie avant citation.",
+      "url": "https://www.stat-niger.org/",
+      "coverage": "Niger",
+      "dataTypes": [
+        "Rapports statistiques",
+        "Publications d'enquêtes",
+        "Indicateurs nationaux"
+      ],
+      "indicators": [
+        "Population",
+        "Santé",
+        "Nutrition selon les publications disponibles"
+      ],
+      "years": [],
+      "frequency": "Selon le calendrier de publication de l'INS",
+      "methods": [
+        "Production et diffusion de statistiques officielles"
+      ],
+      "access": "Portail public ; disponibilité des fichiers à examiner individuellement",
+      "license": "Conditions de réutilisation à confirmer auprès de l'INS",
+      "limitations": "Le portail général n'est pas un jeu de microdonnées ; les rapports et fichiers doivent être identifiés séparément.",
+      "reports": [],
+      "reference": "INS Niger — site institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "NER-PNIN",
+      "name": "Plateforme Nationale d'Information pour la Nutrition (PNIN) — Niger",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "PNIN Niger et institutions nationales partenaires",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail national d'information pour la nutrition à utiliser comme point d'accès aux analyses, rapports, documents stratégiques et informations multisectorielles du Niger. Vérifier le producteur et la date de chaque document.",
+      "url": "https://pnin.ins.ne/",
+      "coverage": "Niger",
+      "dataTypes": [
+        "Rapports",
+        "Documents stratégiques",
+        "Analyses multisectorielles",
+        "Indicateurs selon les publications"
+      ],
+      "indicators": [
+        "Situation nutritionnelle",
+        "Déterminants de la malnutrition",
+        "Sécurité alimentaire",
+        "Nutrition maternelle et infantile"
+      ],
+      "years": [],
+      "frequency": "Selon les publications et mises à jour du portail",
+      "methods": [
+        "Analyse multisectorielle de la nutrition",
+        "Compilation de données institutionnelles"
+      ],
+      "access": "Consultation des ressources en ligne ; accès aux données individuelles non présumé",
+      "license": "Conditions de réutilisation à vérifier document par document",
+      "limitations": "Distinguer les analyses secondaires des données primaires et vérifier les sources citées.",
+      "reports": [],
+      "reference": "PNIN Niger — portail national",
+      "status": "a_verifier"
+    },
+    {
+      "id": "BFA-INSD",
+      "name": "Institut National de la Statistique et de la Démographie (INSD) — Burkina Faso",
+      "country": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique et de la Démographie (INSD)",
+      "type": "Portail institutionnel",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Nutrition",
+        "Agriculture"
+      ],
+      "description": "Portail officiel de la statistique publique du Burkina Faso. Point de départ pour retrouver les recensements, enquêtes auprès des ménages, annuaires et rapports sectoriels. Chaque document doit être catalogué séparément.",
+      "url": "https://www.insd.bf/",
+      "coverage": "Burkina Faso",
+      "dataTypes": [
+        "Rapports statistiques",
+        "Enquêtes ménages",
+        "Annuaires",
+        "Indicateurs nationaux"
+      ],
+      "indicators": [
+        "Population",
+        "Conditions de vie",
+        "Santé et nutrition selon les enquêtes disponibles"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et publications",
+      "methods": [
+        "Statistique officielle",
+        "Enquêtes et recensements"
+      ],
+      "access": "Portail public ; vérifier les modalités d'accès aux fichiers et microdonnées",
+      "license": "Conditions de diffusion et réutilisation à confirmer auprès de l'INSD",
+      "limitations": "La présence d'un indicateur ou d'un fichier dépend de l'enquête et de sa documentation.",
+      "reports": [],
+      "reference": "INSD Burkina Faso — portail institutionnel",
+      "status": "a_verifier"
+    },
+    {
+      "id": "BFA-MOH",
+      "name": "Ministère de la Santé — Burkina Faso : documents et programmes de nutrition",
+      "country": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "institution": "Ministère de la Santé du Burkina Faso",
+      "type": "Portail institutionnel",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Point d'accès institutionnel pour rechercher les politiques, normes, protocoles, rapports et documents relatifs aux programmes de santé et de nutrition. Les documents doivent être cités individuellement avec leur version et leur date.",
+      "url": "https://www.sante.gov.bf/",
+      "coverage": "Burkina Faso",
+      "dataTypes": [
+        "Politiques et stratégies",
+        "Protocoles",
+        "Rapports de programmes",
+        "Documents normatifs"
+      ],
+      "indicators": [
+        "Nutrition maternelle et infantile",
+        "Prise en charge de la malnutrition",
+        "Santé publique selon les documents disponibles"
+      ],
+      "years": [],
+      "frequency": "Selon les mises à jour institutionnelles",
+      "methods": [
+        "Élaboration et diffusion de documents de politique sanitaire"
+      ],
+      "access": "Portail institutionnel ; accès aux documents à vérifier individuellement",
+      "license": "Conditions de réutilisation à confirmer auprès du ministère",
+      "limitations": "Ne pas considérer une page institutionnelle comme preuve qu'un protocole particulier est en vigueur.",
+      "reports": [],
+      "reference": "Ministère de la Santé — Burkina Faso",
       "status": "a_verifier"
     }
   ],
