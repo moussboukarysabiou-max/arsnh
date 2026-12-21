@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Moteur de recherche scientifique ARSNH : explorez PubMed, Europe PMC et OpenAlex en nutrition humaine, alimentation, santé et systèmes alimentaires.">
+<title>Explorateur scientifique | ARSNH</title>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--ink:#24352d;--muted:#65766c;--line:#dce6df;--bg:#f4f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--g2);text-underline-offset:3px}.wrap{width:min(1160px,92%);margin:auto}
+header{background:var(--g);color:white;padding:16px 0}.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;background:white;border-radius:8px;padding:3px;object-fit:contain}.brand strong{display:block}.brand small{color:#dce8df}nav{display:flex;gap:12px 18px;flex-wrap:wrap;margin-top:12px}nav a{color:white;text-decoration:none;font-size:.9rem}
+.hero{background:linear-gradient(130deg,#173b32,#28634d);color:white;padding:48px 0 42px}.eyebrow{color:#f2d99f;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:12px 0}.hero p{max-width:850px;color:#e3ece6}
+main{padding:28px 0 60px}.searchbox,.panel,.topic{background:white;border:1px solid var(--line);border-radius:15px}.searchbox{padding:22px;box-shadow:0 8px 28px #173b3210}.searchrow{display:flex;gap:9px;flex-wrap:wrap}.searchrow input{flex:1;min-width:220px;font:inherit;padding:13px;border:1px solid #bdccc1;border-radius:9px}.searchrow button,.topic button{font:inherit;border:0;border-radius:9px;background:var(--g2);color:white;font-weight:750;padding:12px 18px;cursor:pointer}.searchrow button:disabled{opacity:.6}.hint,.muted{color:var(--muted);font-size:.9rem}.filters{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}.filters label{font-size:.88rem;color:var(--muted)}select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:white}
+h2{color:var(--g);font-size:1.35rem}.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 28px}.topic{padding:16px}.topic h3{font-size:1rem;color:var(--g);margin:0 0 5px}.topic p{font-size:.87rem;color:var(--muted);min-height:48px;margin:0 0 12px}.topic button{padding:8px 12px;font-size:.85rem}
+.status{padding:12px 14px;border-radius:9px;background:#edf4ef;color:var(--g);margin:16px 0}.results{display:grid;gap:12px}.result{background:white;border:1px solid var(--line);border-radius:12px;padding:17px}.result h3{font-size:1.02rem;line-height:1.4;margin:0 0 7px;color:var(--g)}.meta{font-size:.83rem;color:var(--muted)}.abstract{font-size:.92rem;margin:9px 0}.actions{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:650}.tag{display:inline-block;border-radius:30px;background:#eaf3ed;color:var(--g);padding:2px 9px;font-size:.75rem;margin:0 5px 5px 0}.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:13px 16px;margin:20px 0;border-radius:0 9px 9px 0;font-size:.9rem}
+footer{background:#102b24;color:#e5eee8;padding:25px 0;font-size:.9rem}footer a{color:#f2d99f}
+@media(max-width:600px){.hero{padding:34px 0}.searchbox{padding:15px}.searchrow button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="logo_EwMO.svg" alt="Logo ARSNH"><div><strong>ARSNH</strong><small>Académie de Recherche en Nutrition Humaine</small></div></div>
+<nav><a href="index.html">Accueil</a><a href="bibliotheque-references.html">Bibliothèque documentaire</a><a href="formations.html">Formations</a><a href="recherche-scientifique.html">Recherche scientifique</a></nav>
+</div></header>
+<section class="hero"><div class="wrap"><span class="eyebrow">Recherche scientifique multidisciplinaire</span><h1>Explorez la littérature scientifique en nutrition</h1><p>Un point d’entrée spécialisé pour rechercher des articles, revues, essais, recommandations et travaux scientifiques dans les grandes disciplines de la nutrition humaine et des domaines associés.</p></div></section>
+<main class="wrap">
+<section class="searchbox" aria-label="Recherche scientifique">
+<h2>Rechercher dans les bases scientifiques</h2>
+<form id="searchForm"><div class="searchrow"><input id="query" type="search" placeholder="Ex. : biochimie alimentaire, anémie, diversité alimentaire, nutrition et VIH…" required><button id="submit" type="submit">Rechercher</button></div>
+<div class="filters"><label>Année depuis <select id="year"><option value="">Toutes les années</option><option>2026</option><option>2024</option><option>2020</option><option>2015</option><option>2010</option></select></label><label>Tri <select id="sort"><option value="relevance">Pertinence</option><option value="date">Plus récent</option></select></label></div></form>
+<p class="hint">La recherche est transmise aux bases interrogées. Les résultats sont des notices bibliographiques ; l'accès au texte intégral dépend des droits et de la disponibilité en libre accès.</p>
+</section>
+<h2>Explorer par domaine</h2>
+<p class="muted">Cliquez sur un domaine pour lancer une recherche thématique sans devoir connaître le titre d'un article.</p>
+<section class="topics" id="topics">
+<article class="topic"><h3>Biochimie et physiologie nutritionnelle</h3><p>Métabolisme, nutriments, digestion, absorption, besoins et fonctions biologiques.</p><button data-q="human nutrition biochemistry metabolism physiology">Explorer ce domaine</button></article>
+<article class="topic"><h3>Composition et qualité des aliments</h3><p>Composition alimentaire, aliments locaux, micronutriments, analyse et biodisponibilité.</p><button data-q="food composition nutrient analysis bioavailability">Explorer ce domaine</button></article>
+<article class="topic"><h3>Alimentation et cycle de vie</h3><p>Grossesse, allaitement, nourrisson, enfant, adolescent, adulte et personne âgée.</p><button data-q="maternal infant young child feeding nutrition life course">Explorer ce domaine</button></article>
+<article class="topic"><h3>Nutrition clinique et diététique</h3><p>Dénutrition, diabète, obésité, maladies cardiovasculaires, soins nutritionnels.</p><button data-q="clinical nutrition diet therapy malnutrition diabetes obesity">Explorer ce domaine</button></article>
+<article class="topic"><h3>Santé publique et épidémiologie</h3><p>Enquêtes nutritionnelles, surveillance, déterminants, interventions et politiques.</p><button data-q="public health nutrition epidemiology nutrition surveillance">Explorer ce domaine</button></article>
+<article class="topic"><h3>Sécurité alimentaire et systèmes alimentaires</h3><p>Sécurité alimentaire, agriculture, climat, chaînes de valeur et résilience.</p><button data-q="food security food systems nutrition agriculture climate">Explorer ce domaine</button></article>
+<article class="topic"><h3>Micronutriments et carences</h3><p>Anémie, fer, vitamine A, iode, zinc et stratégies de prévention.</p><button data-q="micronutrient deficiencies iron anemia vitamin A iodine zinc">Explorer ce domaine</button></article>
+<article class="topic"><h3>Nutrition en situations d'urgence</h3><p>Émaciation, oedèmes nutritionnels, interventions humanitaires et résilience.</p><button data-q="nutrition emergencies wasting nutritional oedema humanitarian">Explorer ce domaine</button></article>
+<article class="topic"><h3>VIH, tuberculose et nutrition</h3><p>Interactions entre infections, état nutritionnel, soins et rétablissement.</p><button data-q="HIV tuberculosis nutrition nutritional status treatment">Explorer ce domaine</button></article>
+<article class="topic"><h3>Méthodes, données et biostatistique</h3><p>Épidémiologie, essais, méthodes mixtes, analyse, qualité et reproductibilité.</p><button data-q="nutrition research methods biostatistics epidemiology dietary assessment">Explorer ce domaine</button></article>
+<article class="topic"><h3>Technologie et sécurité sanitaire des aliments</h3><p>Transformation, conservation, microbiologie, contaminants et hygiène.</p><button data-q="food science technology food safety microbiology contamination">Explorer ce domaine</button></article>
+<article class="topic"><h3>Nutrition en Afrique</h3><p>Études africaines, aliments traditionnels, contextes sahéliens et politiques nationales.</p><button data-q="nutrition Africa African populations dietary diversity food systems">Explorer ce domaine</button></article>
+</section>
+<div id="status" class="status" role="status" aria-live="polite">Choisissez un domaine ou saisissez un sujet pour lancer une recherche.</div>
+<div id="results" class="results"></div>
+<div class="notice"><strong>Rigueur documentaire :</strong> l'ARSNH ne garantit pas l'exhaustivité des bases externes. Vérifiez le titre, les auteurs, la revue, la date, le DOI, la méthodologie et la pertinence de chaque publication. Un résumé ne remplace pas la lecture de l'article intégral. Aucun accès payant n'est contourné.</div>
+</main>
+<footer><div class="wrap">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. · <a href="contact.html">Contact</a></div></footer>
+<script>
+(()=> {
+const form=document.getElementById('searchForm'),input=document.getElementById('query'),status=document.getElementById('status'),results=document.getElementById('results'),button=document.getElementById('submit');
+const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+const link=(parent,url,label)=>{if(!url)return;const a=el('a','',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.appendChild(a);};
+function render(x){
+const card=el('article','result'),h=el('h3','',x.title||'Titre non disponible');card.appendChild(h);
+card.appendChild(el('div','meta',[x.authors,x.year,x.journal].filter(Boolean).join(' · ')));
+const tags=el('div','');(x.sources||[]).forEach(s=>tags.appendChild(el('span','tag',s)));if(x.oa)tags.appendChild(el('span','tag','Accès ouvert signalé'));card.appendChild(tags);
+if(x.abstract)card.appendChild(el('p','abstract',x.abstract.slice(0,650)+(x.abstract.length>650?'…':'')));
+const actions=el('div','actions');link(actions,x.pubmed,'PubMed');link(actions,x.pmc,'Texte intégral PMC');link(actions,x.pdf,'PDF signalé');link(actions,x.doi,'DOI / éditeur');link(actions,x.url,'Notice');card.appendChild(actions);return card;
+}
+async function search(term){
+term=clean(term);if(!term)return;input.value=term;button.disabled=true;results.replaceChildren();status.textContent='Interrogation de PubMed, Europe PMC et OpenAlex…';
+const minYear=document.getElementById('year').value,sort=document.getElementById('sort').value;
+let q=term;if(minYear)q+=' AND FIRST_PDATE:['+minYear+'-01-01 TO 3000-12-31]';
+const urls=[
+'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=20&sort='+(sort==='date'?'pub+date':'relevance')+'&term='+encodeURIComponent(q),
+'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query='+encodeURIComponent(term+(minYear?' AND FIRST_PDATE:['+minYear+'-01-01 TO 3000-12-31]':''))+'&format=json&pageSize=20&resultType=core',
+'https://api.openalex.org/works?search='+encodeURIComponent(term)+'&per-page=20&sort='+(sort==='date'?'publication_date:desc':'relevance_score:desc')+'&filter='+encodeURIComponent(minYear?'from_publication_date:'+minYear+'-01-01':'type:article')+'&select=id,doi,title,publication_year,authorships,open_access,best_oa_location,primary_location'
+];
+const settled=await Promise.allSettled(urls.map(u=>fetch(u).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})));
+let good=0;const map=new Map();const put=x=>{if(!x.title)return;const k=(x.doi||x.title).toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//,'');const old=map.get(k);map.set(k,old?{...old,...x,sources:[...new Set([...(old.sources||[]),...(x.sources||[])])],abstract:x.abstract||old.abstract,pmc:x.pmc||old.pmc,pdf:x.pdf||old.pdf,oa:x.oa||old.oa}:x);};
+if(settled[0].status==='fulfilled'){
+good++;const ids=settled[0].value.esearchresult?.idlist||[];
+if(ids.length){try{const u='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id='+ids.join(',');const j=await fetch(u).then(r=>r.json());for(const id of ids){const x=j.result?.[id];if(x)put({title:x.title,authors:(x.authors||[]).slice(0,5).map(a=>a.name).join(', '),year:x.pubdate?.slice(0,4),journal:x.fulljournalname||x.source,sources:['PubMed'],pubmed:'https://pubmed.ncbi.nlm.nih.gov/'+id+'/',url:'https://pubmed.ncbi.nlm.nih.gov/'+id+'/',doi:x.elocationid?.startsWith('doi:')?'https://doi.org/'+x.elocationid.slice(4):null});}}catch(e){}}
+}
+if(settled[1].status==='fulfilled'){good++;for(const x of settled[1].value.resultList?.result||[]){const f=x.fullTextUrlList?.fullTextUrl||[],pdf=f.find(a=>/pdf/i.test(a.documentStyle||'')||/\.pdf(?:$|\?)/i.test(a.url||''))?.url,full=f.find(a=>!(/pdf/i.test(a.documentStyle||'')))?.url;put({title:x.title,authors:x.authorString,year:x.firstPublicationDate||x.pubYear,journal:x.journalTitle,sources:['Europe PMC'],abstract:x.abstractText||'',doi:x.doi?'https://doi.org/'+x.doi:null,pmc:x.pmcid?'https://europepmc.org/articles/'+x.pmcid:null,pdf, url:x.pmid?'https://pubmed.ncbi.nlm.nih.gov/'+x.pmid+'/':(x.doi?'https://doi.org/'+x.doi:full),oa:x.isOpenAccess==='Y'||!!pdf||!!full});}}
+if(settled[2].status==='fulfilled'){good++;for(const x of settled[2].value.results||[]){const loc=x.best_oa_location||x.primary_location||{},oa=x.open_access||{};put({title:x.title,authors:(x.authorships||[]).slice(0,5).map(a=>a.author?.display_name).filter(Boolean).join(', '),year:x.publication_year,journal:loc.source?.display_name,sources:['OpenAlex'],doi:x.doi||null,pdf:loc.pdf_url||null,url:loc.landing_page_url||x.doi||x.id,oa:!!(oa.is_oa||loc.pdf_url)});}}
+const all=[...map.values()].sort((a,b)=>Number(b.oa)-Number(a.oa));if(all.length){all.forEach(x=>results.appendChild(render(x)));status.textContent=all.length+' publications ou notices trouvées. '+good+'/3 bases ont répondu. Les résultats peuvent se chevaucher et ne sont pas exhaustifs.';}else status.textContent=good?'Aucun résultat retourné. Essayez des mots-clés plus courts, en français ou en anglais.':'Les bases ne répondent pas actuellement. Réessayez ultérieurement.';
+button.disabled=false;
+}
+form.addEventListener('submit',e=>{e.preventDefault();search(input.value);});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>search(b.dataset.q)));
+})();
+</script>
+</body></html>
