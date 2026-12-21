@@ -460,7 +460,7 @@ footer strong {color:var(--gold)}
       </div>
 
       <div id="resultContent">
-        <div class="notice" style="margin:0 0 14px"><strong>Statut scientifique :</strong> réponse de travail générée par l'assistant. Les références et affirmations ne sont pas vérifiées automatiquement par le serveur à ce stade. Contrôlez les sources avant toute utilisation académique ou professionnelle.</div>
+        <div class="notice" style="margin:0 0 14px"><strong>Statut scientifique :</strong> le serveur interroge PubMed, Europe PMC, Crossref et OpenAlex et affiche les notices effectivement retournées. Cette recherche documentaire ne constitue ni une revue systématique ni une validation automatique de chaque affirmation. Vérifiez la correspondance entre les citations [Sx], les notices et les textes intégraux avant toute utilisation académique ou professionnelle.</div>
         <div class="result-heading">
           <h3>Réponse de l'assistant ARSNH</h3>
           <span class="result-meta" id="resultMeta">Analyse scientifique</span>
@@ -527,8 +527,9 @@ footer strong {color:var(--gold)}
     l'encadrement scientifique, ni l'expertise d'un statisticien, ni
     l'autorisation d'un comité d'éthique. Les références bibliographiques,
     données et informations réglementaires doivent être vérifiées auprès
-    de sources fiables. L'outil ne réalise pas automatiquement une
-    recherche bibliographique dans les bases documentaires.
+    de sources fiables. Le backend peut interroger plusieurs bases bibliographiques et restituer
+    les notices obtenues. Cette interrogation ne remplace pas une revue
+    systématique ni une lecture critique des textes intégraux.
   </section>
 
 </main>
