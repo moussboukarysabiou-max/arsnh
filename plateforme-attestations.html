@@ -232,7 +232,10 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const DIRECTOR_NAME = "MOUSSA BOUKARY Sabiou";
 const DIRECTOR_TITLE = "Directeur général";
-const ACADEMY_NAME = "Académie et recherches scientifiques en Nutrition Humaine";
+const ACADEMY_NAME = "Académie de Recherche en Nutrition Humaine";
+const OFFICIAL_EMAIL = "sabioumb@gmail.com";
+const OFFICIAL_PHONES = ["+227 88 25 04 53","+226 44 04 03 73"];
+const VERIFICATION_PAGE = "https://moussboukarysabiou-max.github.io/arsnh/verifier-attestation.html";
 
 let currentUser = null;
 let currentProfile = null;
@@ -297,6 +300,10 @@ function loadScriptFromSources(sources, test, libraryName) {
 }
 
 let librariesPromise = null;
+
+function ensureQRCodeLibrary() {
+  return loadScriptFromSources(["https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js","https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"],() => typeof window.QRCode === "function","QRCode");
+}
 
 function ensurePdfLibraries() {
   if (librariesPromise) return librariesPromise;
@@ -695,7 +702,7 @@ async function revokeCertificate(id) {
 }
 
 /* =====================================================
-   GÉNÉRATION DU CERTIFICAT PDF — SANS QR CODE
+   GÉNÉRATION DU CERTIFICAT PDF — AVEC QR CODE
    ===================================================== */
 
 async function downloadCertificate(id) {
@@ -714,6 +721,7 @@ async function downloadCertificate(id) {
   try {
     showMessage("appMessage","Préparation de l'attestation PDF au format A4 paysage...","info");
     await ensurePdfLibraries();
+    await ensureQRCodeLibrary();
 
     const {jsPDF} = window.jspdf;
     const pdf = new jsPDF({
@@ -750,7 +758,7 @@ async function downloadCertificate(id) {
 
     // Logo officiel ARSNH converti en PNG intégré : aucun chargement externe requis.
     const logoPng = "data:image/png;base64,__PNG_BASE64__";
-    pdf.addImage(logoPng,"PNG",20,15,25,25,undefined,"FAST");
+    if (logoPng && !logoPng.includes("__PNG_BASE64__")) pdf.addImage(logoPng,"PNG",20,15,25,25,undefined,"FAST");
 
     // En-tête institutionnel
     pdf.setTextColor(...green);
@@ -766,6 +774,8 @@ async function downloadCertificate(id) {
     pdf.setDrawColor(...gold);
     pdf.setLineWidth(0.7);
     pdf.line(35,43,262,43);
+    pdf.setFont("helvetica","normal"); pdf.setFontSize(5.5); pdf.setTextColor(...muted);
+    pdf.text(OFFICIAL_EMAIL+"  |  "+OFFICIAL_PHONES.join("  |  "),pageW/2,47,{align:"center"});
 
     // Titre et bénéficiaire
     pdf.setTextColor(...green);
@@ -873,6 +883,16 @@ async function downloadCertificate(id) {
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(4.5);
     pdf.text("NUTRITION HUMAINE",cx,cy+8,{align:"center"});
+
+    // QR code de vérification publique
+    const verificationUrl = VERIFICATION_PAGE+"?ref="+encodeURIComponent(number);
+    const qrHost = document.createElement("div");
+    qrHost.style.position="fixed"; qrHost.style.left="-10000px"; document.body.appendChild(qrHost);
+    try {
+      new QRCode(qrHost,{text:verificationUrl,width:160,height:160,correctLevel:QRCode.CorrectLevel.M});
+      const qrCanvas=qrHost.querySelector("canvas");
+      if(qrCanvas){pdf.addImage(qrCanvas.toDataURL("image/png"),"PNG",257,121,25,25,undefined,"FAST");pdf.setFont("helvetica","bold");pdf.setFontSize(5.5);pdf.setTextColor(...green);pdf.text("VÉRIFIER",269.5,149,{align:"center"});}
+    } finally { qrHost.remove(); }
 
     // Mention institutionnelle
     pdf.setDrawColor(...gold);
