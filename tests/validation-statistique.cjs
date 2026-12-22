@@ -55,6 +55,11 @@ const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/
  .filter(m=>!/\bsrc\s*=/.test(m[1]))
  .map((m,i)=>({attributes:m[1],code:m[2],index:i+1}));
 assert.ok(inlineScripts.length>0,"Aucun script JavaScript intégré détecté");
+const runtimeIds=[...html.matchAll(/<script\\b[^>]*\\bid=["']arsnh-webr-runtime["'][^>]*>/gi)];
+const pdfIds=[...html.matchAll(/<script\\b[^>]*\\bid=["']arsnh-module-pdf["'][^>]*>/gi)];
+assert.equal(runtimeIds.length,1,"Un seul moteur WebR doit être déclaré dans la page");
+assert.equal(pdfIds.length,1,"Un seul générateur de fiches PDF doit être déclaré dans la page");
+passed+=2;
 for(const script of inlineScripts){
  try{
   if(/\btype\s*=\s*["']module["']/i.test(script.attributes)){
