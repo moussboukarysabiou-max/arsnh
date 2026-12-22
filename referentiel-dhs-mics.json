@@ -1,0 +1,386 @@
+{
+  "metadata": {
+    "title": "Référentiel méthodologique DHS–MICS des indicateurs de population",
+    "institution": "ARSNH",
+    "version": "0.1.0",
+    "created": "2026-12-22",
+    "updated": "2026-12-22",
+    "language": "fr",
+    "scope": "Cadre de lecture et de documentation des indicateurs fréquemment rencontrés dans les enquêtes DHS et MICS. Ce fichier n'est ni une extraction de microdonnées, ni une table de résultats nationaux, ni un crosswalk validé entre toutes les phases.",
+    "methodology": "Les fiches décrivent des familles d'indicateurs. La définition opérationnelle finale doit être reprise du rapport de tabulation, du questionnaire, du manuel de l'enquête et des variables/recode propres au pays et à la phase. Les portails généraux cités servent de points d'accès documentaires et ne remplacent pas les manuels spécifiques.",
+    "warning": "DHS et MICS ne sont pas interchangeables. La présence d'un thème dans une enquête ne garantit pas la disponibilité d'un indicateur identique. Les versions, questionnaires, calendriers vaccinaux, catégories WASH, populations et règles de calcul peuvent différer.",
+    "verificationStatus": "Cadre initial. Les manuels de phases et questionnaires pays n'ont pas pu être consultés pendant cette édition ; aucune fiche n'est certifiée comme crosswalk DHS–MICS validé."
+  },
+  "sources": [
+    {
+      "id": "DHS-HOME",
+      "name": "The DHS Program — portail officiel",
+      "url": "https://dhsprogram.com/",
+      "type": "Portail institutionnel",
+      "use": "Point d'entrée vers les enquêtes, rapports, questionnaires, documentation et ressources DHS."
+    },
+    {
+      "id": "DHS-GUIDE",
+      "name": "The DHS Program — Guide to DHS Statistics",
+      "url": "https://dhsprogram.com/data/Guide-to-DHS-Statistics/index.cfm",
+      "type": "Guide méthodologique",
+      "use": "Référence de travail pour les définitions et procédures DHS ; vérifier la disponibilité et la version pertinente pour l'enquête étudiée."
+    },
+    {
+      "id": "DHS-DATA",
+      "name": "The DHS Program — données et enquêtes disponibles",
+      "url": "https://dhsprogram.com/data/available-datasets.cfm",
+      "type": "Catalogue d'enquêtes",
+      "use": "Identifier l'enquête, son pays, son année, ses fichiers et les conditions d'accès."
+    },
+    {
+      "id": "MICS-HOME",
+      "name": "UNICEF — MICS",
+      "url": "https://mics.unicef.org/",
+      "type": "Portail institutionnel",
+      "use": "Point d'entrée vers les enquêtes MICS, outils, questionnaires, rapports et documentation."
+    },
+    {
+      "id": "MICS-SURVEYS",
+      "name": "UNICEF MICS — enquêtes",
+      "url": "https://mics.unicef.org/surveys",
+      "type": "Catalogue d'enquêtes",
+      "use": "Repérer les enquêtes pays et les documents associés lorsqu'ils sont publiés."
+    },
+    {
+      "id": "WHO-GROWTH",
+      "name": "OMS — Child Growth Standards",
+      "url": "https://www.who.int/tools/child-growth-standards",
+      "type": "Norme externe",
+      "use": "Référence de croissance utilisée pour interpréter les indices anthropométriques, sous réserve du traitement documenté."
+    },
+    {
+      "id": "WHO-IYCF",
+      "name": "OMS/UNICEF — IYCF indicators (2021)",
+      "url": "https://www.who.int/publications/i/item/9789240018389",
+      "type": "Norme externe",
+      "use": "Définitions 2021 des indicateurs d'alimentation du nourrisson et du jeune enfant ; vérifier que le questionnaire permet leur reconstruction."
+    },
+    {
+      "id": "WHO-ANC",
+      "name": "OMS — recommandations sur les soins prénatals",
+      "url": "https://www.who.int/publications/i/item/9789241549912",
+      "type": "Recommandation normative",
+      "use": "Contexte de santé publique ; ne pas confondre la recommandation de huit contacts avec les indicateurs historiques de quatre visites."
+    },
+    {
+      "id": "JMP",
+      "name": "WHO/UNICEF Joint Monitoring Programme (JMP)",
+      "url": "https://washdata.org/",
+      "type": "Référentiel WASH",
+      "use": "Définitions harmonisées de services d'eau, assainissement et hygiène ; les variables DHS/MICS ne suffisent pas toujours à reconstruire les niveaux JMP."
+    }
+  ],
+  "indicators": [
+    {
+      "id": "SURV-ANT-HAZ",
+      "domain": "Nutrition et anthropométrie",
+      "name": "Retard de croissance chez l'enfant",
+      "acronym": "HAZ < −2 ET",
+      "population": "Enfants de moins de 5 ans, selon le champ exact de l'enquête",
+      "concept": "Proportion d'enfants dont le score z taille-pour-âge est inférieur à −2 écarts-types de la norme OMS.",
+      "numerator": "Enfants éligibles avec score z taille-pour-âge < −2 ET après contrôles qualité et exclusions documentés.",
+      "denominator": "Enfants de la tranche d'âge retenue disposant de mesures anthropométriques valides et d'un âge exploitable, selon le rapport d'enquête.",
+      "period": "Mesure anthropométrique à la date de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Calculer les scores z selon la norme OMS 2006, appliquer les règles de plausibilité et d'exclusion documentées, puis utiliser les poids et le plan de sondage de l'enquête.",
+      "comparability": "Ne comparer que des âges, références de croissance, règles d'exclusion, populations couvertes et méthodes d'estimation compatibles.",
+      "surveyAvailability": "Souvent présent dans les enquêtes comportant un module anthropométrique, mais champ d'âge, couverture et disponibilité des mesures à vérifier.",
+      "externalNorms": [
+        "WHO-GROWTH"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "DHS-GUIDE",
+        "MICS-HOME"
+      ],
+      "caveats": "La définition du dénominateur varie selon les rapports et la disponibilité des mesures. Ne pas traiter les enfants sans mesure comme non malnutris. Ne pas confondre prévalence anthropométrique et admissions thérapeutiques.",
+      "status": "Famille d'indicateur documentée ; définition propre à l'enquête à vérifier."
+    },
+    {
+      "id": "SURV-ANT-WHZ",
+      "domain": "Nutrition et anthropométrie",
+      "name": "Émaciation chez l'enfant",
+      "acronym": "WHZ < −2 ET",
+      "population": "Enfants de moins de 5 ans, selon le champ de l'enquête",
+      "concept": "Proportion d'enfants dont le score z poids-pour-taille est inférieur à −2 écarts-types de la norme OMS.",
+      "numerator": "Enfants avec score z poids-pour-taille < −2 ET parmi les observations valides, selon les règles de traitement de l'enquête.",
+      "denominator": "Enfants de la tranche d'âge retenue avec poids et taille/longueur valides.",
+      "period": "Mesure anthropométrique à la date de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Calculer WHZ avec la référence OMS et appliquer les exclusions de valeurs biologiquement implausibles prescrites par la documentation de l'enquête.",
+      "comparability": "Saison, période de collecte, référence OMS, âge, traitement des œdèmes, couverture et plan de sondage influencent la comparabilité.",
+      "surveyAvailability": "À confirmer dans le rapport et le fichier de l'enquête ; ne pas présumer que tous les répondants ont une mesure anthropométrique.",
+      "externalNorms": [
+        "WHO-GROWTH"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "DHS-GUIDE",
+        "MICS-HOME"
+      ],
+      "caveats": "L'œdème nutritionnel bilatéral est un critère clinique distinct. Vérifier comment l'enquête le collecte et le traite dans les estimations.",
+      "status": "Famille d'indicateur documentée ; définition propre à l'enquête à vérifier."
+    },
+    {
+      "id": "SURV-ANT-WAZ",
+      "domain": "Nutrition et anthropométrie",
+      "name": "Insuffisance pondérale chez l'enfant",
+      "acronym": "WAZ < −2 ET",
+      "population": "Enfants de moins de 5 ans, selon le champ de l'enquête",
+      "concept": "Proportion d'enfants dont le score z poids-pour-âge est inférieur à −2 écarts-types de la norme OMS.",
+      "numerator": "Enfants avec score z poids-pour-âge < −2 ET et mesure valide.",
+      "denominator": "Enfants de la tranche d'âge retenue disposant d'un poids valide et d'un âge exploitable.",
+      "period": "Mesure à la date de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Utiliser la référence OMS, les règles d'exclusion et les poids d'enquête documentés.",
+      "comparability": "Même référence, âge, couverture, règles de nettoyage et plan d'analyse requis.",
+      "surveyAvailability": "À vérifier dans le rapport anthropométrique et le fichier de recode.",
+      "externalNorms": [
+        "WHO-GROWTH"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "DHS-GUIDE",
+        "MICS-HOME"
+      ],
+      "caveats": "Le WAZ ne distingue pas à lui seul l'émaciation du retard de croissance ; ne pas l'interpréter comme une étiologie.",
+      "status": "Famille d'indicateur documentée ; définition propre à l'enquête à vérifier."
+    },
+    {
+      "id": "SURV-ANEMIA",
+      "domain": "Nutrition et anthropométrie",
+      "name": "Anémie chez les enfants ou les femmes",
+      "acronym": "Hb sous le seuil applicable",
+      "population": "Sous-population explicitement testée : enfants, femmes non enceintes ou femmes enceintes selon le protocole",
+      "concept": "Proportion des personnes testées dont l'hémoglobine est inférieure au seuil applicable à leur âge, sexe et statut physiologique.",
+      "numerator": "Personnes avec Hb inférieure au seuil adapté, après application des ajustements et règles de qualité explicitement prévus.",
+      "denominator": "Personnes éligibles ayant une mesure Hb valide et entrant dans le champ de l'indicateur.",
+      "period": "Prélèvement au moment de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Identifier méthode de prélèvement et appareil, seuils, statut de grossesse, altitude et autres ajustements applicables à la date de l'enquête ; reproduire les règles du rapport.",
+      "comparability": "Les méthodes Hb, seuils et ajustements peuvent changer entre périodes et enquêtes ; recalculer à partir des données individuelles si nécessaire et possible.",
+      "surveyAvailability": "Module biomarqueur non systématique ; vérifier l'existence, la sous-population et la couverture géographique du test.",
+      "externalNorms": [],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Ne pas supposer que l'anémie est mesurée dans chaque DHS ou MICS. Ne pas appliquer un seuil unique à toutes les populations. Documenter les ajustements utilisés.",
+      "status": "Disponibilité conditionnelle ; seuil et algorithme à confirmer dans le rapport."
+    },
+    {
+      "id": "SURV-IYCF-MDD",
+      "domain": "Alimentation du nourrisson et du jeune enfant",
+      "name": "Diversité alimentaire minimale de l'enfant",
+      "acronym": "MDD — définition OMS/UNICEF 2021",
+      "population": "Enfants de 6 à 23 mois révolus, si les questions alimentaires nécessaires sont disponibles",
+      "concept": "Proportion d'enfants ayant consommé au moins 5 des 8 groupes alimentaires définis dans l'indicateur OMS/UNICEF 2021 au cours des 24 heures précédentes.",
+      "numerator": "Enfants 6–23 mois ayant consommé au moins 5 des 8 groupes selon la classification 2021.",
+      "denominator": "Enfants 6–23 mois avec réponses valides aux questions nécessaires du rappel alimentaire.",
+      "period": "24 heures précédentes, jour et nuit.",
+      "unit": "Pourcentage (%)",
+      "method": "Reconstituer les 8 groupes selon le guide 2021 à partir des items alimentaires réellement posés. Ne pas substituer automatiquement l'ancien indicateur 4/7.",
+      "comparability": "La comparabilité dépend des items du questionnaire, de leur formulation, du regroupement des aliments et de la version de l'indicateur.",
+      "surveyAvailability": "Vérifier le questionnaire pays et le rapport ; les anciens questionnaires peuvent ne pas permettre de reconstruire exactement la définition 2021.",
+      "externalNorms": [
+        "WHO-IYCF"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Ne pas calculer MDD 2021 si les items ne couvrent pas correctement les huit groupes. Ce n'est pas une mesure complète de l'adéquation nutritionnelle individuelle.",
+      "status": "Définition normative 2021 ; reconstruction à partir du questionnaire à vérifier."
+    },
+    {
+      "id": "SURV-IYCF-EBF",
+      "domain": "Alimentation du nourrisson et du jeune enfant",
+      "name": "Allaitement maternel exclusif avant 6 mois",
+      "acronym": "EBF < 6 mois",
+      "population": "Nourrissons de 0 à 5 mois révolus, selon la définition retenue",
+      "concept": "Proportion de nourrissons de 0–5 mois nourris exclusivement au lait maternel selon la méthode de mesure spécifiée par le guide utilisé.",
+      "numerator": "Nourrissons 0–5 mois satisfaisant la définition opérationnelle retenue, notamment les règles relatives aux liquides, aliments et médicaments.",
+      "denominator": "Nourrissons de 0–5 mois inclus dans le champ et disposant des informations alimentaires requises.",
+      "period": "Généralement alimentation de la veille pour l'indicateur de statut actuel ; vérifier la définition et le questionnaire de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Reprendre strictement la définition du rapport et du guide IYCF correspondant à l'année de l'enquête ; distinguer statut actuel et durée depuis la naissance.",
+      "comparability": "Les définitions historiques, les items inclus et la méthode de rappel doivent être identiques pour une comparaison directe.",
+      "surveyAvailability": "Vérifier les questions d'alimentation des nourrissons et la tranche d'âge effectivement publiée.",
+      "externalNorms": [
+        "WHO-IYCF"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Ne pas confondre allaitement exclusif la veille avec allaitement exclusif depuis la naissance. La mesure transversale par rappel de 24 h peut surestimer la continuité depuis la naissance.",
+      "status": "Définition dépendante du guide et de la méthode ; à confirmer par phase."
+    },
+    {
+      "id": "SURV-MAT-ANC",
+      "domain": "Santé maternelle",
+      "name": "Soins prénatals — nombre de contacts ou consultations",
+      "acronym": "ANC 4+ / ANC 8+",
+      "population": "Femmes ayant eu une naissance vivante dans la période de référence définie par l'enquête",
+      "concept": "Proportion de femmes ayant atteint un nombre défini de contacts/consultations prénatals pendant la grossesse la plus récente.",
+      "numerator": "Femmes de la population cible déclarant au moins le nombre de contacts spécifié dans l'indicateur.",
+      "denominator": "Femmes ayant eu une naissance vivante dans la période de référence, selon le champ du rapport.",
+      "period": "Grossesse associée à la naissance la plus récente ou à toute naissance couverte, selon le rapport.",
+      "unit": "Pourcentage (%)",
+      "method": "Conserver séparément ANC 4+ et ANC 8+. Identifier si l'enquête mesure des visites ou des contacts, la période de référence et la grossesse concernée.",
+      "comparability": "ANC 4+ et ANC 8+ ne sont pas interchangeables. Les recommandations OMS sur huit contacts ne transforment pas rétroactivement les séries historiques.",
+      "surveyAvailability": "Souvent documenté dans les modules de santé maternelle, mais vérifier la période, le rang de naissance et le nombre de contacts effectivement collecté.",
+      "externalNorms": [
+        "WHO-ANC"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Ne pas fusionner ANC 4+ et ANC 8+ dans une même série. Le nombre de contacts ne mesure pas à lui seul la qualité ou le contenu des soins.",
+      "status": "Indicateur à versionner selon le seuil et la formulation du questionnaire."
+    },
+    {
+      "id": "SURV-MAT-SBA",
+      "domain": "Santé maternelle",
+      "name": "Accouchement assisté par un personnel qualifié",
+      "acronym": "SBA",
+      "population": "Naissances vivantes dans la période de référence du rapport",
+      "concept": "Proportion de naissances assistées par une catégorie de personnel définie comme qualifiée selon la classification adoptée par l'enquête ou le pays.",
+      "numerator": "Naissances assistées par les catégories de personnel incluses dans la définition retenue.",
+      "denominator": "Ensemble des naissances vivantes couvertes par l'indicateur.",
+      "period": "Période rétrospective définie par l'enquête, souvent plusieurs années avant l'entretien.",
+      "unit": "Pourcentage (%)",
+      "method": "Utiliser la liste exacte des catégories professionnelles classées comme qualifiées dans le rapport ; vérifier les changements de classification.",
+      "comparability": "Les listes de professions, la formation, le statut professionnel et les périodes de référence peuvent différer entre pays et phases.",
+      "surveyAvailability": "Vérifier le module naissance et les catégories de prestataires codées.",
+      "externalNorms": [],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Ne pas assimiler automatiquement présence d'un prestataire à qualité des soins, disponibilité des soins obstétricaux d'urgence ou résultat maternel.",
+      "status": "Définition nationale et catégorisation des prestataires à vérifier."
+    },
+    {
+      "id": "SURV-MAT-FACILITY",
+      "domain": "Santé maternelle",
+      "name": "Accouchement en établissement de santé",
+      "acronym": "Institutional delivery",
+      "population": "Naissances vivantes dans la période de référence du rapport",
+      "concept": "Proportion de naissances ayant eu lieu dans un établissement de santé selon la classification des lieux d'accouchement du questionnaire.",
+      "numerator": "Naissances dont le lieu est codé comme établissement de santé selon la nomenclature de l'enquête.",
+      "denominator": "Ensemble des naissances vivantes couvertes.",
+      "period": "Période rétrospective de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Examiner la nomenclature des lieux : hôpital, centre de santé, clinique, domicile et autres catégories ; documenter les regroupements.",
+      "comparability": "Les catégories d'établissement et les règles de regroupement doivent être harmonisées.",
+      "surveyAvailability": "Généralement associé au module de santé maternelle, à confirmer pour chaque enquête.",
+      "externalNorms": [],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Un accouchement en établissement ne garantit pas la qualité, la disponibilité du personnel ou des soins essentiels.",
+      "status": "Catégorisation des lieux à vérifier par enquête."
+    },
+    {
+      "id": "SURV-CH-VACC",
+      "domain": "Santé de l'enfant",
+      "name": "Couverture vaccinale de l'enfant",
+      "acronym": "Vaccins spécifiques / calendrier national",
+      "population": "Enfants dans la tranche d'âge de vaccination retenue par l'enquête et l'indicateur",
+      "concept": "Proportion d'enfants ayant reçu un vaccin ou un ensemble de vaccins défini, selon les preuves et règles de classification retenues.",
+      "numerator": "Enfants ayant reçu les doses correspondant à l'indicateur, d'après carnet, autre document ou déclaration maternelle, en distinguant la source.",
+      "denominator": "Enfants éligibles pour lesquels le statut vaccinal est déterminable selon le rapport.",
+      "period": "Vaccinations reçues avant l'âge ou la date limite définie dans le rapport.",
+      "unit": "Pourcentage (%)",
+      "method": "Ne pas utiliser une catégorie vague comme « complètement vacciné » sans lister antigènes, doses, calendrier, âge limite et hiérarchie carnet/déclaration.",
+      "comparability": "Calendrier national, antigènes, doses, âge, source de preuve et définition de couverture doivent être identiques.",
+      "surveyAvailability": "Le module vaccination est fréquent mais les antigènes et définitions évoluent ; vérifier le questionnaire pays et l'année.",
+      "externalNorms": [],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Les calendriers nationaux changent. Distinguer vaccination documentée et déclarée. Ne pas comparer des indicateurs composites aux compositions différentes.",
+      "status": "Indicateur à définir explicitement ; aucun seuil composite universel présumé."
+    },
+    {
+      "id": "SURV-CH-DIARR",
+      "domain": "Santé de l'enfant",
+      "name": "Traitement de la diarrhée par SRO",
+      "acronym": "ORS use",
+      "population": "Enfants de moins de 5 ans ayant eu un épisode diarrhéique pendant la période de rappel du questionnaire",
+      "concept": "Proportion d'enfants avec diarrhée ayant reçu une solution de réhydratation orale, selon la définition du questionnaire.",
+      "numerator": "Enfants ayant eu la diarrhée et ayant reçu des SRO selon les réponses retenues par l'indicateur.",
+      "denominator": "Enfants de la population cible déclarés comme ayant eu la diarrhée durant la période de rappel.",
+      "period": "Période de rappel déclarée dans le questionnaire, souvent les deux semaines précédant l'entretien ; à confirmer.",
+      "unit": "Pourcentage (%)",
+      "method": "Vérifier la définition de diarrhée, la période de rappel et les catégories SRO utilisées. Distinguer SRO, liquides maison recommandés et zinc.",
+      "comparability": "Période de rappel, définition de cas, catégories de traitement et dénominateur doivent être identiques.",
+      "surveyAvailability": "À confirmer dans le module santé de l'enfant ; petits dénominateurs possibles.",
+      "externalNorms": [],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Le dénominateur peut être faible et l'indicateur sujet au rappel. Ne pas confondre réception de SRO et prise en charge complète conforme aux recommandations.",
+      "status": "Définition et catégories de traitement à vérifier par questionnaire."
+    },
+    {
+      "id": "SURV-WASH-WATER",
+      "domain": "Eau, hygiène et assainissement",
+      "name": "Source d'eau de boisson et niveau de service",
+      "acronym": "Drinking water service",
+      "population": "Ménages enquêtés ; certains indicateurs sont calculés au niveau des personnes",
+      "concept": "Répartition des ménages ou personnes selon le type de source d'eau et, si les données le permettent, le niveau de service défini par le JMP.",
+      "numerator": "Ménages/personnes relevant de la catégorie de source ou du niveau de service spécifié.",
+      "denominator": "Ménages/personnes avec information valide sur la source d'eau, selon le rapport.",
+      "period": "Situation au moment de l'enquête ; temps de collecte ou disponibilité selon les questions posées.",
+      "unit": "Pourcentage (%)",
+      "method": "Distinguer source améliorée/non améliorée et niveaux JMP (au moins service de base, géré en toute sécurité) ; ce dernier requiert des critères supplémentaires de disponibilité, accessibilité et qualité.",
+      "comparability": "Les catégories de source et variables de service doivent être compatibles avec la classification JMP applicable.",
+      "surveyAvailability": "La source principale est souvent collectée ; qualité, continuité et temps de collecte ne sont pas toujours disponibles.",
+      "externalNorms": [
+        "JMP"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Une source dite améliorée ne signifie pas automatiquement un service géré en toute sécurité. Ne pas attribuer un niveau JMP sans toutes les variables nécessaires.",
+      "status": "Classification JMP à reconstruire seulement si les variables nécessaires existent."
+    },
+    {
+      "id": "SURV-WASH-SAN",
+      "domain": "Eau, hygiène et assainissement",
+      "name": "Assainissement et niveau de service",
+      "acronym": "Sanitation service",
+      "population": "Ménages enquêtés ; préciser si l'estimation porte sur ménages ou personnes",
+      "concept": "Répartition selon le type d'installation sanitaire et le niveau de service, avec prise en compte du partage et de la gestion des excréta si disponibles.",
+      "numerator": "Ménages/personnes appartenant à la catégorie définie, selon les critères JMP.",
+      "denominator": "Ménages/personnes avec information valide sur l'installation sanitaire.",
+      "period": "Situation au moment de l'enquête.",
+      "unit": "Pourcentage (%)",
+      "method": "Distinguer installation améliorée, installation partagée et chaîne de gestion des excréta ; appliquer la classification JMP pertinente.",
+      "comparability": "Catégories d'installation, partage, vidange et traitement doivent être harmonisés ; les variables de gestion sûre sont souvent incomplètes.",
+      "surveyAvailability": "Type d'installation souvent collecté ; partage et gestion des boues doivent être vérifiés.",
+      "externalNorms": [
+        "JMP"
+      ],
+      "surveySources": [
+        "DHS-HOME",
+        "MICS-HOME"
+      ],
+      "caveats": "Ne pas assimiler automatiquement installation améliorée et assainissement géré en toute sécurité.",
+      "status": "Classification JMP à reconstruire seulement si les variables nécessaires existent."
+    }
+  ]
+}
