@@ -5,6 +5,13 @@
 
 begin;
 
+-- Défense en profondeur : aucun accès anonyme ou public aux tables pédagogiques.
+revoke all on public.arsnh_access_roles, public.arsnh_courses,
+  public.arsnh_course_modules, public.arsnh_enrollments,
+  public.arsnh_learning_events, public.arsnh_module_validations,
+  public.arsnh_assessment_attempts, public.arsnh_audit_logs
+from anon, public;
+
 -- 1) Les tentatives d'évaluation deviennent immuables depuis le client.
 drop policy if exists "arsnh department attempts update" on public.arsnh_assessment_attempts;
 drop policy if exists "arsnh department attempts insert" on public.arsnh_assessment_attempts;
@@ -17,8 +24,8 @@ grant select on public.arsnh_assessment_attempts to authenticated;
 -- par une procédure serveur avec motif et journalisation.
 drop policy if exists "arsnh department validations update" on public.arsnh_module_validations;
 drop policy if exists "arsnh admin validations delete" on public.arsnh_module_validations;
-revoke update, delete on public.arsnh_module_validations from authenticated;
-grant select, insert on public.arsnh_module_validations to authenticated;
+revoke insert, update, delete on public.arsnh_module_validations from authenticated;
+grant select on public.arsnh_module_validations to authenticated;
 
 -- 3) L'inscription ne peut pas être déplacée vers un autre apprenant ou cours.
 create or replace function public.arsnh_guard_enrollment_identity()
