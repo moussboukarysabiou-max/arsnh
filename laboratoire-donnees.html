@@ -1364,7 +1364,7 @@ $r("arsnhRSave").addEventListener("click",()=>downloadBlob(new Blob([$r("arsnhRC
 $r("arsnhROutSave").addEventListener("click",()=>downloadBlob(new Blob([lastOutput],{type:"text/plain;charset=utf-8"}),"resultats_R_arsnh.txt"));
 $r("arsnhRTableSave").addEventListener("click",async()=>{try{const bytes=await webR.FS.readFile("/tmp/arsnh_export.csv");downloadBlob(new Blob([bytes],{type:"text/csv;charset=utf-8"}),"tableau_R_arsnh.csv");status("Tableau CSV téléchargé.");}catch(e){status("Aucun tableau exportable. Dans R, utilisez write.csv(mon_tableau, '/tmp/arsnh_export.csv', row.names=FALSE).");}});
 $r("arsnhRPlotSave").addEventListener("click",()=>plotCanvases.forEach((c,i)=>c.toBlob(b=>{if(b)downloadBlob(b,"graphique_R_arsnh_"+(i+1)+".png");},"image/png")));
-}</script>
+</script>
 
 
 <script>
