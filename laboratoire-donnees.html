@@ -301,7 +301,7 @@ if (length(vars_num) > 0) {
 <div class="aq-grid" id="aqCards"></div>
 <h3>Tableau descriptif par variable</h3>
 <div class="aq-table" id="aqTable"></div>
-<p class="aq-note">Les variables numériques sont décrites par n, moyenne, écart-type, médiane, minimum et maximum. Les variables catégorielles sont décrites par leurs modalités et fréquences. Les valeurs manquantes sont exclues des statistiques calculées. Les identifiants reconnus automatiquement sont exclus des statistiques numériques.</p>
+<p class="aq-note">Les variables numériques sont décrites par n, moyenne, écart-type, médiane, quartiles, IC 95 % de la moyenne et valeurs atypiques potentielles. Les variables catégorielles sont décrites par leurs modalités et fréquences. Les valeurs manquantes sont exclues des statistiques calculées. Les identifiants reconnus automatiquement sont exclus des statistiques numériques.</p>
 <div class="aq-actions"><button type="button" id="aqCsv">Exporter le tableau descriptif CSV</button><button type="button" class="secondary" id="aqHtml">Télécharger le rapport HTML</button><button type="button" class="secondary" id="aqRefresh">Actualiser le rapport</button></div>
 <div id="aqStatus" class="aq-note" role="status"></div>
 </div>
@@ -839,22 +839,22 @@ function aqBuild(){
  aqRows=headers.map((h,i)=>{
   const vals=records.map(r=>r[i]).filter(v=>!missing(v)),miss=n-vals.length,nums=vals.map(number);
   if(vals.length&&nums.every(v=>v!==null)&&!isId(h)){
-   const m=mean(nums),s=sd(nums,m);
-   return {variable:h,type:"Quantitative",n:vals.length,missing:miss,mean:aqFmt(m),sd:aqFmt(s),median:aqFmt(median(nums)),min:aqFmt(Math.min(...nums)),max:aqFmt(Math.max(...nums)),modalities:""};
+   const sorted=[...nums].sort((a,b)=>a-b),m=mean(nums),s=sd(nums,m),q1=quantileSorted(sorted,.25),q3=quantileSorted(sorted,.75),iqr=q3-q1,crit=nums.length>1&&typeof tCritical95==="function"?tCritical95(nums.length-1):null,se=s===null?null:s/Math.sqrt(nums.length),ciLow=crit!==null&&se!==null?m-crit*se:null,ciHigh=crit!==null&&se!==null?m+crit*se:null,outliers=nums.filter(v=>v<q1-1.5*iqr||v>q3+1.5*iqr).length;
+   return {variable:h,type:"Quantitative",n:vals.length,missing:miss,mean:aqFmt(m),sd:aqFmt(s),median:aqFmt(median(nums)),q1:aqFmt(q1),q3:aqFmt(q3),ci95:ciLow===null?"—":aqFmt(ciLow)+" à "+aqFmt(ciHigh),outliers,min:aqFmt(Math.min(...nums)),max:aqFmt(Math.max(...nums)),modalities:""};
   }
   const counts=new Map();vals.forEach(v=>counts.set(String(v),(counts.get(String(v))||0)+1));
   const modes=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([v,k])=>v+" ("+k+", "+(100*k/(vals.length||1)).toFixed(1)+" %)").join("; ");
-  return {variable:h,type:isId(h)?"Identifiant / texte":"Qualitative",n:vals.length,missing:miss,mean:"—",sd:"—",median:"—",min:"—",max:"—",modalities:modes};
+  return {variable:h,type:isId(h)?"Identifiant / texte":"Qualitative",n:vals.length,missing:miss,mean:"—",sd:"—",median:"—",q1:"—",q3:"—",ci95:"—",outliers:"—",min:"—",max:"—",modalities:modes};
  });
  byId("aqCards").innerHTML='<div class="aq-card"><strong>'+n+'</strong>Observations</div><div class="aq-card"><strong>'+headers.length+'</strong>Variables</div><div class="aq-card"><strong>'+missingTotal+'</strong>Valeurs manquantes</div><div class="aq-card"><strong>'+dups+'</strong>Doublons exacts de lignes</div>';
- const cols=["Variable","Type","n valide","Manquants","Moyenne","Écart-type","Médiane","Minimum","Maximum","Modalités fréquentes"];
- byId("aqTable").innerHTML='<table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+aqRows.map(o=>'<tr>'+[o.variable,o.type,o.n,o.missing,o.mean,o.sd,o.median,o.min,o.max,o.modalities].map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+ const cols=["Variable","Type","n valide","Manquants","Moyenne","Écart-type","Médiane","Q1","Q3","IC 95 % de la moyenne","Valeurs atypiques potentielles*","Minimum","Maximum","Modalités fréquentes"];
+ byId("aqTable").innerHTML='<table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+aqRows.map(o=>'<tr>'+[o.variable,o.type,o.n,o.missing,o.mean,o.sd,o.median,o.q1,o.q3,o.ci95,o.outliers,o.min,o.max,o.modalities].map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
  aqReport="Rapport de qualité des données — ARSNH\nFichier : "+(currentFileName||"base importée")+"\nObservations : "+n+"\nVariables : "+headers.length+"\nValeurs manquantes : "+missingTotal+"\nDoublons exacts de lignes : "+dups+"\n\n"+cols.join(";")+"\n"+aqRows.map(o=>[o.variable,o.type,o.n,o.missing,o.mean,o.sd,o.median,o.min,o.max,o.modalities].map(v=>String(v).replace(/;/g,",")).join(";")).join("\n");
- byId("aqEmpty").hidden=true;byId("aqContent").hidden=false;byId("aqStatus").textContent="Rapport actualisé à partir de la base actuellement chargée.";
+ byId("aqEmpty").hidden=true;byId("aqContent").hidden=false;byId("aqStatus").textContent="Rapport actualisé. *Les valeurs atypiques potentielles sont repérées par la règle exploratoire 1,5 × IQR ; elles ne sont pas supprimées.";
 }
 function aqDownload(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 document.addEventListener("DOMContentLoaded",()=>{
- byId("aqCsv").addEventListener("click",()=>{if(!aqRows.length)aqBuild();const keys=["variable","type","n","missing","mean","sd","median","min","max","modalities"],csv=[keys.join(";"),...aqRows.map(o=>keys.map(k=>'"'+String(o[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r\n");aqDownload(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"rapport_descriptif_arsnh.csv")});
+ byId("aqCsv").addEventListener("click",()=>{if(!aqRows.length)aqBuild();const keys=["variable","type","n","missing","mean","sd","median","q1","q3","ci95","outliers","min","max","modalities"],csv=[keys.join(";"),...aqRows.map(o=>keys.map(k=>'"'+String(o[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r\n");aqDownload(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"rapport_descriptif_arsnh.csv")});
  byId("aqHtml").addEventListener("click",()=>{if(!aqRows.length)aqBuild();const html="<!doctype html><html lang='fr'><meta charset='utf-8'><title>Rapport ARSNH</title><style>body{font:14px Arial;margin:35px;color:#26352d}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:7px;text-align:left}th{background:#edf5ef}</style><h1>Rapport de qualité des données — ARSNH</h1><pre>"+esc(aqReport)+"</pre><p>Document généré à partir de la base chargée dans le laboratoire. Vérifier le codage et les choix analytiques avant interprétation.</p></html>";aqDownload(new Blob([html],{type:"text/html;charset=utf-8"}),"rapport_qualite_arsnh.html")});
  byId("aqRefresh").addEventListener("click",aqBuild);
  const oldSet=window.setDataset;
