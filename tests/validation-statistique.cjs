@@ -42,6 +42,10 @@ const corrStart = html.indexOf("function advCorr(", rankStart);
 const scatterStart = html.indexOf("function advScatter(", corrStart);
 assert(rankStart>=0 && corrStart>rankStart && scatterStart>corrStart,"Fonctions de corrélation avancée introuvables");
 const corrSource=html.slice(rankStart,scatterStart);
+const rankTestsStart=html.indexOf("function advRankAll(");
+const rankTestsEnd=html.indexOf("function runNP(",rankTestsStart);
+assert(rankTestsStart>=0&&rankTestsEnd>rankTestsStart,"Fonctions de tests par rang introuvables");
+const rankTestsSource=html.slice(rankTestsStart,rankTestsEnd);
 const mannSource=html.slice(mannStart,mannEnd);
 const matrixStart=html.indexOf("function advInverse(");
 const matrixEnd=html.indexOf("function runLM(",matrixStart);
@@ -53,7 +57,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 
 
