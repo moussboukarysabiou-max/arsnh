@@ -153,6 +153,33 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <div class="warning"><strong>Limites et bonnes pratiques :</strong> ces analyses ne corrigent pas automatiquement la structure en grappes, la stratification, les pondérations, les mesures répétées ni les facteurs de confusion non inclus. La régression logistique utilise une estimation par maximum de vraisemblance (Newton–Raphson) et peut échouer en cas de séparation complète, de faible effectif ou de colinéarité. Pour les modèles complexes, utiliser R ou Stata avec un plan d’analyse adapté.</div>
 </section>
 
+
+<section class="panel" id="arsnhCrosstabPro">
+<style>
+#arsnhCrosstabPro .acp-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:15px 0}
+#arsnhCrosstabPro select{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:white}
+#arsnhCrosstabPro button{border:0;border-radius:8px;padding:10px 14px;background:var(--green2);color:white;font-weight:700;cursor:pointer}
+#arsnhCrosstabPro .acp-scroll{overflow:auto;margin:12px 0}
+#arsnhCrosstabPro table{border-collapse:collapse;width:100%;font-size:13px}
+#arsnhCrosstabPro th,#arsnhCrosstabPro td{border:1px solid var(--border);padding:8px;text-align:right;white-space:nowrap}
+#arsnhCrosstabPro th:first-child,#arsnhCrosstabPro td:first-child{text-align:left}
+#arsnhCrosstabPro .acp-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0}
+#arsnhCrosstabPro .acp-kpi{background:#f1f6f2;border:1px solid var(--border);border-radius:9px;padding:10px}
+#arsnhCrosstabPro .acp-kpi strong{display:block;font-size:19px;color:var(--green)}
+#arsnhCrosstabPro .acp-muted{font-size:12px;color:var(--muted)}
+</style>
+<span class="specialized-kicker">MODULE AVANCÉ · TABLEAUX STATISTIQUES</span>
+<h2>Tableaux croisés avancés — présentation type SPSS</h2>
+<p>Produisez un tableau de contingence détaillé avec effectifs observés, pourcentages en ligne et en colonne, effectifs théoriques et résidus standardisés ajustés. Le test d’association et la taille d’effet sont présentés avec les limites d’application.</p>
+<div id="acpEmpty" class="notice">Importez une base de données pour activer le module.</div>
+<div id="acpWork" hidden>
+<div class="acp-controls"><label>Variable en lignes<select id="acpRow"></select></label><label>Variable en colonnes<select id="acpCol"></select></label></div>
+<button type="button" id="acpRun">Produire le tableau croisé</button>
+<div id="acpResults" aria-live="polite"></div>
+<button type="button" id="acpExport" class="secondary">Exporter le tableau détaillé en CSV</button>
+<p class="acp-muted">Les pourcentages sont calculés sur les cas complets des deux variables. Les résidus ajustés sont des diagnostics cellule par cellule ; si plusieurs cellules sont examinées, tenir compte de la multiplicité. Le test du Chi-deux suppose des observations indépendantes et des effectifs théoriques adéquats. Pour un tableau 2 × 2 avec faibles effectifs, le test exact de Fisher est indiqué.</p>
+</div>
+</section>
 <section class="panel" id="arsnhREngine">
 <h2>10. Moteur R intégré — environnement d’analyse reproductible</h2>
 <p class="muted">Un véritable moteur R exécuté localement dans votre navigateur grâce à WebAssembly (WebR). Importez votre base dans le laboratoire, synchronisez-la, puis exécutez du code R, des analyses et des graphiques. Les données ne sont pas envoyées à un serveur par ce moteur.</p>
@@ -832,6 +859,54 @@ document.addEventListener("DOMContentLoaded",()=>{
  byId("aqRefresh").addEventListener("click",aqBuild);
  const oldSet=window.setDataset;
  if(typeof oldSet==="function")window.setDataset=function(...args){const out=oldSet.apply(this,args);aqRows=[];aqBuild();return out};
+});
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+let acpExportRows=[],acpExportName="tableau_croise_arsnh";
+const acpFmt=(x,d=3)=>Number.isFinite(x)?x.toFixed(d).replace(".",","):"—";
+function acpPopulate(){
+ const empty=document.getElementById("acpEmpty"),work=document.getElementById("acpWork");
+ if(!empty||!work||!Array.isArray(headers)||!headers.length||!Array.isArray(records)||!records.length)return;
+ const opts=headers.map((h,i)=>'<option value="'+i+'">'+esc(h)+'</option>').join("");
+ document.getElementById("acpRow").innerHTML=opts;document.getElementById("acpCol").innerHTML=opts;
+ if(headers.length>1)document.getElementById("acpCol").selectedIndex=1;
+ empty.hidden=true;work.hidden=false;
+}
+function acpRun(){
+ const ri=Number(document.getElementById("acpRow").value),ci=Number(document.getElementById("acpCol").value);
+ if(ri===ci){document.getElementById("acpResults").innerHTML='<div class="warning">Choisissez deux variables différentes.</div>';return;}
+ const rlevels=[],clevels=[],valid=[];
+ records.forEach(row=>{const a=String(row[ri]??"").trim(),b=String(row[ci]??"").trim();if(missing(a)||missing(b))return;valid.push([a,b]);if(!rlevels.includes(a))rlevels.push(a);if(!clevels.includes(b))clevels.push(b);});
+ if(valid.length<2||rlevels.length<2||clevels.length<2){document.getElementById("acpResults").innerHTML='<div class="warning">Effectif insuffisant ou variable sans au moins deux modalités observées.</div>';return;}
+ if(rlevels.length*clevels.length>400){document.getElementById("acpResults").innerHTML='<div class="warning">Tableau trop volumineux (plus de 400 cellules). Regroupez les modalités selon un plan justifié.</div>';return;}
+ const m=rlevels.map(()=>clevels.map(()=>0)),riMap=new Map(rlevels.map((v,i)=>[v,i])),ciMap=new Map(clevels.map((v,i)=>[v,i]));
+ valid.forEach(([a,b])=>m[riMap.get(a)][ciMap.get(b)]++);
+ const nr=m.length,nc=m[0].length,rowT=m.map(row=>row.reduce((a,b)=>a+b,0)),colT=clevels.map((_,j)=>m.reduce((s,row)=>s+row[j],0)),N=valid.length;
+ let chi=0,minE=Infinity,under5=0;
+ const expected=m.map((row,i)=>row.map((o,j)=>{const e=rowT[i]*colT[j]/N;minE=Math.min(minE,e);if(e<5)under5++;chi+=(o-e)**2/e;return e;}));
+ const df=(nr-1)*(nc-1),p=typeof pChi==="function"?pChi(chi,df):NaN;
+ const v=Math.sqrt(chi/(N*Math.min(nr-1,nc-1)));
+ const rows=[["Modalité de "+headers[ri],"Modalité de "+headers[ci],"Effectif observé","% ligne","% colonne","Effectif théorique","Résidu ajusté standardisé"]];
+ m.forEach((row,i)=>row.forEach((o,j)=>{
+  const e=expected[i][j],den=Math.sqrt(e*(1-rowT[i]/N)*(1-colT[j]/N)),res=den>0?(o-e)/den:NaN;
+  rows.push([rlevels[i],clevels[j],o,100*o/rowT[i],100*o/colT[j],e,res]);
+ }));
+ acpExportRows=rows;acpExportName="tableau_croise_"+currentFileName+".csv";
+ const header=rows[0],body=rows.slice(1);
+ const tableHtml='<div class="acp-scroll"><table><thead><tr>'+header.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map((x,j)=>'<td>'+esc(j<2?x:(Number.isFinite(x)?acpFmt(x,j===2?0:2):x))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+ const caution=(under5/N>.20||minE<1)?'Les conditions usuelles du Chi-deux sont fragiles : plus de 20 % des cellules ont un effectif théorique inférieur à 5 ou au moins une cellule est inférieure à 1. Envisagez un test exact adapté ou un regroupement scientifiquement justifié.':"Les effectifs théoriques doivent être examinés ; le test suppose également l’indépendance des observations.";
+ const fisher=(nr===2&&nc===2&&typeof fisherExact2x2==="function")?fisherExact2x2(m):null;
+ document.getElementById("acpResults").innerHTML='<div class="acp-summary"><div class="acp-kpi"><strong>'+N+'</strong><span>Cas complets</span></div><div class="acp-kpi"><strong>'+nr+' × '+nc+'</strong><span>Dimensions</span></div><div class="acp-kpi"><strong>'+acpFmt(chi,2)+'</strong><span>Chi-deux de Pearson</span></div><div class="acp-kpi"><strong>'+acpFmt(p,4)+'</strong><span>Valeur p</span></div><div class="acp-kpi"><strong>'+acpFmt(v,3)+'</strong><span>V de Cramér</span></div></div>'+tableHtml+'<p><strong>Degrés de liberté :</strong> '+df+'. <strong>Effectif théorique minimal :</strong> '+acpFmt(minE,2)+'. <strong>Cellules avec effectif théorique inférieur à 5 :</strong> '+under5+'/'+(nr*nc)+'.</p>'+(fisher!==null?'<p><strong>Test exact bilatéral de Fisher :</strong> p = '+acpFmt(fisher,4)+'.</p>':'')+'<div class="warning">'+esc(caution)+'</div><p class="acp-muted">Le V de Cramér mesure l’intensité de l’association, pas une relation causale. Les résidus ajustés servent à repérer les cellules contribuant au Chi-deux ; leur interprétation nécessite une correction pour comparaisons multiples si plusieurs cellules sont testées.</p>';
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("acpRun").addEventListener("click",acpRun);
+ document.getElementById("acpExport").addEventListener("click",()=>{if(!acpExportRows.length)acpRun();if(!acpExportRows.length)return;const csv=acpExportRows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=acpExportName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+ const old=window.setDataset;if(typeof old==="function")window.setDataset=function(...args){const result=old.apply(this,args);acpPopulate();return result;};
+ if(Array.isArray(headers)&&headers.length)acpPopulate();
 });
 })();
 </script>
