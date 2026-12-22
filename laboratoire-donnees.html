@@ -163,7 +163,7 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <div class="warning" id="arsnhRDataStatus">Importez d’abord un fichier dans le laboratoire. La base active sera transférée dans la session R sous le nom <code>arsnh_data</code>.</div>
 <h3>Bibliothèque de scripts R prêts à l’emploi</h3>
 <p class="muted">Choisissez un modèle pour remplir l’éditeur. Vérifiez les noms de variables et adaptez le code à votre protocole avant exécution.</p>
-<div class="stat-controls"><div><label for="arsnhRTemplate">Modèle d’analyse</label><select id="arsnhRTemplate"><option value="descriptive">Description de la base</option><option value="normality">Distribution et normalité</option><option value="correlation">Corrélations et matrice</option><option value="crosstab">Tableau croisé et association</option><option value="linear">Régression linéaire et diagnostics</option><option value="logistic">Régression logistique binaire</option><option value="missing">Données manquantes</option></select></div><div style="display:flex;align-items:end"><button type="button" id="arsnhRInsertTemplate">Insérer le script sélectionné</button></div></div>
+<div class="stat-controls"><div><label for="arsnhRTemplate">Modèle d’analyse</label><select id="arsnhRTemplate"><option value="descriptive">Description de la base</option><option value="normality">Distribution et normalité</option><option value="correlation">Corrélations et matrice</option><option value="crosstab">Tableau croisé et association</option><option value="linear">Régression linéaire et diagnostics</option><option value="logistic">Régression logistique binaire</option><option value="missing">Données manquantes</option><option value="group">Comparaison de groupes (Welch / ANOVA)</option></select></div><div style="display:flex;align-items:end"><button type="button" id="arsnhRInsertTemplate">Insérer le script sélectionné</button></div></div>
 <h3>Éditeur de code R</h3>
 <p class="muted">Le code est modifiable. Utilisez les fonctions de R : <code>summary()</code>, <code>table()</code>, <code>prop.table()</code>, <code>chisq.test()</code>, <code>fisher.test()</code>, <code>t.test()</code>, <code>cor.test()</code>, <code>lm()</code>, <code>glm()</code>, <code>hist()</code>, <code>boxplot()</code>, etc.</p>
 <textarea id="arsnhRCode" rows="16" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:13px;line-height:1.5"># Vérifier la structure de la base importée
@@ -186,7 +186,7 @@ if (length(vars_num) > 0) {
   par(mfrow = c(1, 1))
 }
 </textarea>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" id="arsnhRRun" disabled>Exécuter le code R</button><button type="button" id="arsnhRSave" disabled>Télécharger le script .R</button><button type="button" id="arsnhROutSave" disabled>Télécharger les résultats .txt</button><button type="button" id="arsnhRPlotSave" disabled>Télécharger les graphiques .png</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" id="arsnhRRun" disabled>Exécuter le code R</button><button type="button" id="arsnhRSave" disabled>Télécharger le script .R</button><button type="button" id="arsnhROutSave" disabled>Télécharger les résultats .txt</button><button type="button" id="arsnhRPlotSave" disabled>Télécharger les graphiques .png</button><button type="button" id="arsnhRTableSave" disabled>Télécharger le tableau CSV produit par R</button></div>
 <h3>Console et résultats R</h3>
 <pre id="arsnhROutput" style="white-space:pre-wrap;overflow:auto;max-height:420px;background:#10251e;color:#e6f1e9;padding:14px;border-radius:10px">Les résultats du moteur R apparaîtront ici.</pre>
 <h3>Graphiques produits par R</h3>
@@ -596,12 +596,32 @@ cat("\\nNombre de lignes complètes :", sum(complete.cases(arsnh_data)), "/", n,
 barplot(miss$Pourcentage, names.arg = miss$Variable, las = 2,
         ylab = "% manquant", main = "Données manquantes par variable",
         col = "#28634d", cex.names = 0.7)
+`,
+group:`# COMPARAISON DE GROUPES — WELCH / ANOVA
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+vars_cat <- names(arsnh_data)[vapply(arsnh_data, function(x) is.character(x) || is.factor(x), logical(1))]
+if (length(vars_num) >= 1 && length(vars_cat) >= 1) {
+  yname <- vars_num[1]; gname <- vars_cat[1]
+  d <- arsnh_data[c(yname, gname)]
+  d <- d[complete.cases(d), , drop = FALSE]
+  d[[gname]] <- droplevels(factor(d[[gname]]))
+  cat("Variable quantitative :", yname, "\\nGroupe :", gname, "\\n")
+  print(aggregate(d[[yname]], list(Groupe = d[[gname]]),
+                  function(x) c(N = length(x), Moyenne = mean(x), ET = sd(x), Mediane = median(x))))
+  if (nlevels(d[[gname]]) == 2) {
+    print(t.test(reformulate(gname, response = yname), data = d, var.equal = FALSE))
+  } else if (nlevels(d[[gname]]) >= 3) {
+    print(oneway.test(reformulate(gname, response = yname), data = d, var.equal = FALSE))
+    cat("\\nANOVA classique (à interpréter seulement si ses hypothèses sont plausibles) :\\n")
+    print(summary(aov(reformulate(gname, response = yname), data = d)))
+  }
+} else cat("Il faut une variable quantitative et une variable de groupe.\\n")
 `
 };
 
 function csvCell(v){const x=String(v??"");return '"'+x.replace(/"/g,'""')+'"';}
 function datasetCSV(ds){return [ds.headers.map(csvCell).join(","),...ds.records.map(row=>ds.headers.map((_,i)=>csvCell(row[i]??"")).join(","))].join("\n");}
-function setButtons(){const ok=ready;$r("arsnhRSync").disabled=!ok;$r("arsnhRRun").disabled=!ok;$r("arsnhRSave").disabled=false;$r("arsnhROutSave").disabled=!lastOutput;$r("arsnhRPlotSave").disabled=!plotCanvases.length;}
+function setButtons(){const ok=ready;$r("arsnhRSync").disabled=!ok;$r("arsnhRRun").disabled=!ok;$r("arsnhRSave").disabled=false;$r("arsnhROutSave").disabled=!lastOutput;$r("arsnhRPlotSave").disabled=!plotCanvases.length;$r("arsnhRTableSave").disabled=!ready;}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 async function startR(){
  if(ready)return;
@@ -658,6 +678,7 @@ $r("arsnhRSync").addEventListener("click",async()=>{try{await syncData();}catch(
 $r("arsnhRRun").addEventListener("click",async()=>{try{await runCode();}catch(e){status(e.message);}});
 $r("arsnhRSave").addEventListener("click",()=>downloadBlob(new Blob([$r("arsnhRCode").value],{type:"text/plain;charset=utf-8"}),"analyse_arsnh.R"));
 $r("arsnhROutSave").addEventListener("click",()=>downloadBlob(new Blob([lastOutput],{type:"text/plain;charset=utf-8"}),"resultats_R_arsnh.txt"));
+$r("arsnhRTableSave").addEventListener("click",async()=>{try{const bytes=await webR.FS.readFile("/tmp/arsnh_export.csv");downloadBlob(new Blob([bytes],{type:"text/csv;charset=utf-8"}),"tableau_R_arsnh.csv");status("Tableau CSV téléchargé.");}catch(e){status("Aucun tableau exportable. Dans R, utilisez write.csv(mon_tableau, '/tmp/arsnh_export.csv', row.names=FALSE).");}});
 $r("arsnhRPlotSave").addEventListener("click",()=>plotCanvases.forEach((c,i)=>c.toBlob(b=>{if(b)downloadBlob(b,"graphique_R_arsnh_"+(i+1)+".png");},"image/png")));
 }</script>
 
