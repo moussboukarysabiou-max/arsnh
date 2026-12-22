@@ -482,7 +482,21 @@ const rKappa = context.__api.dyadAgreementStats([
  {m:5,c:5},{m:5,c:4},{m:4,c:5},{m:4,c:4}
 ]);
 close("R → JavaScript : accord observé",rKappa.observedAgreement,rReference.agreement,1e-12);
+
 close("R → JavaScript : Kappa de Cohen",rKappa.kappa,rReference.kappa,1e-12);
+const rBrown = context.__api.brownForsythe([[2,4,5,7,8],[1,2,2,3],[6,8,9,12,13,14]]);
+close("R → JavaScript : Brown-Forsythe F",rBrown.f,rReference.bf_f,1e-9);
+close("R → JavaScript : Brown-Forsythe ddl1",rBrown.df1,rReference.bf_df1,1e-12);
+close("R → JavaScript : Brown-Forsythe ddl2",rBrown.df2,rReference.bf_df2,1e-12);
+close("R → JavaScript : Brown-Forsythe p",rBrown.p,rReference.bf_p,1e-9);
+const rCont = context.__api.contingencyStats([[10,20,30],[40,15,25]]);
+close("R → JavaScript : Khi-deux Pearson",rCont.chi,rReference.chi2,1e-9);
+close("R → JavaScript : Khi-deux p",rCont.p,rReference.chi2_p,1e-9);
+close("R → JavaScript : V de Cramer",rCont.cramersV,rReference.cramers_v,1e-9);
+close("R → JavaScript : effectif attendu minimum",rCont.minExpected,rReference.chi_expected_min,1e-9);
+close("R → JavaScript : résidu ajusté 1,1",rCont.adjustedResiduals[0][0],rReference.chi_stdres_11,1e-8);
+close("R → JavaScript : résidu ajusté 2,3",rCont.adjustedResiduals[1][2],rReference.chi_stdres_23,1e-8);
+
 
 
 
