@@ -134,7 +134,8 @@ async function loadDashboard(){
   renderCourses();
   await renderTeachingCatalog();
   if(profile.role==="admin")renderAdminCatalog();
-  if(profile.role==="admin")renderAssessmentAdmin();\n   await renderCertificates();
+  if(profile.role==="admin")renderAssessmentAdmin();
+   await renderCertificates();
   const manager=["admin","department_manager"].includes(profile.role);
   $("pendingPanel").classList.toggle("hidden",!manager);
   if(manager)renderPending();
