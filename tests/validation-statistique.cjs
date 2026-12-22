@@ -610,18 +610,18 @@ const edgeModel=fitLinearModel(edgeX,edgeY);
 assert.equal(edgeModel.error,undefined,"OLS fixture à fort levier estimable");
 const edgeDiag=context.__api.linearModelDiagnostics(edgeX,edgeY,edgeModel);
 assert.equal(edgeDiag.error,undefined,"Diagnostics OLS fixture à fort levier calculés");
-const edgeRows=fs.readFileSync(path.join("tests","ols-diagnostics-reference.tsv"),"utf8").trim().split(/\\r?\\n/);
+const edgeRows=fs.readFileSync(path.join("tests","ols-diagnostics-reference.tsv"),"utf8").trim().split(/\r?\n/);
 assert.equal(edgeRows.length,edgeY.length+1,"Une référence R par observation OLS");
 for(let i=0;i<edgeY.length;i++){
- const f=edgeRows[i+1].split("\\t");
+ const f=edgeRows[i+1].split("\t");
  assert.equal(Number(f[0]),i+1,"Ordre OLS R conservé");
  close("R → JavaScript : levier OLS observation "+(i+1),edgeDiag.leverage[i],Number(f[1]),1e-8);
  close("R → JavaScript : Cook OLS observation "+(i+1),edgeDiag.cooks[i],Number(f[2]),1e-7);
  close("R → JavaScript : résidu studentisé OLS observation "+(i+1),edgeDiag.studentized[i],Number(f[3]),1e-7);
 }
-const edgeSummary=fs.readFileSync(path.join("tests","ols-diagnostics-summary.tsv"),"utf8").trim().split(/\\r?\\n/);
+const edgeSummary=fs.readFileSync(path.join("tests","ols-diagnostics-summary.tsv"),"utf8").trim().split(/\r?\n/);
 assert.equal(edgeSummary.length,2,"Résumé R des diagnostics OLS disponible");
-const es=edgeSummary[1].split("\\t");
+const es=edgeSummary[1].split("\t");
 close("R → JavaScript : Durbin-Watson OLS fixture 2",edgeDiag.durbinWatson,Number(es[0]),1e-8);
 close("R → JavaScript : VIF prédicteur 1 OLS fixture 2",edgeDiag.vif[0].value,Number(es[1]),1e-7);
 close("R → JavaScript : VIF prédicteur 2 OLS fixture 2",edgeDiag.vif[1].value,Number(es[2]),1e-7);
