@@ -19,6 +19,8 @@ const missingStart = html.indexOf("function missing(");
 const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
 const csvStart = html.indexOf("function parseCSV(", numberStart);
+const detectStart = html.indexOf("function detectDelimiter(", csvStart);
+assert(csvStart>numberStart && detectStart>csvStart, "Fonction parseCSV introuvable");
 assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
   "Fonctions de lecture des données introuvables");
 const context = {
@@ -27,7 +29,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function closeRelative(name, actual, expected, tol=1e-8) {
@@ -114,6 +116,26 @@ close("Tableau croisé — résidu ajusté",ct.adjustedResiduals[0][0],-5/Math.s
 assert.equal(context.__api.contingencyStats([[2,0],[0,0]]),null,"Tableau avec ligne vide doit être refusé");
 passed++;
 assert.equal(context.__api.contingencyStats([[1.5,2],[3,4]]),null,"Effectifs non entiers doivent être refusés");
+passed++;
+
+
+const csv = context.__api.parseCSV;
+const bom = String.fromCharCode(0xFEFF);
+assert.deepEqual(JSON.parse(JSON.stringify(csv(bom+"Nom;Age\nAwa;24",";"))),[["Nom","Age"],["Awa","24"]],"BOM UTF-8 en début de CSV");
+passed++;
+assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom,Note\n"Awa, Mariam",12.5',","))),[["Nom","Note"],["Awa, Mariam","12.5"]],"Champ contenant le séparateur");
+passed++;
+assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom;Commentaire\nAwa;"Il a dit ""bonjour""";'," ;".trim()))),[["Nom","Commentaire"],["Awa",'Il a dit "bonjour"']],"Guillemets échappés");
+passed++;
+assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom;Commentaire\nAwa;"ligne 1\nligne 2"',';'))),[["Nom","Commentaire"],["Awa","ligne 1\nligne 2"]],"Champ multiligne");
+passed++;
+assert.deepEqual(JSON.parse(JSON.stringify(csv("A;B\r\n1;2\r\n",";"))),[["A","B"],["1","2"]],"Retours CRLF et ligne finale");
+passed++;
+assert.throws(()=>csv('A;B\n"texte;2',';'),/guillemet non fermé/,"CSV avec guillemet non fermé refusé");
+passed++;
+assert.throws(()=>csv('A;B\nabc"x;2',';'),/guillemet au milieu/,"Guillemet mal placé refusé");
+passed++;
+assert.throws(()=>csv('A;B\n"abc"x;2',';'),/après un guillemet/,"Caractère après guillemet fermant refusé");
 passed++;
 
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
