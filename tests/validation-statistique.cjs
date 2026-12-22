@@ -53,12 +53,26 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 
 
 
 let passed = 0;
+const {rankTestStats,advRankAll}=context.__api;
+const mw=rankTestStats([[1,2,2,3],[2,3,4,4]]);
+assert.equal(mw.method,"mann-whitney");
+assert.equal(mw.U,2.5);
+close("Mann–Whitney p — référence indépendante",mw.p,0.13416918012812584,1e-10);
+const kw=rankTestStats([[1,2,2,3],[2,3,4,4],[5,6,6,7]]);
+assert.equal(kw.method,"kruskal-wallis");
+close("Kruskal–Wallis H corrigé — référence indépendante",kw.H,8.762544802867387,1e-10);
+close("Kruskal–Wallis p — référence indépendante",kw.p,0.012509431471820022,1e-10);
+assert.equal(rankTestStats([[1,1],[1,1]]),null,"Valeurs toutes ex æquo : résultat non calculable");
+assert.equal(rankTestStats([[1],[2,3]]),null,"Groupe de taille 1 : refus du test");
+assert.equal(rankTestStats([[1,2],[3,4,5]]).n,5);
+passed+=6;
+
 // Références indépendantes également recalculées par R dans le workflow CI.
 close("Fisher exact bilatéral — référence R",fisherExact2x2([[1,9],[11,3]]),0.0027594561852200836,1e-10);
 close("Loi t — queue bilatérale, df=10",pT(2.228138851986274,10),0.05,1e-10);
