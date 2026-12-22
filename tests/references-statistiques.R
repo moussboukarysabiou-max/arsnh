@@ -210,7 +210,7 @@ edge_cook <- cooks.distance(edge_fit)
 edge_rstudent <- rstandard(edge_fit)
 write.table(data.frame(observation=seq_along(edge_y), leverage=edge_hat,
                        cook=edge_cook, studentized=edge_rstudent),
-            "tests/ols-diagnostics-reference.tsv", sep="\\t", quote=FALSE,
+            "tests/ols-diagnostics-reference.tsv", sep="\t", quote=FALSE,
             row.names=FALSE, col.names=TRUE)
 edge_vif <- c(1/(1-summary(lm(edge_x1~edge_x2))$r.squared),
               1/(1-summary(lm(edge_x2~edge_x1))$r.squared))
@@ -220,5 +220,5 @@ edge_bp_lm <- length(edge_y)*summary(edge_bp)$r.squared
 write.table(data.frame(durbin_watson=edge_dw, vif_x1=edge_vif[1],
                        vif_x2=edge_vif[2], bp_lm=edge_bp_lm,
                        bp_p=pchisq(edge_bp_lm,2,lower.tail=FALSE)),
-            "tests/ols-diagnostics-summary.tsv", sep="\\t", quote=FALSE,
+            "tests/ols-diagnostics-summary.tsv", sep="\t", quote=FALSE,
             row.names=FALSE, col.names=TRUE)
