@@ -74,4 +74,6 @@ renderOverview();renderDashboard();renderCatalogue();
 const requestedModule=new URLSearchParams(window.location.search).get('module');
 if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) openModule(requestedModule.toUpperCase(),'cours');
 
-</script></body></html>
+</script>
+<script src="navigation-retour.js" defer></script>
+</body></html>
