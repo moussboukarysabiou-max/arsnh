@@ -138,3 +138,22 @@ Sur le commit `1c685f400bd3002955fb037cc8d89881a3672d87`, le 22 décembre 2026 :
 - GitHub Pages : succès.
 
 Ce résultat porte sur les tests effectivement configurés. Il ne transforme pas les méthodes non couvertes en méthodes validées et ne certifie pas une équivalence complète avec SPSS/RStudio.
+
+
+## 11. Mise à jour de preuve — commit a8546be (22 décembre 2026)
+
+Le workflow « Validation statistique ARSNH » a réussi sur le commit `a8546be922dd39c127d4c50b1839fe80255f2177` (run GitHub Actions `51071948617`). Le journal confirme R 4.4.3, l'exécution réussie de `tests/references-statistiques.R`, puis **411 assertions de référence réussies** dans `tests/validation-statistique.cjs`.
+
+### Validation croisée logistique R–JavaScript
+
+Le test compare maintenant, sur le jeu synthétique défini dans le script R :
+- les coefficients intercept/pente de chacun des cinq modèles de pli ;
+- l'affectation de chaque observation à son pli ;
+- les probabilités prédites hors pli, observation par observation ;
+- l'AUC, le score de Brier, la sensibilité et la spécificité hors pli.
+
+Les références de prédiction sont générées indépendamment par `glm(..., family=binomial())` dans R, puis comparées à la sortie JavaScript avec des tolérances explicites. Ces assertions ont réussi dans le run cité. La validation comparative de cette CV est donc acquise **pour ce jeu synthétique et ces conventions précises**, et non pour toutes les configurations de données ou tous les modèles.
+
+Le workflow navigateur Chromium (`51071949995`) et le déploiement Pages (`51071948611`) ont également terminé avec succès sur le même commit.
+
+**Limites inchangées :** aucune exécution réelle IBM SPSS Statistics ni sortie `.spv` n'est archivée ; les autres lacunes de la matrice (jeux limites supplémentaires, audit approfondi des exports, performances multi-environnements et couverture exhaustive) restent à traiter. Le statut global demeure une validation technique partielle, sans certification officielle ni équivalence complète SPSS/RStudio.
