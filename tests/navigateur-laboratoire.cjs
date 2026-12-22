@@ -44,7 +44,7 @@ async function verifyDownload(download, kind) {
     assert.match(text, /[,;\t]/, "Le CSV doit contenir un séparateur.");
     assert.match(text, /\r?\n/, "Le CSV doit contenir au moins deux lignes.");
   }
-  return data.length;
+  return data;
 }
 
 (async () => {
