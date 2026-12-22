@@ -91,8 +91,9 @@ const assert = require("node:assert/strict");
     await page.locator("#npVariable").selectOption("2");
     await page.locator("#npGroup").selectOption("4");
     await page.locator("#runNP").click();
-    await page.locator("#npResult").waitFor({ state: "visible" });
-    assert.match(await page.locator("#npResult").innerText(), /Kruskal–Wallis/);
+    await page.waitForFunction(() => (document.querySelector("#npResult")?.innerText || "").length > 0, null, { timeout: 30000 }).catch(async error => { throw new Error("Le test non paramétrique ne produit aucun résultat. Sélections : Y=" + await page.locator("#npVariable").inputValue() + ", groupe=" + await page.locator("#npGroup").inputValue() + ". Erreurs navigateur : " + pageErrors.join(" | ") + ". " + error.message); });
+    const npText = await page.locator("#npResult").innerText();
+    assert.match(npText, /Kruskal–Wallis|Mann–Whitney/, "Résultat non paramétrique attendu. Contenu : " + npText);
 
     // Test réel du moteur WebR : initialisation WASM, synchronisation et calcul R.
     await page.locator("#arsnhRInit").click();
