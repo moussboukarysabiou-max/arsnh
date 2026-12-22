@@ -44,6 +44,56 @@ const assert = require("node:assert/strict");
     ]);
     assert.match(download.suggestedFilename(), /base_arsnh_nettoyee_.*\.csv/);
 
+    // Parcours des analyses avancées sur un jeu synthétique contrôlé.
+    const rows = ["x;z;y;outcome;group"];
+    for (let i = 1; i <= 120; i++) {
+      const z = (i * 13) % 17;
+      const noise = (i % 5) - 2;
+      const y = 8 + 1.75 * i - 0.8 * z + noise;
+      const outcome = ((i * 7) % 13) < 6 ? "Oui" : "Non";
+      const group = ["A", "B", "C"][i % 3];
+      rows.push([i, z, y.toFixed(3), outcome, group].join(";"));
+    }
+    await page.locator("#fileInput").setInputFiles({
+      name: "regression_reference_arsnh.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(rows.join("\\n"), "utf8")
+    });
+    await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "120");
+    await page.locator("#corrX").selectOption("0");
+    await page.locator("#corrY").selectOption("2");
+    await page.locator("#runCorr").click();
+    await page.locator("#corrResult").waitFor({ state: "visible" });
+    assert.match(await page.locator("#corrResult").innerText(), /Pearson/);
+    assert.match(await page.locator("#corrResult").innerText(), /Spearman/);
+
+    await page.locator("#lmY").selectOption("2");
+    await page.locator('#lmPredictors input[value="0"]').check();
+    await page.locator('#lmPredictors input[value="1"]').check();
+    await page.locator("#runLM").click();
+    await page.locator("#lmResult").waitFor({ state: "visible" });
+    assert.match(await page.locator("#lmResult").innerText(), /R² ajusté/);
+    assert.match(await page.locator("#lmResult").innerText(), /Coefficient B/);
+
+    await page.locator("#logitY").selectOption("3");
+    await page.locator('#logitPredictors input[value="0"]').check();
+    await page.locator("#runLogit").click();
+    await page.locator("#logitResult").waitFor({ state: "visible" });
+    assert.match(await page.locator("#logitResult").innerText(), /OR ajusté/);
+
+    await page.locator("#aVariable").selectOption("2");
+    await page.locator("#aGroup").selectOption("4");
+    await page.locator("#runA").click();
+    await page.locator("#aResult .result-box").waitFor({ state: "visible" });
+    assert.match(await page.locator("#aResult").innerText(), /ANOVA de Welch/);
+    assert.match(await page.locator("#aResult").innerText(), /Holm/);
+
+    await page.locator("#npVariable").selectOption("2");
+    await page.locator("#npGroup").selectOption("4");
+    await page.locator("#runNP").click();
+    await page.locator("#npResult").waitFor({ state: "visible" });
+    assert.match(await page.locator("#npResult").innerText(), /Kruskal–Wallis/);
+
     // Test réel du moteur WebR : initialisation WASM, synchronisation et calcul R.
     await page.locator("#arsnhRInit").click();
     await page.waitForFunction(() => /Moteur R prêt/i.test(document.querySelector("#arsnhRStatus")?.textContent || "") ||
