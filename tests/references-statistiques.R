@@ -146,13 +146,18 @@ logit_assignment <- integer(length(logit_diag_y))
 logit_assignment[which(logit_diag_y==0)] <- (seq_along(which(logit_diag_y==0))-1) %% 5
 logit_assignment[which(logit_diag_y==1)] <- (seq_along(which(logit_diag_y==1))-1+1) %% 5
 logit_cv_prob <- rep(NA_real_,length(logit_diag_y))
+logit_cv_fold_beta <- matrix(NA_real_,nrow=5,ncol=2,
+                             dimnames=list(paste0("fold_",1:5),c("intercept","slope")))
 for (fold in 0:4) {
   train_ix <- which(logit_assignment!=fold)
   test_ix <- which(logit_assignment==fold)
   cv_train <- data.frame(y=logit_diag_y[train_ix],x=logit_diag_x[train_ix])
   cv_fit <- glm(y ~ x, data=cv_train, family=binomial())
+  logit_cv_fold_beta[fold+1,] <- unname(coef(cv_fit))
   logit_cv_prob[test_ix] <- predict(cv_fit,newdata=data.frame(x=logit_diag_x[test_ix]),type="response")
 }
+write.table(logit_cv_fold_beta, "tests/logit-cv-fold-reference.tsv",
+            sep="\t", quote=FALSE, col.names=TRUE, row.names=TRUE)
 logit_cv_auc_ref <- {
   pp <- logit_cv_prob[logit_diag_y==1]
   nn <- logit_cv_prob[logit_diag_y==0]
