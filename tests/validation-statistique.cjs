@@ -14,7 +14,7 @@ const context = {
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
 };
 vm.createContext(context);
-vm.runInContext(source + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust};", context);
+vm.runInContext(source + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function close(name, actual, expected, tol=1e-8) {
@@ -50,6 +50,20 @@ close("Welch pair — ddl",pair.df,5.109473194196602,1e-9);
 close("Welch pair — valeur p",pair.p,0.0371221720144714,1e-9);
 const holm = context.__api.holmAdjust([{p:.01},{p:.04},{p:.03},{p:.002}]);
 [.03,.06,.06,.008].forEach((v,i)=>close("Holm — p ajustée "+(i+1),holm[i].pHolm,v,1e-10));
+
+
+const ct = context.__api.contingencyStats([[10,20],[20,10]]);
+close("Tableau croisé — N",ct.n,60,1e-12);
+close("Tableau croisé — Chi-deux",ct.chi,6.666666666666667,1e-10);
+close("Tableau croisé — ddl",ct.df,1,1e-12);
+close("Tableau croisé — valeur p",ct.p,0.009823274507519235,1e-9);
+close("Tableau croisé — V de Cramér",ct.cramersV,Math.sqrt(6.666666666666667/60),1e-9);
+close("Tableau croisé — effectif théorique",ct.expected[0][0],15,1e-12);
+close("Tableau croisé — résidu ajusté",ct.adjustedResiduals[0][0],-5/Math.sqrt(3.75),1e-9);
+assert.equal(context.__api.contingencyStats([[2,0],[0,0]]),null,"Tableau avec ligne vide doit être refusé");
+passed++;
+assert.equal(context.__api.contingencyStats([[1.5,2],[3,4]]),null,"Effectifs non entiers doivent être refusés");
+passed++;
 
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
 
