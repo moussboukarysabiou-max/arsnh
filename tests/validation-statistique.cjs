@@ -19,6 +19,9 @@ const missingStart = html.indexOf("function missing(");
 const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
 const csvStart = html.indexOf("function parseCSV(", numberStart);
+const csvSafeStart = html.indexOf("function csvSafeValue(", normalizeStart);
+const removeDupStart = html.indexOf("function removeDuplicates(", csvSafeStart);
+assert(csvSafeStart>normalizeStart && removeDupStart>csvSafeStart, "Fonctions de sécurité CSV introuvables");
 const normalizeStart = html.indexOf("function normalizeImportRows(", csvStart);
 const importStart = html.indexOf("function importRows(", normalizeStart);
 assert(normalizeStart>csvStart && importStart>normalizeStart, "Normalisation des lignes introuvable");
@@ -32,7 +35,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function closeRelative(name, actual, expected, tol=1e-8) {
@@ -122,6 +125,25 @@ assert.equal(context.__api.contingencyStats([[1.5,2],[3,4]]),null,"Effectifs non
 passed++;
 
 
+
+
+const safeValue=context.__api.csvSafeValue, cell=context.__api.csvCell;
+assert.equal(safeValue("=1+1"),"'=1+1","Formule Excel préfixée");
+passed++;
+assert.equal(safeValue("  =HYPERLINK(\"https://example.com\")"),"'  =HYPERLINK(\"https://example.com\")","Formule après espaces préfixée");
+passed++;
+assert.equal(safeValue("+SUM(A1:A2)","'+SUM(A1:A2)"),"' +SUM(A1:A2)","Formule positive neutralisée");
+passed++;
+assert.equal(safeValue("@SUM(A1:A2)"),"'@SUM(A1:A2)","Formule avec arobase neutralisée");
+passed++;
+assert.equal(safeValue("-2.75"),"-2.75","Nombre négatif conservé");
+passed++;
+assert.equal(safeValue("-cmd|' /C calc'!A0"),"'-cmd|' /C calc'!A0","Expression commençant par tiret neutralisée");
+passed++;
+assert.equal(cell('Awa; "bonjour"'),'"Awa; ""bonjour"""',"Champ CSV correctement encadré et échappé");
+passed++;
+assert.equal(cell("=2+2"),'"\'=2+2"',"Cellule de formule neutralisée dans le CSV");
+passed++;
 
 const normalize = context.__api.normalizeImportRows;
 let normalized=normalize([["ID","Age","Age",""],["001","24","25","X"],["002","30","31",""]]);
