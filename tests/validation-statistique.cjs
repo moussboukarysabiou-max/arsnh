@@ -220,8 +220,8 @@ const orderedHolm=context.__api.holmAdjust([{p:.04},{p:.01},{p:.03}]);
 assert.equal(context.__api.confidenceInterval(1,1,0),null,"IC refusé avec degrés de liberté invalides"); passed++;
 
 
-const localScriptSources=[...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)]
- .map(m=>m[1]).filter(src=>!/^https?:\\/\\//i.test(src) && !/^\\//.test(src));
+const localScriptSources=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
+ .map(m=>m[1]).filter(src=>!src.startsWith("http://") && !src.startsWith("https://") && !src.startsWith("/"));
 for(const src of localScriptSources){
  const clean=src.split(/[?#]/,1)[0];
  assert.ok(fs.existsSync(clean),"Script local référencé mais absent : "+clean);
