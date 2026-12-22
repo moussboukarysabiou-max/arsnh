@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>Espace pédagogique — ARSNH</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f4f6f3;--line:#dfe6e0;--muted:#718078}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#25332d;font:15px Arial,sans-serif}
+header{background:var(--g);color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:19px}header small{display:block;color:#e6d19b;margin-top:4px}
+main{max-width:1100px;margin:28px auto;padding:0 16px}.panel,.course,.module,.exam{background:white;border:1px solid var(--line);border-radius:11px;padding:19px;margin:14px 0}
+.login{max-width:450px;margin:60px auto}h1,h2,h3{color:var(--g)}h1{font-size:26px}p{line-height:1.55}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd6ce;border-radius:7px;font:inherit}
+button{border:0;border-radius:7px;padding:11px 15px;background:var(--g2);color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:#e8eee9;color:var(--g)}button:disabled{opacity:.5;cursor:wait}
+.hidden{display:none!important}.msg{padding:12px;border-radius:7px;margin:12px 0;line-height:1.5}.error{background:#fcebea;color:#8d2929}.success{background:#e5f4e9;color:#23643b}.info{background:#edf3f7;color:#315b75}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.tag{font-size:12px;color:var(--g2);font-weight:bold}.bar{height:9px;background:#e8eee9;border-radius:8px;overflow:hidden;margin:12px 0}.bar>div{height:100%;background:var(--g2);width:0}
+.option{display:block;border:1px solid var(--line);padding:10px;border-radius:7px;margin:7px 0;font-weight:normal}.option input{width:auto;margin-right:8px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header><div><strong>ARSNH ◆ Espace pédagogique</strong><small>La rigueur scientifique au service de la nutrition et de la santé des populations.</small></div><button id="logout" class="hidden" onclick="logout()">Déconnexion</button></header>
+<main>
+<section id="login" class="panel login">
+<h1>Connexion</h1><p class="muted">Accès sécurisé aux formations et au suivi pédagogique ARSNH.</p>
+<div id="loginMsg"></div>
+<form id="loginForm"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="loginBtn" type="submit">Se connecter</button></form>
+</section>
+<section id="app" class="hidden">
+<div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
+<div id="notice"></div>
+<div id="roleInfo" class="panel hidden"></div>
+<section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. Les inscriptions sont soumises à validation.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
+<section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
+<section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>Modules publiés</h3><div id="modules"></div></div><div><h3>Examens publiés</h3><div id="exams"></div><h3>Historique des tentatives</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
+</section>
+</main>
+<footer>ARSNH — Plateforme pédagogique interne. Les parcours et attestations ne constituent pas des diplômes d'État ni des équivalences académiques.</footer>
+<script>
+"use strict";
+const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
+const SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let user=null,profile=null,courses=[],enrollments=[],activeEnrollment=null,activeAssessment=null,activeQuestions=[];
+function notice(message,type="info"){ $("notice").innerHTML=message?'<div class="msg '+type+'">'+esc(message)+'</div>':""; }
+function loginNotice(message,type="error"){ $("loginMsg").innerHTML='<div class="msg '+type+'">'+esc(message)+'</div>'; }
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginBtn").disabled=true;
+ try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;user=data.user;await initialize();}
+ catch(err){loginNotice("Connexion impossible : "+err.message);}
+ finally{$("loginBtn").disabled=false;}
+});
+async function logout(){await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
+async function initialize(){
+ try{
+  const {data:r,error}=await db.from("arsnh_access_roles").select("user_id,role,department_id,active").eq("user_id",user.id).eq("active",true).single();
+  if(error||!r)throw new Error("Aucun rôle ARSNH actif n'est associé à ce compte. Contactez la Direction.");
+  if(!["admin","department_manager","instructor","learner"].includes(r.role))throw new Error("Rôle non autorisé.");
+  profile=r;
+  const {data:p}=await db.from("profiles").select("full_name,email").eq("id",user.id).maybeSingle();
+  profile.full_name=p?.full_name||user.user_metadata?.full_name||user.email;profile.email=p?.email||user.email;
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
+  $("welcome").textContent=({admin:"Direction générale",department_manager:"Espace responsable de département",instructor:"Espace formateur",learner:"Espace apprenant"})[r.role];
+  $("identity").textContent=profile.full_name+" — "+profile.email;$("role").textContent=r.role.toUpperCase();
+  if(r.role==="instructor"){$("roleInfo").classList.remove("hidden");$("roleInfo").textContent="Le rôle formateur est enregistré, mais les autorisations de gestion pédagogique de ce rôle ne sont pas encore activées dans les règles de sécurité Supabase. Cet espace ne permet donc pas encore de valider des modules ou de gérer les inscriptions en tant que formateur.";}
+  await loadDashboard();
+ }catch(err){await db.auth.signOut();loginNotice(err.message);}
+}
+async function loadDashboard(){
+ notice("Chargement des formations...");
+ try{
+  let cq=db.from("arsnh_courses").select("id,course_code,title,description,department_id,passing_score,required_modules,published").order("title");
+  if(profile.role==="learner")cq=cq.eq("published",true);
+  const {data:c,error:ce}=await cq;if(ce)throw ce;courses=c||[];
+  let eq=db.from("arsnh_enrollments").select("id,course_id,learner_id,status,enrolled_at").order("enrolled_at",{ascending:false});
+  const {data:en,error:ee}=await eq;if(ee)throw ee;enrollments=en||[];
+  renderCourses();
+  const manager=["admin","department_manager"].includes(profile.role);
+  $("pendingPanel").classList.toggle("hidden",!manager);
+  if(manager)renderPending();
+  notice("");
+ }catch(err){notice("Erreur de chargement : "+err.message,"error");}
+}
+function renderCourses(){
+ $("courses").innerHTML=courses.length?courses.map(c=>{
+  const mine=enrollments.find(e=>e.course_id===c.id&&e.learner_id===user.id);
+  let action="";
+  if(profile.role==="learner")action=!mine?'<button onclick="requestEnrollment(\''+c.id+'\')">Demander l’inscription</button>':mine.status==="active"?'<button onclick="openCourse(\''+mine.id+'\')">Ouvrir le parcours</button>':'<span class="tag">Inscription : '+esc(mine.status)+'</span>';
+  else if(["admin","department_manager"].includes(profile.role))action='<button class="secondary" onclick="openManagerCourse(\''+c.id+'\')">Suivre les apprenants</button>';
+  else action='<span class="muted">Consultation non activée pour le rôle formateur.</span>';
+  return '<article class="course"><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description||"Formation ARSNH")+'</p><p class="muted">Modules requis : '+c.required_modules+' · Seuil de réussite : '+c.passing_score+'/100</p>'+action+'</article>';
+ }).join(""):'<p class="muted">Aucune formation publiée ou accessible.</p>';
+}
+async function requestEnrollment(courseId){
+ if(!confirm("Envoyer une demande d'inscription ?"))return;
+ try{const {error}=await db.from("arsnh_enrollments").insert({course_id:courseId,learner_id:user.id,status:"pending"});if(error)throw error;notice("Demande envoyée. L'accès sera ouvert après validation.","success");await loadDashboard();}
+ catch(err){notice("Demande impossible : "+err.message,"error");}
+}
+function renderPending(){
+ const rows=enrollments.filter(e=>e.status==="pending");
+ $("pending").innerHTML=rows.length?rows.map(e=>'<div class="module"><strong>'+esc(courses.find(c=>c.id===e.course_id)?.title||"Formation")+'</strong><p class="muted">Identifiant apprenant : '+esc(e.learner_id)+' · '+new Date(e.enrolled_at).toLocaleDateString("fr-FR")+'</p><button onclick="activateEnrollment(\''+e.id+'\')">Activer l’inscription</button></div>').join(""):'<p class="muted">Aucune demande en attente accessible.</p>';
+}
+async function activateEnrollment(id){
+ if(!confirm("Activer cette inscription ?"))return;
+ try{const {error}=await db.from("arsnh_enrollments").update({status:"active"}).eq("id",id);if(error)throw error;notice("Inscription activée.","success");await loadDashboard();}
+ catch(err){notice("Activation impossible : "+err.message,"error");}
+}
+async function openManagerCourse(courseId){
+ const e=enrollments.find(x=>x.course_id===courseId&&x.status==="active");
+ if(!e){notice("Aucune inscription active pour cette formation.","info");return;}await openCourse(e.id);
+}
+function closeWorkspace(){$("workspace").classList.add("hidden");$("examBox").classList.add("hidden");activeEnrollment=null;}
+async function openCourse(enrollmentId){
+ try{
+  activeEnrollment=enrollments.find(e=>e.id===enrollmentId);if(!activeEnrollment)throw new Error("Inscription introuvable.");
+  $("workspace").classList.remove("hidden");$("examBox").classList.add("hidden");
+  const course=courses.find(c=>c.id===activeEnrollment.course_id);$("courseTitle").textContent=course?.title||"Parcours";
+  const {data:pr,error:pe}=await db.rpc("arsnh_get_course_progress",{p_enrollment_id:enrollmentId});if(pe)throw pe;
+  const p=Array.isArray(pr)?pr[0]:pr;
+  $("progressText").textContent=p? p.validated_modules+" / "+p.required_modules+" modules requis validés · "+p.passed_assessments+" / "+p.published_assessments+" examens réussis · "+(p.eligible_for_completion?"Conditions pédagogiques réunies":"Parcours en cours"):"Progression indisponible";
+  $("progressBar").style.width=Math.max(0,Math.min(100,Number(p?.progress_percent)||0))+"%";
+  const [mr,ar,vr]=await Promise.all([
+   db.from("arsnh_course_modules").select("id,module_code,title,sequence_no,estimated_minutes,published").eq("course_id",activeEnrollment.course_id).eq("published",true).order("sequence_no"),
+   db.from("arsnh_assessments").select("id,assessment_code,title,instructions,duration_minutes,max_attempts,passing_score").eq("course_id",activeEnrollment.course_id).eq("published",true).order("title"),
+   db.from("arsnh_module_validations").select("module_id,validated,reviewer_note").eq("enrollment_id",enrollmentId)
+  ]);
+  if(mr.error)throw mr.error;if(ar.error)throw ar.error;if(vr.error)throw vr.error;
+  const manager=["admin","department_manager"].includes(profile.role),validations=vr.data||[];
+  $("modules").innerHTML=mr.data.length?mr.data.map(m=>{
+   const v=validations.find(x=>x.module_id===m.id);
+   const status=v?(v.validated?"Validé":"À reprendre"):"En attente de validation";
+   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p>'+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',true)">Valider</button><button class="secondary" onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',false)">Demander une reprise</button>':'')+'</div>';
+  }).join(""):'<p class="muted">Aucun module publié.</p>';
+  $("exams").innerHTML=ar.data.length?ar.data.map(a=>'<div class="exam"><strong>'+esc(a.title)+'</strong><p class="muted">'+a.duration_minutes+' min · seuil '+a.passing_score+'/100 · '+a.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+a.id+'\')">Passer l’examen</button>':'<span class="muted">Consultation uniquement.</span>')+'</div>').join(""):'<p class="muted">Aucun examen publié.</p>';
+  const {data:attempts,error:ae}=await db.from("arsnh_assessment_attempts").select("assessment_code,attempt_no,score,passed,submitted_at").eq("enrollment_id",enrollmentId).order("submitted_at",{ascending:false});if(ae)throw ae;
+  $("history").innerHTML=attempts.length?attempts.map(a=>'<div class="module"><strong>'+esc(a.assessment_code)+' — '+Number(a.score).toFixed(2)+'/100</strong><p class="muted">'+(a.passed?"Réussi":"Non réussi")+' · tentative '+a.attempt_no+' · '+new Date(a.submitted_at).toLocaleString("fr-FR")+'</p></div>').join(""):'<p class="muted">Aucune tentative enregistrée.</p>';
+  $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(err){notice("Ouverture du parcours impossible : "+err.message,"error");}
+}
+async function validateModule(enrollmentId,moduleId,validated){
+ let note=prompt(validated?"Commentaire facultatif :":"Motif de reprise demandé :");if(note===null)return;
+ try{const {error}=await db.rpc("arsnh_validate_module",{p_enrollment_id:enrollmentId,p_module_id:moduleId,p_validated:validated,p_reviewer_note:note.trim()||null});if(error)throw error;notice(validated?"Module validé.":"Reprise demandée.","success");await openCourse(enrollmentId);}
+ catch(err){notice("Validation impossible : "+err.message,"error");}
+}
+async function startExam(assessmentId){
+ try{
+  const {data:a,error}=await db.from("arsnh_assessments").select("id,assessment_code,title,instructions,duration_minutes,max_attempts,passing_score").eq("id",assessmentId).single();if(error)throw error;
+  const {data:q,error:qe}=await db.from("arsnh_assessment_questions").select("id,prompt,question_type,points,sequence_no").eq("assessment_id",assessmentId).eq("published",true).order("sequence_no");if(qe)throw qe;
+  if(!q.length)throw new Error("Aucune question publiée.");if(q.some(x=>x.question_type!=="single_choice"))throw new Error("Type de question non pris en charge : single_choice uniquement.");
+  const {data:o,error:oe}=await db.from("arsnh_assessment_options").select("id,question_id,option_text,sequence_no").in("question_id",q.map(x=>x.id)).order("sequence_no");if(oe)throw oe;
+  if(q.some(x=>!o.some(y=>y.question_id===x.id)))throw new Error("Au moins une question ne possède aucun choix publié.");
+  activeAssessment=a;activeQuestions=q;$("examBox").classList.remove("hidden");
+  $("examBox").innerHTML='<hr><h3>'+esc(a.title)+'</h3><p>'+esc(a.instructions||"Choisissez une seule réponse par question.")+'</p><p class="muted">Durée prévue : '+a.duration_minutes+' minutes. Attention : la limite de durée n’est pas encore imposée techniquement par le serveur. La soumission et la correction, elles, sont sécurisées côté serveur.</p><form id="examForm">'+q.map((x,i)=>'<fieldset style="border:0;border-top:1px solid var(--line);padding:12px 0"><legend><strong>'+(i+1)+'. '+esc(x.prompt)+'</strong> ('+x.points+' point(s))</legend>'+o.filter(y=>y.question_id===x.id).map(y=>'<label class="option"><input type="radio" name="q_'+x.id+'" value="'+y.id+'" required>'+esc(y.option_text)+'</label>').join("")+'</fieldset>').join("")+'<button id="submitExam" type="submit">Soumettre définitivement</button></form>';
+  $("examForm").addEventListener("submit",submitExam);$("examBox").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(err){notice("Ouverture de l’examen impossible : "+err.message,"error");}
+}
+async function submitExam(event){
+ event.preventDefault();if(!activeEnrollment||!activeAssessment)return;
+ if(!confirm("Confirmer la soumission définitive de vos réponses ?"))return;
+ const answers=activeQuestions.map(q=>({question_id:q.id,option_id:document.querySelector('input[name="q_'+q.id+'"]:checked')?.value||null}));
+ if(answers.some(a=>!a.option_id)){notice("Répondez à toutes les questions.","error");return;}
+ const btn=$("submitExam");btn.disabled=true;btn.textContent="Correction en cours...";
+ try{
+  const {data,error}=await db.rpc("arsnh_submit_assessment",{p_enrollment_id:activeEnrollment.id,p_assessment_code:activeAssessment.assessment_code,p_answers:answers});if(error)throw error;
+  const result=Array.isArray(data)?data[0]:data;
+  $("examBox").innerHTML='<div class="msg '+(result.passed?"success":"info")+'"><strong>Examen soumis et corrigé.</strong><br>Note : '+Number(result.score).toFixed(2)+'/100<br>Résultat : '+(result.passed?"Réussi":"Non réussi")+'<br>Tentative : '+result.attempt_no+'</div>';
+  notice("Résultat enregistré par Supabase.","success");await openCourse(activeEnrollment.id);
+ }catch(err){notice("Soumission refusée : "+err.message,"error");btn.disabled=false;btn.textContent="Soumettre définitivement";}
+}
+(async()=>{try{const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session){user=session.user;await initialize();}}catch(err){loginNotice("Restauration de session impossible : "+err.message);}})();
+</script>
+</body>
+</html>
