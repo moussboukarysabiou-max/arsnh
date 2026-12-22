@@ -473,7 +473,12 @@ close("R → JavaScript : logistique rapport de vraisemblance",rLogit.lr,rRefere
 
 
 close("R → JavaScript : logistique p globale",rLogit.p,rReference.logit_p,1e-6);
-const rLogitDiag=context.__api.logisticModelDiagnostics(rLogit,logisticY,0.5);
+const logisticDiagEvents=[1,2,3,6,7];
+const logisticDiagY=logisticDiagEvents.flatMap(e=>[...Array(e).fill(1),...Array(8-e).fill(0)]);
+const logisticDiagX=logisticXValues.map(v=>[1,v]);
+const logisticDiagModel=context.__api.fitLogisticModel(logisticDiagX,logisticDiagY);
+assert.equal(logisticDiagModel.error,undefined,"Modèle de diagnostic logistique convergent");
+const rLogitDiag=context.__api.logisticModelDiagnostics(logisticDiagModel,logisticDiagY,0.5);
 assert.equal(rLogitDiag.error,undefined,"Diagnostics logistiques calculés");
 close("R → JavaScript : AUC apparente",rLogitDiag.auc,rReference.logit_auc,1e-8);
 close("R → JavaScript : Brier apparent",rLogitDiag.brier,rReference.logit_brier,1e-8);
@@ -482,7 +487,7 @@ close("R → JavaScript : spécificité apparente",rLogitDiag.specificity,rRefer
 close("R → JavaScript : exactitude apparente",rLogitDiag.accuracy,rReference.logit_acc,1e-12);
 close("R → JavaScript : calibration groupe 1 prédite",rLogitDiag.calibration[0].meanPredicted,rReference.logit_cal1_pred,1e-8);
 close("R → JavaScript : calibration groupe 1 observée",rLogitDiag.calibration[0].observed,rReference.logit_cal1_obs,1e-12);
-const rLogitCV=context.__api.logisticKFoldCV(logisticX,logisticY,5);
+const rLogitCV=context.__api.logisticKFoldCV(logisticDiagX,logisticDiagY,5);
 assert.equal(rLogitCV.error,undefined,"Validation croisée logistique calculée");
 close("R → JavaScript : AUC hors pli",rLogitCV.diagnostics.auc,rReference.logit_cv_auc,1e-5);
 close("R → JavaScript : Brier hors pli",rLogitCV.diagnostics.brier,rReference.logit_cv_brier,1e-5);
