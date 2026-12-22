@@ -65,7 +65,7 @@
       "id": "linear_diagnostics",
       "name": "Diagnostics OLS",
       "evidence": "tests/validation-statistique.cjs",
-      "status": "tests_unitaires"
+      "status": "reference_R_partielle_comparee_CI"
     },
     {
       "id": "logistic_regression",
@@ -111,6 +111,7 @@
     }
   ],
   "required_next_evidence": [
+    "Compléter la validation des diagnostics OLS (Cook, leverage, résidus internes/externes, VIF et Breusch-Pagan sur plusieurs jeux de données) et des diagnostics logistiques.",
     "Étendre les comparaisons R aux variantes, hypothèses et cas limites de chaque méthode exposée.",
     "Créer des fixtures partagées et versionnées couvrant les données manquantes, ex aequo, valeurs constantes et petits effectifs.",
     "Comparer les diagnostics OLS et logistiques aux sorties de référence R.",
