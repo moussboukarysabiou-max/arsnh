@@ -14,7 +14,7 @@ const context = {
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
 };
 vm.createContext(context);
-vm.runInContext(source + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval};", context);
+vm.runInContext(source + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function close(name, actual, expected, tol=1e-8) {
@@ -34,6 +34,23 @@ close("Quantile t 97,5 %, ddl=10", tCritical95(10), 2.228138851986274, 1e-8);
 const ci=confidenceInterval(2,Math.sqrt(2),10);
 close("IC t borne basse",ci.low,2-2.228138851986274*Math.sqrt(2),1e-8);
 close("IC t borne haute",ci.high,2+2.228138851986274*Math.sqrt(2),1e-8);
+
+const groupsRef = [[2,4,5,7,8],[1,2,2,3],[6,8,9,12,13,14]];
+const wa = context.__api.welchAnova(groupsRef);
+close("ANOVA de Welch — statistique F",wa.f,19.616246584953252,1e-9);
+close("ANOVA de Welch — ddl numérateur",wa.df1,2,1e-10);
+close("ANOVA de Welch — ddl dénominateur",wa.df2,7.077375566098302,1e-9);
+close("ANOVA de Welch — valeur p",wa.p,0.0012975792120901329,1e-9);
+const bf = context.__api.brownForsythe(groupsRef);
+close("Brown-Forsythe — statistique F",bf.f,4.619589977220956,1e-9);
+close("Brown-Forsythe — valeur p",bf.p,0.03252827318239261,1e-9);
+const pair = context.__api.welchPair([2,4,5,7,8],[1,2,2,3]);
+close("Welch pair — statistique t",pair.t,2.7994168488950604,1e-9);
+close("Welch pair — ddl",pair.df,5.109473194196602,1e-9);
+close("Welch pair — valeur p",pair.p,0.0371221720144714,1e-9);
+const holm = context.__api.holmAdjust([{p:.01},{p:.04},{p:.03},{p:.002}]);
+[.03,.06,.06,.008].forEach((v,i)=>close("Holm — p ajustée "+(i+1),holm[i].pHolm,v,1e-10));
+
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
 
 // Contrôle automatisé de non-régression ARSNH.
