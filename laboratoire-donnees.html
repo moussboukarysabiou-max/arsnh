@@ -180,6 +180,28 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <p class="acp-muted">Les pourcentages sont calculés sur les cas complets des deux variables. Les résidus ajustés sont des diagnostics cellule par cellule ; si plusieurs cellules sont examinées, tenir compte de la multiplicité. Le test du Chi-deux suppose des observations indépendantes et des effectifs théoriques adéquats. Pour un tableau 2 × 2 avec faibles effectifs, le test exact de Fisher est indiqué.</p>
 </div>
 </section>
+
+<section class="panel" id="arsnhVizPro">
+<style>
+#arsnhVizPro .av-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+#arsnhVizPro select,#arsnhVizPro input{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px}
+#arsnhVizPro button{background:var(--green2);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
+#arsnhVizPro .av-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+#arsnhVizPro .av-card{border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
+#arsnhVizPro svg{width:100%;height:auto;display:block}
+#arsnhVizPro .av-note{font-size:12px;color:var(--muted)}
+</style>
+<span class="specialized-kicker">MODULE GRAPHIQUE · DIAGNOSTICS EXPLORATOIRES</span>
+<h2>Visualisations statistiques avancées</h2>
+<p>Histogramme, diagramme en boîte par groupe et graphique quantile-quantile normal (Q-Q). Les graphiques décrivent les données sélectionnées ; le Q-Q plot est un diagnostic visuel et ne remplace pas l’examen des résidus d’un modèle.</p>
+<div id="avEmpty" class="notice">Importez une base pour activer les graphiques.</div>
+<div id="avWork" hidden>
+<div class="av-controls"><label>Variable quantitative<select id="avNum"></select></label><label>Groupe (facultatif)<select id="avGroup"></select></label><label>Nombre de classes de l’histogramme<input id="avBins" type="number" min="5" max="40" value="12"></label></div>
+<button type="button" id="avDraw">Générer les graphiques</button>
+<div class="av-grid"><div class="av-card"><h3>Histogramme</h3><div id="avHist"></div></div><div class="av-card"><h3>Diagramme en boîte</h3><div id="avBox"></div></div><div class="av-card"><h3>Q-Q plot normal</h3><div id="avQQ"></div></div></div>
+<p class="av-note">Les observations manquantes sont exclues variable par variable. Le boxplot utilise les quartiles empiriques et les moustaches à 1,5 × IQR. Le Q-Q plot compare les quantiles observés aux quantiles théoriques d’une loi normale après standardisation.</p>
+</div>
+</section>
 <section class="panel" id="arsnhREngine">
 <h2>10. Moteur R intégré — environnement d’analyse reproductible</h2>
 <p class="muted">Un véritable moteur R exécuté localement dans votre navigateur grâce à WebAssembly (WebR). Importez votre base dans le laboratoire, synchronisez-la, puis exécutez du code R, des analyses et des graphiques. Les données ne sont pas envoyées à un serveur par ce moteur.</p>
@@ -907,6 +929,52 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById("acpExport").addEventListener("click",()=>{if(!acpExportRows.length)acpRun();if(!acpExportRows.length)return;const csv=acpExportRows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=acpExportName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
  const old=window.setDataset;if(typeof old==="function")window.setDataset=function(...args){const result=old.apply(this,args);acpPopulate();return result;};
  if(Array.isArray(headers)&&headers.length)acpPopulate();
+});
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+const el=id=>document.getElementById(id);
+function invNorm(p){
+ const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],cc=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742];
+ if(p<=0||p>=1)return NaN;let q,r;
+ if(p<.02425){q=Math.sqrt(-2*Math.log(p));return (((((cc[0]*q+cc[1])*q+cc[2])*q+cc[3])*q+cc[4])*q+cc[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+ if(p>1-.02425){q=Math.sqrt(-2*Math.log(1-p));return -(((((cc[0]*q+cc[1])*q+cc[2])*q+cc[3])*q+cc[4])*q+cc[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+ q=p-.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+function avSvgAxes(w,h,l,b){return '<line x1="'+l+'" y1="12" x2="'+l+'" y2="'+(h-b)+'" stroke="#718078"/><line x1="'+l+'" y1="'+(h-b)+'" x2="'+(w-12)+'" y2="'+(h-b)+'" stroke="#718078"/>';}
+function avDraw(){
+ const ni=Number(el("avNum").value),gi=el("avGroup").value===""?null:Number(el("avGroup").value);
+ const vals=records.map(r=>number(r[ni])).filter(v=>v!==null&&Number.isFinite(v));
+ if(vals.length<3){el("avHist").textContent="Au moins trois observations numériques sont nécessaires.";return;}
+ const min=Math.min(...vals),max=Math.max(...vals),bins=Math.max(5,Math.min(40,Number(el("avBins").value)||12)),width=560,height=270,L=48,B=38,counts=Array(bins).fill(0),span=max-min||1;
+ vals.forEach(v=>counts[Math.min(bins-1,Math.floor((v-min)/span*bins))]++);
+ const peak=Math.max(...counts),barW=(width-L-18)/bins;
+ let hist='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Histogramme"><text x="'+L+'" y="14" font-size="11" fill="#526158">Effectif</text>'+avSvgAxes(width,height,L,B);
+ counts.forEach((n,i)=>{const bh=n/peak*(height-B-35);hist+='<rect x="'+(L+i*barW+1)+'" y="'+(height-B-bh)+'" width="'+Math.max(1,barW-2)+'" height="'+bh+'" fill="#28634d" opacity=".82"><title>Classe '+(i+1)+' : '+n+' observations</title></rect>';});
+ hist+='<text x="'+L+'" y="'+(height-9)+'" font-size="11" fill="#526158">'+min.toPrecision(4)+'</text><text x="'+(width-12)+'" y="'+(height-9)+'" text-anchor="end" font-size="11" fill="#526158">'+max.toPrecision(4)+'</text></svg><p class="av-note">n = '+vals.length+' ; classes = '+bins+'. Les classes sont de largeur égale.</p>';el("avHist").innerHTML=hist;
+ if(gi===null){el("avBox").innerHTML='<p class="av-note">Sélectionnez une variable de groupe pour comparer les distributions.</p>';}else{
+ const groups=new Map();records.forEach(r=>{const v=number(r[ni]),g=r[gi];if(v===null||missing(g))return;const k=String(g);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v);});
+ const arr=[...groups.entries()].slice(0,12),all=arr.flatMap(x=>x[1]),lo=Math.min(...all),hi=Math.max(...all),sp=hi-lo||1,W=620,H=Math.max(145,arr.length*48+40),x=v=>90+(v-lo)/sp*490;let svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Boxplots comparatifs">';
+ arr.forEach(([name,a],i)=>{a.sort((x,y)=>x-y);const q1=quantileSorted(a,.25),med=quantileSorted(a,.5),q3=quantileSorted(a,.75),iq=q3-q1,wl=Math.max(a[0],q1-1.5*iq),wh=Math.min(a[a.length-1],q3+1.5*iq),y=26+i*48;svg+='<text x="82" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#26352d">'+esc(name.slice(0,14))+'</text><line x1="'+x(wl)+'" y1="'+y+'" x2="'+x(wh)+'" y2="'+y+'" stroke="#28634d" stroke-width="2"/><rect x="'+x(q1)+'" y="'+(y-11)+'" width="'+Math.max(1,x(q3)-x(q1))+'" height="22" fill="#dcebe0" stroke="#28634d"/><line x1="'+x(med)+'" y1="'+(y-11)+'" x2="'+x(med)+'" y2="'+(y+11)+'" stroke="#c59639" stroke-width="3"/><text x="'+(W-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#526158">n='+a.length+'</text>';});
+ svg+='</svg>';el("avBox").innerHTML=svg+(groups.size>12?'<p class="av-note">Affichage limité aux 12 premières modalités.</p>':"");
+ }
+ const sorted=[...vals].sort((a,b)=>a-b),m=mean(sorted),s=sd(sorted,m),qq=sorted.map((v,i)=>({x:invNorm((i+.5)/sorted.length),y:(v-m)/(s||1)})),qmin=Math.min(qq[0].x,qq[0].y),qmax=Math.max(qq[qq.length-1].x,qq[qq.length-1].y),QW=560,QH=300,ql=48,qb=38,X=v=>ql+(v-qmin)/(qmax-qmin||1)*(QW-ql-18),Y=v=>QH-qb-(v-qmin)/(qmax-qmin||1)*(QH-qb-18);
+ let qsvg='<svg viewBox="0 0 '+QW+' '+QH+'" role="img" aria-label="Graphique quantile-quantile normal">'+avSvgAxes(QW,QH,ql,qb)+'<line x1="'+X(qmin)+'" y1="'+Y(qmin)+'" x2="'+X(qmax)+'" y2="'+Y(qmax)+'" stroke="#c59639" stroke-dasharray="5 4"/>';
+ qq.forEach(p=>{qsvg+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="#28634d"/>';});qsvg+='<text x="'+(QW/2)+'" y="'+(QH-5)+'" text-anchor="middle" font-size="11" fill="#526158">Quantiles théoriques normaux</text></svg><p class="av-note">n = '+vals.length+'. Écarts systématiques à la diagonale : asymétrie, queues lourdes ou observations atypiques possibles.</p>';el("avQQ").innerHTML=qsvg;
+}
+function avPopulate(){
+ if(!Array.isArray(headers)||!headers.length||!Array.isArray(records)||!records.length)return;
+ const nums=numericColumns(),cats=categoricalColumns();el("avNum").innerHTML=nums.map(x=>'<option value="'+x.index+'">'+esc(x.name)+'</option>').join("");
+ el("avGroup").innerHTML='<option value="">Aucun groupe</option>'+cats.map(x=>'<option value="'+x.index+'">'+esc(x.name)+'</option>').join("");
+ el("avEmpty").hidden=true;el("avWork").hidden=false;
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ el("avDraw").addEventListener("click",avDraw);
+ const old=window.setDataset;if(typeof old==="function")window.setDataset=function(...args){const out=old.apply(this,args);avPopulate();return out;};
+ if(Array.isArray(headers)&&headers.length)avPopulate();
 });
 })();
 </script>
