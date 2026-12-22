@@ -471,7 +471,24 @@ close("R → JavaScript : logistique OR",rLogit.coefficients[1].or,rReference.lo
 close("R → JavaScript : logistique rapport de vraisemblance",rLogit.lr,rReference.logit_lr,1e-6);
 
 
+
 close("R → JavaScript : logistique p globale",rLogit.p,rReference.logit_p,1e-6);
+const rLogitDiag=context.__api.logisticModelDiagnostics(rLogit,logisticY,0.5);
+assert.equal(rLogitDiag.error,undefined,"Diagnostics logistiques calculés");
+close("R → JavaScript : AUC apparente",rLogitDiag.auc,rReference.logit_auc,1e-8);
+close("R → JavaScript : Brier apparent",rLogitDiag.brier,rReference.logit_brier,1e-8);
+close("R → JavaScript : sensibilité apparente",rLogitDiag.sensitivity,rReference.logit_sens,1e-12);
+close("R → JavaScript : spécificité apparente",rLogitDiag.specificity,rReference.logit_spec,1e-12);
+close("R → JavaScript : exactitude apparente",rLogitDiag.accuracy,rReference.logit_acc,1e-12);
+close("R → JavaScript : calibration groupe 1 prédite",rLogitDiag.calibration[0].meanPredicted,rReference.logit_cal1_pred,1e-8);
+close("R → JavaScript : calibration groupe 1 observée",rLogitDiag.calibration[0].observed,rReference.logit_cal1_obs,1e-12);
+const rLogitCV=context.__api.logisticKFoldCV(logisticX,logisticY,5);
+assert.equal(rLogitCV.error,undefined,"Validation croisée logistique calculée");
+close("R → JavaScript : AUC hors pli",rLogitCV.diagnostics.auc,rReference.logit_cv_auc,1e-5);
+close("R → JavaScript : Brier hors pli",rLogitCV.diagnostics.brier,rReference.logit_cv_brier,1e-5);
+close("R → JavaScript : sensibilité hors pli",rLogitCV.diagnostics.sensitivity,rReference.logit_cv_sens,1e-12);
+close("R → JavaScript : spécificité hors pli",rLogitCV.diagnostics.specificity,rReference.logit_cv_spec,1e-12);
+
 
 // Diagnostics de régression linéaire multiple comparés aux valeurs R.
 const diagX1=[-3,-2,-1,0,1,2,3,4,5,6,7,8];
