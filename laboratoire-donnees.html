@@ -647,8 +647,8 @@ mdd:`# CONCORDANCE DE LA DIVERSITE ALIMENTAIRE MERE-ENFANT
 # ADAPTER ci-dessous les noms exacts des 18 variables de groupes alimentaires.
 # Codage attendu : 1 = groupe consommé pendant les dernières 24 h ; 0 = non consommé.
 # Les valeurs manquantes ne sont pas assimilées à 0.
-mother_groups <- paste0("M", 1:10) # 10 groupes mère
-child_groups  <- paste0("C", 1:8)  # 8 groupes enfant
+mother_groups <- paste0("m", 1:10) # 10 groupes mère (adapter la casse si nécessaire)
+child_groups  <- paste0("c", 1:8)  # 8 groupes enfant (adapter la casse si nécessaire)
 mother_cutoff <- 5L
 child_cutoff  <- 5L
 required <- c(mother_groups, child_groups)
