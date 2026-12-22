@@ -130,8 +130,11 @@ logit_sens_ref <- logit_tp / sum(logit_diag_y==1)
 logit_spec_ref <- logit_tn / sum(logit_diag_y==0)
 logit_acc_ref <- (logit_tp+logit_tn)/length(logit_diag_y)
 logit_brier_ref <- mean((logit_prob_ref-logit_diag_y)^2)
-logit_auc_ref <- mean(outer(logit_prob_ref[logit_diag_y==1],logit_prob_ref[logit_diag_y==0],
-  function(a,b) ifelse(a>b,1,ifelse(a==b,0.5,0))))
+logit_auc_ref <- {
+  pp <- logit_prob_ref[logit_diag_y==1]
+  nn <- logit_prob_ref[logit_diag_y==0]
+  sum(vapply(pp,function(a)sum(ifelse(a>nn,1,ifelse(a==nn,0.5,0))),numeric(1))) / (length(pp)*length(nn))
+}
 logit_sorted <- order(logit_prob_ref)
 logit_k <- min(5,length(logit_diag_y))
 logit_cal_ref <- do.call(rbind,lapply(0:(logit_k-1),function(g){
@@ -150,8 +153,11 @@ for (fold in 0:4) {
   cv_fit <- glm(y ~ x, data=cv_train, family=binomial())
   logit_cv_prob[test_ix] <- predict(cv_fit,newdata=data.frame(x=logit_diag_x[test_ix]),type="response")
 }
-logit_cv_auc_ref <- mean(outer(logit_cv_prob[logit_diag_y==1],logit_cv_prob[logit_diag_y==0],
-  function(a,b) ifelse(a>b,1,ifelse(a==b,0.5,0))))
+logit_cv_auc_ref <- {
+  pp <- logit_cv_prob[logit_diag_y==1]
+  nn <- logit_cv_prob[logit_diag_y==0]
+  sum(vapply(pp,function(a)sum(ifelse(a>nn,1,ifelse(a==nn,0.5,0))),numeric(1))) / (length(pp)*length(nn))
+}
 logit_cv_brier_ref <- mean((logit_cv_prob-logit_diag_y)^2)
 logit_cv_class <- as.integer(logit_cv_prob>=0.5)
 logit_cv_sens_ref <- sum(logit_cv_class==1 & logit_diag_y==1)/sum(logit_diag_y==1)
