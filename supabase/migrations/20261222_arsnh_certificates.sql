@@ -52,7 +52,7 @@ with check (
   and exists (
     select 1 from public.arsnh_enrollments e
     where e.id = enrollment_id
-      and e.learner_id = arsn_h_certificates.learner_id
+      and e.learner_id = arsnh_certificates.learner_id
       and e.status = 'active'
   )
 );
