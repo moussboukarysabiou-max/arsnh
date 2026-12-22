@@ -55,4 +55,6 @@
 </section></div></main><footer class="footer"><div class="wrap">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. · <a href="index.html" style="color:#f0d48d">Accueil</a></div></footer>
 <script>
 const q=document.getElementById('q'),cat=document.getElementById('cat'),cards=[...document.querySelectorAll('.dossier')];function filter(){const s=q.value.toLowerCase().trim(),c=cat.value;cards.forEach(x=>{const ok=(!c||x.dataset.cat===c)&&(!s||(x.innerText+' '+x.dataset.terms).toLowerCase().includes(s));x.hidden=!ok})}q.addEventListener('input',filter);cat.addEventListener('change',filter);
-</script></body></html>
+</script>
+<script src="navigation-retour.js" defer></script>
+</body></html>
