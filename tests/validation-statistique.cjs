@@ -70,9 +70,24 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,linearModelDiagnostics,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
+
+const lmX=Array.from({length:6},(_,i)=>[1,i+1]);
+const lmY=[2,4,5,4,5,7];
+const lm=fitLinearModel(lmX,lmY);
+assert.equal(lm.error,undefined,"Régression linéaire de référence calculée");
+const lmd=context.__api.linearModelDiagnostics(lmX,lmY,lm);
+close("Diagnostic OLS — Durbin-Watson",lmd.durbinWatson,2.0291005291005284,1e-10);
+close("Diagnostic OLS — levier première observation",lmd.leverage[0],0.5238095238095238,1e-10);
+close("Diagnostic OLS — distance de Cook première observation",lmd.cooks[0],0.4888888888888889,1e-10);
+close("Diagnostic OLS — résidu studentisé première observation",lmd.studentized[0],-0.9428090415820634,1e-10);
+close("Diagnostic OLS — VIF prédicteur simple",lmd.vif[0].value,1,1e-10);
+assert.equal(lmd.breuschPagan,null,"Breusch-Pagan non calculé si variance des résidus² nulle");
+assert.equal(lmd.influential.length,0,"Aucune observation ne dépasse Cook 4/n");
+assert.equal(context.__api.linearModelDiagnostics(lmX.slice(0,2),lmY.slice(0,2),{...lm,sse:0}),null===null?true:false);
+passed+=8;
 const {fitLogisticModel}=context.__api;
 
 
