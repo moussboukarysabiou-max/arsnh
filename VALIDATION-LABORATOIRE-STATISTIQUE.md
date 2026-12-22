@@ -1,0 +1,88 @@
+# Dossier de validation du Laboratoire de données ARSNH
+
+**Version :** 0.1 — 22 décembre 2026  
+**Périmètre :** laboratoire-donnees.html, tests automatisés JavaScript/R et parcours navigateur.
+
+## 1. Objet et statut
+
+Ce dossier décrit les preuves automatisées disponibles et les limites de la validation. Il ne constitue ni une certification officielle IBM SPSS/Posit, ni une attestation d'équivalence fonctionnelle complète.
+
+**Statut actuel : validation technique partielle, tests CI réussis sur le commit c2ab59c04cd93567d557171d37b1f0802242576d.** Le statut doit être réévalué à chaque modification du laboratoire.
+
+## 2. Environnement de référence automatisé
+
+Le workflow GitHub Actions `.github/workflows/validation-statistique.yml` installe Node.js 20 et R 4.4. Il exécute :
+- `Rscript tests/references-statistiques.R` : calculs de référence indépendants avec R base/stats ;
+- `node tests/validation-statistique.cjs` : assertions JavaScript contre des valeurs de référence et tests de robustesse.
+
+Le workflow navigateur `.github/workflows/tests-navigateur.yml` exécute Playwright/Chromium et vérifie les principaux parcours UI, import/export, analyses et l'initialisation WebR.
+
+## 3. Méthodes couvertes par les références numériques
+
+| Domaine | Méthodes / sorties | Preuve actuellement présente |
+|---|---|---|
+| Descriptif | moyenne, médiane, écart-type, quantiles | assertions JS |
+| Distributions | lois t, F, khi-deux ; quantile t | références R et assertions JS |
+| Comparaison de groupes | t de Welch, ANOVA de Welch, Mann–Whitney, Kruskal–Wallis | valeurs de référence R et assertions JS |
+| Tableaux croisés | Fisher exact 2×2, khi-deux, effectifs attendus, V de Cramér, résidus ajustés | assertions JS ; Fisher R |
+| Corrélations | Pearson, Spearman avec ex æquo | références R et assertions JS |
+| Régression linéaire | coefficients, R², F et p globale, erreurs-types et IC | références R et assertions JS |
+| Diagnostics linéaires | Durbin–Watson, levier, distance de Cook, résidus studentisés, VIF, Breusch–Pagan | assertions JS sur jeu contrôlé |
+| Régression logistique | pente, OR, erreur-type, IC, rapport de vraisemblance, p globale | références R et assertions JS |
+| Diagnostics logistiques | AUC apparente, Brier, sensibilité, spécificité, exactitude, matrice de confusion, calibration | assertions JS sur jeu contrôlé |
+| Validation croisée | CV stratifiée à 5 plis, prédictions hors pli et métriques | assertions JS |
+| Concordance mère-enfant | Spearman, accord observé, kappa, éligibilité et exclusions | références R partielles et assertions JS |
+| Import / sécurité | CSV, normalisation, limites de taille, neutralisation de formules et XSS | tests JS et navigateur |
+| Visualisations / exports | histogramme, boxplot, Q-Q, CSV, XLSX, DOCX, PNG | parcours navigateur et vérification des téléchargements |
+
+Cette table est une cartographie des tests existants, pas une déclaration que chaque option est équivalente à SPSS/R sur tous les jeux de données.
+
+## 4. Limites à lever avant une validation comparative exhaustive
+
+1. **Comparaison SPSS non exécutée dans le pipeline actuel.** Aucun exécutable IBM SPSS Statistics n'est installé dans le workflow observé. Les sorties SPSS doivent être obtenues sur une installation autorisée, avec version, syntaxe, options et données archivées.
+2. **Couverture de référence inégale.** Certaines fonctions ont des assertions de robustesse mais pas encore de comparaison complète des coefficients, erreurs-types, degrés de liberté, intervalles de confiance et valeurs p avec R.
+3. **Hypothèses et avertissements.** Il faut vérifier systématiquement les cas de données insuffisantes, valeurs constantes, singularité, séparation logistique, petits effectifs, cellules attendues faibles, valeurs manquantes et multiplicité.
+4. **Exports.** Le test navigateur vérifie le déclenchement et le nom des fichiers ; il ne valide pas encore exhaustivement le contenu interne de chaque fichier exporté.
+5. **Performance et limites.** Les plafonds d'importation sont testés ; les performances sur des fichiers proches des plafonds et sur des navigateurs/appareils variés restent à mesurer.
+6. **WebR.** Le test navigateur vérifie l'initialisation, la synchronisation, l'exécution d'un calcul R simple et un graphique ; il ne prouve pas l'équivalence de toutes les analyses du laboratoire avec WebR.
+
+## 5. Protocole de validation à appliquer à chaque méthode
+
+Pour chaque méthode statistique :
+1. Définir l'estimand, le type de variable, les hypothèses, les règles d'exclusion et le traitement des données manquantes.
+2. Constituer des jeux de données déterministes : cas nominal, petit effectif, ex æquo, valeurs manquantes, valeurs extrêmes, variance nulle, données déséquilibrées et cas invalides.
+3. Calculer les références indépendantes sous R (et SPSS lorsque disponible) en explicitant les options exactes.
+4. Comparer les statistiques, degrés de liberté, erreurs-types, intervalles de confiance, valeurs p et effectifs analysés, avec tolérances numériques définies à l'avance.
+5. Contrôler les avertissements, messages d'erreur et décisions de refus ; une sortie numérique plausible ne suffit pas si les hypothèses ne sont pas satisfaites.
+6. Vérifier le parcours interface, les tableaux, graphiques et exports.
+7. Archiver les versions du code, les données synthétiques, les scripts, les sorties de référence et les journaux CI.
+
+Les écarts dus à des conventions différentes (correction de continuité, méthode exacte/asymptotique, quantile, gestion des ex æquo, IC de Wald/profile, options de données manquantes) doivent être identifiés, pas masqués par une tolérance trop large.
+
+## 6. Critères de décision
+
+- **Validé par tests unitaires :** tests internes réussis, sans prétendre à une comparaison indépendante exhaustive.
+- **Validé comparativement R :** mêmes données et mêmes conventions, sorties comparées à R avec tolérances documentées.
+- **Validé comparativement SPSS :** sorties SPSS réelles archivées et comparées sur la même configuration.
+- **Non validé / à corriger :** échec, résultat non reproductible ou preuve manquante.
+- **Certification officielle :** uniquement si un organisme compétent délivre une certification explicite ; les tests internes ARSNH ne la remplacent pas.
+
+## 7. Résultats CI observés
+
+Sur le commit `c2ab59c04cd93567d557171d37b1f0802242576d`, les exécutions récentes consultées le 22 décembre 2026 indiquaient :
+- workflow de validation statistique : réussite ;
+- workflow de tests navigateur : réussite ;
+- déploiement GitHub Pages : réussite.
+
+Ces résultats attestent que les scénarios automatisés configurés ont réussi sur ce commit. Ils ne couvrent pas les limites listées ci-dessus.
+
+## 8. Références techniques
+
+- R Core Team. *R: A Language and Environment for Statistical Computing*. R Foundation for Statistical Computing. https://www.R-project.org/
+- R documentation : `stats::t.test`, `stats::oneway.test`, `stats::wilcox.test`, `stats::kruskal.test`, `stats::fisher.test`, `stats::lm`, `stats::glm`.
+- Playwright documentation : https://playwright.dev/
+- IBM SPSS Statistics documentation : https://www.ibm.com/docs/en/spss-statistics
+- WebR documentation : https://docs.r-wasm.org/webr/latest/
+
+---
+**Règle de gouvernance :** ne jamais afficher « certifié SPSS/RStudio » ni « équivalence complète » sans preuves comparatives exhaustives et, pour une certification formelle, une attestation externe valide.
