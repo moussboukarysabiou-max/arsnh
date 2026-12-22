@@ -39,7 +39,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
 <section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. Les inscriptions sont soumises à validation.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
-<section id="teachingCatalog" class="panel"><h2>Centre d’enseignement en nutrition humaine et santé</h2><p class="muted">Catalogue complémentaire de 10 enseignements : chapitres, études de cas, travaux dirigés et pratiques, QCM corrigés et références.</p><p><a href="enseignements.html" target="_blank" rel="noopener" style="display:inline-block;background:#28634d;color:#fff;text-decoration:none;padding:11px 16px;border-radius:7px;font-weight:bold">Consulter les 10 enseignements</a></p><p class="muted">Ce catalogue est distinct des 6 formations et 36 modules suivis dans le parcours pédagogique sécurisé.</p></section>
+<section id="teachingCatalog" class="panel"><h2>Centre d’enseignement en nutrition humaine et santé</h2><p class="muted">Catalogue complémentaire : 10 enseignements structurés avec cours théoriques, études de cas, TD/TP, QCM corrigés et références. La publication est indépendante des 6 formations et 36 modules du parcours pédagogique.</p><div id="teachingCourses" class="grid"><p class="muted">Chargement du catalogue complémentaire…</p></div><p class="muted">Les contenus détaillés restent consultables dans le référentiel pédagogique source. La publication dans cet espace contrôle leur visibilité dans le portail ; elle ne transforme pas ces enseignements en diplômes d’État ni en équivalences académiques.</p></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
 <section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>Modules publiés</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>Examens publiés</h3><div id="exams"></div><h3>Historique des tentatives</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
 </section>
@@ -87,12 +87,33 @@ async function loadDashboard(){
   let eq=db.from("arsnh_enrollments").select("id,course_id,learner_id,status,enrolled_at").order("enrolled_at",{ascending:false});
   const {data:en,error:ee}=await eq;if(ee)throw ee;enrollments=en||[];
   renderCourses();
+  await renderTeachingCatalog();
   if(profile.role==="admin")renderAdminCatalog();
   const manager=["admin","department_manager"].includes(profile.role);
   $("pendingPanel").classList.toggle("hidden",!manager);
   if(manager)renderPending();
   notice("");
  }catch(err){notice("Erreur de chargement : "+err.message,"error");}
+}
+async function renderTeachingCatalog(){
+ const host=$("teachingCourses");
+ if(!host)return;
+ host.innerHTML='<p class="muted">Chargement…</p>';
+ try{
+  let query=db.from("arsnh_teachings").select("id,source_course_id,slug,title,domain,level,description,published").order("source_course_id");
+  if(profile.role!=="admin")query=query.eq("published",true);
+  const {data:rows,error}=await query;if(error)throw error;
+  host.innerHTML=(rows||[]).map(t=>'<article class="course"><div class="row"><span class="tag">Enseignement '+String(t.source_course_id).padStart(2,"0")+'</span><span class="tag">'+(t.published?'PUBLIÉ':'BROUILLON')+'</span></div><h3>'+esc(t.title)+'</h3><p>'+esc(t.description)+'</p><p class="muted">Domaine : '+esc(t.domain)+' · Niveau : '+esc(t.level)+'</p><p><a href="enseignements.html" target="_blank" rel="noopener">Ouvrir le contenu pédagogique complet →</a></p>'+(profile.role==="admin"?'<button onclick="setTeachingPublication(\''+t.id+'\','+(t.published?'false':'true')+')">'+(t.published?'Retirer du portail':'Publier dans le portail')+'</button>':'')+'</article>').join("")||'<p class="muted">Aucun enseignement publié pour le moment.</p>';
+ }catch(err){host.innerHTML='<div class="msg error">Catalogue complémentaire indisponible : '+esc(err.message)+'</div>';}
+}
+async function setTeachingPublication(id,publish){
+ if(!confirm(publish?"Publier cet enseignement dans le portail apprenant ?":"Retirer cet enseignement du portail apprenant ?"))return;
+ try{
+  const {error}=await db.from("arsnh_teachings").update({published:publish,updated_at:new Date().toISOString()}).eq("id",id);
+  if(error)throw error;
+  notice(publish?"Enseignement publié.":"Enseignement retiré du portail.","success");
+  await renderTeachingCatalog();
+ }catch(err){notice("Modification impossible : "+err.message,"error");}
 }
 async function renderAdminCatalog(){
  const host=$("adminCourses");host.innerHTML='<p class="muted">Chargement…</p>';
