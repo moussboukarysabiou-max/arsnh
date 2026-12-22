@@ -160,7 +160,7 @@ async function renderAdminCatalog(){
  try{
   const {data:rows,error}=await db.from("arsnh_courses").select("id,course_code,title,description,required_modules,published").order("course_code");if(error)throw error;
   const {data:mods,error:me}=await db.from("arsnh_course_modules").select("id,course_id,module_code,title,published").order("sequence_no");if(me)throw me;
-  host.innerHTML=(rows||[]).map(c=>{const list=(mods||[]).filter(m=>m.course_id===c.id);const ready=list.length===c.required_modules&&list.length>0;return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' modules présents · '+list.filter(m=>m.published).length+' publiés</p><details><summary>Vérifier les modules</summary>'+list.map(m=>'<p>'+esc(m.module_code)+' — '+esc(m.title)+' '+(m.published?'✓ publié':'— brouillon')+'</p>').join('')+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses modules')+'</button></article>';}).join('')||'<p>Aucune formation.</p>';
+  host.innerHTML=(rows||[]).map(c=>{const list=(mods||[]).filter(m=>m.course_id===c.id&&/^M\\d{2}$/.test(m.module_code));const ready=list.length===c.required_modules&&list.length>0;return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' modules présents · '+list.filter(m=>m.published).length+' publiés</p><details><summary>Vérifier les modules</summary>'+list.map(m=>'<p>'+esc(m.module_code)+' — '+esc(m.title)+' '+(m.published?'✓ publié':'— brouillon')+'</p>').join('')+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses modules')+'</button></article>';}).join('')||'<p>Aucune formation.</p>';
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
 
@@ -192,7 +192,7 @@ async function loadExamModules(){
  if(!courseId||!select)return;
  select.innerHTML='<option value="">Chargement…</option>';
  try{
-  const {data:rows,error}=await db.from("arsnh_course_modules").select("id,module_code,title,sequence_no").eq("course_id",courseId).order("sequence_no");
+  const {data:rows,error}=await db.from("arsnh_course_modules").select("id,module_code,title,sequence_no").eq("course_id",courseId).like("module_code","M__").order("sequence_no");
   if(error)throw error;
   select.innerHTML='<option value="">Choisir un module</option>'+(rows||[]).map(m=>'<option value="'+m.id+'" data-code="'+esc(m.module_code)+'" data-title="'+esc(m.title)+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
   if(!rows?.length)select.innerHTML='<option value="">Aucun module trouvé pour cette formation</option>';
@@ -227,9 +227,11 @@ async function setCoursePublication(courseId,publish){
  const action=publish?'publier cette formation et rendre ses modules accessibles':'retirer cette formation du catalogue';
  if(!confirm('Confirmer : '+action+' ?'))return;
  try{
-  if(publish){const {data:rows,error}=await db.from("arsnh_course_modules").select("id").eq("course_id",courseId);if(error)throw error;if(!rows||!rows.length)throw new Error("Aucun module disponible.");
-   const {error:me}=await db.from("arsnh_course_modules").update({published:true}).eq("course_id",courseId);if(me)throw me;
-  }else{const {error:me}=await db.from("arsnh_course_modules").update({published:false}).eq("course_id",courseId);if(me)throw me;}
+  const {data:course,error:courseError}=await db.from("arsnh_courses").select("required_modules").eq("id",courseId).single();if(courseError)throw courseError;
+  const {data:rows,error}=await db.from("arsnh_course_modules").select("id,module_code").eq("course_id",courseId).like("module_code","M__");if(error)throw error;
+  if(!rows||rows.length!==course.required_modules)throw new Error("La formation doit contenir exactement "+course.required_modules+" modules principaux M01–M36 avant publication.");
+  const ids=rows.map(x=>x.id);
+  const {error:me}=await db.from("arsnh_course_modules").update({published:publish}).in("id",ids);if(me)throw me;
   const {error}=await db.from("arsnh_courses").update({published:publish}).eq("id",courseId);if(error)throw error;
   notice(publish?'Formation publiée. Les apprenants peuvent demander leur inscription.':'Formation retirée du catalogue.',"success");await loadDashboard();
  }catch(err){notice("Modification de publication impossible : "+err.message,"error");}
