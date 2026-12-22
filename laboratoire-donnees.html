@@ -602,6 +602,41 @@ function fitLinearModel(X,Y){
  }
  return {n,k,df,beta,coefficients,fitted,residuals,sse,sst,r2,adjustedR2,F,p};
 }
+function linearModelDiagnostics(X,Y,model){
+ if(!model||model.error||!Array.isArray(X)||!Array.isArray(Y)||X.length!==Y.length)return {error:"modèle"};
+ const n=Y.length,k=X[0]?.length||0,df=n-k;
+ if(k<2||df<2)return {error:"effectif"};
+ const xtx=Array.from({length:k},(_,a)=>Array.from({length:k},(_,b)=>X.reduce((s,row)=>s+row[a]*row[b],0)));
+ const inv=advInverse(xtx);if(!inv)return {error:"singuliere"};
+ const leverage=X.map(row=>row.reduce((s,v,a)=>s+v*row.reduce((q,w,b)=>q+inv[a][b]*w,0),0));
+ const mse=model.sse/df;
+ if(!(mse>0))return {error:"variance"};
+ const cooks=model.residuals.map((e,i)=>leverage[i]<1?e*e/(k*mse)*leverage[i]/((1-leverage[i])**2):Infinity);
+ const studentized=model.residuals.map((e,i)=>leverage[i]<1?e/Math.sqrt(mse*(1-leverage[i])):null);
+ const dw=model.sse>0?model.residuals.slice(1).reduce((s,e,i)=>s+(e-model.residuals[i])**2,0)/model.sse:null;
+ const vif=[];
+ for(let j=1;j<k;j++){
+  const centered=X.reduce((s,row)=>s+(row[j]-mean(X.map(r=>r[j])))**2,0);
+  vif.push({index:j,value:centered>0?inv[j][j]*centered:Infinity});
+ }
+ let bp=null;
+ if(k>1){
+  const z=model.residuals.map(e=>e*e),zm=mean(z),sst=z.reduce((s,v)=>s+(v-zm)**2,0);
+  if(sst>0){
+   const zt=Array.from({length:k},(_,a)=>Array.from({length:k},(_,b)=>X.reduce((s,row,i)=>s+row[a]*row[b],0)));
+   const zi=advInverse(zt);
+   if(zi){
+    const zy=Array.from({length:k},(_,a)=>X.reduce((s,row,i)=>s+row[a]*z[i],0));
+    const zb=advMatVec(zi,zy),zr=z.map((v,i)=>v-advMatVec([X[i]],zb)[0]);
+    const r2=Math.max(0,Math.min(1,1-zr.reduce((s,v)=>s+v*v,0)/sst));
+    const lm=n*r2;bp={lm,df:k-1,p:pChi(lm,k-1)};
+   }
+  }
+ }
+ return {n,k,df,leverage,cooks,studentized,durbinWatson:dw,vif,breuschPagan:bp,
+  influential:cooks.map((v,i)=>v>4/n?i:null).filter(v=>v!==null),
+  largeResiduals:studentized.map((v,i)=>v!==null&&Math.abs(v)>3?i:null).filter(v=>v!==null)};
+}
 function runLM(){const yi=Number($("lmY").value),pred=advPairs("lmPredictors");if($("lmY").value===""||!pred.length||pred.includes(yi)){$("lmResult").innerHTML='<p class="error-text">Choisissez Y et au moins un prédicteur différent de Y.</p>';return;}const rows=[];records.forEach(r=>{const y=number(r[yi]),x=pred.map(i=>number(r[i]));if(y!==null&&x.every(v=>v!==null))rows.push([1,...x,y]);});const n=rows.length,k=pred.length+1;if(n<=k+1){$("lmResult").innerHTML='<p class="error-text">Effectif insuffisant : il faut davantage de cas complets que de paramètres estimés.</p>';return;}const X=rows.map(r=>r.slice(0,k)),Y=rows.map(r=>r[k]),model=fitLinearModel(X,Y);if(model.error){const messages={singuliere:"Matrice singulière : prédicteurs colinéaires ou redondants. Retirez les variables concernées.",variance:"Modèle non calculable : variance résiduelle ou totale nulle.","erreur-type":"Erreur-type invalide pour un coefficient : vérifiez la colinéarité, l’échelle des variables et la spécification du modèle.",effectif:"Effectif insuffisant ou données non finies."};$("lmResult").innerHTML='<p class="error-text">'+messages[model.error]+'</p>';return;}const {df,r2,adjustedR2,F,p,beta,coefficients}=model,coefRows=coefficients.map((v,j)=>[j===0?"Constante":headers[pred[j-1]],fmt(v.estimate,4),fmt(v.se,4),fmt(v.t,3),v.p<.0001?"< 0,0001":fmt(v.p,4),v.ci?fmt(v.ci.low,4)+" à "+fmt(v.ci.high,4):"—"]); $("lmResult").innerHTML=resultKpis([["N analysé",n],["R²",fmt(r2,4)],["R² ajusté",fmt(adjustedR2,4)],["F global",fmt(F,3)],["ddl modèle / résidus",(k-1)+" / "+df],["p globale",p<.0001?"< 0,0001":fmt(p,4)]])+table(["Paramètre","Coefficient B","Erreur-type","t","p","IC 95 %"],coefRows)+'<p class="muted">Estimation par moindres carrés ordinaires. Les tests et intervalles utilisent les erreurs-types classiques sous les hypothèses usuelles (linéarité, indépendance, homoscédasticité et spécification adéquate). Pas de correction automatique des observations dépendantes ni des données manquantes.</p>';logResult("Régression linéaire — "+headers[yi],[["N",n],["R²",r2],["R² ajusté",adjustedR2],["F",F],["ddl modèle",k-1],["ddl résidus",df],["p globale",p],...coefRows.map((r)=>["Coefficient "+r[0],r[1]+"; ET="+r[2]+"; p="+r[4]+"; IC95="+r[5]])]);}
 function fitLogisticModel(X,Y){
  if(!Array.isArray(X)||!Array.isArray(Y)||X.length!==Y.length||X.length<8)return {error:"effectif"};
