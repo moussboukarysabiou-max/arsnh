@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "repository": "moussboukarysabiou-max/arsnh",
   "laboratory": "laboratoire-donnees.html",
-  "overall_status": "validation_R_JS_partielle_reussie_327_assertions_CV_coefficients_par_pli_comparés_metriques_CV_non_validees",
+  "overall_status": "validation_R_JS_partielle_reussie_411_assertions_CV_logistique_comparee_observation_par_observation_et_metriques_hors_pli",
   "certification_claim_permitted": false,
   "spss_execution_in_current_ci": false,
   "methods": [
@@ -71,13 +71,13 @@
       "id": "logistic_regression",
       "name": "Régression logistique",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "diagnostics_apparents_R_comparaison_reussie_CV_comparaison_non_validee"
+      "status": "diagnostics_apparents_et_CV_R_JS_comparaison_reussie_sur_fixtures_synthetiques_limites_generalisabilite"
     },
     {
       "id": "logistic_diagnostics_cv",
       "name": "Diagnostics logistiques et validation croisée",
-      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs; tests/logit-cv-fold-reference.tsv (généré en CI)",
-      "status": "tests_unitaires_et_coefficients_R_JS_par_pli_comparés_metriques_hors_pli_non_validees"
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs; tests/logit-cv-fold-reference.tsv et tests/logit-cv-predictions-reference.tsv (générés en CI)",
+      "status": "CV_R_JS_comparee_coefficients_par_pli_predictions_hors_pli_par_observation_et_metriques_AUC_Brier_sensibilite_specificite_sur_fixture_synthetique"
     },
     {
       "id": "mother_child_agreement",
@@ -111,12 +111,31 @@
     }
   ],
   "required_next_evidence": [
-    "Comparer les prédictions hors pli observation par observation entre R et JavaScript, puis AUC, Brier, sensibilité et spécificité hors pli.",
+    "Étendre la comparaison R–JavaScript de la CV logistique à plusieurs fixtures versionnées : déséquilibre des classes, ex æquo, prédicteurs constants, valeurs extrêmes, petits effectifs et cas de convergence.",
     "Étendre les tests des diagnostics OLS à plusieurs jeux de données, notamment Cook, levier, résidus studentisés, VIF et Breusch-Pagan.",
     "Étendre les références comparatives à des jeux synthétiques versionnés : données manquantes, ex aequo, valeurs constantes, déséquilibre, petits effectifs et valeurs extrêmes.",
     "Comparer les tableaux croisés et les corrélations sur les cas limites, en alignant exactement les options R/JavaScript.",
     "Inspecter le contenu interne des exports CSV, XLSX, DOCX et PNG et vérifier valeurs, feuilles, dimensions et intégrité.",
     "Exécuter le protocole SPSS sur une installation autorisée et archiver les fichiers de sortie réels (.spv), version et options.",
     "Générer et publier un rapport CI attaché à chaque commit validé."
-  ]
+  ],
+  "latest_evidence": {
+    "commit": "a8546be922dd39c127d4c50b1839fe80255f2177",
+    "date": "2026-12-22",
+    "statistical_workflow": {
+      "run_id": 51071948617,
+      "conclusion": "success",
+      "R_version": "4.4.3",
+      "javascript_assertions": 411
+    },
+    "browser_workflow": {
+      "run_id": 51071949995,
+      "conclusion": "success"
+    },
+    "pages_deployment": {
+      "run_id": 51071948611,
+      "conclusion": "success"
+    },
+    "scope": "Comparaison CV logistique R–JavaScript des coefficients par pli, affectations, prédictions hors pli par observation et métriques AUC/Brier/sensibilité/spécificité sur une fixture synthétique."
+  }
 }
