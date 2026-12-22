@@ -681,27 +681,30 @@ cat("\\nCorrélation de Spearman des scores :\\n")
 if (nrow(dc) >= 3) print(cor.test(dc$DAM_mere_score, dc$DAM_enfant_score,
                                   method = "spearman", exact = FALSE))
 cat("\\nAccord catégoriel mère-enfant :\\n")
-tab <- table(Mere = dc$DAM_mere_adequate, Enfant = dc$DAM_enfant_adequate)
-print(addmargins(tab))
-if (length(tab) == 4) {
-  observed <- sum(diag(tab)) / sum(tab)
-  expected <- sum(rowSums(tab) * colSums(tab)) / sum(tab)^2
-  kappa <- if (expected < 1) (observed - expected) / (1 - expected) else NA_real_
-  cat("Accord brut :", round(observed, 4), "\\nKappa de Cohen :", round(kappa, 4), "\\n")
-  cat("Test de McNemar (données appariées) :\\n")
-  print(mcnemar.test(tab, correct = TRUE))
-}
-cat("\\nAccord par groupe alimentaire (pourcentage de couples concordants) :\\n")
-agreement <- data.frame(
-  Groupe = c(mother_groups, child_groups),
-  Type = c(rep("Mère", length(mother_groups)), rep("Enfant", length(child_groups))),
-  N = vapply(d[required], function(x) sum(!is.na(x)), integer(1)),
-  Prevalence = vapply(d[required], function(x) mean(x, na.rm = TRUE), numeric(1))
+tab <- table(
+  Mere = factor(dc$DAM_mere_adequate, levels = c(0, 1)),
+  Enfant = factor(dc$DAM_enfant_adequate, levels = c(0, 1))
 )
-print(agreement, row.names = FALSE)
-# Exporter le tableau d'indicateurs calculé par R.
-write.csv(agreement, "/tmp/arsnh_export.csv", row.names = FALSE)
-cat("\\nNote : les seuils de diversité minimale dépendent de l'indicateur, de la population et du référentiel retenu. Vérifier les groupes et seuils OMS/UNICEF applicables avant analyse.\\n")
+cat("Tableau 2 x 2 (0 = diversité insuffisante ; 1 = diversité minimale atteinte) :\\n")
+print(addmargins(tab))
+observed <- sum(diag(tab)) / sum(tab)
+expected <- sum(rowSums(tab) * colSums(tab)) / sum(tab)^2
+kappa <- if (expected < 1) (observed - expected) / (1 - expected) else NA_real_
+cat("Accord brut :", round(observed, 4), "\\nKappa de Cohen :", round(kappa, 4), "\\n")
+cat("Test de McNemar (données appariées) :\\n")
+print(mcnemar.test(tab, correct = TRUE))
+cat("\\nPrévalence de consommation de chaque groupe, présentée séparément :\\n")
+prevalence <- data.frame(
+  Groupe = c(mother_groups, child_groups),
+  Population = c(rep("Mère", length(mother_groups)), rep("Enfant", length(child_groups))),
+  N_non_manquant = vapply(d[required], function(x) sum(!is.na(x)), integer(1)),
+  Proportion = vapply(d[required], function(x) mean(x, na.rm = TRUE), numeric(1))
+)
+print(prevalence, row.names = FALSE)
+write.csv(prevalence, "/tmp/arsnh_export.csv", row.names = FALSE)
+cat("\\nAttention : les groupes alimentaires des indicateurs mère (10) et enfant (8) ne sont pas tous directement comparables. Ne calculez un accord groupe par groupe qu'après avoir défini et documenté une correspondance valide entre les groupes.\\n")
+cat("Pour l'indicateur enfant, vérifier que l'échantillon est limité aux enfants de 6–23 mois ; pour l'indicateur femmes, vérifier l'éligibilité 15–49 ans et le statut de grossesse selon le référentiel utilisé.\\n")
+cat("Les seuils 5/10 et 5/8 correspondent aux définitions MDD-W et MDD de certains référentiels OMS/UNICEF ; confirmer la version méthodologique retenue dans le protocole.\\n")
 `
 };
 
