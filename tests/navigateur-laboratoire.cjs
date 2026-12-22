@@ -42,6 +42,7 @@ const assert = require("node:assert/strict");
     await page.locator("#avWork").waitFor({ state: "visible" });
     assert.ok(await page.locator("#avNum option").count() > 1, "Le module graphique doit proposer une variable quantitative.");
     await page.locator("#avNum").selectOption({ index: 1 });
+    await page.locator("#avGroup").selectOption({ index: 1 });
     await page.locator("#avDraw").click();
     await page.waitForFunction(() => document.querySelectorAll("#avHist svg, #avBox svg, #avQQ svg").length >= 3);
     assert.ok(await page.locator("#avHist svg").count(), "Histogramme absent.");
