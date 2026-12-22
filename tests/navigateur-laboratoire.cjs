@@ -21,6 +21,41 @@ const assert = require("node:assert/strict");
     assert.match(await page.locator("#status").innerText(), /60 observations fictives/);
     assert.ok(await page.locator("#numericTable table").count(), "Le tableau descriptif doit être généré.");
 
+    // Parcours d'interface des modules avancés sur la base pédagogique.
+    await page.locator("#aqContent").waitFor({ state: "visible" });
+    assert.ok(await page.locator("#aqTable table").count(), "Le rapport qualité doit afficher un tableau descriptif.");
+    assert.match(await page.locator("#aqCards").innerText(), /Observations|Variables|Valeurs manquantes/i);
+    await page.locator("#aqRefresh").click();
+    assert.ok(await page.locator("#aqTable table").count(), "L’actualisation du rapport qualité doit conserver le tableau.");
+    
+    await page.locator("#acpWork").waitFor({ state: "visible" });
+    assert.ok(await page.locator("#acpRow option").count() > 1, "Le module croisé doit proposer les variables en lignes.");
+    assert.ok(await page.locator("#acpCol option").count() > 1, "Le module croisé doit proposer les variables en colonnes.");
+    await page.locator("#acpRow").selectOption({ index: 1 });
+    await page.locator("#acpCol").selectOption({ index: 2 });
+    await page.locator("#acpRun").click();
+    await page.waitForFunction(() => /Cramér|Chi|effectif/i.test(document.querySelector("#acpResults")?.innerText || ""));
+    assert.ok(await page.locator("#acpResults table").count(), "Le tableau croisé avancé doit être rendu.");
+    const [crossDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#acpExport").click()]);
+    assert.match(crossDownload.suggestedFilename(), /tableau_croise_arsnh.*\.csv/);
+
+    await page.locator("#avWork").waitFor({ state: "visible" });
+    assert.ok(await page.locator("#avNum option").count() > 1, "Le module graphique doit proposer une variable quantitative.");
+    await page.locator("#avNum").selectOption({ index: 1 });
+    await page.locator("#avDraw").click();
+    await page.waitForFunction(() => document.querySelectorAll("#avHist svg, #avBox svg, #avQQ svg").length >= 3);
+    assert.ok(await page.locator("#avHist svg").count(), "Histogramme absent.");
+    assert.ok(await page.locator("#avBox svg").count(), "Diagramme en boîte absent.");
+    assert.ok(await page.locator("#avQQ svg").count(), "Graphique Q-Q absent.");
+
+    const [xlsxDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#exportXlsxBtn").click()]);
+    assert.match(xlsxDownload.suggestedFilename(), /resultats_arsnh_.*\.xlsx/i);
+    const [wordDownload] = await Promise.all([page.waitForEvent("download",{timeout:90000}),page.locator("#exportDocxBtn").click()]);
+    assert.match(wordDownload.suggestedFilename(), /rapport_analyse_arsnh_.*\.docx/i);
+    await page.locator("#exportChartSelect").selectOption({ index: 1 });
+    const [pngDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#exportPngBtn").click()]);
+    assert.match(pngDownload.suggestedFilename(), /graphique_arsnh_.*\.png/i);
+
     const row = page.locator("#chiRow");
     const col = page.locator("#chiCol");
     await row.selectOption({ index: 0 });
