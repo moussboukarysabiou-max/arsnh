@@ -7,7 +7,7 @@
 
 Ce dossier décrit les preuves automatisées disponibles et les limites de la validation. Il ne constitue ni une certification officielle IBM SPSS/Posit, ni une attestation d'équivalence fonctionnelle complète.
 
-**Statut actuel : validation technique partielle. Validation R–JavaScript réussie sur le commit `a15d53822af9a04ca02d2d984a010bbe3d8c1ecf`.** Le statut doit être réévalué à chaque modification du laboratoire.
+**Statut actuel : validation technique partielle.** Le workflow R–JavaScript, le workflow navigateur et le déploiement Pages ont réussi sur le commit `cace38385cb1b5a0b4a1d00be8986fec6272bd35`. Le journal CI confirme R 4.4.3 et **452 assertions JavaScript réussies**. Cette preuve ne vaut pas validation exhaustive ni certification SPSS.
 
 ## 2. Environnement de référence automatisé
 
@@ -157,3 +157,18 @@ Les références de prédiction sont générées indépendamment par `glm(..., f
 Le workflow navigateur Chromium (`51071949995`) et le déploiement Pages (`51071948611`) ont également terminé avec succès sur le même commit.
 
 **Limites inchangées :** aucune exécution réelle IBM SPSS Statistics ni sortie `.spv` n'est archivée ; les autres lacunes de la matrice (jeux limites supplémentaires, audit approfondi des exports, performances multi-environnements et couverture exhaustive) restent à traiter. Le statut global demeure une validation technique partielle, sans certification officielle ni équivalence complète SPSS/RStudio.
+
+
+## 11. Mise à jour de preuve — commit cace383 (22 décembre 2026)
+
+Les trois workflows associés au commit `cace38385cb1b5a0b4a1d00be8986fec6272bd35` ont terminé avec succès :
+
+- Validation statistique ARSNH — run `51076531094` : succès ; R 4.4.3 ; références indépendantes R réussies ; **452 assertions JavaScript réussies**.
+- Tests navigateur ARSNH — run `51076530909` : succès.
+- Déploiement statique GitHub Pages — run `51076530933` : succès.
+
+Le journal de la validation statistique indique explicitement : `R REFERENCE VALIDATION OK` puis `VALIDATION OK: 452 assertions de référence.`. Le laboratoire a donc franchi le contrôle automatisé configuré sur ce commit.
+
+**Le statut général reste partiel.** Les preuves ne couvrent pas encore l'ensemble des cas limites pour toutes les méthodes, l'inspection interne systématique des exports, ni une comparaison réelle avec IBM SPSS Statistics. Aucun fichier `.spv` issu d'une exécution SPSS autorisée n'est archivé dans le pipeline. Aucune certification officielle ni équivalence complète SPSS/RStudio ne peut être revendiquée.
+
+Traçabilité : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51076531094 ; https://github.com/moussboukarysabou-max/arsnh/actions/runs/51076530909 ; https://github.com/moussboukarysabou-max/arsnh/actions/runs/51076530933.
