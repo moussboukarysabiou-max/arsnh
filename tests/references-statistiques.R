@@ -197,3 +197,28 @@ reference_json <- sprintf(
   logit_cv_auc_ref, logit_cv_brier_ref, logit_cv_sens_ref, logit_cv_spec_ref
 )
 writeLines(reference_json, "tests/references-statistiques.json", useBytes=TRUE)
+
+
+# Deuxième fixture OLS : observations à dispersion irrégulière et point à fort levier.
+edge_x1 <- c(0,1,2,3,4,5,6,7,8,9,20)
+edge_x2 <- c(2,1,4,3,5,7,6,9,8,10,4)
+edge_y <- c(2,3,3,5,4,7,6,8,7,10,20)
+edge_fit <- lm(edge_y ~ edge_x1 + edge_x2)
+edge_res <- residuals(edge_fit)
+edge_hat <- hatvalues(edge_fit)
+edge_cook <- cooks.distance(edge_fit)
+edge_rstudent <- rstandard(edge_fit)
+write.table(data.frame(observation=seq_along(edge_y), leverage=edge_hat,
+                       cook=edge_cook, studentized=edge_rstudent),
+            "tests/ols-diagnostics-reference.tsv", sep="\\t", quote=FALSE,
+            row.names=FALSE, col.names=TRUE)
+edge_vif <- c(1/(1-summary(lm(edge_x1~edge_x2))$r.squared),
+              1/(1-summary(lm(edge_x2~edge_x1))$r.squared))
+edge_dw <- sum(diff(edge_res)^2)/sum(edge_res^2)
+edge_bp <- lm(I(edge_res^2) ~ edge_x1 + edge_x2)
+edge_bp_lm <- length(edge_y)*summary(edge_bp)$r.squared
+write.table(data.frame(durbin_watson=edge_dw, vif_x1=edge_vif[1],
+                       vif_x2=edge_vif[2], bp_lm=edge_bp_lm,
+                       bp_p=pchisq(edge_bp_lm,2,lower.tail=FALSE)),
+            "tests/ols-diagnostics-summary.tsv", sep="\\t", quote=FALSE,
+            row.names=FALSE, col.names=TRUE)
