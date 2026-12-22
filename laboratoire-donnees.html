@@ -552,8 +552,7 @@ $r("arsnhRRun").addEventListener("click",async()=>{try{await runCode();}catch(e)
 $r("arsnhRSave").addEventListener("click",()=>downloadBlob(new Blob([$r("arsnhRCode").value],{type:"text/plain;charset=utf-8"}),"analyse_arsnh.R"));
 $r("arsnhROutSave").addEventListener("click",()=>downloadBlob(new Blob([lastOutput],{type:"text/plain;charset=utf-8"}),"resultats_R_arsnh.txt"));
 $r("arsnhRPlotSave").addEventListener("click",()=>plotCanvases.forEach((c,i)=>c.toBlob(b=>{if(b)downloadBlob(b,"graphique_R_arsnh_"+(i+1)+".png");},"image/png")));
-})();
-</script>
+}</script>
 
 <script src="navigation-retour.js" defer></script>
 </body></html>
