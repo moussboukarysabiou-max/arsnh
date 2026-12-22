@@ -360,6 +360,16 @@ function number(v){
  const n=Number(sign+s);
  return Number.isFinite(n)?n:null;
 }
+function csvSafeValue(value){
+ const s=String(value??"");
+ if(!s)return s;
+ if(number(s)!==null)return s;
+ return /^[\\s\\uFEFF]*[=+\\-@]/.test(s)?"'"+s:s;
+}
+function csvCell(value){
+ const s=csvSafeValue(value);
+ return '"'+s.replace(/"/g,'""')+'"';
+}
 function parseCSV(text,delimiter){
  text=String(text??"");
  if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
@@ -458,7 +468,7 @@ function loadSample(){
   importRows(sample,"exemple_pedagogique_arsnh");
   $("status").textContent="Exemple pédagogique chargé : 60 observations fictives, 27 variables (dont 18 groupes alimentaires binaires de démonstration) et une valeur manquante. Données synthétiques, non issues d’une enquête réelle.";
 }
-function downloadCSV(data,filename){const csv=data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n"),blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function downloadCSV(data,filename){const csv=data.map(row=>row.map(csvCell).join(";")).join("\r\n"),blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function removeDuplicates(){const seen=new Set(),before=records.length;records=records.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true;});$("cleanStatus").textContent=(before-records.length)+" doublon(s) exact(s) supprimé(s).";render();}
 function removeMissing(){const before=records.length;records=records.filter(r=>!r.some(missing));$("cleanStatus").textContent=(before-records.length)+" ligne(s) contenant au moins une valeur manquante supprimée(s).";render();}
 function restore(){headers=[...originalHeaders];records=originalRecords.map(r=>[...r]);statisticalLog=[];$("cleanStatus").textContent="La base initialement importée a été restaurée.";render();}
@@ -880,7 +890,7 @@ cat("Les seuils 5/10 et 5/8 correspondent aux définitions MDD-W et MDD de certa
 `
 };
 
-function csvCell(v){const x=String(v??"");return '"'+x.replace(/"/g,'""')+'"';}
+function csvCell(v){const x=String(v??"");const safe=/^[\\s\\uFEFF]*[=+\\-@]/.test(x)&&!/^[-+]?\\d+(?:[.,]\\d+)?$/.test(x.trim())?"'"+x:x;return '"'+safe.replace(/"/g,'""')+'"';}
 function datasetCSV(ds){return [ds.headers.map(csvCell).join(","),...ds.records.map(row=>ds.headers.map((_,i)=>csvCell(row[i]??"")).join(","))].join("\n");}
 function setButtons(){const ok=ready;$r("arsnhRSync").disabled=!ok;$r("arsnhRRun").disabled=!ok;$r("arsnhRSave").disabled=false;$r("arsnhROutSave").disabled=!lastOutput;$r("arsnhRPlotSave").disabled=!plotCanvases.length;$r("arsnhRTableSave").disabled=!ready;}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
