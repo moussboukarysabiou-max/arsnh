@@ -7,14 +7,18 @@ const assert = require("node:assert/strict");
 const html = fs.readFileSync("laboratoire-donnees.html", "utf8");
 const start = html.indexOf("function gammaln(");
 const end = html.indexOf("function optionsFor(", start);
+const extraStart = html.indexOf("function brownForsythe(");
+const extraEnd = html.indexOf("function runA(", extraStart);
+assert(extraStart >= 0 && extraEnd > extraStart, "Bloc ANOVA introuvable dans laboratoire-donnees.html");
 assert(start >= 0 && end > start, "Bloc de fonctions statistiques introuvable dans laboratoire-donnees.html");
 const source = html.slice(start, end);
 const context = {
   mean: a => a.reduce((s, v) => s + v, 0) / a.length,
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
+  median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats};", context);
+vm.runInContext(source + "\\n" + html.slice(extraStart,extraEnd) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function close(name, actual, expected, tol=1e-8) {
