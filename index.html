@@ -380,7 +380,7 @@ h1,h2{
 .quick-access{padding:35px 0 78px}
 .quick-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,minmax(0,1fr));
   gap:22px;
 }
 .quick-card{
@@ -399,6 +399,9 @@ h1,h2{
 .quick-card:hover{
   transform:translateY(-7px);
   box-shadow:0 25px 55px rgba(23,59,50,.18);
+}
+.quick-card.pedagogical{
+  background-image:linear-gradient(0deg,rgba(12,42,33,.98),rgba(12,42,33,.22)),url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1100&q=85");
 }
 .quick-card.data{
   background-image:linear-gradient(0deg,rgba(12,42,33,.98),rgba(12,42,33,.25)),url("https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=85");
@@ -737,6 +740,7 @@ if("serviceWorker" in navigator){
         <a href="a-propos.html"><span class="menu-icon">ℹ</span>À propos de l'ARSNH</a>
         <a href="formations.html"><span class="menu-icon">🎓</span>Formations</a>
         <a href="enseignements.html"><span class="menu-icon">📚</span>Enseignements</a>
+        <a class="menu-feature" href="espace-pedagogique.html"><span class="menu-icon">🎓</span>Espace apprenant et évaluations</a>
         <a href="skills.html"><span class="menu-icon">🧠</span>Compétences scientifiques</a>
         <a href="recherche-scientifique.html"><span class="menu-icon">🔬</span>Recherche scientifique</a>
 
@@ -802,7 +806,7 @@ if("serviceWorker" in navigator){
       <div class="actions">
         <a class="btn btn-primary" href="recherche-scientifique.html">Explorer la recherche</a>
         <a class="btn btn-light" href="formations.html">Découvrir les formations</a>
-        <a class="btn btn-light" href="espace-pedagogique.html">🎓 Espace pédagogique</a>
+        <a class="btn btn-light" href="espace-pedagogique.html">🎓 Espace apprenant / Direction</a>
         <a class="btn btn-light" href="academie-arsnh.html">🎓 Académie numérique</a>
         <button class="btn btn-primary" id="installBtn" type="button">↓ Installer ARSNH</button>
       </div>
@@ -841,6 +845,19 @@ if("serviceWorker" in navigator){
 <!-- ACCÈS DIRECT AUX DEUX PLATEFORMES -->
 <section class="quick-access container">
   <div class="quick-grid">
+
+    <article class="quick-card pedagogical reveal">
+      <div class="quick-content">
+        <span class="quick-tag">Apprentissage · Évaluations · Suivi</span>
+        <h2>Portail pédagogique ARSNH</h2>
+        <p>
+          Apprenants : créez votre compte, accédez aux formations et passez
+          les évaluations publiées. Direction générale : gérez les formations,
+          publiez les examens et consultez les résultats depuis votre accès sécurisé.
+        </p>
+        <a class="btn" href="espace-pedagogique.html">Accéder au portail pédagogique →</a>
+      </div>
+    </article>
 
     <article class="quick-card data reveal">
       <div class="quick-content">
@@ -1085,7 +1102,7 @@ if("serviceWorker" in navigator){
         <p><a href="bibliotheque-references.html">Bibliothèque de références</a></p>
         <p><a href="data-hub.html">ARSNH Data Hub</a></p>
         <p><a href="plateforme-attestations.html">Plateforme des attestations</a></p>
-        <p><a href="espace-pedagogique.html">Espace pédagogique</a></p>
+        <p><a href="espace-pedagogique.html">Portail pédagogique — apprenants, examens et Direction</a></p>
         <p><a href="bibliotheque-videos.html">Bibliothèque vidéo</a></p>
         <p><a href="contact.html">Contact</a></p>
       </div>
