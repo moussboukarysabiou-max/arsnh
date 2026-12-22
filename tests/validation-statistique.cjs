@@ -158,8 +158,8 @@ closeRelative("Inverse matrice mise à l'échelle — a21",scaledInv[1][0],-.2e1
 closeRelative("Inverse matrice mise à l'échelle — a22",scaledInv[1][1],.4e12,1e-12);
 assert.equal(context.__api.advInverse([[0,0],[0,0]]),null,"Matrice nulle refusée");
 passed++;
-close("Mann–Whitney — correction continuité, groupes identiques",context.__api.mannWhitneyZ(4,4,4,12),0,1e-12);
-close("Mann–Whitney — correction continuité, écart nul",context.__api.mannWhitneyZ(8,4,4,12),.5/Math.sqrt(12),1e-12);
+close("Mann–Whitney — correction continuité, groupes identiques",context.__api.mannWhitneyZ(8,4,4,12),0,1e-12);
+close("Mann–Whitney — correction continuité, écart nul",context.__api.mannWhitneyZ(12,4,4,12),3.5/Math.sqrt(12),1e-12);
 assert.equal(context.__api.mannWhitneyZ(4,4,4,0),null,"Mann–Whitney refuse variance nulle"); passed++;
 const mv=context.__api.advMatVec([[1,2],[3,4]],[5,6]);
 close("Produit matrice-vecteur — première composante",mv[0],17,1e-12);
