@@ -56,6 +56,9 @@ vm.createContext(context);
 vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 
+
+
+let passed = 0;
 // Références indépendantes également recalculées par R dans le workflow CI.
 close("Fisher exact bilatéral — référence R",fisherExact2x2([[1,9],[11,3]]),0.0027594561852200836,1e-10);
 close("Loi t — queue bilatérale, df=10",pT(2.228138851986274,10),0.05,1e-10);
@@ -63,9 +66,6 @@ close("Loi F — queue supérieure, F=4.5, df=(2,10)",pF(4.5,2,10),Math.pow(10/1
 close("Loi Chi-deux — queue supérieure, df=1",pChi(6.666666666666667,1),0.009823274507519235,1e-10);
 passed+=4;
 
-
-
-let passed = 0;
 
 const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
  .filter(m=>!/\bsrc\s*=/.test(m[1]))
