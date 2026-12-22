@@ -57,12 +57,26 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 
 
 
 let passed = 0;
+const lmX=[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],lmY=[2,4,5,4,5,7];
+const lm=fitLinearModel(lmX,lmY);
+assert.equal(lm.error,undefined);
+close("Régression linéaire — intercept",lm.beta[0],1.8,1e-10);
+close("Régression linéaire — pente",lm.beta[1],0.7714285714285714,1e-10);
+close("Régression linéaire — R²",lm.r2,0.7714285714285716,1e-10);
+close("Régression linéaire — F global",lm.F,13.5,1e-9);
+close("Régression linéaire — p globale",lm.p,0.021311641128756696,1e-10);
+close("Régression linéaire — ET pente",lm.coefficients[1].se,0.20995626,1e-7);
+close("Régression linéaire — p pente",lm.coefficients[1].p,0.021311641128756696,1e-10);
+assert.equal(fitLinearModel([[1,1],[1,2],[1,3]],[1,2,3]).error,"effectif");
+assert.equal(fitLinearModel([[1,1],[1,1],[1,1],[1,1]],[1,2,3,4]).error,"singuliere");
+passed+=9;
+
 const {rankTestStats,advRankAll}=context.__api;
 const mw=rankTestStats([[1,2,2,3],[2,3,4,4]]);
 assert.equal(mw.method,"mann-whitney");
