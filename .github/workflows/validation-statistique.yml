@@ -1,0 +1,23 @@
+name: Validation statistique ARSNH
+on:
+  push:
+    paths:
+      - "laboratoire-donnees.html"
+      - "tests/**"
+      - ".github/workflows/validation-statistique.yml"
+  pull_request:
+    paths:
+      - "laboratoire-donnees.html"
+      - "tests/**"
+      - ".github/workflows/validation-statistique.yml"
+  workflow_dispatch:
+jobs:
+  reference-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier les calculs statistiques
+        run: node tests/validation-statistique.cjs
