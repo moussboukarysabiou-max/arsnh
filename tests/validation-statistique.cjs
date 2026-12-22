@@ -599,6 +599,37 @@ assert.match(html, /id=["']exportStatus["'][^>]*role=["']status["']/i,
   "Les exports doivent exposer leur état");
 passed++;
 
+
+
+// Diagnostics OLS : deuxième fixture indépendante R, avec point à fort levier.
+const edgeX1=[0,1,2,3,4,5,6,7,8,9,20];
+const edgeX2=[2,1,4,3,5,7,6,9,8,10,4];
+const edgeY=[2,3,3,5,4,7,6,8,7,10,20];
+const edgeX=edgeY.map((_,i)=>[1,edgeX1[i],edgeX2[i]]);
+const edgeModel=fitLinearModel(edgeX,edgeY);
+assert.equal(edgeModel.error,undefined,"OLS fixture à fort levier estimable");
+const edgeDiag=context.__api.linearModelDiagnostics(edgeX,edgeY,edgeModel);
+assert.equal(edgeDiag.error,undefined,"Diagnostics OLS fixture à fort levier calculés");
+const edgeRows=fs.readFileSync(path.join("tests","ols-diagnostics-reference.tsv"),"utf8").trim().split(/\\r?\\n/);
+assert.equal(edgeRows.length,edgeY.length+1,"Une référence R par observation OLS");
+for(let i=0;i<edgeY.length;i++){
+ const f=edgeRows[i+1].split("\\t");
+ assert.equal(Number(f[0]),i+1,"Ordre OLS R conservé");
+ close("R → JavaScript : levier OLS observation "+(i+1),edgeDiag.leverage[i],Number(f[1]),1e-8);
+ close("R → JavaScript : Cook OLS observation "+(i+1),edgeDiag.cooks[i],Number(f[2]),1e-7);
+ close("R → JavaScript : résidu studentisé OLS observation "+(i+1),edgeDiag.studentized[i],Number(f[3]),1e-7);
+}
+const edgeSummary=fs.readFileSync(path.join("tests","ols-diagnostics-summary.tsv"),"utf8").trim().split(/\\r?\\n/);
+assert.equal(edgeSummary.length,2,"Résumé R des diagnostics OLS disponible");
+const es=edgeSummary[1].split("\\t");
+close("R → JavaScript : Durbin-Watson OLS fixture 2",edgeDiag.durbinWatson,Number(es[0]),1e-8);
+close("R → JavaScript : VIF prédicteur 1 OLS fixture 2",edgeDiag.vif[0].value,Number(es[1]),1e-7);
+close("R → JavaScript : VIF prédicteur 2 OLS fixture 2",edgeDiag.vif[1].value,Number(es[2]),1e-7);
+close("R → JavaScript : Breusch-Pagan LM OLS fixture 2",edgeDiag.breuschPagan.lm,Number(es[3]),1e-7);
+close("R → JavaScript : Breusch-Pagan p OLS fixture 2",edgeDiag.breuschPagan.p,Number(es[4]),1e-7);
+assert.ok(edgeDiag.influential.length>=1,"Le point à fort levier est signalé selon le seuil Cook 4/n");
+passed+=3;
+
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
 
 // Contrôle automatisé de non-régression ARSNH.
