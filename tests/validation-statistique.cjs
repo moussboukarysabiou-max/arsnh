@@ -499,6 +499,22 @@ for(let f=0;f<5;f++){
  close("R → JavaScript : CV pli "+(f+1)+" intercept",rLogitCV.foldResults[f].beta[0],Number(fields[1]),1e-6);
  close("R → JavaScript : CV pli "+(f+1)+" pente",rLogitCV.foldResults[f].beta[1],Number(fields[2]),1e-6);
 }
+const cvPredictionPath=path.join("tests","logit-cv-predictions-reference.tsv");
+assert.ok(fs.existsSync(cvPredictionPath),"Les prédictions hors pli R doivent être exportées avant comparaison.");
+const cvPredictionLines=fs.readFileSync(cvPredictionPath,"utf8").trim().split(/\r?\n/);
+assert.equal(cvPredictionLines.length,logisticDiagY.length+1,"Une ligne R par observation, plus l'en-tête.");
+for(let i=0;i<logisticDiagY.length;i++){
+ const fields=cvPredictionLines[i+1].split("\t");
+ assert.equal(fields.length,4,"Quatre champs de référence attendus pour l'observation "+(i+1));
+ assert.equal(Number(fields[0]),i+1,"Ordre des observations R conservé");
+ assert.equal(Number(fields[1]),logisticDiagY[i],"Cible identique entre R et JavaScript");
+ close("R → JavaScript : affectation CV observation "+(i+1),rLogitCV.foldResults.find(x=>x.fold===Number(fields[2]))?.fold,Number(fields[2]),0);
+ close("R → JavaScript : prédiction hors pli observation "+(i+1),rLogitCV.predictions[i],Number(fields[3]),1e-6);
+}
+close("R → JavaScript : AUC hors pli",rLogitCV.diagnostics.auc,rReference.logit_cv_auc,1e-6);
+close("R → JavaScript : Brier hors pli",rLogitCV.diagnostics.brier,rReference.logit_cv_brier,1e-8);
+close("R → JavaScript : sensibilité hors pli",rLogitCV.diagnostics.sensitivity,rReference.logit_cv_sens,1e-12);
+close("R → JavaScript : spécificité hors pli",rLogitCV.diagnostics.specificity,rReference.logit_cv_spec,1e-12);
 
 
 // Diagnostics de régression linéaire multiple comparés aux valeurs R.
