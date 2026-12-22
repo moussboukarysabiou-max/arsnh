@@ -39,7 +39,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div id="roleInfo" class="panel hidden"></div>
 <section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. Les inscriptions sont soumises à validation.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
-<section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>Modules publiés</h3><div id="modules"></div></div><div><h3>Examens publiés</h3><div id="exams"></div><h3>Historique des tentatives</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
+<section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>Modules publiés</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>Examens publiés</h3><div id="exams"></div><h3>Historique des tentatives</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
 </section>
 </main>
 <footer>ARSNH — Plateforme pédagogique interne. Les parcours et attestations ne constituent pas des diplômes d'État ni des équivalences académiques.</footer>
@@ -138,13 +138,28 @@ async function openCourse(enrollmentId){
   $("modules").innerHTML=mr.data.length?mr.data.map(m=>{
    const v=validations.find(x=>x.module_id===m.id);
    const status=v?(v.validated?"Validé":"À reprendre"):"En attente de validation";
-   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p>'+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',true)">Valider</button><button class="secondary" onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',false)">Demander une reprise</button>':'')+'</div>';
+   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p><button class="secondary" onclick="showLesson(\\''+m.id+'\\')">Consulter le contenu</button>'+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(\\''+enrollmentId+'\\',\\''+m.id+'\\',true)">Valider</button><button class="secondary" onclick="validateModule(\\''+enrollmentId+'\\',\\''+m.id+'\\',false)">Demander une reprise</button>':'')+'</div>';
   }).join(""):'<p class="muted">Aucun module publié.</p>';
   $("exams").innerHTML=ar.data.length?ar.data.map(a=>'<div class="exam"><strong>'+esc(a.title)+'</strong><p class="muted">'+a.duration_minutes+' min · seuil '+a.passing_score+'/100 · '+a.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+a.id+'\')">Passer l’examen</button>':'<span class="muted">Consultation uniquement.</span>')+'</div>').join(""):'<p class="muted">Aucun examen publié.</p>';
   const {data:attempts,error:ae}=await db.from("arsnh_assessment_attempts").select("assessment_code,attempt_no,score,passed,submitted_at").eq("enrollment_id",enrollmentId).order("submitted_at",{ascending:false});if(ae)throw ae;
   $("history").innerHTML=attempts.length?attempts.map(a=>'<div class="module"><strong>'+esc(a.assessment_code)+' — '+Number(a.score).toFixed(2)+'/100</strong><p class="muted">'+(a.passed?"Réussi":"Non réussi")+' · tentative '+a.attempt_no+' · '+new Date(a.submitted_at).toLocaleString("fr-FR")+'</p></div>').join(""):'<p class="muted">Aucune tentative enregistrée.</p>';
   $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(err){notice("Ouverture du parcours impossible : "+err.message,"error");}
+}
+function lessonBlock(title,body){return '<h3>'+esc(title)+'</h3><div>'+String(body||'').split('\\n').map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>';}
+async function showLesson(moduleId){
+ const box=$("lessonContent");box.classList.remove("hidden");box.innerHTML='<p class="muted">Chargement du contenu pédagogique…</p>';
+ try{const {data,error}=await db.from("arsnh_module_contents").select("content").eq("module_id",moduleId).single();if(error)throw error;
+ const c=data.content||{};let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById(\\'lessonContent\\').classList.add(\\'hidden\\')">Fermer</button></div>';
+ if(c.objective)out+=lessonBlock('Objectif pédagogique',c.objective);if(c.intro)out+=lessonBlock('Introduction',c.intro);
+ if(Array.isArray(c.chapters))out+=c.chapters.map(x=>lessonBlock(x.title,x.body)).join('');
+ if(c.case)out+=lessonBlock('Étude de cas',typeof c.case==='string'?c.case:JSON.stringify(c.case,null,2));
+ if(c.assessment)out+=lessonBlock('Évaluation formative',typeof c.assessment==='string'?c.assessment:JSON.stringify(c.assessment,null,2));
+ if(c.masterTask)out+=lessonBlock('Travail de niveau Master',c.masterTask);if(c.doctoralTask)out+=lessonBlock('Travail de niveau Doctorat',c.doctoralTask);
+ if(Array.isArray(c.refs))out+=lessonBlock('Références bibliographiques',c.refs.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\\n'));
+ box.innerHTML=out;
+ }catch(err){box.innerHTML='<div class="msg error">Contenu indisponible : '+esc(err.message)+'</div>';}
+ box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function validateModule(enrollmentId,moduleId,validated){
  let note=prompt(validated?"Commentaire facultatif :":"Motif de reprise demandé :");if(note===null)return;
