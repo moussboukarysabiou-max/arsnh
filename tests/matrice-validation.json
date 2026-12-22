@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "repository": "moussboukarysabiou-max/arsnh",
   "laboratory": "laboratoire-donnees.html",
-  "overall_status": "validation_technique_partielle",
+  "overall_status": "validation_R_JS_partielle_reussie",
   "certification_claim_permitted": false,
   "spss_execution_in_current_ci": false,
   "methods": [
@@ -35,13 +35,13 @@
       "id": "mann_whitney",
       "name": "Mann–Whitney avec ex aequo et correction",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R"
+      "status": "reference_R_comparee_CI"
     },
     {
       "id": "kruskal_wallis",
       "name": "Kruskal–Wallis avec correction des ex aequo",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R"
+      "status": "reference_R_comparee_CI"
     },
     {
       "id": "fisher_chi2",
@@ -59,7 +59,7 @@
       "id": "linear_regression",
       "name": "Régression linéaire simple",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R"
+      "status": "reference_R_comparee_CI"
     },
     {
       "id": "linear_diagnostics",
@@ -71,7 +71,7 @@
       "id": "logistic_regression",
       "name": "Régression logistique",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R"
+      "status": "reference_R_comparee_CI"
     },
     {
       "id": "logistic_diagnostics_cv",
@@ -83,7 +83,7 @@
       "id": "mother_child_agreement",
       "name": "Concordance mère-enfant : Spearman, accord et kappa",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R_partielle"
+      "status": "reference_R_partielle_accord_kappa"
     },
     {
       "id": "import_security",
@@ -105,11 +105,11 @@
     }
   ],
   "required_next_evidence": [
-    "Comparer chaque méthode avec des sorties R archivées et mêmes conventions.",
-    "Créer des fixtures partagées entre R et JavaScript plutôt que des constantes recopiées.",
-    "Ajouter des cas de référence pour toutes les méthodes et options exposées dans l'interface.",
+    "Étendre les comparaisons R aux variantes, hypothèses et cas limites de chaque méthode exposée.",
+    "Créer des fixtures partagées et versionnées couvrant les données manquantes, ex aequo, valeurs constantes et petits effectifs.",
+    "Comparer les diagnostics OLS et logistiques aux sorties de référence R.",
+    "Vérifier le contenu interne des exports CSV, XLSX, DOCX et PNG.",
     "Exécuter SPSS sur une installation autorisée et archiver version, syntaxe, données et sorties.",
-    "Vérifier le contenu interne des exports et les performances aux limites.",
     "Publier le rapport de validation généré par CI à chaque version."
   ]
 }
