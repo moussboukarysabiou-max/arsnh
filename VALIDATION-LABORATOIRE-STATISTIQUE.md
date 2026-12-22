@@ -1,6 +1,6 @@
 # Dossier de validation du Laboratoire de données ARSNH
 
-**Version :** 0.5 — 22 décembre 2026  
+**Version :** 0.6 — 22 décembre 2026  
 **Périmètre :** laboratoire-donnees.html, tests automatisés JavaScript/R et parcours navigateur.
 
 ## 1. Objet et statut
@@ -96,3 +96,26 @@ Les diagnostics apparents de la régression logistique (AUC, Brier, sensibilité
 La validation croisée stratifiée à cinq plis reste testée en interne (affectation, couverture des observations, bornes des probabilités et métriques finies). En revanche, la comparaison numérique de ses métriques hors pli à R a été temporairement isolée après une divergence importante entre les deux implémentations. Elle n'est donc pas déclarée validée comparativement. Les références R de CV sont conservées comme piste d'investigation, mais ne constituent pas une preuve de concordance.
 
 Le dernier succès CI ne valide pas la calibration complète, la robustesse aux séparations, ni toutes les variantes de modèles logistiques. Ces points restent ouverts.
+
+
+## 9. Mise à jour de preuve — commit 777a4fbb (22 décembre 2026)
+
+Le workflow `Validation statistique ARSNH` a réussi sur le commit `777a4fbb5ff8c394605a67507e26255fe0654362`. Le journal de l'étape JavaScript indique explicitement **327 assertions de référence réussies**. Le script R a également terminé avec succès sous R 4.4.3. Le workflow navigateur et les déploiements associés ont terminé avec succès sur ce commit.
+
+### Validation croisée logistique : progrès précis
+
+Le banc de test compare désormais les coefficients (intercept et pente) des cinq modèles entraînés dans les cinq plis, entre R `glm(..., family=binomial())` et l'implémentation JavaScript. Les assertions correspondantes font partie des 327 assertions qui ont réussi.
+
+**Limite maintenue :** cette comparaison de coefficients ne valide pas encore les probabilités prédites hors pli observation par observation, ni les métriques agrégées hors pli (AUC, Brier, sensibilité, spécificité). Ces résultats restent non validés comparativement. La réussite actuelle ne doit donc pas être interprétée comme une validation complète de la CV.
+
+### Traçabilité de l'exécution
+
+- Commit testé : `777a4fbb5ff8c394605a67507e26255fe0654362`
+- Workflow statistique : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51060458806
+- Environnement observé : Node.js 20 ; R 4.4.3 installé par le runner.
+- Résultat : 327 assertions réussies ; étape R réussie ; étape JavaScript réussie.
+- Workflow navigateur : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51060458973 — succès.
+- Déploiement statique : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51060458830 — succès.
+- GitHub Pages : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51060456043 — succès.
+
+Ces résultats démontrent la réussite des scénarios effectivement exécutés, pas une certification externe ni une équivalence exhaustive avec SPSS/RStudio.
