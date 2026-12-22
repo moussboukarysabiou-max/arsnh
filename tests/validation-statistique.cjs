@@ -262,6 +262,15 @@ const ci=confidenceInterval(2,Math.sqrt(2),10);
 close("IC t borne basse",ci.low,2-2.228138851986274*Math.sqrt(2),1e-8);
 close("IC t borne haute",ci.high,2+2.228138851986274*Math.sqrt(2),1e-8);
 
+const jbRef=context.__api.jarqueBera([1,2,2,3,4,5,7,8,9,12]);
+close("Jarque–Bera — asymétrie",jbRef.skew,0.5314556375133483,1e-10);
+close("Jarque–Bera — excès de kurtosis",jbRef.kurt,-0.8678743042062544,1e-10);
+close("Jarque–Bera — statistique",jbRef.jb,0.7845775777001535,1e-10);
+close("Jarque–Bera — valeur p",jbRef.p,0.6755090063203748,1e-10);
+assert.equal(context.__api.jarqueBera([1,2,3,4,5,6,7]),null,"Jarque–Bera refuse n inférieur à 8");
+assert.equal(context.__api.jarqueBera(Array(10).fill(3)),null,"Jarque–Bera refuse une variance nulle");
+passed+=6;
+
 const inv2=context.__api.advInverse([[4,7],[2,6]]);
 close("Inverse matrice 2x2 — a11",inv2[0][0],.6,1e-12);
 close("Inverse matrice 2x2 — a12",inv2[0][1],-.7,1e-12);
