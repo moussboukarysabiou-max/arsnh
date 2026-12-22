@@ -666,10 +666,38 @@ function dyadRank(values){const sorted=values.map((v,i)=>({v,i})).sort((a,b)=>a.
 function dyadPearson(a,b){const ma=mean(a),mb=mean(b);let num=0,da=0,db=0;for(let i=0;i<a.length;i++){const x=a[i]-ma,y=b[i]-mb;num+=x*y;da+=x*x;db+=y*y;}return da>0&&db>0?num/Math.sqrt(da*db):null;}
 function dyadSpearman(a,b){if(a.length<3)return {rho:null,p:null,n:a.length,reason:'Au moins trois couples complets sont nécessaires.'};const rho=dyadPearson(dyadRank(a),dyadRank(b));if(rho===null)return {rho:null,p:null,n:a.length,reason:'Corrélation non calculable : au moins un score est constant.'};if(Math.abs(rho)>=1-1e-12)return {rho:Math.max(-1,Math.min(1,rho)),p:0,n:a.length,reason:'Valeur p calculée à titre indicatif par approximation t.'};const t=Math.abs(rho)*Math.sqrt((a.length-2)/(1-rho*rho));return {rho,p:pT(t,a.length-2),n:a.length,reason:'Valeur p bilatérale approchée par la loi t de Student (n−2 degrés de liberté).'};}
 function dyadBinary(v){const s=String(v??'').trim().toLowerCase();if(s==='1'||s==='1.0')return 1;if(s==='0'||s==='0.0')return 0;return null;}
+function dyadPreparePairs(rows,idCol,motherCols,childCols){
+ if(!Array.isArray(rows)||!rows.length)return {error:"Aucune observation à analyser."};
+ if(!Number.isInteger(idCol)||idCol<0)return {error:"Identifiant invalide."};
+ if(!Array.isArray(motherCols)||motherCols.length!==10||!Array.isArray(childCols)||childCols.length!==8)return {error:"Les 10 variables maternelles et les 8 variables enfant sont obligatoires."};
+ const cols=[idCol,...motherCols,...childCols];
+ if(cols.some(i=>!Number.isInteger(i)||i<0)||new Set(cols).size!==19)return {error:"Les 19 colonnes doivent être valides et distinctes."};
+ const ids=rows.map(r=>String(r?.[idCol]??"").trim()),freq=new Map();
+ ids.forEach(id=>{if(id)freq.set(id,(freq.get(id)||0)+1);});
+ const duplicateIds=new Set([...freq].filter(([,n])=>n>1).map(([id])=>id));
+ let excluded=0,dups=0;const pairs=[];
+ rows.forEach((r,index)=>{
+  const id=ids[index];if(!id){excluded++;return;}
+  if(duplicateIds.has(id)){dups++;return;}
+  const mv=motherCols.map(i=>dyadBinary(r?.[i])),cv=childCols.map(i=>dyadBinary(r?.[i]));
+  if([...mv,...cv].some(v=>v===null)){excluded++;return;}
+  pairs.push({id,m:mv.reduce((a,b)=>a+b,0),c:cv.reduce((a,b)=>a+b,0),mv,cv});
+ });
+ if(!pairs.length)return {error:"Aucun couple valide. Vérifiez les correspondances, les identifiants et le codage 0/1.",excluded,dups};
+ return {pairs,excluded,dups,duplicateIds:[...duplicateIds]};
+}
+function dyadAgreementStats(pairs){
+ if(!Array.isArray(pairs)||!pairs.length)return null;
+ const n=pairs.length;
+ const a=pairs.filter(p=>p.m>=5&&p.c>=5).length,b=pairs.filter(p=>p.m>=5&&p.c<5).length;
+ const cc=pairs.filter(p=>p.m<5&&p.c>=5).length,d=pairs.filter(p=>p.m<5&&p.c<5).length;
+ const po=(a+d)/n,pm=(a+b)/n,pc=(a+cc)/n,pe=pm*pc+(1-pm)*(1-pc);
+ return {n,a,b,c:cc,d,observedAgreement:po,expectedAgreement:pe,kappa:1-pe>1e-12?(po-pe)/(1-pe):null,motherPrevalence:pm,childPrevalence:pc};
+}
 function dyadEscapeSvg(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function dyadScatter(pairs){const w=540,h=300,L=54,R=22,T=22,B=45,pw=w-L-R,ph=h-T-B;let out='<svg class="dyad-scatter" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Nuage de points des scores maternels et infantiles"><line x1="'+L+'" y1="'+(T+ph)+'" x2="'+(L+pw)+'" y2="'+(T+ph)+'" stroke="#78877d"/><line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ph)+'" stroke="#78877d"/>';for(let i=0;i<=5;i++){const x=L+i*pw/5,y=T+ph-i*ph/5;out+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+(T+ph)+'" stroke="#e7eee9"/><line x1="'+L+'" y1="'+y+'" x2="'+(L+pw)+'" y2="'+y+'" stroke="#e7eee9"/><text x="'+x+'" y="'+(T+ph+18)+'" text-anchor="middle" font-size="11" fill="#617067">'+(i*2)+'</text><text x="'+(L-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#617067">'+(i*2)+'</text>';}
 pairs.forEach(p=>{const x=L+p.m/10*pw,y=T+ph-p.c/8*ph;out+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="#28634d" fill-opacity=".8"><title>'+dyadEscapeSvg(p.id)+': MDD-W '+p.m+'/10 ; MDD enfant '+p.c+'/8</title></circle>';});out+='<text x="'+(L+pw/2)+'" y="'+(h-5)+'" text-anchor="middle" font-size="12" fill="#31443a">Score maternel MDD-W (0–10)</text><text transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle" font-size="12" fill="#31443a">Score enfant MDD (0–8)</text></svg>';return out;}
-function dyadRenderResults(pairs,excluded,dups,groupRates){const m=pairs.map(p=>p.m),c=pairs.map(p=>p.c),n=pairs.length,sp=dyadSpearman(m,c);const a=pairs.filter(p=>p.m>=5&&p.c>=5).length,b=pairs.filter(p=>p.m>=5&&p.c<5).length,cc=pairs.filter(p=>p.m<5&&p.c>=5).length,d=pairs.filter(p=>p.m<5&&p.c<5).length;const po=(a+d)/n,pm=(a+b)/n,pc=(a+cc)/n,pe=pm*pc+(1-pm)*(1-pc),kappa=(1-pe)>1e-12?(po-pe)/(1-pe):null;const agree=100*po;
+function dyadRenderResults(pairs,excluded,dups,groupRates){const m=pairs.map(p=>p.m),c=pairs.map(p=>p.c),n=pairs.length,sp=dyadSpearman(m,c);const agreement=dyadAgreementStats(pairs),{a,b,c:cc,d}=agreement,po=agreement.observedAgreement,pe=agreement.expectedAgreement,kappa=agreement.kappa;const agree=100*po;
 const mPrev=100*pairs.filter(p=>p.m>=5).length/n,cPrev=100*pairs.filter(p=>p.c>=5).length/n;let warning='';if(n<30)warning+='<div class="dyad-warn"><strong>Effectif limité :</strong> '+n+' couples valides. Les estimations et surtout les valeurs p sont instables à faible effectif. Ce résultat ne doit pas être interprété comme une conclusion définitive.</div>';if(dups)warning+='<div class="dyad-warn">'+dups+' ligne(s) appartenant à des identifiants dupliqués ont été exclues. Chaque couple doit avoir un identifiant unique.</div>';if(excluded)warning+='<div class="dyad-warn">'+excluded+' ligne(s) ont été exclues en raison d’un identifiant manquant ou de valeurs manquantes / non binaires dans les 18 indicateurs.</div>';if(sp.rho===null)warning+='<div class="dyad-warn">Corrélation de Spearman non calculable : '+esc(sp.reason||'conditions non remplies')+'</div>';if(kappa===null)warning+='<div class="dyad-warn">Kappa non calculable : l’accord attendu est égal à 1 (absence de variabilité pertinente dans les marges).</div>';
 let html=warning+'<div class="dyad-kpis"><div class="dyad-kpi"><strong>'+n+'</strong><span>Couples analysés</span></div><div class="dyad-kpi"><strong>'+fmt(mPrev,1)+' %</strong><span>MDD-W atteinte</span></div><div class="dyad-kpi"><strong>'+fmt(cPrev,1)+' %</strong><span>MDD enfant atteinte</span></div><div class="dyad-kpi"><strong>'+fmt(agree,1)+' %</strong><span>Accord catégoriel observé</span></div></div>';
 html+='<div class="dyad-result-grid"><div class="dyad-result-card"><h3>Corrélation des scores</h3><p>Spearman ρ = <strong>'+(sp.rho===null?'—':fmt(sp.rho,3))+'</strong><br>Valeur p bilatérale approchée = <strong>'+(sp.p===null?'—':(sp.p<0.0001?'< 0,0001':fmt(sp.p,4)))+'</strong><br>Effectif = <strong>'+n+'</strong></p><p class="dyad-small">'+esc(sp.reason||'Association monotone entre les scores, sans interprétation causale.')+'</p></div><div class="dyad-result-card"><h3>Accord catégoriel</h3><p>Pourcentage d’accord = <strong>'+fmt(agree,1)+' %</strong><br>Kappa de Cohen = <strong>'+(kappa===null?'—':fmt(kappa,3))+'</strong><br>Accord attendu = <strong>'+fmt(pe*100,1)+' %</strong></p><p class="dyad-small">Le kappa tient compte de l’accord attendu par hasard. Interprétez-le avec le tableau croisé et les prévalences marginales.</p></div></div>';
@@ -679,7 +707,23 @@ html+='<div class="dyad-result-card"><h3>Contrôle de qualité et exclusions</h3
 $('dyadResults').innerHTML=html;
 const exportRows=[['Analyse de concordance mère-enfant ARSNH'],['Effectif analysé',n],['Lignes exclues',excluded],['Lignes avec identifiant dupliqué exclues',dups],['Spearman rho',sp.rho??''],['Spearman p bilatérale approchée',sp.p??''],['Accord observé (%)',agree],['Kappa de Cohen',kappa??''],['Accord attendu (%)',pe*100],['MDD-W atteinte (%)',mPrev],['MDD enfant atteinte (%)',cPrev],[],['Identifiant','Score MDD-W /10','MDD-W ≥5','Score MDD enfant /8','MDD enfant ≥5'],...pairs.map(p=>[p.id,p.m,p.m>=5?1:0,p.c,p.c>=5?1:0]),[],['Fréquences par groupe (séparées)'],['MDD-W variable','Oui n','Oui %'],...groupRates.m.map(x=>[x.name,x.n,x.pct]),[],['MDD enfant variable','Oui n','Oui %'],...groupRates.c.map(x=>[x.name,x.n,x.pct])];dyadLastExport=exportRows;$('exportDyadResults').disabled=false;
 }
-function runDyadAnalysis(){try{if(!records.length)throw new Error('Importez d’abord une base de données.');const idRaw=$('dyadIdCol').value;if(idRaw==='')throw new Error('Sélectionnez une variable d’identifiant unique.');const idCol=Number(idRaw);if(!Number.isInteger(idCol)||!headers[idCol])throw new Error('Sélectionnez une variable d’identifiant unique.');const rawM=dyadMotherKeys.map(k=>$('dyad_'+k).value),rawC=dyadChildKeys.map(k=>$('dyad_'+k).value);if([...rawM,...rawC].some(v=>v===''))throw new Error('Associez explicitement les 10 groupes alimentaires maternels et les 8 groupes alimentaires de l’enfant. Aucune colonne ne sera choisie automatiquement si son nom n’est pas reconnu.');const mi=rawM.map(Number),ci=rawC.map(Number);if([...mi,...ci].some(i=>!Number.isInteger(i)||!headers[i]))throw new Error('Vérifiez les 18 colonnes sélectionnées.');if(new Set([idCol,...mi,...ci]).size!==19)throw new Error('Une même colonne ne peut pas être utilisée plusieurs fois. Vérifiez les 19 correspondances.');const ids=records.map(r=>String(r[idCol]??'').trim()),freq=new Map();ids.forEach(id=>{if(id)freq.set(id,(freq.get(id)||0)+1);});const duplicateIds=new Set([...freq].filter(([,count])=>count>1).map(([id])=>id));let excluded=0,dups=0,pairs=[];records.forEach((r,index)=>{const id=ids[index];if(!id){excluded++;return;}if(duplicateIds.has(id)){dups++;return;}const mv=mi.map(i=>dyadBinary(r[i])),cv=ci.map(i=>dyadBinary(r[i]));if([...mv,...cv].some(v=>v===null)){excluded++;return;}pairs.push({id,m:mv.reduce((a,b)=>a+b,0),c:cv.reduce((a,b)=>a+b,0),mv,cv});});if(!pairs.length)throw new Error('Aucun couple valide. Vérifiez les correspondances, les identifiants et le codage 0/1.');const groupRates={m:mi.map((col,j)=>{const n=pairs.reduce((a,p)=>a+p.mv[j],0);return {name:headers[col],n,pct:100*n/pairs.length};}),c:ci.map((col,j)=>{const n=pairs.reduce((a,p)=>a+p.cv[j],0);return {name:headers[col],n,pct:100*n/pairs.length};})};dyadRenderResults(pairs,excluded,dups,groupRates);$('dyadStatus').textContent='Analyse terminée : '+pairs.length+' couples valides sur '+records.length+' lignes.';}catch(e){$('dyadResults').innerHTML='<div class="dyad-warn"><strong>Analyse impossible :</strong> '+esc(e.message)+'</div>';$('dyadStatus').textContent='Vérifiez les paramètres et les données.';$('exportDyadResults').disabled=true;dyadLastExport=null;}}
+function runDyadAnalysis(){try{
+ if(!records.length)throw new Error('Importez d’abord une base de données.');
+ const idRaw=$('dyadIdCol').value;
+ if(idRaw==='')throw new Error('Sélectionnez une variable d’identifiant unique.');
+ const idCol=Number(idRaw);
+ if(!Number.isInteger(idCol)||!headers[idCol])throw new Error('Sélectionnez une variable d’identifiant unique.');
+ const rawM=dyadMotherKeys.map(k=>$('dyad_'+k).value),rawC=dyadChildKeys.map(k=>$('dyad_'+k).value);
+ if([...rawM,...rawC].some(v=>v===''))throw new Error('Associez explicitement les 10 groupes alimentaires maternels et les 8 groupes alimentaires de l’enfant.');
+ const mi=rawM.map(Number),ci=rawC.map(Number);
+ const prepared=dyadPreparePairs(records,idCol,mi,ci);
+ if(prepared.error)throw new Error(prepared.error);
+ const {pairs,excluded,dups}=prepared;
+ const groupRates={m:mi.map((col,j)=>{const count=pairs.reduce((a,p)=>a+p.mv[j],0);return {name:headers[col],n:count,pct:100*count/pairs.length};}),c:ci.map((col,j)=>{const count=pairs.reduce((a,p)=>a+p.cv[j],0);return {name:headers[col],n:count,pct:100*count/pairs.length};})};
+ dyadRenderResults(pairs,excluded,dups,groupRates);
+ $('dyadStatus').textContent='Analyse terminée : '+pairs.length+' couples valides sur '+records.length+' lignes. Vérifiez séparément l’éligibilité des participantes et des enfants.';
+ }catch(e){$('dyadResults').innerHTML='<div class="dyad-warn"><strong>Analyse impossible :</strong> '+esc(e.message)+'</div>';$('dyadStatus').textContent='Vérifiez les paramètres et les données.';$('exportDyadResults').disabled=true;dyadLastExport=null;}}
+
 function resetDyadMapping(){renderDyadMapping();}
 $('runDyadAnalysis').addEventListener('click',runDyadAnalysis);$('resetDyadMap').addEventListener('click',resetDyadMapping);$('exportDyadResults').addEventListener('click',()=>{if(dyadLastExport)downloadCSV(dyadLastExport,'analyse_concordance_mere_enfant_arsnh.csv');});
 
