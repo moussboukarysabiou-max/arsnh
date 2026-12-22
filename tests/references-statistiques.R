@@ -74,6 +74,15 @@ pe <- sum(row_p * col_p)
 kappa_ref <- (po - pe) / (1 - pe)
 near(po, 0.5, label = "Accord observé dyadique")
 near(kappa_ref, 0, label = "Kappa dyadique")
+
+# Brown-Forsythe (Levene centré sur les médianes) et tableau de contingence.
+bf_groups <- list(c(2,4,5,7,8), c(1,2,2,3), c(6,8,9,12,13,14))
+bf_dev <- unlist(lapply(bf_groups, function(z) abs(z - median(z))))
+bf_group <- factor(rep(seq_along(bf_groups), lengths(bf_groups)))
+bf_ref <- oneway.test(bf_dev ~ bf_group, var.equal=TRUE)
+tab_ch <- matrix(c(10,20,30,40,15,25), nrow=2, byrow=TRUE)
+ch_ref <- suppressWarnings(chisq.test(tab_ch, correct=FALSE))
+
 # Bornes d'éligibilité : mère 15-49 ans, enfant 183-729 jours,
 # statut non enceinte. Les bornes sont testées explicitement.
 mother_age <- c(14, 15, 49, 50)
@@ -89,7 +98,7 @@ cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, K
 # Export machine-readable des références : consommé par les tests JavaScript.
 # Les valeurs sont recalculées par R à chaque exécution CI.
 reference_json <- sprintf(
-  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g,"mw_u":%.17g,"mw_z":%.17g,"mw_p":%.17g,"kw_tie_h":%.17g,"kw_tie_p":%.17g,"kappa":%.17g,"agreement":%.17g}',
+  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g,"mw_u":%.17g,"mw_z":%.17g,"mw_p":%.17g,"kw_tie_h":%.17g,"kw_tie_p":%.17g,"kappa":%.17g,"agreement":%.17g,"bf_f":%.17g,"bf_df1":%.17g,"bf_df2":%.17g,"bf_p":%.17g,"chi2":%.17g,"chi2_p":%.17g,"cramers_v":%.17g,"chi_expected_min":%.17g,"chi_stdres_11":%.17g,"chi_stdres_23":%.17g}',
   fisher, unname(wt$statistic), unname(wt$parameter), wt$p.value,
   unname(wa$statistic), unname(wa$parameter[2]), wa$p.value,
   unname(kw$statistic), kw$p.value,
@@ -101,6 +110,9 @@ reference_json <- sprintf(
   unname(coef(glm_ref)[1]), unname(coef(glm_ref)[2]), exp(unname(coef(glm_ref)[2])),
   lr_ref, pchisq(lr_ref, df=1, lower.tail=FALSE),
   unname(mw_ref$statistic), abs(unname(mw_ref$statistic)-length(g_mw[[1]])*length(g_mw[[2]])/2+0.5) / sqrt(length(g_mw[[1]])*length(g_mw[[2]])/12*(sum(lengths(g_mw))+1-sum(table(unlist(g_mw))^3-table(unlist(g_mw)))/(sum(lengths(g_mw))*(sum(lengths(g_mw))-1)))),
-  mw_ref$p.value, unname(kw_ref$statistic), kw_ref$p.value, kappa_ref, po
+  mw_ref$p.value, unname(kw_ref$statistic), kw_ref$p.value, kappa_ref, po,
+  unname(bf_ref$statistic), unname(bf_ref$parameter[1]), unname(bf_ref$parameter[2]), bf_ref$p.value,
+  unname(ch_ref$statistic), ch_ref$p.value, sqrt(unname(ch_ref$statistic)/(sum(tab_ch)*min(nrow(tab_ch)-1,ncol(tab_ch)-1))),
+  min(ch_ref$expected), unname(ch_ref$stdres[1,1]), unname(ch_ref$stdres[2,3])
 )
 writeLines(reference_json, "tests/references-statistiques.json", useBytes=TRUE)
