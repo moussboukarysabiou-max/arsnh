@@ -64,12 +64,13 @@ const dyadEnd=html.indexOf("function dyadEscapeSvg(",dyadStart);
 assert(dyadStart>=0&&dyadEnd>dyadStart,"Fonctions du module de concordance introuvables");
 const dyadSource=html.slice(dyadStart,dyadEnd);
 const context = {
+  ARSNH_IMPORT_LIMITS: {maxFileBytes:20*1024*1024,maxRows:100000,maxColumns:500,maxCells:2000000,maxCellChars:1000000},
   mean: a => a.reduce((s, v) => s + v, 0) / a.length,
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + limitsSource + "\\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
 const {fitLogisticModel}=context.__api;
