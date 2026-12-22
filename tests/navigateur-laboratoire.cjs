@@ -1,6 +1,7 @@
 "use strict";
 const fs = require("node:fs/promises");
 const { chromium } = require("playwright");
+const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
 async function verifyDownload(download, kind) {
@@ -8,10 +9,25 @@ async function verifyDownload(download, kind) {
   assert.ok(filePath, "Le fichier téléchargé doit être disponible.");
   const data = await fs.readFile(filePath);
   assert.ok(data.length > 32, "Le fichier exporté ne doit pas être vide ou tronqué.");
-  if (kind === "zip") {
+  if (kind === "xlsx" || kind === "docx") {
     assert.equal(data[0], 0x50, "Signature ZIP (P) absente.");
     assert.equal(data[1], 0x4b, "Signature ZIP (K) absente.");
-    assert.ok(data.includes(Buffer.from("[Content_Types].xml")), "Conteneur Office incomplet : [Content_Types].xml absent.");
+    const listing = execFileSync("unzip", ["-Z1", filePath], { encoding: "utf8" });
+    assert.match(listing, /\[Content_Types\]\.xml/, "Conteneur Office incomplet.");
+    if (kind === "xlsx") {
+      assert.match(listing, /xl\/workbook\.xml/, "Classeur XLSX sans workbook.xml.");
+      assert.match(listing, /xl\/worksheets\/sheet1\.xml/, "Classeur XLSX sans première feuille.");
+      const workbook = execFileSync("unzip", ["-p", filePath, "xl/workbook.xml"], { encoding: "utf8" });
+      assert.match(workbook, /<workbook[\s>]/, "XML workbook invalide ou absent.");
+      const sheet = execFileSync("unzip", ["-p", filePath, "xl/worksheets/sheet1.xml"], { encoding: "utf8" });
+      assert.match(sheet, /<sheetData[\s>]/, "Feuille Excel sans données structurées.");
+    } else {
+      assert.match(listing, /word\/document\.xml/, "Document DOCX sans document.xml.");
+      const document = execFileSync("unzip", ["-p", filePath, "word/document.xml"], { encoding: "utf8" });
+      assert.match(document, /<w:document[\s>]/, "XML principal Word invalide ou absent.");
+      assert.match(document, /<w:body[\s>]/, "Corps du document Word absent.");
+    }
+    execFileSync("unzip", ["-t", filePath], { stdio: "pipe" });
   } else if (kind === "png") {
     assert.deepEqual([...data.subarray(0, 8)], [137,80,78,71,13,10,26,10], "Signature PNG invalide.");
     assert.equal(data.toString("ascii", 12, 16), "IHDR", "En-tête IHDR PNG absent.");
@@ -73,10 +89,10 @@ async function verifyDownload(download, kind) {
 
     const [xlsxDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#exportXlsxBtn").click()]);
     assert.match(xlsxDownload.suggestedFilename(), /resultats_arsnh_.*\.xlsx/i);
-    await verifyDownload(xlsxDownload, "zip");
+    await verifyDownload(xlsxDownload, "xlsx");
     const [wordDownload] = await Promise.all([page.waitForEvent("download",{timeout:90000}),page.locator("#exportDocxBtn").click()]);
     assert.match(wordDownload.suggestedFilename(), /rapport_analyse_arsnh_.*\.docx/i);
-    await verifyDownload(wordDownload, "zip");
+    await verifyDownload(wordDownload, "docx");
     await page.locator("#exportChartSelect").selectOption({ index: 1 });
     const [pngDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#exportPngBtn").click()]);
     assert.match(pngDownload.suggestedFilename(), /graphique_arsnh_.*\.png/i);
