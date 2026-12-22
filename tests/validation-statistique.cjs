@@ -219,6 +219,18 @@ const orderedHolm=context.__api.holmAdjust([{p:.04},{p:.01},{p:.03}]);
 [.06,.03,.06].forEach((v,i)=>close("Holm monotone — cas complémentaire "+(i+1),orderedHolm[i].pHolm,v,1e-12));
 assert.equal(context.__api.confidenceInterval(1,1,0),null,"IC refusé avec degrés de liberté invalides"); passed++;
 
+
+const localScriptSources=[...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi)]
+ .map(m=>m[1]).filter(src=>!/^https?:\\/\\//i.test(src) && !/^\\//.test(src));
+for(const src of localScriptSources){
+ const clean=src.split(/[?#]/,1)[0];
+ assert.ok(fs.existsSync(clean),"Script local référencé mais absent : "+clean);
+ passed++;
+}
+assert.ok(html.includes('src="navigation-retour.js"') && fs.existsSync("navigation-retour.js"),
+ "Le script de navigation locale doit être présent");
+passed++;
+
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
 
 // Contrôle automatisé de non-régression ARSNH.
