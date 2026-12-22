@@ -1,13 +1,13 @@
 # Dossier de validation du Laboratoire de données ARSNH
 
-**Version :** 0.3 — 22 décembre 2026  
+**Version :** 0.4 — 22 décembre 2026  
 **Périmètre :** laboratoire-donnees.html, tests automatisés JavaScript/R et parcours navigateur.
 
 ## 1. Objet et statut
 
 Ce dossier décrit les preuves automatisées disponibles et les limites de la validation. Il ne constitue ni une certification officielle IBM SPSS/Posit, ni une attestation d'équivalence fonctionnelle complète.
 
-**Statut actuel : validation technique partielle. Validation R–JavaScript réussie sur le commit `fe4597c0ebc651171c62ef57577a1f6e1a811835`.** Le statut doit être réévalué à chaque modification du laboratoire.
+**Statut actuel : validation technique partielle. Validation R–JavaScript réussie sur le commit `a15d53822af9a04ca02d2d984a010bbe3d8c1ecf`.** Le statut doit être réévalué à chaque modification du laboratoire.
 
 ## 2. Environnement de référence automatisé
 
@@ -69,8 +69,8 @@ Les écarts dus à des conventions différentes (correction de continuité, mét
 
 ## 7. Résultats CI observés
 
-Sur le commit `fe4597c0ebc651171c62ef57577a1f6e1a811835`, les exécutions consultées le 22 décembre 2026 indiquaient :
-- workflow de validation statistique R–JavaScript : réussite ;
+Sur le commit `a15d53822af9a04ca02d2d984a010bbe3d8c1ecf`, les exécutions consultées le 22 décembre 2026 indiquaient :
+- workflow de validation statistique R–JavaScript : réussite, y compris les diagnostics OLS comparés à R ;
 - workflow de tests navigateur : réussite ;
 - déploiement statique : réussite ;
 - construction et déploiement GitHub Pages : réussite.
