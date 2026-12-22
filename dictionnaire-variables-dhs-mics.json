@@ -2,12 +2,12 @@
   "metadata": {
     "title": "Dictionnaire méthodologique des variables DHS–MICS",
     "institution": "ARSNH",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-22",
     "updated": "2026-12-22",
     "language": "fr",
-    "variableCount": 41,
-    "groups": 8,
+    "variableCount": 50,
+    "groups": 9,
     "scope": "Inventaire conceptuel des variables nécessaires à l'analyse d'indicateurs démographiques, nutritionnels, maternels, infantiles et WASH.",
     "criticalRule": "Les identifiants présentés sont des identifiants conceptuels ARSNH et non des noms de variables DHS ou MICS. Les noms exacts, fichiers, libellés, codes et recodages doivent être extraits des documents de chaque enquête.",
     "notCrosswalk": "Ce dictionnaire n'est pas un crosswalk validé entre DHS et MICS. Aucun code variable officiel universel n'est présumé.",
@@ -35,9 +35,9 @@
     },
     {
       "code": "ANTHRO",
-      "label": "Mesures anthropométriques",
+      "label": "Mesures anthropométriques et biologiques",
       "domain": "Mesures brutes et scores dérivés",
-      "count": 7
+      "count": 11
     },
     {
       "code": "IYCF",
@@ -61,6 +61,12 @@
       "code": "WASH",
       "label": "Eau, assainissement et hygiène",
       "domain": "Conditions de vie et services",
+      "count": 5
+    },
+    {
+      "code": "SOCIOECONOMIC",
+      "label": "Caractéristiques sociodémographiques",
+      "domain": "Déterminants sociodémographiques",
       "count": 5
     }
   ],
@@ -638,6 +644,132 @@
       "mappingStatus": "a_documenter_par_enquete",
       "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
       "caveat": "Déclaration et observation directe ne sont pas équivalentes."
+    },
+    {
+      "id": "hemoglobin_g_dl",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques et biologiques",
+      "domain": "Nutrition et biomarqueurs",
+      "name": "Concentration d'hémoglobine",
+      "definition": "Concentration d'hémoglobine mesurée selon le protocole de l'enquête, généralement exprimée en g/dL.",
+      "analyticalUses": "Construction de la prévalence de l'anémie selon les seuils applicables.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Vérifier l'existence du module biomarqueur, la méthode de prélèvement, l'appareil, l'unité, les ajustements et les règles de qualité.",
+      "caveat": "Mesure non systématique dans toutes les enquêtes ou sous-populations. Ne pas confondre valeur brute, valeur ajustée et catégorie d'anémie."
+    },
+    {
+      "id": "woman_weight_kg",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques et biologiques",
+      "domain": "Nutrition et biomarqueurs",
+      "name": "Poids de la femme",
+      "definition": "Poids mesuré de la femme éligible, en kilogrammes ou unité documentée.",
+      "analyticalUses": "Calcul de l'IMC si taille et poids valides sont disponibles.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Vérifier la population mesurée, le protocole, l'unité, les exclusions et les éventuelles grossesses.",
+      "caveat": "Mesure et population éligible variables selon enquête. L'IMC pendant la grossesse ne s'interprète pas comme l'IMC préconceptionnel."
+    },
+    {
+      "id": "woman_height_cm",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques et biologiques",
+      "domain": "Nutrition et biomarqueurs",
+      "name": "Taille de la femme",
+      "definition": "Taille mesurée de la femme en centimètres ou unité documentée.",
+      "analyticalUses": "Calcul de l'IMC et analyses anthropométriques maternelles.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Vérifier unité, protocole, population et règles de plausibilité.",
+      "caveat": "Ne pas confondre taille mesurée et taille autodéclarée."
+    },
+    {
+      "id": "woman_bmi",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques et biologiques",
+      "domain": "Nutrition et biomarqueurs",
+      "name": "Indice de masse corporelle de la femme",
+      "definition": "IMC calculé comme poids en kilogrammes divisé par la taille en mètres au carré.",
+      "analyticalUses": "Classification descriptive de l'état corporel des femmes adultes non enceintes, selon la définition retenue.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Recalculer à partir de mesures valides et vérifier exclusions, grossesse, âge et règles du rapport.",
+      "caveat": "Ne pas appliquer les seuils adultes aux adolescentes ni interpréter l'IMC pendant la grossesse comme une classification habituelle."
+    },
+    {
+      "id": "woman_age_years",
+      "code": "SOCIOECONOMIC",
+      "label": "Caractéristiques sociodémographiques",
+      "domain": "Déterminants sociodémographiques",
+      "name": "Âge de la femme",
+      "definition": "Âge révolu de la répondante à la date de l'entretien.",
+      "analyticalUses": "Définition des populations éligibles et désagrégation des analyses.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Vérifier la date de naissance, l'âge déclaré, l'imputation et la tranche d'âge du rapport.",
+      "caveat": "Ne pas substituer une tranche d'âge à l'âge exact si le calcul exige une limite précise."
+    },
+    {
+      "id": "woman_education",
+      "code": "SOCIOECONOMIC",
+      "label": "Caractéristiques sociodémographiques",
+      "domain": "Déterminants sociodémographiques",
+      "name": "Niveau d'instruction de la femme",
+      "definition": "Niveau scolaire le plus élevé atteint ou achevé selon les catégories du questionnaire.",
+      "analyticalUses": "Désagrégation et analyse des déterminants sociaux.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Conserver la catégorie brute et documenter tout regroupement harmonisé.",
+      "caveat": "Les catégories scolaires, la fréquentation et le niveau achevé ne sont pas équivalents."
+    },
+    {
+      "id": "household_wealth_quintile",
+      "code": "SOCIOECONOMIC",
+      "label": "Caractéristiques sociodémographiques",
+      "domain": "Déterminants sociodémographiques",
+      "name": "Quintile de richesse du ménage",
+      "definition": "Classe relative de richesse construite à partir d'actifs et de caractéristiques du ménage selon la méthode de l'enquête.",
+      "analyticalUses": "Désagrégation socioéconomique et analyse des inégalités.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Identifier la méthode de construction, les actifs utilisés, la population de référence et la version du score.",
+      "caveat": "Un quintile est une mesure relative au contexte et à l'enquête ; il ne représente pas un seuil monétaire absolu et ne se compare pas directement entre pays."
+    },
+    {
+      "id": "household_size",
+      "code": "SOCIOECONOMIC",
+      "label": "Caractéristiques sociodémographiques",
+      "domain": "Déterminants sociodémographiques",
+      "name": "Taille du ménage",
+      "definition": "Nombre de membres du ménage selon la définition de résidence habituelle ou de présence retenue par l'enquête.",
+      "analyticalUses": "Description du ménage et analyses de déterminants.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Vérifier la définition du membre du ménage, les visiteurs et la règle de résidence.",
+      "caveat": "La composition et les règles de résidence peuvent différer selon les questionnaires."
+    },
+    {
+      "id": "region",
+      "code": "SOCIOECONOMIC",
+      "label": "Caractéristiques sociodémographiques",
+      "domain": "Déterminants sociodémographiques",
+      "name": "Région ou domaine géographique",
+      "definition": "Unité administrative ou domaine géographique d'échantillonnage attribué au ménage ou à la personne.",
+      "analyticalUses": "Désagrégation géographique et estimation par domaine.",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Vérifier les frontières, codes, changements administratifs et niveaux d'anonymisation.",
+      "caveat": "Les régions d'enquête ne sont pas toujours directement comparables aux divisions administratives actuelles."
     }
   ],
   "indicatorVariableMap": [
@@ -652,7 +784,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-ANT-WHZ",
@@ -667,7 +799,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-ANT-WAZ",
@@ -680,7 +812,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-ANEMIA",
@@ -689,9 +821,12 @@
         "pregnancy_status",
         "sample_weight",
         "stratum",
-        "psu"
+        "psu",
+        "hemoglobin_g_dl",
+        "woman_age_years",
+        "child_sex"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-IYCF-MDD",
@@ -705,7 +840,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-IYCF-EBF",
@@ -718,7 +853,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-MAT-ANC",
@@ -727,9 +862,13 @@
         "anc_contacts",
         "sample_weight",
         "stratum",
-        "psu"
+        "psu",
+        "woman_age_years",
+        "woman_education",
+        "household_wealth_quintile",
+        "region"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-MAT-SBA",
@@ -740,7 +879,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-MAT-FACILITY",
@@ -751,7 +890,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-CH-VACC",
@@ -763,7 +902,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-CH-DIARR",
@@ -775,7 +914,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-WASH-WATER",
@@ -786,7 +925,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     },
     {
       "indicatorId": "SURV-WASH-SAN",
@@ -797,7 +936,7 @@
         "stratum",
         "psu"
       ],
-      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes, unité, population et règles dans l'enquête exacte."
     }
   ],
   "requiredSurveyMetadata": [
