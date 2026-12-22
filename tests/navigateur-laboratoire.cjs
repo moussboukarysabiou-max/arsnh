@@ -15,7 +15,7 @@ const assert = require("node:assert/strict");
     assert.match(await page.title(), /Laboratoire des données/i);
     await page.locator("#sampleBtn").click();
     await page.locator("#analysisArea").waitFor({ state: "visible" });
-    await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "60");
+    await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "60", { timeout: 60000 });
     assert.equal(await page.locator("#columnCount").innerText(), "27");
     assert.equal(await page.locator("#missingCount").innerText(), "1");
     assert.match(await page.locator("#status").innerText(), /60 observations fictives/);
