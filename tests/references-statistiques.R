@@ -32,6 +32,22 @@ g_kw <- list(c(1, 2, 2, 3), c(2, 3, 4, 4), c(5, 6, 6, 7))
 kw_ref <- kruskal.test(g_kw)
 near(unname(kw_ref$statistic), 8.762544802867387, tol = 1e-8, label = "Kruskal-Wallis H corrige")
 near(kw_ref$p.value, 0.012509431471820022, tol = 1e-8, label = "Kruskal-Wallis p")
+# Régression logistique : 5 niveaux de X, 8 observations par niveau.
+xg <- rep(-2:2, each = 8)
+events_by_group <- c(1, 2, 4, 6, 7)
+yg <- unlist(lapply(events_by_group, function(e) c(rep(1, e), rep(0, 8-e))))
+glm_ref <- glm(yg ~ xg, family = binomial())
+glm_sum <- summary(glm_ref)
+near(unname(coef(glm_ref)[2]), 1.012001065497741, tol = 1e-7, label = "Logistique pente")
+near(exp(unname(coef(glm_ref)[2])), 2.751100643201572, tol = 1e-7, label = "Logistique OR")
+near(unname(glm_sum$coefficients[2, 2]), 0.320654825805628, tol = 1e-7, label = "Logistique ET")
+near(exp(unname(confint.default(glm_ref)[2, 1])), 1.467454336116204, tol = 1e-7, label = "Logistique IC bas OR")
+near(exp(unname(confint.default(glm_ref)[2, 2])), 5.157608358059847, tol = 1e-7, label = "Logistique IC haut OR")
+null_ref <- glm(yg ~ 1, family = binomial())
+lr_ref <- 2 * (as.numeric(logLik(glm_ref)) - as.numeric(logLik(null_ref)))
+near(lr_ref, 14.276756653590176, tol = 1e-7, label = "Logistique rapport de vraisemblance")
+near(pchisq(lr_ref, df = 1, lower.tail = FALSE), 0.00015780147072235294,
+     tol = 1e-8, label = "Logistique p globale")
 # Régression linéaire multiple : jeu de référence simple, sans dépendance externe.
 x <- 1:6
 y <- c(2, 4, 5, 4, 5, 7)
