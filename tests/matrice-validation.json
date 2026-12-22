@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "repository": "moussboukarysabiou-max/arsnh",
   "laboratory": "laboratoire-donnees.html",
-  "overall_status": "validation_R_JS_partielle_reussie",
+  "overall_status": "validation_R_JS_partielle_reussie_diagnostics_logistiques_partiels",
   "certification_claim_permitted": false,
   "spss_execution_in_current_ci": false,
   "methods": [
@@ -71,7 +71,7 @@
       "id": "logistic_regression",
       "name": "Régression logistique",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R_comparee_CI"
+      "status": "diagnostics_apparents_R_comparaison_reussie_CV_comparaison_non_validee"
     },
     {
       "id": "logistic_diagnostics_cv",
@@ -111,6 +111,7 @@
     }
   ],
   "required_next_evidence": [
+    "Résoudre et valider la divergence entre métriques de validation croisée logistique JavaScript et R ; ne pas revendiquer la concordance CV avant réussite des assertions croisées.",
     "Compléter la validation des diagnostics OLS (Cook, leverage, résidus internes/externes, VIF et Breusch-Pagan sur plusieurs jeux de données) et des diagnostics logistiques.",
     "Étendre les comparaisons R aux variantes, hypothèses et cas limites de chaque méthode exposée.",
     "Créer des fixtures partagées et versionnées couvrant les données manquantes, ex aequo, valeurs constantes et petits effectifs.",
