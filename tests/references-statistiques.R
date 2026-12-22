@@ -114,8 +114,12 @@ bp_lm_ref <- length(dy)*summary(bp_aux_ref)$r.squared
 
 
 # Références indépendantes pour diagnostics logistiques et validation croisée stratifiée.
-logit_prob_ref <- as.numeric(fitted(glm_ref))
-logit_diag_y <- yg
+# Jeu distinct sans observation exactement sur le seuil de classification.
+logit_diag_events <- c(1,2,3,6,7)
+logit_diag_y <- unlist(lapply(logit_diag_events,function(e)c(rep(1,e),rep(0,8-e))))
+logit_diag_x <- xg
+logit_diag_fit <- glm(logit_diag_y ~ logit_diag_x,family=binomial())
+logit_prob_ref <- as.numeric(fitted(logit_diag_fit))
 logit_diag_threshold <- 0.5
 logit_pred_class <- as.integer(logit_prob_ref >= logit_diag_threshold)
 logit_tp <- sum(logit_pred_class==1 & logit_diag_y==1)
@@ -135,22 +139,23 @@ logit_cal_ref <- do.call(rbind,lapply(0:(logit_k-1),function(g){
   data.frame(pred=mean(logit_prob_ref[ix]),obs=mean(logit_diag_y[ix]))
 }))
 # Reproduction exacte de l'affectation déterministe des cinq plis du code JavaScript.
-logit_assignment <- integer(length(yg))
-logit_assignment[which(yg==0)] <- (seq_along(which(yg==0))-1) %% 5
-logit_assignment[which(yg==1)] <- (seq_along(which(yg==1))-1+1) %% 5
-logit_cv_prob <- rep(NA_real_,length(yg))
+logit_assignment <- integer(length(logit_diag_y))
+logit_assignment[which(logit_diag_y==0)] <- (seq_along(which(logit_diag_y==0))-1) %% 5
+logit_assignment[which(logit_diag_y==1)] <- (seq_along(which(logit_diag_y==1))-1+1) %% 5
+logit_cv_prob <- rep(NA_real_,length(logit_diag_y))
 for (fold in 0:4) {
   train_ix <- which(logit_assignment!=fold)
   test_ix <- which(logit_assignment==fold)
-  cv_fit <- glm(yg[train_ix] ~ xg[train_ix], family=binomial())
-  logit_cv_prob[test_ix] <- predict(cv_fit,newdata=data.frame(`xg[train_ix]`=xg[test_ix]),type="response")
+  cv_train <- data.frame(y=logit_diag_y[train_ix],x=logit_diag_x[train_ix])
+  cv_fit <- glm(y ~ x, data=cv_train, family=binomial())
+  logit_cv_prob[test_ix] <- predict(cv_fit,newdata=data.frame(x=logit_diag_x[test_ix]),type="response")
 }
-logit_cv_auc_ref <- mean(outer(logit_cv_prob[yg==1],logit_cv_prob[yg==0],
+logit_cv_auc_ref <- mean(outer(logit_cv_prob[logit_diag_y==1],logit_cv_prob[logit_diag_y==0],
   function(a,b) ifelse(a>b,1,ifelse(a==b,0.5,0))))
-logit_cv_brier_ref <- mean((logit_cv_prob-yg)^2)
+logit_cv_brier_ref <- mean((logit_cv_prob-logit_diag_y)^2)
 logit_cv_class <- as.integer(logit_cv_prob>=0.5)
-logit_cv_sens_ref <- sum(logit_cv_class==1 & yg==1)/sum(yg==1)
-logit_cv_spec_ref <- sum(logit_cv_class==0 & yg==0)/sum(yg==0)
+logit_cv_sens_ref <- sum(logit_cv_class==1 & logit_diag_y==1)/sum(logit_diag_y==1)
+logit_cv_spec_ref <- sum(logit_cv_class==0 & logit_diag_y==0)/sum(logit_diag_y==0)
 
 reference_json <- sprintf(
   '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g,"mw_u":%.17g,"mw_z":%.17g,"mw_p":%.17g,"kw_tie_h":%.17g,"kw_tie_p":%.17g,"kappa":%.17g,"agreement":%.17g,"bf_f":%.17g,"bf_df1":%.17g,"bf_df2":%.17g,"bf_p":%.17g,"chi2":%.17g,"chi2_p":%.17g,"cramers_v":%.17g,"chi_expected_min":%.17g,"chi_stdres_11":%.17g,"chi_stdres_23":%.17g,"ols_dw":%.17g,"ols_vif_x1":%.17g,"ols_vif_x2":%.17g,"ols_bp_lm":%.17g,"ols_bp_df":%.17g,"ols_bp_p":%.17g,"ols_lev_1":%.17g,"ols_cook_1":%.17g,"ols_rstudent_1":%.17g,"logit_auc":%.17g,"logit_brier":%.17g,"logit_sens":%.17g,"logit_spec":%.17g,"logit_acc":%.17g,"logit_cal1_pred":%.17g,"logit_cal1_obs":%.17g,"logit_cv_auc":%.17g,"logit_cv_brier":%.17g,"logit_cv_sens":%.17g,"logit_cv_spec":%.17g}',
