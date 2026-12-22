@@ -125,7 +125,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(csv(bom+"Nom;Age\nAwa;24",";"))),[["N
 passed++;
 assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom,Note\n"Awa, Mariam",12.5',","))),[["Nom","Note"],["Awa, Mariam","12.5"]],"Champ contenant le séparateur");
 passed++;
-assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom;Commentaire\nAwa;"Il a dit ""bonjour""";'," ;".trim()))),[["Nom","Commentaire"],["Awa",'Il a dit "bonjour"']],"Guillemets échappés");
+assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom;Commentaire\nAwa;"Il a dit ""bonjour"""',";"))),[["Nom","Commentaire"],["Awa",'Il a dit "bonjour"']],"Guillemets échappés");
 passed++;
 assert.deepEqual(JSON.parse(JSON.stringify(csv('Nom;Commentaire\nAwa;"ligne 1\nligne 2"',';'))),[["Nom","Commentaire"],["Awa","ligne 1\nligne 2"]],"Champ multiligne");
 passed++;
