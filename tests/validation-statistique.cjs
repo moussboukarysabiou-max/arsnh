@@ -43,7 +43,7 @@ function close(name, actual, expected, tol=1e-8) {
 close("Nombre décimal français",context.__api.number("12,75"),12.75,1e-12);
 close("Nombre décimal international",context.__api.number("12.75"),12.75,1e-12);
 close("Milliers français",context.__api.number("1 234,56"),1234.56,1e-12);
-close("Milliers insécables français",context.__api.number("1\\u202f234,56"),1234.56,1e-12);
+close("Milliers insécables français",context.__api.number("1\u202f234,56"),1234.56,1e-12);
 close("Milliers anglo-saxons",context.__api.number("1,234.56"),1234.56,1e-12);
 close("Milliers français avec point",context.__api.number("1.234.567"),1234567,1e-12);
 close("Nombre négatif",context.__api.number("-0,75"),-.75,1e-12);
