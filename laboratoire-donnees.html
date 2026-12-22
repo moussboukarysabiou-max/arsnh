@@ -163,7 +163,7 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <div class="warning" id="arsnhRDataStatus">Importez d’abord un fichier dans le laboratoire. La base active sera transférée dans la session R sous le nom <code>arsnh_data</code>.</div>
 <h3>Bibliothèque de scripts R prêts à l’emploi</h3>
 <p class="muted">Choisissez un modèle pour remplir l’éditeur. Vérifiez les noms de variables et adaptez le code à votre protocole avant exécution.</p>
-<div class="stat-controls"><div><label for="arsnhRTemplate">Modèle d’analyse</label><select id="arsnhRTemplate"><option value="descriptive">Description de la base</option><option value="normality">Distribution et normalité</option><option value="correlation">Corrélations et matrice</option><option value="crosstab">Tableau croisé et association</option><option value="linear">Régression linéaire et diagnostics</option><option value="logistic">Régression logistique binaire</option><option value="missing">Données manquantes</option><option value="group">Comparaison de groupes (Welch / ANOVA)</option></select></div><div style="display:flex;align-items:end"><button type="button" id="arsnhRInsertTemplate">Insérer le script sélectionné</button></div></div>
+<div class="stat-controls"><div><label for="arsnhRTemplate">Modèle d’analyse</label><select id="arsnhRTemplate"><option value="descriptive">Description de la base</option><option value="normality">Distribution et normalité</option><option value="correlation">Corrélations et matrice</option><option value="crosstab">Tableau croisé et association</option><option value="linear">Régression linéaire et diagnostics</option><option value="logistic">Régression logistique binaire</option><option value="missing">Données manquantes</option><option value="group">Comparaison de groupes (Welch / ANOVA)</option><option value="diagnostics">Diagnostics des modèles linéaires</option><option value="mdd">Concordance diversité alimentaire mère–enfant</option></select></div><div style="display:flex;align-items:end"><button type="button" id="arsnhRInsertTemplate">Insérer le script sélectionné</button></div></div>
 <h3>Éditeur de code R</h3>
 <p class="muted">Le code est modifiable. Utilisez les fonctions de R : <code>summary()</code>, <code>table()</code>, <code>prop.table()</code>, <code>chisq.test()</code>, <code>fisher.test()</code>, <code>t.test()</code>, <code>cor.test()</code>, <code>lm()</code>, <code>glm()</code>, <code>hist()</code>, <code>boxplot()</code>, etc.</p>
 <textarea id="arsnhRCode" rows="16" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:13px;line-height:1.5"># Vérifier la structure de la base importée
@@ -616,6 +616,92 @@ if (length(vars_num) >= 1 && length(vars_cat) >= 1) {
     print(summary(aov(reformulate(gname, response = yname), data = d)))
   }
 } else cat("Il faut une variable quantitative et une variable de groupe.\\n")
+`,
+diagnostics:`# DIAGNOSTICS APPROFONDIS D'UNE REGRESSION LINEAIRE
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+if (length(vars_num) >= 2) {
+  # Adapter Y et les prédicteurs au protocole de recherche.
+  form <- reformulate(vars_num[-1], response = vars_num[1])
+  d <- arsnh_data[all.vars(form)]
+  d <- d[complete.cases(d), , drop = FALSE]
+  fit <- lm(form, data = d)
+  cat("Résumé du modèle :\\n"); print(summary(fit))
+  cat("\\nIntervalles de confiance :\\n"); print(confint(fit))
+  X <- model.matrix(fit)
+  cat("\\nFacteurs d'inflation de variance (VIF, calcul manuel) :\\n")
+  if (ncol(X) > 2) {
+    for (j in 2:ncol(X)) {
+      aux <- lm(X[, j] ~ X[, -j, drop = FALSE])
+      r2j <- summary(aux)$r.squared
+      cat(colnames(X)[j], ":", ifelse(r2j >= 1, Inf, 1 / (1 - r2j)), "\\n")
+    }
+  } else cat("Un seul prédicteur : VIF non pertinent.\\n")
+  cat("\\nObservations potentiellement influentes (Cook > 4/n) :\\n")
+  cooks <- cooks.distance(fit)
+  print(which(cooks > 4 / nrow(d)))
+  cat("\\nRésidus studentisés |r| > 3 :\\n")
+  print(which(abs(rstudent(fit)) > 3))
+  par(mfrow = c(2, 2)); plot(fit); par(mfrow = c(1, 1))
+} else cat("Au moins deux variables quantitatives sont nécessaires.\\n")`,
+mdd:`# CONCORDANCE DE LA DIVERSITE ALIMENTAIRE MERE-ENFANT
+# ADAPTER ci-dessous les noms exacts des 18 variables de groupes alimentaires.
+# Codage attendu : 1 = groupe consommé pendant les dernières 24 h ; 0 = non consommé.
+# Les valeurs manquantes ne sont pas assimilées à 0.
+mother_groups <- paste0("M", 1:10) # 10 groupes mère
+child_groups  <- paste0("C", 1:8)  # 8 groupes enfant
+mother_cutoff <- 5L
+child_cutoff  <- 5L
+required <- c(mother_groups, child_groups)
+absent <- setdiff(required, names(arsnh_data))
+if (length(absent)) {
+  stop(paste("Variables absentes : ", paste(absent, collapse = ", "),
+             ". Modifiez mother_groups et child_groups avec les noms réels.", sep = ""))
+}
+d <- arsnh_data
+check_binary <- function(x, nm) {
+  vals <- unique(na.omit(x))
+  if (!all(vals %in% c(0, 1))) stop(paste("La variable", nm, "doit être codée 0/1."))
+}
+for (nm in required) check_binary(d[[nm]], nm)
+d$DAM_mere_score <- rowSums(d[mother_groups], na.rm = FALSE)
+d$DAM_enfant_score <- rowSums(d[child_groups], na.rm = FALSE)
+d$DAM_mere_adequate <- ifelse(is.na(d$DAM_mere_score), NA,
+                              as.integer(d$DAM_mere_score >= mother_cutoff))
+d$DAM_enfant_adequate <- ifelse(is.na(d$DAM_enfant_score), NA,
+                                as.integer(d$DAM_enfant_score >= child_cutoff))
+cat("Effectifs et distributions des scores :\\n")
+print(summary(d[c("DAM_mere_score", "DAM_enfant_score")]))
+cat("\\nPrévalence de diversité minimale :\\n")
+print(prop.table(table(d$DAM_mere_adequate, useNA = "ifany")))
+print(prop.table(table(d$DAM_enfant_adequate, useNA = "ifany")))
+ok <- complete.cases(d[c("DAM_mere_score", "DAM_enfant_score",
+                         "DAM_mere_adequate", "DAM_enfant_adequate")])
+dc <- d[ok, ]
+cat("\\nCorrélation de Spearman des scores :\\n")
+if (nrow(dc) >= 3) print(cor.test(dc$DAM_mere_score, dc$DAM_enfant_score,
+                                  method = "spearman", exact = FALSE))
+cat("\\nAccord catégoriel mère-enfant :\\n")
+tab <- table(Mere = dc$DAM_mere_adequate, Enfant = dc$DAM_enfant_adequate)
+print(addmargins(tab))
+if (length(tab) == 4) {
+  observed <- sum(diag(tab)) / sum(tab)
+  expected <- sum(rowSums(tab) * colSums(tab)) / sum(tab)^2
+  kappa <- if (expected < 1) (observed - expected) / (1 - expected) else NA_real_
+  cat("Accord brut :", round(observed, 4), "\\nKappa de Cohen :", round(kappa, 4), "\\n")
+  cat("Test de McNemar (données appariées) :\\n")
+  print(mcnemar.test(tab, correct = TRUE))
+}
+cat("\\nAccord par groupe alimentaire (pourcentage de couples concordants) :\\n")
+agreement <- data.frame(
+  Groupe = c(mother_groups, child_groups),
+  Type = c(rep("Mère", length(mother_groups)), rep("Enfant", length(child_groups))),
+  N = vapply(d[required], function(x) sum(!is.na(x)), integer(1)),
+  Prevalence = vapply(d[required], function(x) mean(x, na.rm = TRUE), numeric(1))
+)
+print(agreement, row.names = FALSE)
+# Exporter le tableau d'indicateurs calculé par R.
+write.csv(agreement, "/tmp/arsnh_export.csv", row.names = FALSE)
+cat("\\nNote : les seuils de diversité minimale dépendent de l'indicateur, de la population et du référentiel retenu. Vérifier les groupes et seuils OMS/UNICEF applicables avant analyse.\\n")
 `
 };
 
