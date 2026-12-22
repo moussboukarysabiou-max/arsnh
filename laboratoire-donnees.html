@@ -252,6 +252,33 @@ if (length(vars_num) > 0) {
 <section class="panel"><h2>Objectifs pédagogiques et limites</h2><ul>
 <li>Comprendre la structure d'une base de données.</li><li>Identifier les variables quantitatives et qualitatives.</li><li>Repérer les valeurs manquantes et les doublons exacts.</li><li>Calculer des statistiques descriptives et des fréquences.</li><li>Construire des tableaux croisés et réaliser des tests statistiques de base.</li><li>Documenter les opérations de nettoyage et exporter les résultats.</li></ul>
 <div class="notice">La détection automatique du type d'une variable peut être imparfaite : vérifiez les dates, codes, identifiants et variables numériques codées en catégories. Ce laboratoire ne remplace pas un logiciel statistique validé ni une vérification méthodologique par un statisticien.</div></section>
+
+<section class="panel" id="arsnhQualityReport" style="margin-top:22px">
+<style>
+#arsnhQualityReport .aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+#arsnhQualityReport .aq-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fbfdfb}
+#arsnhQualityReport .aq-card strong{display:block;font-size:23px;color:var(--green)}
+#arsnhQualityReport .aq-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+#arsnhQualityReport button{border:0;border-radius:8px;padding:10px 14px;background:var(--green2);color:white;font-weight:700;cursor:pointer}
+#arsnhQualityReport button.secondary{background:#e8eee9;color:var(--green)}
+#arsnhQualityReport .aq-note{font-size:13px;color:var(--muted)}
+#arsnhQualityReport .aq-table{overflow:auto}#arsnhQualityReport table{width:100%;border-collapse:collapse;font-size:13px}
+#arsnhQualityReport th,#arsnhQualityReport td{border:1px solid var(--border);padding:8px;text-align:right}
+#arsnhQualityReport th:first-child,#arsnhQualityReport td:first-child{text-align:left}
+</style>
+<span class="specialized-kicker">MODULE QUALITÉ · RESTITUTION DES DONNÉES</span>
+<h2>Rapport de qualité et tableaux descriptifs</h2>
+<p>Générez une synthèse reproductible de la base importée : effectif, valeurs manquantes, doublons exacts et statistiques descriptives par variable.</p>
+<div id="aqEmpty" class="notice">Importez un fichier CSV ou Excel dans la section 1 pour activer ce module.</div>
+<div id="aqContent" hidden>
+<div class="aq-grid" id="aqCards"></div>
+<h3>Tableau descriptif par variable</h3>
+<div class="aq-table" id="aqTable"></div>
+<p class="aq-note">Les variables numériques sont décrites par n, moyenne, écart-type, médiane, minimum et maximum. Les variables catégorielles sont décrites par leurs modalités et fréquences. Les valeurs manquantes sont exclues des statistiques calculées. Les identifiants reconnus automatiquement sont exclus des statistiques numériques.</p>
+<div class="aq-actions"><button type="button" id="aqCsv">Exporter le tableau descriptif CSV</button><button type="button" class="secondary" id="aqHtml">Télécharger le rapport HTML</button><button type="button" class="secondary" id="aqRefresh">Actualiser le rapport</button></div>
+<div id="aqStatus" class="aq-note" role="status"></div>
+</div>
+</section>
 </main>
 <footer>ARSNH — Académie de Recherche en Nutrition Humaine<br>Laboratoire pédagogique de gestion et d'analyse des données nutritionnelles.</footer>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -771,5 +798,42 @@ $r("arsnhRTableSave").addEventListener("click",async()=>{try{const bytes=await w
 $r("arsnhRPlotSave").addEventListener("click",()=>plotCanvases.forEach((c,i)=>c.toBlob(b=>{if(b)downloadBlob(b,"graphique_R_arsnh_"+(i+1)+".png");},"image/png")));
 }</script>
 
+
+<script>
+(function(){
+"use strict";
+const byId=id=>document.getElementById(id);
+let aqRows=[],aqReport="";
+function aqFmt(x,d=2){return Number.isFinite(x)?x.toFixed(d):"—"}
+function aqBuild(){
+ if(!Array.isArray(headers)||!Array.isArray(records)||!headers.length||!records.length)return;
+ const n=records.length,missingTotal=records.reduce((s,row)=>s+headers.reduce((a,_,i)=>a+(missing(row[i])?1:0),0),0);
+ const dups=duplicateCount(records),numeric=numericColumns(),cats=categoricalColumns();
+ aqRows=headers.map((h,i)=>{
+  const vals=records.map(r=>r[i]).filter(v=>!missing(v)),miss=n-vals.length,nums=vals.map(number);
+  if(vals.length&&nums.every(v=>v!==null)&&!isId(h)){
+   const m=mean(nums),s=sd(nums,m);
+   return {variable:h,type:"Quantitative",n:vals.length,missing:miss,mean:aqFmt(m),sd:aqFmt(s),median:aqFmt(median(nums)),min:aqFmt(Math.min(...nums)),max:aqFmt(Math.max(...nums)),modalities:""};
+  }
+  const counts=new Map();vals.forEach(v=>counts.set(String(v),(counts.get(String(v))||0)+1));
+  const modes=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,12).map(([v,k])=>v+" ("+k+", "+(100*k/(vals.length||1)).toFixed(1)+" %)").join("; ");
+  return {variable:h,type:isId(h)?"Identifiant / texte":"Qualitative",n:vals.length,missing:miss,mean:"—",sd:"—",median:"—",min:"—",max:"—",modalities:modes};
+ });
+ byId("aqCards").innerHTML='<div class="aq-card"><strong>'+n+'</strong>Observations</div><div class="aq-card"><strong>'+headers.length+'</strong>Variables</div><div class="aq-card"><strong>'+missingTotal+'</strong>Valeurs manquantes</div><div class="aq-card"><strong>'+dups+'</strong>Doublons exacts de lignes</div>';
+ const cols=["Variable","Type","n valide","Manquants","Moyenne","Écart-type","Médiane","Minimum","Maximum","Modalités fréquentes"];
+ byId("aqTable").innerHTML='<table><thead><tr>'+cols.map(x=>'<th>'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+aqRows.map(o=>'<tr>'+[o.variable,o.type,o.n,o.missing,o.mean,o.sd,o.median,o.min,o.max,o.modalities].map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+ aqReport="Rapport de qualité des données — ARSNH\nFichier : "+(currentFileName||"base importée")+"\nObservations : "+n+"\nVariables : "+headers.length+"\nValeurs manquantes : "+missingTotal+"\nDoublons exacts de lignes : "+dups+"\n\n"+cols.join(";")+"\n"+aqRows.map(o=>[o.variable,o.type,o.n,o.missing,o.mean,o.sd,o.median,o.min,o.max,o.modalities].map(v=>String(v).replace(/;/g,",")).join(";")).join("\n");
+ byId("aqEmpty").hidden=true;byId("aqContent").hidden=false;byId("aqStatus").textContent="Rapport actualisé à partir de la base actuellement chargée.";
+}
+function aqDownload(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.addEventListener("DOMContentLoaded",()=>{
+ byId("aqCsv").addEventListener("click",()=>{if(!aqRows.length)aqBuild();const keys=["variable","type","n","missing","mean","sd","median","min","max","modalities"],csv=[keys.join(";"),...aqRows.map(o=>keys.map(k=>'"'+String(o[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r\n");aqDownload(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"rapport_descriptif_arsnh.csv")});
+ byId("aqHtml").addEventListener("click",()=>{if(!aqRows.length)aqBuild();const html="<!doctype html><html lang='fr'><meta charset='utf-8'><title>Rapport ARSNH</title><style>body{font:14px Arial;margin:35px;color:#26352d}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:7px;text-align:left}th{background:#edf5ef}</style><h1>Rapport de qualité des données — ARSNH</h1><pre>"+esc(aqReport)+"</pre><p>Document généré à partir de la base chargée dans le laboratoire. Vérifier le codage et les choix analytiques avant interprétation.</p></html>";aqDownload(new Blob([html],{type:"text/html;charset=utf-8"}),"rapport_qualite_arsnh.html")});
+ byId("aqRefresh").addEventListener("click",aqBuild);
+ const oldSet=window.setDataset;
+ if(typeof oldSet==="function")window.setDataset=function(...args){const out=oldSet.apply(this,args);aqRows=[];aqBuild();return out};
+});
+})();
+</script>
 <script src="navigation-retour.js" defer></script>
 </body></html>
