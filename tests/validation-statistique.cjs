@@ -35,3 +35,5 @@ const ci=confidenceInterval(2,Math.sqrt(2),10);
 close("IC t borne basse",ci.low,2-2.228138851986274*Math.sqrt(2),1e-8);
 close("IC t borne haute",ci.high,2+2.228138851986274*Math.sqrt(2),1e-8);
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
+
+// Contrôle automatisé de non-régression ARSNH.
