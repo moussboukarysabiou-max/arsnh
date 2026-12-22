@@ -667,6 +667,24 @@ function fitLogisticModel(X,Y){
  const p0=events/n,ll0=events*Math.log(p0)+(n-events)*Math.log(1-p0),lr=Math.max(0,2*(ll-ll0)),df=k-1;
  return {n,k,events,beta,prob,coefficients,logLik:ll,lr,df,p:pChi(lr,df)};
 }
+function logisticModelDiagnostics(model,Y,threshold=0.5){
+ if(!model||!Array.isArray(model.prob)||!Array.isArray(Y)||model.prob.length!==Y.length||Y.length===0||Y.some(v=>v!==0&&v!==1)||model.prob.some(v=>!Number.isFinite(v)||v<0||v>1)||!Number.isFinite(threshold)||threshold<=0||threshold>=1)return {error:"donnees"};
+ const prob=model.prob,n=Y.length,events=Y.reduce((s,v)=>s+v,0),nonEvents=n-events;
+ if(!events||!nonEvents)return {error:"classe"};
+ let tp=0,fp=0,tn=0,fn=0,brier=0;
+ Y.forEach((y,i)=>{const pred=prob[i]>=threshold?1:0;if(y&&pred)tp++;else if(!y&&pred)fp++;else if(!y&&!pred)tn++;else fn++;brier+=(prob[i]-y)**2;});
+ const sensitivity=tp/events,specificity=tn/nonEvents,ppv=tp+fp?tp/(tp+fp):null,npv=tn+fn?tn/(tn+fn):null,accuracy=(tp+tn)/n,precision=ppv,f1=precision!==null&&precision+sensitivity>0?2*precision*sensitivity/(precision+sensitivity):null;
+ const pairs=[];prob.forEach((p,i)=>{if(Y[i]===1)prob.forEach((q,j)=>{if(Y[j]===0)pairs.push(p>q?1:p===q?.5:0);});});
+ const auc=pairs.length?pairs.reduce((s,v)=>s+v,0)/pairs.length:null;
+ const order=prob.map((p,i)=>({p,y:Y[i]})).sort((a,b)=>b.p-a.p),roc=[{fpr:0,tpr:0}];let aTP=0,aFP=0;
+ for(const r of order){if(r.y)aTP++;else aFP++;roc.push({fpr:aFP/nonEvents,tpr:aTP/events});}
+ const sorted=prob.map((p,i)=>({p,y:Y[i]})).sort((a,b)=>a.p-b.p),calibration=[];
+ for(let g=0;g<Math.min(5,n);g++){const lo=Math.floor(g*n/Math.min(5,n)),hi=Math.floor((g+1)*n/Math.min(5,n)),slice=sorted.slice(lo,hi);calibration.push({n:slice.length,meanPredicted:slice.reduce((s,r)=>s+r.p,0)/slice.length,observed:slice.reduce((s,r)=>s+r.y,0)/slice.length});}
+ const warnings=[];
+ if(model.beta?.some(v=>Math.abs(v)>10)||prob.some(p=>p<1e-6||p>1-1e-6))warnings.push("Probabilités extrêmes ou coefficients très élevés : vérifier une séparation complète/quasi complète et la stabilité du maximum de vraisemblance.");
+ if(Math.min(events,nonEvents)<10)warnings.push("Moins de 10 observations dans au moins une classe : métriques et estimation potentiellement instables.");
+ return {n,events,nonEvents,threshold,confusion:{tp,fp,tn,fn},sensitivity,specificity,ppv,npv,accuracy,f1,brier:brier/n,auc,roc,calibration,warnings};
+}
 function runLogit(){
  const yi=Number($("logitY").value),pred=advPairs("logitPredictors");
  if($("logitY").value===""||!pred.length||pred.includes(yi)){$("logitResult").innerHTML='<p class="error-text">Choisissez une variable binaire et au moins un prédicteur quantitatif différent.</p>';return;}
@@ -676,7 +694,8 @@ function runLogit(){
  const k=pred.length+1,X=rows.map(r=>r.slice(0,k)),Y=rows.map(r=>r[k]),model=fitLogisticModel(X,Y);
  if(model.error){const messages={effectif:"Effectif insuffisant : disposer d’au moins cinq événements et cinq non-événements (seuil indicatif, non garantie de stabilité).",evenements:"Nombre d’événements ou de non-événements insuffisant.",singuliere:"Matrice singulière : prédicteurs colinéaires ou non identifiables.",convergence:"Le modèle n’a pas convergé. Une séparation complète/quasi complète, une colinéarité ou des valeurs extrêmes sont possibles.",variance:"Matrice de variance-covariance invalide : erreurs-types non positives ou non finies."};$("logitResult").innerHTML='<p class="error-text">'+messages[model.error]+'</p>';return;}
  const coef=model.coefficients.map((v,j)=>[j===0?"Constante":headers[pred[j-1]],fmt(v.estimate,4),fmt(v.se,4),fmt(v.or,3),fmt(v.ciLow,3)+" à "+fmt(v.ciHigh,3),v.p<.0001?"< 0,0001":fmt(v.p,4)]);
- $("logitResult").innerHTML=resultKpis([["N analysé",model.n],["Événements (Y = 1)",model.events],["-2 log-vraisemblance",fmt(-2*model.logLik,3)],["Test du rapport de vraisemblance",fmt(model.lr,3)],["ddl",model.df],["p globale",model.p<.0001?"< 0,0001":fmt(model.p,4)]])+table(["Paramètre","Coefficient B","Erreur-type","OR ajusté","IC 95 % OR","p (Wald)"],coef)+'<p class="muted">Référence Y = 0 : '+esc(levels[0])+' ; événement Y = 1 : '+esc(levels[1])+'. OR ajustés conditionnels aux prédicteurs inclus. IC de Wald et tests asymptotiques ; la stabilité dépend de l’absence de séparation et de la spécification du modèle.</p>';
+ const diag=logisticModelDiagnostics(model,Y,0.5);
+ $("logitResult").innerHTML=resultKpis([["N analysé",model.n],["Événements (Y = 1)",model.events],["-2 log-vraisemblance",fmt(-2*model.logLik,3)],["Test du rapport de vraisemblance",fmt(model.lr,3)],["ddl",model.df],["p globale",model.p<.0001?"< 0,0001":fmt(model.p,4)],["AUC apparente",fmt(diag.auc,3)],["Brier apparent",fmt(diag.brier,3)],["Sensibilité",fmt(diag.sensitivity,3)],["Spécificité",fmt(diag.specificity,3)]])+table(["Paramètre","Coefficient B","Erreur-type","OR ajusté","IC 95 % OR","p (Wald)"],coef)+table(["Matrice de confusion","Prédit 0","Prédit 1"],[["Observé 0",diag.confusion.tn,diag.confusion.fp],["Observé 1",diag.confusion.fn,diag.confusion.tp]])+table(["Groupe de calibration","N","Probabilité moyenne","Fréquence observée"],diag.calibration.map((r,i)=>["Groupe "+(i+1),r.n,fmt(r.meanPredicted,3),fmt(r.observed,3)]))+diag.warnings.map(w=>'<p class="warning">'+esc(w)+'</p>').join("")+'<p class="muted">Référence Y = 0 : '+esc(levels[0])+' ; événement Y = 1 : '+esc(levels[1])+'. Seuil descriptif 0,50. AUC et Brier calculés sur les données d’estimation : performances apparentes, non validées hors échantillon. IC de Wald et tests asymptotiques ; séparation non résolue automatiquement.</p>';
  logResult("Régression logistique — "+headers[yi],[["Référence Y=0",levels[0]],["Événement Y=1",levels[1]],["N",model.n],["Événements",model.events],["-2 log-vraisemblance",-2*model.logLik],["Rapport de vraisemblance",model.lr],["ddl",model.df],["p globale",model.p],...coef.map(r=>["Paramètre "+r[0],"B="+r[1]+"; OR="+r[3]+"; IC95="+r[4]+"; p="+r[5]])]);
 }
 function advRankAll(groups){const flat=groups.flat(),r=advRank(flat),out=[];let offset=0;groups.forEach(g=>{out.push(r.slice(offset,offset+g.length));offset+=g.length;});return out;}
