@@ -1,0 +1,37 @@
+name: Tests navigateur ARSNH
+on:
+  push:
+    paths:
+      - "laboratoire-donnees.html"
+      - "tests/**"
+      - ".github/workflows/tests-navigateur.yml"
+  pull_request:
+    paths:
+      - "laboratoire-donnees.html"
+      - "tests/**"
+      - ".github/workflows/tests-navigateur.yml"
+  workflow_dispatch:
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer Playwright
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Démarrer le serveur local
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/arsnh-http.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/laboratoire-donnees.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/arsnh-http.log
+          exit 1
+      - name: Tester le laboratoire dans Chromium
+        run: node tests/navigateur-laboratoire.cjs
