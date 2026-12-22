@@ -107,6 +107,59 @@ using (
   )
 );
 
+
+-- Contrôle serveur de l'éligibilité : impossible d'insérer une attestation
+-- si le parcours n'est pas terminé selon la fonction officielle de progression.
+create or replace function public.arsnh_guard_certificate_issue()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+declare
+  progress record;
+  enrollment_row record;
+begin
+  if not exists (
+    select 1 from public.arsnh_access_roles r
+    where r.user_id = auth.uid() and r.role = 'admin' and r.active = true
+  ) then
+    raise exception 'Seule la Direction générale peut délivrer une attestation.';
+  end if;
+
+  select e.id, e.learner_id, e.status
+    into enrollment_row
+  from public.arsnh_enrollments e
+  where e.id = new.enrollment_id;
+
+  if enrollment_row.id is null
+     or enrollment_row.learner_id <> new.learner_id
+     or enrollment_row.status <> 'active' then
+    raise exception 'Inscription active introuvable pour cet apprenant.';
+  end if;
+
+  select * into progress
+  from public.arsnh_get_course_progress(new.enrollment_id);
+
+  if progress.eligible_for_completion is distinct from true then
+    raise exception 'Attestation refusée : le parcours ou les examens obligatoires ne sont pas validés.';
+  end if;
+
+  if split_part(new.file_path, '/', 1) <> new.learner_id::text then
+    raise exception 'Le fichier doit être rangé dans le dossier privé de cet apprenant.';
+  end if;
+
+  return new;
+end;
+$;
+
+drop trigger if exists arsn_h_certificate_eligibility_guard on public.arsnh_certificates;
+create trigger arsn_h_certificate_eligibility_guard
+before insert on public.arsnh_certificates
+for each row execute function public.arsnh_guard_certificate_issue();
+
+revoke all on function public.arsnh_guard_certificate_issue() from public;
+
 commit;
 
 -- Contrôle attendu : la table existe et le bucket reste privé.
