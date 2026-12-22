@@ -51,11 +51,7 @@ const context = {
 vm.createContext(context);
 vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
-close("Neutralisation formule CSV = ",context.__api.csvSafeValue("=1+1"),"'=1+1",0);
-close("Neutralisation formule CSV + ",context.__api.csvSafeValue("+cmd"),"'+cmd",0);
-close("Neutralisation formule CSV @ ",context.__api.csvSafeValue("@SUM(A1:A2)"),"'@SUM(A1:A2)",0);
-close("Conservation nombre négatif CSV",context.__api.csvSafeValue("-12.5"),"-12.5",0);
-close("Échappement guillemets CSV",context.__api.csvCell('a"b'),'"a""b"',0);
+
 
 let passed = 0;
 
@@ -92,6 +88,12 @@ function close(name, actual, expected, tol=1e-8) {
     name + ": obtenu " + actual + ", attendu " + expected);
   passed++;
 }
+
+assert.equal(context.__api.csvSafeValue("=1+1"),"'=1+1","Neutralisation formule CSV ="); passed++;
+assert.equal(context.__api.csvSafeValue("+cmd"),"'+cmd","Neutralisation formule CSV +"); passed++;
+assert.equal(context.__api.csvSafeValue("@SUM(A1:A2)"),"'@SUM(A1:A2)","Neutralisation formule CSV @"); passed++;
+assert.equal(context.__api.csvSafeValue("-12.5"),"-12.5","Conservation nombre négatif CSV"); passed++;
+assert.equal(context.__api.csvCell('a"b'),'"a""b"',"Échappement guillemets CSV"); passed++;
 
 
 close("Moyenne arithmétique",context.__api.mean([1,2,3,4]),2.5,1e-12);
