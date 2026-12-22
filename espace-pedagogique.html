@@ -37,6 +37,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
 <div id="notice"></div>
 <div id="roleInfo" class="panel hidden"></div>
+<section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
 <section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. Les inscriptions sont soumises à validation.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
 <section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>Modules publiés</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>Examens publiés</h3><div id="exams"></div><h3>Historique des tentatives</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
@@ -66,6 +67,7 @@ async function initialize(){
   if(error||!r)throw new Error("Aucun rôle ARSNH actif n'est associé à ce compte. Contactez la Direction.");
   if(!["admin","department_manager","instructor","learner"].includes(r.role))throw new Error("Rôle non autorisé.");
   profile=r;
+  $("adminCatalog").classList.toggle("hidden",r.role!=="admin");
   const {data:p}=await db.from("profiles").select("full_name,email").eq("id",user.id).maybeSingle();
   profile.full_name=p?.full_name||user.user_metadata?.full_name||user.email;profile.email=p?.email||user.email;
   $("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
@@ -84,11 +86,31 @@ async function loadDashboard(){
   let eq=db.from("arsnh_enrollments").select("id,course_id,learner_id,status,enrolled_at").order("enrolled_at",{ascending:false});
   const {data:en,error:ee}=await eq;if(ee)throw ee;enrollments=en||[];
   renderCourses();
+  if(profile.role==="admin")renderAdminCatalog();
   const manager=["admin","department_manager"].includes(profile.role);
   $("pendingPanel").classList.toggle("hidden",!manager);
   if(manager)renderPending();
   notice("");
  }catch(err){notice("Erreur de chargement : "+err.message,"error");}
+}
+async function renderAdminCatalog(){
+ const host=$("adminCourses");host.innerHTML='<p class="muted">Chargement…</p>';
+ try{
+  const {data:rows,error}=await db.from("arsnh_courses").select("id,course_code,title,description,required_modules,published").order("course_code");if(error)throw error;
+  const {data:mods,error:me}=await db.from("arsnh_course_modules").select("id,course_id,module_code,title,published").order("sequence_no");if(me)throw me;
+  host.innerHTML=(rows||[]).map(c=>{const list=(mods||[]).filter(m=>m.course_id===c.id);const ready=list.length===c.required_modules&&list.length>0;return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' modules présents · '+list.filter(m=>m.published).length+' publiés</p><details><summary>Vérifier les modules</summary>'+list.map(m=>'<p>'+esc(m.module_code)+' — '+esc(m.title)+' '+(m.published?'✓ publié':'— brouillon')+'</p>').join('')+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\\''+c.id+'\\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses modules')+'</button></article>';}).join('')||'<p>Aucune formation.</p>';
+ }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
+}
+async function setCoursePublication(courseId,publish){
+ const action=publish?'publier cette formation et rendre ses modules accessibles':'retirer cette formation du catalogue';
+ if(!confirm('Confirmer : '+action+' ?'))return;
+ try{
+  if(publish){const {data:rows,error}=await db.from("arsnh_course_modules").select("id").eq("course_id",courseId);if(error)throw error;if(!rows||!rows.length)throw new Error("Aucun module disponible.");
+   const {error:me}=await db.from("arsnh_course_modules").update({published:true}).eq("course_id",courseId);if(me)throw me;
+  }else{const {error:me}=await db.from("arsnh_course_modules").update({published:false}).eq("course_id",courseId);if(me)throw me;}
+  const {error}=await db.from("arsnh_courses").update({published:publish}).eq("id",courseId);if(error)throw error;
+  notice(publish?'Formation publiée. Les apprenants peuvent demander leur inscription.':'Formation retirée du catalogue.',"success");await loadDashboard();
+ }catch(err){notice("Modification de publication impossible : "+err.message,"error");}
 }
 function renderCourses(){
  $("courses").innerHTML=courses.length?courses.map(c=>{
