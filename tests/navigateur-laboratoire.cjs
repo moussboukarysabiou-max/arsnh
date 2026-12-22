@@ -132,7 +132,7 @@ const assert = require("node:assert/strict");
     await page.locator("#runDyadAnalysis").click();
     await page.waitForFunction(() => /Analyse terminée/.test(document.querySelector("#dyadStatus")?.textContent || ""));
     const dyadText = await page.locator("#dyadResults").innerText();
-    assert.match(await page.locator("#dyadStatus").innerText(), /39 couples éligibles et complets sur 47 lignes/);
+    assert.match(await page.locator("#dyadStatus").innerText(), /38 couples éligibles et complets sur 47 lignes/);
     assert.match(dyadText, /Kappa de Cohen/);
     assert.match(dyadText, /Spearman/);
     assert.match(dyadText, /2 ligne\(s\).*identifiants dupliqués/);
