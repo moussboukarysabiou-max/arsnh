@@ -1,0 +1,377 @@
+{
+  "metadata": {
+    "title": "Référentiel méthodologique des indicateurs de nutrition et sécurité alimentaire",
+    "institution": "ARSNH",
+    "version": "1.0.0",
+    "created": "2026-12-22",
+    "language": "fr",
+    "scope": "Référentiel de définitions et de comparabilité ; ne contient aucune estimation nationale",
+    "methodology": "Chaque indicateur est défini avec sa population, son calcul, son unité, sa période de référence, sa source normative et ses limites. Les définitions sont versionnées. Avant analyse, consulter la source primaire liée et le protocole national. Les seuils ne sont pas interchangeables entre versions.",
+    "warning": "Ce référentiel est un support méthodologique. Il ne remplace ni les directives nationales en vigueur, ni les manuels complets des sources citées, ni la formation des enquêteurs."
+  },
+  "indicators": [
+    {
+      "id": "ANT-HAZ",
+      "domain": "Anthropométrie",
+      "name": "Retard de croissance statural",
+      "acronym": "HAZ < −2 ET",
+      "population": "Enfants de 0 à 59 mois (selon protocole et référence utilisée)",
+      "definition": "Proportion d’enfants dont le rapport taille-pour-âge ou longueur-pour-âge est inférieur à −2 écarts-types par rapport aux normes OMS de croissance de l’enfant.",
+      "calculation": "Nombre d’enfants avec score z taille-pour-âge < −2 / nombre d’enfants avec mesure valide × 100. Le retard sévère utilise < −3 ET.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Modéré : score z < −2 ET ; sévère : < −3 ET.",
+      "period": "Mesure anthropométrique à la date de l’enquête ; âge exact indispensable.",
+      "disaggregation": [
+        "Âge en mois",
+        "Sexe",
+        "Résidence",
+        "Région",
+        "Niveau socioéconomique"
+      ],
+      "sources": [
+        "Normes OMS de croissance de l’enfant (2006)",
+        "UNICEF/OMS/Banque mondiale – Joint Child Malnutrition Estimates"
+      ],
+      "links": [
+        "https://www.who.int/tools/child-growth-standards",
+        "https://data.unicef.org/resources/jme/"
+      ],
+      "caveats": "Vérifier la qualité de la mesure, l’âge, le sexe, l’indice z calculé selon OMS, les flags biologiquement implausibles et le dénominateur. Ne pas assimiler retard de croissance à une mesure directe de l’alimentation ou à une causalité unique.",
+      "comparability": "Comparer uniquement des estimations utilisant la même référence OMS, les mêmes classes d’âge, des règles de nettoyage comparables et des plans d’échantillonnage correctement pris en compte.",
+      "status": "Référentiel méthodologique – seuil OMS"
+    },
+    {
+      "id": "ANT-WHZ",
+      "domain": "Anthropométrie",
+      "name": "Émaciation",
+      "acronym": "WHZ < −2 ET",
+      "population": "Enfants de 0 à 59 mois",
+      "definition": "Proportion d’enfants dont le poids-pour-taille ou poids-pour-longueur est inférieur à −2 écarts-types des normes OMS.",
+      "calculation": "Nombre d’enfants avec score z poids-pour-taille < −2 / nombre d’enfants avec mesure valide × 100. Émaciation sévère : < −3 ET.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Émaciation : < −2 ET ; sévère : < −3 ET. L’œdème bilatéral prenant le godet est un critère clinique distinct de malnutrition aiguë sévère.",
+      "period": "Mesure à la date de l’enquête ; état aigu pouvant varier rapidement.",
+      "disaggregation": [
+        "Âge en mois",
+        "Sexe",
+        "Région",
+        "Résidence"
+      ],
+      "sources": [
+        "Normes OMS de croissance de l’enfant (2006)",
+        "OMS – lignes directrices sur la prévention et la prise en charge de l’émaciation et de l’œdème nutritionnel"
+      ],
+      "links": [
+        "https://www.who.int/tools/child-growth-standards",
+        "https://www.who.int/publications/i/item/9789240082830"
+      ],
+      "caveats": "Ne pas confondre prévalence anthropométrique WHZ avec admissions dans les programmes thérapeutiques. Décrire la prise en compte de l’œdème, les mesures et les exclusions.",
+      "comparability": "Vérifier la référence OMS, la saison, la couverture géographique, la méthode d’échantillonnage et la définition de cas.",
+      "status": "Référentiel méthodologique – seuil OMS"
+    },
+    {
+      "id": "ANT-WAZ",
+      "domain": "Anthropométrie",
+      "name": "Insuffisance pondérale",
+      "acronym": "WAZ < −2 ET",
+      "population": "Enfants de 0 à 59 mois",
+      "definition": "Proportion d’enfants dont le poids-pour-âge est inférieur à −2 écarts-types des normes OMS.",
+      "calculation": "Nombre d’enfants avec score z poids-pour-âge < −2 / nombre d’enfants avec mesure valide × 100. Insuffisance pondérale sévère : < −3 ET.",
+      "unit": "Pourcentage (%)",
+      "threshold": "< −2 ET ; sévère : < −3 ET.",
+      "period": "Mesure anthropométrique à la date de l’enquête.",
+      "disaggregation": [
+        "Âge en mois",
+        "Sexe",
+        "Région",
+        "Résidence"
+      ],
+      "sources": [
+        "Normes OMS de croissance de l’enfant (2006)"
+      ],
+      "links": [
+        "https://www.who.int/tools/child-growth-standards"
+      ],
+      "caveats": "Indicateur composite influencé par la taille et le poids ; il ne distingue pas à lui seul émaciation et retard de croissance.",
+      "comparability": "Même référence OMS, même tranche d’âge, mesure valide et pondération d’enquête.",
+      "status": "Référentiel méthodologique – seuil OMS"
+    },
+    {
+      "id": "ANT-MUAC",
+      "domain": "Anthropométrie",
+      "name": "Périmètre brachial chez l’enfant",
+      "acronym": "PB / MUAC",
+      "population": "Enfants de 6 à 59 mois dans les protocoles usuels de dépistage communautaire",
+      "definition": "Mesure du périmètre brachial au milieu du bras, utilisée pour le dépistage de la malnutrition aiguë chez les enfants de 6–59 mois.",
+      "calculation": "Prévalence par classes de PB selon le protocole : PB < 115 mm ; 115 à < 125 mm ; ≥ 125 mm. Rapporter séparément les œdèmes bilatéraux.",
+      "unit": "Millimètres (mm) et pourcentage (%)",
+      "threshold": "PB < 115 mm : critère anthropométrique de malnutrition aiguë sévère ; 115 à < 125 mm : modérée ; ≥ 125 mm : au-dessus du seuil PB de malnutrition aiguë. L’œdème bilatéral est un critère de gravité indépendamment du PB.",
+      "period": "Mesure au dépistage ou à l’enquête.",
+      "disaggregation": [
+        "Âge en mois",
+        "Sexe",
+        "Zone",
+        "Statut d’œdème"
+      ],
+      "sources": [
+        "OMS – lignes directrices sur l’émaciation et l’œdème nutritionnel",
+        "UNICEF – ressources sur la prise en charge de l’émaciation"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240082830",
+        "https://www.unicef.org/documents"
+      ],
+      "caveats": "Ces seuils concernent le dépistage des enfants de 6–59 mois et ne doivent pas être appliqués automatiquement aux nourrissons de moins de 6 mois, aux enfants plus âgés ou aux femmes. Respecter le protocole national et la qualité de mesure.",
+      "comparability": "Vérifier l’âge, le protocole, la précision de l’instrument, la formation des enquêteurs et le traitement des œdèmes.",
+      "status": "Seuils usuels – vérifier le protocole national en vigueur"
+    },
+    {
+      "id": "CLIN-OEDEMA",
+      "domain": "Clinique",
+      "name": "Œdème nutritionnel bilatéral",
+      "acronym": "Œdème bilatéral prenant le godet",
+      "population": "Enfants évalués pour malnutrition aiguë, avec examen clinique standardisé",
+      "definition": "Présence d’un œdème prenant le godet des deux pieds, après exclusion des autres causes pertinentes selon le protocole clinique.",
+      "calculation": "Nombre d’enfants présentant un œdème bilatéral confirmé / nombre d’enfants examinés × 100. Documenter séparément les grades si le protocole le prévoit.",
+      "unit": "Présence/absence ; pourcentage (%)",
+      "threshold": "La présence d’un œdème nutritionnel bilatéral est un signe de malnutrition aiguë sévère nécessitant une évaluation clinique selon le protocole.",
+      "period": "Examen clinique au moment de l’enquête ou du dépistage.",
+      "disaggregation": [
+        "Âge",
+        "Sexe",
+        "Zone",
+        "Grade clinique si collecté"
+      ],
+      "sources": [
+        "OMS – lignes directrices sur l’émaciation et l’œdème nutritionnel"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240082830"
+      ],
+      "caveats": "Ne pas coder un gonflement unilatéral comme œdème nutritionnel bilatéral. La confirmation et la conduite clinique relèvent d’un personnel formé.",
+      "comparability": "Comparer uniquement des enquêtes décrivant un examen bilatéral standardisé et des critères identiques.",
+      "status": "Définition clinique – protocole requis"
+    },
+    {
+      "id": "IYCF-MDD",
+      "domain": "Alimentation du jeune enfant",
+      "name": "Diversité alimentaire minimale de l’enfant",
+      "acronym": "MDD – 5 groupes sur 8",
+      "population": "Enfants âgés de 6 à 23 mois révolus",
+      "definition": "Proportion d’enfants de 6–23 mois ayant consommé des aliments ou boissons provenant d’au moins 5 des 8 groupes alimentaires définis par l’indicateur OMS/UNICEF 2021 au cours de la journée ou nuit précédente.",
+      "calculation": "Nombre d’enfants 6–23 mois ayant consommé ≥ 5 groupes sur 8 / nombre d’enfants 6–23 mois avec rappel alimentaire valide × 100.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Au moins 5 groupes sur 8. Groupes : lait maternel ; céréales/racines/tubercules/plantains ; légumineuses/noix ; produits laitiers ; viandes/poissons/abats ; œufs ; fruits et légumes riches en vitamine A ; autres fruits et légumes.",
+      "period": "24 heures précédentes (jour et nuit), selon le questionnaire standardisé.",
+      "disaggregation": [
+        "Âge 6–11, 12–17, 18–23 mois",
+        "Sexe",
+        "Allaitement",
+        "Résidence",
+        "Région"
+      ],
+      "sources": [
+        "OMS et UNICEF (2021), Indicators for assessing infant and young child feeding practices"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240018389",
+        "https://data.unicef.org/resources/indicators-for-assessing-infant-and-young-child-feeding-practices/"
+      ],
+      "caveats": "Ne pas utiliser l'ancien indicateur 4 groupes sur 7 comme s'il était identique. Appliquer les définitions de groupes et le protocole de rappel de 2021. Il s'agit d'un indicateur de diversité alimentaire la veille, pas d'une mesure complète de l'adéquation nutritionnelle individuelle.",
+      "comparability": "Comparer uniquement les enquêtes utilisant la définition 2021, la même tranche d'âge et une collecte 24 h comparable.",
+      "status": "Définition OMS/UNICEF 2021"
+    },
+    {
+      "id": "IYCF-MMF",
+      "domain": "Alimentation du jeune enfant",
+      "name": "Fréquence minimale des repas",
+      "acronym": "MMF",
+      "population": "Enfants de 6 à 23 mois, avec distinction selon allaitement",
+      "definition": "Proportion d'enfants allaités et non allaités de 6–23 mois ayant reçu un nombre minimal de repas solides, semi-solides ou mous (et, pour les non-allaités, prises lactées selon la définition standard) la veille.",
+      "calculation": "Numérateur : enfants satisfaisant le seuil de fréquence correspondant à l'âge et au statut d'allaitement. Dénominateur : enfants 6–23 mois du groupe concerné avec données valides. Rapporter les sous-groupes séparément.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Seuils OMS/UNICEF 2021 : allaités 6–8 mois ≥ 2 repas ; allaités 9–23 mois ≥ 3 repas ; non allaités 6–23 mois ≥ 4 prises alimentaires, dont au moins une prise lactée selon les règles de l'indicateur.",
+      "period": "24 heures précédentes.",
+      "disaggregation": [
+        "Âge 6–8, 9–23 mois",
+        "Allaitement actuel",
+        "Sexe",
+        "Résidence"
+      ],
+      "sources": [
+        "OMS et UNICEF (2021), Indicators for assessing infant and young child feeding practices"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240018389"
+      ],
+      "caveats": "Appliquer précisément les règles de comptabilisation des repas et prises lactées du guide 2021. Ne pas fusionner les groupes allaités et non allaités sans conserver les dénominateurs.",
+      "comparability": "Les questionnaires, la classification des prises et la ventilation selon allaitement doivent être harmonisés.",
+      "status": "Définition OMS/UNICEF 2021"
+    },
+    {
+      "id": "IYCF-MAD",
+      "domain": "Alimentation du jeune enfant",
+      "name": "Alimentation minimum acceptable",
+      "acronym": "MAD",
+      "population": "Enfants de 6 à 23 mois",
+      "definition": "Proportion d'enfants satisfaisant simultanément aux critères de diversité alimentaire minimale et de fréquence minimale des repas ; règle spécifique pour les enfants non allaités.",
+      "calculation": "Calculer d'abord MDD et MMF selon OMS/UNICEF 2021. Pour les enfants allaités : MDD + MMF. Pour les non-allaités : MDD + MMF + nombre minimal de prises lactées prévu par la définition standard.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Critères combinés MDD et MMF, avec règle additionnelle pour enfants non allaités selon le guide OMS/UNICEF 2021.",
+      "period": "24 heures précédentes.",
+      "disaggregation": [
+        "Âge",
+        "Allaitement actuel",
+        "Sexe",
+        "Résidence"
+      ],
+      "sources": [
+        "OMS et UNICEF (2021), Indicators for assessing infant and young child feeding practices"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240018389"
+      ],
+      "caveats": "Ne pas calculer MAD avec des versions anciennes ou des seuils MDD/MMF incompatibles. Le MAD est un indicateur composite et dépend de la qualité des deux composantes.",
+      "comparability": "Les trois règles (MDD, MMF, non-allaités) doivent être identiques entre enquêtes.",
+      "status": "Définition OMS/UNICEF 2021"
+    },
+    {
+      "id": "WOM-MDDW",
+      "domain": "Alimentation des femmes",
+      "name": "Diversité alimentaire minimale des femmes",
+      "acronym": "MDD-W – 5 groupes sur 10",
+      "population": "Femmes âgées de 15 à 49 ans ; distinguer femmes enceintes et non enceintes selon le protocole et le champ de l'enquête",
+      "definition": "Proportion de femmes ayant consommé des aliments provenant d'au moins 5 des 10 groupes alimentaires au cours de la journée ou nuit précédente. Indicateur proxy de probabilité d'adéquation en micronutriments à l'échelle de la population.",
+      "calculation": "Nombre de femmes ayant consommé ≥ 5 groupes sur 10 / nombre de femmes avec rappel alimentaire valide × 100.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Au moins 5 groupes sur 10. Les 10 groupes suivent le guide FAO : féculents ; légumineuses ; noix/graines ; produits laitiers ; viande/poisson ; œufs ; légumes à feuilles vert foncé ; autres fruits et légumes riches en vitamine A ; autres légumes ; autres fruits.",
+      "period": "24 heures précédentes.",
+      "disaggregation": [
+        "Âge",
+        "Grossesse",
+        "Zone de résidence",
+        "Région",
+        "Statut socioéconomique"
+      ],
+      "sources": [
+        "FAO (2016), Minimum Dietary Diversity for Women: A Guide for Measurement"
+      ],
+      "links": [
+        "https://www.fao.org/3/i5486e/i5486e.pdf"
+      ],
+      "caveats": "MDD-W est conçu comme indicateur de population et non comme diagnostic individuel d'adéquation nutritionnelle. Respecter le champ d'âge et les règles FAO de classification des groupes. Documenter le statut de grossesse.",
+      "comparability": "Utiliser le guide FAO 2016, les mêmes dix groupes et une méthode de rappel comparable.",
+      "status": "Définition FAO 2016"
+    },
+    {
+      "id": "IYCF-EBF",
+      "domain": "Allaitement",
+      "name": "Allaitement maternel exclusif avant 6 mois",
+      "acronym": "AME",
+      "population": "Nourrissons âgés de 0 à 5 mois révolus",
+      "definition": "Proportion de nourrissons de 0–5 mois ayant reçu uniquement du lait maternel pendant la journée et la nuit précédentes, avec les exceptions admises par la définition standard (solution de réhydratation orale, vitamines, minéraux ou médicaments).",
+      "calculation": "Nombre de nourrissons 0–5 mois répondant à la définition AME / nombre de nourrissons 0–5 mois avec information alimentaire valide × 100.",
+      "unit": "Pourcentage (%)",
+      "threshold": "Indicateur de pratique : pas de seuil individuel de conformité autre que la définition d'exclusivité.",
+      "period": "Rappel des 24 heures précédentes.",
+      "disaggregation": [
+        "Âge en mois",
+        "Sexe",
+        "Résidence",
+        "Région"
+      ],
+      "sources": [
+        "OMS et UNICEF (2021), Indicators for assessing infant and young child feeding practices"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240018389"
+      ],
+      "caveats": "L'indicateur de prévalence basée sur le rappel de 24 h ne prouve pas une exclusivité continue depuis la naissance. Ne pas le confondre avec une durée d'allaitement exclusif rétrospective.",
+      "comparability": "Utiliser les mêmes questions, exceptions et tranche d'âge 0–5 mois.",
+      "status": "Définition OMS/UNICEF 2021"
+    },
+    {
+      "id": "BIO-ANEMIA",
+      "domain": "Micronutriments",
+      "name": "Prévalence de l’anémie",
+      "acronym": "Hb sous le seuil OMS adapté",
+      "population": "Définir explicitement le groupe d'âge, le sexe et le statut de grossesse",
+      "definition": "Proportion de personnes dont la concentration d'hémoglobine est inférieure au seuil OMS applicable à leur âge, sexe et statut physiologique, après prise en compte des ajustements recommandés (notamment altitude lorsque requis).",
+      "calculation": "Nombre de personnes sous le seuil OMS applicable / nombre de personnes avec mesure d'hémoglobine valide × 100. Présenter les seuils et ajustements utilisés.",
+      "unit": "Pourcentage (%) ; hémoglobine en g/L ou g/dL",
+      "threshold": "Ne pas appliquer un seuil universel. Utiliser les seuils de la directive OMS 2024 selon âge, sexe, grossesse et trimestre, ainsi que les ajustements applicables.",
+      "period": "Mesure sanguine à la date de l'enquête.",
+      "disaggregation": [
+        "Âge",
+        "Sexe",
+        "Grossesse et trimestre",
+        "Altitude",
+        "Région"
+      ],
+      "sources": [
+        "OMS (2024), Guideline on haemoglobin cutoffs to define anaemia in individuals and populations"
+      ],
+      "links": [
+        "https://www.who.int/publications/i/item/9789240088542"
+      ],
+      "caveats": "La méthode de prélèvement, l'appareil, le contrôle qualité, l'altitude et les seuils versionnés influencent l'estimation. Ne pas mélanger des séries calculées avec des seuils OMS différents sans recalcul.",
+      "comparability": "Exiger la même version des seuils, les mêmes ajustements, populations comparables et méthodes de mesure documentées.",
+      "status": "Directive OMS 2024 – seuils dépendants du groupe"
+    },
+    {
+      "id": "LBW",
+      "domain": "Santé maternelle et néonatale",
+      "name": "Faible poids de naissance",
+      "acronym": "FPN < 2 500 g",
+      "population": "Nouveau-nés vivants avec poids de naissance disponible et mesure suffisamment proche de la naissance selon protocole",
+      "definition": "Proportion de naissances vivantes dont le poids à la naissance est inférieur à 2 500 grammes, indépendamment de l'âge gestationnel.",
+      "calculation": "Nombre de naissances vivantes pesant < 2 500 g / nombre de naissances vivantes avec poids de naissance connu × 100. Préciser la part des poids manquants.",
+      "unit": "Pourcentage (%) ; grammes",
+      "threshold": "< 2 500 g ; très faible poids < 1 500 g ; extrêmement faible poids < 1 000 g, selon les classifications OMS usuelles.",
+      "period": "Poids mesuré à la naissance ou documenté ; préciser le délai après l'accouchement.",
+      "disaggregation": [
+        "Sexe",
+        "Âge gestationnel si disponible",
+        "Lieu d'accouchement",
+        "Région",
+        "Type de mesure"
+      ],
+      "sources": [
+        "OMS – Low birth weight"
+      ],
+      "links": [
+        "https://www.who.int/data/nutrition/nlis/info/low-birth-weight"
+      ],
+      "caveats": "Le poids déclaré par la mère, recopié d'un carnet ou mesuré à la naissance n'a pas la même qualité. L'absence de poids est souvent non aléatoire et peut biaiser la prévalence.",
+      "comparability": "Comparer la source du poids, le délai de mesure, la couverture des naissances à domicile et la gestion des données manquantes.",
+      "status": "Définition OMS"
+    },
+    {
+      "id": "HFIAS",
+      "domain": "Sécurité alimentaire",
+      "name": "Score d'accès alimentaire des ménages",
+      "acronym": "HFIAS",
+      "population": "Ménages ; répondant informé des expériences alimentaires du ménage",
+      "definition": "Échelle d'expérience de l'insécurité alimentaire des ménages basée sur neuf questions de survenue et leur fréquence au cours des quatre semaines précédentes.",
+      "calculation": "Score de fréquence HFIAS calculé selon le guide : chaque item reçoit le codage prévu selon occurrence et fréquence ; score total usuel de 0 à 27. Les catégories d'insécurité alimentaire doivent être établies selon l'algorithme et les règles du guide, pas par seuil improvisé.",
+      "unit": "Score (0–27) et catégories selon guide",
+      "threshold": "Aucun seuil universel improvisé. Utiliser l'algorithme de catégorisation HFIAS du guide officiel et documenter les adaptations locales.",
+      "period": "Quatre semaines précédant l'entretien.",
+      "disaggregation": [
+        "Taille du ménage",
+        "Sexe du chef de ménage",
+        "Zone",
+        "Statut socioéconomique"
+      ],
+      "sources": [
+        "Coates, Swindale & Bilinsky (2007), Household Food Insecurity Access Scale (HFIAS) for Measurement of Household Food Access"
+      ],
+      "links": [
+        "https://www.fantaproject.org/monitoring-and-evaluation/household-food-insecurity-access-scale-hfias"
+      ],
+      "caveats": "HFIAS mesure l'expérience d'accès alimentaire au niveau du ménage ; ce n'est ni une mesure directe de consommation individuelle, ni un indicateur anthropométrique. Les traductions et adaptations doivent être documentées.",
+      "comparability": "Même version du questionnaire, période de rappel, traduction validée et algorithme de score/catégorie.",
+      "status": "Guide méthodologique FANTA"
+    }
+  ]
+}
