@@ -469,7 +469,21 @@ close("R → JavaScript : logistique intercept",rLogit.beta[0],rReference.logit_
 close("R → JavaScript : logistique pente",rLogit.beta[1],rReference.logit_slope,1e-6);
 close("R → JavaScript : logistique OR",rLogit.coefficients[1].or,rReference.logit_or,1e-6);
 close("R → JavaScript : logistique rapport de vraisemblance",rLogit.lr,rReference.logit_lr,1e-6);
+
 close("R → JavaScript : logistique p globale",rLogit.p,rReference.logit_p,1e-6);
+const rMannWhitney = context.__api.rankTestStats([[1,2,2,3],[2,3,4,4]]);
+close("R → JavaScript : Mann–Whitney U",rMannWhitney.U,rReference.mw_u,1e-10);
+close("R → JavaScript : Mann–Whitney Z corrigé",rMannWhitney.z,rReference.mw_z,1e-8);
+close("R → JavaScript : Mann–Whitney p",rMannWhitney.p,rReference.mw_p,1e-8);
+const rKruskalTies = context.__api.rankTestStats([[1,2,2,3],[2,3,4,4],[5,6,6,7]]);
+close("R → JavaScript : Kruskal H avec ex æquo",rKruskalTies.H,rReference.kw_tie_h,1e-8);
+close("R → JavaScript : Kruskal p avec ex æquo",rKruskalTies.p,rReference.kw_tie_p,1e-8);
+const rKappa = context.__api.dyadAgreementStats([
+ {m:5,c:5},{m:5,c:4},{m:4,c:5},{m:4,c:4}
+]);
+close("R → JavaScript : accord observé",rKappa.observedAgreement,rReference.agreement,1e-12);
+close("R → JavaScript : Kappa de Cohen",rKappa.kappa,rReference.kappa,1e-12);
+
 
 
 
