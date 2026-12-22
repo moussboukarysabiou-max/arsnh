@@ -97,8 +97,23 @@ cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, K
 
 # Export machine-readable des références : consommé par les tests JavaScript.
 # Les valeurs sont recalculées par R à chaque exécution CI.
+
+# Diagnostics OLS sur un modèle multiple non singulier.
+dx1 <- c(-3,-2,-1,0,1,2,3,4,5,6,7,8)
+dx2 <- c(2,1,3,2,5,4,6,5,8,7,9,10)
+dy <- c(4,3,5,4,7,6,8,7,11,9,12,13)
+ols_diag_ref <- lm(dy ~ dx1 + dx2)
+hat_ref <- hatvalues(ols_diag_ref)
+cook_ref <- cooks.distance(ols_diag_ref)
+rstudent_ref <- rstudent(ols_diag_ref)
+dw_ref <- sum(diff(residuals(ols_diag_ref))^2)/sum(residuals(ols_diag_ref)^2)
+vif_ref <- c(1/(1-summary(lm(dx1~dx2))$r.squared),
+             1/(1-summary(lm(dx2~dx1))$r.squared))
+bp_aux_ref <- lm(I(residuals(ols_diag_ref)^2) ~ dx1 + dx2)
+bp_lm_ref <- length(dy)*summary(bp_aux_ref)$r.squared
+
 reference_json <- sprintf(
-  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g,"mw_u":%.17g,"mw_z":%.17g,"mw_p":%.17g,"kw_tie_h":%.17g,"kw_tie_p":%.17g,"kappa":%.17g,"agreement":%.17g,"bf_f":%.17g,"bf_df1":%.17g,"bf_df2":%.17g,"bf_p":%.17g,"chi2":%.17g,"chi2_p":%.17g,"cramers_v":%.17g,"chi_expected_min":%.17g,"chi_stdres_11":%.17g,"chi_stdres_23":%.17g}',
+  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g,"mw_u":%.17g,"mw_z":%.17g,"mw_p":%.17g,"kw_tie_h":%.17g,"kw_tie_p":%.17g,"kappa":%.17g,"agreement":%.17g,"bf_f":%.17g,"bf_df1":%.17g,"bf_df2":%.17g,"bf_p":%.17g,"chi2":%.17g,"chi2_p":%.17g,"cramers_v":%.17g,"chi_expected_min":%.17g,"chi_stdres_11":%.17g,"chi_stdres_23":%.17g,"ols_dw":%.17g,"ols_vif_x1":%.17g,"ols_vif_x2":%.17g,"ols_bp_lm":%.17g,"ols_bp_df":%.17g,"ols_bp_p":%.17g,"ols_lev_1":%.17g,"ols_cook_1":%.17g,"ols_rstudent_1":%.17g}',
   fisher, unname(wt$statistic), unname(wt$parameter), wt$p.value,
   unname(wa$statistic), unname(wa$parameter[2]), wa$p.value,
   unname(kw$statistic), kw$p.value,
@@ -113,6 +128,8 @@ reference_json <- sprintf(
   mw_ref$p.value, unname(kw_ref$statistic), kw_ref$p.value, kappa_ref, po,
   unname(bf_ref$statistic), unname(bf_ref$parameter[1]), unname(bf_ref$parameter[2]), bf_ref$p.value,
   unname(ch_ref$statistic), ch_ref$p.value, sqrt(unname(ch_ref$statistic)/(sum(tab_ch)*min(nrow(tab_ch)-1,ncol(tab_ch)-1))),
-  min(ch_ref$expected), unname(ch_ref$stdres[1,1]), unname(ch_ref$stdres[2,3])
+  min(ch_ref$expected), unname(ch_ref$stdres[1,1]), unname(ch_ref$stdres[2,3]),
+  dw_ref, vif_ref[1], vif_ref[2], bp_lm_ref, 2, pchisq(bp_lm_ref,2,lower.tail=FALSE),
+  unname(hat_ref[1]), unname(cook_ref[1]), unname(rstudent_ref[1])
 )
 writeLines(reference_json, "tests/references-statistiques.json", useBytes=TRUE)
