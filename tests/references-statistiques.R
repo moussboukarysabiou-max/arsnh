@@ -24,6 +24,14 @@ kw <- kruskal.test(value ~ group, data = d)
 near(unname(kw$statistic), 10.296516516516522, tol = 1e-8, label = "Kruskal-Wallis H")
 near(cor(c(1, 2, 3, 4), c(2, 4, 6, 8), method = "pearson"), 1, label = "Pearson r")
 
+# Tests non paramétriques : mêmes groupes que le banc JavaScript, recalculés sous R.
+g_mw <- list(c(1, 2, 2, 3), c(2, 3, 4, 4))
+mw_ref <- wilcox.test(g_mw[[1]], g_mw[[2]], exact = FALSE, correct = TRUE)
+near(mw_ref$p.value, 0.13416918012812584, tol = 1e-8, label = "Mann-Whitney p avec ex aequo")
+g_kw <- list(c(1, 2, 2, 3), c(2, 3, 4, 4), c(5, 6, 6, 7))
+kw_ref <- kruskal.test(g_kw)
+near(unname(kw_ref$statistic), 8.762544802867387, tol = 1e-8, label = "Kruskal-Wallis H corrige")
+near(kw_ref$p.value, 0.012509431471820022, tol = 1e-8, label = "Kruskal-Wallis p")
 # Régression linéaire multiple : jeu de référence simple, sans dépendance externe.
 x <- 1:6
 y <- c(2, 4, 5, 4, 5, 7)
