@@ -78,12 +78,12 @@ const dyadRows=[];
 for(let i=0;i<12;i++){
  const m=Array.from({length:10},(_,j)=>((i+j*3)%7<3?1:0));
  const ch=Array.from({length:8},(_,j)=>((i+j*2)%6<3?1:0));
- dyadRows.push([String(i+1),...m,...ch]);
+ dyadRows.push([String(i+1),...m,...ch,30,12,0]);
 }
-dyadRows.push(["",...Array(18).fill(0)]);
-dyadRows.push(["DUP",...Array(18).fill(1)],["DUP",...Array(18).fill(0)]);
-dyadRows.push(["MISS",...Array(18).fill("")]);
-const preparedDyad=dyadPreparePairs(dyadRows,0,Array.from({length:10},(_,i)=>i+1),Array.from({length:8},(_,i)=>i+11));
+dyadRows.push(["",...Array(18).fill(0),30,12,0]);
+dyadRows.push(["DUP",...Array(18).fill(1),30,12,0],["DUP",...Array(18).fill(0),30,12,0]);
+dyadRows.push(["MISS",...Array(18).fill(""),30,12,0]);
+const preparedDyad=dyadPreparePairs(dyadRows,0,Array.from({length:10},(_,i)=>i+1),Array.from({length:8},(_,i)=>i+11),{motherAgeCol:19,childAgeCol:20,pregnancyCol:21,childAgeUnit:"months"});
 assert.equal(preparedDyad.error,undefined);
 assert.equal(preparedDyad.pairs.length,12);
 assert.equal(preparedDyad.excluded,2);
