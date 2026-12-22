@@ -685,6 +685,26 @@ function logisticModelDiagnostics(model,Y,threshold=0.5){
  if(Math.min(events,nonEvents)<10)warnings.push("Moins de 10 observations dans au moins une classe : métriques et estimation potentiellement instables.");
  return {n,events,nonEvents,threshold,confusion:{tp,fp,tn,fn},sensitivity,specificity,ppv,npv,accuracy,f1,brier:brier/n,auc,roc,calibration,warnings};
 }
+function logisticKFoldCV(X,Y,folds=5){
+ if(!Array.isArray(X)||!Array.isArray(Y)||X.length!==Y.length||Y.length<20||Y.some(v=>v!==0&&v!==1)||!Number.isInteger(folds)||folds<2||folds>10||X.some(r=>!Array.isArray(r)||r.some(v=>!Number.isFinite(v))))return {error:"donnees"};
+ const classes=[Y.map((v,i)=>v===0?i:null).filter(v=>v!==null),Y.map((v,i)=>v===1?i:null).filter(v=>v!==null)];
+ if(classes.some(a=>a.length<folds+5))return {error:"effectif",message:"Chaque classe doit contenir au moins folds + 5 observations pour conserver au moins cinq événements et cinq non-événements dans chaque échantillon d’apprentissage."};
+ const assignment=Array(Y.length).fill(-1);
+ classes.forEach((ids,ci)=>ids.forEach((id,j)=>{assignment[id]=(j+ci)%folds;}));
+ const predictions=Array(Y.length).fill(null),foldResults=[];
+ for(let f=0;f<folds;f++){
+  const train=[],test=[];
+  Y.forEach((_,i)=>(assignment[i]===f?test:train).push(i));
+  const model=fitLogisticModel(train.map(i=>X[i]),train.map(i=>Y[i]));
+  if(model.error)return {error:"ajustement",fold:f+1,cause:model.error};
+  test.forEach((id,j)=>{predictions[id]=model.prob[j];});
+  foldResults.push({fold:f+1,nTrain:train.length,nTest:test.length,eventsTrain:train.reduce((s,i)=>s+Y[i],0),eventsTest:test.reduce((s,i)=>s+Y[i],0)});
+ }
+ if(predictions.some(v=>!Number.isFinite(v)))return {error:"prediction"};
+ const diagnostics=logisticModelDiagnostics({prob:predictions},Y,0.5);
+ if(diagnostics.error)return diagnostics;
+ return {folds,predictions,diagnostics,foldResults,method:"validation croisée stratifiée, k plis, affectation déterministe"};
+}
 function runLogit(){
  const yi=Number($("logitY").value),pred=advPairs("logitPredictors");
  if($("logitY").value===""||!pred.length||pred.includes(yi)){$("logitResult").innerHTML='<p class="error-text">Choisissez une variable binaire et au moins un prédicteur quantitatif différent.</p>';return;}
@@ -695,7 +715,8 @@ function runLogit(){
  if(model.error){const messages={effectif:"Effectif insuffisant : disposer d’au moins cinq événements et cinq non-événements (seuil indicatif, non garantie de stabilité).",evenements:"Nombre d’événements ou de non-événements insuffisant.",singuliere:"Matrice singulière : prédicteurs colinéaires ou non identifiables.",convergence:"Le modèle n’a pas convergé. Une séparation complète/quasi complète, une colinéarité ou des valeurs extrêmes sont possibles.",variance:"Matrice de variance-covariance invalide : erreurs-types non positives ou non finies."};$("logitResult").innerHTML='<p class="error-text">'+messages[model.error]+'</p>';return;}
  const coef=model.coefficients.map((v,j)=>[j===0?"Constante":headers[pred[j-1]],fmt(v.estimate,4),fmt(v.se,4),fmt(v.or,3),fmt(v.ciLow,3)+" à "+fmt(v.ciHigh,3),v.p<.0001?"< 0,0001":fmt(v.p,4)]);
  const diag=logisticModelDiagnostics(model,Y,0.5);
- $("logitResult").innerHTML=resultKpis([["N analysé",model.n],["Événements (Y = 1)",model.events],["-2 log-vraisemblance",fmt(-2*model.logLik,3)],["Test du rapport de vraisemblance",fmt(model.lr,3)],["ddl",model.df],["p globale",model.p<.0001?"< 0,0001":fmt(model.p,4)],["AUC apparente",fmt(diag.auc,3)],["Brier apparent",fmt(diag.brier,3)],["Sensibilité",fmt(diag.sensitivity,3)],["Spécificité",fmt(diag.specificity,3)]])+table(["Paramètre","Coefficient B","Erreur-type","OR ajusté","IC 95 % OR","p (Wald)"],coef)+table(["Matrice de confusion","Prédit 0","Prédit 1"],[["Observé 0",diag.confusion.tn,diag.confusion.fp],["Observé 1",diag.confusion.fn,diag.confusion.tp]])+table(["Groupe de calibration","N","Probabilité moyenne","Fréquence observée"],diag.calibration.map((r,i)=>["Groupe "+(i+1),r.n,fmt(r.meanPredicted,3),fmt(r.observed,3)]))+diag.warnings.map(w=>'<p class="warning">'+esc(w)+'</p>').join("")+'<p class="muted">Référence Y = 0 : '+esc(levels[0])+' ; événement Y = 1 : '+esc(levels[1])+'. Seuil descriptif 0,50. AUC et Brier calculés sur les données d’estimation : performances apparentes, non validées hors échantillon. IC de Wald et tests asymptotiques ; séparation non résolue automatiquement.</p>';
+ const cv=logisticKFoldCV(X,Y,5);
+ $("logitResult").innerHTML=resultKpis([["N analysé",model.n],["Événements (Y = 1)",model.events],["-2 log-vraisemblance",fmt(-2*model.logLik,3)],["Test du rapport de vraisemblance",fmt(model.lr,3)],["ddl",model.df],["p globale",model.p<.0001?"< 0,0001":fmt(model.p,4)],["AUC apparente",fmt(diag.auc,3)],["Brier apparent",fmt(diag.brier,3)],["Sensibilité",fmt(diag.sensitivity,3)],["Spécificité",fmt(diag.specificity,3)],["AUC validation croisée",cv.error?"Non calculable":fmt(cv.diagnostics.auc,3)],["Brier validation croisée",cv.error?"Non calculable":fmt(cv.diagnostics.brier,3)],["Sensibilité CV",cv.error?"Non calculable":fmt(cv.diagnostics.sensitivity,3)],["Spécificité CV",cv.error?"Non calculable":fmt(cv.diagnostics.specificity,3)]])+table(["Paramètre","Coefficient B","Erreur-type","OR ajusté","IC 95 % OR","p (Wald)"],coef)+table(["Matrice de confusion","Prédit 0","Prédit 1"],[["Observé 0",diag.confusion.tn,diag.confusion.fp],["Observé 1",diag.confusion.fn,diag.confusion.tp]])+table(["Groupe de calibration","N","Probabilité moyenne","Fréquence observée"],diag.calibration.map((r,i)=>["Groupe "+(i+1),r.n,fmt(r.meanPredicted,3),fmt(r.observed,3)]))+diag.warnings.map(w=>'<p class="warning">'+esc(w)+'</p>').join("")+'<p class="muted">Référence Y = 0 : '+esc(levels[0])+' ; événement Y = 1 : '+esc(levels[1])+'. Seuil descriptif 0,50. AUC et Brier apparents sont calculés sur les données d’estimation. Les indicateurs CV proviennent de prédictions hors pli (5 plis stratifiés) ; ils restent sensibles à la taille et à la représentativité de l’échantillon. IC de Wald et tests asymptotiques ; séparation non résolue automatiquement.</p>';
  logResult("Régression logistique — "+headers[yi],[["Référence Y=0",levels[0]],["Événement Y=1",levels[1]],["N",model.n],["Événements",model.events],["-2 log-vraisemblance",-2*model.logLik],["Rapport de vraisemblance",model.lr],["ddl",model.df],["p globale",model.p],...coef.map(r=>["Paramètre "+r[0],"B="+r[1]+"; OR="+r[3]+"; IC95="+r[4]+"; p="+r[5]])]);
 }
 function advRankAll(groups){const flat=groups.flat(),r=advRank(flat),out=[];let offset=0;groups.forEach(g=>{out.push(r.slice(offset,offset+g.length));offset+=g.length;});return out;}
