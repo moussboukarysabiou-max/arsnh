@@ -57,9 +57,10 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
+const {fitLogisticModel}=context.__api;
 
 
 
@@ -79,6 +80,21 @@ close("Régression linéaire — borne basse IC pente",lm.coefficients[1].ci.low
 close("Régression linéaire — borne haute IC pente",lm.coefficients[1].ci.high,1.35436061,1e-7);
 assert.equal(fitLinearModel([[1,1],[1,2],[1,3]],[1,2,3]).error,"effectif");
 assert.equal(fitLinearModel([[1,1],[1,1],[1,1],[1,1]],[1,2,3,4]).error,"singuliere");
+const lx=[],ly=[];
+const eventCounts=[1,2,4,6,7];
+for(let gi=0;gi<5;gi++){const xv=gi-2;for(let z=0;z<8;z++){lx.push([1,xv]);ly.push(z<eventCounts[gi]?1:0);}}
+const logit=fitLogisticModel(lx,ly);
+assert.equal(logit.error,undefined);
+close("Logistique — pente",logit.beta[1],1.012001065497741,1e-7);
+close("Logistique — OR",logit.coefficients[1].or,2.751100643201572,1e-7);
+close("Logistique — ET pente",logit.coefficients[1].se,0.320654825805628,1e-7);
+close("Logistique — IC bas OR",logit.coefficients[1].ciLow,1.467454336116204,1e-7);
+close("Logistique — IC haut OR",logit.coefficients[1].ciHigh,5.157608358059847,1e-7);
+close("Logistique — rapport vraisemblance",logit.lr,14.276756653590176,1e-7);
+close("Logistique — p globale",logit.p,0.00015780147072235294,1e-8);
+assert.equal(fitLogisticModel([[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9]], [1,1,1,1,1,0,0,0,0,0]).error,"evenements");
+assert.equal(fitLogisticModel(Array.from({length:20},(_,i)=>[1,i]),Array.from({length:20},(_,i)=>i<10?1:0)).error,"convergence");
+
 passed+=9;
 
 const {rankTestStats,advRankAll}=context.__api;
