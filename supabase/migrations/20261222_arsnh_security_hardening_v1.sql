@@ -172,6 +172,14 @@ for each row execute function public.arsnh_write_audit_log();
 revoke insert, update, delete on public.arsnh_audit_logs from authenticated;
 grant select on public.arsnh_audit_logs to authenticated;
 
+
+-- 7) Les fonctions de déclencheur ne sont pas des fonctions d'API.
+-- Leur exécution par les triggers reste possible; aucun rôle applicatif
+-- ne doit pouvoir les invoquer directement.
+revoke all on function public.arsnh_guard_enrollment_identity() from public, anon, authenticated;
+revoke all on function public.arsnh_guard_course_department() from public, anon, authenticated;
+revoke all on function public.arsnh_write_audit_log() from public, anon, authenticated;
+
 commit;
 
 -- Contrôle post-migration conseillé :
