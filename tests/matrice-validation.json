@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-22",
+  "repository": "moussboukarysabiou-max/arsnh",
+  "laboratory": "laboratoire-donnees.html",
+  "overall_status": "validation_technique_partielle",
+  "certification_claim_permitted": false,
+  "spss_execution_in_current_ci": false,
+  "methods": [
+    {
+      "id": "descriptives",
+      "name": "Statistiques descriptives et quantiles",
+      "evidence": "tests/validation-statistique.cjs",
+      "status": "tests_unitaires"
+    },
+    {
+      "id": "distribution_t_f_chi2",
+      "name": "Fonctions de survie t, F et khi-deux",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "welch_t",
+      "name": "Test t de Welch, ddl, p et IC",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "welch_anova",
+      "name": "ANOVA de Welch",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "mann_whitney",
+      "name": "Mann–Whitney avec ex aequo et correction",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "kruskal_wallis",
+      "name": "Kruskal–Wallis avec correction des ex aequo",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "fisher_chi2",
+      "name": "Fisher exact et khi-deux",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R_partielle"
+    },
+    {
+      "id": "correlations",
+      "name": "Pearson et Spearman",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R_partielle"
+    },
+    {
+      "id": "linear_regression",
+      "name": "Régression linéaire simple",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "linear_diagnostics",
+      "name": "Diagnostics OLS",
+      "evidence": "tests/validation-statistique.cjs",
+      "status": "tests_unitaires"
+    },
+    {
+      "id": "logistic_regression",
+      "name": "Régression logistique",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R"
+    },
+    {
+      "id": "logistic_diagnostics_cv",
+      "name": "Diagnostics logistiques et validation croisée",
+      "evidence": "tests/validation-statistique.cjs",
+      "status": "tests_unitaires"
+    },
+    {
+      "id": "mother_child_agreement",
+      "name": "Concordance mère-enfant : Spearman, accord et kappa",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R_partielle"
+    },
+    {
+      "id": "import_security",
+      "name": "Import CSV, limites et neutralisation XSS/formules",
+      "evidence": "tests/validation-statistique.cjs; tests/navigateur-laboratoire.cjs",
+      "status": "tests_unitaires_et_navigateur"
+    },
+    {
+      "id": "plots_exports",
+      "name": "Graphiques et exports CSV/XLSX/DOCX/PNG",
+      "evidence": "tests/navigateur-laboratoire.cjs",
+      "status": "parcours_navigateur"
+    },
+    {
+      "id": "webr",
+      "name": "Initialisation WebR, synchronisation, exécution et graphique",
+      "evidence": "tests/navigateur-laboratoire.cjs",
+      "status": "parcours_navigateur"
+    }
+  ],
+  "required_next_evidence": [
+    "Comparer chaque méthode avec des sorties R archivées et mêmes conventions.",
+    "Créer des fixtures partagées entre R et JavaScript plutôt que des constantes recopiées.",
+    "Ajouter des cas de référence pour toutes les méthodes et options exposées dans l'interface.",
+    "Exécuter SPSS sur une installation autorisée et archiver version, syntaxe, données et sorties.",
+    "Vérifier le contenu interne des exports et les performances aux limites.",
+    "Publier le rapport de validation généré par CI à chaque version."
+  ]
+}
