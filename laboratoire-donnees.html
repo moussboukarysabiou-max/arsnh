@@ -697,7 +697,11 @@ function logisticKFoldCV(X,Y,folds=5){
   Y.forEach((_,i)=>(assignment[i]===f?test:train).push(i));
   const model=fitLogisticModel(train.map(i=>X[i]),train.map(i=>Y[i]));
   if(model.error)return {error:"ajustement",fold:f+1,cause:model.error};
-  test.forEach((id,j)=>{predictions[id]=model.prob[j];});
+  test.forEach(id=>{
+   const eta=X[id].reduce((sum,value,j)=>sum+value*model.beta[j],0);
+   const boundedEta=Math.max(-30,Math.min(30,eta));
+   predictions[id]=1/(1+Math.exp(-boundedEta));
+  });
   foldResults.push({fold:f+1,nTrain:train.length,nTest:test.length,eventsTrain:train.reduce((s,i)=>s+Y[i],0),eventsTest:test.reduce((s,i)=>s+Y[i],0),beta:[...model.beta]});
  }
  if(predictions.some(v=>!Number.isFinite(v)))return {error:"prediction"};
