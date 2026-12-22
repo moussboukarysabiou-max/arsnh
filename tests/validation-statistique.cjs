@@ -24,7 +24,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number};", context);
+vm.runInContext(source + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function closeRelative(name, actual, expected, tol=1e-8) {
@@ -40,6 +40,13 @@ function close(name, actual, expected, tol=1e-8) {
   passed++;
 }
 
+
+close("Moyenne arithmétique",context.__api.mean([1,2,3,4]),2.5,1e-12);
+close("Médiane paire",context.__api.median([1,2,3,4]),2.5,1e-12);
+close("Médiane impaire",context.__api.median([1,2,3,4,5]),3,1e-12);
+close("Écart-type échantillonnal",context.__api.sd([1,2,3,4],2.5),Math.sqrt(5/3),1e-12);
+close("Quantile Q1 méthode type 7",context.__api.quantileSorted([1,2,3,4],.25),1.75,1e-12);
+close("Quantile Q3 méthode type 7",context.__api.quantileSorted([1,2,3,4],.75),3.25,1e-12);
 close("Nombre décimal français",context.__api.number("12,75"),12.75,1e-12);
 close("Nombre décimal international",context.__api.number("12.75"),12.75,1e-12);
 close("Milliers français",context.__api.number("1 234,56"),1234.56,1e-12);
