@@ -95,6 +95,44 @@ const assert = require("node:assert/strict");
     const npText = await page.locator("#npResult").innerText();
     assert.match(npText, /Kruskal–Wallis|Mann–Whitney/, "Résultat non paramétrique attendu. Contenu : " + npText);
 
+    // Test d'intégration du module de concordance mère-enfant.
+    const dyadHeaders = ["id", ...Array.from({length:10}, (_,i) => "m"+(i+1)), ...Array.from({length:8}, (_,i) => "c"+(i+1))];
+    const dyadRows = [dyadHeaders.join(";")];
+    const makeDyad = i => [String(i),
+      ...Array.from({length:10}, (_,j) => ((i*3+j*5+Math.floor(i/4))%11)<6 ? 1 : 0),
+      ...Array.from({length:8}, (_,j) => ((i*5+j*3+Math.floor(i/3))%9)<5 ? 1 : 0)
+    ].join(";");
+    for (let i=1;i<=40;i++) dyadRows.push(makeDyad(i));
+    dyadRows.push(makeDyad(1)); // identifiant dupliqué : les deux lignes doivent être exclues.
+    const missingDyad = makeDyad(41).split(";");
+    missingDyad[5] = "";
+    dyadRows.push(missingDyad.join(";"));
+    await page.locator("#fileInput").setInputFiles({
+      name:"concordance_mere_enfant_reference.csv",
+      mimeType:"text/csv",
+      buffer:Buffer.from(dyadRows.join("\\n"),"utf8")
+    });
+    await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "42");
+    await page.locator("#dyadIdCol").waitFor({state:"visible"});
+    assert.equal(await page.locator("#dyadIdCol").inputValue(),"0");
+    assert.equal(await page.locator("#dyad_m1").inputValue(),"1");
+    assert.equal(await page.locator("#dyad_m10").inputValue(),"10");
+    assert.equal(await page.locator("#dyad_c1").inputValue(),"11");
+    assert.equal(await page.locator("#dyad_c8").inputValue(),"18");
+    await page.locator("#runDyadAnalysis").click();
+    await page.waitForFunction(() => /Analyse terminée/.test(document.querySelector("#dyadStatus")?.textContent || ""));
+    const dyadText = await page.locator("#dyadResults").innerText();
+    assert.match(await page.locator("#dyadStatus").innerText(), /40 couples valides sur 42 lignes/);
+    assert.match(dyadText, /Kappa de Cohen/);
+    assert.match(dyadText, /Spearman/);
+    assert.match(dyadText, /2 ligne\(s\).*identifiants dupliqués/);
+    assert.match(dyadText, /1 ligne\(s\).*identifiant manquant/);
+    const [dyadDownload] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator("#exportDyadResults").click()
+    ]);
+    assert.match(dyadDownload.suggestedFilename(), /analyse_concordance_mere_enfant_arsnh.*\\.csv/);
+
     // Test réel du moteur WebR : initialisation WASM, synchronisation et calcul R.
     await page.locator("#arsnhRInit").click();
     await page.waitForFunction(() => /Moteur R prêt/i.test(document.querySelector("#arsnhRStatus")?.textContent || "") ||
