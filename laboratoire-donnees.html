@@ -397,7 +397,32 @@ function isId(name){return /(^id$|_id$|identifiant|code$|telephone|téléphone)/
 function numericColumns(){const result=[];headers.forEach((h,i)=>{if(isId(h))return;const vals=records.map(r=>r[i]).filter(v=>!missing(v));if(!vals.length)return;const nums=vals.map(number);if(nums.every(v=>v!==null))result.push({name:h,index:i,values:nums});});return result;}
 function categoricalColumns(){return headers.map((h,i)=>{const vals=records.map(r=>r[i]).filter(v=>!missing(v));if(!vals.length||vals.every(v=>number(v)!==null))return null;return {name:h,index:i};}).filter(Boolean);}
 function setDataset(h,r,name){headers=h;records=r;originalHeaders=[...h];originalRecords=r.map(x=>[...x]);currentFileName=(name||"donnees_arsnh").replace(/\.[^.]+$/,"").replace(/[^a-zA-Z0-9_-]/g,"_");statisticalLog=[];$("analysisArea").hidden=false;$("cleanStatus").textContent="Base initiale chargée. Aucune modification de nettoyage.";render();if(typeof renderDyadMapping==="function")renderDyadMapping();}
-function importRows(data,name){if(data.length<2)throw new Error("Le fichier doit contenir un en-tête et au moins une observation.");let h=data[0].map((v,i)=>String(v??"").trim()||"Variable_"+(i+1)),count={};h=h.map(x=>{count[x]=(count[x]||0)+1;return count[x]>1?x+"_"+count[x]:x;});const r=data.slice(1).map(row=>h.map((_,i)=>String(row[i]??"").trim())).filter(row=>row.some(v=>!missing(v)));if(!r.length)throw new Error("Aucune observation exploitable.");importRows._lastName=name;setDataset(h,r,name);}
+function normalizeImportRows(data){
+ if(!Array.isArray(data)||data.length<2)throw new Error("Le fichier doit contenir un en-tête et au moins une observation.");
+ const rawHeader=Array.isArray(data[0])?data[0]:[];
+ const used=new Set();
+ const h=rawHeader.map((v,i)=>{
+  const base=String(v??"").trim()||"Variable_"+(i+1);
+  let candidate=base,suffix=2;
+  while(used.has(candidate)){candidate=base+"_"+suffix;suffix++;}
+  used.add(candidate);return candidate;
+ });
+ if(!h.length)throw new Error("Le fichier ne contient aucune colonne.");
+ const r=data.slice(1).map((row,index)=>{
+  const cells=Array.isArray(row)?[...row]:[];
+  while(cells.length>h.length&&missing(cells[cells.length-1]))cells.pop();
+  if(cells.length>h.length)throw new Error("Ligne "+(index+2)+" : "+cells.length+" colonnes détectées alors que l’en-tête en contient "+h.length+". Vérifiez le séparateur ou les cellules supplémentaires.");
+  while(cells.length<h.length)cells.push("");
+  return h.map((_,i)=>String(cells[i]??"").trim());
+ }).filter(row=>row.some(v=>!missing(v)));
+ if(!r.length)throw new Error("Aucune observation exploitable.");
+ return {headers:h,records:r};
+}
+function importRows(data,name){
+ const normalized=normalizeImportRows(data);
+ importRows._lastName=name;
+ setDataset(normalized.headers,normalized.records,name);
+}
 function svgBars(title,labels,values,opts={}){if(!values.length)return '<div class="empty">Aucune donnée à représenter.</div>';const max=Math.max(1,...values),w=640,row=34,left=150,top=34,h=top+values.length*row+18;let out='<div class="viz-card"><h3>'+esc(title)+'</h3><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'">';values.forEach((v,i)=>{const y=top+i*row,bw=(w-left-65)*v/max;out+='<text x="'+(left-10)+'" y="'+(y+17)+'" text-anchor="end" font-size="12" fill="#26352d">'+esc(String(labels[i]).slice(0,22))+'</text><rect x="'+left+'" y="'+(y+3)+'" width="'+Math.max(1,bw)+'" height="19" rx="4" fill="'+(opts.gold?'#c59639':'#28634d')+'"/><text x="'+(left+bw+7)+'" y="'+(y+18)+'" font-size="12" fill="#26352d">'+esc(opts.format?opts.format(v):String(Number(v.toFixed(2))))+'</text>'});return out+'</svg>'+(opts.note?'<p class="viz-note">'+esc(opts.note)+'</p>':'')+'</div>'}
 function quantileSorted(a,p){if(!a.length)return NaN;const x=(a.length-1)*p,i=Math.floor(x),f=x-i;return a[i+1]===undefined?a[i]:a[i]+f*(a[i+1]-a[i]);}
 function boxplotHTML(values,title){const x=values.filter(Number.isFinite).sort((a,b)=>a-b);if(x.length<2)return '<div class="empty">Effectif insuffisant pour le diagramme en boîte.</div>';const q1=quantileSorted(x,.25),med=quantileSorted(x,.5),q3=quantileSorted(x,.75),iqr=q3-q1,lo=x.find(v=>v>=q1-1.5*iqr),hi=[...x].reverse().find(v=>v<=q3+1.5*iqr),min=x[0],max=x[x.length-1],w=680,h=150,L=48,R=24,y=72,span=max-min||1,X=v=>L+(v-min)/span*(w-L-R);let z='<div class="viz-card"><h3>'+esc(title)+'</h3><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'"><line x1="'+L+'" y1="'+y+'" x2="'+(w-R)+'" y2="'+y+'" stroke="#aab9af"/><line x1="'+X(lo)+'" y1="'+y+'" x2="'+X(q1)+'" y2="'+y+'" stroke="#28634d" stroke-width="3"/><line x1="'+X(q3)+'" y1="'+y+'" x2="'+X(hi)+'" y2="'+y+'" stroke="#28634d" stroke-width="3"/><line x1="'+X(lo)+'" y1="58" x2="'+X(lo)+'" y2="86" stroke="#28634d" stroke-width="2"/><line x1="'+X(hi)+'" y1="58" x2="'+X(hi)+'" y2="86" stroke="#28634d" stroke-width="2"/><rect x="'+X(q1)+'" y="43" width="'+Math.max(1,X(q3)-X(q1))+'" height="58" fill="#dcebe0" stroke="#28634d" stroke-width="2"/><line x1="'+X(med)+'" y1="43" x2="'+X(med)+'" y2="101" stroke="#c59639" stroke-width="3"/><text x="'+L+'" y="125" font-size="11" fill="#536259">'+fmt(min,2)+'</text><text x="'+X(q1)+'" y="30" text-anchor="middle" font-size="11" fill="#26352d">Q1 '+fmt(q1,2)+'</text><text x="'+X(med)+'" y="18" text-anchor="middle" font-size="11" fill="#8a641f">Médiane '+fmt(med,2)+'</text><text x="'+X(q3)+'" y="30" text-anchor="middle" font-size="11" fill="#26352d">Q3 '+fmt(q3,2)+'</text><text x="'+(w-R)+'" y="125" text-anchor="end" font-size="11" fill="#536259">'+fmt(max,2)+'</text></svg><p class="viz-note">Boîte : intervalle interquartile. Moustaches : valeurs dans les limites de 1,5 × IQR. Les valeurs au-delà sont atypiques potentielles, à vérifier dans les données sources.</p></div>';x.forEach(v=>{if(v<lo||v>hi){const dot='<circle cx="'+X(v)+'" cy="'+(y+13)+'" r="3" fill="#a66a35"/>';z=z.replace('</svg>',dot+'</svg>');}});return z;}
