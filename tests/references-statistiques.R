@@ -84,3 +84,19 @@ eligible <- mother_age >= 15 & mother_age <= 49 &
 stopifnot(identical(eligible, c(FALSE, TRUE, TRUE, FALSE)))
 
 cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, Kruskal-Wallis, Pearson, Spearman, kappa et éligibilité dyadique.\\n")
+
+
+# Export machine-readable des références : consommé par les tests JavaScript.
+# Les valeurs sont recalculées par R à chaque exécution CI.
+reference_json <- sprintf(
+  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g}',
+  fisher, unname(wt$statistic), unname(wt$parameter), wt$p.value,
+  unname(wa$statistic), unname(wa$parameter[2]), wa$p.value,
+  unname(kw$statistic), kw$p.value,
+  cor(c(1,2,3,4),c(2,4,6,8),method="pearson"),
+  cor(score_m,score_c,method="spearman"),
+  unname(coef(lm_ref)[1]), unname(coef(lm_ref)[2]), lm_sum$r.squared,
+  unname(lm_sum$fstatistic[1]),
+  pf(lm_sum$fstatistic[1],lm_sum$fstatistic[2],lm_sum$fstatistic[3],lower.tail=FALSE)
+)
+writeLines(reference_json, "tests/references-statistiques.json", useBytes=TRUE)
