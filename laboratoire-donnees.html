@@ -695,7 +695,7 @@ function dyadPreparePairs(rows,idCol,motherCols,childCols,eligibility){
   const ma=number(r?.[e.motherAgeCol]),ca=number(r?.[e.childAgeCol]),preg=dyadBinary(r?.[e.pregnancyCol]);
   if(ma===null||ca===null||preg===null){missingEligibility++;excluded++;return;}
   const childEligible=e.childAgeUnit==="months"?(ca>=6&&ca<24):(ca>=183&&ca<730);
-  if(ma<15||ma>49||!childEligible||preg!==0){notEligible++;continue;}
+  if(ma<15||ma>49||!childEligible||preg!==0){notEligible++;return;}
   const mv=motherCols.map(i=>dyadBinary(r?.[i])),cv=childCols.map(i=>dyadBinary(r?.[i]));
   if([...mv,...cv].some(v=>v===null)){excluded++;return;}
   pairs.push({id,m:mv.reduce((a,b)=>a+b,0),c:cv.reduce((a,b)=>a+b,0),mv,cv,motherAge:ma,childAge:ca,childAgeUnit:e.childAgeUnit});
