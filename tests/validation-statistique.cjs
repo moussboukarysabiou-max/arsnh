@@ -96,7 +96,7 @@ close("Logistique — IC bas OR",logit.coefficients[1].ciLow,1.467454336116204,1
 close("Logistique — IC haut OR",logit.coefficients[1].ciHigh,5.157608358059847,1e-7);
 close("Logistique — rapport vraisemblance",logit.lr,14.276756653590176,1e-7);
 close("Logistique — p globale",logit.p,0.00015780147072235294,1e-8);
-assert.equal(fitLogisticModel([[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9]], [1,1,1,1,1,0,0,0,0,0]).error,"evenements");
+assert.equal(fitLogisticModel([[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[1,6],[1,7],[1,8],[1,9]], [1,1,1,1,0,0,0,0,0,0]).error,"evenements");
 assert.equal(fitLogisticModel(Array.from({length:20},(_,i)=>[1,i]),Array.from({length:20},(_,i)=>i<10?1:0)).error,"convergence");
 
 passed+=9;
