@@ -1,119 +1,120 @@
-* ARSNH - protocole comparatif SPSS.
-* STATUT : syntaxe préparatoire, NON EXECUTEE dans SPSS.
-* Comparer les sorties avec les fixtures R/JavaScript correspondantes.
-* Consigner version SPSS, plateforme, options, N analysé et valeurs non arrondies.
-* Ne pas comparer des tests/options différents (correction de continuité, exactitude, IC).
+* ARSNH — protocole comparatif SPSS / R / JavaScript.
+* Version 1.1 — fixtures alignées sur tests/references-statistiques.R.
+* STATUT : syntaxe préparatoire ; NON EXECUTEE dans IBM SPSS Statistics.
+* Ne pas marquer SPSS validé avant exécution réelle et archivage du .spv.
+* Paramètres communs : tests bilatéraux, alpha=.05, IC=95 %, cas complets.
+SET PRINTBACK=ON.
 
-SET PRINTBACK=ON MPRINT=ON.
-SHOW VERSION.
-
-* ------------------------------------------------------------------.
-* 1. Welch t : deux groupes indépendants.
-* Remplacer les valeurs ci-dessous par les observations exactes de la fixture R.
-DATA LIST FREE / groupe score.
+* 1. Welch indépendant : exactement x=c(2,4,5,7,8), y=c(1,2,2,3).
+DATA LIST FREE /groupe score.
 BEGIN DATA
-1 12
-1 14
-1 13
-1 15
-1 11
-2 17
-2 18
-2 16
-2 20
-2 19
+1 2
+1 4
+1 5
+1 7
+1 8
+2 1
+2 2
+2 2
+2 3
 END DATA.
-DATASET NAME ARSNH_WELCH.
-T-TEST GROUPS=groupe(1 2)
- /VARIABLES=score
- /CRITERIA=CI(.95).
+T-TEST GROUPS=groupe(1 2) /VARIABLES=score /CRITERIA=CI(.95).
+* Comparer la ligne « variances non supposées égales » à stats::t.test(var.equal=FALSE).
 
-* SPSS T-TEST produit le test de Levene et la ligne variances non égales.
-* Comparer la ligne "Equal variances not assumed" au Welch R/JS.
-* ------------------------------------------------------------------.
-
-* 2. ANOVA de Welch : trois groupes.
-DATA LIST FREE / groupe score.
+* 2. ANOVA de Welch et Brown-Forsythe : mêmes trois groupes R.
+DATA LIST FREE /groupe score.
 BEGIN DATA
-1 10
-1 11
-1 9
-1 12
-2 14
-2 15
-2 13
-2 19
-3 20
-3 21
-3 22
-3 18
+1 2
+1 4
+1 5
+1 7
+1 8
+2 1
+2 2
+2 2
+2 3
+3 6
+3 8
+3 9
+3 12
+3 13
+3 14
 END DATA.
-DATASET NAME ARSNH_WELCH_ANOVA.
 ONEWAY score BY groupe
  /STATISTICS DESCRIPTIVES HOMOGENEITY WELCH
  /MISSING ANALYSIS.
+* Brown-Forsythe R est ANOVA classique sur |score - médiane du groupe|.
+* Créer cette variable transformée par groupe avant comparaison SPSS.
 
-* 3. Kruskal-Wallis et Mann-Whitney.
-DATA LIST FREE / groupe score.
+* 3. Mann-Whitney et Kruskal-Wallis : mêmes valeurs que la fixture R.
+DATA LIST FREE /groupe score.
 BEGIN DATA
+1 1
+1 2
 1 2
 1 3
-1 3
-1 4
-2 5
-2 6
-2 6
-2 7
-3 8
-3 9
-3 9
-3 10
+2 2
+2 3
+2 4
+2 4
+3 5
+3 6
+3 6
+3 7
 END DATA.
-DATASET NAME ARSNH_NONPARAM.
 NPAR TESTS
  /K-W=score BY groupe(1 3)
  /M-W=score BY groupe(1 2)
  /MISSING ANALYSIS.
 
-* 4. Tableau 2x2, khi-deux et Fisher exact.
-DATA LIST FREE / exposition issue frequence.
+* 4. Fisher exact bilatéral : fixture R matrix(c(1,9,11,3), nrow=2).
+DATA LIST FREE /exposition issue frequence.
 BEGIN DATA
 0 0 1
 0 1 9
 1 0 11
 1 1 3
 END DATA.
-DATASET NAME ARSNH_TABLE_2X2.
 WEIGHT BY frequence.
 CROSSTABS
  /TABLES=exposition BY issue
  /STATISTICS=CHISQ PHI KAPPA
- /CELLS=COUNT EXPECTED ROW COLUMN
- /COUNT ROUND CELL.
+ /CELLS=COUNT EXPECTED ROW COLUMN.
 WEIGHT OFF.
-* Vérifier dans la sortie la disponibilité et l'option exacte de Fisher.
-* Ne pas confondre p asymptotique du khi-deux et p exact bilatéral.
+* Archiver séparément la valeur Fisher bilatérale et le khi-deux Pearson.
+* Disponibilité du calcul exact selon édition/licence SPSS et options Exact Tests.
 
-* 5. Corrélations de Pearson et Spearman.
+* 5. Tableau de contingence 2x3 : fixture R tab_ch.
+DATA LIST FREE /ligne colonne frequence.
+BEGIN DATA
+1 1 10
+1 2 20
+1 3 30
+2 1 40
+2 2 15
+2 3 25
+END DATA.
+WEIGHT BY frequence.
+CROSSTABS
+ /TABLES=ligne BY colonne
+ /STATISTICS=CHISQ PHI
+ /CELLS=COUNT EXPECTED ROW COLUMN.
+WEIGHT OFF.
+* Comparer chi2, p asymptotique, effectifs attendus, résidus standardisés ajustés.
+* V de Cramer : vérifier la définition et le dénominateur identiques.
+
+* 6. Pearson et Spearman : fixture R x=1:4, y=2*x.
 DATA LIST FREE /x y.
 BEGIN DATA
 1 2
 2 4
 3 6
 4 8
-5 10
 END DATA.
-DATASET NAME ARSNH_CORRELATIONS.
-CORRELATIONS
- /VARIABLES=x y
- /PRINT=TWOTAIL
- /MISSING=PAIRWISE.
-NONPAR CORR
- /VARIABLES=x y
- /PRINT=SPEARMAN TWOTAIL
- /MISSING=PAIRWISE.
+CORRELATIONS /VARIABLES=x y /PRINT=TWOTAIL /MISSING=PAIRWISE.
+NONPAR CORR /VARIABLES=x y /PRINT=SPEARMAN TWOTAIL /MISSING=PAIRWISE.
 
-* 6. Régression linéaire.
+* 7. Régression linéaire simple : fixture R.
 DATA LIST FREE /x y.
 BEGIN DATA
 1 2
@@ -123,59 +124,105 @@ BEGIN DATA
 5 5
 6 7
 END DATA.
-DATASET NAME ARSNH_OLS.
 REGRESSION
  /DEPENDENT y
  /METHOD=ENTER x
  /STATISTICS COEFF OUTS R ANOVA CI(95)
  /RESIDUALS DURBIN.
 
-* 7. Régression logistique binaire.
+* 8. Diagnostics OLS multiples : mêmes données de référence R dx1, dx2, dy.
+DATA LIST FREE /dx1 dx2 dy.
+BEGIN DATA
+-3 2 4
+-2 1 3
+-1 3 5
+0 2 4
+1 5 7
+2 4 6
+3 6 8
+4 5 7
+5 8 11
+6 7 9
+7 9 12
+8 10 13
+END DATA.
+REGRESSION
+ /DEPENDENT dy
+ /METHOD=ENTER dx1 dx2
+ /STATISTICS COEFF R ANOVA COLLIN TOL
+ /SAVE PRED RESID LEVER COOK SRESID
+ /RESIDUALS DURBIN.
+* Calculer Breusch-Pagan sur résidus² régressés sur dx1 et dx2.
+* Contrôler la convention de résidus studentisés (interne/externe) avant comparaison.
+
+* 9. Régression logistique : exactement le jeu R (5 niveaux de x, 8 sujets/niveau).
 DATA LIST FREE /x evenement.
 BEGIN DATA
--2 0
--2 0
--2 0
 -2 1
--1 0
--1 0
+-2 0
+-2 0
+-2 0
+-2 0
+-2 0
+-2 0
+-2 0
 -1 1
 -1 1
-0 0
-0 0
+-1 0
+-1 0
+-1 0
+-1 0
+-1 0
+-1 0
 0 1
 0 1
+0 1
+0 1
+0 0
+0 0
+0 0
+0 0
+1 1
+1 1
+1 1
+1 1
+1 1
+1 1
 1 0
-1 1
-1 1
-1 1
+1 0
 2 1
 2 1
 2 1
 2 1
+2 1
+2 1
+2 1
+2 0
 END DATA.
-DATASET NAME ARSNH_LOGISTIC.
 LOGISTIC REGRESSION VARIABLES evenement
  /METHOD=ENTER x
  /PRINT=CI(95) GOODFIT
  /CRITERIA=PIN(.05) POUT(.10) ITERATE(100) CUT(.5).
 
-* 8. Accord catégoriel / Kappa.
-DATA LIST FREE /mere enfant.
+* 10. Kappa : fixture R matrix(c(1,1,1,1), nrow=2, byrow=TRUE).
+DATA LIST FREE /mere enfant frequence.
 BEGIN DATA
-1 1
-1 2
-2 1
-2 2
-1 1
-2 2
+1 1 1
+1 2 1
+2 1 1
+2 2 1
 END DATA.
-DATASET NAME ARSNH_KAPPA.
-CROSSTABS
- /TABLES=mere BY enfant
- /STATISTICS=KAPPA
- /CELLS=COUNT ROW COLUMN.
+WEIGHT BY frequence.
+CROSSTABS /TABLES=mere BY enfant /STATISTICS=KAPPA /CELLS=COUNT ROW COLUMN.
+WEIGHT OFF.
 
-* Fin du protocole. Archiver les tableaux de sortie SPSS et le fichier .spv.
-* La comparaison n'est recevable qu'après alignement exact des données,
-* du codage, des valeurs manquantes, des options et des conventions.
+* 11. Validation croisée logistique à 5 plis.
+* NON COMPARÉE SPSS dans ce script : les plis, les modèles d'entraînement,
+* les prédictions hors pli et le calcul des métriques doivent être reproduits
+* avec une procédure documentée (macro/extension) et vérifiés observation par observation.
+
+* Fiche de preuve obligatoire à joindre à la sortie .spv :
+* version/build SPSS, OS, licence/modules, syntaxe exacte, hash des fixtures,
+* N analysé, exclusions, options, estimations non arrondies, warnings,
+* date d'exécution et personne ayant exécuté le protocole.
+* Fin : aucune conclusion de comparaison SPSS avant revue des sorties réelles.
