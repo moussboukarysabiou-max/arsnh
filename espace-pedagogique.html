@@ -52,13 +52,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <section id="app" class="hidden">
 <div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
 <div id="notice"></div>
+<section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Demandez votre inscription</strong>, puis attendez sa validation par la Direction.</li><li><strong>Accédez à vos modules et examens</strong> dès que votre inscription est activée.</li></ol><p class="muted">Vos examens publiés apparaissent dans votre parcours, dans la rubrique « Examens publiés ».</p></section>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
 <section id="adminAssessments" class="panel hidden"><h2>Gestion des examens — Direction générale</h2><p class="muted">Créez les QCM, définissez les bonnes réponses et publiez les évaluations. Les corrigés restent protégés côté serveur.</p><div id="assessmentAdminForm"></div><hr><h3>Examens prêts à publier — gestion quotidienne</h3><p class="muted">Cette liste est votre espace de publication quotidienne. Un examen en brouillon peut être publié le jour de votre choix sans le recréer. Un examen publié peut être retiré du portail, puis republié ultérieurement.</p><div id="assessmentAdminList"></div><hr><h3>Résultats et notes des apprenants</h3><div id="assessmentGrades"></div></section>
 <section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. Les inscriptions sont soumises à validation.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
 <section id="teachingCatalog" class="panel"><h2>Centre d’enseignement en nutrition humaine et santé</h2><p class="muted">Catalogue complémentaire : 10 enseignements structurés avec cours théoriques, études de cas, TD/TP, QCM corrigés et références. La publication est indépendante des 6 formations et 36 modules du parcours pédagogique.</p><div id="teachingCourses" class="grid"><p class="muted">Chargement du catalogue complémentaire…</p></div><p class="muted">Les contenus détaillés restent consultables dans le référentiel pédagogique source. La publication dans cet espace contrôle leur visibilité dans le portail ; elle ne transforme pas ces enseignements en diplômes d’État ni en équivalences académiques.</p></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
-<section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>Modules publiés</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>Examens publiés</h3><div id="exams"></div><h3>Historique des tentatives</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
+<section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>1. Mes modules de formation</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>2. Mes examens à passer</h3><div id="exams"></div><h3>3. Mes résultats</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
 </section>
 </main>
 <footer>ARSNH — Plateforme pédagogique interne. Les parcours et attestations ne constituent pas des diplômes d'État ni des équivalences académiques.</footer>
@@ -106,6 +107,7 @@ async function initialize(){
   if(error||!r)throw new Error("Aucun rôle ARSNH actif n'est associé à ce compte. Contactez la Direction.");
   if(!["admin","department_manager","instructor","learner"].includes(r.role))throw new Error("Rôle non autorisé.");
   profile=r;
+  $("learnerGuide").classList.toggle("hidden",r.role!=="learner");
   $("adminCatalog").classList.toggle("hidden",r.role!=="admin");
   $("adminAssessments").classList.toggle("hidden",r.role!=="admin");
   const {data:p}=await db.from("profiles").select("full_name,email").eq("id",user.id).maybeSingle();
@@ -240,7 +242,7 @@ function renderCourses(){
  $("courses").innerHTML=courses.length?courses.map(c=>{
   const mine=enrollments.find(e=>e.course_id===c.id&&e.learner_id===user.id);
   let action="";
-  if(profile.role==="learner")action=!mine?'<button onclick="requestEnrollment(\''+c.id+'\')">Demander l’inscription</button>':mine.status==="active"?'<button onclick="openCourse(\''+mine.id+'\')">Ouvrir le parcours</button>':'<span class="tag">Inscription : '+esc(mine.status)+'</span>';
+  if(profile.role==="learner")action=!mine?'<button onclick="requestEnrollment(\''+c.id+'\')">Demander l’inscription</button>':mine.status==="active"?'<button onclick="openCourse(\''+mine.id+'\')">Accéder à mes cours et examens</button>':'<div><span class="tag">Demande en attente de validation</span><p class="muted">La Direction doit activer votre inscription avant l’accès aux cours et examens.</p></div>';
   else if(["admin","department_manager"].includes(profile.role))action='<button class="secondary" onclick="openManagerCourse(\''+c.id+'\')">Suivre les apprenants</button>';
   else action='<span class="muted">Consultation non activée pour le rôle formateur.</span>';
   return '<article class="course"><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description||"Formation ARSNH")+'</p><p class="muted">Modules requis : '+c.required_modules+' · Seuil de réussite : '+c.passing_score+'/100</p>'+action+'</article>';
