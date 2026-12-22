@@ -103,16 +103,8 @@ assert.equal(preparedDyad.notEligible,5);
 assert.equal(preparedDyad.missingEligibility,0);
 assert.equal(preparedDyad.pairs.find(p=>p.id==="BOUND15").m,10);
 assert.equal(preparedDyad.pairs.find(p=>p.id==="BOUND49").c,8);
-const dayRows=[
- ["D182",...Array(10).fill(1),...Array(8).fill(1),30,182,0],
- ["D183",...Array(10).fill(1),...Array(8).fill(1),30,183,0],
- ["D729",...Array(10).fill(1),...Array(8).fill(1),30,729,0],
- ["D730",...Array(10).fill(1),...Array(8).fill(1),30,730,0]
-];
-const dayCheck=dyadPreparePairs(dayRows,0,Array.from({length:10},(_,i)=>i+1),Array.from({length:8},(_,i)=>i+11),{motherAgeCol:19,childAgeCol:20,pregnancyCol:21,childAgeUnit:"days"});
-assert.equal(dayCheck.pairs.length,2);
-assert.equal(Array.from(dayCheck.pairs,p=>p.id).join(","),"D183,D729");
-assert.equal(dayCheck.notEligible,2);
+assert.match(dyadPreparePairs(dyadRows,0,Array.from({length:10},(_,i)=>i+1),Array.from({length:8},(_,i)=>i+11),{motherAgeCol:19,childAgeCol:20,pregnancyCol:21,childAgeUnit:"days"}).error,/unité de l’âge/);
+
 
 assert.equal(preparedDyad.dups,2);
 assert.equal(Array.from(preparedDyad.duplicateIds).join(","),"DUP");
@@ -123,7 +115,7 @@ close("Kappa dyade",ag.kappa,0,1e-12);
 const sp=dyadSpearman([1,2,3,4,5],[5,4,3,2,1]);
 close("Spearman dyade inverse",sp.rho,-1,1e-12);
 assert.equal(dyadSpearman([1,1,1],[2,3,4]).rho,null);
-passed+=25;
+passed+=22;
 
 
 assert.equal(ARSNH_IMPORT_LIMITS.maxFileBytes,20*1024*1024);
