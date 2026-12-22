@@ -2,6 +2,9 @@
 "use strict";
 const fs = require("node:fs");
 const vm = require("node:vm");
+const { spawnSync } = require("node:child_process");
+const os = require("node:os");
+const path = require("node:path");
 const assert = require("node:assert/strict");
 
 const html = fs.readFileSync("laboratoire-donnees.html", "utf8");
@@ -41,11 +44,18 @@ let passed = 0;
 
 const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
  .filter(m=>!/\bsrc\s*=/.test(m[1]))
- .map((m,i)=>({code:m[2],index:i+1}));
+ .map((m,i)=>({attributes:m[1],code:m[2],index:i+1}));
 assert.ok(inlineScripts.length>0,"Aucun script JavaScript intégré détecté");
 for(const script of inlineScripts){
- try{new vm.Script(script.code,{filename:"laboratoire-donnees-inline-"+script.index+".js"});}
- catch(error){throw new Error("Erreur de syntaxe JavaScript dans le script intégré "+script.index+" : "+error.message);}
+ try{
+  if(/\\btype\\s*=\\s*["']module["']/i.test(script.attributes)){
+   const file=path.join(os.tmpdir(),"arsnh-inline-"+script.index+".mjs");
+   fs.writeFileSync(file,script.code,"utf8");
+   const checked=spawnSync(process.execPath,["--check",file],{encoding:"utf8"});
+   fs.unlinkSync(file);
+   if(checked.status!==0)throw new Error(checked.stderr||checked.stdout||"Échec node --check");
+  }else new vm.Script(script.code,{filename:"laboratoire-donnees-inline-"+script.index+".js"});
+ }catch(error){throw new Error("Erreur de syntaxe JavaScript dans le script intégré "+script.index+" : "+error.message);}
 }
 
 function closeRelative(name, actual, expected, tol=1e-8) {
