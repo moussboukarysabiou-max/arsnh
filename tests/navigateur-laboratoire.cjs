@@ -1,6 +1,27 @@
 "use strict";
+const fs = require("node:fs/promises");
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+
+async function verifyDownload(download, kind) {
+  const filePath = await download.path();
+  assert.ok(filePath, "Le fichier téléchargé doit être disponible.");
+  const data = await fs.readFile(filePath);
+  assert.ok(data.length > 32, "Le fichier exporté ne doit pas être vide ou tronqué.");
+  if (kind === "zip") {
+    assert.equal(data[0], 0x50, "Signature ZIP (P) absente.");
+    assert.equal(data[1], 0x4b, "Signature ZIP (K) absente.");
+    assert.ok(data.includes(Buffer.from("[Content_Types].xml")), "Conteneur Office incomplet : [Content_Types].xml absent.");
+  } else if (kind === "png") {
+    assert.deepEqual([...data.subarray(0, 8)], [137,80,78,71,13,10,26,10], "Signature PNG invalide.");
+    assert.equal(data.toString("ascii", 12, 16), "IHDR", "En-tête IHDR PNG absent.");
+  } else if (kind === "csv") {
+    const text = data.toString("utf8").replace(/^\uFEFF/, "");
+    assert.match(text, /[,;\t]/, "Le CSV doit contenir un séparateur.");
+    assert.match(text, /\r?\n/, "Le CSV doit contenir au moins deux lignes.");
+  }
+  return data.length;
+}
 
 (async () => {
   const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
@@ -38,6 +59,7 @@ const assert = require("node:assert/strict");
     assert.ok(await page.locator("#acpResults table").count(), "Le tableau croisé avancé doit être rendu.");
     const [crossDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#acpExport").click()]);
     assert.match(crossDownload.suggestedFilename(), /tableau_croise_.*_arsnh\.csv/);
+    await verifyDownload(crossDownload, "csv");
 
     await page.locator("#avWork").waitFor({ state: "visible" });
     assert.ok(await page.locator("#avNum option").count() > 1, "Le module graphique doit proposer une variable quantitative.");
@@ -51,11 +73,14 @@ const assert = require("node:assert/strict");
 
     const [xlsxDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#exportXlsxBtn").click()]);
     assert.match(xlsxDownload.suggestedFilename(), /resultats_arsnh_.*\.xlsx/i);
+    await verifyDownload(xlsxDownload, "zip");
     const [wordDownload] = await Promise.all([page.waitForEvent("download",{timeout:90000}),page.locator("#exportDocxBtn").click()]);
     assert.match(wordDownload.suggestedFilename(), /rapport_analyse_arsnh_.*\.docx/i);
+    await verifyDownload(wordDownload, "zip");
     await page.locator("#exportChartSelect").selectOption({ index: 1 });
     const [pngDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#exportPngBtn").click()]);
     assert.match(pngDownload.suggestedFilename(), /graphique_arsnh_.*\.png/i);
+    await verifyDownload(pngDownload, "png");
 
     const row = page.locator("#chiRow");
     const col = page.locator("#chiCol");
@@ -191,6 +216,7 @@ const assert = require("node:assert/strict");
       page.locator("#exportDyadResults").click()
     ]);
     assert.equal(dyadDownload.suggestedFilename(), "analyse_concordance_mere_enfant_arsnh.csv");
+    await verifyDownload(dyadDownload, "csv");
 
     // Test réel du moteur WebR : initialisation WASM, synchronisation et calcul R.
     await page.locator("#arsnhRInit").click();
