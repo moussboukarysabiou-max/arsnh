@@ -364,7 +364,7 @@ function csvSafeValue(value){
  const s=String(value??"");
  if(!s)return s;
  if(number(s)!==null)return s;
- return /^[\\s\\uFEFF]*[=+\\-@]/.test(s)?"'"+s:s;
+ return /^[\s\uFEFF]*[=+\-@]/.test(s)?"'"+s:s;
 }
 function csvCell(value){
  const s=csvSafeValue(value);
@@ -890,7 +890,7 @@ cat("Les seuils 5/10 et 5/8 correspondent aux définitions MDD-W et MDD de certa
 `
 };
 
-function csvCell(v){const x=String(v??"");const safe=/^[\\s\\uFEFF]*[=+\\-@]/.test(x)&&!/^[-+]?\\d+(?:[.,]\\d+)?$/.test(x.trim())?"'"+x:x;return '"'+safe.replace(/"/g,'""')+'"';}
+function csvCell(v){const x=String(v??"");const safe=/^[\s\uFEFF]*[=+\-@]/.test(x)&&!/^[-+]?\d+(?:[.,]\d+)?$/.test(x.trim())?"'"+x:x;return '"'+safe.replace(/"/g,'""')+'"';}
 function datasetCSV(ds){return [ds.headers.map(csvCell).join(","),...ds.records.map(row=>ds.headers.map((_,i)=>csvCell(row[i]??"")).join(","))].join("\n");}
 function setButtons(){const ok=ready;$r("arsnhRSync").disabled=!ok;$r("arsnhRRun").disabled=!ok;$r("arsnhRSave").disabled=false;$r("arsnhROutSave").disabled=!lastOutput;$r("arsnhRPlotSave").disabled=!plotCanvases.length;$r("arsnhRTableSave").disabled=!ready;}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
