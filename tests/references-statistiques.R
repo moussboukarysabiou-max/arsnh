@@ -105,7 +105,7 @@ dy <- c(4,3,5,4,7,6,8,7,11,9,12,13)
 ols_diag_ref <- lm(dy ~ dx1 + dx2)
 hat_ref <- hatvalues(ols_diag_ref)
 cook_ref <- cooks.distance(ols_diag_ref)
-rstudent_ref <- rstudent(ols_diag_ref)
+rstudent_ref <- rstandard(ols_diag_ref) # résidu studentisé interne, comparable au calcul JS
 dw_ref <- sum(diff(residuals(ols_diag_ref))^2)/sum(residuals(ols_diag_ref)^2)
 vif_ref <- c(1/(1-summary(lm(dx1~dx2))$r.squared),
              1/(1-summary(lm(dx2~dx1))$r.squared))
