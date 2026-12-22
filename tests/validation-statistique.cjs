@@ -38,6 +38,16 @@ vm.createContext(context);
 vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
+
+const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+ .filter(m=>!/\bsrc\s*=/.test(m[1]))
+ .map((m,i)=>({code:m[2],index:i+1}));
+assert.ok(inlineScripts.length>0,"Aucun script JavaScript intégré détecté");
+for(const script of inlineScripts){
+ try{new vm.Script(script.code,{filename:"laboratoire-donnees-inline-"+script.index+".js"});}
+ catch(error){throw new Error("Erreur de syntaxe JavaScript dans le script intégré "+script.index+" : "+error.message);}
+}
+
 function closeRelative(name, actual, expected, tol=1e-8) {
   assert.ok(Number.isFinite(actual), name + ": résultat non fini (" + actual + ")");
   assert.ok(expected === 0 ? actual === 0 : Math.abs(actual-expected) <= tol*Math.abs(expected),
