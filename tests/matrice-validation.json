@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "repository": "moussboukarysabiou-max/arsnh",
   "laboratory": "laboratoire-donnees.html",
-  "overall_status": "validation_R_JS_partielle_reussie_411_assertions_CV_logistique_comparee_observation_par_observation_et_metriques_hors_pli",
+  "overall_status": "validation_R_JS_reussie_452_assertions_sur_commit_cace383_tests_navigateur_et_deploiement_reussis_limites_SPSS_exports_et_couverture_etendue",
   "certification_claim_permitted": false,
   "spss_execution_in_current_ci": false,
   "methods": [
@@ -65,7 +65,7 @@
       "id": "linear_diagnostics",
       "name": "Diagnostics OLS",
       "evidence": "tests/validation-statistique.cjs",
-      "status": "reference_R_partielle_comparee_CI"
+      "status": "comparaison_R_JS_sur_fixtures_synthetiques_partielle"
     },
     {
       "id": "logistic_regression",
@@ -112,30 +112,30 @@
   ],
   "required_next_evidence": [
     "Étendre la comparaison R–JavaScript de la CV logistique à plusieurs fixtures versionnées : déséquilibre des classes, ex æquo, prédicteurs constants, valeurs extrêmes, petits effectifs et cas de convergence.",
-    "Étendre les tests des diagnostics OLS à plusieurs jeux de données, notamment Cook, levier, résidus studentisés, VIF et Breusch-Pagan.",
-    "Étendre les références comparatives à des jeux synthétiques versionnés : données manquantes, ex aequo, valeurs constantes, déséquilibre, petits effectifs et valeurs extrêmes.",
-    "Comparer les tableaux croisés et les corrélations sur les cas limites, en alignant exactement les options R/JavaScript.",
+    "Étendre les diagnostics OLS à plusieurs jeux de données et comparer systématiquement Cook, levier, résidus studentisés, VIF et Breusch-Pagan.",
+    "Étendre les références comparatives à des jeux synthétiques versionnés : données manquantes, ex æquo, valeurs constantes, déséquilibre, petits effectifs et valeurs extrêmes.",
+    "Comparer les tableaux croisés, Fisher et corrélations sur les cas limites, en alignant exactement les options R/JavaScript.",
     "Inspecter le contenu interne des exports CSV, XLSX, DOCX et PNG et vérifier valeurs, feuilles, dimensions et intégrité.",
     "Exécuter le protocole SPSS sur une installation autorisée et archiver les fichiers de sortie réels (.spv), version et options.",
     "Générer et publier un rapport CI attaché à chaque commit validé."
   ],
   "latest_evidence": {
-    "commit": "a8546be922dd39c127d4c50b1839fe80255f2177",
+    "commit": "cace38385cb1b5a0b4a1d00be8986fec6272bd35",
     "date": "2026-12-22",
     "statistical_workflow": {
-      "run_id": 51071948617,
+      "run_id": 51076531094,
       "conclusion": "success",
       "R_version": "4.4.3",
-      "javascript_assertions": 411
+      "javascript_assertions": 452
     },
     "browser_workflow": {
-      "run_id": 51071949995,
+      "run_id": 51076530909,
       "conclusion": "success"
     },
     "pages_deployment": {
-      "run_id": 51071948611,
+      "run_id": 51076530933,
       "conclusion": "success"
     },
-    "scope": "Comparaison CV logistique R–JavaScript des coefficients par pli, affectations, prédictions hors pli par observation et métriques AUC/Brier/sensibilité/spécificité sur une fixture synthétique."
+    "scope": "Références indépendantes R base/stats et 452 assertions JavaScript, incluant tests des méthodes statistiques et fixtures OLS; tests Chromium et déploiement Pages réussis. Validation technique partielle : ne prouve ni équivalence exhaustive avec SPSS ni intégrité complète des exports."
   }
 }
