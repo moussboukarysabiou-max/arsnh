@@ -12,6 +12,9 @@ const extraEnd = html.indexOf("function runA(", extraStart);
 assert(extraStart >= 0 && extraEnd > extraStart, "Bloc ANOVA introuvable dans laboratoire-donnees.html");
 assert(start >= 0 && end > start, "Bloc de fonctions statistiques introuvable dans laboratoire-donnees.html");
 const source = html.slice(start, end);
+const quantileStart = html.indexOf("function quantileSorted(");
+const quantileEnd = html.indexOf("\\nfunction ", quantileStart);
+assert(quantileStart>=0 && quantileEnd>quantileStart, "Fonction quantileSorted introuvable");
 const missingStart = html.indexOf("function missing(");
 const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
@@ -24,7 +27,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function closeRelative(name, actual, expected, tol=1e-8) {
