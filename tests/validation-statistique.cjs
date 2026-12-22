@@ -75,6 +75,7 @@ const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api
 const {fitLinearModel}=context.__api;
 
 const {fitLogisticModel}=context.__api;
+let passed = 0;
 const logDiag=context.__api.logisticModelDiagnostics({prob:[0.1,0.4,0.35,0.8],beta:[0,1]},[0,0,1,1],0.5);
 close("Logistique — AUC",logDiag.auc,0.75,1e-12);
 close("Logistique — Brier",logDiag.brier,0.158125,1e-12);
@@ -86,10 +87,6 @@ assert.equal(logDiag.calibration.length,4,"Calibration en groupes ordonnés");
 assert.equal(context.__api.logisticModelDiagnostics({prob:[0.2,0.3]},[0,0]).error,"classe","Refus d'une seule classe");
 assert.equal(context.__api.logisticModelDiagnostics({prob:[0.2,1.2]},[0,1]).error,"donnees","Refus d'une probabilité hors bornes");
 passed+=9;
-
-
-
-let passed = 0;
 const {dyadPreparePairs,dyadAgreementStats,dyadSpearman}=context.__api;
 const dyadRows=[];
 for(let i=0;i<12;i++){
