@@ -60,4 +60,27 @@ near(unname(lm_sum$fstatistic[1]), 13.5, label = "Régression linéaire F")
 near(pf(lm_sum$fstatistic[1], lm_sum$fstatistic[2], lm_sum$fstatistic[3], lower.tail = FALSE),
      0.021311641128756696, label = "Régression linéaire p")
 
-cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, Kruskal-Wallis et Pearson.\\n")
+
+# Concordance des scores et accord catégoriel mère-enfant.
+score_m <- c(1, 2, 3, 4, 5)
+score_c <- c(5, 4, 3, 2, 1)
+near(unname(cor(score_m, score_c, method = "spearman")), -1,
+     label = "Spearman rho dyadique")
+tab <- matrix(c(1, 1, 1, 1), nrow = 2, byrow = TRUE)
+po <- sum(diag(tab)) / sum(tab)
+row_p <- rowSums(tab) / sum(tab)
+col_p <- colSums(tab) / sum(tab)
+pe <- sum(row_p * col_p)
+kappa_ref <- (po - pe) / (1 - pe)
+near(po, 0.5, label = "Accord observé dyadique")
+near(kappa_ref, 0, label = "Kappa dyadique")
+# Bornes d'éligibilité : mère 15-49 ans, enfant 183-729 jours,
+# statut non enceinte. Les bornes sont testées explicitement.
+mother_age <- c(14, 15, 49, 50)
+child_days <- c(182, 183, 729, 730)
+pregnancy <- c(0, 0, 0, 0)
+eligible <- mother_age >= 15 & mother_age <= 49 &
+            child_days >= 183 & child_days < 730 & pregnancy == 0
+stopifnot(identical(eligible, c(FALSE, TRUE, TRUE, FALSE)))
+
+cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, Kruskal-Wallis, Pearson, Spearman, kappa et éligibilité dyadique.\\n")
