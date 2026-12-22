@@ -1,13 +1,13 @@
 # Dossier de validation du Laboratoire de données ARSNH
 
-**Version :** 0.1 — 22 décembre 2026  
+**Version :** 0.2 — 22 décembre 2026  
 **Périmètre :** laboratoire-donnees.html, tests automatisés JavaScript/R et parcours navigateur.
 
 ## 1. Objet et statut
 
 Ce dossier décrit les preuves automatisées disponibles et les limites de la validation. Il ne constitue ni une certification officielle IBM SPSS/Posit, ni une attestation d'équivalence fonctionnelle complète.
 
-**Statut actuel : validation technique partielle, tests CI réussis sur le commit c2ab59c04cd93567d557171d37b1f0802242576d.** Le statut doit être réévalué à chaque modification du laboratoire.
+**Statut actuel : validation technique partielle. Validation R–JavaScript réussie sur le commit `3bc69626acb1258447327684659828e6bbd21c54`.** Le statut doit être réévalué à chaque modification du laboratoire.
 
 ## 2. Environnement de référence automatisé
 
@@ -23,15 +23,15 @@ Le workflow navigateur `.github/workflows/tests-navigateur.yml` exécute Playwri
 |---|---|---|
 | Descriptif | moyenne, médiane, écart-type, quantiles | assertions JS |
 | Distributions | lois t, F, khi-deux ; quantile t | références R et assertions JS |
-| Comparaison de groupes | t de Welch, ANOVA de Welch, Mann–Whitney, Kruskal–Wallis | valeurs de référence R et assertions JS |
+| Comparaison de groupes | t de Welch, ANOVA de Welch, Mann–Whitney avec ex æquo, Kruskal–Wallis avec ex æquo | valeurs de référence R exportées en JSON et assertions JS comparatives |
 | Tableaux croisés | Fisher exact 2×2, khi-deux, effectifs attendus, V de Cramér, résidus ajustés | assertions JS ; Fisher R |
-| Corrélations | Pearson, Spearman avec ex æquo | références R et assertions JS |
+| Corrélations | Pearson, Spearman | références R et assertions JS ; la couverture des cas avec ex æquo doit encore être étendue |
 | Régression linéaire | coefficients, R², F et p globale, erreurs-types et IC | références R et assertions JS |
 | Diagnostics linéaires | Durbin–Watson, levier, distance de Cook, résidus studentisés, VIF, Breusch–Pagan | assertions JS sur jeu contrôlé |
 | Régression logistique | pente, OR, erreur-type, IC, rapport de vraisemblance, p globale | références R et assertions JS |
 | Diagnostics logistiques | AUC apparente, Brier, sensibilité, spécificité, exactitude, matrice de confusion, calibration | assertions JS sur jeu contrôlé |
 | Validation croisée | CV stratifiée à 5 plis, prédictions hors pli et métriques | assertions JS |
-| Concordance mère-enfant | Spearman, accord observé, kappa, éligibilité et exclusions | références R partielles et assertions JS |
+| Concordance mère-enfant | Spearman, accord observé, kappa | références R et assertions JS pour accord observé/kappa ; éligibilité et exclusions testées séparément |
 | Import / sécurité | CSV, normalisation, limites de taille, neutralisation de formules et XSS | tests JS et navigateur |
 | Visualisations / exports | histogramme, boxplot, Q-Q, CSV, XLSX, DOCX, PNG | parcours navigateur et vérification des téléchargements |
 
@@ -69,10 +69,11 @@ Les écarts dus à des conventions différentes (correction de continuité, mét
 
 ## 7. Résultats CI observés
 
-Sur le commit `c2ab59c04cd93567d557171d37b1f0802242576d`, les exécutions récentes consultées le 22 décembre 2026 indiquaient :
-- workflow de validation statistique : réussite ;
-- workflow de tests navigateur : réussite ;
-- déploiement GitHub Pages : réussite.
+Sur le commit `3bc69626acb1258447327684659828e6bbd21c54`, les exécutions consultées le 22 décembre 2026 indiquaient :
+- workflow de validation statistique R–JavaScript : réussite ;
+- workflow de tests navigateur : réussite sur le commit précédent `76d3b7d0` ;
+- déploiement statique : réussite sur le commit précédent `323dc4f7` ;
+- la construction Pages sur le dernier commit doit être vérifiée séparément.
 
 Ces résultats attestent que les scénarios automatisés configurés ont réussi sur ce commit. Ils ne couvrent pas les limites listées ci-dessus.
 
