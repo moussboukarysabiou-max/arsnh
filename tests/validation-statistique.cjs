@@ -457,7 +457,17 @@ close("R → JavaScript : Spearman rho",context.__api.dyadSpearman([1,2,3,4,5],[
 const rOls = context.__api.fitLinearModel([[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],[2,4,5,4,5,7]);
 close("R → JavaScript : OLS intercept",rOls.beta[0],rReference.ols_intercept,1e-9);
 close("R → JavaScript : OLS slope",rOls.beta[1],rReference.ols_slope,1e-9);
+
 close("R → JavaScript : OLS R²",rOls.r2,rReference.ols_r2,1e-9);
+const logisticX = xg.map(v=>[1,v]);
+const rLogit = context.__api.fitLogisticModel(logisticX,yg);
+assert.equal(rLogit.error,undefined,"Régression logistique convergente sur le jeu R de référence");
+close("R → JavaScript : logistique intercept",rLogit.beta[0],rReference.logit_intercept,1e-6);
+close("R → JavaScript : logistique pente",rLogit.beta[1],rReference.logit_slope,1e-6);
+close("R → JavaScript : logistique OR",rLogit.coefficients[1].or,rReference.logit_or,1e-6);
+close("R → JavaScript : logistique rapport de vraisemblance",rLogit.lr,rReference.logit_lr,1e-6);
+close("R → JavaScript : logistique p globale",rLogit.p,rReference.logit_p,1e-6);
+
 
 
 
