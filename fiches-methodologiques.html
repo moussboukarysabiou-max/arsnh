@@ -37,4 +37,6 @@ function open(f){detail.replaceChildren();detail.className="detail open";const c
 function render(){const t=norm(q.value);const list=F.filter(f=>(cat==="Toutes les catégories"||f.cat===cat)&&(!t||norm([f.title,f.keys,f.summary,f.aim,f.cat].join(" ")).includes(t)));cards.replaceChildren();list.forEach(f=>{const a=document.createElement("article");a.className="card";const k=document.createElement("div");k.className="tag";k.textContent=f.cat+" · "+f.id;a.append(k);const h=document.createElement("h3");h.textContent=f.title;a.append(h);const p=document.createElement("p");p.textContent=f.summary;a.append(p);const b=document.createElement("button");b.textContent="Consulter la fiche →";b.onclick=()=>open(f);a.append(b);cards.append(a)});count.textContent=list.length+" fiche"+(list.length>1?"s":"")+" méthodologique"+(list.length>1?"s":"");empty.style.display=list.length?"none":"block"}
 q.addEventListener("input",render);$("clear").onclick=()=>{q.value="";setCat("Toutes les catégories");q.focus()};render();
 })();
-</script></body></html>
+</script>
+<script src="navigation-retour.js" defer></script>
+</body></html>
