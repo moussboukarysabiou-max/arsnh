@@ -1,0 +1,26 @@
+# Références numériques indépendantes calculées avec R base/stats.
+options(digits = 16)
+near <- function(observed, expected, tol = 1e-10, label = "test") {
+  if (!is.finite(observed) || abs(observed - expected) > tol * max(1, abs(expected)))
+    stop(sprintf("%s : obtenu %.16g ; attendu %.16g", label, observed, expected))
+}
+fisher <- fisher.test(matrix(c(1, 9, 11, 3), nrow = 2), alternative = "two.sided")$p.value
+near(fisher, 0.0027594561852200836, label = "Fisher exact bilatéral")
+near(2 * pt(-abs(2.228138851986274), df = 10), 0.05, label = "Loi t bilatérale")
+near(pf(4.5, df1 = 2, df2 = 10, lower.tail = FALSE), (10 / 19)^5, label = "Loi F supérieure")
+near(pchisq(6.666666666666667, df = 1, lower.tail = FALSE), 0.009823274507519235, label = "Loi Chi-deux supérieure")
+x <- c(2, 4, 5, 7, 8); y <- c(1, 2, 2, 3)
+wt <- t.test(x, y, var.equal = FALSE)
+near(unname(wt$statistic), 2.7994168488950604, label = "Welch t")
+near(unname(wt$parameter), 5.109473194196602, label = "Welch ddl")
+near(wt$p.value, 0.0371221720144714, label = "Welch p")
+g <- list(c(2, 4, 5, 7, 8), c(1, 2, 2, 3), c(6, 8, 9, 12, 13, 14))
+d <- data.frame(value = unlist(g), group = factor(rep(seq_along(g), lengths(g))))
+wa <- oneway.test(value ~ group, data = d, var.equal = FALSE)
+near(unname(wa$statistic), 19.616246584953252, label = "Welch ANOVA F")
+near(unname(wa$parameter[2]), 7.077375566098302, label = "Welch ANOVA ddl")
+near(wa$p.value, 0.0012975792120901329, label = "Welch ANOVA p")
+kw <- kruskal.test(value ~ group, data = d)
+near(unname(kw$statistic), 10.296516516516522, tol = 1e-8, label = "Kruskal-Wallis H")
+near(cor(c(1, 2, 3, 4), c(2, 4, 6, 8), method = "pearson"), 1, label = "Pearson r")
+cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, Kruskal-Wallis et Pearson.\\n")
