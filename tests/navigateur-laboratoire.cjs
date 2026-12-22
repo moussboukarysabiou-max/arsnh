@@ -35,6 +35,17 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "3");
     assert.equal(await page.locator("#columnCount").innerText(), "2");
     assert.match(await page.locator("#status").innerText(), /Fichier importé/);
+    // Sécurité XSS : les en-têtes et cellules importés doivent rester du texte.
+    await page.evaluate(() => { window.__arsnhXss = 0; });
+    const hostileCsv = '<img src=x onerror="window.__arsnhXss=1">;valeur\\n<script>window.__arsnhXss=2</script>;test';
+    await page.locator("#fileInput").setInputFiles({
+      name:"xss_probe_arsnh.csv",mimeType:"text/csv",buffer:Buffer.from(hostileCsv,"utf8")
+    });
+    await page.waitForFunction(() => /Fichier importé/.test(document.querySelector("#status")?.textContent || ""));
+    await page.waitForTimeout(100);
+    assert.equal(await page.evaluate(() => window.__arsnhXss),0,"Une donnée importée ne doit pas exécuter de JavaScript.");
+    assert.equal(await page.locator("#preview img, #preview script").count(),0,"Le contenu importé doit être échappé dans l’aperçu.");
+
 
     await page.locator("#sampleBtn").click();
     await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "60");
