@@ -37,7 +37,7 @@ const assert = require("node:assert/strict");
     assert.match(await page.locator("#status").innerText(), /Fichier importé/);
     // Sécurité XSS : les en-têtes et cellules importés doivent rester du texte.
     await page.evaluate(() => { window.__arsnhXss = 0; });
-    const hostileCsv = '<img src=x onerror="window.__arsnhXss=1">;valeur\\n<script>window.__arsnhXss=2</script>;test';
+    const hostileCsv = '<img src=x onerror="window.__arsnhXss=1">;valeur\n<script>window.__arsnhXss=2</script>;test';
     await page.locator("#fileInput").setInputFiles({
       name:"xss_probe_arsnh.csv",mimeType:"text/csv",buffer:Buffer.from(hostileCsv,"utf8")
     });
