@@ -37,13 +37,17 @@ const corrStart = html.indexOf("function advCorr(", rankStart);
 const scatterStart = html.indexOf("function advScatter(", corrStart);
 assert(rankStart>=0 && corrStart>rankStart && scatterStart>corrStart,"Fonctions de corrélation avancée introuvables");
 const corrSource=html.slice(rankStart,scatterStart);
+const matrixStart=html.indexOf("function advInverse(");
+const matrixEnd=html.indexOf("function runLM(",matrixStart);
+assert(matrixStart>=0 && matrixEnd>matrixStart,"Fonctions matricielles introuvables");
+const matrixSource=html.slice(matrixStart,matrixEnd);
 const context = {
   mean: a => a.reduce((s, v) => s + v, 0) / a.length,
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 
@@ -119,6 +123,15 @@ const ci=confidenceInterval(2,Math.sqrt(2),10);
 close("IC t borne basse",ci.low,2-2.228138851986274*Math.sqrt(2),1e-8);
 close("IC t borne haute",ci.high,2+2.228138851986274*Math.sqrt(2),1e-8);
 
+const inv2=context.__api.advInverse([[4,7],[2,6]]);
+close("Inverse matrice 2x2 — a11",inv2[0][0],.6,1e-12);
+close("Inverse matrice 2x2 — a12",inv2[0][1],-.7,1e-12);
+close("Inverse matrice 2x2 — a21",inv2[1][0],-.2,1e-12);
+close("Inverse matrice 2x2 — a22",inv2[1][1],.4,1e-12);
+assert.equal(context.__api.advInverse([[1,2],[2,4]]),null,"Matrice singulière détectée"); passed++;
+const mv=context.__api.advMatVec([[1,2],[3,4]],[5,6]);
+close("Produit matrice-vecteur — première composante",mv[0],17,1e-12);
+close("Produit matrice-vecteur — deuxième composante",mv[1],39,1e-12);
 close("Pearson corrélation parfaite",context.__api.advCorr([1,2,3,4],[2,4,6,8]).r,1,1e-12);
 close("Spearman avec ex-aequo",context.__api.advCorr(context.__api.advRank([1,2,2,4]),context.__api.advRank([4,2,2,1])).r,-1,1e-12);
 assert.equal(context.__api.advCorr([2,2,2,2],[1,2,3,4]),null,"Corrélation nulle dispersion retourne null"); passed++;
