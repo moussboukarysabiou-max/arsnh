@@ -515,7 +515,9 @@ async function syncData(){
  const csv=datasetCSV(ds);
  await webR.FS.writeFile("/tmp/arsnh_donnees.csv",encoder.encode(csv));
  await webR.evalRVoid("arsnh_data <- read.csv('/tmp/arsnh_donnees.csv', check.names=FALSE, stringsAsFactors=FALSE, na.strings=c('', 'NA', 'N/A', 'NULL', 'nan', '-'))");
- const out=await shelter.captureR("cat('Base chargée dans R : ', nrow(arsnh_data), ' observations et ', ncol(arsnh_data), ' variables.\\n', sep=''); cat('Variables :\\n'); print(names(arsnh_data))",{withAutoprint:true,captureStreams:true,captureConditions:true});
+ let out;
+ try{out=await shelter.captureR("cat('Base chargée dans R : ', nrow(arsnh_data), ' observations et ', ncol(arsnh_data), ' variables.\\n', sep=''); cat('Variables :\\n'); print(names(arsnh_data))",{withAutoprint:true,captureStreams:true,captureConditions:true});}
+ finally{try{shelter.purge();}catch{}shelter=await new webR.Shelter();}
  lastOutput=out.output.map(x=>x.data?.toString?.()??String(x.data??"")).join("\n");
  $r("arsnhROutput").textContent=lastOutput||"Base synchronisée.";
  $r("arsnhRDataStatus").textContent="Base synchronisée : "+ds.records.length+" observations, "+ds.headers.length+" variables. Objet R : arsnh_data.";
@@ -542,7 +544,7 @@ async function runCode(){
   if(result.images?.length)$r("arsnhRPlots").setAttribute("aria-label",result.images.length+" graphiques R produits");
   status("Exécution terminée. "+(result.images?.length||0)+" graphique(s) généré(s).");
  }catch(e){lastOutput="Erreur d’exécution R : "+(e?.message||e);$r("arsnhROutput").textContent=lastOutput;status("Erreur pendant l’exécution.");}
- finally{try{shelter.purge();}catch{}$r("arsnhRRun").disabled=false;setButtons();}
+ finally{try{shelter.purge();}catch{}shelter=await new webR.Shelter();$r("arsnhRRun").disabled=false;setButtons();}
 }
 $r("arsnhRInit").addEventListener("click",()=>startR());
 $r("arsnhRSync").addEventListener("click",async()=>{try{await syncData();}catch(e){$r("arsnhRDataStatus").textContent=e.message;status("Synchronisation impossible.");}});
