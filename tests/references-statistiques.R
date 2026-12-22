@@ -89,7 +89,7 @@ cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, K
 # Export machine-readable des références : consommé par les tests JavaScript.
 # Les valeurs sont recalculées par R à chaque exécution CI.
 reference_json <- sprintf(
-  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g}',
+  '{"fisher_p":%.17g,"welch_t":%.17g,"welch_df":%.17g,"welch_p":%.17g,"welch_anova_f":%.17g,"welch_anova_df2":%.17g,"welch_anova_p":%.17g,"kruskal_h":%.17g,"kruskal_p":%.17g,"pearson_r":%.17g,"spearman_rho":%.17g,"ols_intercept":%.17g,"ols_slope":%.17g,"ols_r2":%.17g,"ols_f":%.17g,"ols_p":%.17g,"logit_intercept":%.17g,"logit_slope":%.17g,"logit_or":%.17g,"logit_lr":%.17g,"logit_p":%.17g,"mw_u":%.17g,"mw_z":%.17g,"mw_p":%.17g,"kw_tie_h":%.17g,"kw_tie_p":%.17g,"kappa":%.17g,"agreement":%.17g}',
   fisher, unname(wt$statistic), unname(wt$parameter), wt$p.value,
   unname(wa$statistic), unname(wa$parameter[2]), wa$p.value,
   unname(kw$statistic), kw$p.value,
@@ -99,6 +99,8 @@ reference_json <- sprintf(
   unname(lm_sum$fstatistic[1]),
   pf(lm_sum$fstatistic[1],lm_sum$fstatistic[2],lm_sum$fstatistic[3],lower.tail=FALSE),
   unname(coef(glm_ref)[1]), unname(coef(glm_ref)[2]), exp(unname(coef(glm_ref)[2])),
-  lr_ref, pchisq(lr_ref, df=1, lower.tail=FALSE)
+  lr_ref, pchisq(lr_ref, df=1, lower.tail=FALSE),
+  unname(mw_ref$statistic), (unname(mw_ref$statistic)-length(g_mw[[1]])*length(g_mw[[2]])/2+0.5) / sqrt(length(g_mw[[1]])*length(g_mw[[2]])/12*(sum(lengths(g_mw))+1-sum(table(unlist(g_mw))^3-table(unlist(g_mw)))/(sum(lengths(g_mw))*(sum(lengths(g_mw))-1)))),
+  mw_ref$p.value, unname(kw_ref$statistic), kw_ref$p.value, kappa_ref, po
 )
 writeLines(reference_json, "tests/references-statistiques.json", useBytes=TRUE)
