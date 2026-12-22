@@ -234,7 +234,7 @@ grant usage, select on sequence public.arsnh_learning_events_id_seq, public.arsn
 insert into public.arsnh_access_roles(user_id,role,active)
 select id,'admin',true
 from auth.users
-where lower(email) = lower('sabioumb@gmail.com')
+where lower(email) = lower('moussboukarysabiou@gmail.com')
 on conflict (user_id) do update set role='admin', active=true, updated_at=now();
 
 commit;
