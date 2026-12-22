@@ -76,7 +76,7 @@ const {fitLinearModel}=context.__api;
 
 const {fitLogisticModel}=context.__api;
 const logDiag=context.__api.logisticModelDiagnostics({prob:[0.1,0.4,0.35,0.8],beta:[0,1]},[0,0,1,1],0.5);
-close("Logistique — AUC",logDiag.auc,1,1e-12);
+close("Logistique — AUC",logDiag.auc,0.75,1e-12);
 close("Logistique — Brier",logDiag.brier,0.158125,1e-12);
 close("Logistique — sensibilité",logDiag.sensitivity,0.5,1e-12);
 close("Logistique — spécificité",logDiag.specificity,1,1e-12);
