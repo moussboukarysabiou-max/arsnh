@@ -74,22 +74,6 @@ vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + h
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
 
-const lmX=Array.from({length:6},(_,i)=>[1,i+1]);
-const lmY=[2,4,5,4,5,7];
-const lm=fitLinearModel(lmX,lmY);
-assert.equal(lm.error,undefined,"Régression linéaire de référence calculée");
-const lmd=context.__api.linearModelDiagnostics(lmX,lmY,lm);
-close("Diagnostic OLS — Durbin-Watson",lmd.durbinWatson,2.0291005291005284,1e-10);
-close("Diagnostic OLS — levier première observation",lmd.leverage[0],0.5238095238095238,1e-10);
-close("Diagnostic OLS — distance de Cook première observation",lmd.cooks[0],0.4888888888888889,1e-10);
-close("Diagnostic OLS — résidu studentisé première observation",lmd.studentized[0],-0.9428090415820634,1e-10);
-close("Diagnostic OLS — VIF prédicteur simple",lmd.vif[0].value,1,1e-10);
-assert.ok(lmd.breuschPagan,"Breusch-Pagan calculé lorsque les résidus² varient");
-close("Diagnostic OLS — Breusch-Pagan LM",lmd.breuschPagan.lm,0,1e-10);
-close("Diagnostic OLS — Breusch-Pagan p",lmd.breuschPagan.p,1,1e-10);
-assert.equal(lmd.influential.length,0,"Aucune observation ne dépasse Cook 4/n");
-assert.equal(context.__api.linearModelDiagnostics(lmX.slice(0,2),lmY.slice(0,2),lm).error,"effectif","Diagnostic refuse un effectif insuffisant");
-passed+=8;
 const {fitLogisticModel}=context.__api;
 
 
@@ -144,6 +128,18 @@ assert.throws(()=>context.__api.normalizeImportRows([["a","b"],["1".repeat(10000
 passed+=6;
 const lmX=[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],lmY=[2,4,5,4,5,7];
 const lm=fitLinearModel(lmX,lmY);
+const lmd=context.__api.linearModelDiagnostics(lmX,lmY,lm);
+close("Diagnostic OLS — Durbin-Watson",lmd.durbinWatson,2.0291005291005284,1e-10);
+close("Diagnostic OLS — levier première observation",lmd.leverage[0],0.5238095238095238,1e-10);
+close("Diagnostic OLS — distance de Cook première observation",lmd.cooks[0],0.4888888888888889,1e-10);
+close("Diagnostic OLS — résidu studentisé première observation",lmd.studentized[0],-0.9428090415820634,1e-10);
+close("Diagnostic OLS — VIF prédicteur simple",lmd.vif[0].value,1,1e-10);
+assert.ok(lmd.breuschPagan,"Breusch-Pagan calculé lorsque les résidus² varient");
+close("Diagnostic OLS — Breusch-Pagan LM",lmd.breuschPagan.lm,0,1e-10);
+close("Diagnostic OLS — Breusch-Pagan p",lmd.breuschPagan.p,1,1e-10);
+assert.equal(lmd.influential.length,0,"Aucune observation ne dépasse Cook 4/n");
+assert.equal(context.__api.linearModelDiagnostics(lmX.slice(0,2),lmY.slice(0,2),lm).error,"effectif","Diagnostic refuse un effectif insuffisant");
+passed+=9;
 assert.equal(lm.error,undefined);
 close("Régression linéaire — intercept",lm.beta[0],1.8,1e-10);
 close("Régression linéaire — pente",lm.beta[1],0.7714285714285714,1e-10);
