@@ -100,7 +100,7 @@ reference_json <- sprintf(
   pf(lm_sum$fstatistic[1],lm_sum$fstatistic[2],lm_sum$fstatistic[3],lower.tail=FALSE),
   unname(coef(glm_ref)[1]), unname(coef(glm_ref)[2]), exp(unname(coef(glm_ref)[2])),
   lr_ref, pchisq(lr_ref, df=1, lower.tail=FALSE),
-  unname(mw_ref$statistic), (unname(mw_ref$statistic)-length(g_mw[[1]])*length(g_mw[[2]])/2+0.5) / sqrt(length(g_mw[[1]])*length(g_mw[[2]])/12*(sum(lengths(g_mw))+1-sum(table(unlist(g_mw))^3-table(unlist(g_mw)))/(sum(lengths(g_mw))*(sum(lengths(g_mw))-1)))),
+  unname(mw_ref$statistic), abs(unname(mw_ref$statistic)-length(g_mw[[1]])*length(g_mw[[2]])/2+0.5) / sqrt(length(g_mw[[1]])*length(g_mw[[2]])/12*(sum(lengths(g_mw))+1-sum(table(unlist(g_mw))^3-table(unlist(g_mw)))/(sum(lengths(g_mw))*(sum(lengths(g_mw))-1)))),
   mw_ref$p.value, unname(kw_ref$statistic), kw_ref$p.value, kappa_ref, po
 )
 writeLines(reference_json, "tests/references-statistiques.json", useBytes=TRUE)
