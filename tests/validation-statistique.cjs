@@ -132,7 +132,7 @@ assert.equal(safeValue("=1+1"),"'=1+1","Formule Excel préfixée");
 passed++;
 assert.equal(safeValue("  =HYPERLINK(\"https://example.com\")"),"'  =HYPERLINK(\"https://example.com\")","Formule après espaces préfixée");
 passed++;
-assert.equal(safeValue("+SUM(A1:A2)","'+SUM(A1:A2)"),"' +SUM(A1:A2)","Formule positive neutralisée");
+assert.equal(safeValue("+SUM(A1:A2)"),"'+SUM(A1:A2)","Formule positive neutralisée");
 passed++;
 assert.equal(safeValue("@SUM(A1:A2)"),"'@SUM(A1:A2)","Formule avec arobase neutralisée");
 passed++;
