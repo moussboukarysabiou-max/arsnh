@@ -2,12 +2,13 @@
   "metadata": {
     "title": "Référentiel méthodologique des indicateurs de nutrition et sécurité alimentaire",
     "institution": "ARSNH",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "created": "2026-12-22",
     "language": "fr",
     "scope": "Référentiel de définitions et de comparabilité ; ne contient aucune estimation nationale",
-    "methodology": "Chaque indicateur est défini avec sa population, son calcul, son unité, sa période de référence, sa source normative et ses limites. Les définitions sont versionnées. Avant analyse, consulter la source primaire liée et le protocole national. Les seuils ne sont pas interchangeables entre versions.",
-    "warning": "Ce référentiel est un support méthodologique. Il ne remplace ni les directives nationales en vigueur, ni les manuels complets des sources citées, ni la formation des enquêteurs."
+    "methodology": "Chaque indicateur est défini avec sa population, son calcul, son unité, sa période de référence, sa source normative et ses limites. Les définitions sont versionnées. Avant analyse, consulter la source primaire liée et le protocole national. Les seuils ne sont pas interchangeables entre versions. Extension 1.1.0 : ajout des indicateurs de consommation et stratégies d'adaptation des ménages, FIES et anthropométrie adulte/adolescent. Les seuils et algorithmes dépendant du contexte sont explicitement signalés comme tels.",
+    "warning": "Ce référentiel est un support méthodologique. Il ne remplace ni les directives nationales en vigueur, ni les manuels complets des sources citées, ni la formation des enquêteurs.",
+    "updated": "2026-12-22"
   },
   "indicators": [
     {
@@ -372,6 +373,171 @@
       "caveats": "HFIAS mesure l'expérience d'accès alimentaire au niveau du ménage ; ce n'est ni une mesure directe de consommation individuelle, ni un indicateur anthropométrique. Les traductions et adaptations doivent être documentées.",
       "comparability": "Même version du questionnaire, période de rappel, traduction validée et algorithme de score/catégorie.",
       "status": "Guide méthodologique FANTA"
+    },
+    {
+      "id": "FS-FCS",
+      "domain": "Sécurité alimentaire",
+      "name": "Score de consommation alimentaire des ménages",
+      "acronym": "FCS",
+      "population": "Ménages, à partir des fréquences de consommation des groupes alimentaires pendant les 7 jours précédant l'enquête",
+      "definition": "Score de consommation alimentaire calculé en agrégeant les fréquences hebdomadaires de consommation de groupes alimentaires, pondérées selon leur valeur nutritionnelle relative dans la méthodologie du Programme alimentaire mondial.",
+      "calculation": "FCS = somme des fréquences de consommation (plafonnées selon le protocole à 7 jours) de chaque groupe multipliées par les poids standard : aliments de base 2 ; légumineuses 3 ; légumes 1 ; fruits 1 ; viande/poisson/œufs 4 ; laitages 4 ; sucre 0,5 ; huiles 0,5. Les condiments ne contribuent pas au score. Vérifier le manuel et les adaptations nationales avant calcul.",
+      "unit": "Score numérique, généralement de 0 à 112 dans le calcul standard",
+      "threshold": "Seuils usuels du PAM : pauvre ≤21 ; limite 21,5–35 ; acceptable >35. Des seuils alternatifs peuvent être utilisés dans certains contextes selon la consommation d'huile/sucre et les directives PAM ; ne jamais les choisir sans justification documentée.",
+      "period": "7 jours précédant l'entretien.",
+      "disaggregation": [
+        "Région",
+        "Milieu de résidence",
+        "Statut socioéconomique",
+        "Taille du ménage",
+        "Statut de déplacement si pertinent"
+      ],
+      "sources": [
+        "Programme alimentaire mondial (PAM/WFP) – Food Consumption Score et guidance VAM"
+      ],
+      "links": [
+        "https://www.wfp.org/publications"
+      ],
+      "caveats": "Le FCS est un proxy de consommation alimentaire au niveau du ménage ; il ne mesure pas directement les apports individuels en énergie ou micronutriments. Les fréquences, pondérations, seuils et adaptations doivent être explicités. L'indicateur est sensible à la saison et au contexte.",
+      "comparability": "Exiger les mêmes groupes, pondérations, période de rappel, seuils et traitement des fréquences. Préciser si seuils standard ou ajustés ont été employés.",
+      "status": "Méthode PAM – consulter la guidance technique applicable à l'enquête"
+    },
+    {
+      "id": "FS-RCSI",
+      "domain": "Sécurité alimentaire",
+      "name": "Indice réduit des stratégies d'adaptation",
+      "acronym": "rCSI",
+      "population": "Ménages ; répondant connaissant les stratégies alimentaires du ménage",
+      "definition": "Indice de fréquence pondéré de cinq stratégies d'adaptation alimentaires utilisées par un ménage lorsqu'il ne dispose pas de nourriture ou de ressources suffisantes.",
+      "calculation": "Somme, sur les 7 derniers jours, des fréquences de chaque stratégie multipliées par les poids : aliments moins préférés/moins chers (1), emprunter des aliments ou compter sur l'aide (2), réduire la taille des portions (1), réduire le nombre de repas (1), réduire la consommation des adultes au profit des enfants (3). Vérifier les formulations exactes et l'algorithme du questionnaire PAM utilisé.",
+      "unit": "Score pondéré, plage théorique usuelle 0–56",
+      "threshold": "Pas de seuil universel permettant de classer automatiquement les ménages en catégories de sécurité alimentaire. Interpréter le score de manière continue ou selon seuils locaux validés et documentés.",
+      "period": "7 jours précédant l'entretien.",
+      "disaggregation": [
+        "Région",
+        "Milieu de résidence",
+        "Taille du ménage",
+        "Statut socioéconomique"
+      ],
+      "sources": [
+        "PAM/WFP – guidance sur le Reduced Coping Strategies Index (rCSI)"
+      ],
+      "links": [
+        "https://www.wfp.org/publications"
+      ],
+      "caveats": "Mesure des stratégies alimentaires déclarées, pas un diagnostic nutritionnel ni une mesure directe de consommation. La traduction locale, les stratégies incluses et leurs poids doivent suivre le protocole retenu.",
+      "comparability": "Même liste de stratégies, mêmes poids, période de 7 jours et règles de codage ; signaler toute adaptation.",
+      "status": "Méthode PAM – vérifier le questionnaire et la guidance de référence"
+    },
+    {
+      "id": "FS-HDDS",
+      "domain": "Sécurité alimentaire",
+      "name": "Score de diversité alimentaire des ménages",
+      "acronym": "HDDS",
+      "population": "Ménages ; répondant renseignant les aliments consommés par les membres du ménage",
+      "definition": "Nombre de groupes alimentaires différents consommés par les membres du ménage pendant la période de rappel, selon la liste et les règles du guide choisi. La version FANTA courante comprend 12 groupes.",
+      "calculation": "HDDS = somme des groupes parmi les 12 groupes standard pour lesquels au moins un aliment a été consommé par un membre du ménage pendant les 24 heures précédentes. Score généralement de 0 à 12.",
+      "unit": "Score entier (0–12 dans la version à 12 groupes)",
+      "threshold": "Pas de seuil universel OMS/FAO permettant de diagnostiquer la sécurité alimentaire d'un ménage à partir du HDDS. Utiliser comme score de diversité et décrire la distribution.",
+      "period": "24 heures précédant l'entretien dans le guide FANTA ; confirmer la période et la version effectivement utilisées.",
+      "disaggregation": [
+        "Région",
+        "Milieu de résidence",
+        "Taille du ménage",
+        "Statut socioéconomique"
+      ],
+      "sources": [
+        "FANTA – Household Dietary Diversity Score (HDDS): Indicator Guide"
+      ],
+      "links": [
+        "https://www.fantaproject.org/monitoring-and-evaluation/household-dietary-diversity-score"
+      ],
+      "caveats": "Le HDDS est un indicateur au niveau du ménage, non individuel. Il ne renseigne pas directement sur la répartition intraménage, les quantités, l'adéquation nutritionnelle ou la fréquence habituelle. Ne pas confondre avec MDD enfant ou MDD-W.",
+      "comparability": "Même liste de groupes, période de rappel, définition de consommation et unité d'analyse. Préciser la version du guide.",
+      "status": "Guide FANTA – vérifier la version de l'outil"
+    },
+    {
+      "id": "FS-FIES",
+      "domain": "Sécurité alimentaire",
+      "name": "Échelle de mesure de l'insécurité alimentaire vécue",
+      "acronym": "FIES",
+      "population": "Individus ou ménages selon le module d'administration et l'unité d'analyse définis par l'enquête",
+      "definition": "Échelle fondée sur huit questions portant sur des expériences d'accès insuffisant à l'alimentation, liées aux contraintes de ressources. Les réponses binaires sont analysées selon le modèle de mesure Rasch pour estimer la sévérité de l'insécurité alimentaire.",
+      "calculation": "Coder les huit items selon le protocole officiel ; score brut de 0 à 8 à des fins descriptives. Pour estimer la prévalence d'insécurité alimentaire modérée ou sévère, appliquer la méthode de calibration et les seuils de référence FAO, avec contrôle de la qualité des données et de l'adéquation du modèle.",
+      "unit": "Score brut 0–8 ; prévalence calibrée (%)",
+      "threshold": "Ne pas interpréter un score brut isolé comme une catégorie universelle. La prévalence modérée ou sévère requiert la méthode FAO de calibration FIES et ses paramètres de référence.",
+      "period": "Module standard généralement référé aux 12 derniers mois ; des versions 30 jours existent et doivent être distinguées.",
+      "disaggregation": [
+        "Sexe",
+        "Âge",
+        "Région",
+        "Milieu de résidence",
+        "Statut socioéconomique"
+      ],
+      "sources": [
+        "FAO – Food Insecurity Experience Scale (FIES), méthodes et outils"
+      ],
+      "links": [
+        "https://www.fao.org/in-action/voices-of-the-hungry/fies/en/",
+        "https://www.fao.org/faostat/en/#data/FS"
+      ],
+      "caveats": "La FIES mesure l'expérience vécue de contraintes d'accès à l'alimentation, pas la qualité nutritionnelle du régime ni la malnutrition. Les versions ménage/individu et périodes de rappel ne sont pas interchangeables. La calibration statistique est essentielle aux estimations comparables.",
+      "comparability": "Respecter les huit items, la langue validée, l'unité d'analyse, la période de rappel et le protocole de calibration FAO. Vérifier la comparabilité statistique entre pays.",
+      "status": "Méthode FAO – calibration requise pour prévalences comparables"
+    },
+    {
+      "id": "ANT-BMI-ADULT",
+      "domain": "Anthropométrie",
+      "name": "Indice de masse corporelle chez l'adulte",
+      "acronym": "IMC / BMI",
+      "population": "Adultes âgés de 18 ans et plus ; interprétation distincte pendant la grossesse et dans certaines situations cliniques",
+      "definition": "Indice calculé à partir du poids et de la taille, utilisé pour classer la corpulence chez l'adulte non enceinte.",
+      "calculation": "IMC = poids en kilogrammes / (taille en mètres × taille en mètres). Calculer à partir de mesures standardisées ; documenter les vêtements, chaussures et instruments.",
+      "unit": "kg/m²",
+      "threshold": "Classification OMS adulte : maigreur <18,5 ; corpulence normale 18,5–24,9 ; surpoids ≥25 ; obésité ≥30 kg/m². Des sous-classes existent pour surpoids et obésité.",
+      "period": "Mesure à la date de l'enquête.",
+      "disaggregation": [
+        "Sexe",
+        "Âge",
+        "Région",
+        "Milieu de résidence"
+      ],
+      "sources": [
+        "OMS – Obesity and overweight; classification de l'IMC chez l'adulte"
+      ],
+      "links": [
+        "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+      ],
+      "caveats": "L'IMC est un indicateur indirect qui ne distingue pas masse grasse et masse maigre. Ne pas appliquer les seuils adultes aux adolescents. Pendant la grossesse, l'IMC mesuré n'a pas la même interprétation ; utiliser des références adaptées.",
+      "comparability": "Même protocole de mesure du poids et de la taille, même population d'âge et même classification. Documenter les exclusions et les données manquantes.",
+      "status": "Classification OMS adulte"
+    },
+    {
+      "id": "ANT-BMIFA",
+      "domain": "Anthropométrie",
+      "name": "Indice de masse corporelle pour l'âge chez les adolescents",
+      "acronym": "IMC-pour-âge (BAZ)",
+      "population": "Enfants et adolescents de 5 à 19 ans, selon les références OMS 2007",
+      "definition": "Score z de l'indice de masse corporelle rapporté à l'âge et au sexe, calculé avec la référence de croissance OMS 2007 pour les 5–19 ans.",
+      "calculation": "Calculer IMC = poids (kg) / taille² (m²), puis convertir en score z IMC-pour-âge avec les tables ou logiciels OMS correspondant à l'âge exact et au sexe.",
+      "unit": "Score z (écarts-types)",
+      "threshold": "Référence OMS 5–19 ans : maigreur <−2 ET ; maigreur sévère <−3 ET ; surpoids >+1 ET ; obésité >+2 ET. Utiliser les règles OMS exactes aux bornes de classification.",
+      "period": "Mesures anthropométriques à la date de l'enquête ; âge exact en mois recommandé.",
+      "disaggregation": [
+        "Âge en années/mois",
+        "Sexe",
+        "Région",
+        "Milieu de résidence"
+      ],
+      "sources": [
+        "OMS – Growth reference data for 5–19 years (2007)"
+      ],
+      "links": [
+        "https://www.who.int/tools/growth-reference-data-for-5to19-years"
+      ],
+      "caveats": "Ne pas utiliser les seuils adultes d'IMC pour les adolescents. Vérifier âge exact, sexe, qualité de mesure et calcul du score z. Cette référence ne doit pas être confondue avec les standards OMS 0–5 ans.",
+      "comparability": "Même référence OMS 2007, âge exact, règles de calcul des scores z et traitement des valeurs biologiquement implausibles.",
+      "status": "Référence OMS 2007 – 5 à 19 ans"
     }
   ]
 }
