@@ -46,7 +46,7 @@ begin
   if new.status is distinct from old.status then
     if not (
       (old.status = 'pending' and new.status in ('active','suspended','withdrawn'))
-      or (old.status = 'active' and new.status in ('completed','suspended','withdrawn'))
+      or (old.status = 'active' and new.status in ('suspended','withdrawn'))
       or (old.status = 'suspended' and new.status in ('active','withdrawn'))
     ) then
       raise exception 'Transition de statut d’inscription non autorisée';
@@ -76,8 +76,9 @@ set search_path = pg_catalog, public
 set row_security = off
 as $$
 begin
-  if new.department_id is distinct from old.department_id then
-    raise exception 'Le département d’une formation ne peut pas être changé après création';
+  if old.department_id is not null
+     and new.department_id is distinct from old.department_id then
+    raise exception 'Le département d’une formation déjà affectée ne peut pas être changé';
   end if;
   return new;
 end;
@@ -166,8 +167,10 @@ create trigger arsn_h_audit_attempts
 after insert or update or delete on public.arsnh_assessment_attempts
 for each row execute function public.arsnh_write_audit_log();
 
--- Le journal ne peut pas être réécrit/supprimé par les utilisateurs applicatifs.
-revoke update, delete on public.arsnh_audit_logs from authenticated;
+-- Le journal est alimenté par les triggers SECURITY DEFINER, pas par le navigateur.
+-- Même un administrateur connecté ne peut pas fabriquer ou réécrire une entrée.
+revoke insert, update, delete on public.arsnh_audit_logs from authenticated;
+grant select on public.arsnh_audit_logs to authenticated;
 
 commit;
 
