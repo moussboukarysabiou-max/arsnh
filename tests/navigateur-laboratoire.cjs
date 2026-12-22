@@ -139,6 +139,11 @@ async function verifyDownload(download, kind) {
       page.locator("#exportDataBtn").click()
     ]);
     assert.match(download.suggestedFilename(), /base_arsnh_nettoyee_.*\.csv/);
+    const csvBytes = await verifyDownload(download, "csv");
+    const csvText = csvBytes.toString("utf8").replace(/^\uFEFF/, "");
+    const csvLines = csvText.split(/\r?\n/).filter(Boolean);
+    assert.equal(csvLines.length, 61, "L'export CSV doit contenir l'en-tête et les 60 observations.");
+    assert.equal(csvLines[0].split(";").length, 27, "L'export CSV doit conserver les 27 variables.");
 
     // Parcours des analyses avancées sur un jeu synthétique contrôlé.
     const rows = ["x;z;y;outcome;group"];
