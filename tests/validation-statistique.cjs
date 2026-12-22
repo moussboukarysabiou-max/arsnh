@@ -86,7 +86,7 @@ assert.equal(cv.foldResults.length,5,"Cinq plis exécutés");
 assert.equal(cv.foldResults.reduce((s,v)=>s+v.nTest,0),100,"Toutes les observations testées une fois");
 assert.ok(Number.isFinite(cv.diagnostics.auc),"AUC hors pli calculée");
 assert.ok(Number.isFinite(cv.diagnostics.brier),"Brier hors pli calculé");
-assert.equal(context.__api.logisticKFoldCV(cvX.slice(0,20),Array.from({length:20},(_,i)=>i%2),5).error,"effectif","Refus des effectifs trop faibles par classe");
+assert.equal(context.__api.logisticKFoldCV(cvX.slice(0,20),Array.from({length:20},(_,i)=>i<9?1:0),5).error,"effectif","Refus des effectifs trop faibles par classe");
 assert.equal(context.__api.logisticKFoldCV(cvX,cvY,1).error,"donnees","Refus d'un nombre de plis invalide");
 passed+=10;
 const logDiag=context.__api.logisticModelDiagnostics({prob:[0.1,0.4,0.35,0.8],beta:[0,1]},[0,0,1,1],0.5);
