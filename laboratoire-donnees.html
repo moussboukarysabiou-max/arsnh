@@ -1235,6 +1235,7 @@ function avDraw(){
  const sorted=[...vals].sort((a,b)=>a-b),m=mean(sorted),s=sd(sorted,m),qq=sorted.map((v,i)=>({x:invNorm((i+.5)/sorted.length),y:(v-m)/(s||1)})),qmin=Math.min(...qq.map(p=>Math.min(p.x,p.y))),qmax=Math.max(...qq.map(p=>Math.max(p.x,p.y))),QW=560,QH=300,ql=48,qb=38,X=v=>ql+(v-qmin)/(qmax-qmin||1)*(QW-ql-18),Y=v=>QH-qb-(v-qmin)/(qmax-qmin||1)*(QH-qb-18);
  let qsvg='<svg viewBox="0 0 '+QW+' '+QH+'" role="img" aria-label="Graphique quantile-quantile normal">'+avSvgAxes(QW,QH,ql,qb)+'<line x1="'+X(qmin)+'" y1="'+Y(qmin)+'" x2="'+X(qmax)+'" y2="'+Y(qmax)+'" stroke="#c59639" stroke-dasharray="5 4"/>';
  qq.forEach(p=>{qsvg+='<circle cx="'+X(p.x)+'" cy="'+Y(p.y)+'" r="2.8" fill="#28634d"/>';});qsvg+='<text x="'+(QW/2)+'" y="'+(QH-5)+'" text-anchor="middle" font-size="11" fill="#526158">Quantiles théoriques normaux</text></svg><p class="av-note">n = '+vals.length+'. Écarts systématiques à la diagonale : asymétrie, queues lourdes ou observations atypiques possibles.</p>';el("avQQ").innerHTML=qsvg;
+ if(typeof refreshChartChoices==="function")refreshChartChoices();
 }
 function avPopulate(){
  if(!Array.isArray(headers)||!headers.length||!Array.isArray(records)||!records.length)return;
