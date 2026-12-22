@@ -25,9 +25,11 @@ const csvStart = html.indexOf("function parseCSV(", numberStart);
 const normalizeStart = html.indexOf("function normalizeImportRows(", csvStart);
 const importStart = html.indexOf("function importRows(", normalizeStart);
 assert(normalizeStart>csvStart && importStart>normalizeStart, "Normalisation des lignes introuvable");
-const csvSafeStart = html.indexOf("function csvSafeValue(", importStart);
-const removeDupStart = html.indexOf("function removeDuplicates(", csvSafeStart);
-assert(csvSafeStart>normalizeStart && removeDupStart>csvSafeStart, "Fonctions de sécurité CSV introuvables");
+const csvSafeStart = html.indexOf("function csvSafeValue(");
+const csvCellStart = html.indexOf("function csvCell(", csvSafeStart);
+const csvSafeEnd = html.indexOf("function parseCSV(", csvCellStart);
+assert(csvSafeStart>=0 && csvCellStart>csvSafeStart && csvSafeEnd>csvCellStart, "Fonctions de sécurité CSV introuvables");
+const csvSafeSource=html.slice(csvSafeStart,csvSafeEnd);
 const detectStart = html.indexOf("function detectDelimiter(", csvStart);
 assert(csvStart>numberStart && detectStart>csvStart, "Fonction parseCSV introuvable");
 assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
@@ -47,7 +49,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 
