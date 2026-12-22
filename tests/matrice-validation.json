@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "repository": "moussboukarysabiou-max/arsnh",
   "laboratory": "laboratoire-donnees.html",
-  "overall_status": "validation_R_JS_partielle_reussie_diagnostics_logistiques_partiels",
+  "overall_status": "validation_R_JS_partielle_reussie_327_assertions_CV_coefficients_par_pli_comparés_metriques_CV_non_validees",
   "certification_claim_permitted": false,
   "spss_execution_in_current_ci": false,
   "methods": [
@@ -76,8 +76,8 @@
     {
       "id": "logistic_diagnostics_cv",
       "name": "Diagnostics logistiques et validation croisée",
-      "evidence": "tests/validation-statistique.cjs",
-      "status": "tests_unitaires"
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs; tests/logit-cv-fold-reference.tsv (généré en CI)",
+      "status": "tests_unitaires_et_coefficients_R_JS_par_pli_comparés_metriques_hors_pli_non_validees"
     },
     {
       "id": "mother_child_agreement",
@@ -111,13 +111,12 @@
     }
   ],
   "required_next_evidence": [
-    "Résoudre et valider la divergence entre métriques de validation croisée logistique JavaScript et R ; ne pas revendiquer la concordance CV avant réussite des assertions croisées.",
-    "Compléter la validation des diagnostics OLS (Cook, leverage, résidus internes/externes, VIF et Breusch-Pagan sur plusieurs jeux de données) et des diagnostics logistiques.",
-    "Étendre les comparaisons R aux variantes, hypothèses et cas limites de chaque méthode exposée.",
-    "Créer des fixtures partagées et versionnées couvrant les données manquantes, ex aequo, valeurs constantes et petits effectifs.",
-    "Comparer les diagnostics OLS et logistiques aux sorties de référence R.",
-    "Vérifier le contenu interne des exports CSV, XLSX, DOCX et PNG.",
-    "Exécuter SPSS sur une installation autorisée et archiver version, syntaxe, données et sorties.",
-    "Publier le rapport de validation généré par CI à chaque version."
+    "Comparer les prédictions hors pli observation par observation entre R et JavaScript, puis AUC, Brier, sensibilité et spécificité hors pli.",
+    "Étendre les tests des diagnostics OLS à plusieurs jeux de données, notamment Cook, levier, résidus studentisés, VIF et Breusch-Pagan.",
+    "Étendre les références comparatives à des jeux synthétiques versionnés : données manquantes, ex aequo, valeurs constantes, déséquilibre, petits effectifs et valeurs extrêmes.",
+    "Comparer les tableaux croisés et les corrélations sur les cas limites, en alignant exactement les options R/JavaScript.",
+    "Inspecter le contenu interne des exports CSV, XLSX, DOCX et PNG et vérifier valeurs, feuilles, dimensions et intégrité.",
+    "Exécuter le protocole SPSS sur une installation autorisée et archiver les fichiers de sortie réels (.spv), version et options.",
+    "Générer et publier un rapport CI attaché à chaque commit validé."
   ]
 }
