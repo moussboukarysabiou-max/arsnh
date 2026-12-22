@@ -274,7 +274,7 @@ const requiredIds = [
   "arsnhRInit","arsnhRSync","arsnhRRun","avDraw","aqCsv"
 ];
 for (const id of requiredIds) {
-  const count = [...html.matchAll(new RegExp('\\\\bid=["\\']' + id + '["\\']', "g"))].length;
+  const count = [...html.matchAll(new RegExp(`\\\\bid=["']${id}["']`, "g"))].length;
   assert.equal(count, 1, "Identifiant essentiel présent une seule fois : " + id);
   passed++;
 }
