@@ -1,6 +1,6 @@
 # Dossier de validation du Laboratoire de données ARSNH
 
-**Version :** 0.4 — 22 décembre 2026  
+**Version :** 0.5 — 22 décembre 2026  
 **Périmètre :** laboratoire-donnees.html, tests automatisés JavaScript/R et parcours navigateur.
 
 ## 1. Objet et statut
@@ -87,3 +87,12 @@ Ces résultats attestent que les scénarios automatisés configurés ont réussi
 
 ---
 **Règle de gouvernance :** ne jamais afficher « certifié SPSS/RStudio » ni « équivalence complète » sans preuves comparatives exhaustives et, pour une certification formelle, une attestation externe valide.
+
+
+## Complément — diagnostics logistiques (22 décembre 2026)
+
+Les diagnostics apparents de la régression logistique (AUC, Brier, sensibilité, spécificité, exactitude et premier groupe de calibration) sont désormais comparés à des références calculées sous R sur un jeu sans observation exactement au seuil 0,50. Le workflow de validation a réussi sur le commit `9d3773c18b823f1b634edfacc93556467bdd125b`.
+
+La validation croisée stratifiée à cinq plis reste testée en interne (affectation, couverture des observations, bornes des probabilités et métriques finies). En revanche, la comparaison numérique de ses métriques hors pli à R a été temporairement isolée après une divergence importante entre les deux implémentations. Elle n'est donc pas déclarée validée comparativement. Les références R de CV sont conservées comme piste d'investigation, mais ne constituent pas une preuve de concordance.
+
+Le dernier succès CI ne valide pas la calibration complète, la robustesse aux séparations, ni toutes les variantes de modèles logistiques. Ces points restent ouverts.
