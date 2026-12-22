@@ -19,6 +19,9 @@ const missingStart = html.indexOf("function missing(");
 const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
 const csvStart = html.indexOf("function parseCSV(", numberStart);
+const normalizeStart = html.indexOf("function normalizeImportRows(", csvStart);
+const importStart = html.indexOf("function importRows(", normalizeStart);
+assert(normalizeStart>csvStart && importStart>normalizeStart, "Normalisation des lignes introuvable");
 const detectStart = html.indexOf("function detectDelimiter(", csvStart);
 assert(csvStart>numberStart && detectStart>csvStart, "Fonction parseCSV introuvable");
 assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
@@ -29,7 +32,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function closeRelative(name, actual, expected, tol=1e-8) {
@@ -118,6 +121,25 @@ passed++;
 assert.equal(context.__api.contingencyStats([[1.5,2],[3,4]]),null,"Effectifs non entiers doivent être refusés");
 passed++;
 
+
+
+const normalize = context.__api.normalizeImportRows;
+let normalized=normalize([["ID","Age","Age",""],["001","24","25","X"],["002","30","31",""]]);
+assert.deepEqual(JSON.parse(JSON.stringify(normalized.headers)),["ID","Age","Age_2","Variable_4"],"En-têtes vides et doublons normalisés sans collision");
+passed++;
+assert.deepEqual(JSON.parse(JSON.stringify(normalized.records)),[["001","24","25","X"],["002","30","31",""]],"Lignes normalisées et cellules manquantes conservées");
+passed++;
+normalized=normalize([["A","B"],["1"],["2","3",""]]);
+assert.deepEqual(JSON.parse(JSON.stringify(normalized.records)),[["1",""],["2","3"]],"Cellules manquantes complétées et colonnes finales vides tolérées");
+passed++;
+assert.throws(()=>normalize([["A","B"],["1","2","EXTRA"]]),/colonnes détectées/,"Colonne supplémentaire non vide refusée");
+passed++;
+assert.throws(()=>normalize([["A","B"]]),/au moins une observation/,"Fichier avec en-tête seul refusé");
+passed++;
+assert.throws(()=>normalize([["A","B"],["",""]]),/Aucune observation exploitable/,"Fichier sans observation utile refusé");
+passed++;
+assert.deepEqual(JSON.parse(JSON.stringify(normalize([["A","A_2","A"],["x","y","z"]]).headers)),["A","A_2","A_3"],"Collision de noms générés évitée");
+passed++;
 
 const csv = context.__api.parseCSV;
 const bom = String.fromCharCode(0xFEFF);
