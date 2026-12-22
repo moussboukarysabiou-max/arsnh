@@ -152,6 +152,44 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <button type="button" id="runNP">Calculer le test adapté au nombre de groupes</button><div id="npResult" aria-live="polite"></div>
 <div class="warning"><strong>Limites et bonnes pratiques :</strong> ces analyses ne corrigent pas automatiquement la structure en grappes, la stratification, les pondérations, les mesures répétées ni les facteurs de confusion non inclus. La régression logistique utilise une estimation par maximum de vraisemblance (Newton–Raphson) et peut échouer en cas de séparation complète, de faible effectif ou de colinéarité. Pour les modèles complexes, utiliser R ou Stata avec un plan d’analyse adapté.</div>
 </section>
+
+<section class="panel" id="arsnhREngine">
+<h2>10. Moteur R intégré — environnement d’analyse reproductible</h2>
+<p class="muted">Un véritable moteur R exécuté localement dans votre navigateur grâce à WebAssembly (WebR). Importez votre base dans le laboratoire, synchronisez-la, puis exécutez du code R, des analyses et des graphiques. Les données ne sont pas envoyées à un serveur par ce moteur.</p>
+<div class="stat-controls">
+<div><strong>État du moteur R</strong><p id="arsnhRStatus" role="status">Moteur R non démarré. Le chargement initial peut prendre un peu de temps.</p></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="arsnhRInit">Démarrer le moteur R</button><button type="button" id="arsnhRSync" disabled>Synchroniser la base</button></div>
+</div>
+<div class="warning" id="arsnhRDataStatus">Importez d’abord un fichier dans le laboratoire. La base active sera transférée dans la session R sous le nom <code>arsnh_data</code>.</div>
+<h3>Éditeur de code R</h3>
+<p class="muted">Le code est modifiable. Utilisez les fonctions de R : <code>summary()</code>, <code>table()</code>, <code>prop.table()</code>, <code>chisq.test()</code>, <code>fisher.test()</code>, <code>t.test()</code>, <code>cor.test()</code>, <code>lm()</code>, <code>glm()</code>, <code>hist()</code>, <code>boxplot()</code>, etc.</p>
+<textarea id="arsnhRCode" rows="16" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:13px;line-height:1.5"># Vérifier la structure de la base importée
+dim(arsnh_data)
+str(arsnh_data)
+summary(arsnh_data)
+
+# Repérer les variables quantitatives
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+vars_num
+
+# Tracer un histogramme et un diagramme en boîte
+if (length(vars_num) > 0) {
+  x <- arsnh_data[[vars_num[1]]]
+  par(mfrow = c(1, 2))
+  hist(x, main = paste("Distribution de", vars_num[1]),
+       xlab = vars_num[1], col = "#28634d", border = "white")
+  boxplot(x, main = paste("Boîte à moustaches —", vars_num[1]),
+          ylab = vars_num[1], col = "#d8a94e")
+  par(mfrow = c(1, 1))
+}
+</textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button type="button" id="arsnhRRun" disabled>Exécuter le code R</button><button type="button" id="arsnhRSave" disabled>Télécharger le script .R</button><button type="button" id="arsnhROutSave" disabled>Télécharger les résultats .txt</button><button type="button" id="arsnhRPlotSave" disabled>Télécharger les graphiques .png</button></div>
+<h3>Console et résultats R</h3>
+<pre id="arsnhROutput" style="white-space:pre-wrap;overflow:auto;max-height:420px;background:#10251e;color:#e6f1e9;padding:14px;border-radius:10px">Les résultats du moteur R apparaîtront ici.</pre>
+<h3>Graphiques produits par R</h3>
+<div id="arsnhRPlots" class="stat-controls" style="align-items:flex-start"></div>
+<p class="muted">Les graphiques sont des images générées par le moteur R. Le script et les résultats peuvent être téléchargés. Pour une analyse publiable, vérifiez le plan d’analyse, les hypothèses, les données manquantes et les sorties avant interprétation.</p>
+</section>
 <section class="panel specialized-intro" id="specializedTools">
 <div class="specialized-kicker">ARSNH · BOÎTE À OUTILS SCIENTIFIQUE</div>
 <h2>9. Outils spécialisés en nutrition humaine</h2>
@@ -390,6 +428,8 @@ $('exportChartSelect').addEventListener('focus',refreshChartChoices);
   document.querySelectorAll('.specialized-card>img').forEach((img,i)=>{img.addEventListener('error',()=>apply(img,i));if(img.complete&&img.naturalWidth===0)apply(img,i);});
   const hero=document.querySelector('.specialized-banner img');if(hero){hero.addEventListener('error',()=>apply(hero,0));if(hero.complete&&hero.naturalWidth===0)apply(hero,0);}
 })();
+
+window.arsnhGetDataset=function(){return {headers:headers.slice(),records:records.map(r=>r.slice()),fileName:currentFileName};};
 </script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" referrerpolicy="no-referrer"></script>
@@ -444,6 +484,73 @@ async function downloadModulePDF(button){
  const safe=title.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"module";
  doc.save("ARSNH-"+safe+".pdf");
 }
+</script>
+
+
+<script type="module" id="arsnh-webr-runtime">
+import { WebR } from "https://webr.r-wasm.org/latest/webr.mjs";
+const $r=id=>document.getElementById(id);
+let webR=null, shelter=null, ready=false, lastOutput="", plotCanvases=[];
+const encoder=new TextEncoder();
+function status(msg){$r("arsnhRStatus").textContent=msg;}
+function csvCell(v){const x=String(v??"");return '"'+x.replace(/"/g,'""')+'"';}
+function datasetCSV(ds){return [ds.headers.map(csvCell).join(","),...ds.records.map(row=>ds.headers.map((_,i)=>csvCell(row[i]??"")).join(","))].join("\n");}
+function setButtons(){const ok=ready;$r("arsnhRSync").disabled=!ok;$r("arsnhRRun").disabled=!ok;$r("arsnhRSave").disabled=false;$r("arsnhROutSave").disabled=!lastOutput;$r("arsnhRPlotSave").disabled=!plotCanvases.length;}
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+async function startR(){
+ if(ready)return;
+ $r("arsnhRInit").disabled=true;status("Téléchargement et initialisation du moteur R WebAssembly…");
+ try{
+  webR=new WebR();await webR.init();
+  await webR.evalRVoid("options(device=webr::canvas)");
+  shelter=await new webR.Shelter();ready=true;status("Moteur R prêt. Synchronisez votre base de données.");
+  $r("arsnhRInit").textContent="Moteur R démarré";setButtons();
+ }catch(e){status("Échec du démarrage : "+(e?.message||e));$r("arsnhRInit").disabled=false;}
+}
+async function syncData(){
+ if(!ready)throw new Error("Démarrez d’abord le moteur R.");
+ const ds=window.arsnhGetDataset?.();
+ if(!ds||!ds.headers?.length||!ds.records?.length)throw new Error("Aucune base active. Importez un fichier dans le laboratoire.");
+ status("Transfert de "+ds.records.length+" observations et "+ds.headers.length+" variables vers R…");
+ const csv=datasetCSV(ds);
+ await webR.FS.writeFile("/tmp/arsnh_donnees.csv",encoder.encode(csv));
+ await webR.evalRVoid("arsnh_data <- read.csv('/tmp/arsnh_donnees.csv', check.names=FALSE, stringsAsFactors=FALSE, na.strings=c('', 'NA', 'N/A', 'NULL', 'nan', '-'))");
+ const out=await shelter.captureR("cat('Base chargée dans R : ', nrow(arsnh_data), ' observations et ', ncol(arsnh_data), ' variables.\\n', sep=''); cat('Variables :\\n'); print(names(arsnh_data))",{withAutoprint:true,captureStreams:true,captureConditions:true});
+ lastOutput=out.output.map(x=>x.data?.toString?.()??String(x.data??"")).join("\n");
+ $r("arsnhROutput").textContent=lastOutput||"Base synchronisée.";
+ $r("arsnhRDataStatus").textContent="Base synchronisée : "+ds.records.length+" observations, "+ds.headers.length+" variables. Objet R : arsnh_data.";
+ status("Base disponible dans la session R.");
+ setButtons();
+}
+async function runCode(){
+ if(!ready)throw new Error("Le moteur R n’est pas démarré.");
+ if(!window.arsnhGetDataset?.()?.records?.length)throw new Error("Importez une base et synchronisez-la avant l’exécution.");
+ $r("arsnhRRun").disabled=true;status("Exécution du code R…");$r("arsnhRPlots").replaceChildren();plotCanvases=[];
+ try{
+  const code=$r("arsnhRCode").value;
+  const result=await shelter.captureR(code,{withAutoprint:true,captureStreams:true,captureGraphics:{width:800,height:560},captureConditions:true});
+  const lines=(result.output||[]).map(x=>{
+   const d=x.data;
+   if(typeof d==="string")return (x.type==="stderr"?"[stderr] ":x.type==="warning"?"[AVERTISSEMENT] ":x.type==="error"?"[ERREUR] ":"")+d;
+   return "["+x.type+"] "+(d?.toString?.()||"Condition R");
+  });
+  lastOutput=lines.join("\n")||"Exécution terminée sans sortie textuelle.";
+  $r("arsnhROutput").textContent=lastOutput;
+  (result.images||[]).forEach((img,i)=>{
+   const canvas=document.createElement("canvas");canvas.width=img.width;canvas.height=img.height;canvas.style.width="min(100%, 620px)";canvas.style.height="auto";canvas.style.background="#fff";canvas.style.border="1px solid #d7dfd9";canvas.style.borderRadius="8px";canvas.getContext("2d").drawImage(img,0,0);canvas.dataset.plotIndex=String(i+1);plotCanvases.push(canvas);$r("arsnhRPlots").appendChild(canvas);
+  });
+  if(result.images?.length)$r("arsnhRPlots").setAttribute("aria-label",result.images.length+" graphiques R produits");
+  status("Exécution terminée. "+(result.images?.length||0)+" graphique(s) généré(s).");
+ }catch(e){lastOutput="Erreur d’exécution R : "+(e?.message||e);$r("arsnhROutput").textContent=lastOutput;status("Erreur pendant l’exécution.");}
+ finally{try{shelter.purge();}catch{}$r("arsnhRRun").disabled=false;setButtons();}
+}
+$r("arsnhRInit").addEventListener("click",()=>startR());
+$r("arsnhRSync").addEventListener("click",async()=>{try{await syncData();}catch(e){$r("arsnhRDataStatus").textContent=e.message;status("Synchronisation impossible.");}});
+$r("arsnhRRun").addEventListener("click",async()=>{try{await runCode();}catch(e){status(e.message);}});
+$r("arsnhRSave").addEventListener("click",()=>downloadBlob(new Blob([$r("arsnhRCode").value],{type:"text/plain;charset=utf-8"}),"analyse_arsnh.R"));
+$r("arsnhROutSave").addEventListener("click",()=>downloadBlob(new Blob([lastOutput],{type:"text/plain;charset=utf-8"}),"resultats_R_arsnh.txt"));
+$r("arsnhRPlotSave").addEventListener("click",()=>plotCanvases.forEach((c,i)=>c.toBlob(b=>{if(b)downloadBlob(b,"graphique_R_arsnh_"+(i+1)+".png");},"image/png")));
+})();
 </script>
 
 <script src="navigation-retour.js" defer></script>
