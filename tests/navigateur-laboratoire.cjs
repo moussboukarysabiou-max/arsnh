@@ -37,7 +37,7 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(() => /Cramér|Chi|effectif/i.test(document.querySelector("#acpResults")?.innerText || ""));
     assert.ok(await page.locator("#acpResults table").count(), "Le tableau croisé avancé doit être rendu.");
     const [crossDownload] = await Promise.all([page.waitForEvent("download"),page.locator("#acpExport").click()]);
-    assert.match(crossDownload.suggestedFilename(), /tableau_croise_arsnh.*\.csv/);
+    assert.match(crossDownload.suggestedFilename(), /tableau_croise_.*_arsnh\.csv/);
 
     await page.locator("#avWork").waitFor({ state: "visible" });
     assert.ok(await page.locator("#avNum option").count() > 1, "Le module graphique doit proposer une variable quantitative.");
