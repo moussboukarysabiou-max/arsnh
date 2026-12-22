@@ -119,3 +119,22 @@ Le banc de test compare désormais les coefficients (intercept et pente) des cin
 - GitHub Pages : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51060456043 — succès.
 
 Ces résultats démontrent la réussite des scénarios effectivement exécutés, pas une certification externe ni une équivalence exhaustive avec SPSS/RStudio.
+
+
+## 10. Révision du protocole SPSS — 22 décembre 2026
+
+Le script `tests/spss/validation-comparative.sps` a été révisé (v1.1) pour rapprocher les jeux de données SPSS des fixtures recalculées par R dans `tests/references-statistiques.R`. Les sections couvrent Welch, ANOVA de Welch, tests de rang, tableaux croisés, corrélations, OLS, diagnostics OLS, logistique et Kappa.
+
+**Statut inchangé : SPSS non exécuté.** Le script est un protocole préparatoire, pas une preuve de concordance. Certaines procédures/indicateurs peuvent dépendre de la version, de l'édition ou des modules licenciés d'IBM SPSS Statistics. La validation exige l'exécution réelle, le contrôle de la syntaxe dans l'installation cible, l'archivage du fichier `.spv`, les sorties non arrondies et l'alignement des conventions.
+
+La validation croisée logistique à cinq plis n'est pas déclarée comparée à SPSS. Le protocole demande explicitement de comparer les prédictions hors pli par observation avant les métriques globales.
+
+### État des workflows observés
+
+Sur le commit `1c685f400bd3002955fb037cc8d89881a3672d87`, le 22 décembre 2026 :
+- validation statistique R/JavaScript : succès ; les journaux indiquent **411 assertions** réussies ;
+- tests navigateur Chromium : succès ;
+- déploiement statique : succès ;
+- GitHub Pages : succès.
+
+Ce résultat porte sur les tests effectivement configurés. Il ne transforme pas les méthodes non couvertes en méthodes validées et ne certifie pas une équivalence complète avec SPSS/RStudio.
