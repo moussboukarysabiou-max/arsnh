@@ -33,7 +33,7 @@ Le workflow navigateur `.github/workflows/tests-navigateur.yml` exécute Playwri
 | Validation croisée | CV stratifiée à 5 plis, prédictions hors pli et métriques | assertions JS |
 | Concordance mère-enfant | Spearman, accord observé, kappa | références R et assertions JS pour accord observé/kappa ; éligibilité et exclusions testées séparément |
 | Import / sécurité | CSV, normalisation, limites de taille, neutralisation de formules et XSS | tests JS et navigateur |
-| Visualisations / exports | histogramme, boxplot, Q-Q, CSV, XLSX, DOCX, PNG | parcours navigateur et vérification des téléchargements |
+| Visualisations / exports | histogramme, boxplot, Q-Q, CSV, XLSX, DOCX, PNG | tests Chromium ; CSV : structure, séparateurs, 61 lignes et 27 colonnes ; XLSX : conteneur ZIP, XML, feuilles attendues, dimensions et 61 lignes ; DOCX : conteneur ZIP, document.xml et corps ; PNG : signature et IHDR ; intégrité ZIP testée |
 
 Cette table est une cartographie des tests existants, pas une déclaration que chaque option est équivalente à SPSS/R sur tous les jeux de données.
 
@@ -42,7 +42,7 @@ Cette table est une cartographie des tests existants, pas une déclaration que c
 1. **Comparaison SPSS non exécutée dans le pipeline actuel.** Aucun exécutable IBM SPSS Statistics n'est installé dans le workflow observé. Les sorties SPSS doivent être obtenues sur une installation autorisée, avec version, syntaxe, options et données archivées.
 2. **Couverture de référence inégale.** Certaines fonctions ont des assertions de robustesse mais pas encore de comparaison complète des coefficients, erreurs-types, degrés de liberté, intervalles de confiance et valeurs p avec R.
 3. **Hypothèses et avertissements.** Il faut vérifier systématiquement les cas de données insuffisantes, valeurs constantes, singularité, séparation logistique, petits effectifs, cellules attendues faibles, valeurs manquantes et multiplicité.
-4. **Exports.** Le test navigateur vérifie le déclenchement et le nom des fichiers ; il ne valide pas encore exhaustivement le contenu interne de chaque fichier exporté.
+4. **Exports.** Les tests Chromium inspectent désormais la structure des fichiers téléchargés : dimensions et nombre de lignes du XLSX, feuilles attendues, structure du DOCX, signatures PNG et structure CSV. La vérification sémantique exhaustive des valeurs exportées (notamment cellules, formules et correspondance exacte avec les résultats affichés) reste à compléter.
 5. **Performance et limites.** Les plafonds d'importation sont testés ; les performances sur des fichiers proches des plafonds et sur des navigateurs/appareils variés restent à mesurer.
 6. **WebR.** Le test navigateur vérifie l'initialisation, la synchronisation, l'exécution d'un calcul R simple et un graphique ; il ne prouve pas l'équivalence de toutes les analyses du laboratoire avec WebR.
 
@@ -172,3 +172,10 @@ Le journal de la validation statistique indique explicitement : `R REFERENCE VAL
 **Le statut général reste partiel.** Les preuves ne couvrent pas encore l'ensemble des cas limites pour toutes les méthodes, l'inspection interne systématique des exports, ni une comparaison réelle avec IBM SPSS Statistics. Aucun fichier `.spv` issu d'une exécution SPSS autorisée n'est archivé dans le pipeline. Aucune certification officielle ni équivalence complète SPSS/RStudio ne peut être revendiquée.
 
 Traçabilité : https://github.com/moussboukarysabou-max/arsnh/actions/runs/51076531094 ; https://github.com/moussboukarysabou-max/arsnh/actions/runs/51076530909 ; https://github.com/moussboukarysabou-max/arsnh/actions/runs/51076530933.
+
+
+## 12. Précision sur les contrôles d'export
+
+L'inspection du test navigateur `tests/navigateur-laboratoire.cjs` confirme que les exports ne sont pas seulement déclenchés : les fichiers sont relus. Le CSV de base est contrôlé sur 61 lignes et 27 colonnes ; le XLSX est inspecté comme archive ZIP avec présence du classeur, des feuilles « Base de travail », « Rapport descriptif » et « Lisez-moi », ainsi que 61 lignes et 27 variables dans la feuille source ; le DOCX est contrôlé pour la présence de son XML principal et de son corps ; le PNG est contrôlé par sa signature et son en-tête IHDR. Les archives Office sont également soumises à `unzip -t`.
+
+Cette preuve est une validation structurelle et partiellement quantitative. Elle ne suffit pas à certifier l'exactitude de chaque cellule, formule, valeur statistique, tableau Word ou pixel de graphique. Ces contrôles sémantiques restent inscrits dans les travaux à terminer.
