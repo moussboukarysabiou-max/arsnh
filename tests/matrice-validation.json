@@ -29,7 +29,7 @@
       "id": "welch_anova",
       "name": "ANOVA de Welch",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R"
+      "status": "reference_R_comparee_CI"
     },
     {
       "id": "mann_whitney",
@@ -47,7 +47,7 @@
       "id": "fisher_chi2",
       "name": "Fisher exact et khi-deux",
       "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
-      "status": "reference_R_partielle"
+      "status": "reference_R_partielle_chi2_compare"
     },
     {
       "id": "correlations",
@@ -102,6 +102,12 @@
       "name": "Initialisation WebR, synchronisation, exécution et graphique",
       "evidence": "tests/navigateur-laboratoire.cjs",
       "status": "parcours_navigateur"
+    },
+    {
+      "id": "brown_forsythe",
+      "name": "Brown-Forsythe (Levene centré sur les médianes)",
+      "evidence": "tests/references-statistiques.R; tests/validation-statistique.cjs",
+      "status": "reference_R_comparee_CI"
     }
   ],
   "required_next_evidence": [
