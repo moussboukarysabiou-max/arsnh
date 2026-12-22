@@ -934,6 +934,7 @@ function acpRun(){
  const stats=contingencyStats(m);
  if(!stats){document.getElementById("acpResults").innerHTML='<div class="warning">Le tableau ne permet pas un calcul statistique valide : vérifiez les effectifs et les modalités.</div>';return;}
  const {n:N,rowTotals:rowT,colTotals:colT,expected,chi,df,p,cramersV:v,minExpected:minE,under5}=stats;
+ const nr=m.length,nc=m[0].length;
  const rows=[["Modalité de "+headers[ri],"Modalité de "+headers[ci],"Effectif observé","% ligne","% colonne","Effectif théorique","Résidu ajusté standardisé"]];
  m.forEach((row,i)=>row.forEach((o,j)=>{
   const e=expected[i][j],res=stats.adjustedResiduals[i][j];
