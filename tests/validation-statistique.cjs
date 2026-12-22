@@ -118,9 +118,9 @@ assert.equal(dyadSpearman([1,1,1],[2,3,4]).rho,null);
 passed+=22;
 
 
-assert.equal(ARSNH_IMPORT_LIMITS.maxFileBytes,20*1024*1024);
-assert.equal(ARSNH_IMPORT_LIMITS.maxRows,100000);
-assert.equal(ARSNH_IMPORT_LIMITS.maxColumns,500);
+assert.equal(context.__api.ARSNH_IMPORT_LIMITS.maxFileBytes,20*1024*1024);
+assert.equal(context.__api.ARSNH_IMPORT_LIMITS.maxRows,100000);
+assert.equal(context.__api.ARSNH_IMPORT_LIMITS.maxColumns,500);
 assert.throws(()=>normalizeImportRows([["a"],...Array.from({length:100001},()=>["1"])]),/100 000 observations/);
 assert.throws(()=>normalizeImportRows([Array(501).fill("x"),["1"]]),/500 variables/);
 assert.throws(()=>normalizeImportRows([["a","b"],["1".repeat(1000001),"2"]]),/1 000 000 caractères/);
