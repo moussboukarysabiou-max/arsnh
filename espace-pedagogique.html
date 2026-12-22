@@ -171,20 +171,45 @@ async function renderAssessmentAdmin(){
   const {data:cs,error:ce}=await db.from("arsnh_courses").select("id,course_code,title").order("course_code");if(ce)throw ce;
   const {data:as,error:ae}=await db.from("arsnh_assessments").select("id,course_id,assessment_code,title,published,duration_minutes,max_attempts,passing_score").order("created_at",{ascending:false});if(ae)throw ae;
   host.innerHTML='<div class="msg info"><strong>Fonctionnement quotidien :</strong> préparez et enregistrez vos examens à l’avance en brouillon. Le jour choisi, utilisez uniquement le bouton « Publier » dans la liste « Examens prêts à publier ». Vous pourrez retirer un examen du portail à tout moment avec « Retirer ».</div><details><summary style="cursor:pointer;font-weight:bold;color:var(--g);padding:12px 0">＋ Préparer un nouvel examen (à faire une seule fois par examen)</summary><div class="module"><label>Formation</label><select id="examCourse">'+(cs||[]).map(c=>'<option value="'+c.id+'">'+esc(c.course_code)+' — '+esc(c.title)+'</option>').join('')+'</select>'+
-   '<label>Code de l’examen</label><input id="examCode" placeholder="EX-M01" maxlength="40">'+
-   '<label>Titre</label><input id="examTitle" placeholder="Évaluation du module">'+
+   '<label>Module concerné</label><select id="examModule"><option value="">Chargement des modules…</option></select><p class="muted">Le code et le titre de l’examen seront générés automatiquement à partir du module choisi. Tu pourras les modifier si nécessaire.</p>'+
+   '<label>Code de l’examen</label><input id="examCode" placeholder="Généré automatiquement" maxlength="40">'+
+   '<label>Titre</label><input id="examTitle" placeholder="Généré automatiquement">'+
    '<label>Consignes (facultatif)</label><input id="examInstructions" placeholder="Une seule réponse correcte par question">'+
    '<div class="grid"><div><label>Durée (minutes)</label><input id="examDuration" type="number" min="1" max="600" value="30"></div><div><label>Nombre maximal de tentatives</label><input id="examAttempts" type="number" min="1" max="20" value="2"></div><div><label>Seuil de réussite (%)</label><input id="examPass" type="number" min="0" max="100" value="70"></div></div>'+
    '<label>Questions et réponses (format JSON)</label><textarea id="examQuestions" rows="14" style="width:100%;padding:12px;border:1px solid #cbd6ce;border-radius:7px;font:13px monospace" spellcheck="false">'+esc(JSON.stringify([{prompt:"Quelle est la principale fonction des protéines ?",points:1,options:[{text:"Fournir des acides aminés pour les tissus",correct:true},{text:"Remplacer toute l’eau corporelle",correct:false},{text:"Supprimer les besoins énergétiques",correct:false}]}],null,2))+'</textarea>'+
    '<p class="muted">Chaque question doit comporter au moins deux options et exactement une option avec "correct": true. Vous pouvez ajouter autant de questions que nécessaire.</p>'+
    '<button onclick="saveAdminAssessment()">Enregistrer l’examen en brouillon</button></div></details>';
+  $("examCourse").addEventListener("change",loadExamModules);
+  $("examModule").addEventListener("change",fillExamIdentity);
+  await loadExamModules();
   const {data:attempts,error:ge}=await db.from("arsnh_assessment_attempts").select("id,learner_id,enrollment_id,assessment_code,attempt_no,score,passed,submitted_at").order("submitted_at",{ascending:false}).limit(200);if(ge)throw ge;
   grades.innerHTML=(attempts||[]).map(t=>'<article class="module"><strong>'+esc(t.assessment_code)+'</strong><p>Apprenant : '+esc(t.learner_id)+'</p><p>Note : <strong>'+Number(t.score).toFixed(2)+' / 100</strong> · '+(t.passed?'Réussi':'Non réussi')+' · Tentative '+t.attempt_no+'</p><p class="muted">'+new Date(t.submitted_at).toLocaleString("fr-FR")+'</p></article>').join('')||'<p class="muted">Aucune note enregistrée pour le moment.</p>';
   list.innerHTML=(as||[]).map(a=>'<article class="module"><strong>'+esc(a.title)+'</strong><p class="muted">'+esc(a.assessment_code)+' · '+esc(cs.find(c=>c.id===a.course_id)?.title||'Formation')+' · '+a.duration_minutes+' min · seuil '+a.passing_score+' % · '+(a.published?'PUBLIÉ':'BROUILLON')+'</p><button '+(a.published?'class="secondary"':'')+' onclick="toggleAdminAssessment(\''+a.id+'\','+(a.published?'false':'true')+')">'+(a.published?'Retirer':'Publier')+'</button></article>').join('')||'<p class="muted">Aucun examen enregistré.</p>';
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
+async function loadExamModules(){
+ const courseId=$("examCourse")?.value,select=$("examModule");
+ if(!courseId||!select)return;
+ select.innerHTML='<option value="">Chargement…</option>';
+ try{
+  const {data:rows,error}=await db.from("arsnh_course_modules").select("id,module_code,title,sequence_no").eq("course_id",courseId).order("sequence_no");
+  if(error)throw error;
+  select.innerHTML='<option value="">Choisir un module</option>'+(rows||[]).map(m=>'<option value="'+m.id+'" data-code="'+esc(m.module_code)+'" data-title="'+esc(m.title)+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
+  if(!rows?.length)select.innerHTML='<option value="">Aucun module trouvé pour cette formation</option>';
+ }catch(err){select.innerHTML='<option value="">Erreur de chargement des modules</option>';notice("Chargement des modules impossible : "+err.message,"error");}
+}
+function fillExamIdentity(){
+ const select=$("examModule"),option=select?.selectedOptions?.[0];
+ if(!option||!option.value)return;
+ const code=option.dataset.code||"",title=option.dataset.title||"";
+ $("examCode").value=code+"-EVAL-001";
+ $("examTitle").value="Évaluation — "+title;
+}
 async function saveAdminAssessment(){
  try{
+  if(!$("examCode").value.trim()||!$("examTitle").value.trim())fillExamIdentity();
+  if(!$("examCode").value.trim()||!$("examTitle").value.trim())throw new Error("Choisissez d’abord la formation et le module pour générer le code et le titre.");
+
   const questions=JSON.parse($("examQuestions").value);
   const args={p_course_id:$("examCourse").value,p_assessment_code:$("examCode").value.trim(),p_title:$("examTitle").value.trim(),p_instructions:$("examInstructions").value.trim(),p_duration_minutes:Number($("examDuration").value),p_max_attempts:Number($("examAttempts").value),p_passing_score:Number($("examPass").value),p_questions:questions};
   const {data,error}=await db.rpc("arsnh_admin_save_assessment",args);if(error)throw error;
