@@ -55,13 +55,17 @@ const logitStart=html.indexOf("function fitLogisticModel(");
 const logitEnd=html.indexOf("function runLogit(",logitStart);
 assert(logitStart>=0&&logitEnd>logitStart,"Fonction de régression logistique introuvable");
 const logitSource=html.slice(logitStart,logitEnd);
+const dyadStart=html.indexOf("function dyadRank(");
+const dyadEnd=html.indexOf("function dyadEscapeSvg(",dyadStart);
+assert(dyadStart>=0&&dyadEnd>dyadStart,"Fonctions du module de concordance introuvables");
+const dyadSource=html.slice(dyadStart,dyadEnd);
 const context = {
   mean: a => a.reduce((s, v) => s + v, 0) / a.length,
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
 const {fitLogisticModel}=context.__api;
@@ -69,6 +73,31 @@ const {fitLogisticModel}=context.__api;
 
 
 let passed = 0;
+const {dyadPreparePairs,dyadAgreementStats,dyadSpearman}=context.__api;
+const dyadRows=[];
+for(let i=0;i<12;i++){
+ const m=Array.from({length:10},(_,j)=>((i+j*3)%7<3?1:0));
+ const ch=Array.from({length:8},(_,j)=>((i+j*2)%6<3?1:0));
+ dyadRows.push([String(i+1),...m,...ch]);
+}
+dyadRows.push(["",...Array(18).fill(0)]);
+dyadRows.push(["DUP",...Array(18).fill(1)],["DUP",...Array(18).fill(0)]);
+dyadRows.push(["MISS",...Array(18).fill("")]);
+const preparedDyad=dyadPreparePairs(dyadRows,0,Array.from({length:10},(_,i)=>i+1),Array.from({length:8},(_,i)=>i+11));
+assert.equal(preparedDyad.error,undefined);
+assert.equal(preparedDyad.pairs.length,12);
+assert.equal(preparedDyad.excluded,2);
+assert.equal(preparedDyad.dups,2);
+assert.deepEqual(preparedDyad.duplicateIds,["DUP"]);
+const ag=dyadAgreementStats([{m:5,c:5},{m:6,c:4},{m:3,c:5},{m:2,c:1}]);
+assert.equal(ag.n,4);assert.equal(ag.a,1);assert.equal(ag.b,1);assert.equal(ag.c,1);assert.equal(ag.d,1);
+close("Accord dyade observé",ag.observedAgreement,0.5,1e-12);
+close("Kappa dyade",ag.kappa,0,1e-12);
+const sp=dyadSpearman([1,2,3,4,5],[5,4,3,2,1]);
+close("Spearman dyade inverse",sp.rho,-1,1e-12);
+assert.equal(dyadSpearman([1,1,1],[2,3,4]).rho,null);
+passed+=13;
+
 const lmX=[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],lmY=[2,4,5,4,5,7];
 const lm=fitLinearModel(lmX,lmY);
 assert.equal(lm.error,undefined);
