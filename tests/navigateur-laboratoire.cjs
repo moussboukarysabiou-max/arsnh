@@ -96,23 +96,33 @@ const assert = require("node:assert/strict");
     assert.match(npText, /Kruskal–Wallis|Mann–Whitney/, "Résultat non paramétrique attendu. Contenu : " + npText);
 
     // Test d'intégration du module de concordance mère-enfant.
-    const dyadHeaders = ["id", ...Array.from({length:10}, (_,i) => "m"+(i+1)), ...Array.from({length:8}, (_,i) => "c"+(i+1))];
+    const dyadHeaders = ["id", ...Array.from({length:10}, (_,i) => "m"+(i+1)), ...Array.from({length:8}, (_,i) => "c"+(i+1)), "age_mere", "age_enfant_mois", "grossesse"];
     const dyadRows = [dyadHeaders.join(";")];
     const makeDyad = i => [String(i),
       ...Array.from({length:10}, (_,j) => ((i*3+j*5+Math.floor(i/4))%11)<6 ? 1 : 0),
-      ...Array.from({length:8}, (_,j) => ((i*5+j*3+Math.floor(i/3))%9)<5 ? 1 : 0)
+      ...Array.from({length:8}, (_,j) => ((i*5+j*3+Math.floor(i/3))%9)<5 ? 1 : 0),
+      30, 12, 0
     ].join(";");
     for (let i=1;i<=40;i++) dyadRows.push(makeDyad(i));
     dyadRows.push(makeDyad(1)); // identifiant dupliqué : les deux lignes doivent être exclues.
     const missingDyad = makeDyad(41).split(";");
     missingDyad[5] = "";
     dyadRows.push(missingDyad.join(";"));
+    const addIneligible = (id, motherAge, childAge, pregnant) =>
+      [id, ...Array(10).fill(1), ...Array(8).fill(1), motherAge, childAge, pregnant].join(";");
+    dyadRows.push(
+      addIneligible("AGE14",14,12,0),
+      addIneligible("AGE50",50,12,0),
+      addIneligible("CHILD5",30,5,0),
+      addIneligible("CHILD24",30,24,0),
+      addIneligible("PREG",30,12,1)
+    );
     await page.locator("#fileInput").setInputFiles({
       name:"concordance_mere_enfant_reference.csv",
       mimeType:"text/csv",
       buffer:Buffer.from(dyadRows.join("\n"),"utf8")
     });
-    await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "42");
+    await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "47");
     await page.locator("#dyadIdCol").waitFor({state:"visible"});
     assert.equal(await page.locator("#dyadIdCol").inputValue(),"0");
     assert.equal(await page.locator("#dyad_m1").inputValue(),"1");
@@ -122,11 +132,12 @@ const assert = require("node:assert/strict");
     await page.locator("#runDyadAnalysis").click();
     await page.waitForFunction(() => /Analyse terminée/.test(document.querySelector("#dyadStatus")?.textContent || ""));
     const dyadText = await page.locator("#dyadResults").innerText();
-    assert.match(await page.locator("#dyadStatus").innerText(), /39 couples valides sur 42 lignes/);
+    assert.match(await page.locator("#dyadStatus").innerText(), /39 couples éligibles et complets sur 47 lignes/);
     assert.match(dyadText, /Kappa de Cohen/);
     assert.match(dyadText, /Spearman/);
     assert.match(dyadText, /2 ligne\(s\).*identifiants dupliqués/);
     assert.match(dyadText, /1 ligne\(s\).*identifiant manquant/);
+    assert.match(dyadText, /5 ligne.*critères d’éligibilité/);
     const [dyadDownload] = await Promise.all([
       page.waitForEvent("download"),
       page.locator("#exportDyadResults").click()
@@ -149,7 +160,7 @@ const assert = require("node:assert/strict");
     assert.match(output, /2/, "WebR doit retourner la moyenne attendue.");
     await page.waitForFunction(() => document.querySelectorAll("#arsnhRPlots canvas").length > 0, { timeout: 30000 });
     assert.ok(pageErrors.length === 0, "Erreurs navigateur : " + pageErrors.join(" | "));
-    console.log("BROWSER VALIDATION OK: page, exemple, descriptifs, tableau croisé, import CSV, export CSV, WebR init, synchronisation, calcul R et graphique.");
+    console.log("BROWSER VALIDATION OK: page, descriptifs, regression, ANOVA, nonparametric, dyad eligibility, CSV import/export, WebR calculation and plot.");
   } finally {
     await browser.close();
   }
