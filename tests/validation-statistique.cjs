@@ -34,11 +34,15 @@ const detectStart = html.indexOf("function detectDelimiter(", csvStart);
 assert(csvStart>numberStart && detectStart>csvStart, "Fonction parseCSV introuvable");
 assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
   "Fonctions de lecture des données introuvables");
+const mannStart=html.indexOf("function mannWhitneyZ(");
+const mannEnd=html.indexOf(String.fromCharCode(10)+"function advCorr(",mannStart);
+assert(mannStart>=0&&mannEnd>mannStart,"Fonction Mann–Whitney introuvable");
 const rankStart = html.indexOf("function advRank(");
 const corrStart = html.indexOf("function advCorr(", rankStart);
 const scatterStart = html.indexOf("function advScatter(", corrStart);
 assert(rankStart>=0 && corrStart>rankStart && scatterStart>corrStart,"Fonctions de corrélation avancée introuvables");
 const corrSource=html.slice(rankStart,scatterStart);
+const mannSource=html.slice(mannStart,mannEnd);
 const matrixStart=html.indexOf("function advInverse(");
 const matrixEnd=html.indexOf("function runLM(",matrixStart);
 assert(matrixStart>=0 && matrixEnd>matrixStart,"Fonctions matricielles introuvables");
@@ -49,7 +53,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,mannWhitneyZ,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 
 
@@ -154,6 +158,9 @@ closeRelative("Inverse matrice mise à l'échelle — a21",scaledInv[1][0],-.2e1
 closeRelative("Inverse matrice mise à l'échelle — a22",scaledInv[1][1],.4e12,1e-12);
 assert.equal(context.__api.advInverse([[0,0],[0,0]]),null,"Matrice nulle refusée");
 passed++;
+close("Mann–Whitney — correction continuité, groupes identiques",context.__api.mannWhitneyZ(4,4,4,12),0,1e-12);
+close("Mann–Whitney — correction continuité, écart nul",context.__api.mannWhitneyZ(8,4,4,12),.5/Math.sqrt(12),1e-12);
+assert.equal(context.__api.mannWhitneyZ(4,4,4,0),null,"Mann–Whitney refuse variance nulle"); passed++;
 const mv=context.__api.advMatVec([[1,2],[3,4]],[5,6]);
 close("Produit matrice-vecteur — première composante",mv[0],17,1e-12);
 close("Produit matrice-vecteur — deuxième composante",mv[1],39,1e-12);
