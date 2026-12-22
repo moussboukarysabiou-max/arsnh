@@ -84,9 +84,11 @@ close("Diagnostic OLS — levier première observation",lmd.leverage[0],0.523809
 close("Diagnostic OLS — distance de Cook première observation",lmd.cooks[0],0.4888888888888889,1e-10);
 close("Diagnostic OLS — résidu studentisé première observation",lmd.studentized[0],-0.9428090415820634,1e-10);
 close("Diagnostic OLS — VIF prédicteur simple",lmd.vif[0].value,1,1e-10);
-assert.equal(lmd.breuschPagan,null,"Breusch-Pagan non calculé si variance des résidus² nulle");
+assert.ok(lmd.breuschPagan,"Breusch-Pagan calculé lorsque les résidus² varient");
+close("Diagnostic OLS — Breusch-Pagan LM",lmd.breuschPagan.lm,0,1e-10);
+close("Diagnostic OLS — Breusch-Pagan p",lmd.breuschPagan.p,1,1e-10);
 assert.equal(lmd.influential.length,0,"Aucune observation ne dépasse Cook 4/n");
-assert.equal(context.__api.linearModelDiagnostics(lmX.slice(0,2),lmY.slice(0,2),{...lm,sse:0}),null===null?true:false);
+assert.equal(context.__api.linearModelDiagnostics(lmX.slice(0,2),lmY.slice(0,2),lm).error,"effectif","Diagnostic refuse un effectif insuffisant");
 passed+=8;
 const {fitLogisticModel}=context.__api;
 
