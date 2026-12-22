@@ -21,6 +21,12 @@ vm.createContext(context);
 vm.runInContext(source + "\n" + html.slice(extraStart,extraEnd) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
+function closeRelative(name, actual, expected, tol=1e-8) {
+  assert.ok(Number.isFinite(actual), name + ": résultat non fini (" + actual + ")");
+  assert.ok(expected === 0 ? actual === 0 : Math.abs(actual-expected) <= tol*Math.abs(expected),
+    name + ": obtenu " + actual + ", attendu " + expected);
+  passed++;
+}
 function close(name, actual, expected, tol=1e-8) {
   assert.ok(Number.isFinite(actual), name + ": résultat non fini (" + actual + ")");
   assert.ok(Math.abs(actual-expected) <= tol * Math.max(1,Math.abs(expected)),
@@ -29,6 +35,21 @@ function close(name, actual, expected, tol=1e-8) {
 }
 close("Chi-deux, ddl=1", pChi(6.666666666666667,1), 0.009823274507519235, 1e-9);
 close("Chi-deux, ddl=2", pChi(10,2), 0.006737946999085467, 1e-9);
+close("Chi-deux faible statistique",pChi(.1,1),.7518296340458492,1e-10);
+close("Chi-deux seuil 5 %",pChi(3.841458820694124,1),.05,1e-9);
+close("Chi-deux ddl=5",pChi(20,5),.0012497305630313773,1e-9);
+close("Chi-deux ddl=10",pChi(25,10),.005345505487134069,1e-9);
+closeRelative("Chi-deux queue extrême",pChi(100,20),1.2596084591660847e-12,1e-7);
+close("Student ddl=1",pT(.5,1),.7048327646991335,1e-9);
+close("Student ddl=2",pT(2,2),.18350341907227397,1e-9);
+close("Student ddl=10",pT(3.5,10),.00572650542988521,1e-9);
+closeRelative("Student queue extrême",pT(10,30),4.575251408229618e-11,1e-7);
+close("Student grand ddl",pT(1.2,1000),.23042355232446712,1e-9);
+close("F ddl=1,1",pF(.5,1,1),.6081734479693928,1e-9);
+close("F ddl=3,12",pF(2.5,3,12),.10915471239500621,1e-9);
+close("F ddl=5,20",pF(10,5,20),6.552183141595506e-5,1e-9);
+closeRelative("F queue extrême",pF(100,2,100),1.3929555690985346e-24,1e-7);
+
 close("Fisher bilatéral [10,20;20,10]", fisherExact2x2([[10,20],[20,10]]), 0.01938318826178997, 1e-9);
 close("Fisher bilatéral [1,9;11,3]", fisherExact2x2([[1,9],[11,3]]), 0.0027594561852200836, 1e-9);
 close("Fisher invariance transpose", fisherExact2x2([[1,11],[9,3]]), 0.0027594561852200836, 1e-9);
