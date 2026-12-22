@@ -57,7 +57,7 @@ const assert = require("node:assert/strict");
     await page.locator("#fileInput").setInputFiles({
       name: "regression_reference_arsnh.csv",
       mimeType: "text/csv",
-      buffer: Buffer.from(rows.join("\\n"), "utf8")
+      buffer: Buffer.from(rows.join("\n"), "utf8")
     });
     await page.waitForFunction(() => document.querySelector("#rowCount")?.textContent === "120");
     await page.locator("#corrX").selectOption("0");
