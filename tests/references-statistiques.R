@@ -23,4 +23,17 @@ near(wa$p.value, 0.0012975792120901329, label = "Welch ANOVA p")
 kw <- kruskal.test(value ~ group, data = d)
 near(unname(kw$statistic), 10.296516516516522, tol = 1e-8, label = "Kruskal-Wallis H")
 near(cor(c(1, 2, 3, 4), c(2, 4, 6, 8), method = "pearson"), 1, label = "Pearson r")
+
+# Régression linéaire multiple : jeu de référence simple, sans dépendance externe.
+x <- 1:6
+y <- c(2, 4, 5, 4, 5, 7)
+lm_ref <- lm(y ~ x)
+lm_sum <- summary(lm_ref)
+near(unname(coef(lm_ref)[1]), 1.8, label = "Régression linéaire intercept")
+near(unname(coef(lm_ref)[2]), 0.7714285714285714, label = "Régression linéaire pente")
+near(lm_sum$r.squared, 0.7714285714285716, label = "Régression linéaire R2")
+near(unname(lm_sum$fstatistic[1]), 13.5, label = "Régression linéaire F")
+near(pf(lm_sum$fstatistic[1], lm_sum$fstatistic[2], lm_sum$fstatistic[3], lower.tail = FALSE),
+     0.021311641128756696, label = "Régression linéaire p")
+
 cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, Kruskal-Wallis et Pearson.\\n")
