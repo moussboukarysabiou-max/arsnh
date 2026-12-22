@@ -81,7 +81,7 @@ begin
       v_qno := v_qno+1;
       insert into public.arsnh_assessment_questions
         (assessment_id,prompt,question_type,points,sequence_no,published)
-      values(v_assessment_id,v_question->>'prompt','single_choice',1,v_qno,false)
+      values(v_assessment_id,v_question->>'prompt','single_choice',1,v_qno,true)
       returning id into v_question_id;
       v_ono := 0;
       v_correct_id := null;
