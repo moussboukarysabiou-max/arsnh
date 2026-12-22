@@ -1,13 +1,13 @@
 # Dossier de validation du Laboratoire de données ARSNH
 
-**Version :** 0.2 — 22 décembre 2026  
+**Version :** 0.3 — 22 décembre 2026  
 **Périmètre :** laboratoire-donnees.html, tests automatisés JavaScript/R et parcours navigateur.
 
 ## 1. Objet et statut
 
 Ce dossier décrit les preuves automatisées disponibles et les limites de la validation. Il ne constitue ni une certification officielle IBM SPSS/Posit, ni une attestation d'équivalence fonctionnelle complète.
 
-**Statut actuel : validation technique partielle. Validation R–JavaScript réussie sur le commit `3bc69626acb1258447327684659828e6bbd21c54`.** Le statut doit être réévalué à chaque modification du laboratoire.
+**Statut actuel : validation technique partielle. Validation R–JavaScript réussie sur le commit `fe4597c0ebc651171c62ef57577a1f6e1a811835`.** Le statut doit être réévalué à chaque modification du laboratoire.
 
 ## 2. Environnement de référence automatisé
 
@@ -23,8 +23,8 @@ Le workflow navigateur `.github/workflows/tests-navigateur.yml` exécute Playwri
 |---|---|---|
 | Descriptif | moyenne, médiane, écart-type, quantiles | assertions JS |
 | Distributions | lois t, F, khi-deux ; quantile t | références R et assertions JS |
-| Comparaison de groupes | t de Welch, ANOVA de Welch, Mann–Whitney avec ex æquo, Kruskal–Wallis avec ex æquo | valeurs de référence R exportées en JSON et assertions JS comparatives |
-| Tableaux croisés | Fisher exact 2×2, khi-deux, effectifs attendus, V de Cramér, résidus ajustés | assertions JS ; Fisher R |
+| Comparaison de groupes | t de Welch, ANOVA de Welch, Brown–Forsythe, Mann–Whitney avec ex æquo, Kruskal–Wallis avec ex æquo | valeurs de référence R exportées en JSON et assertions JS comparatives |
+| Tableaux croisés | Fisher exact 2×2, khi-deux de Pearson, effectifs attendus, V de Cramér, résidus ajustés | références R et assertions JS comparatives pour khi-deux, V, attendus et résidus ; Fisher R |
 | Corrélations | Pearson, Spearman | références R et assertions JS ; la couverture des cas avec ex æquo doit encore être étendue |
 | Régression linéaire | coefficients, R², F et p globale, erreurs-types et IC | références R et assertions JS |
 | Diagnostics linéaires | Durbin–Watson, levier, distance de Cook, résidus studentisés, VIF, Breusch–Pagan | assertions JS sur jeu contrôlé |
@@ -69,11 +69,11 @@ Les écarts dus à des conventions différentes (correction de continuité, mét
 
 ## 7. Résultats CI observés
 
-Sur le commit `3bc69626acb1258447327684659828e6bbd21c54`, les exécutions consultées le 22 décembre 2026 indiquaient :
+Sur le commit `fe4597c0ebc651171c62ef57577a1f6e1a811835`, les exécutions consultées le 22 décembre 2026 indiquaient :
 - workflow de validation statistique R–JavaScript : réussite ;
-- workflow de tests navigateur : réussite sur le commit précédent `76d3b7d0` ;
-- déploiement statique : réussite sur le commit précédent `323dc4f7` ;
-- la construction Pages sur le dernier commit doit être vérifiée séparément.
+- workflow de tests navigateur : réussite ;
+- déploiement statique : réussite ;
+- construction et déploiement GitHub Pages : réussite.
 
 Ces résultats attestent que les scénarios automatisés configurés ont réussi sur ce commit. Ils ne couvrent pas les limites listées ci-dessus.
 
