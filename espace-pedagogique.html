@@ -54,6 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div id="notice"></div>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
+<section id="adminAssessments" class="panel hidden"><h2>Gestion des examens — Direction générale</h2><p class="muted">Créez les QCM, définissez les bonnes réponses et publiez les évaluations. Les corrigés restent protégés côté serveur.</p><div id="assessmentAdminForm"></div><hr><h3>Examens enregistrés</h3><div id="assessmentAdminList"></div></section>
 <section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. Les inscriptions sont soumises à validation.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
 <section id="teachingCatalog" class="panel"><h2>Centre d’enseignement en nutrition humaine et santé</h2><p class="muted">Catalogue complémentaire : 10 enseignements structurés avec cours théoriques, études de cas, TD/TP, QCM corrigés et références. La publication est indépendante des 6 formations et 36 modules du parcours pédagogique.</p><div id="teachingCourses" class="grid"><p class="muted">Chargement du catalogue complémentaire…</p></div><p class="muted">Les contenus détaillés restent consultables dans le référentiel pédagogique source. La publication dans cet espace contrôle leur visibilité dans le portail ; elle ne transforme pas ces enseignements en diplômes d’État ni en équivalences académiques.</p></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
@@ -126,6 +127,7 @@ async function loadDashboard(){
   renderCourses();
   await renderTeachingCatalog();
   if(profile.role==="admin")renderAdminCatalog();
+  if(profile.role==="admin")renderAssessmentAdmin();
   const manager=["admin","department_manager"].includes(profile.role);
   $("pendingPanel").classList.toggle("hidden",!manager);
   if(manager)renderPending();
@@ -160,6 +162,38 @@ async function renderAdminCatalog(){
   host.innerHTML=(rows||[]).map(c=>{const list=(mods||[]).filter(m=>m.course_id===c.id);const ready=list.length===c.required_modules&&list.length>0;return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' modules présents · '+list.filter(m=>m.published).length+' publiés</p><details><summary>Vérifier les modules</summary>'+list.map(m=>'<p>'+esc(m.module_code)+' — '+esc(m.title)+' '+(m.published?'✓ publié':'— brouillon')+'</p>').join('')+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses modules')+'</button></article>';}).join('')||'<p>Aucune formation.</p>';
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
+
+async function renderAssessmentAdmin(){
+ const host=$("assessmentAdminForm"),list=$("assessmentAdminList");
+ try{
+  const {data:cs,error:ce}=await db.from("arsnh_courses").select("id,course_code,title").order("course_code");if(ce)throw ce;
+  const {data:as,error:ae}=await db.from("arsnh_assessments").select("id,course_id,assessment_code,title,published,duration_minutes,max_attempts,passing_score").order("created_at",{ascending:false});if(ae)throw ae;
+  host.innerHTML='<label>Formation</label><select id="examCourse">'+(cs||[]).map(c=>'<option value="'+c.id+'">'+esc(c.course_code)+' — '+esc(c.title)+'</option>').join('')+'</select>'+
+   '<label>Code de l’examen</label><input id="examCode" placeholder="EX-M01" maxlength="40">'+
+   '<label>Titre</label><input id="examTitle" placeholder="Évaluation du module">'+
+   '<label>Consignes (facultatif)</label><input id="examInstructions" placeholder="Une seule réponse correcte par question">'+
+   '<div class="grid"><div><label>Durée (minutes)</label><input id="examDuration" type="number" min="1" max="600" value="30"></div><div><label>Nombre maximal de tentatives</label><input id="examAttempts" type="number" min="1" max="20" value="2"></div><div><label>Seuil de réussite (%)</label><input id="examPass" type="number" min="0" max="100" value="70"></div></div>'+
+   '<label>Questions et réponses (format JSON)</label><textarea id="examQuestions" rows="14" style="width:100%;padding:12px;border:1px solid #cbd6ce;border-radius:7px;font:13px monospace" spellcheck="false">[\n  {\n    "prompt": "Quelle est la principale fonction des protéines ?",\n    "points": 1,\n    "options": [\n      {"text": "Fournir des acides aminés pour les tissus", "correct": true},\n      {"text": "Remplacer toute l’eau corporelle", "correct": false},\n      {"text": "Supprimer les besoins énergétiques", "correct": false}\n    ]\n  }\n]</textarea>'+
+   '<p class="muted">Chaque question doit comporter au moins deux options et exactement une option avec "correct": true. Vous pouvez ajouter autant de questions que nécessaire.</p>'+
+   '<button onclick="saveAdminAssessment()">Enregistrer l’examen en brouillon</button>';
+  list.innerHTML=(as||[]).map(a=>'<article class="module"><strong>'+esc(a.title)+'</strong><p class="muted">'+esc(a.assessment_code)+' · '+esc(cs.find(c=>c.id===a.course_id)?.title||'Formation')+' · '+a.duration_minutes+' min · seuil '+a.passing_score+' % · '+(a.published?'PUBLIÉ':'BROUILLON')+'</p><button '+(a.published?'class="secondary"':'')+' onclick="toggleAdminAssessment(\''+a.id+'\','+(a.published?'false':'true')+')">'+(a.published?'Retirer':'Publier')+'</button></article>').join('')||'<p class="muted">Aucun examen enregistré.</p>';
+ }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
+}
+async function saveAdminAssessment(){
+ try{
+  const questions=JSON.parse($("examQuestions").value);
+  const args={p_course_id:$("examCourse").value,p_assessment_code:$("examCode").value.trim(),p_title:$("examTitle").value.trim(),p_instructions:$("examInstructions").value.trim(),p_duration_minutes:Number($("examDuration").value),p_max_attempts:Number($("examAttempts").value),p_passing_score:Number($("examPass").value),p_questions:questions};
+  const {data,error}=await db.rpc("arsnh_admin_save_assessment",args);if(error)throw error;
+  notice("Examen enregistré en brouillon. Vérifiez-le avant publication.","success");await renderAssessmentAdmin();
+ }catch(err){notice("Enregistrement impossible : "+err.message,"error");}
+}
+async function toggleAdminAssessment(id,publish){
+ if(!confirm(publish?"Publier cet examen et le rendre accessible aux apprenants inscrits ?":"Retirer cet examen du portail apprenant ?"))return;
+ try{const {error}=await db.rpc("arsnh_admin_publish_assessment",{p_assessment_id:id,p_publish:publish});if(error)throw error;
+  notice(publish?"Examen publié.":"Examen retiré de la publication.","success");await renderAssessmentAdmin();
+ }catch(err){notice("Opération impossible : "+err.message,"error");}
+}
+
 async function setCoursePublication(courseId,publish){
  const action=publish?'publier cette formation et rendre ses modules accessibles':'retirer cette formation du catalogue';
  if(!confirm('Confirmer : '+action+' ?'))return;
