@@ -274,11 +274,11 @@ const requiredIds = [
   "arsnhRInit","arsnhRSync","arsnhRRun","avDraw","aqCsv"
 ];
 for (const id of requiredIds) {
-  const count = [...html.matchAll(new RegExp(`\\\\bid=["']${id}["']`, "g"))].length;
+  const count = [...html.matchAll(new RegExp('id=["\\x27]' + id + '["\\x27]', "g"))].length;
   assert.equal(count, 1, "Identifiant essentiel présent une seule fois : " + id);
   passed++;
 }
-assert.match(html, /<input\\b[^>]*\\bid=["']fileInput["'][^>]*\\btype=["']file["']/i,
+assert.match(html, /<input\b[^>]*\bid=["']fileInput["'][^>]*\btype=["']file["']/i,
   "Le sélecteur de fichier doit être un input file");
 passed++;
 assert.match(html, /id=["']arsnhRStatus["'][^>]*role=["']status["']/i,
