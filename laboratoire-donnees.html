@@ -284,7 +284,7 @@ if (length(vars_num) > 0) {
       <div class="dyad-map-list">
        <label>Âge de la mère (années)<select id="dyadMotherAgeCol"></select></label>
        <label>Âge de l’enfant<select id="dyadChildAgeCol"></select></label>
-       <label>Unité de l’âge de l’enfant<select id="dyadChildAgeUnit"><option value="months">Mois révolus</option><option value="days">Jours</option></select></label>
+       <label>Âge de l’enfant<select id="dyadChildAgeUnit" disabled><option value="months">Mois révolus (âge révolu)</option></select></label>
        <label>Grossesse actuelle (0 = non, 1 = oui)<select id="dyadPregnancyCol"></select></label>
       </div></div>
       <div class="dyad-map-group"><h4>Groupes alimentaires maternels · 10 variables</h4><div class="dyad-map-list" id="dyadMotherMap"></div></div>
@@ -687,7 +687,7 @@ function dyadPreparePairs(rows,idCol,motherCols,childCols,eligibility){
  if(!Number.isInteger(idCol)||idCol<0)return {error:"Identifiant invalide."};
  if(!Array.isArray(motherCols)||motherCols.length!==10||!Array.isArray(childCols)||childCols.length!==8)return {error:"Les 10 variables maternelles et les 8 variables enfant sont obligatoires."};
  const e=eligibility||{},eligCols=[e.motherAgeCol,e.childAgeCol,e.pregnancyCol];
- if(eligCols.some(i=>!Number.isInteger(i)||i<0)||!["months","days"].includes(e.childAgeUnit))return {error:"Associez l’âge maternel, l’âge de l’enfant, le statut de grossesse et l’unité de l’âge de l’enfant."};
+ if(eligCols.some(i=>!Number.isInteger(i)||i<0)||e.childAgeUnit!=="months")return {error:"Associez l’âge maternel, l’âge de l’enfant, le statut de grossesse et l’unité de l’âge de l’enfant."};
  const cols=[idCol,...motherCols,...childCols,...eligCols];
  if(cols.some(i=>!Number.isInteger(i)||i<0)||new Set(cols).size!==cols.length)return {error:"Toutes les colonnes sélectionnées doivent être valides et distinctes."};
  const ids=rows.map(r=>String(r?.[idCol]??"").trim()),freq=new Map();
@@ -699,7 +699,7 @@ function dyadPreparePairs(rows,idCol,motherCols,childCols,eligibility){
   if(duplicateIds.has(id)){dups++;return;}
   const ma=number(r?.[e.motherAgeCol]),ca=number(r?.[e.childAgeCol]),preg=dyadBinary(r?.[e.pregnancyCol]);
   if(ma===null||ca===null||preg===null){missingEligibility++;excluded++;return;}
-  const childEligible=e.childAgeUnit==="months"?(ca>=6&&ca<24):(ca>=183&&ca<730);
+  const childEligible=Number.isInteger(ca)&&ca>=6&&ca<24;
   if(ma<15||ma>49||!childEligible||preg!==0){notEligible++;return;}
   const mv=motherCols.map(i=>dyadBinary(r?.[i])),cv=childCols.map(i=>dyadBinary(r?.[i]));
   if([...mv,...cv].some(v=>v===null)){excluded++;return;}
