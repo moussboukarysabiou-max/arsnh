@@ -12,13 +12,19 @@ const extraEnd = html.indexOf("function runA(", extraStart);
 assert(extraStart >= 0 && extraEnd > extraStart, "Bloc ANOVA introuvable dans laboratoire-donnees.html");
 assert(start >= 0 && end > start, "Bloc de fonctions statistiques introuvable dans laboratoire-donnees.html");
 const source = html.slice(start, end);
+const missingStart = html.indexOf("function missing(");
+const escStart = html.indexOf("function esc(", missingStart);
+const numberStart = html.indexOf("function number(", escStart);
+const csvStart = html.indexOf("function parseCSV(", numberStart);
+assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
+  "Fonctions de lecture des données introuvables");
 const context = {
   mean: a => a.reduce((s, v) => s + v, 0) / a.length,
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(extraStart,extraEnd) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats};", context);
+vm.runInContext(source + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 function closeRelative(name, actual, expected, tol=1e-8) {
@@ -33,6 +39,16 @@ function close(name, actual, expected, tol=1e-8) {
     name + ": obtenu " + actual + ", attendu " + expected);
   passed++;
 }
+
+close("Nombre décimal français",context.__api.number("12,75"),12.75,1e-12);
+close("Nombre décimal international",context.__api.number("12.75"),12.75,1e-12);
+close("Milliers français",context.__api.number("1 234,56"),1234.56,1e-12);
+close("Milliers insécables français",context.__api.number("1\\u202f234,56"),1234.56,1e-12);
+close("Milliers anglo-saxons",context.__api.number("1,234.56"),1234.56,1e-12);
+close("Milliers français avec point",context.__api.number("1.234.567"),1234567,1e-12);
+close("Nombre négatif",context.__api.number("-0,75"),-.75,1e-12);
+assert.equal(context.__api.number("12,3,4"),null,"Format numérique mal formé refusé"); passed++;
+assert.equal(context.__api.number("1.234,5"),1234.5,"Séparateurs français mixtes"); passed++;
 close("Chi-deux, ddl=1", pChi(6.666666666666667,1), 0.009823274507519235, 1e-9);
 close("Chi-deux, ddl=2", pChi(10,2), 0.006737946999085467, 1e-9);
 close("Chi-deux faible statistique",pChi(.1,1),.7518296340458492,1e-10);
