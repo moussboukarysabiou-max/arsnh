@@ -138,6 +138,7 @@ const assert = require("node:assert/strict");
     assert.equal(await page.locator("#dyadIdCol").inputValue(),"0");
     assert.equal(await page.locator("#dyad_m1").inputValue(),"1");
     assert.equal(await page.locator("#dyad_m10").inputValue(),"10");
+    for (let i=1;i<=10;i++) assert.equal(await page.locator("#dyad_m"+i).inputValue(),String(i),"Correspondance maternelle m"+i+" incorrecte.");
     assert.equal(await page.locator("#dyad_c1").inputValue(),"11");
     assert.equal(await page.locator("#dyad_c8").inputValue(),"18");
     await page.locator("#runDyadAnalysis").click();
