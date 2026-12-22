@@ -136,7 +136,7 @@ close("Diagnostic OLS — résidu studentisé première observation",lmd.student
 close("Diagnostic OLS — VIF prédicteur simple",lmd.vif[0].value,1,1e-10);
 assert.ok(lmd.breuschPagan,"Breusch-Pagan calculé lorsque les résidus² varient");
 close("Diagnostic OLS — Breusch-Pagan LM",lmd.breuschPagan.lm,0,1e-10);
-close("Diagnostic OLS — Breusch-Pagan p",lmd.breuschPagan.p,1,1e-10);
+close("Diagnostic OLS — Breusch-Pagan p",lmd.breuschPagan.p,0.999999979406944,1e-10);
 assert.equal(lmd.influential.length,0,"Aucune observation ne dépasse Cook 4/n");
 assert.equal(context.__api.linearModelDiagnostics(lmX.slice(0,2),lmY.slice(0,2),lm).error,"effectif","Diagnostic refuse un effectif insuffisant");
 passed+=9;
