@@ -51,14 +51,20 @@ const context = {
 vm.createContext(context);
 vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + matrixSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,advInverse,advMatVec,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
+close("Neutralisation formule CSV = ",context.__api.csvSafeValue("=1+1"),"'=1+1",0);
+close("Neutralisation formule CSV + ",context.__api.csvSafeValue("+cmd"),"'+cmd",0);
+close("Neutralisation formule CSV @ ",context.__api.csvSafeValue("@SUM(A1:A2)"),"'@SUM(A1:A2)",0);
+close("Conservation nombre négatif CSV",context.__api.csvSafeValue("-12.5"),"-12.5",0);
+close("Échappement guillemets CSV",context.__api.csvCell('a"b'),'"a""b"',0);
+
 let passed = 0;
 
 const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
  .filter(m=>!/\bsrc\s*=/.test(m[1]))
  .map((m,i)=>({attributes:m[1],code:m[2],index:i+1}));
 assert.ok(inlineScripts.length>0,"Aucun script JavaScript intégré détecté");
-const runtimeIds=[...html.matchAll(/<script\\b[^>]*\\bid=["']arsnh-webr-runtime["'][^>]*>/gi)];
-const pdfIds=[...html.matchAll(/<script\\b[^>]*\\bid=["']arsnh-module-pdf["'][^>]*>/gi)];
+const runtimeIds=[...html.matchAll(/<script\b[^>]*\bid=["']arsnh-webr-runtime["'][^>]*>/gi)];
+const pdfIds=[...html.matchAll(/<script\b[^>]*\bid=["']arsnh-module-pdf["'][^>]*>/gi)];
 assert.equal(runtimeIds.length,1,"Un seul moteur WebR doit être déclaré dans la page");
 assert.equal(pdfIds.length,1,"Un seul générateur de fiches PDF doit être déclaré dans la page");
 passed+=2;
