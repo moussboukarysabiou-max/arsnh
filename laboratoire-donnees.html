@@ -416,6 +416,18 @@ function gammaQ(a,x){
  return Math.max(0,Math.min(1,Math.exp(-x+a*Math.log(x)-gammaln(a))*h));
 }
 function pChi(x,df){if(!(df>0)||x<0||!Number.isFinite(x))return NaN;return gammaQ(df/2,x/2);}
+function contingencyStats(matrix){
+ if(!Array.isArray(matrix)||matrix.length<2||!Array.isArray(matrix[0])||matrix[0].length<2)return null;
+ const nr=matrix.length,nc=matrix[0].length;
+ if(matrix.some(row=>!Array.isArray(row)||row.length!==nc||row.some(v=>!Number.isFinite(v)||v<0||!Number.isInteger(v))))return null;
+ const rowTotals=matrix.map(row=>row.reduce((a,b)=>a+b,0)),colTotals=Array.from({length:nc},(_,j)=>matrix.reduce((a,row)=>a+row[j],0)),N=rowTotals.reduce((a,b)=>a+b,0);
+ if(!(N>0)||rowTotals.some(v=>v===0)||colTotals.some(v=>v===0))return null;
+ let chi=0,minExpected=Infinity,under5=0;
+ const expected=matrix.map((row,i)=>row.map((o,j)=>{const e=rowTotals[i]*colTotals[j]/N;minExpected=Math.min(minExpected,e);if(e<5)under5++;chi+=(o-e)*(o-e)/e;return e;}));
+ const df=(nr-1)*(nc-1),p=pChi(chi,df),cramersV=Math.sqrt(chi/(N*Math.min(nr-1,nc-1)));
+ const adjustedResiduals=matrix.map((row,i)=>row.map((o,j)=>{const e=expected[i][j],den=Math.sqrt(e*(1-rowTotals[i]/N)*(1-colTotals[j]/N));return den>0?(o-e)/den:NaN;}));
+ return {n:N,rowTotals,colTotals,expected,chi,df,p,cramersV,minExpected,under5,adjustedResiduals};
+}
 function logChoose(n,k){if(k<0||k>n)return -Infinity;return gammaln(n+1)-gammaln(k+1)-gammaln(n-k+1);}
 function fisherExact2x2(m){const a=m[0][0],b=m[0][1],c=m[1][0],d=m[1][1],r1=a+b,r2=c+d,c1=a+c,n=r1+r2,lo=Math.max(0,c1-r2),hi=Math.min(r1,c1),logP=x=>logChoose(r1,x)+logChoose(r2,c1-x)-logChoose(n,c1),observed=logP(a);let total=0;for(let x=lo;x<=hi;x++){const lp=logP(x);if(lp<=observed+1e-12)total+=Math.exp(lp);}return Math.min(1,total);}
 function pT(t,df){return ibeta(df/(df+t*t),df/2,.5);}
@@ -919,14 +931,12 @@ function acpRun(){
  if(rlevels.length*clevels.length>400){document.getElementById("acpResults").innerHTML='<div class="warning">Tableau trop volumineux (plus de 400 cellules). Regroupez les modalités selon un plan justifié.</div>';return;}
  const m=rlevels.map(()=>clevels.map(()=>0)),riMap=new Map(rlevels.map((v,i)=>[v,i])),ciMap=new Map(clevels.map((v,i)=>[v,i]));
  valid.forEach(([a,b])=>m[riMap.get(a)][ciMap.get(b)]++);
- const nr=m.length,nc=m[0].length,rowT=m.map(row=>row.reduce((a,b)=>a+b,0)),colT=clevels.map((_,j)=>m.reduce((s,row)=>s+row[j],0)),N=valid.length;
- let chi=0,minE=Infinity,under5=0;
- const expected=m.map((row,i)=>row.map((o,j)=>{const e=rowT[i]*colT[j]/N;minE=Math.min(minE,e);if(e<5)under5++;chi+=(o-e)**2/e;return e;}));
- const df=(nr-1)*(nc-1),p=typeof pChi==="function"?pChi(chi,df):NaN;
- const v=Math.sqrt(chi/(N*Math.min(nr-1,nc-1)));
+ const stats=contingencyStats(m);
+ if(!stats){document.getElementById("acpResults").innerHTML='<div class="warning">Le tableau ne permet pas un calcul statistique valide : vérifiez les effectifs et les modalités.</div>';return;}
+ const {n:N,rowTotals:rowT,colTotals:colT,expected,chi,df,p,cramersV:v,minExpected:minE,under5}=stats;
  const rows=[["Modalité de "+headers[ri],"Modalité de "+headers[ci],"Effectif observé","% ligne","% colonne","Effectif théorique","Résidu ajusté standardisé"]];
  m.forEach((row,i)=>row.forEach((o,j)=>{
-  const e=expected[i][j],den=Math.sqrt(e*(1-rowT[i]/N)*(1-colT[j]/N)),res=den>0?(o-e)/den:NaN;
+  const e=expected[i][j],res=stats.adjustedResiduals[i][j];
   rows.push([rlevels[i],clevels[j],o,100*o/rowT[i],100*o/colT[j],e,res]);
  }));
  acpExportRows=rows;acpExportName="tableau_croise_"+currentFileName+".csv";
