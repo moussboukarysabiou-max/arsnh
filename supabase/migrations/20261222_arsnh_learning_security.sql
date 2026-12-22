@@ -336,7 +336,7 @@ with check (
     select 1 from public.arsnh_enrollments e
     join public.arsnh_course_modules m on m.course_id = e.course_id
     where e.id = enrollment_id
-      and e.learner_id = learner_id
+      and e.learner_id = public.arsnh_module_validations.learner_id
       and m.id = module_id
       and public.arsnh_can_manage_course(e.course_id)
   )
@@ -381,7 +381,7 @@ with check (
   and exists (
     select 1 from public.arsnh_enrollments e
     where e.id = enrollment_id
-      and e.learner_id = learner_id
+      and e.learner_id = public.arsnh_assessment_attempts.learner_id
       and public.arsnh_can_manage_course(e.course_id)
   )
 );
@@ -416,7 +416,7 @@ create policy "arsnh admin audit insert"
 on public.arsnh_audit_logs for insert to authenticated
 with check (actor_id = auth.uid() and public.arsnh_is_admin());
 
-grant select on public.arsnh_access_roles to authenticated;
+grant select, insert, update, delete on public.arsnh_access_roles to authenticated;
 grant select, insert, update, delete on public.arsnh_courses to authenticated;
 grant select, insert, update, delete on public.arsnh_course_modules to authenticated;
 grant select, insert, update, delete on public.arsnh_enrollments to authenticated;
