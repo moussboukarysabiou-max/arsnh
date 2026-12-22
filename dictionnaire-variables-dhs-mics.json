@@ -1,0 +1,872 @@
+{
+  "metadata": {
+    "title": "Dictionnaire méthodologique des variables DHS–MICS",
+    "institution": "ARSNH",
+    "version": "0.1.0",
+    "created": "2026-12-22",
+    "updated": "2026-12-22",
+    "language": "fr",
+    "variableCount": 41,
+    "groups": 8,
+    "scope": "Inventaire conceptuel des variables nécessaires à l'analyse d'indicateurs démographiques, nutritionnels, maternels, infantiles et WASH.",
+    "criticalRule": "Les identifiants présentés sont des identifiants conceptuels ARSNH et non des noms de variables DHS ou MICS. Les noms exacts, fichiers, libellés, codes et recodages doivent être extraits des documents de chaque enquête.",
+    "notCrosswalk": "Ce dictionnaire n'est pas un crosswalk validé entre DHS et MICS. Aucun code variable officiel universel n'est présumé.",
+    "versioning": "Toute correspondance exacte doit être versionnée par pays, enquête, phase, année, questionnaire, fichier et version du dictionnaire.",
+    "status": "Cadre conceptuel initial ; aucune correspondance de codes pays-phase n'est certifiée."
+  },
+  "groups": [
+    {
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "count": 6
+    },
+    {
+      "code": "SAMPLING",
+      "label": "Plan de sondage et pondération",
+      "domain": "Variables d'estimation",
+      "count": 4
+    },
+    {
+      "code": "CHILD",
+      "label": "Âge et caractéristiques de l'enfant",
+      "domain": "Variables de dénominateur",
+      "count": 5
+    },
+    {
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "count": 7
+    },
+    {
+      "code": "IYCF",
+      "label": "Alimentation du nourrisson et du jeune enfant",
+      "domain": "Rappel alimentaire et allaitement",
+      "count": 5
+    },
+    {
+      "code": "MATERNAL",
+      "label": "Santé maternelle et reproductive",
+      "domain": "Grossesse, soins et naissance",
+      "count": 5
+    },
+    {
+      "code": "CHILD_HEALTH",
+      "label": "Santé de l'enfant",
+      "domain": "Vaccination et morbidité",
+      "count": 4
+    },
+    {
+      "code": "WASH",
+      "label": "Eau, assainissement et hygiène",
+      "domain": "Conditions de vie et services",
+      "count": 5
+    }
+  ],
+  "variables": [
+    {
+      "id": "survey_id",
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "name": "Identifiant de l'enquête",
+      "definition": "Code stable de l'enquête, du pays, de la phase et de l'année",
+      "analyticalUses": "Identification documentaire",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne pas déduire la phase à partir du seul nom du fichier."
+    },
+    {
+      "id": "cluster_id",
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "name": "Identifiant de grappe / PSU",
+      "definition": "Identifiant du cluster primaire de sondage",
+      "analyticalUses": "Plan de sondage et jointures",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier le niveau géographique et l'unicité."
+    },
+    {
+      "id": "household_id",
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "name": "Identifiant du ménage",
+      "definition": "Identifiant du ménage dans la grappe",
+      "analyticalUses": "Clé de jointure ménage",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "La clé est souvent composite."
+    },
+    {
+      "id": "respondent_id",
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "name": "Identifiant de la répondante",
+      "definition": "Identifiant individuel de la femme ou du répondant",
+      "analyticalUses": "Jointure individuelle",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier la portée de l'identifiant dans chaque fichier."
+    },
+    {
+      "id": "interview_date",
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "name": "Date de l'entretien",
+      "definition": "Date ou période de collecte",
+      "analyticalUses": "Contrôle temporel",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Formats et précision peuvent varier."
+    },
+    {
+      "id": "residence_type",
+      "code": "IDENTIFICATION",
+      "label": "Identification de l'enquête et du ménage",
+      "domain": "Métadonnées de structure",
+      "name": "Milieu de résidence",
+      "definition": "Classification urbain/rural ou classification nationale",
+      "analyticalUses": "Désagrégation",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Documenter les définitions et changements administratifs."
+    },
+    {
+      "id": "sample_weight",
+      "code": "SAMPLING",
+      "label": "Plan de sondage et pondération",
+      "domain": "Variables d'estimation",
+      "name": "Poids d'échantillonnage",
+      "definition": "Poids final associé à l'unité d'analyse",
+      "analyticalUses": "Pondération des estimations",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Les poids peuvent être stockés multipliés par une constante ; suivre la documentation."
+    },
+    {
+      "id": "stratum",
+      "code": "SAMPLING",
+      "label": "Plan de sondage et pondération",
+      "domain": "Variables d'estimation",
+      "name": "Strate de sondage",
+      "definition": "Strate explicite ou reconstruite selon le plan documenté",
+      "analyticalUses": "Variance et erreurs-types",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne pas reconstruire arbitrairement les strates."
+    },
+    {
+      "id": "psu",
+      "code": "SAMPLING",
+      "label": "Plan de sondage et pondération",
+      "domain": "Variables d'estimation",
+      "name": "Unité primaire de sondage",
+      "definition": "Grappe correspondant au plan d'échantillonnage",
+      "analyticalUses": "Variance et erreurs-types",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier le niveau et la variable propres au fichier."
+    },
+    {
+      "id": "domain",
+      "code": "SAMPLING",
+      "label": "Plan de sondage et pondération",
+      "domain": "Variables d'estimation",
+      "name": "Domaine d'estimation",
+      "definition": "Région, milieu, âge ou sous-population",
+      "analyticalUses": "Estimations désagrégées",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Un domaine ne remplace pas la déclaration du plan."
+    },
+    {
+      "id": "child_dob",
+      "code": "CHILD",
+      "label": "Âge et caractéristiques de l'enfant",
+      "domain": "Variables de dénominateur",
+      "name": "Date de naissance de l'enfant",
+      "definition": "Date ou informations permettant de calculer l'âge exact",
+      "analyticalUses": "Éligibilité et classes d'âge",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier précision, calendrier et imputation."
+    },
+    {
+      "id": "child_age_months",
+      "code": "CHILD",
+      "label": "Âge et caractéristiques de l'enfant",
+      "domain": "Variables de dénominateur",
+      "name": "Âge en mois révolus",
+      "definition": "Âge exact ou calculé en mois révolus",
+      "analyticalUses": "Anthropométrie, IYCF, vaccination",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Contrôler les bornes d'âge et les imputations."
+    },
+    {
+      "id": "child_sex",
+      "code": "CHILD",
+      "label": "Âge et caractéristiques de l'enfant",
+      "domain": "Variables de dénominateur",
+      "name": "Sexe de l'enfant",
+      "definition": "Modalité de sexe enregistrée",
+      "analyticalUses": "Désagrégation et anthropométrie",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Contrôler les codes et valeurs inconnues."
+    },
+    {
+      "id": "child_alive",
+      "code": "CHILD",
+      "label": "Âge et caractéristiques de l'enfant",
+      "domain": "Variables de dénominateur",
+      "name": "Statut vital de l'enfant",
+      "definition": "Indique si l'enfant est vivant au moment de l'enquête",
+      "analyticalUses": "Définition de population",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Peut être stocké dans l'histoire des naissances."
+    },
+    {
+      "id": "birth_order",
+      "code": "CHILD",
+      "label": "Âge et caractéristiques de l'enfant",
+      "domain": "Variables de dénominateur",
+      "name": "Rang de naissance",
+      "definition": "Ordre de naissance de l'enfant",
+      "analyticalUses": "Désagrégation",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Préciser rang total ou parmi les naissances vivantes."
+    },
+    {
+      "id": "weight_kg",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Poids de l'enfant",
+      "definition": "Poids mesuré en kilogrammes ou unité documentée",
+      "analyticalUses": "WAZ et WHZ",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier unité, précision, protocole et œdème."
+    },
+    {
+      "id": "length_height_cm",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Longueur ou taille",
+      "definition": "Mesure couchée ou debout selon protocole",
+      "analyticalUses": "HAZ et WHZ",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Documenter position et corrections éventuelles."
+    },
+    {
+      "id": "haz",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Score z taille-pour-âge",
+      "definition": "Score standardisé selon référence OMS",
+      "analyticalUses": "Retard de croissance",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier référence, algorithme et exclusions."
+    },
+    {
+      "id": "whz",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Score z poids-pour-taille",
+      "definition": "Score standardisé selon référence OMS",
+      "analyticalUses": "Émaciation",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Contrôler traitement des œdèmes et valeurs extrêmes."
+    },
+    {
+      "id": "waz",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Score z poids-pour-âge",
+      "definition": "Score standardisé selon référence OMS",
+      "analyticalUses": "Insuffisance pondérale",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne permet pas à lui seul d'identifier l'étiologie."
+    },
+    {
+      "id": "muac",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Périmètre brachial",
+      "definition": "Mesure en mm ou cm",
+      "analyticalUses": "Évaluation nutritionnelle aiguë si recueillie",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Âge, unité, protocole et seuils doivent être documentés."
+    },
+    {
+      "id": "bilateral_oedema",
+      "code": "ANTHRO",
+      "label": "Mesures anthropométriques",
+      "domain": "Mesures brutes et scores dérivés",
+      "name": "Œdème bilatéral prenant le godet",
+      "definition": "Observation clinique selon protocole",
+      "analyticalUses": "Classification nutritionnelle aiguë",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne pas conclure à l'absence si non mesuré."
+    },
+    {
+      "id": "breastfeeding_current",
+      "code": "IYCF",
+      "label": "Alimentation du nourrisson et du jeune enfant",
+      "domain": "Rappel alimentaire et allaitement",
+      "name": "Allaitement actuel",
+      "definition": "Allaitement déclaré au moment de l'entretien ou selon rappel",
+      "analyticalUses": "Indicateurs d'allaitement",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Distinguer allaitement actuel, veille et depuis naissance."
+    },
+    {
+      "id": "food_group_items",
+      "code": "IYCF",
+      "label": "Alimentation du nourrisson et du jeune enfant",
+      "domain": "Rappel alimentaire et allaitement",
+      "name": "Items alimentaires consommés",
+      "definition": "Réponses détaillées sur aliments et boissons consommés",
+      "analyticalUses": "MDD, MMF, MAD",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Conserver les items avant agrégation."
+    },
+    {
+      "id": "food_group_flags",
+      "code": "IYCF",
+      "label": "Alimentation du nourrisson et du jeune enfant",
+      "domain": "Rappel alimentaire et allaitement",
+      "name": "Groupes alimentaires dérivés",
+      "definition": "Variables binaires de consommation par groupe",
+      "analyticalUses": "Diversité alimentaire",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Documenter regroupements, ingrédients et exclusions."
+    },
+    {
+      "id": "meal_frequency",
+      "code": "IYCF",
+      "label": "Alimentation du nourrisson et du jeune enfant",
+      "domain": "Rappel alimentaire et allaitement",
+      "name": "Fréquence des repas",
+      "definition": "Nombre de prises selon la définition retenue",
+      "analyticalUses": "MMF et MAD",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "La définition peut dépendre de l'âge et de l'allaitement."
+    },
+    {
+      "id": "feeding_day",
+      "code": "IYCF",
+      "label": "Alimentation du nourrisson et du jeune enfant",
+      "domain": "Rappel alimentaire et allaitement",
+      "name": "Période de rappel alimentaire",
+      "definition": "Période ou jour couvert par les questions",
+      "analyticalUses": "Validité du rappel",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "La comparabilité exige une période identique."
+    },
+    {
+      "id": "pregnancy_status",
+      "code": "MATERNAL",
+      "label": "Santé maternelle et reproductive",
+      "domain": "Grossesse, soins et naissance",
+      "name": "Statut de grossesse",
+      "definition": "Statut déclaré à la date de l'enquête",
+      "analyticalUses": "Dénominateur MDD-W et analyses",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Vérifier inclusion/exclusion des femmes enceintes."
+    },
+    {
+      "id": "birth_history",
+      "code": "MATERNAL",
+      "label": "Santé maternelle et reproductive",
+      "domain": "Grossesse, soins et naissance",
+      "name": "Histoire des naissances",
+      "definition": "Dates, issues et caractéristiques des naissances",
+      "analyticalUses": "Dénominateurs maternels et mortalité",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Contrôler période rétrospective et complétude."
+    },
+    {
+      "id": "anc_contacts",
+      "code": "MATERNAL",
+      "label": "Santé maternelle et reproductive",
+      "domain": "Grossesse, soins et naissance",
+      "name": "Nombre de contacts prénatals",
+      "definition": "Nombre de contacts ou visites pendant la grossesse",
+      "analyticalUses": "ANC 4+ ou ANC 8+",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne pas assimiler visite et contact sans vérifier la question."
+    },
+    {
+      "id": "delivery_place",
+      "code": "MATERNAL",
+      "label": "Santé maternelle et reproductive",
+      "domain": "Grossesse, soins et naissance",
+      "name": "Lieu de l'accouchement",
+      "definition": "Catégorie de lieu de naissance",
+      "analyticalUses": "Accouchement en établissement",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Conserver la nomenclature originale."
+    },
+    {
+      "id": "birth_attendant",
+      "code": "MATERNAL",
+      "label": "Santé maternelle et reproductive",
+      "domain": "Grossesse, soins et naissance",
+      "name": "Personne ayant assisté l'accouchement",
+      "definition": "Catégorie de prestataire déclaré",
+      "analyticalUses": "Accouchement assisté",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "La liste des personnels qualifiés dépend de la définition retenue."
+    },
+    {
+      "id": "vaccination_card",
+      "code": "CHILD_HEALTH",
+      "label": "Santé de l'enfant",
+      "domain": "Vaccination et morbidité",
+      "name": "Disponibilité du carnet vaccinal",
+      "definition": "Présence d'un carnet ou document",
+      "analyticalUses": "Source de preuve vaccinale",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Distinguer carnet vu, déclaration et absence de preuve."
+    },
+    {
+      "id": "vaccine_doses",
+      "code": "CHILD_HEALTH",
+      "label": "Santé de l'enfant",
+      "domain": "Vaccination et morbidité",
+      "name": "Doses vaccinales par antigène",
+      "definition": "Doses et dates par antigène collecté",
+      "analyticalUses": "Couverture vaccinale",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Calendrier national, doses et âge limite à versionner."
+    },
+    {
+      "id": "diarrhea_recent",
+      "code": "CHILD_HEALTH",
+      "label": "Santé de l'enfant",
+      "domain": "Vaccination et morbidité",
+      "name": "Diarrhée pendant la période de rappel",
+      "definition": "Épisode déclaré selon définition du questionnaire",
+      "analyticalUses": "Dénominateur du traitement",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "La période de rappel doit être exacte."
+    },
+    {
+      "id": "ors_treatment",
+      "code": "CHILD_HEALTH",
+      "label": "Santé de l'enfant",
+      "domain": "Vaccination et morbidité",
+      "name": "SRO administrés",
+      "definition": "Réponse sur l'administration de solution de réhydratation orale",
+      "analyticalUses": "Traitement par SRO",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne pas confondre SRO, liquides recommandés et zinc."
+    },
+    {
+      "id": "water_source",
+      "code": "WASH",
+      "label": "Eau, assainissement et hygiène",
+      "domain": "Conditions de vie et services",
+      "name": "Source principale d'eau",
+      "definition": "Catégorie détaillée de source d'eau",
+      "analyticalUses": "Classification JMP",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Source améliorée ne signifie pas service géré en toute sécurité."
+    },
+    {
+      "id": "water_collection_time",
+      "code": "WASH",
+      "label": "Eau, assainissement et hygiène",
+      "domain": "Conditions de vie et services",
+      "name": "Temps de collecte de l'eau",
+      "definition": "Temps aller-retour et attente, si recueilli",
+      "analyticalUses": "Niveau de service JMP",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Ne pas imputer si absent."
+    },
+    {
+      "id": "sanitation_type",
+      "code": "WASH",
+      "label": "Eau, assainissement et hygiène",
+      "domain": "Conditions de vie et services",
+      "name": "Type d'installation sanitaire",
+      "definition": "Catégorie détaillée d'installation",
+      "analyticalUses": "Classification JMP",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Conserver le type et les catégories originales."
+    },
+    {
+      "id": "sanitation_sharing",
+      "code": "WASH",
+      "label": "Eau, assainissement et hygiène",
+      "domain": "Conditions de vie et services",
+      "name": "Partage de l'installation",
+      "definition": "Nombre de ménages partageant l'installation ou statut partagé",
+      "analyticalUses": "Classification JMP",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Le partage influe sur le niveau de service."
+    },
+    {
+      "id": "handwashing_facility",
+      "code": "WASH",
+      "label": "Eau, assainissement et hygiène",
+      "domain": "Conditions de vie et services",
+      "name": "Dispositif de lavage des mains",
+      "definition": "Présence et disponibilité d'un dispositif et produits observés",
+      "analyticalUses": "Hygiène des mains",
+      "phaseSpecificName": null,
+      "phaseSpecificCodes": [],
+      "mappingStatus": "a_documenter_par_enquete",
+      "mappingRule": "Renseigner le nom exact, le fichier, le libellé et les codes uniquement après consultation du questionnaire, du dictionnaire de variables et du manuel de recodage de l'enquête pays-phase-année.",
+      "caveat": "Déclaration et observation directe ne sont pas équivalentes."
+    }
+  ],
+  "indicatorVariableMap": [
+    {
+      "indicatorId": "SURV-ANT-HAZ",
+      "variableIds": [
+        "child_age_months",
+        "child_sex",
+        "length_height_cm",
+        "haz",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-ANT-WHZ",
+      "variableIds": [
+        "child_age_months",
+        "child_sex",
+        "weight_kg",
+        "length_height_cm",
+        "whz",
+        "bilateral_oedema",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-ANT-WAZ",
+      "variableIds": [
+        "child_age_months",
+        "child_sex",
+        "weight_kg",
+        "waz",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-ANEMIA",
+      "variableIds": [
+        "child_age_months",
+        "pregnancy_status",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-IYCF-MDD",
+      "variableIds": [
+        "child_age_months",
+        "breastfeeding_current",
+        "food_group_items",
+        "food_group_flags",
+        "feeding_day",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-IYCF-EBF",
+      "variableIds": [
+        "child_age_months",
+        "breastfeeding_current",
+        "food_group_items",
+        "feeding_day",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-MAT-ANC",
+      "variableIds": [
+        "birth_history",
+        "anc_contacts",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-MAT-SBA",
+      "variableIds": [
+        "birth_history",
+        "birth_attendant",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-MAT-FACILITY",
+      "variableIds": [
+        "birth_history",
+        "delivery_place",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-CH-VACC",
+      "variableIds": [
+        "child_age_months",
+        "vaccination_card",
+        "vaccine_doses",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-CH-DIARR",
+      "variableIds": [
+        "child_age_months",
+        "diarrhea_recent",
+        "ors_treatment",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-WASH-WATER",
+      "variableIds": [
+        "water_source",
+        "water_collection_time",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    },
+    {
+      "indicatorId": "SURV-WASH-SAN",
+      "variableIds": [
+        "sanitation_type",
+        "sanitation_sharing",
+        "sample_weight",
+        "stratum",
+        "psu"
+      ],
+      "validation": "Correspondance conceptuelle indicative ; confirmer présence, codes et règles dans l'enquête exacte."
+    }
+  ],
+  "requiredSurveyMetadata": [
+    "Pays",
+    "Nom officiel de l'enquête",
+    "Programme (DHS ou MICS)",
+    "Phase / round",
+    "Année de collecte",
+    "Rapport final et plan de tabulation",
+    "Questionnaire exact et langue",
+    "Nom du fichier de données",
+    "Version du dictionnaire de variables",
+    "Population et sous-échantillon",
+    "Poids",
+    "Strates",
+    "Grappes / PSU",
+    "Règles de nettoyage et recodage"
+  ],
+  "analysisChecklist": [
+    "Confirmer que la variable existe dans le fichier et la phase étudiée.",
+    "Comparer le libellé, la formulation, les filtres et les modalités avec le questionnaire.",
+    "Documenter le fichier source et la clé de jointure entre fichiers ménage, femme, enfant et biomarqueur.",
+    "Vérifier les codes spéciaux : ne sait pas, refus, non applicable, absent, non mesuré et valeurs manquantes.",
+    "Vérifier unités, précision, imputations, valeurs aberrantes et règles de recodage.",
+    "Construire numérateur et dénominateur à partir des critères d'éligibilité documentés.",
+    "Appliquer le poids adapté à l'unité d'analyse et déclarer strates et grappes conformément au plan.",
+    "Contrôler effectifs non pondérés, estimations pondérées, erreurs-types et intervalles de confiance.",
+    "Archiver script, version des données, dictionnaires et date d'extraction."
+  ],
+  "sources": [
+    {
+      "name": "The DHS Program",
+      "url": "https://dhsprogram.com/",
+      "description": "Portail officiel : enquêtes, questionnaires, rapports, documentation et accès aux microdonnées."
+    },
+    {
+      "name": "Guide to DHS Statistics",
+      "url": "https://dhsprogram.com/data/Guide-to-DHS-Statistics/index.cfm",
+      "description": "Guide méthodologique DHS à confronter à la phase et au rapport du pays."
+    },
+    {
+      "name": "DHS Available Datasets",
+      "url": "https://dhsprogram.com/data/available-datasets.cfm",
+      "description": "Catalogue des enquêtes et fichiers ; accès aux microdonnées soumis aux conditions du programme."
+    },
+    {
+      "name": "UNICEF MICS",
+      "url": "https://mics.unicef.org/",
+      "description": "Portail officiel MICS : outils, questionnaires, rapports et documentation."
+    },
+    {
+      "name": "UNICEF MICS Surveys",
+      "url": "https://mics.unicef.org/surveys",
+      "description": "Catalogue des enquêtes pays et documents associés."
+    },
+    {
+      "name": "WHO/UNICEF Joint Monitoring Programme",
+      "url": "https://washdata.org/",
+      "description": "Références harmonisées pour les indicateurs WASH."
+    },
+    {
+      "name": "OMS/UNICEF IYCF indicators 2021",
+      "url": "https://www.who.int/publications/i/item/9789240018389",
+      "description": "Définitions normatives des indicateurs d'alimentation du nourrisson et du jeune enfant."
+    },
+    {
+      "name": "OMS Child Growth Standards",
+      "url": "https://www.who.int/tools/child-growth-standards",
+      "description": "Référence pour les scores anthropométriques de l'enfant."
+    }
+  ]
+}
