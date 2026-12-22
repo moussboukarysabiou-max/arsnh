@@ -171,6 +171,12 @@ async function renderAdminCatalog(){
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
 
+function renderAdminGrades(){
+ const host=$("gradeRows");if(!host)return;
+ const person=$("gradePersonFilter")?.value||"",module=$("gradeModuleFilter")?.value||"";
+ const rows=(window.arsnhAdminGradeRows||[]).filter(t=>(!person||t.learner_id===person)&&(!module||t.assessment_code===module));
+ host.innerHTML=rows.length?rows.map(t=>'<article class="module"><strong>'+esc(t.learnerName)+'</strong><p class="muted">'+esc(t.learnerEmail)+' · '+esc(t.courseTitle)+'</p><p><strong>'+esc(t.moduleCode)+' — '+esc(t.moduleTitle)+'</strong></p><p>Note : <strong>'+Number(t.score).toFixed(2)+' / 100</strong> · '+(t.passed?'Réussi':'Non réussi')+' · Tentative '+t.attempt_no+'</p><p class="muted">'+new Date(t.submitted_at).toLocaleString("fr-FR")+'</p></article>').join(""):'<p class="muted">Aucun résultat ne correspond à ces filtres.</p>';
+}
 async function renderAssessmentAdmin(){
  const host=$("assessmentAdminForm"),list=$("assessmentAdminList");
  const grades=$("assessmentGrades");
@@ -189,8 +195,26 @@ async function renderAssessmentAdmin(){
   $("examCourse").addEventListener("change",loadExamModules);
   $("examModule").addEventListener("change",fillExamIdentity);
   await loadExamModules();
-  const {data:attempts,error:ge}=await db.from("arsnh_assessment_attempts").select("id,learner_id,enrollment_id,assessment_code,attempt_no,score,passed,submitted_at").order("submitted_at",{ascending:false}).limit(200);if(ge)throw ge;
-  grades.innerHTML=(attempts||[]).map(t=>'<article class="module"><strong>'+esc(t.assessment_code)+'</strong><p>Apprenant : '+esc(t.learner_id)+'</p><p>Note : <strong>'+Number(t.score).toFixed(2)+' / 100</strong> · '+(t.passed?'Réussi':'Non réussi')+' · Tentative '+t.attempt_no+'</p><p class="muted">'+new Date(t.submitted_at).toLocaleString("fr-FR")+'</p></article>').join('')||'<p class="muted">Aucune note enregistrée pour le moment.</p>';
+  const {data:attempts,error:ge}=await db.from("arsnh_assessment_attempts").select("id,learner_id,enrollment_id,assessment_code,attempt_no,score,passed,submitted_at").order("submitted_at",{ascending:false}).limit(500);if(ge)throw ge;
+  const learnerIds=[...new Set((attempts||[]).map(t=>t.learner_id))];
+  const [{data:people,error:pe},{data:mods,error:me}]=await Promise.all([
+   learnerIds.length?db.from("profiles").select("id,full_name,email").in("id",learnerIds):Promise.resolve({data:[],error:null}),
+   db.from("arsnh_course_modules").select("course_id,module_code,title")
+  ]);
+  if(pe)throw pe;if(me)throw me;
+  const personById=new Map((people||[]).map(p=>[p.id,p]));
+  const assessmentByCode=new Map((as||[]).map(a=>[a.assessment_code,a]));
+  const courseById=new Map((cs||[]).map(x=>[x.id,x]));
+  const moduleByKey=new Map((mods||[]).map(m=>[m.course_id+"|"+m.module_code,m]));
+  window.arsnhAdminGradeRows=(attempts||[]).map(t=>{
+   const a=assessmentByCode.get(t.assessment_code),course=a?courseById.get(a.course_id):null;
+   const code=t.assessment_code.split("-EVAL-")[0],m=a?moduleByKey.get(a.course_id+"|"+code):null,p=personById.get(t.learner_id);
+   return {...t,learnerName:p?.full_name||p?.email||"Apprenant non identifié",learnerEmail:p?.email||"",courseTitle:course?.title||"Formation inconnue",moduleCode:m?.module_code||code,moduleTitle:m?.title||a?.title||t.assessment_code};
+  });
+  grades.innerHTML='<div class="grid"><div><label for="gradePersonFilter">Filtrer par apprenant</label><select id="gradePersonFilter"><option value="">Tous les apprenants</option>'+[...new Map(window.arsnhAdminGradeRows.map(t=>[t.learner_id,t])).values()].map(t=>'<option value="'+esc(t.learner_id)+'">'+esc(t.learnerName)+' — '+esc(t.learnerEmail)+'</option>').join('')+'</select></div><div><label for="gradeModuleFilter">Filtrer par module</label><select id="gradeModuleFilter"><option value="">Tous les modules</option>'+[...new Map(window.arsnhAdminGradeRows.map(t=>[t.assessment_code,t])).values()].map(t=>'<option value="'+esc(t.assessment_code)+'">'+esc(t.moduleCode)+' — '+esc(t.moduleTitle)+'</option>').join('')+'</select></div></div><div id="gradeRows"></div>';
+  $("gradePersonFilter").addEventListener("change",renderAdminGrades);
+  $("gradeModuleFilter").addEventListener("change",renderAdminGrades);
+  renderAdminGrades();
   const allAssessments=as||[];
   const draftAssessments=allAssessments.filter(a=>!a.published);
   const publishedAssessments=allAssessments.filter(a=>a.published);
