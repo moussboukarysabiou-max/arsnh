@@ -95,7 +95,7 @@
       "id": "plots_exports",
       "name": "Graphiques et exports CSV/XLSX/DOCX/PNG",
       "evidence": "tests/navigateur-laboratoire.cjs",
-      "status": "parcours_navigateur"
+      "status": "tests_navigateur_integrite_structurelle_CSV_XLSX_DOCX_PNG_et_contenu_partiel"
     },
     {
       "id": "webr",
@@ -115,7 +115,7 @@
     "Étendre les diagnostics OLS à plusieurs jeux de données et comparer systématiquement Cook, levier, résidus studentisés, VIF et Breusch-Pagan.",
     "Étendre les références comparatives à des jeux synthétiques versionnés : données manquantes, ex æquo, valeurs constantes, déséquilibre, petits effectifs et valeurs extrêmes.",
     "Comparer les tableaux croisés, Fisher et corrélations sur les cas limites, en alignant exactement les options R/JavaScript.",
-    "Inspecter le contenu interne des exports CSV, XLSX, DOCX et PNG et vérifier valeurs, feuilles, dimensions et intégrité.",
+    "Renforcer l'inspection sémantique des exports : valeurs et formules CSV, valeurs et types des cellules XLSX, texte/tableaux DOCX, dimensions et intégrité CRC PNG, puis vérifier la cohérence avec les résultats affichés.",
     "Exécuter le protocole SPSS sur une installation autorisée et archiver les fichiers de sortie réels (.spv), version et options.",
     "Générer et publier un rapport CI attaché à chaque commit validé."
   ],
