@@ -433,7 +433,32 @@ assert.equal(context.__api.number("12,3,4"),null,"Nombre à séparateurs incohé
 assert.equal(context.__api.number("Infinity"),null,"Valeur infinie refusée comme donnée numérique"); passed++;
 const orderedHolm=context.__api.holmAdjust([{p:.04},{p:.01},{p:.03}]);
 [.06,.03,.06].forEach((v,i)=>close("Holm monotone — cas complémentaire "+(i+1),orderedHolm[i].pHolm,v,1e-12));
+
 assert.equal(context.__api.confidenceInterval(1,1,0),null,"IC refusé avec degrés de liberté invalides"); passed++;
+
+// Comparaison réellement croisée : références recalculées par R puis relues ici.
+const rReferencePath = path.join("tests","references-statistiques.json");
+assert.ok(fs.existsSync(rReferencePath),"Le fichier de références R doit être produit avant les tests JavaScript.");
+const rReference = JSON.parse(fs.readFileSync(rReferencePath,"utf8"));
+close("R → JavaScript : Fisher exact",fisherExact2x2([[1,9],[11,3]]),rReference.fisher_p,1e-10);
+const rWelch = context.__api.welchPair([2,4,5,7,8],[1,2,2,3]);
+close("R → JavaScript : Welch t",rWelch.t,rReference.welch_t,1e-9);
+close("R → JavaScript : Welch ddl",rWelch.df,rReference.welch_df,1e-9);
+close("R → JavaScript : Welch p",rWelch.p,rReference.welch_p,1e-9);
+const rAnova = context.__api.welchAnova([[2,4,5,7,8],[1,2,2,3],[6,8,9,12,13,14]]);
+close("R → JavaScript : ANOVA Welch F",rAnova.f,rReference.welch_anova_f,1e-9);
+close("R → JavaScript : ANOVA Welch ddl",rAnova.df2,rReference.welch_anova_df2,1e-9);
+close("R → JavaScript : ANOVA Welch p",rAnova.p,rReference.welch_anova_p,1e-9);
+const rKruskal = context.__api.rankTestStats([[2,4,5,7,8],[1,2,2,3],[6,8,9,12,13,14]]);
+close("R → JavaScript : Kruskal H",rKruskal.H,rReference.kruskal_h,1e-8);
+close("R → JavaScript : Kruskal p",rKruskal.p,rReference.kruskal_p,1e-8);
+close("R → JavaScript : Pearson r",context.__api.advCorr([1,2,3,4],[2,4,6,8]).r,rReference.pearson_r,1e-10);
+close("R → JavaScript : Spearman rho",context.__api.dyadSpearman([1,2,3,4,5],[5,4,3,2,1]).rho,rReference.spearman_rho,1e-10);
+const rOls = context.__api.fitLinearModel([[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],[2,4,5,4,5,7]);
+close("R → JavaScript : OLS intercept",rOls.beta[0],rReference.ols_intercept,1e-9);
+close("R → JavaScript : OLS slope",rOls.beta[1],rReference.ols_slope,1e-9);
+close("R → JavaScript : OLS R²",rOls.r2,rReference.ols_r2,1e-9);
+
 
 
 const localScriptSources=[...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
