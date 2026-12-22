@@ -161,6 +161,9 @@ th{background:#eaf2ec;color:var(--green)}tr:last-child td{border-bottom:0}tbody 
 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="arsnhRInit">Démarrer le moteur R</button><button type="button" id="arsnhRSync" disabled>Synchroniser la base</button></div>
 </div>
 <div class="warning" id="arsnhRDataStatus">Importez d’abord un fichier dans le laboratoire. La base active sera transférée dans la session R sous le nom <code>arsnh_data</code>.</div>
+<h3>Bibliothèque de scripts R prêts à l’emploi</h3>
+<p class="muted">Choisissez un modèle pour remplir l’éditeur. Vérifiez les noms de variables et adaptez le code à votre protocole avant exécution.</p>
+<div class="stat-controls"><div><label for="arsnhRTemplate">Modèle d’analyse</label><select id="arsnhRTemplate"><option value="descriptive">Description de la base</option><option value="normality">Distribution et normalité</option><option value="correlation">Corrélations et matrice</option><option value="crosstab">Tableau croisé et association</option><option value="linear">Régression linéaire et diagnostics</option><option value="logistic">Régression logistique binaire</option><option value="missing">Données manquantes</option></select></div><div style="display:flex;align-items:end"><button type="button" id="arsnhRInsertTemplate">Insérer le script sélectionné</button></div></div>
 <h3>Éditeur de code R</h3>
 <p class="muted">Le code est modifiable. Utilisez les fonctions de R : <code>summary()</code>, <code>table()</code>, <code>prop.table()</code>, <code>chisq.test()</code>, <code>fisher.test()</code>, <code>t.test()</code>, <code>cor.test()</code>, <code>lm()</code>, <code>glm()</code>, <code>hist()</code>, <code>boxplot()</code>, etc.</p>
 <textarea id="arsnhRCode" rows="16" spellcheck="false" style="width:100%;font-family:Consolas,monospace;font-size:13px;line-height:1.5"># Vérifier la structure de la base importée
@@ -493,6 +496,109 @@ const $r=id=>document.getElementById(id);
 let webR=null, shelter=null, ready=false, lastOutput="", plotCanvases=[];
 const encoder=new TextEncoder();
 function status(msg){$r("arsnhRStatus").textContent=msg;}
+const rTemplates={
+descriptive:`# DESCRIPTION DE LA BASE
+cat("Dimensions :\\n"); print(dim(arsnh_data))
+cat("\\nStructure :\\n"); str(arsnh_data)
+cat("\\nRésumé statistique :\\n"); print(summary(arsnh_data))
+cat("\\nEffectifs et pourcentages des variables qualitatives :\\n")
+vars_cat <- names(arsnh_data)[vapply(arsnh_data, function(x) is.character(x) || is.factor(x), logical(1))]
+for (v in vars_cat) {
+  cat("\\n---", v, "---\\n")
+  tab <- table(arsnh_data[[v]], useNA = "ifany")
+  print(tab); print(round(100 * prop.table(tab), 1))
+}`,
+normality:`# DISTRIBUTION, VALEURS EXTREMES ET NORMALITE
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+for (v in vars_num) {
+  x <- na.omit(arsnh_data[[v]])
+  if (length(x) < 3) next
+  cat("\\n---", v, " | N =", length(x), "---\\n")
+  print(summary(x)); cat("Ecart-type :", sd(x), "\\n")
+  par(mfrow = c(1, 2))
+  hist(x, main = paste("Histogramme :", v), xlab = v, col = "#28634d")
+  qqnorm(x, main = paste("Q-Q plot :", v)); qqline(x, col = "#d8a94e", lwd = 2)
+  par(mfrow = c(1, 1))
+  if (length(x) >= 3 && length(x) <= 5000) print(shapiro.test(x))
+  boxplot(x, main = paste("Valeurs atypiques :", v), ylab = v, col = "#d8a94e")
+}`,
+correlation:`# CORRELATIONS PEARSON ET SPEARMAN
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+if (length(vars_num) >= 2) {
+  X <- arsnh_data[vars_num]
+  cat("Matrice de corrélation de Pearson :\\n")
+  print(cor(X, use = "pairwise.complete.obs", method = "pearson"))
+  cat("\\nMatrice de corrélation de Spearman :\\n")
+  print(cor(X, use = "pairwise.complete.obs", method = "spearman"))
+  if (length(vars_num) >= 2) {
+    x <- X[[1]]; y <- X[[2]]; ok <- complete.cases(x, y)
+    print(cor.test(x[ok], y[ok], method = "pearson"))
+    print(cor.test(x[ok], y[ok], method = "spearman", exact = FALSE))
+    plot(x[ok], y[ok], xlab = vars_num[1], ylab = vars_num[2], pch = 19)
+    abline(lm(y[ok] ~ x[ok]), col = "#d8a94e", lwd = 2)
+  }
+} else cat("Au moins deux variables quantitatives sont nécessaires.\\n")`,
+crosstab:`# TABLEAU CROISE ET TEST D'ASSOCIATION
+vars_cat <- names(arsnh_data)[vapply(arsnh_data, function(x) is.character(x) || is.factor(x), logical(1))]
+if (length(vars_cat) >= 2) {
+  a <- arsnh_data[[vars_cat[1]]]; b <- arsnh_data[[vars_cat[2]]]
+  ok <- complete.cases(a, b); tab <- table(a[ok], b[ok])
+  cat("Effectifs :\\n"); print(addmargins(tab))
+  cat("\\nPourcentages en ligne :\\n"); print(round(100 * prop.table(tab, 1), 1))
+  cat("\\nPourcentages en colonne :\\n"); print(round(100 * prop.table(tab, 2), 1))
+  if (all(dim(tab) == c(2, 2)) && any(chisq.test(tab, correct = FALSE)$expected < 5)) {
+    cat("\\nTest exact de Fisher :\\n"); print(fisher.test(tab))
+  } else {
+    cat("\\nTest du Chi-deux :\\n"); print(chisq.test(tab, correct = FALSE))
+  }
+} else cat("Au moins deux variables qualitatives sont nécessaires.\\n")`,
+linear:`# REGRESSION LINEAIRE MULTIPLE ET DIAGNOSTICS
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+if (length(vars_num) >= 2) {
+  # Par défaut : première variable quantitative = Y, suivantes = prédicteurs.
+  # Modifiez cette formule pour respecter votre protocole.
+  form <- reformulate(vars_num[-1], response = vars_num[1])
+  d <- arsnh_data[all.vars(form)]
+  d <- d[complete.cases(d), , drop = FALSE]
+  fit <- lm(form, data = d)
+  print(summary(fit)); print(confint(fit))
+  par(mfrow = c(2, 2)); plot(fit); par(mfrow = c(1, 1))
+  cat("\\nAttention : vérifier linéarité, indépendance, homoscédasticité, normalité des résidus et colinéarité.\\n")
+} else cat("Au moins deux variables quantitatives sont nécessaires.\\n")`,
+logistic:`# REGRESSION LOGISTIQUE BINOMIALE
+vars_cat <- names(arsnh_data)[vapply(arsnh_data, function(x) is.character(x) || is.factor(x), logical(1))]
+vars_num <- names(arsnh_data)[vapply(arsnh_data, is.numeric, logical(1))]
+if (length(vars_cat) >= 1 && length(vars_num) >= 1) {
+  yname <- vars_cat[1]
+  d <- arsnh_data[c(yname, vars_num)]
+  d <- d[complete.cases(d), , drop = FALSE]
+  d[[yname]] <- droplevels(factor(d[[yname]]))
+  if (nlevels(d[[yname]]) == 2) {
+    # La seconde modalité du facteur est l'événement modélisé.
+    form <- reformulate(vars_num, response = yname)
+    fit <- glm(form, data = d, family = binomial())
+    print(summary(fit))
+    OR <- exp(coef(fit)); IC <- exp(confint.default(fit))
+    print(cbind(OR = OR, IC_inf = IC[, 1], IC_sup = IC[, 2]))
+    cat("\\nRéférence :", levels(d[[yname]])[1], "; événement :", levels(d[[yname]])[2], "\\n")
+  } else cat("La variable dépendante sélectionnée doit avoir exactement deux modalités.\\n")
+} else cat("Il faut une variable qualitative binaire et au moins un prédicteur quantitatif.\\n")`,
+missing:`# AUDIT DES DONNEES MANQUANTES
+n <- nrow(arsnh_data)
+miss <- data.frame(
+  Variable = names(arsnh_data),
+  Manquants = vapply(arsnh_data, function(x) sum(is.na(x)), integer(1)),
+  Pourcentage = round(100 * vapply(arsnh_data, function(x) mean(is.na(x)), numeric(1)), 2)
+)
+miss <- miss[order(-miss$Manquants), ]
+print(miss, row.names = FALSE)
+cat("\\nNombre de lignes complètes :", sum(complete.cases(arsnh_data)), "/", n, "\\n")
+barplot(miss$Pourcentage, names.arg = miss$Variable, las = 2,
+        ylab = "% manquant", main = "Données manquantes par variable",
+        col = "#28634d", cex.names = 0.7)
+`
+};
+
 function csvCell(v){const x=String(v??"");return '"'+x.replace(/"/g,'""')+'"';}
 function datasetCSV(ds){return [ds.headers.map(csvCell).join(","),...ds.records.map(row=>ds.headers.map((_,i)=>csvCell(row[i]??"")).join(","))].join("\n");}
 function setButtons(){const ok=ready;$r("arsnhRSync").disabled=!ok;$r("arsnhRRun").disabled=!ok;$r("arsnhRSave").disabled=false;$r("arsnhROutSave").disabled=!lastOutput;$r("arsnhRPlotSave").disabled=!plotCanvases.length;}
@@ -546,6 +652,7 @@ async function runCode(){
  }catch(e){lastOutput="Erreur d’exécution R : "+(e?.message||e);$r("arsnhROutput").textContent=lastOutput;status("Erreur pendant l’exécution.");}
  finally{try{shelter.purge();}catch{}shelter=await new webR.Shelter();$r("arsnhRRun").disabled=false;setButtons();}
 }
+$r("arsnhRInsertTemplate").addEventListener("click",()=>{$r("arsnhRCode").value=rTemplates[$r("arsnhRTemplate").value]||"";});
 $r("arsnhRInit").addEventListener("click",()=>startR());
 $r("arsnhRSync").addEventListener("click",async()=>{try{await syncData();}catch(e){$r("arsnhRDataStatus").textContent=e.message;status("Synchronisation impossible.");}});
 $r("arsnhRRun").addEventListener("click",async()=>{try{await runCode();}catch(e){status(e.message);}});
