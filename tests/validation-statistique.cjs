@@ -202,6 +202,23 @@ passed++;
 assert.throws(()=>csv('A;B\n"abc"x;2',';'),/après un guillemet/,"Caractère après guillemet fermant refusé");
 passed++;
 
+
+assert.equal(context.__api.welchAnova([[1,1,1],[2,2,2]]),null,"ANOVA de Welch refuse les variances nulles");
+passed++;
+assert.equal(context.__api.welchAnova([[1],[2,3]]),null,"ANOVA de Welch refuse les groupes trop petits");
+passed++;
+assert.equal(context.__api.welchPair([1,1],[2,2]),null,"Test de Welch refuse une erreur-type nulle");
+passed++;
+assert.equal(context.__api.brownForsythe([[1,1],[2,2]]),null,"Brown-Forsythe refuse une variance résiduelle nulle");
+passed++;
+assert.ok(Number.isNaN(pChi(-1,2)),"Khi-deux refuse une statistique négative"); passed++;
+assert.ok(Number.isNaN(pChi(1,0)),"Khi-deux refuse des degrés de liberté nuls"); passed++;
+assert.equal(context.__api.number("12,3,4"),null,"Nombre à séparateurs incohérents refusé"); passed++;
+assert.equal(context.__api.number("Infinity"),null,"Valeur infinie refusée comme donnée numérique"); passed++;
+const orderedHolm=context.__api.holmAdjust([{p:.04},{p:.01},{p:.03}]);
+[.06,.03,.06].forEach((v,i)=>close("Holm monotone — cas complémentaire "+(i+1),orderedHolm[i].pHolm,v,1e-12));
+assert.equal(context.__api.confidenceInterval(1,1,0),null,"IC refusé avec degrés de liberté invalides"); passed++;
+
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
 
 // Contrôle automatisé de non-régression ARSNH.
