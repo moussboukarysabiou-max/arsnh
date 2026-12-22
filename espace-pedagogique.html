@@ -338,12 +338,20 @@ async function openCourse(enrollmentId){
   ]);
   if(mr.error)throw mr.error;if(ar.error)throw ar.error;if(vr.error)throw vr.error;
   const manager=["admin","department_manager"].includes(profile.role),validations=vr.data||[];
+  const publishedExams=ar.data||[];
+  const moduleExamIds=new Set();
   $("modules").innerHTML=mr.data.length?mr.data.map(m=>{
    const v=validations.find(x=>x.module_id===m.id);
    const status=v?(v.validated?"Validé":"À reprendre"):"En attente de validation";
-   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p><button class="secondary" onclick="showLesson(\''+m.id+'\')">Consulter le contenu</button>'+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',true)">Valider</button><button class="secondary" onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',false)">Demander une reprise</button>':'')+'</div>';
+   const exam=publishedExams.find(a=>a.assessment_code===m.module_code+"-EVAL-001");
+   if(exam)moduleExamIds.add(exam.id);
+   const examHtml=exam
+    ?'<div class="exam"><strong>Évaluation du module '+esc(m.module_code)+'</strong><p class="muted">'+esc(exam.title)+' · '+exam.duration_minutes+' min · seuil '+exam.passing_score+'/100 · '+exam.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+exam.id+'\')">Passer l’évaluation du module</button>':'<span class="muted">Évaluation publiée</span>')+'</div>'
+    :'<p class="muted">Évaluation de ce module : non publiée ou non disponible.</p>';
+   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p><button class="secondary" onclick="showLesson(\''+m.id+'\')">Consulter le contenu</button>'+examHtml+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',true)">Valider</button><button class="secondary" onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',false)">Demander une reprise</button>':'')+'</div>';
   }).join(""):'<p class="muted">Aucun module publié.</p>';
-  $("exams").innerHTML=ar.data.length?ar.data.map(a=>'<div class="exam"><strong>'+esc(a.title)+'</strong><p class="muted">'+a.duration_minutes+' min · seuil '+a.passing_score+'/100 · '+a.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+a.id+'\')">Passer l’examen</button>':'<span class="muted">Consultation uniquement.</span>')+'</div>').join(""):'<p class="muted">Aucun examen publié.</p>';
+  const supplementaryExams=publishedExams.filter(a=>!moduleExamIds.has(a.id));
+  $("exams").innerHTML=supplementaryExams.length?supplementaryExams.map(a=>'<div class="exam"><strong>'+esc(a.title)+'</strong><p class="muted">'+a.duration_minutes+' min · seuil '+a.passing_score+'/100 · '+a.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+a.id+'\')">Passer l’évaluation complémentaire</button>':'<span class="muted">Évaluation publiée</span>')+'</div>').join(""):'<p class="muted">Les évaluations propres aux modules sont affichées sous chaque module. Aucune évaluation complémentaire publiée.</p>';
   const {data:attempts,error:ae}=await db.from("arsnh_assessment_attempts").select("assessment_code,attempt_no,score,passed,submitted_at").eq("enrollment_id",enrollmentId).order("submitted_at",{ascending:false});if(ae)throw ae;
   $("history").innerHTML=attempts.length?attempts.map(a=>'<div class="module"><strong>'+esc(a.assessment_code)+' — '+Number(a.score).toFixed(2)+'/100</strong><p class="muted">'+(a.passed?"Réussi":"Non réussi")+' · tentative '+a.attempt_no+' · '+new Date(a.submitted_at).toLocaleString("fr-FR")+'</p></div>').join(""):'<p class="muted">Aucune tentative enregistrée.</p>';
   $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
