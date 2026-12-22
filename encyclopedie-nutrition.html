@@ -54,4 +54,6 @@ function openTopic(t){detail.replaceChildren();detail.className="detail open";co
 function render(){const term=norm(q.value);const found=topics.filter(t=>(selected==="Tous les domaines"||t.domain===selected)&&(!term||norm([t.title,t.terms,t.summary,t.definition,t.domain].join(" ")).includes(term)));cards.replaceChildren();found.forEach(t=>{const a=document.createElement("article");a.className="card";const k=document.createElement("div");k.className="kicker";k.textContent=t.domain;a.appendChild(k);const h=document.createElement("h3");h.textContent=t.title;a.appendChild(h);const p=document.createElement("p");p.textContent=t.summary;a.appendChild(p);const terms=document.createElement("div");terms.className="terms";terms.textContent="Mots-clés : "+t.terms;a.appendChild(terms);const b=document.createElement("button");b.type="button";b.textContent="Lire la fiche complète →";b.addEventListener("click",()=>openTopic(t));a.appendChild(b);cards.appendChild(a)});count.textContent=found.length+" fiche"+(found.length>1?"s":"")+" trouvée"+(found.length>1?"s":"");empty.style.display=found.length?"none":"block"}
 q.addEventListener("input",render);$("clear").addEventListener("click",()=>{q.value="";setDomain("Tous les domaines");q.focus()});render();
 })();
-</script></body></html>
+</script>
+<script src="navigation-retour.js" defer></script>
+</body></html>
