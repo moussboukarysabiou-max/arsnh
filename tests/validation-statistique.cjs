@@ -48,7 +48,7 @@ const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/
 assert.ok(inlineScripts.length>0,"Aucun script JavaScript intégré détecté");
 for(const script of inlineScripts){
  try{
-  if(/\\btype\\s*=\\s*["']module["']/i.test(script.attributes)){
+  if(/\btype\s*=\s*["']module["']/i.test(script.attributes)){
    const file=path.join(os.tmpdir(),"arsnh-inline-"+script.index+".mjs");
    fs.writeFileSync(file,script.code,"utf8");
    const checked=spawnSync(process.execPath,["--check",file],{encoding:"utf8"});
