@@ -19,12 +19,12 @@ const missingStart = html.indexOf("function missing(");
 const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
 const csvStart = html.indexOf("function parseCSV(", numberStart);
-const csvSafeStart = html.indexOf("function csvSafeValue(", importStart);
-const removeDupStart = html.indexOf("function removeDuplicates(", csvSafeStart);
-assert(csvSafeStart>normalizeStart && removeDupStart>csvSafeStart, "Fonctions de sécurité CSV introuvables");
 const normalizeStart = html.indexOf("function normalizeImportRows(", csvStart);
 const importStart = html.indexOf("function importRows(", normalizeStart);
 assert(normalizeStart>csvStart && importStart>normalizeStart, "Normalisation des lignes introuvable");
+const csvSafeStart = html.indexOf("function csvSafeValue(", importStart);
+const removeDupStart = html.indexOf("function removeDuplicates(", csvSafeStart);
+assert(csvSafeStart>normalizeStart && removeDupStart>csvSafeStart, "Fonctions de sécurité CSV introuvables");
 const detectStart = html.indexOf("function detectDelimiter(", csvStart);
 assert(csvStart>numberStart && detectStart>csvStart, "Fonction parseCSV introuvable");
 assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
