@@ -470,7 +470,28 @@ close("R → JavaScript : logistique pente",rLogit.beta[1],rReference.logit_slop
 close("R → JavaScript : logistique OR",rLogit.coefficients[1].or,rReference.logit_or,1e-6);
 close("R → JavaScript : logistique rapport de vraisemblance",rLogit.lr,rReference.logit_lr,1e-6);
 
+
 close("R → JavaScript : logistique p globale",rLogit.p,rReference.logit_p,1e-6);
+
+// Diagnostics de régression linéaire multiple comparés aux valeurs R.
+const diagX1=[-3,-2,-1,0,1,2,3,4,5,6,7,8];
+const diagX2=[2,1,3,2,5,4,6,5,8,7,9,10];
+const diagY=[4,3,5,4,7,6,8,7,11,9,12,13];
+const diagX=diagY.map((_,i)=>[1,diagX1[i],diagX2[i]]);
+const diagModel=context.__api.fitLinearModel(diagX,diagY);
+assert.equal(diagModel.error,undefined,"Modèle multiple de diagnostic calculé");
+const diag=context.__api.linearModelDiagnostics(diagX,diagY,diagModel);
+assert.equal(diag.error,undefined,"Diagnostics OLS calculés");
+close("R → JavaScript : Durbin-Watson",diag.durbinWatson,rReference.ols_dw,1e-8);
+close("R → JavaScript : VIF X1",diag.vif[0].value,rReference.ols_vif_x1,1e-8);
+close("R → JavaScript : VIF X2",diag.vif[1].value,rReference.ols_vif_x2,1e-8);
+close("R → JavaScript : Breusch-Pagan LM",diag.breuschPagan.lm,rReference.ols_bp_lm,1e-7);
+close("R → JavaScript : Breusch-Pagan ddl",diag.breuschPagan.df,rReference.ols_bp_df,1e-12);
+close("R → JavaScript : Breusch-Pagan p",diag.breuschPagan.p,rReference.ols_bp_p,1e-8);
+close("R → JavaScript : levier observation 1",diag.leverage[0],rReference.ols_lev_1,1e-9);
+close("R → JavaScript : Cook observation 1",diag.cooks[0],rReference.ols_cook_1,1e-8);
+close("R → JavaScript : résidu studentisé observation 1",diag.studentized[0],rReference.ols_rstudent_1,1e-7);
+
 const rMannWhitney = context.__api.rankTestStats([[1,2,2,3],[2,3,4,4]]);
 close("R → JavaScript : Mann–Whitney U",rMannWhitney.U,rReference.mw_u,1e-10);
 close("R → JavaScript : Mann–Whitney Z corrigé",rMannWhitney.z,rReference.mw_z,1e-8);
