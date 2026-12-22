@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "title": "Dossier documentaire Niger — enquêtes DHS et MICS",
+    "institution": "ARSNH",
+    "version": "0.1.0",
+    "created": "2026-12-22",
+    "updated": "2026-12-22",
+    "status": "inventaire_initial_non_verifie",
+    "criticalNotice": "Aucune enquête n'est certifiée dans cette version. EDSN-MICS IV 2012 est une piste documentaire à confirmer par des documents officiels. Cette notice ne prouve ni l'appartenance à un programme DHS/MICS, ni la disponibilité des microdonnées."
+  },
+  "country": {
+    "name": "Niger",
+    "iso3": "NER",
+    "nationalStatisticsInstitution": "Institut National de la Statistique du Niger",
+    "institutionPortal": "https://www.stat-niger.org/"
+  },
+  "candidateSurveys": [
+    {
+      "recordId": "NER-EDSN-MICS-IV-2012",
+      "candidateTitle": "Enquête Démographique et de Santé et à Indicateurs Multiples (EDSN-MICS IV)",
+      "candidateYear": 2012,
+      "programClassification": "à confirmer",
+      "verificationStatus": "a_verifier",
+      "finalReportUrl": null,
+      "questionnairesUrl": null,
+      "datasetCatalogUrl": "https://dhsprogram.com/data/available-datasets.cfm",
+      "microdataAccess": "Non vérifié",
+      "requiredEvidence": [
+        "Rapport final officiel et page de titre",
+        "Questionnaires effectivement administrés",
+        "Dictionnaire des variables et fichiers documentés",
+        "Notice pays dans le catalogue DHS et/ou UNICEF MICS",
+        "Plan de sondage, pondérations, strates et grappes"
+      ],
+      "notes": "Piste de recherche uniquement ; ne pas citer comme enquête validée ni supposer l'accès aux microdonnées."
+    }
+  ],
+  "officialPortals": [
+    {
+      "name": "The DHS Program — catalogue des enquêtes",
+      "url": "https://dhsprogram.com/data/available-datasets.cfm",
+      "role": "Recherche des enquêtes, rapports, questionnaires et conditions d'accès."
+    },
+    {
+      "name": "UNICEF MICS — enquêtes pays",
+      "url": "https://mics.unicef.org/surveys",
+      "role": "Recherche des enquêtes MICS et de leur documentation."
+    },
+    {
+      "name": "Institut National de la Statistique du Niger",
+      "url": "https://www.stat-niger.org/",
+      "role": "Point d'entrée national des publications statistiques."
+    },
+    {
+      "name": "PNIN Niger",
+      "url": "https://pnin.ins.ne/",
+      "role": "Portail national d'information nutritionnelle, distinct des catalogues d'enquêtes."
+    }
+  ],
+  "extractionTemplate": [
+    "Titre officiel exact",
+    "Programme et partenaires techniques",
+    "Année de collecte et de publication",
+    "Round / phase",
+    "Population cible et domaines couverts",
+    "Plan de sondage, strates, grappes et poids",
+    "Questionnaires et langues",
+    "Fichiers de données et niveau d'observation",
+    "Dictionnaire, recodage et versions",
+    "Rapport final et tableaux",
+    "Conditions d'accès aux microdonnées",
+    "Indicateurs nutritionnels calculables",
+    "Limites et ruptures de comparabilité"
+  ],
+  "releaseGate": [
+    "Ouvrir une source primaire officielle avant de qualifier une enquête de vérifiée.",
+    "Contrôler le titre exact des rapports et questionnaires.",
+    "Distinguer année de collecte et année de publication.",
+    "Distinguer enquête DHS, MICS et enquête nationale combinée.",
+    "Distinguer rapport disponible, questionnaire disponible et microdonnées accessibles.",
+    "Ne jamais déclarer les microdonnées librement téléchargeables sans vérifier les conditions d'accès."
+  ]
+}
