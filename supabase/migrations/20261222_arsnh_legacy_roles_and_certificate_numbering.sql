@@ -21,6 +21,18 @@ begin
 end;
 $$;
 
+-- 1b) Importer les comptes historiques admin/responsable dans la table centrale.
+-- Les rôles déjà présents dans arsn h_access_roles restent prioritaires.
+insert into public.arsnh_access_roles(user_id, role, department_id, active)
+select
+  p.id,
+  p.role,
+  case when p.role = 'admin' then null else p.department_id end,
+  p.active
+from public.profiles p
+where p.role in ('admin', 'department_manager')
+on conflict (user_id) do nothing;
+
 -- 2) Vérifier l'unicité des numéros historiques avant toute modification.
 do $$
 begin
