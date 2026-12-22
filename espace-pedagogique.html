@@ -81,7 +81,7 @@ $("signupForm").addEventListener("submit",async e=>{
  if(password!==password2){loginNotice("Les deux mots de passe ne correspondent pas.");return;}
  $("signupBtn").disabled=true;
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://moussboukarysabiou-max.github.io/arsnh/espace-pedagogique.html"}});
   if(error)throw error;
   if(data.session&&data.user){user=data.user;loginNotice("Compte créé. Votre profil apprenant est activé. Vous pouvez maintenant accéder au portail.","success");await initialize();}
   else{
