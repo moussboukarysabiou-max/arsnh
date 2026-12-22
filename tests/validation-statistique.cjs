@@ -106,11 +106,11 @@ const dayRows=[
 ];
 const dayCheck=dyadPreparePairs(dayRows,0,Array.from({length:10},(_,i)=>i+1),Array.from({length:8},(_,i)=>i+11),{motherAgeCol:19,childAgeCol:20,pregnancyCol:21,childAgeUnit:"days"});
 assert.equal(dayCheck.pairs.length,2);
-assert.deepEqual(dayCheck.pairs.map(p=>p.id),["D183","D729"]);
+assert.equal(Array.from(dayCheck.pairs,p=>p.id).join(","),"D183,D729");
 assert.equal(dayCheck.notEligible,2);
 
 assert.equal(preparedDyad.dups,2);
-assert.deepEqual(preparedDyad.duplicateIds,["DUP"]);
+assert.equal(Array.from(preparedDyad.duplicateIds).join(","),"DUP");
 const ag=dyadAgreementStats([{m:5,c:5},{m:6,c:4},{m:3,c:5},{m:2,c:1}]);
 assert.equal(ag.n,4);assert.equal(ag.a,1);assert.equal(ag.b,1);assert.equal(ag.c,1);assert.equal(ag.d,1);
 close("Accord dyade observé",ag.observedAgreement,0.5,1e-12);
