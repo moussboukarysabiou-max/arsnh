@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+"use strict";
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+
+const html = fs.readFileSync("laboratoire-donnees.html", "utf8");
+const start = html.indexOf("function gammaln(");
+const end = html.indexOf("function optionsFor(", start);
+assert(start >= 0 && end > start, "Bloc de fonctions statistiques introuvable dans laboratoire-donnees.html");
+const source = html.slice(start, end);
+const context = {
+  mean: a => a.reduce((s, v) => s + v, 0) / a.length,
+  sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
+};
+vm.createContext(context);
+vm.runInContext(source + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval};", context);
+const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
+let passed = 0;
+function close(name, actual, expected, tol=1e-8) {
+  assert.ok(Number.isFinite(actual), name + ": résultat non fini (" + actual + ")");
+  assert.ok(Math.abs(actual-expected) <= tol * Math.max(1,Math.abs(expected)),
+    name + ": obtenu " + actual + ", attendu " + expected);
+  passed++;
+}
+close("Chi-deux, ddl=1", pChi(6.666666666666667,1), 0.009823274507519235, 1e-9);
+close("Chi-deux, ddl=2", pChi(10,2), 0.006737946999085467, 1e-9);
+close("Fisher bilatéral [10,20;20,10]", fisherExact2x2([[10,20],[20,10]]), 0.01938318826178997, 1e-9);
+close("Fisher bilatéral [1,9;11,3]", fisherExact2x2([[1,9],[11,3]]), 0.0027594561852200836, 1e-9);
+close("Fisher invariance transpose", fisherExact2x2([[1,11],[9,3]]), 0.0027594561852200836, 1e-9);
+close("Student bilatéral Welch", pT(1.7320508075688774,4.411764705882353), 0.15158050484530375, 1e-9);
+close("Loi F", pF(4.5,2,10), 0.040386107340619266, 1e-9);
+close("Quantile t 97,5 %, ddl=10", tCritical95(10), 2.228138851986274, 1e-8);
+const ci=confidenceInterval(2,Math.sqrt(2),10);
+close("IC t borne basse",ci.low,2-2.228138851986274*Math.sqrt(2),1e-8);
+close("IC t borne haute",ci.high,2+2.228138851986274*Math.sqrt(2),1e-8);
+console.log("VALIDATION OK: " + passed + " assertions de référence.");
