@@ -70,12 +70,25 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,linearModelDiagnostics,fitLogisticModel,logisticModelDiagnostics,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,linearModelDiagnostics,fitLogisticModel,logisticModelDiagnostics,logisticKFoldCV,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
 
 const {fitLogisticModel}=context.__api;
 let passed = 0;
+const cvX=Array.from({length:100},(_,i)=>[1,((i*7)%23)/23]);
+const cvY=Array.from({length:100},(_,i)=>((i*13)%17)<7?1:0);
+const cv=context.__api.logisticKFoldCV(cvX,cvY,5);
+assert.equal(cv.error,undefined,"Validation croisée logistique calculée");
+assert.equal(cv.predictions.length,100,"Une prédiction hors pli par observation");
+assert.ok(cv.predictions.every(v=>Number.isFinite(v)&&v>=0&&v<=1),"Probabilités CV bornées");
+assert.equal(cv.foldResults.length,5,"Cinq plis exécutés");
+assert.equal(cv.foldResults.reduce((s,v)=>s+v.nTest,0),100,"Toutes les observations testées une fois");
+assert.ok(Number.isFinite(cv.diagnostics.auc),"AUC hors pli calculée");
+assert.ok(Number.isFinite(cv.diagnostics.brier),"Brier hors pli calculé");
+assert.equal(context.__api.logisticKFoldCV(cvX.slice(0,10),cvY.slice(0,10),5).error,"effectif","Refus des effectifs trop faibles par classe");
+assert.equal(context.__api.logisticKFoldCV(cvX,cvY,1).error,"donnees","Refus d'un nombre de plis invalide");
+passed+=10;
 const logDiag=context.__api.logisticModelDiagnostics({prob:[0.1,0.4,0.35,0.8],beta:[0,1]},[0,0,1,1],0.5);
 close("Logistique — AUC",logDiag.auc,0.75,1e-12);
 close("Logistique — Brier",logDiag.brier,0.158125,1e-12);
