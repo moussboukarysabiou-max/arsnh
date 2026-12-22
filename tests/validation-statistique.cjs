@@ -19,7 +19,7 @@ const missingStart = html.indexOf("function missing(");
 const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
 const csvStart = html.indexOf("function parseCSV(", numberStart);
-const csvSafeStart = html.indexOf("function csvSafeValue(", normalizeStart);
+const csvSafeStart = html.indexOf("function csvSafeValue(", importStart);
 const removeDupStart = html.indexOf("function removeDuplicates(", csvSafeStart);
 assert(csvSafeStart>normalizeStart && removeDupStart>csvSafeStart, "Fonctions de sécurité CSV introuvables");
 const normalizeStart = html.indexOf("function normalizeImportRows(", csvStart);
