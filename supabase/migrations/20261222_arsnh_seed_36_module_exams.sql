@@ -75,12 +75,15 @@ commit;
 
 -- Vérification : 36 nouveaux examens, 108 questions et 108 corrigés protégés.
 select
-  count(distinct a.id) as nombre_examens,
-  count(q.id) as nombre_questions,
-  count(k.question_id) as nombre_corriges,
-  count(*) filter (where a.published=false) as lignes_examens_brouillon
-from public.arsnh_assessments a
-left join public.arsnh_assessment_questions q on q.assessment_id=a.id
+  count(*) as nombre_examens,
+  count(*) filter (where published=false) as examens_en_brouillon
+from public.arsnh_assessments
+where assessment_code ~ '^M[0-9]{2}-EVAL-001$';
+
+select
+  count(*) as nombre_questions,
+  count(k.question_id) as nombre_corriges
+from public.arsnh_assessment_questions q
+join public.arsnh_assessments a on a.id=q.assessment_id
 left join public.arsnh_assessment_answer_keys k on k.question_id=q.id
-where a.assessment_code like 'M%-EVAL-001'
-  and a.assessment_code !~ '^SUP';
+where a.assessment_code ~ '^M[0-9]{2}-EVAL-001$';
