@@ -131,7 +131,7 @@ const assert = require("node:assert/strict");
       page.waitForEvent("download"),
       page.locator("#exportDyadResults").click()
     ]);
-    assert.match(dyadDownload.suggestedFilename(), /^analyse_concordance_mere_enfant_arsnh\\.csv$/);
+    assert.equal(dyadDownload.suggestedFilename(), "analyse_concordance_mere_enfant_arsnh.csv");
 
     // Test réel du moteur WebR : initialisation WASM, synchronisation et calcul R.
     await page.locator("#arsnhRInit").click();
