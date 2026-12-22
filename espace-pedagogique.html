@@ -237,5 +237,7 @@ async function submitExam(event){
 }
 (async()=>{try{const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session){user=session.user;await initialize();}}catch(err){loginNotice("Restauration de session impossible : "+err.message);}})();
 </script>
+
+<script src="navigation-retour.js" defer></script>
 </body>
 </html>
