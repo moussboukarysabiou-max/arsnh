@@ -459,8 +459,11 @@ close("R → JavaScript : OLS intercept",rOls.beta[0],rReference.ols_intercept,1
 close("R → JavaScript : OLS slope",rOls.beta[1],rReference.ols_slope,1e-9);
 
 close("R → JavaScript : OLS R²",rOls.r2,rReference.ols_r2,1e-9);
-const logisticX = xg.map(v=>[1,v]);
-const rLogit = context.__api.fitLogisticModel(logisticX,yg);
+const logisticXValues = Array.from({length:5},(_,i)=>i-2).flatMap(v=>Array(8).fill(v));
+const logisticEvents = [1,2,4,6,7];
+const logisticY = logisticEvents.flatMap(e=>[...Array(e).fill(1),...Array(8-e).fill(0)]);
+const logisticX = logisticXValues.map(v=>[1,v]);
+const rLogit = context.__api.fitLogisticModel(logisticX,logisticY);
 assert.equal(rLogit.error,undefined,"Régression logistique convergente sur le jeu R de référence");
 close("R → JavaScript : logistique intercept",rLogit.beta[0],rReference.logit_intercept,1e-6);
 close("R → JavaScript : logistique pente",rLogit.beta[1],rReference.logit_slope,1e-6);
