@@ -489,10 +489,16 @@ close("R → JavaScript : calibration groupe 1 prédite",rLogitDiag.calibration[
 close("R → JavaScript : calibration groupe 1 observée",rLogitDiag.calibration[0].observed,rReference.logit_cal1_obs,1e-12);
 const rLogitCV=context.__api.logisticKFoldCV(logisticDiagX,logisticDiagY,5);
 assert.equal(rLogitCV.error,undefined,"Validation croisée logistique calculée");
-// Comparaison R–CV suspendue : divergences inter-implémentations à investiguer.
-// Comparaison R–CV suspendue : divergences inter-implémentations à investiguer.
-// Comparaison R–CV suspendue : divergences inter-implémentations à investiguer.
-// Comparaison R–CV suspendue : divergences inter-implémentations à investiguer.
+const cvFoldReferencePath=path.join("tests","logit-cv-fold-reference.tsv");
+assert.ok(fs.existsSync(cvFoldReferencePath),"Les coefficients R par pli doivent être exportés avant comparaison.");
+const cvFoldLines=fs.readFileSync(cvFoldReferencePath,"utf8").trim().split(/\r?\n/);
+assert.equal(cvFoldLines.length,6,"Cinq lignes de coefficients R, plus l'en-tête.");
+for(let f=0;f<5;f++){
+ const fields=cvFoldLines[f+1].split("\t");
+ assert.equal(fields.length,3,"Deux coefficients R attendus par pli "+(f+1));
+ close("R → JavaScript : CV pli "+(f+1)+" intercept",rLogitCV.foldResults[f].beta[0],Number(fields[1]),1e-6);
+ close("R → JavaScript : CV pli "+(f+1)+" pente",rLogitCV.foldResults[f].beta[1],Number(fields[2]),1e-6);
+}
 
 
 // Diagnostics de régression linéaire multiple comparés aux valeurs R.
