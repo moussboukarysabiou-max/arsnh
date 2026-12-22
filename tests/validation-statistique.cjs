@@ -23,6 +23,10 @@ const escStart = html.indexOf("function esc(", missingStart);
 const numberStart = html.indexOf("function number(", escStart);
 const csvStart = html.indexOf("function parseCSV(", numberStart);
 const normalizeStart = html.indexOf("function normalizeImportRows(", csvStart);
+const limitsStart=html.indexOf("const ARSNH_IMPORT_LIMITS=");
+const limitsEnd=html.indexOf("function normalizeImportRows(",limitsStart);
+assert(limitsStart>=0&&limitsEnd>limitsStart,"Limites d’importation introuvables");
+const limitsSource=html.slice(limitsStart,limitsEnd);
 const importStart = html.indexOf("function importRows(", normalizeStart);
 assert(normalizeStart>csvStart && importStart>normalizeStart, "Normalisation des lignes introuvable");
 const csvSafeStart = html.indexOf("function csvSafeValue(");
@@ -65,7 +69,7 @@ const context = {
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + mannSource + "\n" + corrSource + "\n" + rankTestsSource + "\n" + matrixSource + "\n" + logitSource + "\n" + dyadSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + limitsSource + "\\n" + html.slice(normalizeStart,importStart) + "\n" + csvSafeSource + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,jarqueBera,advRank,advRankAll,rankTestStats,mannWhitneyZ,advCorr,advInverse,advMatVec,fitLinearModel,fitLogisticModel,dyadPreparePairs,dyadAgreementStats,dyadSpearman,dyadBinary,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,ARSNH_IMPORT_LIMITS,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 const {fitLinearModel}=context.__api;
 const {fitLogisticModel}=context.__api;
@@ -120,6 +124,14 @@ close("Spearman dyade inverse",sp.rho,-1,1e-12);
 assert.equal(dyadSpearman([1,1,1],[2,3,4]).rho,null);
 passed+=25;
 
+
+assert.equal(ARSNH_IMPORT_LIMITS.maxFileBytes,20*1024*1024);
+assert.equal(ARSNH_IMPORT_LIMITS.maxRows,100000);
+assert.equal(ARSNH_IMPORT_LIMITS.maxColumns,500);
+assert.throws(()=>normalizeImportRows([["a"],...Array.from({length:100001},()=>["1"])]),/100 000 observations/);
+assert.throws(()=>normalizeImportRows([Array(501).fill("x"),["1"]]),/500 variables/);
+assert.throws(()=>normalizeImportRows([["a","b"],["1".repeat(1000001),"2"]]),/1 000 000 caractères/);
+passed+=6;
 const lmX=[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],lmY=[2,4,5,4,5,7];
 const lm=fitLinearModel(lmX,lmY);
 assert.equal(lm.error,undefined);
