@@ -267,6 +267,27 @@ assert.ok(html.includes('src="navigation-retour.js"') && fs.existsSync("navigati
  "Le script de navigation locale doit être présent");
 passed++;
 
+// Vérifications structurelles des modules et commandes essentielles.
+const requiredIds = [
+  "fileInput","exportDataBtn","exportXlsxBtn","exportDocxBtn",
+  "arsnhCrosstabPro","arsnhVizPro","arsnhREngine","arsnhQualityReport",
+  "arsnhRInit","arsnhRSync","arsnhRRun","avDraw","aqCsv"
+];
+for (const id of requiredIds) {
+  const count = [...html.matchAll(new RegExp('\\\\bid=["\\']' + id + '["\\']', "g"))].length;
+  assert.equal(count, 1, "Identifiant essentiel présent une seule fois : " + id);
+  passed++;
+}
+assert.match(html, /<input\\b[^>]*\\bid=["']fileInput["'][^>]*\\btype=["']file["']/i,
+  "Le sélecteur de fichier doit être un input file");
+passed++;
+assert.match(html, /id=["']arsnhRStatus["'][^>]*role=["']status["']/i,
+  "Le moteur R doit exposer son état aux technologies d'assistance");
+passed++;
+assert.match(html, /id=["']exportStatus["'][^>]*role=["']status["']/i,
+  "Les exports doivent exposer leur état");
+passed++;
+
 console.log("VALIDATION OK: " + passed + " assertions de référence.");
 
 // Contrôle automatisé de non-régression ARSNH.
