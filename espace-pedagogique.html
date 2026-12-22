@@ -232,7 +232,7 @@ async function setCoursePublication(courseId,publish){
   if(!rows||rows.length!==course.required_modules)throw new Error("La formation doit contenir exactement "+course.required_modules+" modules principaux M01–M36 avant publication.");
   const ids=rows.map(x=>x.id);
   const {error:me}=await db.from("arsnh_course_modules").update({published:publish}).in("id",ids);if(me)throw me;
-  const {error}=await db.from("arsnh_courses").update({published:publish}).eq("id",courseId);if(error)throw error;
+  const {error:courseUpdateError}=await db.from("arsnh_courses").update({published:publish}).eq("id",courseId);if(courseUpdateError)throw courseUpdateError;
   notice(publish?'Formation publiée. Les apprenants peuvent demander leur inscription.':'Formation retirée du catalogue.',"success");await loadDashboard();
  }catch(err){notice("Modification de publication impossible : "+err.message,"error");}
 }
