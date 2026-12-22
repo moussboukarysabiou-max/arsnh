@@ -19,8 +19,16 @@ async function verifyDownload(download, kind) {
       assert.match(listing, /xl\/worksheets\/sheet1\.xml/, "Classeur XLSX sans première feuille.");
       const workbook = execFileSync("unzip", ["-p", filePath, "xl/workbook.xml"], { encoding: "utf8" });
       assert.match(workbook, /<workbook[\s>]/, "XML workbook invalide ou absent.");
+      assert.match(workbook, /name="Base de travail"/, "La feuille source doit être présente.");
+      assert.match(workbook, /name="Rapport descriptif"/, "La feuille descriptive doit être présente.");
+      assert.match(workbook, /name="Lisez-moi"/, "La feuille de documentation doit être présente.");
       const sheet = execFileSync("unzip", ["-p", filePath, "xl/worksheets/sheet1.xml"], { encoding: "utf8" });
       assert.match(sheet, /<sheetData[\s>]/, "Feuille Excel sans données structurées.");
+      assert.match(sheet, /<dimension ref="A1:AA61"/, "La feuille source doit contenir 27 variables et 60 observations, plus l'en-tête.");
+      const rowCount = (sheet.match(/<row[\s>]/g) || []).length;
+      assert.equal(rowCount, 61, "Le nombre de lignes de la feuille source doit correspondre à 60 observations et un en-tête.");
+      const firstRow = sheet.match(/<row[^>]*r="1"[^>]*>([\s\S]*?)<\/row>/);
+      assert.ok(firstRow && (firstRow[1].match(/<c[\s>]/g) || []).length === 27, "La ligne d'en-tête doit contenir 27 variables.");
     } else {
       assert.match(listing, /word\/document\.xml/, "Document DOCX sans document.xml.");
       const document = execFileSync("unzip", ["-p", filePath, "word/document.xml"], { encoding: "utf8" });
