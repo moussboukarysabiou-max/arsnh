@@ -32,13 +32,18 @@ const detectStart = html.indexOf("function detectDelimiter(", csvStart);
 assert(csvStart>numberStart && detectStart>csvStart, "Fonction parseCSV introuvable");
 assert(missingStart>=0 && escStart>missingStart && numberStart>escStart && csvStart>numberStart,
   "Fonctions de lecture des données introuvables");
+const rankStart = html.indexOf("function advRank(");
+const corrStart = html.indexOf("function advCorr(", rankStart);
+const scatterStart = html.indexOf("function advScatter(", corrStart);
+assert(rankStart>=0 && corrStart>rankStart && scatterStart>corrStart,"Fonctions de corrélation avancée introuvables");
+const corrSource=html.slice(rankStart,scatterStart);
 const context = {
   mean: a => a.reduce((s, v) => s + v, 0) / a.length,
   sd: (a, m) => a.length < 2 ? null : Math.sqrt(a.reduce((s, v) => s + (v-m)**2, 0)/(a.length-1)),
   median: a => { const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; },
 };
 vm.createContext(context);
-vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
+vm.runInContext(source + "\n" + html.slice(quantileStart,quantileEnd) + "\n" + html.slice(extraStart,extraEnd) + "\n" + corrSource + "\n" + html.slice(missingStart,escStart) + "\n" + html.slice(numberStart,csvStart) + "\n" + html.slice(csvStart,detectStart) + "\n" + html.slice(normalizeStart,importStart) + "\n" + html.slice(csvSafeStart,removeDupStart) + ";globalThis.__api={pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval,advRank,advCorr,welchAnova,brownForsythe,welchPair,holmAdjust,contingencyStats,number,mean,sd,median,quantileSorted,parseCSV,normalizeImportRows,csvSafeValue,csvCell};", context);
 const {pChi,fisherExact2x2,pT,pF,tCritical95,confidenceInterval} = context.__api;
 let passed = 0;
 
@@ -114,6 +119,9 @@ const ci=confidenceInterval(2,Math.sqrt(2),10);
 close("IC t borne basse",ci.low,2-2.228138851986274*Math.sqrt(2),1e-8);
 close("IC t borne haute",ci.high,2+2.228138851986274*Math.sqrt(2),1e-8);
 
+close("Pearson corrélation parfaite",context.__api.advCorr([1,2,3,4],[2,4,6,8]).r,1,1e-12);
+close("Spearman avec ex-aequo",context.__api.advCorr(context.__api.advRank([1,2,2,4]),context.__api.advRank([4,2,2,1])).r,-1,1e-12);
+assert.equal(context.__api.advCorr([2,2,2,2],[1,2,3,4]),null,"Corrélation nulle dispersion retourne null"); passed++;
 const groupsRef = [[2,4,5,7,8],[1,2,2,3],[6,8,9,12,13,14]];
 const wa = context.__api.welchAnova(groupsRef);
 close("ANOVA de Welch — statistique F",wa.f,19.616246584953252,1e-9);
