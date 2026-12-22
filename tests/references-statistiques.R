@@ -158,6 +158,11 @@ for (fold in 0:4) {
 }
 write.table(logit_cv_fold_beta, "tests/logit-cv-fold-reference.tsv",
             sep="\t", quote=FALSE, col.names=TRUE, row.names=TRUE)
+write.table(data.frame(observation=seq_along(logit_cv_prob),
+                       y=logit_diag_y, fold=logit_assignment+1,
+                       probability=logit_cv_prob),
+            "tests/logit-cv-predictions-reference.tsv",
+            sep="\t", quote=FALSE, col.names=TRUE, row.names=FALSE)
 logit_cv_auc_ref <- {
   pp <- logit_cv_prob[logit_diag_y==1]
   nn <- logit_cv_prob[logit_diag_y==0]
