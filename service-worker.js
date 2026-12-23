@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "arsnh-static-v5";
+const CACHE_NAME = "arsnh-static-v6";
 const APP_ROOT = "/arsnh/";
 const CACHE_PREFIX = "arsnh-static-";
 
@@ -10,7 +10,8 @@ const LEGACY_CACHES = [
 
 const FILES_TO_CACHE = [
   APP_ROOT,
-  `${APP_ROOT}manifest.json`
+  `${APP_ROOT}manifest.json`,
+  `${APP_ROOT}oain-data.html`
 ];
 
 // Installation de la nouvelle version
