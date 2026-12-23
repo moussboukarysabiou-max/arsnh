@@ -442,57 +442,83 @@ async function logout() {
 
 async function initializeApp() {
   try {
-    const {data:profile,error} = await db
+    // La table arsnh_access_roles est la source de vérité des autorisations.
+    // profiles.role est une donnée historique et ne doit pas accorder de privilège.
+    const {data:access,error:accessError} = await db
+      .from("arsnh_access_roles")
+      .select("user_id,role,department_id,active")
+      .eq("user_id",currentUser.id)
+      .eq("active",true)
+      .maybeSingle();
+
+    if(accessError) {
+      throw new Error("Vérification des autorisations impossible. Contactez la Direction générale. Détail : "+accessError.message);
+    }
+
+    if(!access || !["admin","department_manager"].includes(access.role)) {
+      await db.auth.signOut();
+      currentUser = null;
+      showMessage("loginMessage","Accès refusé : aucun rôle administratif ARSNH actif n'est associé à ce compte.","error");
+      return;
+    }
+
+    if(access.role==="department_manager" && !access.department_id) {
+      await db.auth.signOut();
+      currentUser = null;
+      showMessage("loginMessage","Accès refusé : votre rôle de responsable n'est associé à aucun département.","error");
+      return;
+    }
+
+    const {data:profile,error:profileError} = await db
       .from("profiles")
-      .select("id,full_name,email,role,department_id,active")
+      .select("id,full_name,email")
       .eq("id",currentUser.id)
-      .single();
+      .maybeSingle();
 
-    if(error || !profile) {
-      await db.auth.signOut();
-      showMessage("loginMessage","Profil utilisateur introuvable. Contactez la Direction générale.","error");
-      return;
+    if(profileError) {
+      throw new Error("Impossible de charger le profil utilisateur : "+profileError.message);
     }
 
-    if(!profile.active || !["admin","department_manager"].includes(profile.role)) {
-      await db.auth.signOut();
-      showMessage("loginMessage","Votre compte n'est pas autorisé à accéder à cette plateforme.","error");
-      return;
-    }
-
-    if(profile.role==="department_manager" && !profile.department_id) {
-      await db.auth.signOut();
-      showMessage("loginMessage","Votre compte responsable n'est associé à aucun département.","error");
-      return;
-    }
-
-    currentProfile = profile;
+    currentProfile = {
+      id: currentUser.id,
+      full_name: profile?.full_name || currentUser.user_metadata?.full_name || "",
+      email: profile?.email || currentUser.email || "",
+      role: access.role,
+      department_id: access.department_id || null,
+      active: true
+    };
 
     $("loginSection").classList.add("hidden");
     $("appSection").classList.remove("hidden");
     $("logoutBtn").classList.remove("hidden");
 
-    $("welcomeTitle").textContent = profile.role==="admin"
+    $("welcomeTitle").textContent = currentProfile.role==="admin"
       ? "Administration générale"
       : "Espace responsable de département";
 
     $("userDescription").textContent =
-      (profile.full_name || profile.email || "Utilisateur")+" — "+
-      (profile.role==="admin" ? "Direction générale":"Responsable de département");
+      (currentProfile.full_name || currentProfile.email || "Utilisateur")+" — "+
+      (currentProfile.role==="admin" ? "Direction générale":"Responsable de département");
 
-    $("roleBadge").textContent = profile.role==="admin"
+    $("roleBadge").textContent = currentProfile.role==="admin"
       ? "ADMINISTRATEUR":"RESPONSABLE";
 
-    $("adminDepartmentPanel").classList.toggle("hidden",profile.role!=="admin");
-    $("adminDepartmentField").classList.toggle("hidden",profile.role!=="admin");
-    $("departmentSelect").required = profile.role==="admin";
-    $("managerDepartmentInfo").classList.toggle("hidden",profile.role!=="department_manager");
+    $("adminDepartmentPanel").classList.toggle("hidden",currentProfile.role!=="admin");
+    $("adminDepartmentField").classList.toggle("hidden",currentProfile.role!=="admin");
+    $("departmentSelect").required = currentProfile.role==="admin";
+    $("managerDepartmentInfo").classList.toggle("hidden",currentProfile.role!=="department_manager");
 
     await loadDepartments();
     await loadCertificates();
 
   } catch(error) {
-    showMessage("loginMessage","Erreur d'initialisation : "+error.message,"error");
+    await db.auth.signOut();
+    currentUser = null;
+    currentProfile = null;
+    $("appSection").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+    $("logoutBtn").classList.add("hidden");
+    showMessage("loginMessage","Erreur de vérification du compte : "+error.message,"error");
   }
 }
 
