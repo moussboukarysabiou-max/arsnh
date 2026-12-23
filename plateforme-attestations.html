@@ -965,9 +965,8 @@ async function downloadCertificate(id) {
       pdf.text(valueLines,boxX+57,lineY);
     });
 
-    // Date d'émission et signature institutionnelle intégrée au PDF.
-    // Aucun PDF définitif n'est généré si la véritable signature autorisée manque.
-    const signaturePng = await loadOfficialSignaturePng();
+    // Date d'émission et bloc du signataire.
+    // En l'absence du fichier de signature manuscrite autorisé, le PDF reste explicitement non signé.
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(8.5);
     pdf.setTextColor(...dark);
@@ -977,7 +976,10 @@ async function downloadCertificate(id) {
     pdf.setFontSize(9);
     pdf.setTextColor(...green);
     pdf.text("LE DIRECTEUR GÉNÉRAL",218,157,{align:"center"});
-    pdf.addImage(signaturePng,"PNG",197,160,42,17,undefined,"FAST");
+    pdf.setFont("helvetica","bold");
+    pdf.setFontSize(7);
+    pdf.setTextColor(160,75,45);
+    pdf.text("VERSION NON SIGNÉE",218,166,{align:"center"});
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(8);
     pdf.setTextColor(...dark);
@@ -1030,7 +1032,7 @@ async function downloadCertificate(id) {
     pdf.save("ARSNH-"+number+".pdf");
     showMessage(
       "appMessage",
-      "L'attestation PDF A4 paysage a été générée avec la signature institutionnelle intégrée.",
+      "PDF généré avec QR code. Attention : cette version est non signée et doit être signée par le signataire habilité avant délivrance officielle.",
       "success"
     );
   } catch(error) {
