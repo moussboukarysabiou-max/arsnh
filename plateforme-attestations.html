@@ -976,10 +976,22 @@ async function downloadCertificate(id) {
     pdf.setFontSize(9);
     pdf.setTextColor(...green);
     pdf.text("LE DIRECTEUR GÉNÉRAL",218,157,{align:"center"});
-    pdf.setFont("helvetica","bold");
-    pdf.setFontSize(7);
-    pdf.setTextColor(160,75,45);
-    pdf.text("VERSION NON SIGNÉE",218,166,{align:"center"});
+    // Charger la signature institutionnelle autorisée et l'intégrer au PDF.
+    let officialSignaturePng = null;
+    try {
+      officialSignaturePng = await loadOfficialSignaturePng();
+    } catch (signatureError) {
+      console.warn("Signature institutionnelle non disponible :", signatureError.message);
+    }
+
+    if (officialSignaturePng) {
+      pdf.addImage(officialSignaturePng,"PNG",198,161,40,20,undefined,"FAST");
+    } else {
+      pdf.setFont("helvetica","bold");
+      pdf.setFontSize(7);
+      pdf.setTextColor(160,75,45);
+      pdf.text("SIGNATURE À INTÉGRER",218,171,{align:"center"});
+    }
     pdf.setFont("helvetica","normal");
     pdf.setFontSize(8);
     pdf.setTextColor(...dark);
@@ -1032,8 +1044,10 @@ async function downloadCertificate(id) {
     pdf.save("ARSNH-"+number+".pdf");
     showMessage(
       "appMessage",
-      "PDF généré avec QR code. Attention : cette version est non signée et doit être signée par le signataire habilité avant délivrance officielle.",
-      "success"
+      officialSignaturePng
+        ? "PDF généré avec QR code et signature institutionnelle intégrée."
+        : "PDF généré avec QR code, mais sans signature : ajoutez le fichier signature-directeur.png à la racine du dépôt avant délivrance officielle.",
+      officialSignaturePng ? "success" : "warning"
     );
   } catch(error) {
     console.error("Erreur de génération PDF :",error);
