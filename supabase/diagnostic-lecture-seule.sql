@@ -94,10 +94,13 @@ from public.arsnh_access_roles
 group by role, active
 order by role, active;
 
--- 8. Migrations enregistrées par Supabase, si la table de suivi existe.
--- Cette requête retourne zéro ligne si le registre n'est pas accessible.
-select version, name
-from supabase_migrations.schema_migrations
-order by version;
+-- 8. Vérifier la présence du registre de migrations sans supposer qu'il existe.
+-- Certaines configurations Supabase n'exposent pas cette table au SQL Editor.
+-- to_regclass() renvoie NULL si la relation est absente : aucune erreur n'est levée.
+select
+  to_regclass('supabase_migrations.schema_migrations') is not null
+    as migration_registry_available,
+  to_regclass('supabase_migrations.schema_migrations')::text
+    as migration_registry_relation;
 
 -- FIN DU DIAGNOSTIC : toutes les requêtes ci-dessus sont en lecture seule.
