@@ -161,10 +161,10 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
       <input id="certificateTitle" required maxlength="250"
         placeholder="Ex. : Formation sur l'Alimentation du Nourrisson et du Jeune Enfant">
 
-      <label for="certificateDescription">Description de la contribution ou de l'activité</label>
+      <label for="certificateDescription">Informations complémentaires relatives à l’objet de l’attestation</label>
       <textarea id="certificateDescription" maxlength="1800"
-        placeholder="Commencez par « A contribué à… » ou « A participé à… », puis précisez les tâches réellement accomplies, le domaine et, si nécessaire, la période. Utilisez une formulation factuelle, concise et professionnelle."></textarea>
-      <p class="muted">Ce texte sera présenté dans un bloc dédié sur l'attestation. Il sera suivi de la formule institutionnelle : « La présente attestation est délivrée à l'intéressé(e) pour servir et valoir ce que de droit. »</p>
+        placeholder="Précisez, si nécessaire, les éléments utiles concernant l’activité, la prestation, la contribution ou la formation. Restez factuel et concis."></textarea>
+      <p class="muted">Ces précisions seront intégrées directement au corps de l’attestation, sans intitulé générique. Elles seront suivies de la formule institutionnelle : « La présente attestation est délivrée à l'intéressé(e) pour servir et valoir ce que de droit. »</p>
 
       <div class="actions">
         <button type="submit" id="submitRequest">Enregistrer la demande</button>
@@ -951,7 +951,6 @@ async function downloadCertificate(id) {
       pdf.setFont("helvetica","bold");
       pdf.setFontSize(7);
       pdf.setTextColor(...green);
-      pdf.text("DESCRIPTION DE LA CONTRIBUTION",descBoxX+6,y+1);
       pdf.setFont("helvetica","normal");
       pdf.setFontSize(descFontSize);
       pdf.setTextColor(...dark);
