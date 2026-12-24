@@ -1,39 +1,37 @@
-# Déploiement de l'API publique OAIN DATA
+# Déploiement final de l'API publique OAIN DATA
 
-Cette fonction expose uniquement quatre compteurs agrégés issus du schéma `oain`. Elle ne renvoie aucune ligne individuelle, aucun nom de participant et aucune observation détaillée.
+Projet Supabase ARSNH : https://srygxdxahdlypgylvkvx.supabase.co
 
-## 1. Déployer la fonction dans Supabase
+## Fonctionnement
 
-Dans le projet Supabase ARSNH (URL du projet : `https://srygxdxahdlypgylvkvx.supabase.co`) :
+La fonction `oain-public-dashboard` exécute une seule requête SQL agrégée et renvoie quatre compteurs. Elle ne renvoie aucune observation individuelle, aucun nom de participant et aucune valeur nutritionnelle détaillée.
 
-1. Ouvrir **Edge Functions**.
-2. Créer une fonction nommée exactement `oain-public-dashboard`.
-3. Copier le contenu de `supabase/functions/oain-public-dashboard/index.ts` dans l'éditeur de la fonction et déployer.
-4. Dans **Project Settings → Data API → Exposed schemas**, ajouter `oain` à la liste des schémas exposés. Cette étape est nécessaire car la fonction utilise l’API de données Supabase pour interroger le schéma personnalisé.
-5. Les variables `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournies automatiquement à l’Edge Function par Supabase. Aucune clé ne doit être copiée dans GitHub, le HTML ou un message. La clé `service_role` ne doit jamais être exposée dans le navigateur.
+Elle utilise la variable serveur préconfigurée `SUPABASE_DB_URL` et une connexion PostgreSQL directe depuis l'Edge Function. Il n'est donc pas nécessaire d'exposer le schéma `oain` dans la Data API, ni de créer ou copier une clé secrète. La chaîne de connexion reste dans l'environnement Supabase.
 
-La fonction n’expose que des compteurs agrégés. La vérification JWT native est désactivée car le tableau de bord est public. La clé `service_role` n’est utilisée que côté serveur. Les tables restent protégées par RLS et seuls quatre nombres agrégés sont renvoyés.
+## Déploiement dans Supabase
 
-## 2. Relier le tableau de bord
+1. Ouvrir le projet ARSNH : https://supabase.com/dashboard/project/srygxdxahdlypgylvkvx
+2. Aller dans **Edge Functions**.
+3. Créer une fonction nommée exactement `oain-public-dashboard`.
+4. Ouvrir le fichier GitHub `supabase/functions/oain-public-dashboard/index.ts` et copier son contenu complet dans l'éditeur.
+5. Déployer la fonction.
+6. Vérifier que la fonction apparaît avec le statut déployé.
 
-Le tableau de bord appelle directement l’URL publique de la fonction ; aucune clé n’est à inscrire dans le HTML.
+Le fichier `supabase/config.toml` désactive la vérification JWT pour cette fonction publique. L'accès est limité à la méthode GET et à l'origine du site GitHub Pages. La réponse ne contient que des compteurs agrégés.
 
-L'URL appelée est :
+## URL de l'API
+
 `https://srygxdxahdlypgylvkvx.supabase.co/functions/v1/oain-public-dashboard`
 
-## 3. Règles de publication
+## Test
 
-- Pays référencés = pays actifs du référentiel, pas pays couverts par des données.
-- Indicateurs documentés = indicateurs actifs du catalogue, pas indicateurs ayant des résultats.
-- Jeux de données validés = jeux au statut `validated`.
-- Observations validées = observations au statut `validated` et avec `value_status='available'`.
-- Zéro observation validée signifie qu'aucun résultat statistique n'est actuellement publiable ; ce n'est pas une valeur nutritionnelle égale à zéro.
+Ouvrir le tableau de bord : https://moussboukarysabiou-max.github.io/arsnh/oain-dashboard.html
 
-## 4. Test
+Le bandeau doit afficher **Service de données connecté**. Les compteurs attendus à ce stade, sous réserve de vérifier la base, sont 54 pays référencés, 8 indicateurs documentés, 0 jeu validé et 0 observation validée. Les 54 pays ne signifient pas que les 54 pays disposent de données nutritionnelles.
 
-Ouvrir le tableau de bord public et vérifier que le bandeau devient « Service de données connecté ». En cas d'erreur, consulter Edge Functions → Logs. Ne jamais publier une clé secrète dans un dépôt public.
+Si le bandeau indique une erreur, consulter **Edge Functions → oain-public-dashboard → Logs**. Ne jamais publier une chaîne de connexion, un mot de passe PostgreSQL ou une clé secrète.
 
+## Références Supabase
 
-## Références techniques officielles
-- Variables d'environnement Edge Functions : https://supabase.com/docs/guides/functions/secrets
-- Exposition des schémas personnalisés : https://supabase.com/docs/guides/api/using-custom-schemas
+- Connexion PostgreSQL depuis une Edge Function : https://supabase.com/docs/guides/functions/connect-to-postgres
+- Variables d'environnement des Edge Functions : https://supabase.com/docs/guides/functions/secrets
