@@ -109,6 +109,31 @@ hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 
   <div id="appMessage"></div>
 
+  <section id="attestationRequestsPanel" class="panel hidden">
+    <div class="section-head">
+      <div>
+        <h2>Demandes d'attestation de formation</h2>
+        <p class="subtitle">Contrôle administratif réservé à la Direction générale. Vérifiez le reçu auprès de l'opérateur avant de confirmer le paiement.</p>
+      </div>
+      <button class="secondary" onclick="loadAttestationRequests()">Actualiser les demandes</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Apprenant</th><th>Formation</th><th>Fin de formation</th>
+            <th>Paiement</th><th>Référence / date</th><th>Contrôle pédagogique</th>
+            <th>Contrôle paiement</th><th>Note administrative</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="attestationRequestRows">
+          <tr><td colspan="9">Chargement des demandes...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Une capture d'écran ou une déclaration de paiement ne constitue pas une preuve suffisante : la transaction doit être vérifiée auprès du service de paiement. L'éligibilité pédagogique doit également être contrôlée avant toute délivrance.</p>
+  </section>
+
   <div class="grid">
     <div class="panel stat">Total des demandes<strong id="countTotal">0</strong></div>
     <div class="panel stat">En attente<strong id="countPending">0</strong></div>
@@ -551,6 +576,8 @@ async function initializeApp() {
 
     await loadDepartments();
     await loadCertificates();
+    $("attestationRequestsPanel").classList.toggle("hidden",currentProfile.role!=="admin");
+    if(currentProfile.role==="admin") await loadAttestationRequests();
 
   } catch(error) {
     await db.auth.signOut();
@@ -616,6 +643,106 @@ async function loadCertificates() {
   certificates = data || [];
   renderCertificates();
   updateStats();
+}
+
+let attestationRequests = [];
+
+async function loadAttestationRequests() {
+  if(currentProfile?.role!=="admin") return;
+  const body = $("attestationRequestRows");
+  body.innerHTML = '<tr><td colspan="9">Chargement...</td></tr>';
+
+  const {data,error} = await db
+    .from("attestation_requests")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error) {
+    body.innerHTML = '<tr><td colspan="9">Impossible de charger les demandes.</td></tr>';
+    showMessage("appMessage","Chargement des demandes d'attestation impossible : "+error.message,"error");
+    return;
+  }
+
+  attestationRequests = data || [];
+  renderAttestationRequests();
+}
+
+function paymentProviderLabel(provider) {
+  return ({
+    orange_money_bf:"Orange Money Burkina Faso",
+    nita:"Nita",
+    amanata:"Amanata Transfert"
+  })[provider] || provider || "—";
+}
+
+function renderAttestationRequests() {
+  const body = $("attestationRequestRows");
+  if(!attestationRequests.length) {
+    body.innerHTML = '<tr><td colspan="9">Aucune demande d'attestation de formation pour le moment.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = attestationRequests.map(r => {
+    const academicOptions = [["pending","À vérifier"],["eligible","Éligible"],["ineligible","Non éligible"]]
+      .map(([v,label])=>'<option value="'+v+'" '+(r.academic_status===v?'selected':'')+'>'+label+'</option>').join("");
+    const paymentOptions = [["pending","À vérifier"],["verified","Paiement vérifié"],["rejected","Paiement non confirmé"]]
+      .map(([v,label])=>'<option value="'+v+'" '+(r.payment_status===v?'selected':'')+'>'+label+'</option>').join("");
+    const note = escapeHTML(r.admin_note || "");
+    return '<tr>'+
+      '<td><strong>'+escapeHTML(r.learner_name)+'</strong><br><span class="muted">'+escapeHTML(r.learner_email || "E-mail non fourni")+'</span></td>'+
+      '<td>'+escapeHTML(r.training_title)+'</td>'+
+      '<td>'+escapeHTML(formatDate(r.completion_date))+'</td>'+
+      '<td>'+escapeHTML(paymentProviderLabel(r.payment_provider))+'<br><strong>'+escapeHTML(r.amount_fcfa)+' FCFA</strong><br><span class="muted">'+escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")+'</span></td>'+
+      '<td>'+escapeHTML(r.payment_reference)+'<br><span class="muted">'+escapeHTML(formatDate(r.payment_date))+'</span></td>'+
+      '<td><select id="academic-'+escapeHTML(r.id)+'">'+academicOptions+'</select></td>'+
+      '<td><select id="payment-'+escapeHTML(r.id)+'">'+paymentOptions+'</select></td>'+
+      '<td><input id="note-'+escapeHTML(r.id)+'" maxlength="1000" value="'+note+'" placeholder="Observation / motif"></td>'+
+      '<td><button onclick="saveAttestationReview(\''+escapeHTML(r.id)+'\')">Enregistrer</button><br><span class="muted">État : '+escapeHTML(r.request_status)+'</span></td>'+
+      '</tr>';
+  }).join("");
+}
+
+async function saveAttestationReview(id) {
+  if(currentProfile?.role!=="admin") {
+    showMessage("appMessage","Action réservée à la Direction générale.","error");
+    return;
+  }
+
+  const academic = $("academic-"+id).value;
+  const payment = $("payment-"+id).value;
+  const note = $("note-"+id).value.trim();
+  const current = attestationRequests.find(r=>r.id===id);
+  if(!current) {
+    showMessage("appMessage","Demande introuvable. Actualisez la liste.","error");
+    return;
+  }
+
+  let requestStatus = current.request_status;
+  if(!["issued","approved"].includes(requestStatus)) {
+    if(academic==="ineligible" || payment==="rejected") requestStatus="rejected";
+    else if(academic==="eligible" && payment==="verified") requestStatus="processing";
+    else requestStatus="submitted";
+  }
+
+  const {error} = await db.from("attestation_requests")
+    .update({
+      academic_status:academic,
+      payment_status:payment,
+      request_status:requestStatus,
+      admin_note:note || null,
+      reviewed_by:currentUser.id,
+      reviewed_at:new Date().toISOString(),
+      updated_at:new Date().toISOString()
+    })
+    .eq("id",id);
+
+  if(error) {
+    showMessage("appMessage","Enregistrement du contrôle impossible : "+error.message,"error");
+    return;
+  }
+
+  showMessage("appMessage","Contrôle administratif enregistré. La délivrance du PDF n'est pas encore déclenchée automatiquement.","success");
+  await loadAttestationRequests();
 }
 
 function updateStats() {
