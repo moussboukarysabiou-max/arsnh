@@ -119,7 +119,7 @@ async function downloadMyCertificate(id){
   pdf.setTextColor(...muted);pdf.setFontSize(5.5);pdf.text("sabioumb@gmail.com  |  +227 88 25 04 53  |  +226 44 04 03 73",148.5,47,{align:"center"});
   pdf.setTextColor(...green);pdf.setFont("helvetica","bold");pdf.setFontSize(17);pdf.text("ATTESTATION DE "+certType(cert.certificate_type).toUpperCase(),148.5,60,{align:"center",maxWidth:240});
   pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("La Direction générale de l’ARSNH atteste que :",148.5,75,{align:"center"});
-  pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(20);const names=pdf.splitTextToSize(cert.beneficiary_name||"Bénéficiaire",230);pdf.text(names,148.5,91,{align:"center"});
+  pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(20);const names=pdf.splitTextToSize(cert.beneficiary_name||cert.learner_name||"Bénéficiaire",230);pdf.text(names,148.5,91,{align:"center"});
   let y=91+names.length*8+8;pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("a suivi la formation intitulée :",148.5,y,{align:"center"});y+=9;
   pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(13);const titleLines=pdf.splitTextToSize(cert.training_title||"Formation",220);pdf.text(titleLines,148.5,y,{align:"center"});y+=titleLines.length*6+7;
   pdf.setFont("helvetica","italic");pdf.setFontSize(8.5);pdf.setTextColor(...dark);pdf.text("La présente attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit.",148.5,Math.min(y,135),{align:"center",maxWidth:245});
