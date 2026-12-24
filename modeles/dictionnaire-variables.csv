@@ -1,0 +1,5 @@
+﻿nom_variable;libelle;type;unite;modalites_ou_plage;source;regle_calcul;valeurs_manquantes;controle_qualite;commentaires
+id_participant;Identifiant pseudonymisé;Texte;Sans unité;Identifiant unique;Formulaire de collecte;Aucun;Vide interdit;Unicité et absence de doublon;Ne pas inscrire le nom du participant
+age_mois;Âge de l'enfant en mois;Numérique;Mois;Selon critères d'éligibilité;Date de naissance et date enquête;Différence entre dates selon protocole;À documenter;Vérifier cohérence avec dates;Ne pas arrondir sans règle documentée
+sexe;Sexe de l'enfant;Catégorielle;Sans unité;Masculin|Féminin|Autre selon protocole;Formulaire;Aucun;À documenter;Modalités autorisées;Respecter le protocole
+score_dam_enfant;Score de diversité alimentaire enfant;Numérique;Groupes alimentaires;0 à 8 si indicateur 8 groupes;Rappel alimentaire 24 h;Somme des groupes consommés selon définition retenue;À documenter;Vérifier calcul sur cas tests;Préciser version de l'indicateur
