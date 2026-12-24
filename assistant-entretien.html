@@ -27,7 +27,7 @@ window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supaba
 window.arsnhAuthHeaders=async function(){const {data,error}=await window.arsnhDb.auth.getSession();const token=data?.session?.access_token;if(error||!token)throw new Error("Connexion requise : connectez-vous à votre compte ARSNH avant d'utiliser cet assistant. Ouvrez la page Mon portefeuille IA.");return {"Content-Type":"application/json","Authorization":"Bearer "+token};};
 <\/script><script>
 "use strict";
-const API="https://arsnh-candidature-api.moussboukarysabou.workers.dev/api/interview";
+const API="https://arsnh-candidature-api.moussboukarysabiou-max.workers.dev/api/interview";
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
 function show(msg,type){$("status").textContent=msg;$("status").className="status show "+type;}
 $("go").addEventListener("click",async()=>{
