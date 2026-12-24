@@ -19,7 +19,7 @@ async function verify(){
  const ref=el("ref").value.trim();if(!ref)return;
  el("verifyBtn").disabled=true;el("result").textContent="Vérification en cours…";
  try{
-  const {data,error}=await db.rpc("verify_arsnh_certificate",{certificate_ref:ref});if(error)throw error;
+  const {data,error}=await db.rpc("verify_arsnh_certificate_public",{certificate_ref:ref});if(error)throw error;
   const x=Array.isArray(data)?data[0]:data;
   if(!x){showResult("Référence introuvable",[],false);return;}
   const ok=x.status==="approved";
