@@ -208,6 +208,77 @@ function setLoading(value){
  submitButton.textContent=value?"Analyse en cours...":"Analyser ma demande";
 }
 
+/*
+ * Mémoire de travail ACSP :
+ * conserve les réponses par thème dans le navigateur et les transmet au Worker
+ * afin que chaque étape puisse s'appuyer sur les étapes précédentes.
+ */
+const HISTORY_PREFIX = "ARSNH_ACSP_HISTORY_V1:";
+const STAGE_ORDER = ["diagnostic","problematique","objectifs","methodologie","variables","analyse","protocole"];
+
+function normalizeTheme(value){
+ return String(value||"").trim().toLocaleLowerCase("fr")
+  .normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+  .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,180);
+}
+function historyKey(theme){
+ return HISTORY_PREFIX + normalizeTheme(theme);
+}
+function readHistory(theme){
+ try{
+  const raw=localStorage.getItem(historyKey(theme));
+  if(!raw)return {theme:theme,stages:{}};
+  const parsed=JSON.parse(raw);
+  if(!parsed||typeof parsed!=="object"||!parsed.stages)return {theme:theme,stages:{}};
+  return parsed;
+ }catch(error){
+  console.warn("Historique ACSP indisponible :",error);
+  return {theme:theme,stages:{}};
+ }
+}
+function buildPreviousResults(theme){
+ const history=readHistory(theme);
+ const stages={};
+ let budget=13500;
+ for(const stage of STAGE_ORDER){
+  const item=history.stages[stage];
+  if(!item||!item.answer)continue;
+  const answer=String(item.answer).slice(0,Math.min(2600,budget));
+  if(!answer)continue;
+  stages[stage]={
+   stage:stage,
+   label:stageNames[stage]||stage,
+   answer:answer,
+   updatedAt:item.updatedAt||null
+  };
+  budget-=answer.length;
+  if(budget<=0)break;
+ }
+ return {
+  theme:theme,
+  stages:stages,
+  completedStages:Object.keys(stages),
+  instruction:"Utiliser les réponses précédentes comme contexte de travail. Les vérifier, les harmoniser et signaler toute contradiction. Ne pas les considérer comme des faits validés automatiquement."
+ };
+}
+function saveStageResult(theme,stage,answer,sources){
+ try{
+  const history=readHistory(theme);
+  history.theme=theme;
+  history.stages=history.stages||{};
+  history.stages[stage]={
+   stage:stage,
+   label:stageNames[stage]||stage,
+   answer:String(answer||"").slice(0,12000),
+   sources:Array.isArray(sources)?sources:[],
+   updatedAt:new Date().toISOString()
+  };
+  localStorage.setItem(historyKey(theme),JSON.stringify(history));
+ }catch(error){
+  console.warn("Impossible de sauvegarder l'historique ACSP :",error);
+ }
+}
+
 /* Convertit une réponse textuelle ou structurée en texte lisible. */
 function extractText(value,depth=0){
  if(value===null||value===undefined)return "";
@@ -325,6 +396,7 @@ form.addEventListener("submit",async function(event){
     context:context,
     contexte:context,
     etape:stage,
+    previousResults:buildPreviousResults(theme),
     qualityRequirements:{
      language:"fr",
      directAnswer:true,
@@ -364,7 +436,9 @@ form.addEventListener("submit",async function(event){
   }
 
   answerBox.textContent=answer;
-  displaySources(data.sources||data.references||data.references_bibliographiques||[]);
+  const actualSources=data.sources||data.references||data.references_bibliographiques||[];
+  saveStageResult(theme,stage,answer,actualSources);
+  displaySources(actualSources);
   buildSearchLinks(theme);
 
   resultMeta.textContent=stageNames[returnedStage]||returnedStage;
