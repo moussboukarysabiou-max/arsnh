@@ -140,7 +140,7 @@ async function downloadMyCertificate(id){
   pdf.setTextColor(...green);pdf.setFont("helvetica","bold");pdf.setFontSize(17);pdf.text("ATTESTATION DE "+certType(cert.certificate_type).toUpperCase(),148.5,60,{align:"center",maxWidth:240});
   pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("La Direction générale de l’ARSNH atteste que :",148.5,75,{align:"center"});
   pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(20);const names=pdf.splitTextToSize(cert.beneficiary_name||cert.learner_name||"Bénéficiaire",230);pdf.text(names,148.5,91,{align:"center"});
-  let y=91+names.length*8+8;pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("a suivi la formation intitulée :",148.5,y,{align:"center"});y+=9;
+  let y=91+names.length*8+8;pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);const introductoryPhrase=({formation:"a suivi la formation intitulée :",participation:"a participé à l’activité suivante :",contribution:"a apporté sa contribution à l’activité suivante :",intervention:"est intervenu(e) dans le cadre de l’activité suivante :",service:"a assuré les prestations suivantes :"})[cert.certificate_type]||"a pris part à l’activité suivante :";pdf.text(introductoryPhrase,148.5,y,{align:"center"});y+=9;
   pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(13);const titleLines=pdf.splitTextToSize(normalizeTrainingTitle(cert.training_title||"Formation"),220);pdf.text(titleLines,148.5,y,{align:"center"});y+=titleLines.length*6+4;
   if(cert.public_description){
    pdf.setFont("helvetica","normal");pdf.setFontSize(7.5);pdf.setTextColor(...dark);
