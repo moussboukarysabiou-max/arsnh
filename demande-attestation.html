@@ -96,6 +96,17 @@ async function imageData(url,signature=false){
  const data=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(new Error("Lecture image impossible"));fr.readAsDataURL(blob);});
  return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);if(signature){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const l=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(l>190)d[i]=d[i+1]=d[i+2]=255;}x.putImageData(p,0,0);}resolve(c.toDataURL("image/png"));};img.onerror=()=>reject(new Error("Image institutionnelle illisible"));img.src=data;});
 }
+function normalizeTrainingTitle(value){
+ const raw=String(value||"").trim();
+ const key=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").toUpperCase();
+ const known={
+  "ANJE":"Alimentation du nourrisson et du jeune enfant (ANJE)",
+  "ALIMENTATION DU NOURRISSON ET DU JEUNE ENFANT":"Alimentation du nourrisson et du jeune enfant (ANJE)",
+  "AME":"Allaitement maternel exclusif (AME)",
+  "ALLAITEMENT MATERNEL EXCLUSIF":"Allaitement maternel exclusif (AME)"
+ };
+ return known[key]||raw;
+}
 function longDate(v){if(!v)return "Non précisée";return new Date(v+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});}
 function certType(v){return ({formation:"suivi de formation",participation:"participation",contribution:"contribution",intervention:"intervention",service:"service"})[v]||"formation";}
 async function downloadMyCertificate(id){
@@ -121,7 +132,7 @@ async function downloadMyCertificate(id){
   pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("La Direction générale de l’ARSNH atteste que :",148.5,75,{align:"center"});
   pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(20);const names=pdf.splitTextToSize(cert.beneficiary_name||cert.learner_name||"Bénéficiaire",230);pdf.text(names,148.5,91,{align:"center"});
   let y=91+names.length*8+8;pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("a suivi la formation intitulée :",148.5,y,{align:"center"});y+=9;
-  pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(13);const titleLines=pdf.splitTextToSize(cert.training_title||"Formation",220);pdf.text(titleLines,148.5,y,{align:"center"});y+=titleLines.length*6+7;
+  pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(13);const titleLines=pdf.splitTextToSize(normalizeTrainingTitle(cert.training_title||"Formation"),220);pdf.text(titleLines,148.5,y,{align:"center"});y+=titleLines.length*6+7;
   pdf.setFont("helvetica","italic");pdf.setFontSize(8.5);pdf.setTextColor(...dark);pdf.text("La présente attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit.",148.5,Math.min(y,135),{align:"center",maxWidth:245});
   pdf.setFillColor(244,247,244);pdf.roundedRect(25,146,150,32,2,2,"F");
   const details=[["Département",cert.department_name||"Non précisé"],["Date d’émission",longDate(cert.issue_date)],["Référence",cert.certificate_number]];
@@ -173,7 +184,7 @@ $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user
  const {data,error}=await db.rpc("submit_attestation_request",{
   p_learner_name:$("learnerName").value.trim(),
   p_learner_email:$("learnerEmail").value.trim()||user.email||null,
-  p_training_title:$("trainingTitle").value.trim(),
+  p_training_title:normalizeTrainingTitle($("trainingTitle").value),
   p_completion_date:$("completionDate").value,
   p_payment_provider:$("paymentProvider").value,
   p_payment_reference:$("paymentReference").value.trim(),
