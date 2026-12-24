@@ -1,0 +1,3 @@
+﻿date;fichier_version;variable;identifiant_ligne_pseudonymise;probleme_detecte;regle_de_controle;verification_source;decision;ancienne_valeur;nouvelle_valeur;justification;responsable;validation
+AAAA-MM-JJ;export_brut_v1;age_mois;ID001;Valeur hors plage définie;Contrôle selon protocole;À vérifier;En attente;;;Ne pas corriger sans vérification;Initiales;En attente
+AAAA-MM-JJ;export_brut_v1;id_participant;ID002;Doublon potentiel;Unicité identifiant;Comparer formulaires;En attente;;;Documenter le traitement du doublon;Initiales;En attente
