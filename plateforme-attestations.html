@@ -701,7 +701,10 @@ function renderAttestationRequests() {
       .map(([v,label]) => `<option value="${v}" ${r.payment_status===v ? "selected" : ""}>${label}</option>`).join("");
     const note = escapeHTML(r.admin_note || "");
     const id = escapeHTML(r.id);
-    let actionHtml = `<button onclick="saveAttestationReview('${id}')">Enregistrer le contrôle</button>
+    const isIssued = r.request_status==="issued" && !!r.certificate_id;
+    let actionHtml = isIssued
+      ? '<strong>Demande clôturée</strong><br><span class="muted">Contrôles verrouillés après délivrance.</span>'
+      : `<button onclick="saveAttestationReview('${id}')">Enregistrer le contrôle</button>
       <br><span class="muted">État : ${escapeHTML(r.request_status)}</span>`;
 
     if(r.request_status==="issued" && r.certificate_id) {
@@ -723,9 +726,9 @@ function renderAttestationRequests() {
       <td>${escapeHTML(formatDate(r.completion_date))}</td>
       <td>${escapeHTML(paymentProviderLabel(r.payment_provider))}<br><strong>${escapeHTML(r.amount_fcfa)} FCFA</strong><br><span class="muted">${escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")}</span></td>
       <td>${escapeHTML(r.payment_reference)}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span></td>
-      <td><select id="academic-${id}">${academicOptions}</select></td>
-      <td><select id="payment-${id}">${paymentOptions}</select></td>
-      <td><input id="note-${id}" maxlength="1000" value="${note}" placeholder="Observation / motif"></td>
+      <td><select id="academic-${id}" ${isIssued?"disabled":""}>${academicOptions}</select></td>
+      <td><select id="payment-${id}" ${isIssued?"disabled":""}>${paymentOptions}</select></td>
+      <td><input id="note-${id}" maxlength="1000" value="${note}" placeholder="Éléments de contrôle / motif" ${isIssued?"disabled":""}></td>
       <td>${actionHtml}</td>
     </tr>`;
   }).join("");
@@ -808,13 +811,33 @@ async function saveAttestationReview(id) {
     return;
   }
 
-  const academic = $("academic-"+id).value;
-  const payment = $("payment-"+id).value;
-  const note = $("note-"+id).value.trim();
   const current = attestationRequests.find(r=>r.id===id);
   if(!current) {
     showMessage("appMessage","Demande introuvable. Actualisez la liste.","error");
     return;
+  }
+  if(current.request_status==="issued" && current.certificate_id) {
+    showMessage("appMessage","Cette demande est clôturée : les contrôles sont verrouillés après délivrance.","error");
+    return;
+  }
+  const academic = $("academic-"+id)?.value;
+  const payment = $("payment-"+id)?.value;
+  const note = $("note-"+id)?.value.trim() || "";
+  if(!academic || !payment) {
+    showMessage("appMessage","Sélectionnez les deux états de contrôle avant l'enregistrement.","error");
+    return;
+  }
+  if(academic==="eligible" && note.length<12) {
+    showMessage("appMessage","Avant de déclarer le parcours éligible, consignez dans l'observation les éléments pédagogiques effectivement vérifiés (au moins 12 caractères).","error");
+    return;
+  }
+  if(payment==="verified") {
+    const ref=(current.payment_reference || "").trim();
+    const amount=Number(current.amount_fcfa);
+    if(!ref || !Number.isFinite(amount) || amount!==1000) {
+      showMessage("appMessage","Paiement non validable : la référence de transaction doit être renseignée et le montant doit correspondre exactement aux frais d'attestation de 1 000 FCFA.","error");
+      return;
+    }
   }
 
   let requestStatus = current.request_status;
