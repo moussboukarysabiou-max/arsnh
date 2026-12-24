@@ -33,7 +33,7 @@ footer{background:#102820;color:#cad9cf;padding:24px 0;font-size:11px}footer str
 <div class="status" role="status"><span class="dot"></span><div><strong id="connection-title">Service de données non connecté</strong><p id="connection-detail">Cette interface publique est publiée en mode structure. Les indicateurs chiffrés resteront indisponibles jusqu'au déploiement d'une API sécurisée reliée à la base OAIN DATA. Aucun chiffre de démonstration n'est présenté comme un résultat réel.</p></div></div>
 <div class="head"><div><h2>Indicateurs de pilotage</h2><p>Les valeurs seront chargées depuis le service de données après son déploiement.</p></div></div>
 <section class="grid" aria-label="Indicateurs clés">
-<div class="kpi"><span>Pays avec données validées</span><strong>—</strong><small>Non disponible</small></div>
+<div class="kpi"><span>Pays référencés</span><strong>—</strong><small>Non disponible</small></div>
 <div class="kpi"><span>Jeux de données publiables</span><strong>—</strong><small>Non disponible</small></div>
 <div class="kpi"><span>Indicateurs documentés</span><strong>—</strong><small>Non disponible</small></div>
 <div class="kpi"><span>Observations validées</span><strong>—</strong><small>Non disponible</small></div>
@@ -69,7 +69,7 @@ async function checkDataService(){
       node.textContent=Number.isFinite(values[index])?new Intl.NumberFormat("fr-FR").format(values[index]):"—";
     });
     document.querySelectorAll(".kpi small").forEach((node,index)=>{
-      node.textContent=["Pays actifs du référentiel","Jeux validés","Indicateurs actifs du catalogue","Observations validées et disponibles"][index];
+      node.textContent=["Pays actifs du référentiel (pas une couverture statistique)","Jeux validés","Indicateurs actifs du catalogue","Observations validées et disponibles"][index];
     });
     document.getElementById("connection-title").textContent="Service de données connecté";
     document.getElementById("connection-detail").textContent="Compteurs agrégés chargés depuis Supabase. Seules les données validées sont comptabilisées ; aucun résultat statistique n'est publié sans validation.";
@@ -81,7 +81,7 @@ async function checkDataService(){
     }
   }catch(error){
     document.getElementById("connection-title").textContent="Service de données non disponible";
-    document.getElementById("connection-detail").textContent="La connexion à Supabase n'a pas abouti. Vérifier le déploiement de l'Edge Function et la configuration de la clé publique. Aucun chiffre fictif n'est affiché.";
+    document.getElementById("connection-detail").textContent="La connexion à Supabase n'a pas abouti. Vérifier le déploiement de l'Edge Function et l'exposition du schéma oain dans les paramètres Data API. Aucun chiffre fictif n'est affiché.";
   }
 }
 checkDataService();
