@@ -25,7 +25,7 @@ async function verify(){
   const ok=x.status==="approved";
   showResult(ok?"ATTESTATION AUTHENTIFIÉE — APPROUVÉE":"ATTENTION — ATTESTATION RÉVOQUÉE",[
    ["Référence",x.certificate_number],["Bénéficiaire",x.beneficiary_name],["Intitulé",x.title],
-   ["Type",x.certificate_type],["Département",x.department_name],["Date d’activité",x.issue_date],["Statut",x.status]
+   ["Type",x.certificate_type],["Département",x.department_name],["Date d’émission",x.issue_date],["Statut",x.status]
   ],ok);
  }catch(e){showResult("Vérification indisponible — fonction SQL à installer dans Supabase", [["Détail",e.message]],false);}
  finally{el("verifyBtn").disabled=false;}
