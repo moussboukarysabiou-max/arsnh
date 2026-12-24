@@ -9,6 +9,17 @@
 "use strict";
 const db=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
 const el=id=>document.getElementById(id);
+function normalizeTrainingTitle(value){
+ const raw=String(value||"").trim();
+ const key=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").toUpperCase();
+ const known={
+  "ANJE":"Alimentation du nourrisson et du jeune enfant (ANJE)",
+  "ALIMENTATION DU NOURRISSON ET DU JEUNE ENFANT":"Alimentation du nourrisson et du jeune enfant (ANJE)",
+  "AME":"Allaitement maternel exclusif (AME)",
+  "ALLAITEMENT MATERNEL EXCLUSIF":"Allaitement maternel exclusif (AME)"
+ };
+ return known[key]||raw;
+}
 function showResult(title,fields,valid){
  const box=document.createElement("div");box.className="result "+(valid?"valid":"invalid");
  const heading=document.createElement("strong");heading.textContent=title;box.appendChild(heading);
@@ -24,7 +35,7 @@ async function verify(){
   if(!x){showResult("Référence introuvable",[],false);return;}
   const ok=x.status==="approved";
   showResult(ok?"ATTESTATION AUTHENTIFIÉE — APPROUVÉE":"ATTENTION — ATTESTATION RÉVOQUÉE",[
-   ["Référence",x.certificate_number],["Bénéficiaire",x.beneficiary_name],["Intitulé",x.title],
+   ["Référence",x.certificate_number],["Bénéficiaire",x.beneficiary_name],["Intitulé",normalizeTrainingTitle(x.title)],
    ["Type",x.certificate_type],["Département",x.department_name],["Date d’émission",x.issue_date],["Statut",x.status]
   ],ok);
  }catch(e){showResult("Vérification indisponible — fonction SQL à installer dans Supabase", [["Détail",e.message]],false);}
