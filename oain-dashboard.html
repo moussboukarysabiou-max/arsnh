@@ -55,9 +55,19 @@ const API_URL = "https://srygxdxahdlypgylvkvx.supabase.co/functions/v1/oain-publ
 
 async function checkDataService(){
   try{
-    const response=await fetch(API_URL,{method:"GET",headers:{Accept:"application/json"}});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    const data=await response.json();
+    const response=await fetch(API_URL,{
+      method:"GET",
+      headers:{
+        "Accept":"application/json",
+        "apikey":"sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL"
+      },
+      cache:"no-store"
+    });
+    const responseText=await response.text();
+    let data;
+    try{data=JSON.parse(responseText);}catch{throw new Error("Réponse non JSON (HTTP "+response.status+")");}
+    if(!response.ok) throw new Error("HTTP "+response.status+" — "+(data.message||data.code||"Erreur API"));
+
     if(data.status!=="ok" || !data.summary) throw new Error("Réponse API invalide");
     const values=[
       data.summary.countries_referenced,
@@ -81,7 +91,7 @@ async function checkDataService(){
     }
   }catch(error){
     document.getElementById("connection-title").textContent="Service de données non disponible";
-    document.getElementById("connection-detail").textContent="La connexion à Supabase n'a pas abouti. Vérifier le déploiement de l'Edge Function et l'exposition du schéma oain dans les paramètres Data API. Aucun chiffre fictif n'est affiché.";
+    document.getElementById("connection-detail").textContent="Diagnostic de connexion : "+(error && error.message ? error.message : "erreur inconnue")+". Aucun chiffre fictif n'est affiché.";
   }
 }
 checkDataService();
