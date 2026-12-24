@@ -21,11 +21,21 @@ export default {async fetch(request,env){
  if(origin&&origin!==allowed)return json({success:false,error:"Origine non autorisée."},403,headers);
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  const url=new URL(request.url);
- if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
+ if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze","/api/slides"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
  if(!env.GEMINI_API_KEY)return json({success:false,error:"Le service IA n'est pas configuré."},503,headers);
  try{
   const raw=await request.text();if(raw.length>40000)return json({success:false,error:"Demande trop volumineuse."},413,headers);
   const body=JSON.parse(raw);
+  if(url.pathname==="/api/slides"){
+   const topic=String(body.topic||"").trim(),content=String(body.content||"").trim(),count=Math.max(5,Math.min(20,Number(body.slide_count)||10));
+   if(topic.length<4||content.length<100)return json({success:false,error:"Sujet ou contenu source insuffisant."},400,headers);
+   const clean={topic:topic.slice(0,220),audience:String(body.audience||"").slice(0,180),purpose:String(body.purpose||"").slice(0,160),domain:String(body.domain||"").slice(0,120),slide_count:count,style:String(body.style||"Institutionnel sobre").slice(0,100),content:content.slice(0,14000),instructions:String(body.instructions||"").slice(0,3000)};
+   const prompt=`You are ARSNH's expert presentation designer and scientific editor. Return ONLY valid JSON with keys title, subtitle, slides. Language: ${body.language==="en"?"English":"French"}. PRESENTATION BRIEF: ${JSON.stringify(clean)}
+Create exactly ${count} slides as an array. Each slide object must contain title (short), bullets (3 to 5 concise factual bullet strings), notes (speaker notes with explanation and transitions), source (only if a source is explicitly present in input; otherwise empty string). Slide 1 is title/overview content; final slide is conclusions and next steps or Q&A. Build a logical narrative tailored to audience, purpose and domain. Do not overload slides. Never invent statistics, names, events, dates, findings, references, quotations or claims. Preserve units, denominators, periods and caveats. If input has results, reproduce faithfully and distinguish observed results from interpretation. If source information is missing, write [SOURCE À AJOUTER] in relevant slide notes, not fake citations. Mark missing critical content [À COMPLÉTER]. Avoid unsupported causal claims. Include methodology and limitations when research/results are presented. No speaker notes may introduce new unsupported facts. Visual design requested: ${clean.style}; output should be concise and usable in a 16:9 deck. Return valid JSON only, no markdown fences.`;
+   const out=await askGemini(env,prompt);if(!Array.isArray(out.slides)||out.slides.length!==count)return json({success:false,error:"Le moteur n'a pas produit le nombre de diapositives attendu."},502,headers);
+   for(const slide of out.slides){if(!slide||typeof slide.title!=="string"||!Array.isArray(slide.bullets)||slide.bullets.length>7)return json({success:false,error:"Structure de diapositive invalide."},502,headers);}
+   return json({success:true,result:{title:String(out.title||topic),subtitle:String(out.subtitle||""),slides:out.slides}},200,headers);
+  }
   if(url.pathname==="/api/analyze"){
    const q=String(body.question||"").trim(),summary=Array.isArray(body.summary)?body.summary.slice(0,100):[],sample=Array.isArray(body.sample)?body.sample.slice(0,21):[];
    if(q.length<15||!summary.length||!sample.length||Number(body.row_count)<1)return json({success:false,error:"Question, résumé ou échantillon manquant."},400,headers);
