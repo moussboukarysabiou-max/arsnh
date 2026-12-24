@@ -93,7 +93,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const requestParams=new URLSearchParams(window.location.search);
 const requestedModule=(requestParams.get("module")||"").trim().toUpperCase();
 const requestedTraining=(requestParams.get("formation")||"").trim().slice(0,250);
-if(/^M\\d{2}$/.test(requestedModule)&&requestedTraining){
+if(/^M\d{2}$/.test(requestedModule)&&requestedTraining){
  const titleField=document.getElementById("trainingTitle");
  if(titleField){titleField.value=requestedTraining;titleField.dataset.sourceModule=requestedModule;}
 }
