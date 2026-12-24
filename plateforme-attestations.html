@@ -1001,27 +1001,75 @@ async function rejectCertificate(id) {
 }
 
 async function revokeCertificate(id) {
-  const reason = prompt("Motif de révocation :");
-  if(reason===null) return;
+  if(currentProfile?.role !== "admin") {
+    showMessage("appMessage","Action réservée à la Direction générale.","error");
+    return;
+  }
 
+  const certificate = certificates.find(c => c.id === id);
+  if(!certificate) {
+    showMessage("appMessage","Attestation introuvable dans le registre. Actualisez la page.","error");
+    return;
+  }
+  if(certificate.status !== "approved") {
+    showMessage("appMessage","Seule une attestation approuvée peut être révoquée.","error");
+    return;
+  }
+
+  const reason = prompt("Motif de révocation :");
+  if(reason === null) return;
   if(!reason.trim()) {
     alert("Veuillez indiquer un motif de révocation.");
     return;
   }
+  if(!confirm("Confirmer la révocation de l'attestation " +
+      (certificate.certificate_number || "") + " ?")) return;
 
-  if(!confirm("Confirmer la révocation de cette attestation ?")) return;
-
-  const {error} = await db.from("certificates")
-    .update({status:"revoked",revocation_reason:reason.trim()})
-    .eq("id",id);
-
-  if(error) {
-    showMessage("appMessage","Révocation impossible : "+error.message,"error");
-    return;
+  const button = [...document.querySelectorAll("button.danger")]
+    .find(b => b.getAttribute("onclick") === "revokeCertificate('" + id + "')");
+  if(button) {
+    button.disabled = true;
+    button.textContent = "Révocation…";
   }
 
-  showMessage("appMessage","Attestation révoquée.","success");
-  await loadCertificates();
+  try {
+    const {data,error} = await db.from("certificates")
+      .update({
+        status:"revoked",
+        revocation_reason:reason.trim()
+      })
+      .eq("id",id)
+      .eq("status","approved")
+      .select("id,certificate_number,status,revocation_reason")
+      .maybeSingle();
+
+    if(error) throw error;
+    if(!data) {
+      throw new Error("Aucune ligne n'a été modifiée. Vérifiez les droits d'accès ou actualisez le registre.");
+    }
+    if(data.status !== "revoked") {
+      throw new Error("Supabase n'a pas confirmé le statut « revoked ».");
+    }
+
+    await loadCertificates();
+    const refreshed = certificates.find(c => c.id === id);
+    if(!refreshed || refreshed.status !== "revoked") {
+      throw new Error("La modification a été envoyée, mais le registre actualisé ne confirme pas la révocation. Vérifiez Supabase avant toute nouvelle tentative.");
+    }
+
+    showMessage("appMessage",
+      "Révocation enregistrée et vérifiée pour " +
+      (data.certificate_number || certificate.certificate_number) +
+      ". La vérification publique doit maintenant afficher « Révoquée ».","success");
+  } catch(error) {
+    showMessage("appMessage","Révocation non confirmée : " + error.message,"error");
+    await loadCertificates();
+  } finally {
+    if(button) {
+      button.disabled = false;
+      button.textContent = "Révoquer";
+    }
+  }
 }
 
 /* =====================================================
