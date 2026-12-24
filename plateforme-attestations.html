@@ -454,7 +454,7 @@ function typeLabel(type) {
 
 function normalizeTrainingTitle(value) {
   const raw = String(value || "").trim();
-  const key = raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").toUpperCase();
+  const key = raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").toUpperCase();
   const known = {
     "ANJE":"Alimentation du nourrisson et du jeune enfant (ANJE)",
     "ALIMENTATION DU NOURRISSON ET DU JEUNE ENFANT":"Alimentation du nourrisson et du jeune enfant (ANJE)",
@@ -1040,7 +1040,7 @@ async function downloadCertificate(id) {
 
     const department = cert.departments?.name || "Non précisé";
     const beneficiary = cert.beneficiary_name || "Bénéficiaire";
-    const activity = cert.title || "Activité";
+    const activity = normalizeTrainingTitle(cert.title || "Activité");
     const description = cert.description || "";
     const activityDate = dateLongue(cert.issue_date);
     const number = cert.certificate_number;
