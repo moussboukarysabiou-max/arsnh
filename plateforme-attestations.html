@@ -753,7 +753,17 @@ async function issueAttestationRequest(id) {
     return;
   }
 
-  const confirmed = window.confirm("Confirmez-vous la délivrance de l'attestation de "+request.learner_name+" pour la formation « "+normalizeTrainingTitle(request.training_title)+" » ? Le paiement de 1 000 FCFA doit avoir été vérifié auprès de l'opérateur.");
+  const trainingDescription = window.prompt(
+    "INFORMATIONS PÉDAGOGIQUES À FAIRE FIGURER SUR L'ATTESTATION\n\nIndiquez uniquement les éléments vérifiés : objectif de la formation, principaux thèmes abordés, compétences travaillées et durée (si connue).\n\nLaissez vide si aucune précision fiable n'est disponible.",
+    ""
+  );
+  if(trainingDescription === null) return;
+  if(trainingDescription.length > 1800) {
+    showMessage("appMessage","Le descriptif dépasse 1 800 caractères. Raccourcissez-le avant de délivrer l'attestation.","error");
+    return;
+  }
+
+  const confirmed = window.confirm("Confirmez-vous la délivrance de l'attestation de "+request.learner_name+" pour la formation « "+normalizeTrainingTitle(request.training_title)+" » ? Le paiement de 1 000 FCFA et l'éligibilité pédagogique doivent avoir été vérifiés.");
   if(!confirmed) return;
 
   showMessage("appMessage","Création de l'attestation officielle en cours...","info");
@@ -775,9 +785,21 @@ async function issueAttestationRequest(id) {
     return;
   }
 
+  if(trainingDescription.trim()) {
+    const {error:descriptionError} = await db.from("certificates")
+      .update({description:trainingDescription.trim()})
+      .eq("id",issued.issued_certificate_id);
+    if(descriptionError) {
+      await loadCertificates();
+      await loadAttestationRequests();
+      showMessage("appMessage","L'attestation a été créée ("+(issued.issued_certificate_number || "référence attribuée")+") mais le descriptif pédagogique n'a pas pu être enregistré : "+descriptionError.message+". N'envoyez pas le PDF avant correction.","error");
+      return;
+    }
+  }
+
   await loadCertificates();
   await loadAttestationRequests();
-  showMessage("appMessage","Attestation délivrée avec succès. Référence : "+(issued.issued_certificate_number || "attribuée")+". Utilisez le bouton « Télécharger le PDF signé » dans la demande ou le registre.","success");
+  showMessage("appMessage","Attestation délivrée. Référence : "+(issued.issued_certificate_number || "attribuée")+". Le descriptif pédagogique a été enregistré lorsqu'il a été renseigné. Téléchargez le PDF pour contrôler son contenu avant transmission.","success");
 }
 
 async function saveAttestationReview(id) {
