@@ -9,9 +9,8 @@ Dans le projet Supabase ARSNH (URL du projet : `https://srygxdxahdlypgylvkvx.sup
 1. Ouvrir **Edge Functions**.
 2. Créer une fonction nommée exactement `oain-public-dashboard`.
 3. Copier le contenu de `supabase/functions/oain-public-dashboard/index.ts` dans l'éditeur de la fonction et déployer.
-4. Dans **Project Settings → Edge Functions → Secrets**, définir `SUPABASE_SERVICE_ROLE_KEY` avec la clé `service_role`. Cette valeur reste exclusivement dans les secrets Supabase. Ne jamais la copier dans GitHub, le HTML ou un message. `SUPABASE_URL` est fourni automatiquement par l’environnement Supabase.
-5. Dans **Project Settings → API → Exposed schemas**, ajouter `oain` à la liste des schémas exposés par l’API REST.
-6. Redéployer la fonction après avoir défini le secret si Supabase le demande.
+4. Dans **Project Settings → Data API → Exposed schemas**, ajouter `oain` à la liste des schémas exposés. Cette étape est nécessaire car la fonction utilise l’API de données Supabase pour interroger le schéma personnalisé.
+5. Les variables `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont fournies automatiquement à l’Edge Function par Supabase. Aucune clé ne doit être copiée dans GitHub, le HTML ou un message. La clé `service_role` ne doit jamais être exposée dans le navigateur.
 
 La fonction n’expose que des compteurs agrégés. La vérification JWT native est désactivée car le tableau de bord est public. La clé `service_role` n’est utilisée que côté serveur. Les tables restent protégées par RLS et seuls quatre nombres agrégés sont renvoyés.
 
@@ -33,3 +32,8 @@ L'URL appelée est :
 ## 4. Test
 
 Ouvrir le tableau de bord public et vérifier que le bandeau devient « Service de données connecté ». En cas d'erreur, consulter Edge Functions → Logs. Ne jamais publier une clé secrète dans un dépôt public.
+
+
+## Références techniques officielles
+- Variables d'environnement Edge Functions : https://supabase.com/docs/guides/functions/secrets
+- Exposition des schémas personnalisés : https://supabase.com/docs/guides/api/using-custom-schemas
