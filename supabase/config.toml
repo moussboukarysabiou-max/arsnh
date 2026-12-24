@@ -1,0 +1,2 @@
+[functions.oain-public-dashboard]
+verify_jwt = false
