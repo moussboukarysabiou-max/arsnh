@@ -14,12 +14,24 @@ main{padding-bottom:30px}.section{margin:26px 0}.card{background:var(--white);bo
 #workspace{display:none;margin:24px 0}#workspace.active{display:block}.crumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13px;color:var(--muted)}.btn{border:0;border-radius:8px;background:var(--g);color:white;padding:9px 14px;font-weight:700}.btn:hover{background:var(--g2)}.btn.secondary{background:white;color:var(--g);border:1px solid var(--g)}.btn:disabled{opacity:.45;cursor:not-allowed}.workspace-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.level-switch{display:flex;gap:7px;flex-wrap:wrap}.level-switch button,.tabs button{border:1px solid #cbd9d0;border-radius:8px;background:#eef4f0;color:var(--g);padding:8px 11px;font-size:13px;font-weight:700}.level-switch button.active,.tabs button.active{background:var(--g);color:white;border-color:var(--g)}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0;margin:10px 0 16px}.content h3{margin:24px 0 8px}.content p{max-width:1000px}.content li{margin:5px 0}.learning{background:#f0f6f2;border-left:4px solid var(--g2);padding:13px 15px;border-radius:8px;margin:12px 0}.warning{background:#fff8e9;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;margin:12px 0}.panel{border:1px solid var(--line);border-radius:9px;background:#fafcfb;padding:15px;margin:12px 0}.chapter{border-bottom:1px solid var(--line);padding:8px 0 12px}.chapter:last-child{border-bottom:0}.quiz-question{border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;background:#fff}.quiz-question legend{font-weight:750;color:var(--g);padding:0 4px}.quiz-option{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:7px;cursor:pointer}.quiz-option:has(input:checked){background:#eef6f1;border-color:var(--g2)}.quiz-feedback{margin-top:8px;font-size:14px}.quiz-result{background:#eef6f1;border:1px solid #b8d3c4;border-radius:9px;padding:15px;margin:14px 0}.references li{margin:8px 0}.footer{background:var(--g);color:white;border-top:5px solid var(--gold);padding:25px 0;margin-top:35px;font-size:13px}.footer strong{color:var(--gold2)}
 @media(max-width:700px){.container{padding:0 14px}.card{padding:16px}.toolbar{grid-template-columns:1fr}.modules{grid-template-columns:1fr}.topbar{align-items:flex-start}}
 @media print{header nav,.toolbar,.domain-toggle,.module-actions,.crumb,.tabs,.level-switch,.btn,.footer{display:none!important}body{background:white}.card,#workspace{box-shadow:none;border:0}.domain-panel{display:block!important}.module{break-inside:avoid}body.print-module header,body.print-module main>section:not(#workspace){display:none!important}body.print-module main{padding:0}body.print-module #workspace{display:block!important;margin:0;padding:12mm!important}body.print-module #workspace .content{font-size:11pt}body.print-module #workspace h2,body.print-module #workspace h3,body.print-module #workspace h4{break-after:avoid}body.print-module #workspace .chapter,.panel,.quiz-question{break-inside:avoid}}
-</style></head><body>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
 <header id="top"><div class="container"><div class="topbar"><div class="brand"><div class="logo">ARSNH</div><div><div class="brand-name">Académie et recherches scientifiques en Nutrition Humaine</div><div class="brand-sub">Plateforme pédagogique scientifique</div></div></div><nav aria-label="Navigation principale"><a href="centre-connaissances.html">Centre de connaissances</a><a href="#programme">Programme</a><a href="#dashboard">Tableau de bord</a>
 <a href="demande-attestation.html">Demander une attestation</a><a href="#domaines">Domaines</a><a href="domaines-scientifiques.html">Référentiel scientifique</a><a href="portail-scientifique.html">Recherche dans le catalogue</a><button id="reset">Réinitialiser la progression</button></nav></div><div class="hero"><h1>Formations scientifiques</h1><p>Parcours structuré en six domaines et 36 modules, avec cours développés, activités d’application, études de cas et QCM d’autoévaluation avec correction expliquée.</p><p class="motto">« La rigueur scientifique au service de la nutrition et de la santé des populations. »</p><div class="notice"><strong>Précision institutionnelle :</strong> les niveaux Master et Doctorat sont des niveaux pédagogiques internes. L'ARSNH ne délivre pas de diplôme reconnu par l'État, de grade universitaire officiel ni d'équivalence académique.</div></div></div></header>
 <main class="container">
 <section id="programme" class="section card"><h2 class="section-title">Présentation du programme scientifique</h2><p>Le programme couvre les fondements biologiques et métaboliques, les sciences des aliments, le cycle de vie, la nutrition clinique, la santé publique et les méthodes de recherche. Les situations d'application peuvent être contextualisées en Afrique de l'Ouest et au Sahel, sans remplacer les protocoles nationaux ni les recommandations actualisées.</p><div id="overview" class="domains-overview"></div></section>
 <section id="dashboard" class="section card"><h2 class="section-title">Tableau de bord pédagogique</h2><p class="muted" style="font-size:13px;margin:0">Progression enregistrée localement dans ce navigateur. Elle n'est pas synchronisée entre appareils.</p><div class="kpis"><div class="kpi"><strong>6</strong><span>Domaines scientifiques</span></div><div class="kpi"><strong>36</strong><span>Modules au programme</span></div><div class="kpi"><strong id="available">36</strong><span>Fiches pédagogiques intégrées</span></div><div class="kpi"><strong id="visited">0 / 36</strong><span>Modules consultés</span></div><div class="kpi"><strong id="quizCount">0</strong><span>QCM validés</span></div><div class="kpi"><strong id="pct">0 %</strong><span>Progression de consultation</span></div></div><div class="progress"><span id="progressFill"></span></div><div class="progress-tools" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button type="button" class="btn secondary" id="exportProgress">Exporter ma progression</button><button type="button" class="btn secondary" id="importProgress">Importer une sauvegarde</button><input type="file" id="progressFile" accept=".json,application/json" hidden></div><p class="muted" style="font-size:12px;margin-top:8px">Sauvegarde portable : exportez votre progression pour la conserver ou la transférer vers un autre navigateur. L’import remplace la progression locale actuelle. Aucun compte ni synchronisation serveur n’est activé par cette fonction.</p></section>
+<section id="learnerAccount" class="section card">
+<h2 class="section-title">Espace apprenant — sauvegarde sur votre compte</h2>
+<p class="muted" style="font-size:13px">Connectez-vous pour retrouver votre progression sur vos différents appareils. Sans connexion, le suivi reste enregistré uniquement sur ce navigateur.</p>
+<div id="accountStatus" role="status" aria-live="polite" class="notice" style="margin:12px 0;color:#26352e;background:#f4f8f5;border-color:#c9d8ce">Initialisation du service de compte…</div>
+<form id="learnerAuthForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end">
+<label style="display:grid;gap:5px;font-size:13px;font-weight:650">Adresse e-mail<input id="learnerEmail" type="email" autocomplete="email" required style="padding:10px;border:1px solid var(--line);border-radius:8px"></label>
+<label style="display:grid;gap:5px;font-size:13px;font-weight:650">Mot de passe<input id="learnerPassword" type="password" minlength="8" autocomplete="current-password" required style="padding:10px;border:1px solid var(--line);border-radius:8px"></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="learnerSignIn" type="submit">Se connecter</button><button class="btn secondary" id="learnerSignUp" type="button">Créer un compte</button><button class="btn secondary" id="learnerSync" type="button" disabled>Synchroniser</button><button class="btn secondary" id="learnerSignOut" type="button" hidden>Se déconnecter</button></div>
+</form>
+<p class="muted" style="font-size:12px;margin-bottom:0">La création de compte peut nécessiter une confirmation par e-mail selon les réglages Supabase. N'utilisez pas un compte partagé. Les données de progression sont privées et protégées par les règles d'accès de la base.</p>
+</section>
 <section id="workspace" class="card" aria-live="polite"><div class="crumb"><button class="btn secondary" id="backCatalog">← Catalogue</button><button class="btn secondary" id="backDomain">↑ Domaine</button><span id="crumbText"></span></div><div class="workspace-head"><div><span class="badge" id="wsCode"></span> <span class="badge gold">Fiche pédagogique disponible</span><h2 id="wsTitle" style="color:var(--g);margin:7px 0"></h2><div class="muted" id="wsDomain"></div></div><div class="level-switch" aria-label="Niveau pédagogique"><button data-level="Master" class="active">Parcours Master</button><button data-level="Doctorat">Parcours Doctorat</button><button type="button" class="btn secondary" id="printModule">Imprimer / PDF</button></div></div><div class="tabs" id="tabs" role="tablist"><button data-tab="cours" class="active">Cours</button><button data-tab="objectifs">Objectifs</button><button data-tab="td">Travaux dirigés</button><button data-tab="cas">Études de cas</button><button data-tab="exercices">Exercices</button><button data-tab="evaluation">Évaluation</button><button data-tab="qcm">QCM interactifs</button><button data-tab="references">Références</button></div><div id="workspaceBody" class="content"></div></section>
 <section id="domaines" class="section"><h2 class="section-title">Catalogue des 36 modules</h2><div class="toolbar"><input id="search" type="search" placeholder="Rechercher par code, titre ou notion…" aria-label="Rechercher un module"><select id="filter"><option value="">Tous les domaines</option><option value="A">Domaine A</option><option value="B">Domaine B</option><option value="C">Domaine C</option><option value="D">Domaine D</option><option value="E">Domaine E</option><option value="F">Domaine F</option></select></div><div id="catalogue"></div></section>
 </main><footer class="footer"><div class="container"><strong>ARSNH — Académie et recherches scientifiques en Nutrition Humaine</strong><p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p><p>Les niveaux Master et Doctorat sont des niveaux pédagogiques internes. Les QCM exécutés dans le navigateur sont des outils d'autoévaluation et ne constituent pas des examens certifiants sécurisés.</p></div></footer>
@@ -34,10 +46,14 @@ const DOMAINS=[
 {code:'F',title:'Méthodologie scientifique, biostatistique et sciences des données',range:'M31–M36',desc:'Recherche, biostatistique, échantillonnage, enquêtes, gestion des données, outils numériques et intégrité scientifique.'}
 ];
 const STORE='arsnh_formations_progress_v2';
+const ARSNH_SUPABASE_URL='https://srygxdxahdlypgylvkvx.supabase.co';
+const ARSNH_SUPABASE_KEY='sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL';
+const learnerDb=window.supabase?.createClient?window.supabase.createClient(ARSNH_SUPABASE_URL,ARSNH_SUPABASE_KEY):null;
+let learnerUser=null,serverSaveTimer=null,serverBusy=false;
 function readState(){try{const x=JSON.parse(localStorage.getItem(STORE)||'{}');return{visited:Array.isArray(x.visited)?x.visited:[],quizzes:x.quizzes&&typeof x.quizzes==='object'?x.quizzes:{},level:x.level==='Doctorat'?'Doctorat':'Master',activeDomain:x.activeDomain||'A'};}catch(e){return{visited:[],quizzes:{},level:'Master',activeDomain:'A'};}}
 let STATE=readState(),ACTIVE=null,ACTIVE_TAB='cours',QUIZ=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){try{localStorage.setItem(STORE,JSON.stringify(STATE));}catch(e){}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(STATE));}catch(e){}if(learnerUser&&learnerDb){clearTimeout(serverSaveTimer);serverSaveTimer=setTimeout(()=>syncProgressToServer(false),900);}}
 function domain(code){return DOMAINS.find(d=>d.code===code)}
 function exportProgress(){
  const payload={format:'arsnh-formation-progress',version:1,exportedAt:new Date().toISOString(),progress:{visited:STATE.visited,quizzes:STATE.quizzes,level:STATE.level,activeDomain:STATE.activeDomain}};
@@ -324,7 +340,87 @@ $('#importProgress').addEventListener('click',()=>$('#progressFile').click());
 $('#progressFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(file)importProgressFile(file);e.target.value='';});
 $('#search').addEventListener('input',renderCatalogue);$('#filter').addEventListener('change',renderCatalogue);$('#reset').addEventListener('click',()=>{if(confirm('Effacer la progression et les scores enregistrés sur ce navigateur ?')){STATE={visited:[],quizzes:{},level:'Master',activeDomain:'A'};save();renderDashboard();renderCatalogue();if(ACTIVE){$('#workspace').classList.remove('active');ACTIVE=null;}}});
 const printButton=$('#printModule');if(printButton){printButton.addEventListener('click',()=>{document.body.classList.add('print-module');window.print();});window.addEventListener('afterprint',()=>document.body.classList.remove('print-module'));}
+async function setAccountMessage(message,isError=false){const el=$('#accountStatus');if(el){el.textContent=message;el.style.borderColor=isError?'#a33b2b':'#c9d8ce';}}
+function updateAccountUI(){const signed=!!learnerUser;$('#learnerSignIn').hidden=signed;$('#learnerSignUp').hidden=signed;$('#learnerSignOut').hidden=!signed;$('#learnerSync').disabled=!signed;$('#learnerEmail').disabled=signed;$('#learnerPassword').disabled=signed;if(signed)$('#learnerEmail').value=learnerUser.email||'';}
+function validRemoteProgress(row){
+ const known=new Set(MODULES.map(m=>m.code));
+ const visited=Array.isArray(row.visited)?[...new Set(row.visited.filter(x=>typeof x==='string'&&known.has(x)))]:[];
+ const quizzes={};
+ if(row.quizzes&&typeof row.quizzes==='object'&&!Array.isArray(row.quizzes)){
+  for(const [code,res] of Object.entries(row.quizzes))if(known.has(code)&&res&&Number.isFinite(res.score)&&Number.isFinite(res.total)&&res.total>0&&res.score>=0&&res.score<=res.total)quizzes[code]={score:res.score,total:res.total};
+ }
+ return {visited,quizzes,level:row.learning_level==='Doctorat'?'Doctorat':'Master',activeDomain:DOMAINS.some(d=>d.code===row.active_domain)?row.active_domain:'A'};
+}
+async function loadProgressFromServer(){
+ if(!learnerUser||!learnerDb)return;
+ const {data,error}=await learnerDb.from('arsnh_learning_progress').select('visited,quizzes,learning_level,active_domain,updated_at').eq('user_id',learnerUser.id).maybeSingle();
+ if(error){await setAccountMessage('Compte connecté, mais lecture de la progression impossible : '+error.message,true);return;}
+ if(data){
+  const remote=validRemoteProgress(data);
+  const mergedVisited=[...new Set([...STATE.visited,...remote.visited])];
+  const mergedQuizzes={...STATE.quizzes};
+  for(const [code,res] of Object.entries(remote.quizzes)){const old=mergedQuizzes[code];if(!old||res.score/res.total>old.score/old.total)mergedQuizzes[code]=res;}
+  STATE={visited:mergedVisited,quizzes:mergedQuizzes,level:remote.level,activeDomain:remote.activeDomain};
+  saveLocalOnly();renderDashboard();renderCatalogue();
+  await syncProgressToServer(false);
+  await setAccountMessage('Connecté : progression récupérée et fusionnée avec les données locales. Dernière sauvegarde serveur : '+new Date(data.updated_at).toLocaleString('fr-FR'));
+ }else{
+  await syncProgressToServer(false);
+  await setAccountMessage('Compte connecté : première sauvegarde de votre progression effectuée.');
+ }
+}
+function saveLocalOnly(){try{localStorage.setItem(STORE,JSON.stringify(STATE));}catch(e){}}
+async function syncProgressToServer(showMessage=true){
+ if(!learnerUser||!learnerDb||serverBusy)return;
+ serverBusy=true;
+ try{
+  const row={user_id:learnerUser.id,visited:STATE.visited,quizzes:STATE.quizzes,learning_level:STATE.level,active_domain:STATE.activeDomain,updated_at:new Date().toISOString()};
+  const {error}=await learnerDb.from('arsnh_learning_progress').upsert(row,{onConflict:'user_id'});
+  if(error)throw error;
+  if(showMessage)await setAccountMessage('Synchronisation réussie à '+new Date().toLocaleTimeString('fr-FR')+'.');
+ }catch(e){await setAccountMessage('Sauvegarde locale conservée. Synchronisation serveur impossible : '+(e.message||'erreur inconnue')+'. Vérifiez que le script SQL ARSNH a été exécuté dans Supabase.',true);}
+ finally{serverBusy=false;}
+}
+async function initLearnerAccount(){
+ if(!learnerDb){await setAccountMessage('Service de compte indisponible : la bibliothèque Supabase ne s’est pas chargée. Le suivi local reste actif.',true);return;}
+ $('#learnerAuthForm').addEventListener('submit',async e=>{
+  e.preventDefault();const email=$('#learnerEmail').value.trim(),password=$('#learnerPassword').value;
+  $('#learnerSignIn').disabled=true;
+  const {data,error}=await learnerDb.auth.signInWithPassword({email,password});
+  $('#learnerSignIn').disabled=false;
+  if(error){await setAccountMessage('Connexion impossible : '+error.message,true);return;}
+  learnerUser=data.user;updateAccountUI();await loadProgressFromServer();
+ });
+ $('#learnerSignUp').addEventListener('click',async()=>{
+  const email=$('#learnerEmail').value.trim(),password=$('#learnerPassword').value;
+  if(!email||password.length<8){await setAccountMessage('Saisissez un e-mail valide et un mot de passe d’au moins 8 caractères.',true);return;}
+  const {data,error}=await learnerDb.auth.signUp({email,password});
+  if(error){await setAccountMessage('Création du compte impossible : '+error.message,true);return;}
+  if(data.session){learnerUser=data.user;updateAccountUI();await loadProgressFromServer();}
+  else await setAccountMessage('Demande de création envoyée. Consultez votre boîte e-mail pour confirmer le compte, puis connectez-vous.');
+ });
+ $('#learnerSync').addEventListener('click',()=>syncProgressToServer(true));
+ $('#learnerSignOut').addEventListener('click',async()=>{
+  const {error}=await learnerDb.auth.signOut();
+  if(error){await setAccountMessage('Déconnexion impossible : '+error.message,true);return;}
+  learnerUser=null;STATE={visited:[],quizzes:{},level:'Master',activeDomain:'A'};
+  try{localStorage.removeItem(STORE);}catch(e){}
+  renderDashboard();renderCatalogue();updateAccountUI();
+  await setAccountMessage('Déconnecté. Les données du compte ne sont plus affichées dans cette session.');
+ });
+ const {data,error}=await learnerDb.auth.getSession();
+ if(error){await setAccountMessage('Impossible de vérifier la session : '+error.message,true);return;}
+ if(data.session){learnerUser=data.session.user;updateAccountUI();await loadProgressFromServer();}
+ else{updateAccountUI();await setAccountMessage('Aucun compte connecté. Votre progression reste enregistrée localement sur cet appareil.');}
+ learnerDb.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT')return;
+  if(session?.user&&(!learnerUser||learnerUser.id!==session.user.id)){
+   learnerUser=session.user;updateAccountUI();setTimeout(()=>loadProgressFromServer(),0);
+  }
+ });
+}
 renderOverview();renderDashboard();renderCatalogue();
+initLearnerAccount();
 const requestedModule=new URLSearchParams(window.location.search).get('module');
 if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) openModule(requestedModule.toUpperCase(),'cours');
 
