@@ -112,9 +112,15 @@ function certType(v){return ({formation:"suivi de formation",participation:"part
 async function downloadMyCertificate(id){
  const cert=issuedCertificates.find(x=>x.certificate_id===id);
  if(!cert||cert.certificate_status!=="approved"||!cert.certificate_number){msg("issuedMessage","Cette attestation n’est pas disponible au téléchargement.", "error");return;}
- const {data:certificateDetails,error:detailsError}=await db.from("certificates").select("public_description").eq("id",id).maybeSingle();
+ const {data:certificateDetails,error:detailsError}=await db.rpc("verify_arsnh_certificate_public",{certificate_ref:cert.certificate_number});
  if(detailsError){msg("issuedMessage","Impossible de charger les informations pédagogiques de l’attestation : "+detailsError.message,"error");return;}
- cert.public_description=certificateDetails?.public_description||"";
+ const publicCertificate=Array.isArray(certificateDetails)?certificateDetails[0]:certificateDetails;
+ if(!publicCertificate || publicCertificate.status!=="approved"){
+  msg("issuedMessage","Cette attestation n’est plus vérifiable comme document approuvé. Téléchargement bloqué.","error");
+  await loadMyIssuedCertificates();
+  return;
+ }
+ cert.public_description=publicCertificate.public_description||"";
  const button=document.querySelector('[data-cert="'+CSS.escape(id)+'"]');if(button){button.disabled=true;button.textContent="Préparation…";}
  try{
   await ensurePdf();await ensureQr();
