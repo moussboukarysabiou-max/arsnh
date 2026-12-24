@@ -350,7 +350,14 @@ form.addEventListener("submit",async function(event){
    throw new Error(data.error||data.message||"Le serveur a signalé un échec du traitement.");
   }
 
-  let answer=extractText(data);
+  /* Vérification stricte : ne jamais afficher un diagnostic à la place de l’étape demandée. */
+  const returnedStage = String(data.stage || data.etape || stage).trim().toLowerCase();
+  if(returnedStage !== stage){
+   throw new Error("Mauvaise étape renvoyée par le serveur : demandé « "+(stageNames[stage]||stage)+" », reçu « "+(stageNames[returnedStage]||returnedStage)+" ». Le Worker Cloudflare doit être corrigé/déployé ; aucune réponse hors étape ne sera affichée.");
+  }
+
+  /* Le champ result/answer est prioritaire. L’objet analysis ne doit pas être ajouté à la réponse. */
+  let answer=extractText(data.answer ?? data.result ?? data.output ?? data.response ?? data);
 
   if(!answer){
    answer="Le serveur a répondu, mais aucun contenu scientifique lisible n'a été trouvé dans sa réponse.\n\nRéponse technique reçue :\n"+JSON.stringify(data,null,2);
@@ -360,7 +367,7 @@ form.addEventListener("submit",async function(event){
   displaySources(data.sources||data.references||data.references_bibliographiques||[]);
   buildSearchLinks(theme);
 
-  resultMeta.textContent=stageNames[stage]||stage;
+  resultMeta.textContent=stageNames[returnedStage]||returnedStage;
   placeholder.style.display="none";
   resultContent.style.display="block";
 
