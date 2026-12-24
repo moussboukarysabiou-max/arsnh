@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>Demande d’attestation de formation — ARSNH</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f4f7f4;--ink:#26352e;--muted:#68786f;--line:#dce6df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--g),var(--g2));color:white;padding:22px 5%;border-bottom:5px solid var(--gold)}
+header a{color:white;text-decoration:none;font-weight:700}.wrap{max-width:1000px;margin:28px auto;padding:0 16px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 5px 20px #173b320a}
+h1,h2,h3{color:var(--g)}h1{font-size:clamp(24px,4vw,34px)}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;background:white}
+button,.btn{border:0;border-radius:8px;padding:12px 17px;background:var(--g2);color:white;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.55;cursor:wait}.secondary{background:#eaf0eb;color:var(--g)}.danger{background:#9d3c35}
+.hidden{display:none!important}.msg{padding:12px;border-radius:8px;margin:12px 0}.error{background:#fcebea;color:#8d2929}.success{background:#e6f4e9;color:#23643b}.info{background:#edf3f7;color:#315b75}
+.method{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfdfb}.method strong{color:var(--g)}.amount{font-size:25px;font-weight:900;color:var(--g)}
+table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f0f5f1;color:var(--g)}.tablewrap{overflow:auto}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+</style></head>
+<body>
+<header><div><strong>ARSNH ◆</strong><div>Académie de Recherche en Nutrition Humaine</div><p><a href="formations.html">← Retour aux formations</a></p></div></header>
+<main class="wrap">
+<section class="panel">
+<h1>Demande d’attestation de formation</h1>
+<p>Les formations ARSNH sont gratuites. Les frais d’établissement de l’attestation sont de <strong>1 000 FCFA</strong>, uniquement à la fin de la formation, au moment de la demande.</p>
+<div class="msg info">Une attestation est délivrée uniquement après vérification de l’éligibilité pédagogique et du paiement effectif. La simple déclaration d’une transaction ne vaut pas validation.</div>
+</section>
+<section id="authPanel" class="panel">
+<h2>Connexion ou création de compte apprenant</h2><div id="authMessage" aria-live="polite"></div>
+<form id="authForm">
+<div class="grid"><div><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" required autocomplete="email"></div>
+<div><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" minlength="8" required autocomplete="current-password"></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button type="submit" id="loginBtn">Se connecter</button><button type="button" class="secondary" id="signupBtn">Créer mon compte</button></div>
+<p class="muted">La création du compte peut nécessiter une confirmation par e-mail avant la première connexion.</p>
+</form></section>
+<section id="learnerPanel" class="hidden">
+<div class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2>Espace apprenant</h2><p id="who" class="muted"></p></div><button class="secondary" id="logoutBtn">Déconnexion</button></div></div>
+<section class="panel">
+<h2>1. Effectuer le paiement après la formation</h2><p class="amount">1 000 FCFA</p>
+<div class="grid">
+<div class="method"><strong>Orange Money — Burkina Faso</strong><p>Numéro : <b>+226 44 04 03 73</b><br>Bénéficiaire : Mahamadou Bello Issa Adam</p></div>
+<div class="method"><strong>Nita</strong><p>Numéro : <b>+227 88 25 04 53</b><br>Bénéficiaire : Sabiou Moussa Boukary</p></div>
+<div class="method"><strong>Amanata Transfert</strong><p>Numéro : <b>+227 88 25 04 53</b><br>Bénéficiaire : Sabiou Moussa Boukary</p></div>
+</div>
+<p class="muted">Vérifiez soigneusement le bénéficiaire avant de confirmer le transfert. Conservez la référence de transaction. Aucun paiement n’est demandé pour accéder aux cours ou suivre une formation.</p>
+</section>
+<section class="panel">
+<h2>2. Soumettre ma demande</h2><div id="requestMessage" aria-live="polite"></div>
+<form id="requestForm">
+<div class="grid">
+<div><label for="learnerName">Nom complet figurant sur l’attestation *</label><input id="learnerName" maxlength="200" required></div>
+<div><label for="learnerEmail">E-mail de contact</label><input id="learnerEmail" type="email"></div>
+<div><label for="trainingTitle">Intitulé exact de la formation *</label><input id="trainingTitle" maxlength="250" required placeholder="Ex. : Module / formation suivi(e)"></div>
+<div><label for="completionDate">Date de fin de formation *</label><input id="completionDate" type="date" required></div>
+<div><label for="paymentProvider">Moyen de paiement *</label><select id="paymentProvider" required><option value="">Choisir</option><option value="orange_money_bf">Orange Money Burkina Faso</option><option value="nita">Nita</option><option value="amanata">Amanata Transfert</option></select></div>
+<div><label for="paymentDate">Date du paiement *</label><input id="paymentDate" type="date" required></div>
+<div><label for="paymentReference">Référence / identifiant de transaction *</label><input id="paymentReference" minlength="3" maxlength="150" required></div>
+<div><label for="senderName">Nom de l’expéditeur (si différent)</label><input id="senderName" maxlength="200"></div>
+</div>
+<label style="display:flex;gap:9px;align-items:flex-start;font-weight:500;margin-top:18px"><input id="declaration" type="checkbox" required style="width:auto;margin-top:5px"> Je certifie que les informations fournies sont exactes et comprends que le paiement et l’éligibilité seront vérifiés par l’ARSNH avant toute délivrance.</label>
+<button type="submit" id="submitBtn" style="margin-top:16px">Envoyer ma demande</button>
+</form>
+</section>
+<section class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>3. Suivi de mes demandes</h2><button class="secondary" id="refreshBtn">Actualiser</button></div>
+<div class="tablewrap"><table><thead><tr><th>Date</th><th>Formation</th><th>Montant</th><th>Contrôle pédagogique</th><th>Paiement</th><th>État</th><th>Observation</th></tr></thead><tbody id="myRequests"><tr><td colspan="7">Aucune demande chargée.</td></tr></tbody></table></div>
+</section>
+</section>
+</main><footer>ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations.</footer>
+<script>
+"use strict";
+const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
+const SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null;
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function msg(id,text,type="info"){$(id).innerHTML='<div class="msg '+type+'">'+esc(text)+'</div>';}
+function dateFmt(v){return v?new Date(v+"T00:00:00").toLocaleDateString("fr-FR"):"—";}
+function labels(v,map){return map[v]||v||"—";}
+const academic={pending:"En vérification",eligible:"Éligible",ineligible:"Non éligible"};
+const payment={pending:"En vérification",verified:"Vérifié",rejected:"Non confirmé"};
+const status={submitted:"Demande reçue",processing:"Contrôles terminés — traitement",approved:"Approuvée",rejected:"Rejetée",issued:"Attestation délivrée"};
+async function loadMyRequests(){
+ const {data,error}=await db.from("attestation_requests").select("id,training_title,amount_fcfa,completion_date,academic_status,payment_status,request_status,admin_note,created_at").order("created_at",{ascending:false});
+ if(error){msg("requestMessage","Impossible de charger vos demandes : "+error.message,"error");return;}
+ $("myRequests").innerHTML=data?.length?data.map(r=>'<tr><td>'+dateFmt(r.created_at.slice(0,10))+'</td><td>'+esc(r.training_title)+'</td><td>'+esc(r.amount_fcfa)+' FCFA</td><td>'+esc(labels(r.academic_status,academic))+'</td><td>'+esc(labels(r.payment_status,payment))+'</td><td>'+esc(labels(r.request_status,status))+'</td><td>'+esc(r.admin_note||"—")+'</td></tr>').join(""):'<tr><td colspan="7">Vous n’avez pas encore soumis de demande.</td></tr>';
+}
+async function showSession(){
+ const {data}=await db.auth.getSession();user=data.session?.user||null;
+ $("authPanel").classList.toggle("hidden",!!user);$("learnerPanel").classList.toggle("hidden",!user);
+ if(user){$("who").textContent=user.email||"";$("learnerEmail").value=user.email||"";await loadMyRequests();}
+}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{const {error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;msg("authMessage","Connexion réussie.","success");await showSession();}catch(e){msg("authMessage","Connexion impossible : "+e.message,"error");}finally{$("loginBtn").disabled=false;}});
+$("signupBtn").addEventListener("click",async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||password.length<8){msg("authMessage","Renseignez un e-mail valide et un mot de passe d’au moins 8 caractères.","error");return;}$("signupBtn").disabled=true;try{const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){msg("authMessage","Compte créé et connecté.","success");await showSession();}else msg("authMessage","Compte créé. Consultez votre boîte e-mail pour confirmer l’adresse, puis connectez-vous.","success");}catch(e){msg("authMessage","Création du compte impossible : "+e.message,"error");}finally{$("signupBtn").disabled=false;}});
+$("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();user=null;await showSession();});
+$("refreshBtn").addEventListener("click",loadMyRequests);
+$("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user){msg("requestMessage","Veuillez vous reconnecter.","error");return;}const b=$("submitBtn");b.disabled=true;b.textContent="Envoi en cours…";try{
+ const {data,error}=await db.rpc("submit_attestation_request",{
+  p_learner_name:$("learnerName").value.trim(),
+  p_learner_email:$("learnerEmail").value.trim()||user.email||null,
+  p_training_title:$("trainingTitle").value.trim(),
+  p_completion_date:$("completionDate").value,
+  p_payment_provider:$("paymentProvider").value,
+  p_payment_reference:$("paymentReference").value.trim(),
+  p_payment_date:$("paymentDate").value,
+  p_transfer_sender_name:$("senderName").value.trim()||null
+ });
+ if(error)throw error;
+ msg("requestMessage","Votre demande a été transmise. Référence interne : "+data+". Elle sera examinée par l’ARSNH. La soumission ne vaut pas validation du paiement ni délivrance de l’attestation.","success");
+ $("requestForm").reset();$("learnerEmail").value=user.email||"";await loadMyRequests();
+ }catch(e){msg("requestMessage","Envoi impossible : "+e.message,"error");}finally{b.disabled=false;b.textContent="Envoyer ma demande";}
+});
+db.auth.onAuthStateChange(()=>{setTimeout(showSession,0);});
+showSession();
+</script></body></html>
