@@ -98,7 +98,7 @@ async function imageData(url,signature=false){
 }
 function normalizeTrainingTitle(value){
  const raw=String(value||"").trim();
- const key=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/\\s+/g," ").toUpperCase();
+ const key=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").toUpperCase();
  const known={
   "ANJE":"Alimentation du nourrisson et du jeune enfant (ANJE)",
   "ALIMENTATION DU NOURRISSON ET DU JEUNE ENFANT":"Alimentation du nourrisson et du jeune enfant (ANJE)",
