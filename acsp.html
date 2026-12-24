@@ -3,553 +3,178 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Assistant de Conception Scientifique de Protocoles de l'ARSNH : accompagnement méthodologique des étudiants, chercheurs et professionnels.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b32">
-<title>Assistant de conception scientifique — ARSNH</title>
-
+<meta name="description" content="Assistant de conception scientifique de protocoles ARSNH">
+<title>ACSP — ARSNH</title>
 <style>
-:root {
-  --green:#173b32;
-  --green2:#245744;
-  --gold:#d8a94e;
-  --bg:#f4f7f5;
-  --white:#ffffff;
-  --text:#26352f;
-  --muted:#68776f;
-  --border:#dce5df;
-  --danger:#a83232;
-  --success:#26734c;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.65;
-}
-header {
-  background:var(--green);
-  color:white;
-  padding:17px 6%;
-  border-bottom:4px solid var(--gold);
-}
-.header-inner {
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
-}
-.brand {
-  font-size:21px;
-  font-weight:800;
-  letter-spacing:.5px;
-}
-.brand span {color:var(--gold)}
-.header-subtitle {
-  font-size:12px;
-  color:#dce9e1;
-  margin-top:3px;
-}
-nav a {
-  color:white;
-  text-decoration:none;
-  margin-left:18px;
-  font-size:13px;
-}
-nav a:hover {color:var(--gold)}
-.hero {
-  background:linear-gradient(120deg,#173b32,#28634d);
-  color:white;
-  padding:55px 20px 48px;
-  text-align:center;
-}
-.hero-content {
-  max-width:900px;
-  margin:auto;
-}
-.eyebrow {
-  color:#f0c978;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-.hero h1 {
-  font-size:clamp(27px,4vw,43px);
-  line-height:1.2;
-  margin:15px 0;
-}
-.hero p {
-  max-width:760px;
-  margin:0 auto;
-  color:#e0eae4;
-  font-size:16px;
-}
-main {
-  max-width:1150px;
-  margin:35px auto;
-  padding:0 20px;
-}
-.intro {
-  background:white;
-  padding:23px 26px;
-  border:1px solid var(--border);
-  border-left:5px solid var(--gold);
-  border-radius:10px;
-  margin-bottom:25px;
-}
-.intro h2 {
-  color:var(--green);
-  margin:0 0 8px;
-  font-size:20px;
-}
-.intro p {
-  margin:0;
-  color:#58665f;
-}
-.workspace {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
-  gap:23px;
-  align-items:start;
-}
-.panel {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:25px;
-  box-shadow:0 5px 18px rgba(20,50,35,.045);
-}
-.panel h2 {
-  margin:0 0 6px;
-  color:var(--green);
-  font-size:21px;
-}
-.panel-description {
-  margin:0 0 22px;
-  color:var(--muted);
-  font-size:13px;
-}
-.field {margin-bottom:18px}
-label {
-  display:block;
-  margin-bottom:7px;
-  color:#263b30;
-  font-size:14px;
-  font-weight:700;
-}
-.required {color:#b13c32}
-input,select,textarea {
-  width:100%;
-  border:1px solid #ccd8d0;
-  border-radius:7px;
-  padding:12px 13px;
-  background:#fff;
-  color:var(--text);
-  font-family:inherit;
-  font-size:14px;
-  outline:none;
-}
-input:focus,select:focus,textarea:focus {
-  border-color:var(--green2);
-  box-shadow:0 0 0 3px rgba(40,99,77,.11);
-}
-textarea {
-  min-height:125px;
-  resize:vertical;
-}
-.hint {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:5px;
-}
-button {
-  border:0;
-  border-radius:7px;
-  padding:13px 20px;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-  transition:.2s;
-}
-.primary {
-  width:100%;
-  background:var(--green);
-  color:white;
-}
-.primary:hover {background:var(--green2)}
-.primary:disabled {
-  opacity:.6;
-  cursor:wait;
-}
-.secondary {
-  background:#edf3ef;
-  color:var(--green);
-  border:1px solid var(--border);
-}
-.secondary:hover {background:#e1ebe4}
-.status {
-  display:none;
-  margin-top:15px;
-  padding:12px 14px;
-  border-radius:7px;
-  font-size:13px;
-}
-.status.info {
-  display:block;
-  color:#245744;
-  background:#edf5ef;
-}
-.status.error {
-  display:block;
-  color:var(--danger);
-  background:#fff0ef;
-}
-.status.success {
-  display:block;
-  color:var(--success);
-  background:#edf7f0;
-}
-.result-panel {
-  min-height:460px;
-}
-.result-placeholder {
-  min-height:340px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  background:#f8faf8;
-  border:1px dashed #cbd8cf;
-  border-radius:9px;
-}
-.placeholder-icon {
-  font-size:38px;
-  color:var(--gold);
-  margin-bottom:12px;
-}
-#resultContent {display:none}
-.result-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-.result-heading h3 {
-  color:var(--green);
-  margin:0;
-  font-size:17px;
-}
-.result-meta {
-  font-size:11px;
-  color:var(--muted);
-  background:#edf3ef;
-  padding:5px 9px;
-  border-radius:20px;
-}
-.answer {
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  font-size:14px;
-  line-height:1.8;
-  color:#293b32;
-  background:#fbfcfb;
-  border:1px solid var(--border);
-  padding:19px;
-  border-radius:8px;
-  max-height:750px;
-  overflow:auto;
-}
-.result-actions {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-.process {
-  margin-top:28px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:11px;
-  padding:24px;
-}
-.process h2 {
-  margin:0 0 17px;
-  color:var(--green);
-  font-size:19px;
-}
-.process-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-}
-.process-item {
-  padding:15px;
-  background:#f5f8f5;
-  border-radius:8px;
-  border-top:3px solid var(--gold);
-}
-.process-number {
-  color:var(--green2);
-  font-size:12px;
-  font-weight:bold;
-}
-.process-item strong {
-  display:block;
-  color:var(--green);
-  font-size:14px;
-  margin:5px 0;
-}
-.process-item p {
-  margin:0;
-  color:var(--muted);
-  font-size:12px;
-}
-.notice {
-  margin-top:22px;
-  padding:17px 20px;
-  background:#fff9ec;
-  border:1px solid #ead9b6;
-  border-radius:8px;
-  font-size:12px;
-  color:#67522d;
-}
-footer {
-  margin-top:45px;
-  padding:27px 20px;
-  text-align:center;
-  color:#dce8e0;
-  background:var(--green);
-  font-size:12px;
-}
-footer strong {color:var(--gold)}
-@media(max-width:800px) {
-  .workspace {grid-template-columns:1fr}
-  .process-grid {grid-template-columns:repeat(2,1fr)}
-  nav {width:100%}
-  nav a {margin:0 12px 0 0}
-}
-@media(max-width:480px) {
-  .panel {padding:18px}
-  .process-grid {grid-template-columns:1fr}
-  .hero {padding:38px 18px}
-}
+:root{--green:#173b32;--green2:#28634d;--gold:#d8a94e;--bg:#f4f7f5;--text:#26352f;--muted:#68776f;--border:#dce5df}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+header{background:var(--green);color:white;padding:17px 6%;border-bottom:4px solid var(--gold)}
+.header-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800}.brand span{color:var(--gold)}
+.header-subtitle{font-size:12px;color:#dce9e1}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{background:linear-gradient(120deg,#173b32,#28634d);color:white;text-align:center;padding:48px 20px}
+.hero-content{max-width:900px;margin:auto}
+.eyebrow{color:#f0c978;font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:15px 0}
+.hero p{max-width:760px;margin:auto;color:#e0eae4}
+main{max-width:1150px;margin:32px auto;padding:0 20px}
+.intro,.panel,.process{background:white;border:1px solid var(--border);border-radius:11px;padding:23px;margin-bottom:22px}
+.intro{border-left:5px solid var(--gold)}
+h2,h3{color:var(--green)}
+.intro h2,.panel h2,.process h2{margin-top:0}
+.workspace{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+.panel-description,.hint{color:var(--muted);font-size:13px}
+.field{margin:18px 0}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:7px;font:14px Arial;background:white;color:var(--text)}
+textarea{min-height:125px;resize:vertical}
+button{border:0;border-radius:7px;padding:13px 19px;font-weight:bold;cursor:pointer}
+.primary{width:100%;background:var(--green);color:white}
+.primary:disabled{opacity:.6;cursor:wait}
+.secondary{background:#edf3ef;color:var(--green);border:1px solid var(--border)}
+.status{display:none;margin-top:15px;padding:12px;border-radius:7px;font-size:13px;white-space:pre-wrap}
+.status.info{display:block;background:#edf5ef;color:#245744}
+.status.error{display:block;background:#fff0ef;color:#a83232}
+.status.success{display:block;background:#edf7f0;color:#26734c}
+.result-placeholder{min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted);background:#f8faf8;border:1px dashed #cbd8cf;border-radius:9px}
+.placeholder-icon{font-size:38px;color:var(--gold)}
+#resultContent{display:none}
+.result-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.result-heading h3{font-size:17px}
+.result-meta{font-size:11px;background:#edf3ef;padding:5px 9px;border-radius:20px}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;background:#fbfcfb;border:1px solid var(--border);padding:19px;border-radius:8px;max-height:750px;overflow:auto}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.process{margin-top:22px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.process-item{padding:14px;background:#f5f8f5;border-radius:8px;border-top:3px solid var(--gold)}
+.process-item strong{display:block;color:var(--green)}
+.process-item p{font-size:12px;color:var(--muted);margin-bottom:0}
+.notice{margin-top:20px;padding:16px;background:#fff9ec;border:1px solid #ead9b6;border-radius:8px;font-size:12px;color:#67522d}
+.source-item{padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.source-item a{color:var(--green2);font-weight:bold}
+.source-item p{margin:4px 0;color:var(--muted);font-size:12px}
+footer{margin-top:40px;padding:25px;text-align:center;color:#dce8e0;background:var(--green);font-size:12px}
+footer strong{color:var(--gold)}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.process-grid{grid-template-columns:repeat(2,1fr)}nav{width:100%}nav a{margin:0 12px 0 0}}
+@media(max-width:480px){.panel{padding:17px}.process-grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="header-inner">
-    <div>
-      <div class="brand">ARSNH <span>◆</span></div>
-      <div class="header-subtitle">Académie et recherches scientifiques en Nutrition Humaine</div>
-    </div>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="recherche.html">Recherche scientifique</a>
-      <a href="formations.html">Formations</a>
-    </nav>
-  </div>
+<div class="header-inner">
+<div>
+<div class="brand">ARSNH <span>◆</span></div>
+<div class="header-subtitle">Académie de Recherche en Nutrition Humaine</div>
+</div>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="recherche-scientifique.html">Recherche scientifique</a>
+<a href="formations.html">Formations</a>
+</nav>
+</div>
 </header>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">Pôle d'accompagnement méthodologique</div>
-    <h1>Assistant de Conception Scientifique de Protocoles</h1>
-    <p>
-      De l'idée initiale à la construction d'un protocole rigoureux :
-      un accompagnement scientifique progressif, structuré et adapté
-      aux réalités de la recherche.
-    </p>
-  </div>
+<div class="hero-content">
+<div class="eyebrow">Pôle d'accompagnement méthodologique</div>
+<h1>Assistant de Conception Scientifique de Protocoles</h1>
+<p>De l'idée initiale à la construction d'un protocole rigoureux : un accompagnement scientifique progressif, structuré et adapté aux réalités de la recherche.</p>
+</div>
 </section>
 
 <main>
+<section class="intro">
+<h2>Construire une recherche scientifiquement défendable</h2>
+<p>L'ACSP accompagne les étudiants, chercheurs et professionnels dans la clarification de leur thème, la formulation de leur problématique, la définition des objectifs, le choix du devis méthodologique, l'opérationnalisation des variables et la préparation de leur protocole. Chaque proposition doit être discutée et validée par le chercheur et son encadreur.</p>
+</section>
 
-  <section class="intro">
-    <h2>Construire une recherche scientifiquement défendable</h2>
-    <p>
-      L'ACSP accompagne les étudiants, chercheurs et professionnels dans
-      la clarification de leur thème, la formulation de leur problématique,
-      la définition des objectifs, le choix du devis méthodologique,
-      l'opérationnalisation des variables et la préparation de leur protocole.
-      Chaque proposition doit être discutée et validée par le chercheur
-      et son encadreur.
-    </p>
-  </section>
+<div class="workspace">
+<section class="panel">
+<h2>Votre espace de travail</h2>
+<p class="panel-description">Présentez votre idée et choisissez l'étape sur laquelle vous souhaitez travailler.</p>
+<form id="acspForm">
+<div class="field">
+<label for="theme">Thème ou idée de recherche *</label>
+<textarea id="theme" maxlength="5000" required placeholder="Exemple : Concordance de la diversité alimentaire entre la mère et l'enfant de 6 à 23 mois et facteurs associés..."></textarea>
+<div class="hint">Décrivez votre idée même si elle n'est pas encore parfaitement formulée.</div>
+</div>
+<div class="field">
+<label for="stage">Étape de l'accompagnement *</label>
+<select id="stage" required>
+<option value="diagnostic">1. Diagnostic et amélioration du thème</option>
+<option value="problematique">2. Contexte, justification et problématique</option>
+<option value="objectifs">3. Question, hypothèses et objectifs</option>
+<option value="methodologie">4. Construction de la méthodologie</option>
+<option value="variables">5. Variables, indicateurs et outils de mesure</option>
+<option value="analyse">6. Plan d'analyse statistique</option>
+<option value="protocole">7. Élaboration du protocole complet</option>
+</select>
+</div>
+<div class="field">
+<label for="context">Contexte et informations complémentaires</label>
+<textarea id="context" placeholder="Niveau d'étude, pays, région, population, cadre d'étude, contraintes de temps, ressources disponibles, exigences de l'encadreur..."></textarea>
+<div class="hint">Ne renseignez aucune donnée nominative ou information permettant d'identifier un participant.</div>
+</div>
+<button type="submit" class="primary" id="submitButton">Analyser ma demande</button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</form>
+</section>
 
-  <div class="workspace">
+<section class="panel">
+<h2>Analyse scientifique</h2>
+<p class="panel-description">Les propositions et raisonnements de l'assistant apparaîtront dans cet espace.</p>
+<div class="result-placeholder" id="placeholder">
+<div><div class="placeholder-icon">✦</div><strong>Votre espace d'analyse est prêt</strong><p>Soumettez votre thème pour commencer.</p></div>
+</div>
+<div id="resultContent">
+<div class="result-heading">
+<h3>Réponse de l'assistant ARSNH</h3>
+<span class="result-meta" id="resultMeta">Analyse scientifique</span>
+</div>
+<div class="answer" id="answer"></div>
+<section class="process">
+<h3>Sources effectivement retournées</h3>
+<p class="panel-description">Les références ci-dessous sont celles communiquées par le serveur. Vérifiez leur pertinence et consultez les textes intégraux avant toute utilisation.</p>
+<div id="returnedSources"></div>
+</section>
+<section class="process">
+<h3>Recherche documentaire complémentaire</h3>
+<div class="result-actions" id="sourceSearchLinks"></div>
+</section>
+<div class="result-actions">
+<button type="button" class="secondary" id="copyButton">Copier la réponse</button>
+<button type="button" class="secondary" id="newButton">Nouvelle analyse</button>
+</div>
+</div>
+</section>
+</div>
 
-    <section class="panel">
-      <h2>Votre espace de travail</h2>
-      <p class="panel-description">
-        Présentez votre idée et choisissez l'étape sur laquelle vous souhaitez travailler.
-      </p>
+<section class="process">
+<h2>Une démarche scientifique en quatre phases</h2>
+<div class="process-grid">
+<div class="process-item"><strong>PHASE 01 — Clarification</strong><p>Analyser l'idée, le problème scientifique, la population et la faisabilité.</p></div>
+<div class="process-item"><strong>PHASE 02 — Construction conceptuelle</strong><p>Élaborer la problématique, la question, les hypothèses et les objectifs.</p></div>
+<div class="process-item"><strong>PHASE 03 — Méthodologie</strong><p>Définir le devis, l'échantillonnage, les variables, les outils et l'analyse.</p></div>
+<div class="process-item"><strong>PHASE 04 — Formalisation</strong><p>Assembler les différentes composantes dans un protocole cohérent.</p></div>
+</div>
+</section>
 
-      <form id="acspForm">
-
-        <div class="field">
-          <label for="theme">Thème ou idée de recherche <span class="required">*</span></label>
-          <textarea
-            id="theme"
-            maxlength="5000"
-            required
-            placeholder="Exemple : Concordance de la diversité alimentaire entre la mère et l'enfant de 6 à 23 mois et facteurs associés dans une zone sanitaire..."
-          ></textarea>
-          <div class="hint">Décrivez votre idée même si elle n'est pas encore parfaitement formulée.</div>
-        </div>
-
-        <div class="field">
-          <label for="stage">Étape de l'accompagnement <span class="required">*</span></label>
-          <select id="stage" required>
-            <option value="diagnostic">1. Diagnostic et amélioration du thème</option>
-            <option value="problematique">2. Contexte, justification et problématique</option>
-            <option value="objectifs">3. Question, hypothèses et objectifs</option>
-            <option value="methodologie">4. Construction de la méthodologie</option>
-            <option value="variables">5. Variables, indicateurs et outils de mesure</option>
-            <option value="analyse">6. Plan d'analyse statistique</option>
-            <option value="protocole">7. Élaboration du protocole complet</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label for="context">Contexte et informations complémentaires</label>
-          <textarea
-            id="context"
-            placeholder="Niveau d'étude, pays, région, population, cadre d'étude, contraintes de temps, ressources disponibles, exigences de l'encadreur..."
-          ></textarea>
-          <div class="hint">
-            Ne renseignez aucune identité de participant, donnée nominative
-            ou information médicale permettant d'identifier une personne.
-          </div>
-        </div>
-
-        <button type="submit" class="primary" id="submitButton">
-          Analyser ma demande
-        </button>
-
-        <div id="status" class="status" role="status" aria-live="polite"></div>
-      </form>
-    </section>
-
-    <section class="panel result-panel">
-      <h2>Analyse scientifique</h2>
-      <p class="panel-description">
-        Les propositions et raisonnements de l'assistant apparaîtront dans cet espace.
-      </p>
-
-      <div class="result-placeholder" id="placeholder">
-        <div>
-          <div class="placeholder-icon">✦</div>
-          <strong>Votre espace d'analyse est prêt</strong>
-          <p>
-            Soumettez votre thème pour commencer.
-            L'assistant vous guidera étape par étape.
-          </p>
-        </div>
-      </div>
-
-      <div id="resultContent">
-        <div class="notice" style="margin:0 0 14px"><strong>Statut scientifique :</strong> le serveur interroge PubMed, Europe PMC, Crossref et OpenAlex et affiche les notices effectivement retournées. Cette recherche documentaire ne constitue ni une revue systématique ni une validation automatique de chaque affirmation. Vérifiez la correspondance entre les citations [Sx], les notices et les textes intégraux avant toute utilisation académique ou professionnelle.</div>
-        <div class="result-heading">
-          <h3>Réponse de l'assistant ARSNH</h3>
-          <span class="result-meta" id="resultMeta">Analyse scientifique</span>
-        </div>
-        <div class="answer" id="answer"></div>
-        <div class="process" style="margin-top:14px;padding:16px">
-          <h3 style="margin:0 0 8px;color:var(--green)">Sources effectivement interrogées</h3>
-          <p class="panel-description">Les références ci-dessous proviennent des bases appelées par le serveur pour cette demande. Leur présence ne constitue pas une validation de leur qualité méthodologique.</p>
-          <div id="returnedSources" class="source-list"></div>
-        </div>
-        <div class="process" style="margin-top:14px;padding:16px">
-          <h3 style="margin:0 0 8px;color:var(--green)">Vérifier la documentation</h3>
-          <p class="panel-description">Ces liens lancent une recherche indépendante sur le thème saisi. Ils ne signifient pas que les résultats soutiennent automatiquement la réponse.</p>
-          <div class="result-actions" id="sourceSearchLinks"></div>
-        </div>
-        <div class="result-actions">
-          <button type="button" class="secondary" id="copyButton">
-            Copier la réponse
-          </button>
-          <button type="button" class="secondary" id="newButton">
-            Nouvelle analyse
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <section class="process">
-    <h2>Une démarche scientifique en quatre grandes phases</h2>
-    <div class="process-grid">
-
-      <div class="process-item">
-        <span class="process-number">PHASE 01</span>
-        <strong>Clarification</strong>
-        <p>Analyser l'idée, le problème scientifique, la population et la faisabilité.</p>
-      </div>
-
-      <div class="process-item">
-        <span class="process-number">PHASE 02</span>
-        <strong>Construction conceptuelle</strong>
-        <p>Élaborer la problématique, la question, les hypothèses et les objectifs.</p>
-      </div>
-
-      <div class="process-item">
-        <span class="process-number">PHASE 03</span>
-        <strong>Architecture méthodologique</strong>
-        <p>Définir le devis, l'échantillonnage, les variables, les outils et l'analyse.</p>
-      </div>
-
-      <div class="process-item">
-        <span class="process-number">PHASE 04</span>
-        <strong>Formalisation</strong>
-        <p>Assembler les différentes composantes dans un protocole cohérent.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="notice">
-    <strong>Important — Cadre scientifique et responsabilité.</strong>
-    L'ACSP constitue un outil d'appui méthodologique. Ses réponses sont
-    des propositions à examiner et à valider. Elles ne remplacent ni
-    l'encadrement scientifique, ni l'expertise d'un statisticien, ni
-    l'autorisation d'un comité d'éthique. Les références bibliographiques,
-    données et informations réglementaires doivent être vérifiées auprès
-    de sources fiables. Le backend peut interroger plusieurs bases bibliographiques et restituer
-    les notices obtenues. Cette interrogation ne remplace pas une revue
-    systématique ni une lecture critique des textes intégraux.
-  </section>
-
+<section class="notice">
+<strong>Important — Cadre scientifique et responsabilité.</strong>
+L'ACSP constitue un outil d'appui méthodologique. Ses réponses sont des propositions à examiner et à valider. Elles ne remplacent ni l'encadrement scientifique, ni l'expertise d'un statisticien, ni l'autorisation d'un comité d'éthique. Les références bibliographiques, données et informations réglementaires doivent être vérifiées auprès de sources fiables. Une recherche bibliographique automatisée ne remplace pas une revue systématique ni une lecture critique des textes intégraux.
+</section>
 </main>
 
-<footer>
-  <strong>ARSNH</strong> — La rigueur scientifique au service de la nutrition
-  et de la santé des populations.
-  <br>
-  Assistant de Conception Scientifique de Protocoles
-</footer>
+<footer><strong>ARSNH</strong> — La rigueur scientifique au service de la nutrition et de la santé des populations.<br>Assistant de Conception Scientifique de Protocoles</footer>
 
 <script>
 "use strict";
 
-/*
- * Adresse du backend Cloudflare Workers.
- * La clé Gemini reste exclusivement dans Cloudflare.
- */
-const ACSP_API_URL =
-  "https://arsnh-acsp-api.moussboukarysabiou.workers.dev/api/assist";
+const API_URL = "https://arsnh-acsp-api.moussboukarysabiou.workers.dev/api/assist";
 
 const form = document.getElementById("acspForm");
 const themeInput = document.getElementById("theme");
@@ -561,204 +186,218 @@ const answerBox = document.getElementById("answer");
 const placeholder = document.getElementById("placeholder");
 const resultContent = document.getElementById("resultContent");
 const resultMeta = document.getElementById("resultMeta");
-const copyButton = document.getElementById("copyButton");
-const newButton = document.getElementById("newButton");
-const sourceSearchLinks = document.getElementById("sourceSearchLinks");
 const returnedSources = document.getElementById("returnedSources");
+const sourceSearchLinks = document.getElementById("sourceSearchLinks");
 
 const stageNames = {
-  diagnostic: "Diagnostic du thème",
-  problematique: "Problématique",
-  objectifs: "Objectifs de recherche",
-  methodologie: "Méthodologie",
-  variables: "Variables et indicateurs",
-  analyse: "Analyse statistique",
-  protocole: "Protocole complet"
+ diagnostic:"Diagnostic du thème",
+ problematique:"Problématique",
+ objectifs:"Objectifs de recherche",
+ methodologie:"Méthodologie",
+ variables:"Variables et indicateurs",
+ analyse:"Analyse statistique",
+ protocole:"Protocole complet"
 };
 
-function showStatus(message, type) {
-  statusBox.textContent = message;
-  statusBox.className = "status " + type;
+function showStatus(message,type){
+ statusBox.textContent=message;
+ statusBox.className="status "+type;
+}
+function setLoading(value){
+ submitButton.disabled=value;
+ submitButton.textContent=value?"Analyse en cours...":"Analyser ma demande";
 }
 
-function setLoading(isLoading) {
-  submitButton.disabled = isLoading;
-  submitButton.textContent = isLoading
-    ? "Analyse scientifique en cours..."
-    : "Analyser ma demande";
+/* Convertit une réponse textuelle ou structurée en texte lisible. */
+function extractText(value,depth=0){
+ if(value===null||value===undefined)return "";
+ if(depth>5)return "";
+ if(typeof value==="string")return value.trim();
+ if(typeof value==="number"||typeof value==="boolean")return String(value);
+ if(Array.isArray(value)){
+  return value.map(v=>extractText(v,depth+1)).filter(Boolean).join("\n\n");
+ }
+ if(typeof value==="object"){
+  const preferred=[
+   "answer","diagnostic","result","output","response","content",
+   "message","text","analysis","analyse","conclusion",
+   "problematique","objectifs","methodologie","variables","analyse_statistique",
+   "protocole","recommendations","recommendation","details"
+  ];
+  const parts=[];
+  for(const key of preferred){
+   if(value[key]!==undefined){
+    const text=extractText(value[key],depth+1);
+    if(text)parts.push(text);
+   }
+  }
+  if(parts.length)return [...new Set(parts)].join("\n\n");
+  const ignored=["success","status","version","service","engine","external_ai","model","stages","databaseStatus","sources","disclaimer"];
+  const entries=Object.entries(value).filter(([k,v])=>!ignored.includes(k)&&v!==null&&v!==undefined&&v!=="");
+  if(!entries.length)return "";
+  return entries.map(([k,v])=>{
+   const label=k.replace(/([A-Z])/g," $1").replace(/_/g," ");
+   return label.charAt(0).toUpperCase()+label.slice(1)+" :\n"+extractText(v,depth+1);
+  }).filter(Boolean).join("\n\n");
+ }
+ return "";
 }
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const theme = themeInput.value.trim();
-  const stage = stageInput.value;
-  const context = contextInput.value.trim();
-
-  if (!theme) {
-    showStatus("Veuillez saisir votre thème ou votre idée de recherche.", "error");
-    themeInput.focus();
-    return;
+function displaySources(sources){
+ returnedSources.replaceChildren();
+ if(!Array.isArray(sources)||sources.length===0){
+  returnedSources.textContent="Aucune référence bibliographique n'a été retournée par le serveur pour cette demande.";
+  return;
+ }
+ sources.forEach((source,index)=>{
+  const item=document.createElement("div");
+  item.className="source-item";
+  const link=document.createElement("a");
+  link.textContent="["+(source.id||("S"+(index+1)))+"] "+(source.title||source.titre||"Référence sans titre");
+  const url=source.url||source.link||source.doi&&("https://doi.org/"+source.doi);
+  if(url){
+   link.href=url;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+  }else{
+   link.removeAttribute("href");
   }
+  item.appendChild(link);
+  const meta=document.createElement("p");
+  meta.textContent=[
+   source.authors||source.auteurs,
+   source.year||source.annee,
+   source.journal||source.revue,
+   source.database||source.base,
+   source.doi?"DOI : "+source.doi:""
+  ].filter(Boolean).join(" · ");
+  item.appendChild(meta);
+  returnedSources.appendChild(item);
+ });
+}
 
-  if (theme.length > 5000) {
-    showStatus("Votre thème est trop long. Veuillez le raccourcir.", "error");
-    return;
-  }
+function buildSearchLinks(theme){
+ sourceSearchLinks.replaceChildren();
+ const q=encodeURIComponent(theme);
+ const links=[
+  ["PubMed","https://pubmed.ncbi.nlm.nih.gov/?term="+q],
+  ["Europe PMC","https://europepmc.org/search?query="+q],
+  ["Crossref","https://search.crossref.org/?q="+q],
+  ["OpenAlex","https://openalex.org/works?search="+q],
+  ["OMS","https://www.who.int/search?query="+q],
+  ["FAO","https://www.fao.org/search/en/?q="+q]
+ ];
+ links.forEach(([label,url])=>{
+  const a=document.createElement("a");
+  a.href=url;
+  a.textContent=label;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.className="secondary";
+  a.style.textDecoration="none";
+  a.style.padding="10px 14px";
+  sourceSearchLinks.appendChild(a);
+ });
+}
 
-  setLoading(true);
-  showStatus(
-    "Votre demande est transmise à l'assistant scientifique. Veuillez patienter.",
-    "info"
-  );
+form.addEventListener("submit",async function(event){
+ event.preventDefault();
+ const theme=themeInput.value.trim();
+ const stage=stageInput.value;
+ const context=contextInput.value.trim();
 
-  try {
-    const response = await fetch(ACSP_API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        theme: theme,
-        stage: stage,
-        context: context,
-        qualityRequirements: {
-          language: "fr",
-          directAnswer: true,
-          noFabricatedFactsOrReferences: true,
-          citeOnlyActuallyConsultedSources: true,
-          distinguishEvidenceFromInterpretation: true,
-          discloseUncertaintyAndMissingData: true,
-          noCausalClaimsFromObservationalAssociation: true,
-          prioritizeOfficialGuidelinesAndPeerReviewedResearch: true,
-          noFillerOrOffTopicContent: true
-        }
-      })
-    });
-
-    let data;
-
-    try {
-      data = await response.json();
-    } catch (parseError) {
-      throw new Error("Le serveur a retourné une réponse non exploitable.");
-    }
-
-    if (!response.ok || !data.success) {
-      const message = data && data.error
-        ? data.error
-        : "Une erreur est survenue lors du traitement.";
-      throw new Error(message);
-    }
-
-    if (!data.answer) {
-      throw new Error("L'assistant n'a pas retourné de réponse exploitable.");
-    }
-
-    /*
-     * Affichage en texte brut pour éviter l'exécution
-     * de code HTML provenant de la réponse du modèle.
-     */
-    answerBox.textContent = data.answer;
-    sourceSearchLinks.replaceChildren();
-    returnedSources.replaceChildren();
-    (Array.isArray(data.sources) ? data.sources : []).forEach(function(source) {
-      const item = document.createElement("div");
-      item.className = "source-item";
-      const title = document.createElement("a");
-      title.href = source.url || "#";
-      title.target = "_blank";
-      title.rel = "noopener noreferrer";
-      title.textContent = "[" + (source.id || "?") + "] " + (source.title || "Titre non renseigné");
-      item.appendChild(title);
-      const meta = document.createElement("p");
-      meta.textContent = [source.authors, source.year, source.journal, source.database, source.doi ? "DOI : " + source.doi : ""].filter(Boolean).join(" · ");
-      item.appendChild(meta);
-      returnedSources.appendChild(item);
-    });
-    if (!returnedSources.children.length) {
-      returnedSources.textContent = "Aucune référence n'a été retournée par les bases pour cette demande. La réponse doit le signaler et ne doit pas présenter de références comme consultées.";
-    }
-    const encodedTheme = encodeURIComponent(theme);
-    const sourceLinks = [
-      ["PubMed", "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodedTheme],
-      ["Europe PMC", "https://europepmc.org/search?query=" + encodedTheme],
-      ["Crossref", "https://search.crossref.org/?q=" + encodedTheme],
-      ["OpenAlex", "https://openalex.org/works?search=" + encodedTheme],
-      ["OMS / WHO", "https://www.who.int/search?query=" + encodedTheme],
-      ["FAO", "https://www.fao.org/search/en/?q=" + encodedTheme]
-    ];
-    sourceLinks.forEach(function(item) {
-      const a = document.createElement("a");
-      a.href = item[1];
-      a.textContent = item[0];
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.className = "secondary";
-      sourceSearchLinks.appendChild(a);
-    });
-    resultMeta.textContent =
-      (stageNames[stage] || stage) +
-      (data.model ? " · " + data.model : "");
-
-    placeholder.style.display = "none";
-    resultContent.style.display = "block";
-
-    showStatus("Réponse reçue. Les références réellement retournées sont affichées ci-dessous ; vérifiez leur pertinence et leur texte intégral.", "success");
-
-    resultContent.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  } catch (error) {
-    console.error("Erreur ACSP :", error);
-
-    let message = error.message || "Une erreur inattendue est survenue.";
-
-    if (message.includes("Failed to fetch") ||
-        message.includes("NetworkError")) {
-      message =
-        "Impossible de joindre le serveur. Vérifiez votre connexion et la configuration du Worker Cloudflare.";
-    }
-
-    showStatus(message, "error");
-
-  } finally {
-    setLoading(false);
-  }
-});
-
-copyButton.addEventListener("click", async function() {
-  const text = answerBox.textContent;
-
-  if (!text.trim()) {
-    showStatus("Aucune réponse à copier.", "error");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(text);
-    showStatus("Réponse copiée dans le presse-papiers.", "success");
-  } catch (error) {
-    showStatus("La copie automatique a échoué. Sélectionnez le texte pour le copier.", "error");
-  }
-});
-
-newButton.addEventListener("click", function() {
-  answerBox.textContent = "";
-  resultContent.style.display = "none";
-  placeholder.style.display = "flex";
-  showStatus("Vous pouvez préparer une nouvelle analyse.", "info");
+ if(theme.length<4){
+  showStatus("Veuillez saisir un thème suffisamment précis pour permettre une analyse.", "error");
   themeInput.focus();
-  window.scrollTo({
-    top: document.querySelector(".workspace").offsetTop,
-    behavior: "smooth"
+  return;
+ }
+
+ setLoading(true);
+ showStatus("Transmission de votre demande au serveur scientifique ARSNH. Veuillez patienter.","info");
+
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    theme:theme,
+    stage:stage,
+    context:context,
+    contexte:context,
+    etape:stage,
+    qualityRequirements:{
+     language:"fr",
+     directAnswer:true,
+     noFabricatedFactsOrReferences:true,
+     citeOnlyActuallyConsultedSources:true,
+     distinguishEvidenceFromInterpretation:true,
+     discloseUncertaintyAndMissingData:true,
+     noCausalClaimsFromObservationalAssociation:true,
+     noFillerOrOffTopicContent:true
+    }
+   })
   });
+
+  let data;
+  const raw=await response.text();
+  try{data=JSON.parse(raw);}
+  catch(e){throw new Error("Le serveur a répondu avec un format inattendu. Réponse reçue : "+raw.slice(0,500));}
+
+  if(!response.ok){
+   throw new Error(data.error||data.message||("Erreur HTTP "+response.status));
+  }
+  if(data.success===false){
+   throw new Error(data.error||data.message||"Le serveur a signalé un échec du traitement.");
+  }
+
+  let answer=extractText(data);
+
+  if(!answer){
+   answer="Le serveur a répondu, mais aucun contenu scientifique lisible n'a été trouvé dans sa réponse.\n\nRéponse technique reçue :\n"+JSON.stringify(data,null,2);
+  }
+
+  answerBox.textContent=answer;
+  displaySources(data.sources||data.references||data.references_bibliographiques||[]);
+  buildSearchLinks(theme);
+
+  resultMeta.textContent=stageNames[stage]||stage;
+  placeholder.style.display="none";
+  resultContent.style.display="block";
+
+  showStatus("Réponse du serveur reçue. Vérifiez attentivement le contenu et les références avant toute utilisation scientifique.","success");
+  resultContent.scrollIntoView({behavior:"smooth",block:"start"});
+
+ }catch(error){
+  console.error("Erreur ACSP :",error);
+  let message=error.message||"Une erreur inattendue est survenue.";
+  if(message.includes("Failed to fetch")||message.includes("NetworkError")){
+   message="Impossible de joindre le serveur. Vérifiez la configuration CORS du Worker Cloudflare et l'adresse de l'API.";
+  }
+  showStatus("ÉCHEC DE L'ANALYSE : "+message,"error");
+ }finally{
+  setLoading(false);
+ }
 });
+
+document.getElementById("copyButton").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText(answerBox.textContent);
+  showStatus("Réponse copiée.","success");
+ }catch(e){
+  showStatus("Copie impossible automatiquement. Sélectionnez le texte pour le copier.","error");
+ }
+});
+
+document.getElementById("newButton").addEventListener("click",()=>{
+ answerBox.textContent="";
+ returnedSources.replaceChildren();
+ resultContent.style.display="none";
+ placeholder.style.display="flex";
+ showStatus("Vous pouvez préparer une nouvelle analyse.","info");
+ themeInput.focus();
+});
+
 </script>
-
-
 <script src="navigation-retour.js" defer></script>
 </body>
 </html>
