@@ -135,7 +135,6 @@ footer{background:#102820;color:#cad9cf;padding:25px 0;font-size:11px}footer str
 <footer><div class="wrap"><strong>ARSNH — OAIN DATA</strong><br>La rigueur scientifique au service de la nutrition et de la santé des populations.<br><span style="opacity:.75">Infrastructure en développement : le catalogue et les référentiels sont en place ; les jeux de données et observations restent soumis à l'importation et à la validation scientifique.</span></div></footer>
 <script>
 const API_URL = "https://srygxdxahdlypgylvkvx.supabase.co/functions/v1/oain-public-dashboard";
-const PUBLIC_KEY = "sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 
 function numberOrDash(value){
   const n = Number(value);
@@ -155,7 +154,7 @@ async function loadOainSummary(){
   try{
     const response = await fetch(API_URL,{
       method:"GET",
-      headers:{"Accept":"application/json","apikey":PUBLIC_KEY},
+      headers:{"Accept":"application/json"},
       cache:"no-store"
     });
     const raw = await response.text();
