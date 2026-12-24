@@ -787,7 +787,7 @@ async function issueAttestationRequest(id) {
 
   if(trainingDescription.trim()) {
     const {error:descriptionError} = await db.from("certificates")
-      .update({description:trainingDescription.trim()})
+      .update({public_description:trainingDescription.trim()})
       .eq("id",issued.issued_certificate_id);
     if(descriptionError) {
       await loadCertificates();
@@ -932,7 +932,7 @@ $("requestForm").addEventListener("submit",async event=>{
       beneficiary_email:$("beneficiaryEmail").value.trim() || null,
       certificate_type:$("certificateType").value,
       title:$("certificateTitle").value.trim(),
-      description:$("certificateDescription").value.trim() || null,
+      public_description:$("certificateDescription").value.trim() || null,
       issue_date:$("activityDate").value || null,
       status:"pending",
       requested_by:currentUser.id
@@ -1063,7 +1063,7 @@ async function downloadCertificate(id) {
     const department = cert.departments?.name || "Non précisé";
     const beneficiary = cert.beneficiary_name || "Bénéficiaire";
     const activity = normalizeTrainingTitle(cert.title || "Activité");
-    const description = cert.description || "";
+    const description = cert.public_description || "";
     const activityDate = dateLongue(cert.issue_date);
     const number = cert.certificate_number;
 
