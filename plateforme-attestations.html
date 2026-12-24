@@ -678,35 +678,44 @@ function paymentProviderLabel(provider) {
 function renderAttestationRequests() {
   const body = $("attestationRequestRows");
   if(!attestationRequests.length) {
-    body.innerHTML = '<tr><td colspan="9">Aucune demande d'attestation de formation pour le moment.</td></tr>';
+    body.innerHTML = '<tr><td colspan="9">Aucune demande d\'attestation de formation pour le moment.</td></tr>';
     return;
   }
 
   body.innerHTML = attestationRequests.map(r => {
     const academicOptions = [["pending","À vérifier"],["eligible","Éligible"],["ineligible","Non éligible"]]
-      .map(([v,label])=>'<option value="'+v+'" '+(r.academic_status===v?'selected':'')+'>'+label+'</option>').join("");
+      .map(([v,label]) => `<option value="${v}" ${r.academic_status===v ? "selected" : ""}>${label}</option>`).join("");
     const paymentOptions = [["pending","À vérifier"],["verified","Paiement vérifié"],["rejected","Paiement non confirmé"]]
-      .map(([v,label])=>'<option value="'+v+'" '+(r.payment_status===v?'selected':'')+'>'+label+'</option>').join("");
+      .map(([v,label]) => `<option value="${v}" ${r.payment_status===v ? "selected" : ""}>${label}</option>`).join("");
     const note = escapeHTML(r.admin_note || "");
-    return '<tr>'+
-      '<td><strong>'+escapeHTML(r.learner_name)+'</strong><br><span class="muted">'+escapeHTML(r.learner_email || "E-mail non fourni")+'</span></td>'+
-      '<td>'+escapeHTML(r.training_title)+'</td>'+
-      '<td>'+escapeHTML(formatDate(r.completion_date))+'</td>'+
-      '<td>'+escapeHTML(paymentProviderLabel(r.payment_provider))+'<br><strong>'+escapeHTML(r.amount_fcfa)+' FCFA</strong><br><span class="muted">'+escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")+'</span></td>'+
-      '<td>'+escapeHTML(r.payment_reference)+'<br><span class="muted">'+escapeHTML(formatDate(r.payment_date))+'</span></td>'+
-      '<td><select id="academic-'+escapeHTML(r.id)+'">'+academicOptions+'</select></td>'+
-      '<td><select id="payment-'+escapeHTML(r.id)+'">'+paymentOptions+'</select></td>'+
-      '<td><input id="note-'+escapeHTML(r.id)+'" maxlength="1000" value="'+note+'" placeholder="Observation / motif"></td>'+
-      '<td>'+
-        '<button onclick="saveAttestationReview(\''+escapeHTML(r.id)+'\')">Enregistrer le contrôle</button><br>'+
-        '<span class="muted">État : '+escapeHTML(r.request_status)+'</span>'+
-        (r.request_status==="issued" && r.certificate_id
-          ? '<br><strong>Attestation délivrée : '+escapeHTML(r.certificate_number || "Numéro attribué")+'</strong><br><button class="download" onclick="downloadCertificate(\''+escapeHTML(r.certificate_id)+'\')">Télécharger le PDF signé</button>'
-          : (r.academic_status==="eligible" && r.payment_status==="verified"
-            ? '<br><select id="issue-department-'+escapeHTML(r.id)+'"><option value="">Choisir le département</option>'+departments.map(d=>'<option value="'+escapeHTML(d.id)+'">'+escapeHTML(d.name)+'</option>').join("")+'</select><br><button class="gold" onclick="issueAttestationRequest(\''+escapeHTML(r.id)+'\')">Délivrer l’attestation</button>'
-            : '<br><span class="muted">Délivrance bloquée : contrôles requis.</span>'))+
-      '</td>'+
-      '</tr>';
+    const id = escapeHTML(r.id);
+    let actionHtml = `<button onclick="saveAttestationReview('${id}')">Enregistrer le contrôle</button>
+      <br><span class="muted">État : ${escapeHTML(r.request_status)}</span>`;
+
+    if(r.request_status==="issued" && r.certificate_id) {
+      actionHtml += `<br><strong>Attestation délivrée : ${escapeHTML(r.certificate_number || "Numéro attribué")}</strong>
+        <br><button class="download" onclick="downloadCertificate('${escapeHTML(r.certificate_id)}')">Télécharger le PDF signé</button>`;
+    } else if(r.academic_status==="eligible" && r.payment_status==="verified") {
+      actionHtml += `<br><select id="issue-department-${id}">
+        <option value="">Choisir le département</option>
+        ${departments.map(d => `<option value="${escapeHTML(d.id)}">${escapeHTML(d.name)}</option>`).join("")}
+      </select>
+      <br><button class="gold" onclick="issueAttestationRequest('${id}')">Délivrer l’attestation</button>`;
+    } else {
+      actionHtml += '<br><span class="muted">Délivrance bloquée : contrôles requis.</span>';
+    }
+
+    return `<tr>
+      <td><strong>${escapeHTML(r.learner_name)}</strong><br><span class="muted">${escapeHTML(r.learner_email || "E-mail non fourni")}</span></td>
+      <td>${escapeHTML(r.training_title)}</td>
+      <td>${escapeHTML(formatDate(r.completion_date))}</td>
+      <td>${escapeHTML(paymentProviderLabel(r.payment_provider))}<br><strong>${escapeHTML(r.amount_fcfa)} FCFA</strong><br><span class="muted">${escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")}</span></td>
+      <td>${escapeHTML(r.payment_reference)}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span></td>
+      <td><select id="academic-${id}">${academicOptions}</select></td>
+      <td><select id="payment-${id}">${paymentOptions}</select></td>
+      <td><input id="note-${id}" maxlength="1000" value="${note}" placeholder="Observation / motif"></td>
+      <td>${actionHtml}</td>
+    </tr>`;
   }).join("");
 }
 
