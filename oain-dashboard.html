@@ -49,23 +49,39 @@ footer{background:#102820;color:#cad9cf;padding:24px 0;font-size:11px}footer str
 </main>
 <footer><div class="wrap"><strong>ARSNH — OAIN DATA</strong><br>La rigueur scientifique au service de la nutrition et de la santé des populations.</div></footer>
 <script>
-/* API publique à configurer après déploiement sécurisé.
-   Format attendu : GET /api/v1/dashboard/summary
-   Ne jamais placer de mot de passe ou de clé secrète dans ce fichier public. */
-const API_BASE = "";
+/* API publique OAIN DATA.
+   La clé anon/publishable est une clé publique. Ne jamais mettre ici la clé service_role. */
+const API_URL = "https://srygxdxahdlypgylvkvx.supabase.co/functions/v1/oain-public-dashboard";
+const SUPABASE_ANON_KEY = "REMPLACER_PAR_LA_CLE_PUBLIQUE_ANON_OU_PUBLISHABLE";
 async function checkDataService(){
-  if(!API_BASE) return;
   try{
-    const response=await fetch(API_BASE+"/api/v1/health",{headers:{Accept:"application/json"}});
+    const response=await fetch(API_URL,{method:"GET",headers:{Accept:"application/json","apikey":SUPABASE_ANON_KEY}});
     if(!response.ok) throw new Error("HTTP "+response.status);
     const data=await response.json();
-    if(data.status==="ok"){
-      document.getElementById("connection-title").textContent="Service de données disponible";
-      document.getElementById("connection-detail").textContent="L'API répond. Les indicateurs seront affichés après raccordement du point de terminaison analytique et validation des données.";
-      document.querySelector(".dot").style.background="#2f8756";
+    if(data.status!=="ok" || !data.summary) throw new Error("Réponse API invalide");
+    const values=[
+      data.summary.countries_referenced,
+      data.summary.datasets_validated,
+      data.summary.indicators_documented,
+      data.summary.observations_validated
+    ];
+    document.querySelectorAll(".kpi strong").forEach((node,index)=>{
+      node.textContent=Number.isFinite(values[index])?new Intl.NumberFormat("fr-FR").format(values[index]):"—";
+    });
+    document.querySelectorAll(".kpi small").forEach((node,index)=>{
+      node.textContent=["Pays actifs du référentiel","Jeux validés","Indicateurs actifs du catalogue","Observations validées et disponibles"][index];
+    });
+    document.getElementById("connection-title").textContent="Service de données connecté";
+    document.getElementById("connection-detail").textContent="Compteurs agrégés chargés depuis Supabase. Seules les données validées sont comptabilisées ; aucun résultat statistique n'est publié sans validation.";
+    document.querySelector(".dot").style.background="#2f8756";
+    const panels=document.querySelectorAll(".empty");
+    if(data.summary.observations_validated===0){
+      panels[0].innerHTML="<div><b>Aucune observation validée</b>Les données régionales apparaîtront après importation et validation scientifique.</div>";
+      panels[1].innerHTML="<div><b>Catalogue connecté</b>Les indicateurs sont documentés ; les résultats chiffrés attendent des observations validées.</div>";
     }
   }catch(error){
-    document.getElementById("connection-title").textContent="Service de données momentanément indisponible";
+    document.getElementById("connection-title").textContent="Service de données non disponible";
+    document.getElementById("connection-detail").textContent="La connexion à Supabase n'a pas abouti. Vérifier le déploiement de l'Edge Function et la configuration de la clé publique. Aucun chiffre fictif n'est affiché.";
   }
 }
 checkDataService();
