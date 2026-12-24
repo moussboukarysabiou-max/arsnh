@@ -69,6 +69,12 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <section class="panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h2>3. Suivi de mes demandes</h2><button class="secondary" id="refreshBtn">Actualiser</button></div>
 <div class="tablewrap"><table><thead><tr><th>Date</th><th>Formation</th><th>Montant</th><th>Contrôle pédagogique</th><th>Paiement</th><th>État</th><th>Observation</th></tr></thead><tbody id="myRequests"><tr><td colspan="7">Aucune demande chargée.</td></tr></tbody></table></div>
 </section>
+<section class="panel">
+<h2>4. Mes attestations délivrées</h2>
+<p class="muted">Les attestations approuvées par la Direction générale apparaissent ici. Vous pouvez télécharger votre PDF signé et vérifier son authenticité grâce au QR code.</p>
+<div id="issuedMessage" aria-live="polite"></div>
+<div class="tablewrap"><table><thead><tr><th>Référence</th><th>Formation</th><th>Date</th><th>Statut</th><th>Document</th></tr></thead><tbody id="myIssuedCertificates"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div>
+</section>
 </section>
 </main><footer>ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations.</footer>
 <script>
@@ -76,6 +82,70 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const DIRECTOR_NAME="MOUSSA BOUKARY Sabiou";
+const DIRECTOR_TITLE="Directeur général";
+const VERIFY_URL="https://moussboukarysabiou-max.github.io/arsnh/verifier-attestation.html";
+let pdfLibPromise=null;
+function loadScript(url,test){return new Promise((resolve,reject)=>{if(test())return resolve();const s=document.createElement("script");s.src=url;s.onload=()=>test()?resolve():reject(new Error("Bibliothèque non chargée"));s.onerror=()=>reject(new Error("Chargement de la bibliothèque impossible"));document.head.appendChild(s);});}
+async function ensurePdf(){if(!pdfLibPromise)pdfLibPromise=loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js",()=>!!window.jspdf?.jsPDF).catch(e=>{pdfLibPromise=null;throw e;});return pdfLibPromise;}
+async function ensureQr(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",()=>typeof window.QRCode==="function");}
+async function imageData(url,signature=false){
+ const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw new Error("Fichier institutionnel introuvable : "+url);
+ const blob=await response.blob();
+ const data=await new Promise((resolve,reject)=>{const fr=new FileReader();fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(new Error("Lecture image impossible"));fr.readAsDataURL(blob);});
+ return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0);if(signature){const p=x.getImageData(0,0,c.width,c.height),d=p.data;for(let i=0;i<d.length;i+=4){const l=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(l>190)d[i]=d[i+1]=d[i+2]=255;}x.putImageData(p,0,0);}resolve(c.toDataURL("image/png"));};img.onerror=()=>reject(new Error("Image institutionnelle illisible"));img.src=data;});
+}
+function longDate(v){if(!v)return "Non précisée";return new Date(v+"T00:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});}
+function certType(v){return ({formation:"suivi de formation",participation:"participation",contribution:"contribution",intervention:"intervention",service:"service"})[v]||"formation";}
+async function downloadMyCertificate(id){
+ const cert=issuedCertificates.find(x=>x.certificate_id===id);
+ if(!cert||cert.certificate_status!=="approved"||!cert.certificate_number){msg("issuedMessage","Cette attestation n’est pas disponible au téléchargement.", "error");return;}
+ const button=document.querySelector('[data-cert="'+CSS.escape(id)+'"]');if(button){button.disabled=true;button.textContent="Préparation…";}
+ try{
+  await ensurePdf();await ensureQr();
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const green=[23,59,50],gold=[216,169,78],dark=[45,55,49],muted=[105,119,110];
+  const logo=await imageData(new URL("logo_EwMO.svg",location.href).href);
+  const signature=await imageData(new URL("WhatsApp%20Image%202026-12-23%20at%2012.11.43.jpeg",location.href).href,true);
+  pdf.setFillColor(255,255,255);pdf.rect(0,0,297,210,"F");pdf.setFillColor(...green);pdf.rect(0,0,297,7,"F");
+  pdf.setDrawColor(...gold);pdf.setLineWidth(1);pdf.rect(9,9,279,192);pdf.setDrawColor(...green);pdf.setLineWidth(.3);pdf.rect(12,12,273,186);
+  pdf.addImage(logo,"PNG",20,15,25,25,undefined,"FAST");
+  pdf.setTextColor(...green);pdf.setFont("helvetica","bold");pdf.setFontSize(19);pdf.text("ARSNH",148.5,25,{align:"center"});
+  pdf.setFont("helvetica","normal");pdf.setFontSize(8);pdf.text("ACADÉMIE DE RECHERCHE EN NUTRITION HUMAINE",148.5,32,{align:"center"});
+  pdf.setTextColor(...muted);pdf.setFontSize(7.5);pdf.text("La rigueur scientifique au service de la nutrition et de la santé des populations.",148.5,38,{align:"center"});
+  pdf.setDrawColor(...gold);pdf.line(35,43,262,43);
+  pdf.setTextColor(...muted);pdf.setFontSize(5.5);pdf.text("sabioumb@gmail.com  |  +227 88 25 04 53  |  +226 44 04 03 73",148.5,47,{align:"center"});
+  pdf.setTextColor(...green);pdf.setFont("helvetica","bold");pdf.setFontSize(17);pdf.text("ATTESTATION DE "+certType(cert.certificate_type).toUpperCase(),148.5,60,{align:"center",maxWidth:240});
+  pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("La Direction générale de l’ARSNH atteste que :",148.5,75,{align:"center"});
+  pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(20);const names=pdf.splitTextToSize(cert.beneficiary_name||"Bénéficiaire",230);pdf.text(names,148.5,91,{align:"center"});
+  let y=91+names.length*8+8;pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.setFontSize(10);pdf.text("a suivi la formation intitulée :",148.5,y,{align:"center"});y+=9;
+  pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(13);const titleLines=pdf.splitTextToSize(cert.training_title||"Formation",220);pdf.text(titleLines,148.5,y,{align:"center"});y+=titleLines.length*6+7;
+  pdf.setFont("helvetica","italic");pdf.setFontSize(8.5);pdf.setTextColor(...dark);pdf.text("La présente attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit.",148.5,Math.min(y,135),{align:"center",maxWidth:245});
+  pdf.setFillColor(244,247,244);pdf.roundedRect(25,146,150,32,2,2,"F");
+  const details=[["Département",cert.department_name||"Non précisé"],["Date de fin",longDate(cert.issue_date)],["Référence",cert.certificate_number]];
+  details.forEach((a,i)=>{const yy=154+i*9;pdf.setFont("helvetica","bold");pdf.setFontSize(7.5);pdf.setTextColor(...green);pdf.text(a[0],30,yy);pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.text(String(a[1]),82,yy);});
+  pdf.setFont("helvetica","normal");pdf.setFontSize(8.5);pdf.setTextColor(...dark);pdf.text("Fait à Ouagadougou, le "+new Date().toLocaleDateString("fr-FR"),218,143,{align:"center"});
+  pdf.setFont("helvetica","bold");pdf.setFontSize(9);pdf.setTextColor(...green);pdf.text("LE DIRECTEUR GÉNÉRAL",218,157,{align:"center"});
+  pdf.addImage(signature,"PNG",198,160,40,20,undefined,"FAST");
+  pdf.setFont("helvetica","normal");pdf.setFontSize(8);pdf.setTextColor(...dark);pdf.text(DIRECTOR_NAME,218,188,{align:"center"});pdf.setFontSize(7);pdf.setTextColor(...muted);pdf.text(DIRECTOR_TITLE+" — ARSNH",218,193,{align:"center"});
+  const host=document.createElement("div");host.style.position="fixed";host.style.left="-10000px";document.body.appendChild(host);
+  try{new QRCode(host,{text:VERIFY_URL+"?ref="+encodeURIComponent(cert.certificate_number),width:160,height:160,correctLevel:QRCode.CorrectLevel.M});const canvas=host.querySelector("canvas");if(!canvas)throw new Error("QR code non généré");pdf.addImage(canvas.toDataURL("image/png"),"PNG",257,121,25,25,undefined,"FAST");}finally{host.remove();}
+  pdf.setDrawColor(...gold);pdf.line(25,196,272,196);pdf.setFont("helvetica","normal");pdf.setFontSize(6.5);pdf.setTextColor(...muted);pdf.text("Cette attestation constitue une reconnaissance de suivi de formation et ne vaut ni diplôme d’État ni équivalence académique.",148.5,199,{align:"center",maxWidth:245});
+  pdf.save("ARSNH-"+cert.certificate_number+".pdf");msg("issuedMessage","Téléchargement du PDF signé effectué.","success");
+ }catch(e){msg("issuedMessage","Téléchargement impossible : "+e.message,"error");}
+ finally{if(button){button.disabled=false;button.textContent="Télécharger le PDF signé";}}
+}
+let issuedCertificates=[];
+async function loadMyIssuedCertificates(){
+ const body=$("myIssuedCertificates");if(!body)return;
+ body.innerHTML='<tr><td colspan="5">Chargement…</td></tr>';
+ const {data,error}=await db.rpc("get_my_issued_attestations");
+ if(error){body.innerHTML='<tr><td colspan="5">Impossible de charger les attestations délivrées.</td></tr>';msg("issuedMessage","Erreur de chargement : "+error.message,"error");return;}
+ issuedCertificates=data||[];
+ body.innerHTML=issuedCertificates.length?issuedCertificates.map(c=>'<tr><td>'+esc(c.certificate_number)+'</td><td>'+esc(c.training_title)+'</td><td>'+dateFmt(c.issue_date)+'</td><td>'+esc(c.certificate_status==="approved"?"Valide":"Révoquée")+'</td><td>'+(c.certificate_status==="approved"?'<button type="button" data-cert="'+esc(c.certificate_id)+'" onclick="downloadMyCertificate(\''+esc(c.certificate_id)+'\')">Télécharger le PDF signé</button>':'—')+'</td></tr>').join(""):'<tr><td colspan="5">Aucune attestation délivrée pour le moment.</td></tr>';
+}
 const $=id=>document.getElementById(id);
 let user=null;
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -93,12 +163,12 @@ async function loadMyRequests(){
 async function showSession(){
  const {data}=await db.auth.getSession();user=data.session?.user||null;
  $("authPanel").classList.toggle("hidden",!!user);$("learnerPanel").classList.toggle("hidden",!user);
- if(user){$("who").textContent=user.email||"";$("learnerEmail").value=user.email||"";await loadMyRequests();}
+ if(user){$("who").textContent=user.email||"";$("learnerEmail").value=user.email||"";await loadMyRequests();await loadMyIssuedCertificates();}
 }
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{const {error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;msg("authMessage","Connexion réussie.","success");await showSession();}catch(e){msg("authMessage","Connexion impossible : "+e.message,"error");}finally{$("loginBtn").disabled=false;}});
 $("signupBtn").addEventListener("click",async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||password.length<8){msg("authMessage","Renseignez un e-mail valide et un mot de passe d’au moins 8 caractères.","error");return;}$("signupBtn").disabled=true;try{const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){msg("authMessage","Compte créé et connecté.","success");await showSession();}else msg("authMessage","Compte créé. Consultez votre boîte e-mail pour confirmer l’adresse, puis connectez-vous.","success");}catch(e){msg("authMessage","Création du compte impossible : "+e.message,"error");}finally{$("signupBtn").disabled=false;}});
 $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();user=null;await showSession();});
-$("refreshBtn").addEventListener("click",loadMyRequests);
+$("refreshBtn").addEventListener("click",async()=>{await loadMyRequests();await loadMyIssuedCertificates();});
 $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user){msg("requestMessage","Veuillez vous reconnecter.","error");return;}const b=$("submitBtn");b.disabled=true;b.textContent="Envoi en cours…";try{
  const {data,error}=await db.rpc("submit_attestation_request",{
   p_learner_name:$("learnerName").value.trim(),
