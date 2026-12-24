@@ -2,7 +2,7 @@
 -- Expose uniquement les champs nécessaires à l'authentification publique.
 -- À exécuter dans Supabase > SQL Editor.
 
-create or replace function public.verify_arsnh_certificate(certificate_ref text)
+create or replace function public.verify_arsnh_certificate_public(certificate_ref text)
 returns table (
   certificate_number text,
   beneficiary_name text,
@@ -32,5 +32,5 @@ as $$
   limit 1;
 $$;
 
-revoke all on function public.verify_arsnh_certificate(text) from public;
-grant execute on function public.verify_arsnh_certificate(text) to anon, authenticated;
+revoke all on function public.verify_arsnh_certificate_public(text) from public;
+grant execute on function public.verify_arsnh_certificate_public(text) to anon, authenticated;
