@@ -41,7 +41,10 @@
 </section>
 <p class="foot">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. Ce service est un outil d'aide à la rédaction : il ne garantit ni sélection ni recrutement. Les documents restent sous la responsabilité de leur auteur.</p>
 </main><footer>© ARSNH — Assistant de candidature professionnelle</footer>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script><script>
+window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
+window.arsnhAuthHeaders=async function(){const {data,error}=await window.arsnhDb.auth.getSession();const token=data?.session?.access_token;if(error||!token)throw new Error("Connexion requise : connectez-vous à votre compte ARSNH avant d'utiliser cet assistant. Ouvrez la page Mon portefeuille IA.");return {"Content-Type":"application/json","Authorization":"Bearer "+token};};
+<\/script><script>
 "use strict";
 /* Après déploiement du Worker Cloudflare, conserver cette URL et vérifier le CORS. */
 const CAREER_API_URL="https://arsnh-candidature-api.moussboukarysabiou.workers.dev/api/generate";
@@ -55,7 +58,7 @@ $("generate").addEventListener("click",async()=>{
  const payload={profile:{name:val("name"),email:val("email"),phone:val("phone"),location:val("location"),target:val("target"),education:val("education"),experience:val("experience"),skills:val("skills"),achievements:val("achievements"),constraints:val("constraints")},offer:val("offer"),language:val("language"),tone:val("tone")};
  const btn=$("generate");btn.disabled=true;btn.textContent="Analyse en cours…";status("L'assistant examine les critères de l'offre et prépare les documents. Cela peut prendre quelques instants.","info");
  try{
-  const r=await fetch(CAREER_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const r=await fetch(CAREER_API_URL,{method:"POST",headers:await window.arsnhAuthHeaders(),body:JSON.stringify(payload)});
   const data=await r.json().catch(()=>({}));
   if(!r.ok||!data.success)throw new Error(data.error||"Le service IA n'a pas pu traiter la demande.");
   const d=data.result||{};
