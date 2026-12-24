@@ -183,9 +183,16 @@ const academic={pending:"En vérification",eligible:"Éligible",ineligible:"Non 
 const payment={pending:"En vérification",verified:"Vérifié",rejected:"Non confirmé"};
 const status={submitted:"Demande reçue",processing:"Contrôles terminés — traitement",approved:"Approuvée",rejected:"Rejetée",issued:"Attestation délivrée"};
 async function loadMyRequests(){
- const {data,error}=await db.from("attestation_requests").select("id,training_title,amount_fcfa,completion_date,academic_status,payment_status,request_status,admin_note,created_at").order("created_at",{ascending:false});
+ const {data,error}=await db.from("attestation_requests").select("id,training_title,amount_fcfa,completion_date,academic_status,payment_status,request_status,admin_note,created_at,certificate_id").order("created_at",{ascending:false});
  if(error){msg("requestMessage","Impossible de charger vos demandes : "+error.message,"error");return;}
- $("myRequests").innerHTML=data?.length?data.map(r=>'<tr><td>'+dateFmt(r.created_at.slice(0,10))+'</td><td>'+esc(r.training_title)+'</td><td>'+esc(r.amount_fcfa)+' FCFA</td><td>'+esc(labels(r.academic_status,academic))+'</td><td>'+esc(labels(r.payment_status,payment))+'</td><td>'+esc(labels(r.request_status,status))+'</td><td>'+esc(r.admin_note||"—")+'</td></tr>').join(""):'<tr><td colspan="7">Vous n’avez pas encore soumis de demande.</td></tr>';
+ // La RPC sécurisée ne retourne que les attestations du compte connecté.
+ const {data:certificates,error:certError}=await db.rpc("get_my_issued_attestations");
+ const certificateStatuses=new Map((certError?[]:(certificates||[])).map(c=>[c.certificate_id,c.certificate_status]));
+ $("myRequests").innerHTML=data?.length?data.map(r=>{
+  const certificateStatus=r.certificate_id?certificateStatuses.get(r.certificate_id):null;
+  const requestLabel=certificateStatus==="revoked"?"Attestation révoquée":certificateStatus==="approved"?"Attestation délivrée":labels(r.request_status,status);
+  return '<tr><td>'+dateFmt(r.created_at.slice(0,10))+'</td><td>'+esc(r.training_title)+'</td><td>'+esc(r.amount_fcfa)+' FCFA</td><td>'+esc(labels(r.academic_status,academic))+'</td><td>'+esc(labels(r.payment_status,payment))+'</td><td>'+esc(requestLabel)+'</td><td>'+esc(r.admin_note||"—")+'</td></tr>';
+ }).join(""):'<tr><td colspan="7">Vous n’avez pas encore soumis de demande.</td></tr>';
 }
 async function showSession(){
  const {data}=await db.auth.getSession();user=data.session?.user||null;
