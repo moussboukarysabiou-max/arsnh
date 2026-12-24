@@ -95,7 +95,16 @@ const requestedModule=(requestParams.get("module")||"").trim().toUpperCase();
 const requestedTraining=(requestParams.get("formation")||"").trim().slice(0,250);
 if(/^M\d{2}$/.test(requestedModule)&&requestedTraining){
  const titleField=document.getElementById("trainingTitle");
- if(titleField){titleField.value=requestedTraining;titleField.dataset.sourceModule=requestedModule;}
+ if(titleField){
+  titleField.value="["+requestedModule+"] "+requestedTraining;
+  titleField.dataset.sourceModule=requestedModule;
+  titleField.setAttribute("aria-describedby","modulePrefillHelp");
+  const help=document.createElement("p");
+  help.id="modulePrefillHelp";
+  help.className="muted";
+  help.textContent="Intitulé prérempli depuis le catalogue ARSNH. Le code du module est conservé dans la demande pour faciliter le contrôle administratif. Vérifiez que cette formation correspond bien à votre parcours.";
+  titleField.parentElement.appendChild(help);
+ }
 }
 const DIRECTOR_NAME="MOUSSA BOUKARY Sabiou";
 const DIRECTOR_TITLE="Directeur général";
