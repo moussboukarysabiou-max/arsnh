@@ -49,7 +49,7 @@ const STORE='arsnh_formations_progress_v2';
 const ARSNH_SUPABASE_URL='https://srygxdxahdlypgylvkvx.supabase.co';
 const ARSNH_SUPABASE_KEY='sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL';
 const learnerDb=window.supabase?.createClient?window.supabase.createClient(ARSNH_SUPABASE_URL,ARSNH_SUPABASE_KEY):null;
-let learnerUser=null,serverSaveTimer=null,serverBusy=false;
+let learnerUser=null,serverSaveTimer=null,serverBusy=false,serverSaveQueued=false;
 function readState(){try{const x=JSON.parse(localStorage.getItem(STORE)||'{}');return{visited:Array.isArray(x.visited)?x.visited:[],quizzes:x.quizzes&&typeof x.quizzes==='object'?x.quizzes:{},level:x.level==='Doctorat'?'Doctorat':'Master',activeDomain:x.activeDomain||'A'};}catch(e){return{visited:[],quizzes:{},level:'Master',activeDomain:'A'};}}
 let STATE=readState(),ACTIVE=null,ACTIVE_TAB='cours',QUIZ=null;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -371,15 +371,25 @@ async function loadProgressFromServer(){
 }
 function saveLocalOnly(){try{localStorage.setItem(STORE,JSON.stringify(STATE));}catch(e){}}
 async function syncProgressToServer(showMessage=true){
- if(!learnerUser||!learnerDb||serverBusy)return;
+ if(!learnerUser||!learnerDb)return;
+ if(serverBusy){serverSaveQueued=true;return;}
  serverBusy=true;
+ let failed=false;
  try{
-  const row={user_id:learnerUser.id,visited:STATE.visited,quizzes:STATE.quizzes,learning_level:STATE.level,active_domain:STATE.activeDomain,updated_at:new Date().toISOString()};
-  const {error}=await learnerDb.from('arsnh_learning_progress').upsert(row,{onConflict:'user_id'});
-  if(error)throw error;
-  if(showMessage)await setAccountMessage('Synchronisation réussie à '+new Date().toLocaleTimeString('fr-FR')+'.');
- }catch(e){await setAccountMessage('Sauvegarde locale conservée. Synchronisation serveur impossible : '+(e.message||'erreur inconnue')+'. Vérifiez que le script SQL ARSNH a été exécuté dans Supabase.',true);}
- finally{serverBusy=false;}
+  do{
+   serverSaveQueued=false;
+   const userId=learnerUser?.id;
+   if(!userId)break;
+   const snapshot={user_id:userId,visited:[...STATE.visited],quizzes:{...STATE.quizzes},learning_level:STATE.level,active_domain:STATE.activeDomain,updated_at:new Date().toISOString()};
+   const {error}=await learnerDb.from('arsnh_learning_progress').upsert(snapshot,{onConflict:'user_id'});
+   if(error)throw error;
+   if(learnerUser?.id!==userId)break;
+  }while(serverSaveQueued);
+  if(showMessage&&!failed)await setAccountMessage('Synchronisation réussie à '+new Date().toLocaleTimeString('fr-FR')+'.');
+ }catch(e){
+  failed=true;serverSaveQueued=false;
+  await setAccountMessage('Sauvegarde locale conservée. Synchronisation serveur impossible : '+(e.message||'erreur inconnue')+'. Vérifiez que le script SQL ARSNH a été exécuté dans Supabase.',true);
+ }finally{serverBusy=false;}
 }
 async function initLearnerAccount(){
  if(!learnerDb){await setAccountMessage('Service de compte indisponible : la bibliothèque Supabase ne s’est pas chargée. Le suivi local reste actif.',true);return;}
@@ -401,9 +411,10 @@ async function initLearnerAccount(){
  });
  $('#learnerSync').addEventListener('click',()=>syncProgressToServer(true));
  $('#learnerSignOut').addEventListener('click',async()=>{
+  await syncProgressToServer(false);
   const {error}=await learnerDb.auth.signOut();
   if(error){await setAccountMessage('Déconnexion impossible : '+error.message,true);return;}
-  learnerUser=null;STATE={visited:[],quizzes:{},level:'Master',activeDomain:'A'};
+  learnerUser=null;clearTimeout(serverSaveTimer);serverSaveQueued=false;STATE={visited:[],quizzes:{},level:'Master',activeDomain:'A'};
   try{localStorage.removeItem(STORE);}catch(e){}
   renderDashboard();renderCatalogue();updateAccountUI();
   await setAccountMessage('Déconnecté. Les données du compte ne sont plus affichées dans cette session.');
