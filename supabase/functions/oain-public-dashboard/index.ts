@@ -25,12 +25,6 @@ Deno.serve(async (req: Request) => {
     return json(403, { status: "error", message: "Origine non autorisée." });
   }
 
-  const expectedAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
-  const suppliedApiKey = req.headers.get("apikey");
-  if (!expectedAnonKey || suppliedApiKey !== expectedAnonKey) {
-    return json(401, { status: "error", message: "Clé publique API absente ou invalide." });
-  }
-
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceRoleKey) {
