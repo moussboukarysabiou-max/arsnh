@@ -52,10 +52,10 @@ footer{background:#102820;color:#cad9cf;padding:24px 0;font-size:11px}footer str
 /* API publique OAIN DATA.
    La clé anon/publishable est une clé publique. Ne jamais mettre ici la clé service_role. */
 const API_URL = "https://srygxdxahdlypgylvkvx.supabase.co/functions/v1/oain-public-dashboard";
-const SUPABASE_ANON_KEY = "REMPLACER_PAR_LA_CLE_PUBLIQUE_ANON_OU_PUBLISHABLE";
+
 async function checkDataService(){
   try{
-    const response=await fetch(API_URL,{method:"GET",headers:{Accept:"application/json","apikey":SUPABASE_ANON_KEY}});
+    const response=await fetch(API_URL,{method:"GET",headers:{Accept:"application/json"}});
     if(!response.ok) throw new Error("HTTP "+response.status);
     const data=await response.json();
     if(data.status!=="ok" || !data.summary) throw new Error("Réponse API invalide");
