@@ -124,7 +124,7 @@ async function downloadMyCertificate(id){
   pdf.setFont("helvetica","bold");pdf.setTextColor(...green);pdf.setFontSize(13);const titleLines=pdf.splitTextToSize(cert.training_title||"Formation",220);pdf.text(titleLines,148.5,y,{align:"center"});y+=titleLines.length*6+7;
   pdf.setFont("helvetica","italic");pdf.setFontSize(8.5);pdf.setTextColor(...dark);pdf.text("La présente attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit.",148.5,Math.min(y,135),{align:"center",maxWidth:245});
   pdf.setFillColor(244,247,244);pdf.roundedRect(25,146,150,32,2,2,"F");
-  const details=[["Département",cert.department_name||"Non précisé"],["Date de fin",longDate(cert.issue_date)],["Référence",cert.certificate_number]];
+  const details=[["Département",cert.department_name||"Non précisé"],["Date d’émission",longDate(cert.issue_date)],["Référence",cert.certificate_number]];
   details.forEach((a,i)=>{const yy=154+i*9;pdf.setFont("helvetica","bold");pdf.setFontSize(7.5);pdf.setTextColor(...green);pdf.text(a[0],30,yy);pdf.setFont("helvetica","normal");pdf.setTextColor(...dark);pdf.text(String(a[1]),82,yy);});
   pdf.setFont("helvetica","normal");pdf.setFontSize(8.5);pdf.setTextColor(...dark);pdf.text("Fait à Ouagadougou, le "+new Date().toLocaleDateString("fr-FR"),218,143,{align:"center"});
   pdf.setFont("helvetica","bold");pdf.setFontSize(9);pdf.setTextColor(...green);pdf.text("LE DIRECTEUR GÉNÉRAL",218,157,{align:"center"});
