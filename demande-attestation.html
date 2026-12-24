@@ -90,6 +90,13 @@ const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+const requestParams=new URLSearchParams(window.location.search);
+const requestedModule=(requestParams.get("module")||"").trim().toUpperCase();
+const requestedTraining=(requestParams.get("formation")||"").trim().slice(0,250);
+if(/^M\\d{2}$/.test(requestedModule)&&requestedTraining){
+ const titleField=document.getElementById("trainingTitle");
+ if(titleField){titleField.value=requestedTraining;titleField.dataset.sourceModule=requestedModule;}
+}
 const DIRECTOR_NAME="MOUSSA BOUKARY Sabiou";
 const DIRECTOR_TITLE="Directeur général";
 const VERIFY_URL="https://moussboukarysabiou-max.github.io/arsnh/verifier-attestation.html";
