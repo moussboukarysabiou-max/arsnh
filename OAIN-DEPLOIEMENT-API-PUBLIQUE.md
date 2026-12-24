@@ -9,17 +9,15 @@ Dans le projet Supabase ARSNH (URL du projet : `https://srygxdxahdlypgylvkvx.sup
 1. Ouvrir **Edge Functions**.
 2. Créer une fonction nommée exactement `oain-public-dashboard`.
 3. Copier le contenu de `supabase/functions/oain-public-dashboard/index.ts` dans l'éditeur de la fonction et déployer.
-4. Dans **Project Settings → Edge Functions → Secrets** (ou les secrets de la fonction), définir :
-   - `SUPABASE_URL` = URL du projet Supabase.
-   - `SUPABASE_SERVICE_ROLE_KEY` = clé `service_role` du projet. Cette valeur reste exclusivement dans les secrets Supabase. Ne jamais la copier dans GitHub, le HTML ou un message.
-   - `SUPABASE_ANON_KEY` = clé publique `anon` / publishable du projet.
-5. Redéployer la fonction après avoir défini les secrets si Supabase le demande.
+4. Dans **Project Settings → Edge Functions → Secrets**, définir `SUPABASE_SERVICE_ROLE_KEY` avec la clé `service_role`. Cette valeur reste exclusivement dans les secrets Supabase. Ne jamais la copier dans GitHub, le HTML ou un message. `SUPABASE_URL` est fourni automatiquement par l’environnement Supabase.
+5. Dans **Project Settings → API → Exposed schemas**, ajouter `oain` à la liste des schémas exposés par l’API REST.
+6. Redéployer la fonction après avoir défini le secret si Supabase le demande.
 
-La fonction vérifie l'origine GitHub Pages et l'en-tête `apikey`. La vérification JWT native est désactivée pour permettre l'appel public contrôlé ; la clé publique reste non secrète. La clé `service_role` n'est utilisée que côté serveur.
+La fonction n’expose que des compteurs agrégés. La vérification JWT native est désactivée car le tableau de bord est public. La clé `service_role` n’est utilisée que côté serveur. Les tables restent protégées par RLS et seuls quatre nombres agrégés sont renvoyés.
 
 ## 2. Relier le tableau de bord
 
-Dans `oain-dashboard.html`, remplacer la valeur de `SUPABASE_ANON_KEY` par la clé publique `anon` / publishable du projet, puis publier le fichier GitHub Pages. Ne jamais utiliser la clé `service_role`.
+Le tableau de bord appelle directement l’URL publique de la fonction ; aucune clé n’est à inscrire dans le HTML.
 
 L'URL appelée est :
 `https://srygxdxahdlypgylvkvx.supabase.co/functions/v1/oain-public-dashboard`
