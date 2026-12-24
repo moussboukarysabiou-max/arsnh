@@ -1090,6 +1090,20 @@ async function downloadCertificate(id) {
   }
 
   try {
+    // Recontrôle public en temps réel : empêche un PDF si l'attestation
+    // a été révoquée après le dernier chargement du registre.
+    const {data:verificationData,error:verificationError} = await db.rpc(
+      "verify_arsnh_certificate_public",
+      {certificate_ref:cert.certificate_number}
+    );
+    if(verificationError) throw new Error("Vérification du statut impossible : "+verificationError.message);
+    const verifiedCertificate = Array.isArray(verificationData) ? verificationData[0] : verificationData;
+    if(!verifiedCertificate || verifiedCertificate.status!=="approved") {
+      await loadCertificates();
+      throw new Error("Téléchargement bloqué : cette attestation n'est plus approuvée.");
+    }
+    cert.public_description = verifiedCertificate.public_description || "";
+
     showMessage("appMessage","Préparation de l'attestation PDF au format A4 paysage...","info");
     await ensurePdfLibraries();
     await ensureQRCodeLibrary();
