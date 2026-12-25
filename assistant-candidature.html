@@ -35,13 +35,16 @@
 <p class="foot">La génération nécessite que le service IA sécurisé ARSNH soit déployé et configuré. Aucune clé API ne doit être placée dans cette page web.</p>
 </section></div>
 <section class="results" id="results"><h2 style="color:var(--g)">3. Votre dossier de candidature</h2><div id="match" class="score"></div><div class="result-grid">
-<div class="result-card"><h3>CV ciblé</h3><div id="cv" class="output"></div><div class="actions"><button class="btn secondary" onclick="copyOutput('cv')">Copier le CV</button><button class="btn secondary" onclick="downloadOutput('cv','CV-ARSNH.txt')">Télécharger .txt</button></div></div>
-<div class="result-card"><h3>Lettre de motivation</h3><div id="letter" class="output"></div><div class="actions"><button class="btn secondary" onclick="copyOutput('letter')">Copier la lettre</button><button class="btn secondary" onclick="downloadOutput('letter','Lettre-motivation-ARSNH.txt')">Télécharger .txt</button></div></div></div>
-<div class="result-card" style="margin-top:16px"><h3>Analyse et recommandations</h3><div id="analysis" class="output"></div><div class="actions"><button class="btn secondary" onclick="window.print()">Imprimer / Enregistrer en PDF</button></div></div>
+<div class="result-card"><h3>CV ciblé</h3><div id="cv" class="output"></div><div class="actions"><button class="btn secondary" onclick="copyOutput('cv')">Copier</button><button class="btn secondary" onclick="exportWord('cv','CV-ARSNH.docx','Curriculum vitæ')">Word (.docx)</button><button class="btn secondary" onclick="exportPdf('cv','CV-ARSNH.pdf','Curriculum vitæ')">PDF (.pdf)</button><button class="btn secondary" onclick="downloadOutput('cv','CV-ARSNH.txt')">Texte (.txt)</button></div></div>
+<div class="result-card"><h3>Lettre de motivation</h3><div id="letter" class="output"></div><div class="actions"><button class="btn secondary" onclick="copyOutput('letter')">Copier</button><button class="btn secondary" onclick="exportWord('letter','Lettre-motivation-ARSNH.docx','Lettre de motivation')">Word (.docx)</button><button class="btn secondary" onclick="exportPdf('letter','Lettre-motivation-ARSNH.pdf','Lettre de motivation')">PDF (.pdf)</button><button class="btn secondary" onclick="downloadOutput('letter','Lettre-motivation-ARSNH.txt')">Texte (.txt)</button></div></div></div>
+<div class="result-card" style="margin-top:16px"><h3>Analyse et recommandations</h3><div id="analysis" class="output"></div><div class="actions"><button class="btn secondary" onclick="exportWord('analysis','Analyse-ARSNH.docx','Analyse de correspondance')">Word (.docx)</button><button class="btn secondary" onclick="exportPdf('analysis','Analyse-ARSNH.pdf','Analyse de correspondance')">PDF (.pdf)</button><button class="btn secondary" onclick="window.print()">Imprimer le dossier complet</button></div></div>
 </section>
 <p class="foot">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. Ce service est un outil d'aide à la rédaction : il ne garantit ni sélection ni recrutement. Les documents restent sous la responsabilité de leur auteur.</p>
 </main><footer>© ARSNH — Assistant de candidature professionnelle</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
 "use strict";
 const CAREER_API_URL="https://arsnh-candidature-api.moussboukarysabiou.workers.dev/api/generate";
 const $=id=>document.getElementById(id);
@@ -108,6 +111,48 @@ $("match").textContent=readable(d.match_summary)||"Consultez l'analyse détaill�
   status(message,"error");
  }finally{btn.disabled=false;btn.textContent="Analyser l'offre et préparer ma candidature";}
 });
+
+function exportLines(id){
+ const text=$(id)?.textContent?.trim()||"";
+ if(!text)throw new Error("Aucun contenu à exporter.");
+ return text.split(/\\r?\\n/).map(s=>s.trim()).filter((s,i,a)=>s!==""|| (i>0&&a[i-1]!==""));
+}
+window.exportWord=async function(id,filename,title){
+ try{
+  const lib=window.docx;
+  if(!lib?.Document||!lib?.Packer)throw new Error("Le module Word n'est pas chargé. Actualisez la page puis réessayez.");
+  const lines=exportLines(id);
+  const children=[new lib.Paragraph({text:title,heading:lib.HeadingLevel.TITLE,spacing:{after:320}})];
+  for(const line of lines){
+   const heading=/^(PROFIL|FORMATION|ÉTUDES|EXPÉRIENCES?|EXPÉRIENCES PROFESSIONNELLES|COMPÉTENCES|LANGUES|RÉALISATIONS|PROJETS|PUBLICATIONS|OBJECTIF|OBJET|MADAME|MONSIEUR|À L'ATTENTION)/i.test(line)||(/^.{2,65}$/.test(line)&&line===line.toUpperCase()&&!/[.!?]$/.test(line));
+   children.push(new lib.Paragraph({
+    children:[new lib.TextRun({text:line,bold:heading,color:heading?"173B32":"26352E",size:22})],
+    heading:heading?lib.HeadingLevel.HEADING_2:undefined,
+    spacing:{before:heading?220:40,after:heading?100:130},
+    alignment:id==="letter"?lib.AlignmentType.JUSTIFIED:lib.AlignmentType.LEFT
+   }));
+  }
+  const doc=new lib.Document({creator:"ARSNH",title,description:"Document préparé avec l'assistant de candidature ARSNH",sections:[{properties:{page:{margin:{top:1100,right:1150,bottom:1100,left:1150}}},children}]});
+  const blob=await lib.Packer.toBlob(doc);
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  status("Document Word téléchargé. Vous pouvez maintenant le modifier dans Word ou LibreOffice.","info");
+ }catch(e){status(e.message||"Échec de la création du document Word.","error");}
+};
+window.exportPdf=async function(id,filename,title){
+ try{
+  if(typeof window.html2pdf!=="function")throw new Error("Le module PDF n'est pas chargé. Actualisez la page puis réessayez.");
+  const lines=exportLines(id);
+  const wrapper=document.createElement("div");
+  wrapper.style.cssText="width:700px;padding:42px 48px;background:#fff;color:#26352e;font-family:Arial,sans-serif;font-size:12pt;line-height:1.6;overflow-wrap:anywhere";
+  const h=document.createElement("h1");h.textContent=title;h.style.cssText="font-size:19pt;color:#173b32;border-bottom:2px solid #d8a94e;padding-bottom:10px;margin:0 0 22px";
+  wrapper.appendChild(h);
+  for(const line of lines){const p=document.createElement("p");p.textContent=line;p.style.cssText="margin:0 0 9px;white-space:pre-wrap;text-align:"+(id==="letter"?"justify":"left");if(line===line.toUpperCase()&&line.length<65&&!/[.!?]$/.test(line)){p.style.fontWeight="bold";p.style.color="#173b32";p.style.marginTop="14px";}wrapper.appendChild(p);}
+  const opt={margin:[10,10,12,10],filename,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}};
+  await window.html2pdf().set(opt).from(wrapper).save();
+  status("Document PDF téléchargé.","info");
+ }catch(e){status(e.message||"Échec de la création du PDF.","error");}
+};
+
 window.copyOutput=async id=>{try{await navigator.clipboard.writeText($(id).textContent);status("Texte copié.","info");}catch(e){status("Copie impossible sur ce navigateur.","error");}};
 window.downloadOutput=(id,name)=>{const blob=new Blob([$(id).textContent],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);};
 window.addEventListener("error",e=>status("Erreur JavaScript : "+(e.message||"erreur inconnue"),"error"));
