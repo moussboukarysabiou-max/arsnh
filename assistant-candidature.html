@@ -41,10 +41,10 @@
 </section>
 <p class="foot">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. Ce service est un outil d'aide à la rédaction : il ne garantit ni sélection ni recrutement. Les documents restent sous la responsabilité de leur auteur.</p>
 </main><footer>© ARSNH — Assistant de candidature professionnelle</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
 window.arsnhAuthHeaders=async function(){const {data,error}=await window.arsnhDb.auth.getSession();const token=data?.session?.access_token;if(error||!token)throw new Error("Connexion requise : connectez-vous à votre compte ARSNH avant d'utiliser cet assistant. Ouvrez la page Mon portefeuille IA.");return {"Content-Type":"application/json","Authorization":"Bearer "+token};};
-<\/script><script>
+</script><script>
 "use strict";
 /* Après déploiement du Worker Cloudflare, conserver cette URL et vérifier le CORS. */
 const CAREER_API_URL="https://arsnh-candidature-api.moussboukarysabiou.workers.dev/api/generate";
