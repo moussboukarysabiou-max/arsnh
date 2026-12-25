@@ -7,19 +7,21 @@
 const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
 const json=(body,status,headers)=>new Response(JSON.stringify(body),{status,headers});
 async function askGemini(env,prompt,accessToken,toolKey){
+ const supabaseUrl=env.SUPABASE_URL||env.URL_SUPABASE;
  const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(env["CLÉ_API_GEMINI"]);
  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.25,responseMimeType:"application/json"}})});
  const d=await r.json();
  if(!r.ok) throw new Error("Fournisseur IA indisponible ou configuration à vérifier.");
  const t=d.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
  let parsed;try{parsed=JSON.parse(t)}catch{throw new Error("La réponse IA est illisible. Réessayez.")};
- const debit=await fetch(env.SUPABASE_URL+"/rest/v1/rpc/arsnh_ai_consume_credits",{method:"POST",headers:{"Content-Type":"application/json","apikey":env.SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({p_tool_key:toolKey,p_units:1})});
+ const debit=await fetch(supabaseUrl+"/rest/v1/rpc/arsnh_ai_consume_credits",{method:"POST",headers:{"Content-Type":"application/json","apikey":env.SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({p_tool_key:toolKey,p_units:1})});
  const debitData=await debit.json().catch(()=>({}));
  if(!debit.ok)throw new Error(debitData.message||debitData.error||"Crédits insuffisants ou portefeuille non configuré. Aucun résultat ne sera délivré.");
  return parsed;
 }
 export default {async fetch(request,env){
  const allowed=env.ALLOWED_ORIGIN||"https://moussboukarysabiou-max.github.io";
+ const supabaseUrl=env.SUPABASE_URL||env.URL_SUPABASE;
  const origin=request.headers.get("Origin")||"";
  const headers=cors(allowed);
  if(origin&&origin!==allowed)return json({success:false,error:"Origine non autorisée."},403,headers);
@@ -27,11 +29,11 @@ export default {async fetch(request,env){
  const url=new URL(request.url);
  if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze","/api/slides"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
  if(!env["CLÉ_API_GEMINI"])return json({success:false,error:"Le service IA n'est pas configuré."},503,headers);
- if(!env.SUPABASE_URL||!env.SUPABASE_ANON_KEY)return json({success:false,error:"Le contrôle sécurisé du portefeuille n'est pas configuré."},503,headers);
+ if(!supabaseUrl||!env.SUPABASE_ANON_KEY)return json({success:false,error:"Le contrôle sécurisé du portefeuille n'est pas configuré."},503,headers);
  const authorization=request.headers.get("Authorization")||"";
  if(!authorization.startsWith("Bearer "))return json({success:false,error:"Connectez-vous à votre compte ARSNH pour utiliser cet assistant."},401,headers);
  const accessToken=authorization.slice(7);
- const authCheck=await fetch(env.SUPABASE_URL+"/auth/v1/user",{headers:{"apikey":env.SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken}});
+ const authCheck=await fetch(supabaseUrl+"/auth/v1/user",{headers:{"apikey":env.SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken}});
  if(!authCheck.ok)return json({success:false,error:"Session ARSNH invalide ou expirée. Reconnectez-vous."},401,headers);
  try{
   const raw=await request.text();if(raw.length>40000)return json({success:false,error:"Demande trop volumineuse."},413,headers);
