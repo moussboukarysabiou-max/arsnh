@@ -231,7 +231,7 @@ const STAGE_ORDER = ["diagnostic","problematique","objectifs","methodologie","va
 
 function normalizeTheme(value){
  return String(value||"").trim().toLocaleLowerCase("fr")
-  .normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
   .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,180);
 }
 function historyKey(theme){
@@ -338,13 +338,23 @@ function displaySources(sources){
   item.className="source-item";
   const link=document.createElement("a");
   link.textContent="["+(source.id||("S"+(index+1)))+"] "+(source.title||source.titre||"Référence sans titre");
-  const url=source.url||source.link||source.doi&&("https://doi.org/"+source.doi);
-  if(url){
-   link.href=url;
+  const rawUrl=source.url||source.link||(source.doi?("https://doi.org/"+String(source.doi).replace(/^https?:\/\/doi\.org\//i,"")):"");
+  let safeUrl="";
+  if(rawUrl){
+   try{
+    const parsedUrl=new URL(String(rawUrl),window.location.href);
+    if(parsedUrl.protocol==="https:"||parsedUrl.protocol==="http:") safeUrl=parsedUrl.href;
+   }catch(error){
+    safeUrl="";
+   }
+  }
+  if(safeUrl){
+   link.href=safeUrl;
    link.target="_blank";
    link.rel="noopener noreferrer";
   }else{
    link.removeAttribute("href");
+   link.removeAttribute("target");
   }
   item.appendChild(link);
   const meta=document.createElement("p");
