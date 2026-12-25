@@ -6,6 +6,7 @@
  */
 const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
 const json=(body,status,headers)=>new Response(JSON.stringify(body),{status,headers});
+function formatAIOutput(value){if(typeof value==="string")return value;if(value===null||value===undefined)return "";return JSON.stringify(value,null,2);}
 function getGeminiKey(env){return env["CLÉ_API_GEMINI"]||env.GEMINI_API_KEY||env.GOOGLE_API_KEY||"";}
 function getGeminiKeySource(env){return env["CLÉ_API_GEMINI"]?"CLÉ_API_GEMINI":env.GEMINI_API_KEY?"GEMINI_API_KEY":env.GOOGLE_API_KEY?"GOOGLE_API_KEY":"ABSENTE";}
 async function askGemini(env,prompt,accessToken,toolKey,extraParts=[]){
@@ -160,6 +161,6 @@ REQUIREMENTS:
 - simulation: a realistic 8-question mock interview, interviewer prompts, candidate answer guidance, and self-assessment rubric scored 0-2 for relevance, evidence, clarity, structure, concision and professionalism. Explain score interpretation. Include practice schedule.
 - No guarantee of hiring; avoid discriminatory or invasive interview questions. Encourage truthful, concise answers. Return JSON strings only, no markdown fences.`;
   const out=await askGemini(env,prompt,accessToken,"interview");if(!out.summary||!out.questions||!out.simulation)return json({success:false,error:"Réponse IA incomplète."},502,headers);
-  return json({success:true,result:{summary:String(out.summary),questions:String(out.questions),simulation:String(out.simulation)}},200,headers);
+  return json({success:true,result:{summary:formatAIOutput(out.summary),questions:formatAIOutput(out.questions),simulation:formatAIOutput(out.simulation)}},200,headers);
  }catch(e){return json({success:false,error:e.message||"Erreur interne."},502,headers)}
 }};
