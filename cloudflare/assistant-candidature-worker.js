@@ -1,13 +1,13 @@
 /**
  * ARSNH Career AI Worker — CV/lettre + préparation entretien
  * Cloudflare Worker: arsnh-candidature-api
- * Secret: GEMINI_API_KEY
+ * Secret Cloudflare : CLÉ_API_GEMINI
  * Variable texte: ALLOWED_ORIGIN=https://moussboukarysabiou-max.github.io
  */
 const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
 const json=(body,status,headers)=>new Response(JSON.stringify(body),{status,headers});
 async function askGemini(env,prompt,accessToken,toolKey){
- const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(env.GEMINI_API_KEY);
+ const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(env["CLÉ_API_GEMINI"]);
  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.25,responseMimeType:"application/json"}})});
  const d=await r.json();
  if(!r.ok) throw new Error("Fournisseur IA indisponible ou configuration à vérifier.");
@@ -26,7 +26,7 @@ export default {async fetch(request,env){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  const url=new URL(request.url);
  if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze","/api/slides"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
- if(!env.GEMINI_API_KEY)return json({success:false,error:"Le service IA n'est pas configuré."},503,headers);
+ if(!env["CLÉ_API_GEMINI"])return json({success:false,error:"Le service IA n'est pas configuré."},503,headers);
  if(!env.SUPABASE_URL||!env.SUPABASE_ANON_KEY)return json({success:false,error:"Le contrôle sécurisé du portefeuille n'est pas configuré."},503,headers);
  const authorization=request.headers.get("Authorization")||"";
  if(!authorization.startsWith("Bearer "))return json({success:false,error:"Connectez-vous à votre compte ARSNH pour utiliser cet assistant."},401,headers);
