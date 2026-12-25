@@ -337,7 +337,35 @@ if (length(vars_num) > 0) {
 </section>
 </main>
 <footer>ARSNH — Académie de Recherche en Nutrition Humaine<br>Laboratoire pédagogique de gestion et d'analyse des données nutritionnelles.</footer>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+window.arsnhLoadXlsx = window.arsnhLoadXlsx || (() => {
+ let promise=null;
+ return function(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  if(promise)return promise;
+  const sources=["https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js","https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js","https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"];
+  promise=(async()=>{
+   let lastError=null;
+   for(const src of sources){
+    try{
+     await new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      const timer=setTimeout(()=>{script.remove();reject(new Error("Délai dépassé pour "+src));},12000);
+      script.src=src;script.async=true;
+      script.onload=()=>{clearTimeout(timer);window.XLSX?resolve():reject(new Error("SheetJS chargé sans initialisation."));};
+      script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error("Source inaccessible : "+src));};
+      document.head.appendChild(script);
+     });
+     return window.XLSX;
+    }catch(error){lastError=error;}
+   }
+   promise=null;
+   throw new Error("Impossible de charger SheetJS depuis les trois sources. Vérifiez la connexion ou importez un fichier CSV. Détail : "+(lastError?lastError.message:"erreur réseau"));
+  })();
+  return promise;
+ };
+})();
+</script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -485,7 +513,7 @@ function removeDuplicates(){const seen=new Set(),before=records.length;records=r
 function removeMissing(){const before=records.length;records=records.filter(r=>!r.some(missing));$("cleanStatus").textContent=(before-records.length)+" ligne(s) contenant au moins une valeur manquante supprimée(s).";render();}
 function restore(){headers=[...originalHeaders];records=originalRecords.map(r=>[...r]);statisticalLog=[];$("cleanStatus").textContent="La base initialement importée a été restaurée.";render();}
 function clearAll(){headers=[];records=[];originalHeaders=[];originalRecords=[];reportRows=[];statisticalLog=[];pendingWorkbook=null;if(typeof renderDyadMapping==="function")renderDyadMapping();$("fileInput").value="";$("analysisArea").hidden=true;$("sheetChoice").hidden=true;$("status").textContent="Les données ont été effacées.";$("cleanStatus").textContent="";$("categorySelect").innerHTML="";["chiResult","tResult","aResult","chiChart","tChart","aChart","numericChart"].forEach(id=>$(id).innerHTML="");}
-$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;$("status").textContent="Lecture du fichier en cours…";try{if(file.size>ARSNH_IMPORT_LIMITS.maxFileBytes)throw new Error("Fichier trop volumineux : limite de 20 Mio. Fractionnez le fichier ou importez un sous-ensemble.");const ext=file.name.split(".").pop().toLowerCase();if(ext==="csv"||ext==="txt"){const txt=(await file.text()).replace(/^\uFEFF/,"");importRows(parseCSV(txt,detectDelimiter(txt)),file.name);$("sheetChoice").hidden=true;$("status").textContent="Fichier importé : "+file.name;}else if(ext==="xlsx"||ext==="xls"){if(typeof XLSX==="undefined")throw new Error("La bibliothèque Excel n'est pas accessible. Vérifiez Internet ou importez le fichier au format CSV.");pendingWorkbook=XLSX.read(await file.arrayBuffer(),{type:"array",sheetRows:ARSNH_IMPORT_LIMITS.maxRows+1});pendingFileName=file.name;$("sheetSelect").innerHTML=pendingWorkbook.SheetNames.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join("");$("sheetChoice").hidden=false;$("status").textContent="Fichier Excel lu. Choisissez la feuille à importer.";}else throw new Error("Format non pris en charge.");}catch(err){$("status").textContent="Erreur d'importation : "+err.message;}});
+$("fileInput").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;$("status").textContent="Lecture du fichier en cours…";try{if(file.size>ARSNH_IMPORT_LIMITS.maxFileBytes)throw new Error("Fichier trop volumineux : limite de 20 Mio. Fractionnez le fichier ou importez un sous-ensemble.");const ext=file.name.split(".").pop().toLowerCase();if(ext==="csv"||ext==="txt"){const txt=(await file.text()).replace(/^\uFEFF/,"");importRows(parseCSV(txt,detectDelimiter(txt)),file.name);$("sheetChoice").hidden=true;$("status").textContent="Fichier importé : "+file.name;}else if(ext==="xlsx"||ext==="xls"){$("status").textContent="Chargement du moteur Excel…";await window.arsnhLoadXlsx();pendingWorkbook=window.XLSX.read(await file.arrayBuffer(),{type:"array",sheetRows:ARSNH_IMPORT_LIMITS.maxRows+1});pendingFileName=file.name;$("sheetSelect").innerHTML=pendingWorkbook.SheetNames.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join("");$("sheetChoice").hidden=false;$("status").textContent="Fichier Excel lu. Choisissez la feuille à importer.";}else throw new Error("Format non pris en charge.");}catch(err){$("status").textContent="Erreur d'importation : "+err.message;}});
 $("loadSheetBtn").addEventListener("click",()=>{if(!pendingWorkbook)return;try{const name=pendingWorkbook.SheetNames[Number($("sheetSelect").value)],data=XLSX.utils.sheet_to_json(pendingWorkbook.Sheets[name],{header:1,defval:"",raw:false});importRows(data,pendingFileName+"_"+name);$("sheetChoice").hidden=true;$("status").textContent="Feuille importée : "+name;}catch(err){$("status").textContent="Erreur de lecture de la feuille : "+err.message;}});
 $("sampleBtn").addEventListener("click",loadSample);$("clearBtn").addEventListener("click",clearAll);$("categorySelect").addEventListener("change",showCategory);$("numericChartSelect").addEventListener("change",renderNumericChart);
 $("removeDuplicatesBtn").addEventListener("click",removeDuplicates);$("removeMissingBtn").addEventListener("click",removeMissing);$("restoreBtn").addEventListener("click",restore);
@@ -835,7 +863,7 @@ $('runDyadAnalysis').addEventListener('click',runDyadAnalysis);$('resetDyadMap')
 function exportTableRows(root){const out=[];if(!root)return out;root.querySelectorAll('table').forEach((t,idx)=>{if(idx)out.push([]);t.querySelectorAll('tr').forEach(tr=>out.push([...tr.querySelectorAll('th,td')].map(c=>c.innerText.trim())));});return out;}
 function addSheet(wb,name,rows){if(!rows||!rows.length)return;const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=Array.from({length:Math.max(...rows.map(r=>r.length))},(_,i)=>({wch:Math.min(42,Math.max(12,...rows.map(r=>String(r[i]??'').length+2)))}));XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31));}
 function buildExcel(){if(!window.XLSX){throw new Error('La bibliothèque Excel n’est pas chargée. Vérifiez votre connexion Internet puis rechargez la page.');}if(!headers.length||!records.length)throw new Error('Importez d’abord une base de données.');const wb=XLSX.utils.book_new();addSheet(wb,'Base de travail',[headers,...records]);if(reportRows.length)addSheet(wb,'Rapport descriptif',reportRows);if(statisticalLog.length){const sr=[['Analyse','Indicateur','Valeur']];statisticalLog.forEach(item=>item.slice(1).forEach(pair=>sr.push([item[0],pair[0],pair[1]])));addSheet(wb,'Analyses statistiques',sr);}if(dyadLastExport)addSheet(wb,'Concordance mere-enfant',dyadLastExport);const notes=[['Classeur généré par le laboratoire ARSNH'],['Fichier source',currentFileName],['Date de génération',new Date().toLocaleString('fr-FR')],['Note','Les feuilles contiennent des données et tableaux modifiables. Les graphiques peuvent être reconstruits dans Excel à partir des séries de données.'],['Précaution','Vérifier les variables, les critères d’éligibilité, les dénominateurs et les hypothèses avant toute interprétation scientifique.']];addSheet(wb,'Lisez-moi',notes);return wb;}
-$('exportXlsxBtn').addEventListener('click',()=>{try{const wb=buildExcel();XLSX.writeFile(wb,'resultats_arsnh_'+currentFileName+'.xlsx');$('exportStatus').textContent='Classeur Excel téléchargé : données, tableaux descriptifs et analyses disponibles selon les modules exécutés.';}catch(e){$('exportStatus').textContent=e.message;}});
+$('exportXlsxBtn').addEventListener('click',async()=>{try{$('exportStatus').textContent='Chargement du moteur Excel…';await window.arsnhLoadXlsx();const wb=buildExcel();XLSX.writeFile(wb,'resultats_arsnh_'+currentFileName+'.xlsx');$('exportStatus').textContent='Classeur Excel téléchargé : données, tableaux descriptifs et analyses disponibles selon les modules exécutés.';}catch(e){$('exportStatus').textContent=e.message;}});
 function loadScriptOnce(src,test){return new Promise((resolve,reject)=>{if(test()){resolve();return;}const existing=[...document.scripts].find(x=>x.src===src);if(existing){existing.addEventListener('load',()=>test()?resolve():reject(new Error('Bibliothèque Word indisponible.')),{once:true});existing.addEventListener('error',()=>reject(new Error('Impossible de charger la bibliothèque Word.')),{once:true});return;}const sc=document.createElement('script');sc.src=src;sc.onload=()=>test()?resolve():reject(new Error('La bibliothèque Word n’a pas pu être initialisée.'));sc.onerror=()=>reject(new Error('Chargement Word impossible. Vérifiez la connexion Internet.'));document.head.appendChild(sc);});}
 async function svgToPngBytes(svg){const clone=svg.cloneNode(true);const vb=clone.getAttribute('viewBox');let w=900,h=560;if(vb){const a=vb.split(/[ ,]+/).map(Number);if(a.length===4&&a[2]>0&&a[3]>0){w=a[2];h=a[3];}}clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.setAttribute('width',w);clone.setAttribute('height',h);const source=new XMLSerializer().serializeToString(clone);const blob=new Blob([source],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob);try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url;});const canvas=document.createElement('canvas');canvas.width=w*2;canvas.height=h*2;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);const png=await new Promise(res=>canvas.toBlob(res,'image/png'));if(!png)throw new Error('Conversion PNG impossible.');return new Uint8Array(await png.arrayBuffer());}finally{URL.revokeObjectURL(url);}}
 function availableCharts(){const roots=['missingChart','numericChart','categoryChart','chiChart','tChart','aChart','dyadResults','avHist','avBox','avQQ','acpResults'];const found=[];roots.forEach(id=>{const root=$(id);if(root)root.querySelectorAll('svg').forEach((svg,i)=>{const label=svg.getAttribute('aria-label')||svg.querySelector('title')?.textContent||root.closest('.panel,.dyad-result-card')?.querySelector('h2,h3')?.textContent||id;found.push({id:id+'_'+i,label:label.trim(),svg});});});return found;}
