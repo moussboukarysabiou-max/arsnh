@@ -36,7 +36,14 @@ export default {async fetch(request,env){
  if(!authorization.startsWith("Bearer "))return json({success:false,error:"Connectez-vous à votre compte ARSNH pour utiliser cet assistant."},401,headers);
  const accessToken=authorization.slice(7);
  const authCheck=await fetch(supabaseUrl+"/auth/v1/user",{headers:{"apikey":env.SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken}});
- if(!authCheck.ok)return json({success:false,error:"Session ARSNH invalide ou expirée. Reconnectez-vous."},401,headers);
+ if(!authCheck.ok){
+  const authError=await authCheck.json().catch(()=>({}));
+  const detail=String(authError.msg||authError.message||authError.error_description||authError.error||"");
+  if(/invalid api key|api key not found|no api key/i.test(detail)){
+   return json({success:false,error:"Clé Supabase du Worker invalide ou différente de celle du site. Vérifiez que SUPABASE_ANON_KEY correspond à la clé publique du projet ARSNH."},503,headers);
+  }
+  return json({success:false,error:"Supabase refuse le jeton de connexion. La session transmise n'appartient pas au projet ARSNH ou a expiré. Reconnectez-vous au portefeuille IA puis réessayez."},401,headers);
+ }
  try{
   const raw=await request.text();if(raw.length>40000)return json({success:false,error:"Demande trop volumineuse."},413,headers);
   const body=JSON.parse(raw);
