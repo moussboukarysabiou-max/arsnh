@@ -7,6 +7,23 @@
 const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
 const json=(body,status,headers)=>new Response(JSON.stringify(body),{status,headers});
 function formatAIOutput(value){if(typeof value==="string")return value;if(value===null||value===undefined)return "";return JSON.stringify(value,null,2);}
+function parseAIJson(raw){
+ const source=String(raw||"").trim();
+ const candidates=[source,source.replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"").trim()];
+ for(const candidate of candidates){try{return JSON.parse(candidate)}catch{}}
+ const start=source.indexOf("{");
+ if(start>=0){
+  let depth=0,inString=false,escaped=false;
+  for(let i=start;i<source.length;i++){
+   const ch=source[i];
+   if(inString){if(escaped)escaped=false;else if(ch==="\\")escaped=true;else if(ch==='"')inString=false;continue;}
+   if(ch==='"'){inString=true;continue;}
+   if(ch==="{")depth++;
+   else if(ch==="}"&&--depth===0){const fragment=source.slice(start,i+1);try{return JSON.parse(fragment)}catch{}break;}
+  }
+ }
+ throw new Error("Le moteur IA n'a pas renvoyé un JSON complet. Relancez la génération ; si le problème persiste, réduisez la longueur des informations saisies.");
+}
 function getGeminiKey(env){return env["CLÉ_API_GEMINI"]||env.GEMINI_API_KEY||env.GOOGLE_API_KEY||"";}
 function getGeminiKeySource(env){return env["CLÉ_API_GEMINI"]?"CLÉ_API_GEMINI":env.GEMINI_API_KEY?"GEMINI_API_KEY":env.GOOGLE_API_KEY?"GOOGLE_API_KEY":"ABSENTE";}
 async function askGemini(env,prompt,accessToken,toolKey,extraParts=[]){
@@ -17,7 +34,7 @@ async function askGemini(env,prompt,accessToken,toolKey,extraParts=[]){
  const d=await r.json();
  if(!r.ok){const msg=String(d.error?.message||"Erreur fournisseur").replace(/[\r\n]+/g," ").slice(0,260);throw new Error("Gemini a refusé la requête (HTTP "+r.status+"). "+msg); }
  const t=d.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"";
- let parsed;try{parsed=JSON.parse(t)}catch{throw new Error("La réponse IA est illisible. Réessayez.")};
+ const parsed=parseAIJson(t);
  const debit=await fetch(supabaseUrl+"/rest/v1/rpc/arsnh_ai_consume_credits",{method:"POST",headers:{"Content-Type":"application/json","apikey":env.SUPABASE_ANON_KEY,"Authorization":"Bearer "+accessToken},body:JSON.stringify({p_tool_key:toolKey,p_units:1})});
  const debitData=await debit.json().catch(()=>({}));
  if(!debit.ok)throw new Error(debitData.message||debitData.error||"Crédits insuffisants ou portefeuille non configuré. Aucun résultat ne sera délivré.");
