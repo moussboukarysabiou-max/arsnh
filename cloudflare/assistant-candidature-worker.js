@@ -6,9 +6,11 @@
  */
 const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
 const json=(body,status,headers)=>new Response(JSON.stringify(body),{status,headers});
+function getGeminiKey(env){return env.GEMINI_API_KEY||env["CLÉ_API_GEMINI"]||env.GOOGLE_API_KEY||"";}
 async function askGemini(env,prompt,accessToken,toolKey){
  const supabaseUrl=env.SUPABASE_URL||env.URL_SUPABASE;
- const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(env["CLÉ_API_GEMINI"]);
+ const geminiKey=getGeminiKey(env);
+ const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(geminiKey);
  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.25,responseMimeType:"application/json"}})});
  const d=await r.json();
  if(!r.ok) throw new Error("Fournisseur IA indisponible ou configuration à vérifier.");
@@ -28,7 +30,7 @@ export default {async fetch(request,env){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  const url=new URL(request.url);
  if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze","/api/slides"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
- if(!env["CLÉ_API_GEMINI"])return json({success:false,error:"Le service IA n'est pas configuré."},503,headers);
+ if(!getGeminiKey(env))return json({success:false,error:"Clé Gemini absente du Worker. Ajoutez le secret GEMINI_API_KEY dans Cloudflare, puis redéployez."},503,headers);
  if(!supabaseUrl||!env.SUPABASE_ANON_KEY)return json({success:false,error:"Le contrôle sécurisé du portefeuille n'est pas configuré."},503,headers);
  const authorization=request.headers.get("Authorization")||"";
  if(!authorization.startsWith("Bearer "))return json({success:false,error:"Connectez-vous à votre compte ARSNH pour utiliser cet assistant."},401,headers);
