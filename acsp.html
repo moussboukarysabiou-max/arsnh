@@ -391,6 +391,14 @@ form.addEventListener("submit",async function(event){
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
+    /* Compatibilité avec le contrat du Worker ACSP 7.0 */
+    message:theme,
+    question:theme,
+    prompt:theme,
+    query:theme,
+    userMessage:theme,
+    topic:theme,
+    searchQuery:theme,
     theme:theme,
     stage:stage,
     context:context,
