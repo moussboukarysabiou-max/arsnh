@@ -4,7 +4,7 @@
  * Secret: GEMINI_API_KEY
  * Variable texte: ALLOWED_ORIGIN=https://moussboukarysabiou-max.github.io
  */
-const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
+const cors = origin => ({"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type, Authorization","Vary":"Origin","Content-Type":"application/json; charset=utf-8"});
 const json=(body,status,headers)=>new Response(JSON.stringify(body),{status,headers});
 async function askGemini(env,prompt,accessToken,toolKey){
  const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(env.GEMINI_API_KEY);
