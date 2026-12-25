@@ -27,7 +27,8 @@
 <div class="field"><label for="constraints">Préférences et informations utiles</label><textarea id="constraints" maxlength="2500" placeholder="Disponibilité, mobilité, type de contrat, contraintes pertinentes..."></textarea></div>
 </form></section>
 <section class="panel"><h2>2. L'offre ciblée</h2><p class="sub">Collez le texte complet de l'offre pour permettre une analyse précise.</p>
-<div class="field"><label for="offer">Offre d'emploi, de stage ou de consultance *</label><textarea id="offer" maxlength="16000" required placeholder="Collez ici l'offre complète : organisation, poste, missions, qualifications, compétences, lieu, date limite..."></textarea></div>
+<div class="field"><label for="offer">Texte de l'offre (vous pouvez aussi importer un fichier)</label><textarea id="offer" maxlength="16000" placeholder="Collez le texte de l'annonce ou laissez l'assistant le lire depuis un fichier importé."></textarea></div>
+<div class="field"><label for="offerFile">Joindre l'offre — capture d'écran, photo, PDF, Word ou texte</label><input id="offerFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.docx,.txt,text/plain" multiple><p class="sub">Formats : PNG, JPG, WEBP, PDF, DOCX et TXT. Plusieurs captures possibles. Maximum 6 Mo par fichier.</p><div id="fileList" class="sub">Aucun fichier ajouté.</div></div>
 <div class="field"><label for="language">Langue des documents</label><select id="language"><option value="fr">Français</option><option value="en">Anglais</option></select></div>
 <div class="field"><label for="tone">Style de candidature</label><select id="tone"><option value="professionnel, précis et naturel">Professionnel et naturel</option><option value="institutionnel et formel">Institutionnel et formel</option><option value="concis et orienté résultats">Concis et orienté résultats</option></select></div>
 <button class="btn primary" id="generate" type="button">Analyser l'offre et préparer ma candidature</button>
@@ -44,10 +45,26 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
 <script>
 "use strict";
 const CAREER_API_URL="https://arsnh-candidature-api.moussboukarysabiou.workers.dev/api/generate";
 const $=id=>document.getElementById(id);
+let offerImages=[];
+const MAX_FILE_BYTES=6*1024*1024;
+function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");reader.onerror=()=>reject(new Error("Lecture impossible : "+file.name));reader.readAsDataURL(file);});}
+async function extractOfferFile(file){
+ const name=file.name.toLowerCase();
+ if(file.size>MAX_FILE_BYTES)throw new Error(file.name+" dépasse la limite de 6 Mo.");
+ if(file.type.startsWith("image/")){if(!["image/png","image/jpeg","image/webp"].includes(file.type))throw new Error("Format image non pris en charge : "+file.name);return {type:"image",name,mimeType:file.type,data:await fileToBase64(file)};}
+ if(file.type==="application/pdf"||name.endsWith(".pdf")){if(!window.pdfjsLib)throw new Error("Lecture PDF indisponible. Actualisez la page.");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let text="";for(let i=1;i<=Math.min(pdf.numPages,30);i++){const p=await pdf.getPage(i);const c=await p.getTextContent();text+="\n"+c.items.map(x=>x.str).join(" ");}if(!text.trim())throw new Error("PDF scanné ou sans texte : joignez des captures des pages.");return {type:"text",name,text:text.slice(0,14000)};}
+ if(name.endsWith(".docx")){if(!window.mammoth)throw new Error("Lecture Word indisponible. Actualisez la page.");const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});if(!result.value.trim())throw new Error("Aucun texte trouvé dans "+file.name);return {type:"text",name,text:result.value.slice(0,14000)};}
+ if(name.endsWith(".txt")||file.type==="text/plain")return {type:"text",name,text:(await file.text()).slice(0,14000)};
+ throw new Error("Format non accepté : "+file.name);
+}
+$("offerFile").addEventListener("change",async e=>{const files=Array.from(e.target.files||[]);offerImages=[];let extracted=[];try{for(const f of files){status("Lecture du fichier : "+f.name+"…","info");const item=await extractOfferFile(f);if(item.type==="image")offerImages.push(item);else extracted.push("SOURCE : "+item.name+"\n"+item.text);}if(extracted.length)$("offer").value=[$("offer").value.trim(),...extracted].filter(Boolean).join("\n\n");$("fileList").textContent=files.length?files.map(f=>"✓ "+f.name).join(" · "):"Aucun fichier ajouté.";status("Fichiers ajoutés. Vérifiez le texte extrait avant de lancer l'analyse.","info");}catch(err){offerImages=[];$("fileList").textContent="Erreur : "+err.message;status(err.message,"error");e.target.value="";}});
+
 function status(msg,type){const el=$("status");if(el){el.textContent=msg;el.className="status show "+type;}}
 function val(id){return ($(id)?.value||"").trim();}
 let authInitError=null;
@@ -67,8 +84,8 @@ window.arsnhAuthHeaders=async function(){
 $("generate").addEventListener("click",async()=>{
  const required=["name","target","education","experience","offer"];
  for(const id of required){if(!val(id)){status("Champ obligatoire manquant. Complétez le formulaire avant de lancer l'analyse.","error");$(id).focus();return;}}
- if(val("offer").length<250){status("L'offre est trop courte : collez le texte complet de l'annonce (au moins 250 caractères).","error");$("offer").focus();return;}
- const payload={profile:{name:val("name"),email:val("email"),phone:val("phone"),location:val("location"),target:val("target"),education:val("education"),experience:val("experience"),skills:val("skills"),achievements:val("achievements"),constraints:val("constraints")},offer:val("offer"),language:val("language"),tone:val("tone")};
+ if(val("offer").length<250&&!offerImages.length){status("Ajoutez le texte de l'offre ou importez au moins une capture, une photo ou un document.","error");$("offer").focus();return;}
+ const payload={profile:{name:val("name"),email:val("email"),phone:val("phone"),location:val("location"),target:val("target"),education:val("education"),experience:val("experience"),skills:val("skills"),achievements:val("achievements"),constraints:val("constraints")},offer:val("offer"),offer_images:offerImages.map(x=>({mime_type:x.mimeType,data:x.data})),language:val("language"),tone:val("tone")};
  const btn=$("generate");btn.disabled=true;btn.textContent="Vérification de la connexion…";
  try{
   status("Étape 1/2 : vérification de votre connexion ARSNH…","info");
