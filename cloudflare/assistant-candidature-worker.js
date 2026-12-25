@@ -11,7 +11,7 @@ function getGeminiKeySource(env){return env["CLÉ_API_GEMINI"]?"CLÉ_API_GEMINI"
 async function askGemini(env,prompt,accessToken,toolKey){
  const supabaseUrl=env.SUPABASE_URL||env.URL_SUPABASE;
  const geminiKey=getGeminiKey(env);
- const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(geminiKey);
+ const endpoint="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+encodeURIComponent(geminiKey);
  const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.25,responseMimeType:"application/json"}})});
  const d=await r.json();
  if(!r.ok){const msg=String(d.error?.message||"Erreur fournisseur").replace(/[\r\n]+/g," ").slice(0,260);throw new Error("Gemini a refusé la requête (HTTP "+r.status+"). "+msg); }
