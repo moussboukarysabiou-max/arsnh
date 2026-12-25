@@ -22,10 +22,10 @@
 <button class="btn primary" id="go">Créer ma préparation d'entretien</button><div id="status" class="status" role="status" aria-live="polite"></div></section></div>
 <section id="output" class="output"><div class="out"><h2>Votre dossier de préparation</h2><div id="summary" class="answer"></div><div class="actions"><button class="btn secondary" onclick="copy('summary')">Copier</button><button class="btn secondary" onclick="download('summary','Preparation-entretien-ARSNH.txt')">Télécharger la préparation</button></div><h2>Questions et réponses d'entraînement</h2><div id="qa" class="answer"></div><div class="actions"><button class="btn secondary" onclick="copy('qa')">Copier</button><button class="btn secondary" onclick="download('qa','Questions-entretien-ARSNH.txt')">Télécharger les questions</button></div><h2>Simulation et grille d'autoévaluation</h2><div id="simulation" class="answer"></div><div class="actions"><button class="btn secondary" onclick="copy('simulation')">Copier</button><button class="btn secondary" onclick="window.print()">Imprimer / PDF</button></div></div></section>
 <p class="foot">ARSNH — Outil d'aide à la préparation professionnelle. Vérifiez les informations et adaptez les réponses à votre expérience. Évitez de saisir des données personnelles sensibles ou confidentielles.</p></main><footer>© ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
 window.arsnhAuthHeaders=async function(){const {data,error}=await window.arsnhDb.auth.getSession();const token=data?.session?.access_token;if(error||!token)throw new Error("Connexion requise : connectez-vous à votre compte ARSNH avant d'utiliser cet assistant. Ouvrez la page Mon portefeuille IA.");return {"Content-Type":"application/json","Authorization":"Bearer "+token};};
-<\/script><script>
+</script><script>
 "use strict";
 const API="https://arsnh-candidature-api.moussboukarysabiou.workers.dev/api/interview";
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
