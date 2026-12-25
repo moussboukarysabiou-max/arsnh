@@ -42,35 +42,57 @@
 <p class="foot">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. Ce service est un outil d'aide à la rédaction : il ne garantit ni sélection ni recrutement. Les documents restent sous la responsabilité de leur auteur.</p>
 </main><footer>© ARSNH — Assistant de candidature professionnelle</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
-window.arsnhAuthHeaders=async function(){const {data,error}=await window.arsnhDb.auth.getSession();const token=data?.session?.access_token;if(error||!token)throw new Error("Connexion requise : connectez-vous à votre compte ARSNH avant d'utiliser cet assistant. Ouvrez la page Mon portefeuille IA.");return {"Content-Type":"application/json","Authorization":"Bearer "+token};};
-</script><script>
 "use strict";
-/* Après déploiement du Worker Cloudflare, conserver cette URL et vérifier le CORS. */
 const CAREER_API_URL="https://arsnh-candidature-api.moussboukarysabiou.workers.dev/api/generate";
 const $=id=>document.getElementById(id);
-function status(msg,type){$("status").textContent=msg;$("status").className="status show "+type;}
-function val(id){return $(id).value.trim();}
+function status(msg,type){const el=$("status");if(el){el.textContent=msg;el.className="status show "+type;}}
+function val(id){return ($(id)?.value||"").trim();}
+let authInitError=null;
+try{
+ if(!window.supabase?.createClient) throw new Error("La bibliothèque de connexion ARSNH n'a pas pu être chargée. Actualisez la page.");
+ window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
+}catch(e){authInitError=e.message||"Initialisation de la connexion impossible.";}
+window.arsnhAuthHeaders=async function(){
+ if(authInitError)throw new Error(authInitError);
+ if(!window.arsnhDb?.auth)throw new Error("Le module de connexion ARSNH est indisponible. Actualisez la page.");
+ const {data,error}=await window.arsnhDb.auth.getSession();
+ const token=data?.session?.access_token;
+ if(error)throw new Error("Impossible de vérifier votre connexion : "+error.message);
+ if(!token)throw new Error("Vous n'êtes pas connecté. Connectez-vous à votre compte ARSNH, puis revenez sur cet assistant.");
+ return {"Content-Type":"application/json","Authorization":"Bearer "+token};
+};
 $("generate").addEventListener("click",async()=>{
  const required=["name","target","education","experience","offer"];
- for(const id of required){if(!val(id)){status("Veuillez remplir tous les champs obligatoires et coller l'offre complète.","error");$(id).focus();return;}}
- if(val("offer").length<250){status("L'offre semble trop courte. Collez si possible le texte complet de l'annonce.","error");return;}
+ for(const id of required){if(!val(id)){status("Champ obligatoire manquant. Complétez le formulaire avant de lancer l'analyse.","error");$(id).focus();return;}}
+ if(val("offer").length<250){status("L'offre est trop courte : collez le texte complet de l'annonce (au moins 250 caractères).","error");$("offer").focus();return;}
  const payload={profile:{name:val("name"),email:val("email"),phone:val("phone"),location:val("location"),target:val("target"),education:val("education"),experience:val("experience"),skills:val("skills"),achievements:val("achievements"),constraints:val("constraints")},offer:val("offer"),language:val("language"),tone:val("tone")};
- const btn=$("generate");btn.disabled=true;btn.textContent="Analyse en cours…";status("L'assistant examine les critères de l'offre et prépare les documents. Cela peut prendre quelques instants.","info");
+ const btn=$("generate");btn.disabled=true;btn.textContent="Vérification de la connexion…";
  try{
-  const r=await fetch(CAREER_API_URL,{method:"POST",headers:await window.arsnhAuthHeaders(),body:JSON.stringify(payload)});
+  status("Étape 1/2 : vérification de votre connexion ARSNH…","info");
+  const headers=await window.arsnhAuthHeaders();
+  status("Étape 2/2 : connexion établie. Envoi au service IA en cours ; patientez jusqu'à 90 secondes…","info");
+  btn.textContent="Analyse IA en cours…";
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),90000);
+  let r;
+  try{r=await fetch(CAREER_API_URL,{method:"POST",headers,body:JSON.stringify(payload),signal:controller.signal});}
+  finally{clearTimeout(timeout);}
   const data=await r.json().catch(()=>({}));
-  if(!r.ok||!data.success)throw new Error(data.error||"Le service IA n'a pas pu traiter la demande.");
+  if(!r.ok||!data.success)throw new Error(data.error||("Le service a répondu avec le code HTTP "+r.status+"."));
   const d=data.result||{};
-  if(!d.cv||!d.letter||!d.analysis)throw new Error("La réponse du service est incomplète. Réessayez plus tard.");
+  if(!d.cv||!d.letter||!d.analysis)throw new Error("Le service a répondu, mais les documents sont incomplets.");
   $("cv").textContent=d.cv;$("letter").textContent=d.letter;$("analysis").textContent=d.analysis;
-  $("match").textContent=d.match_summary||"Analyse de correspondance disponible dans les recommandations.";
+  $("match").textContent=d.match_summary||"Consultez l'analyse détaillée ci-dessous.";
   $("results").style.display="block";$("results").scrollIntoView({behavior:"smooth"});
-  status("Documents générés. Relisez attentivement chaque information avant utilisation.","info");
- }catch(e){status(e.message.includes("Failed to fetch")?"Le service IA n'est pas encore joignable. Le Worker Cloudflare doit être déployé et sa clé API configurée.":e.message,"error");}
- finally{btn.disabled=false;btn.textContent="Analyser l'offre et préparer ma candidature";}
+  status("Succès : CV, lettre et analyse ont été générés. Vérifiez toutes les informations avant utilisation.","info");
+ }catch(e){
+  let message=e.name==="AbortError"?"Le service IA n'a pas répondu dans les 90 secondes. Réessayez ; si le problème persiste, le Worker ou le fournisseur IA doit être vérifié.":(e.message||"Une erreur inattendue est survenue.");
+  if(message==="Failed to fetch"||message.includes("NetworkError"))message="Connexion au Worker impossible (réseau ou CORS). Vérification technique du service nécessaire.";
+  status(message,"error");
+ }finally{btn.disabled=false;btn.textContent="Analyser l'offre et préparer ma candidature";}
 });
 window.copyOutput=async id=>{try{await navigator.clipboard.writeText($(id).textContent);status("Texte copié.","info");}catch(e){status("Copie impossible sur ce navigateur.","error");}};
 window.downloadOutput=(id,name)=>{const blob=new Blob([$(id).textContent],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);};
+window.addEventListener("error",e=>status("Erreur JavaScript : "+(e.message||"erreur inconnue"),"error"));
+window.addEventListener("unhandledrejection",e=>status("Erreur de connexion : "+(e.reason?.message||"promesse non traitée"),"error"));
 </script>
 </body></html>
