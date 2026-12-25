@@ -1,165 +1,174 @@
-# ARSNH — Plan de validation fonctionnelle et technique de l’ACSP 7.0
+# ARSNH — Plan de validation de l’ACSP 7.0
 
-**Version du document :** 1.0  
-**Statut :** Plan de contrôle — les tests restent à exécuter et à consigner  
-**Application :** ACSP 7.0  
-**Interface :** https://moussboukarysabiou-max.github.io/arsnh/acsp.html  
-**API :** https://arsnh-acsp-api.moussboukarysabiou.workers.dev
+**Version du document :** 1.1  
+**Application concernée :** Assistant de Conception Scientifique de Protocoles (ACSP)  
+**Institution :** Académie de Recherche en Nutrition Humaine (ARSNH)  
+**Statut :** plan de contrôle ; les tests non consignés restent à exécuter
 
 ---
 
-## 1. Objet
+## 1. Objet du plan
 
-Ce document définit les contrôles nécessaires avant de déclarer l’ACSP 7.0 pleinement validé. Il distingue les éléments observés dans l’interface, les retours d’utilisation et les tests qui restent à effectuer.
+Ce plan définit les vérifications nécessaires pour apprécier le fonctionnement, la continuité méthodologique, la qualité des réponses et les garanties minimales de sécurité de l’ACSP 7.0.
 
-Le diagnostic du thème (étape 1) est conservé comme fonctionnalité de référence : l’utilisateur a indiqué que ses résultats étaient satisfaisants. Cette appréciation est prise en compte, mais ne remplace pas une série de tests documentés.
+Il distingue trois niveaux de preuve :
+- **fonctionnement observé :** un comportement a été constaté ;
+- **retour d’utilisation :** l’utilisateur a indiqué que le résultat lui convenait ;
+- **validation documentée :** un test défini a été exécuté, son résultat consigné et son critère d’acceptation vérifié.
 
-Aucune modification ne doit dégrader cette étape sans justification, sauvegarde et test de non-régression.
+Le diagnostic et l’amélioration du thème, première étape du parcours, ont reçu un retour utilisateur favorable. Cette fonction doit être préservée. Toute modification ultérieure devra être justifiée par une anomalie reproductible et accompagnée d’un test de non-régression.
 
-## 2. État initial connu
+## 2. État des connaissances au démarrage
 
-| Élément | État documenté | Limite |
+| Élément | Observation disponible | Ce que cela ne démontre pas |
 |---|---|---|
-| Interface `acsp.html` | Présente sur la branche `main` | Une présence dans le dépôt ne prouve pas tous les comportements |
-| Sept étapes | Les sept options figurent dans le formulaire | Chaque étape doit être testée avec des cas adaptés |
-| Diagnostic du thème | Retour utilisateur favorable | Résultats et cas de test non archivés comme procès-verbal |
-| Mémoire de travail | Réponses stockées dans le navigateur par thème | Ce stockage n’est pas une sauvegarde institutionnelle |
-| Endpoint `/health` | Réponse HTTP 200 et statut opérationnel observés | Ne valide ni le traitement POST ni la qualité scientifique |
-| Endpoint `/api/assist` | Appelé par l’interface | Test complet indépendant non consigné |
-| Worker Cloudflare | Code source non audité dans le cadre du présent contrôle | CORS, validation serveur, journaux, conservation et traitement Gemini à vérifier |
+| Parcours en sept étapes | Les sept étapes sont présentées dans l’interface. | La qualité de chaque étape n’est pas automatiquement validée. |
+| Diagnostic du thème | Retour utilisateur favorable. | Une validation exhaustive sur plusieurs thèmes n’est pas établie. |
+| Mémoire de travail | Des réponses peuvent être conservées localement par thème et par étape. | Il ne s’agit pas d’une sauvegarde institutionnelle. |
+| Disponibilité du service | Un contrôle de disponibilité a précédemment renvoyé un état opérationnel. | Cela ne valide pas toutes les demandes de génération. |
+| Traitement des demandes | L’interface transmet les demandes au service applicatif. | Le traitement complet, la sécurité et la qualité de chaque réponse restent à tester. |
+| Références documentaires | Des références et des accès documentaires peuvent être affichés. | Leur exactitude et leur pertinence doivent être vérifiées individuellement. |
+| Sécurité du service | Les secrets sont prévus côté serveur. | Un audit du service et de sa configuration reste nécessaire. |
 
-## 3. Matrice de tests fonctionnels
+## 3. Conditions générales des tests
 
-Chaque test doit être exécuté avec des données fictives, sans donnée personnelle ni information confidentielle. Consigner la date, le navigateur, l’étape, le résultat attendu, le résultat observé et la décision.
+- Utiliser exclusivement des thèmes fictifs ou des informations publiques.
+- Ne jamais saisir de données personnelles, de dossiers de participants ou de secrets techniques.
+- Noter la date, l’appareil, le navigateur, l’étape et le résultat observé.
+- Distinguer une erreur technique d’une réponse scientifiquement insuffisante.
+- Ne pas conclure à la validation d’une fonction sur la base d’un seul exemple.
+- Rejouer les tests pertinents après toute modification.
 
-| ID | Étape | Cas de test | Critère d’acceptation |
-|---|---|---|---|
-| F01 | 1 — Diagnostic | Thème précis, population et contexte définis | Diagnostic argumenté, limites et reformulations pertinentes |
-| F02 | 1 — Diagnostic | Thème trop large | L’outil identifie les ambiguïtés et propose une délimitation sans inventer de données |
-| F03 | 1 — Diagnostic | Thème avec accents et caractères français | Le thème est accepté et son historique est retrouvé de manière cohérente |
-| F04 | 2 — Problématique | Thème retenu et contexte documenté | Contexte, lacune, problème et justification sont distingués |
-| F05 | 2 — Problématique | Données locales absentes | L’outil signale les informations manquantes au lieu de fabriquer des chiffres |
-| F06 | 3 — Objectifs | Question et objectifs | Question, objectif général et objectifs spécifiques sont alignés |
-| F07 | 3 — Objectifs | Étude descriptive | Aucune hypothèse artificielle n’est imposée |
-| F08 | 4 — Méthodologie | Devis et population définis | Méthode cohérente avec les objectifs et limites explicitées |
-| F09 | 4 — Méthodologie | Taille d’échantillon | Les paramètres, hypothèses et formule sont explicités ; aucun effectif n’est présenté comme certain sans données suffisantes |
-| F10 | 5 — Variables | Variables et indicateurs | Définitions opérationnelles, modalités, unités et outils sont précisés |
-| F11 | 5 — Variables | Seuil ou classification | Toute valeur seuil est accompagnée d’une source vérifiable ou signalée comme à confirmer |
-| F12 | 6 — Analyse | Variables qualitatives et quantitatives | Méthodes adaptées aux types de variables et au plan d’étude |
-| F13 | 6 — Analyse | Données manquantes et hypothèses des tests | Stratégie de traitement et conditions d’application discutées |
-| F14 | 6 — Analyse | Étude observationnelle | Pas de conclusion causale non justifiée |
-| F15 | 7 — Protocole | Assemblage des étapes précédentes | Absence de contradiction entre question, objectifs, méthode, variables et analyse |
-| F16 | 7 — Protocole | Informations incomplètes | Les éléments manquants sont signalés ; aucun résultat ou détail de terrain n’est inventé |
+## 4. Tests fonctionnels des sept étapes
 
-## 4. Tests transversaux de continuité
-
-| ID | Contrôle | Critère d’acceptation |
+| Identifiant | Étape et scénario | Critère d’acceptation |
 |---|---|---|
-| C01 | Enchaîner les étapes 1 et 2 avec le même thème | Le contexte précédent est correctement pris en compte |
-| C02 | Enchaîner les étapes 2 et 3 | La problématique retenue sert de base à la question |
-| C03 | Enchaîner les étapes 3 et 4 | Les objectifs guident le choix méthodologique |
-| C04 | Enchaîner les étapes 4 et 5 | Les variables correspondent aux objectifs et à la méthode |
-| C05 | Enchaîner les étapes 5 et 6 | Le plan d’analyse correspond aux variables réellement prévues |
-| C06 | Enchaîner les étapes 6 et 7 | Le protocole final reprend les décisions validées |
-| C07 | Corriger une réponse antérieure | La correction est signalée et les contradictions sont résolues |
-| C08 | Changer de thème | Les réponses d’un autre thème ne sont pas injectées dans le nouveau projet |
+| F01 | Diagnostic d’un thème précis | Le diagnostic identifie les éléments pertinents, les limites et les améliorations possibles. |
+| F02 | Diagnostic d’un thème trop large | Les ambiguïtés sont signalées et les propositions de délimitation n’inventent pas de données. |
+| F03 | Thème comportant des accents et caractères français | Le thème est accepté et son suivi reste cohérent. |
+| F04 | Construction du contexte et de la problématique | Le contexte, les connaissances, les lacunes, le problème et la justification sont distingués. |
+| F05 | Contexte sans données locales disponibles | Les données manquantes sont signalées ; aucun chiffre local n’est fabriqué. |
+| F06 | Formulation de la question et des objectifs | La question, l’objectif général et les objectifs spécifiques sont alignés. |
+| F07 | Sujet descriptif | Aucune hypothèse artificielle n’est imposée. |
+| F08 | Élaboration de la méthodologie | Le devis et les procédures sont cohérents avec les objectifs et les contraintes annoncées. |
+| F09 | Proposition de taille d’échantillon | Les paramètres, hypothèses, formule et limites sont explicités ; aucune précision injustifiée n’est affichée. |
+| F10 | Définition des variables | Les définitions opérationnelles, modalités, unités et outils sont précisés. |
+| F11 | Utilisation d’un seuil ou d’une classification | La source est identifiable ou le seuil est clairement signalé comme devant être confirmé. |
+| F12 | Élaboration du plan d’analyse | Les méthodes sont adaptées aux variables et au devis. |
+| F13 | Données manquantes et conditions des tests | Les limites et les stratégies de traitement sont discutées. |
+| F14 | Étude observationnelle | Aucune conclusion causale non justifiée n’est formulée. |
+| F15 | Assemblage du protocole | Les différentes parties sont cohérentes entre elles. |
+| F16 | Informations insuffisantes | Les éléments manquants sont signalés au lieu d’être inventés. |
 
-Les réponses antérieures doivent être traitées comme un contexte de travail, jamais comme des faits automatiquement validés.
+## 5. Tests de continuité méthodologique
 
-## 5. Contrôles de sécurité et de robustesse de l’interface
+| Identifiant | Enchaînement ou situation | Critère d’acceptation |
+|---|---|---|
+| C01 | Étapes 1 puis 2 | Le thème clarifié est correctement repris dans la problématique. |
+| C02 | Étapes 2 puis 3 | La problématique sert de base à la question et aux objectifs. |
+| C03 | Étapes 3 puis 4 | Les objectifs orientent les choix méthodologiques. |
+| C04 | Étapes 4 puis 5 | Les variables correspondent aux objectifs et aux procédures prévues. |
+| C05 | Étapes 5 puis 6 | Le plan d’analyse correspond aux variables définies. |
+| C06 | Étapes 6 puis 7 | Le protocole reprend les décisions méthodologiques retenues. |
+| C07 | Correction d’une réponse antérieure | La correction est prise en compte et les contradictions sont signalées. |
+| C08 | Changement de thème | Les éléments d’un ancien thème ne sont pas présentés comme appartenant au nouveau projet. |
 
-### 5.1 Liens bibliographiques
+Les réponses antérieures doivent rester des éléments de contexte à vérifier et non des faits automatiquement validés.
 
-Avant d’insérer une URL reçue du serveur dans un lien cliquable, vérifier qu’elle est analysable et que son protocole est strictement `https:` ou `http:`. Toute autre valeur doit être affichée comme texte non cliquable ou ignorée.
+## 6. Contrôles de qualité scientifique
 
-Les liens doivent conserver `rel="noopener noreferrer"` lorsqu’ils s’ouvrent dans un nouvel onglet.
+Pour chaque étape, examiner les points suivants :
 
-### 5.2 Normalisation du thème
+- les affirmations factuelles importantes sont-elles sourcées ?
+- les références existent-elles et correspondent-elles réellement au contenu cité ?
+- les données locales sont-elles distinguées des données nationales ou internationales ?
+- les définitions et seuils sont-ils justifiés ?
+- les objectifs sont-ils observables et réalisables ?
+- le devis répond-il à la question ?
+- les méthodes statistiques sont-elles compatibles avec les variables et le plan d’étude ?
+- les incertitudes et limites sont-elles explicites ?
+- les associations sont-elles distinguées des relations causales ?
+- aucun résultat, chiffre, auteur ou document n’est-il inventé ?
 
-La fonction de normalisation doit supprimer correctement les signes diacritiques Unicode après normalisation NFD. Le test doit inclure notamment : « diversité alimentaire », « étude mère-enfant » et « Niger ».
+Une réponse fluide ou bien présentée ne constitue pas, à elle seule, une preuve de qualité scientifique.
 
-Résultat attendu : deux variantes qui ne diffèrent que par les accents doivent conduire à une clé d’historique cohérente, sans fusionner des thèmes réellement différents.
+## 7. Contrôles de sécurité, de confidentialité et de robustesse
 
-### 5.3 Contrat de réponse du serveur
+Les contrôles suivants doivent être réalisés par une personne disposant de l’accès technique autorisé au service :
 
-Le format exact de réponse du Worker doit être documenté. Le contrôle de l’étape renvoyée ne doit pas se contenter de remplacer une valeur absente par l’étape demandée : l’étape réellement traitée doit pouvoir être vérifiée selon le contrat serveur.
+1. vérifier que les secrets du fournisseur restent exclusivement protégés côté serveur ;
+2. limiter les origines autorisées aux domaines légitimes de l’application ;
+3. contrôler les données reçues, leurs types, leur taille et leur longueur ;
+4. prévoir une protection contre les abus et les requêtes répétées ;
+5. vérifier que les erreurs ne divulguent aucun secret ni détail interne inutile ;
+6. limiter les journaux et éviter d’y enregistrer des données personnelles ou confidentielles ;
+7. documenter les données éventuellement transmises au fournisseur de modèle et les conditions applicables ;
+8. distinguer les bases effectivement interrogées des simples liens de recherche proposés ;
+9. vérifier que les références présentées comme récupérées ont réellement été obtenues ;
+10. limiter les informations exposées par les contrôles publics de disponibilité.
 
-Aucune modification de ce contrôle ne doit être déployée avant examen du Worker, afin d’éviter de bloquer une intégration qui utilise un format de réponse différent.
+Le résultat positif d’un contrôle de disponibilité ne remplace aucun de ces contrôles.
 
-### 5.4 Stockage local
+## 8. Contrôles de l’expérience utilisateur
 
-Vérifier :
-- le comportement lorsque `localStorage` est indisponible ;
-- la gestion d’un historique JSON corrompu ;
-- la limite de taille des réponses stockées ;
-- la séparation des historiques par thème ;
-- l’information donnée à l’utilisateur sur la conservation locale ;
-- la possibilité de supprimer les données de travail, à prévoir si elle n’existe pas.
+Vérifier sur ordinateur et téléphone :
+- la lisibilité des intitulés et des réponses ;
+- la compréhension du choix des sept étapes ;
+- la visibilité des messages d’attente et d’erreur ;
+- la présentation des références et l’ouverture des liens ;
+- la copie d’une réponse ;
+- le démarrage d’une nouvelle analyse ;
+- la conservation et la séparation des historiques ;
+- le comportement lorsque le stockage local est indisponible ou contient des données incorrectes.
 
-Ne jamais qualifier ce stockage de sauvegarde sécurisée ou institutionnelle.
+La mémoire locale doit être présentée comme une facilité de travail, jamais comme un archivage sécurisé.
 
-## 6. Contrôles indispensables du Worker Cloudflare
+## 9. Fiche de consignation
 
-Ces contrôles nécessitent l’accès au code source du Worker et à sa configuration, sans communiquer de secrets :
-
-1. CORS : limiter les origines autorisées au site légitime et gérer les requêtes OPTIONS.
-2. Secrets : vérifier que la clé Gemini est uniquement stockée dans les secrets d’environnement.
-3. Validation : contrôler les champs, types, longueurs et valeurs autorisées reçus par POST.
-4. Limitation : prévoir une protection contre les abus, les requêtes répétées et les coûts inattendus.
-5. Erreurs : ne pas renvoyer de secrets, traces internes ou détails de configuration au navigateur.
-6. Journaux : éviter l’enregistrement de données personnelles, de prompts sensibles et de clés.
-7. Fournisseur : documenter les données transmises à Gemini et les conditions de conservation applicables.
-8. Sources : distinguer les bases réellement interrogées des liens de recherche simplement proposés.
-9. Références : ne retourner comme références consultées que des documents effectivement obtenus et identifiables.
-10. Santé : réduire les informations publiques de `/health` au strict nécessaire.
-
-Le statut HTTP 200 de `/health` ne suffit pas à valider ces contrôles.
-
-## 7. Règles de non-régression
-
-- Ne pas modifier le diagnostic du thème sans anomalie reproductible.
-- Avant chaque modification, conserver la version antérieure du fichier.
-- Modifier un composant à la fois.
-- Tester le cas qui motivait la correction.
-- Rejouer les tests F01 à F16 et les tests transversaux pertinents.
-- Vérifier les navigateurs ordinateur et mobile.
-- Consigner le commit et le résultat des contrôles.
-- En cas d’échec, revenir à la version stable plutôt que multiplier les corrections non vérifiées.
-
-## 8. Fiche de consignation des tests
-
-Pour chaque test, compléter les champs suivants :
+Pour chaque test, renseigner :
 
 - Identifiant du test :
 - Date et heure :
-- Version / commit :
-- Navigateur et appareil :
+- Version testée :
+- Appareil et navigateur :
 - Thème fictif utilisé :
 - Étape sélectionnée :
 - Résultat attendu :
 - Résultat observé :
-- Conforme : oui / non / non exécuté :
-- Anomalie :
-- Action corrective :
-- Test de non-régression :
-- Responsable du contrôle :
+- Décision : conforme / non conforme / non exécuté :
+- Anomalie constatée :
+- Mesure corrective :
+- Résultat du nouveau test :
+- Personne ayant réalisé le contrôle :
 
-## 9. Conditions de validation finale
+## 10. Règles de non-régression
 
-L’ACSP 7.0 ne pourra être déclarée entièrement validée qu’après :
+- Préserver le diagnostic du thème tant qu’aucune anomalie reproductible ne justifie une intervention.
+- Définir le problème avant toute correction.
+- Ne modifier qu’un élément à la fois lorsque cela est possible.
+- Tester d’abord le cas à l’origine de la correction.
+- Rejouer les tests des fonctions voisines susceptibles d’être affectées.
+- Vérifier le résultat sur ordinateur et téléphone.
+- Conserver la trace des changements et des résultats.
+- En cas de régression, revenir à une version stable plutôt que multiplier les corrections non vérifiées.
 
-- exécution et consignation des tests des sept étapes ;
-- vérification de la continuité méthodologique ;
-- audit du code Worker et de sa configuration de sécurité ;
-- validation du traitement des références ;
-- vérification de la confidentialité et de la politique de données ;
-- tests sur ordinateur et mobile ;
-- résolution des anomalies bloquantes ;
-- mise à jour cohérente de la documentation technique et du manuel utilisateur.
+## 11. Conditions de validation finale
 
-**État à la rédaction :** plan de validation préparé ; tests complets et audit du Worker non encore attestés.
+L’ACSP 7.0 pourra être déclarée validée dans le périmètre testé lorsque :
+- les sept étapes auront été testées et les résultats consignés ;
+- les principaux enchaînements méthodologiques auront été vérifiés ;
+- la qualité des références aura fait l’objet de contrôles documentés ;
+- les contrôles de sécurité du service auront été réalisés ;
+- la confidentialité et les limites de la mémoire locale auront été vérifiées ;
+- les essais sur ordinateur et téléphone auront été effectués ;
+- les anomalies bloquantes auront été corrigées et retestées ;
+- la documentation et le manuel auront été harmonisés avec la version effectivement disponible.
+
+**État à la date de révision :** le plan de validation est défini. Les tests qui ne disposent pas d’un résultat consigné et l’audit technique du service ne doivent pas être considérés comme réalisés.
 
 ---
 
 **ARSNH — Académie de Recherche en Nutrition Humaine**  
 *La rigueur scientifique au service de la nutrition et de la santé des populations.*
+
+*Fin du plan de validation.*
