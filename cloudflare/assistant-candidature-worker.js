@@ -147,7 +147,8 @@ OUTPUT QUALITY:
    return json({success:true,result:{cv:String(out.cv),letter:String(out.letter),analysis:String(out.analysis),match_summary:String(out.match_summary||"")}},200,headers);
   }
   const c=body.candidate||{},offer=String(body.offer||"").trim();
-  if(["name","role","background"].some(k=>!String(c[k]||"").trim())||offer.length<180)return json({success:false,error:"Profil incomplet ou offre trop courte."},400,headers);
+  if(["name","role","background"].some(k=>!String(c[k]||"").trim()))return json({success:false,error:"Profil incomplet : vérifiez le nom, le poste visé et la formation/parcours."},400,headers);
+   if(offer.length<80)return json({success:false,error:"Description de l’offre trop courte : ajoutez au moins 80 caractères décrivant le poste, les missions ou les compétences attendues."},400,headers);
   const clean={name:String(c.name).slice(0,120),role:String(c.role).slice(0,180),level:String(c.level||"").slice(0,100),background:String(c.background).slice(0,7000),strengths:String(c.strengths||"").slice(0,5000),difficulties:String(c.difficulties||"").slice(0,2500),offer:offer.slice(0,15000),interview_type:String(body.interview_type||"Entretien RH").slice(0,100),duration:String(body.duration||"1 heure").slice(0,40)};
   const prompt=`You are ARSNH's ethical professional interview coach. Return ONLY valid JSON with keys summary, questions, simulation. Language: ${body.language==="en"?"English":"French"}.
 CANDIDATE AND JOB DATA: ${JSON.stringify(clean)}
