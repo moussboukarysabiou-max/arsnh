@@ -42,7 +42,6 @@
 </section>
 <p class="foot">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. Ce service est un outil d'aide à la rédaction : il ne garantit ni sélection ni recrutement. Les documents restent sous la responsabilité de leur auteur.</p>
 </main><footer>© ARSNH — Assistant de candidature professionnelle</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -68,14 +67,34 @@ $("offerFile").addEventListener("change",async e=>{const files=Array.from(e.targ
 
 function status(msg,type){const el=$("status");if(el){el.textContent=msg;el.className="status show "+type;}}
 function val(id){return ($(id)?.value||"").trim();}
-let authInitError=null;
-try{
- if(!window.supabase?.createClient) throw new Error("La bibliothèque de connexion ARSNH n'a pas pu être chargée. Actualisez la page.");
- window.arsnhDb=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL");
-}catch(e){authInitError=e.message||"Initialisation de la connexion impossible.";}
+const ARSNH_SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
+const ARSNH_SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
+function loadSupabaseLibrary(){
+ return new Promise((resolve,reject)=>{
+  if(window.supabase?.createClient){resolve(window.supabase);return;}
+  const sources=["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2","https://unpkg.com/@supabase/supabase-js@2"];
+  let index=0;
+  const attempt=()=>{
+   if(window.supabase?.createClient){resolve(window.supabase);return;}
+   if(index>=sources.length){reject(new Error("La bibliothèque de connexion ARSNH est inaccessible depuis les deux serveurs CDN. Vérifiez votre connexion Internet ou réessayez plus tard."));return;}
+   const script=document.createElement("script");
+   script.src=sources[index++];
+   script.async=true;
+   script.onload=()=>window.supabase?.createClient?resolve(window.supabase):attempt();
+   script.onerror=attempt;
+   document.head.appendChild(script);
+  };
+  attempt();
+ });
+}
+window.arsnhDbReady=loadSupabaseLibrary().then(lib=>{
+ window.arsnhDb=lib.createClient(ARSNH_SUPABASE_URL,ARSNH_SUPABASE_KEY);
+ return window.arsnhDb;
+});
 window.arsnhAuthHeaders=async function(){
- if(authInitError)throw new Error(authInitError);
- if(!window.arsnhDb?.auth)throw new Error("Le module de connexion ARSNH est indisponible. Actualisez la page.");
+ let db;
+ try{db=await window.arsnhDbReady;}catch(e){throw new Error(e.message||"Initialisation de la connexion ARSNH impossible.");}
+ if(!db?.auth)throw new Error("Le module de connexion ARSNH est indisponible. Actualisez la page.");
  const {data,error}=await window.arsnhDb.auth.getSession();
  const token=data?.session?.access_token;
  if(error)throw new Error("Impossible de vérifier votre connexion : "+error.message);
