@@ -446,9 +446,19 @@ const ARSNH_IMPORT_LIMITS=Object.freeze({maxFileBytes:20*1024*1024,maxRows:10000
 function normalizeImportRows(data){
  if(!Array.isArray(data)||data.length<2)throw new Error("Le fichier doit contenir un en-tête et au moins une observation.");
  if(data.length-1>ARSNH_IMPORT_LIMITS.maxRows)throw new Error("Import refusé : maximum de 100 000 observations par fichier.");
- if(!Array.isArray(data[0])||data[0].length>ARSNH_IMPORT_LIMITS.maxColumns)throw new Error("Import refusé : maximum de 500 variables par fichier.");
- if((data.length-1)*data[0].length>ARSNH_IMPORT_LIMITS.maxCells)throw new Error("Import refusé : maximum de 2 000 000 de cellules.");
-
+ /* Excel peut conserver une plage utilisée artificiellement large à cause de cellules vides formatées. On retire uniquement les colonnes entièrement vides en fin de feuille, sans toucher aux colonnes contenant une donnée. */
+ let lastUsedColumn=-1;
+ for(const row of data){
+  if(!Array.isArray(row))continue;
+  for(let i=row.length-1;i>lastUsedColumn;i--){
+   if(!missing(row[i])){lastUsedColumn=i;break;}
+  }
+ }
+ if(lastUsedColumn<0)throw new Error("La feuille ne contient aucune donnée exploitable.");
+ const compactData=data.map(row=>Array.isArray(row)?row.slice(0,lastUsedColumn+1):[]);
+ if(!Array.isArray(compactData[0])||compactData[0].length>ARSNH_IMPORT_LIMITS.maxColumns)throw new Error("Import refusé : la feuille contient réellement plus de 500 colonnes renseignées. Vérifiez la structure du classeur.");
+ if((compactData.length-1)*compactData[0].length>ARSNH_IMPORT_LIMITS.maxCells)throw new Error("Import refusé : maximum de 2 000 000 de cellules.");
+ data=compactData;
  const rawHeader=Array.isArray(data[0])?data[0]:[];
  const used=new Set();
  const h=rawHeader.map((v,i)=>{
