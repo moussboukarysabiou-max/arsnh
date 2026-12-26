@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173b32">
 <title>ARSNH ◆ Administration des crédits IA</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f4f6f1;--line:#dfe6df;--ink:#26352e;--muted:#68766e;--red:#963b35}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 Arial,sans-serif;color:var(--ink)}
@@ -61,8 +61,29 @@ label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{widt
 const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 const $=id=>document.getElementById(id);
-if(!window.supabase){$("loginmsg").textContent="Le module de connexion Supabase ne s’est pas chargé. Actualisez la page ou réessayez dans quelques instants.";throw new Error("Supabase JS SDK indisponible");}
-const db=window.supabase.createClient(SUPABASE_URL,KEY);
+const SESSION_KEY="arsnh_admin_session_v1";
+let authSession=null;
+try{authSession=JSON.parse(localStorage.getItem(SESSION_KEY)||"null");}catch(_){authSession=null;}
+function saveSession(session){authSession=session;try{if(session)localStorage.setItem(SESSION_KEY,JSON.stringify(session));else localStorage.removeItem(SESSION_KEY);}catch(_){}}
+async function api(path,options={}){
+ const headers={"apikey":KEY,"Content-Type":"application/json",...(options.headers||{})};
+ if(authSession?.access_token)headers.Authorization="Bearer "+authSession.access_token;
+ let response;
+ try{response=await fetch(SUPABASE_URL+path,{...options,headers});}
+ catch(e){throw new Error("Serveur Supabase inaccessible. Vérifiez la connexion Internet ou les paramètres réseau du navigateur.");}
+ const raw=await response.text();let payload={};try{payload=raw?JSON.parse(raw):{};}catch(_){payload={message:raw};}
+ if(!response.ok)throw new Error(payload.msg||payload.message||payload.error_description||payload.error||("Erreur HTTP "+response.status));
+ return payload;
+}
+const db={
+ auth:{
+  async signInWithPassword({email,password}){try{const session=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password})});saveSession(session);return {data:{user:session.user,session},error:null};}catch(error){return {data:{user:null,session:null},error};}},
+  async getUser(){if(!authSession?.access_token)return {data:{user:null},error:null};try{const user=await api("/auth/v1/user",{method:"GET"});return {data:{user},error:null};}catch(error){saveSession(null);return {data:{user:null},error};}},
+  async signOut(){try{if(authSession?.access_token)await api("/auth/v1/logout",{method:"POST"});}catch(_){}saveSession(null);return {error:null};},
+  onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}};}
+ },
+ async rpc(name,args={}){try{return {data:await api("/rest/v1/rpc/"+encodeURIComponent(name),{method:"POST",body:JSON.stringify(args)}),error:null};}catch(error){return {data:null,error};}}
+};
 let rows=[];
 const money=n=>new Intl.NumberFormat("fr-FR").format(Number(n)||0)+" FCFA";
 const date=s=>s?new Date(s).toLocaleString("fr-FR"):"—";
