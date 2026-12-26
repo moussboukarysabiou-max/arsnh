@@ -160,4 +160,5 @@ $("refresh").onclick=load;$("logout").onclick=async()=>{await db.auth.signOut();
 $("search").addEventListener("input",render);$("statusFilter").onchange=render;$("methodFilter").onchange=render;$("export").onclick=exportCsv;
 db.auth.onAuthStateChange(()=>setTimeout(start,0));start();
 </script>
+<script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
