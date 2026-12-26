@@ -53,4 +53,5 @@ $('diagnose').addEventListener('click',()=>{
  $('prompt').textContent=finalPrompt;$('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(finalPrompt);$('copy').textContent='Copié !';setTimeout(()=>$('copy').textContent='Copier le prompt',1600);}catch(e){alert('Copie indisponible : sélectionnez le prompt puis copiez-le.');}});
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
