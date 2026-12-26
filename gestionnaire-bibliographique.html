@@ -40,4 +40,5 @@ $("ris").onclick=()=>dl("bibliotheque-ARSNH.ris",refs.map(r=>"TY  - JOUR\n"+auth
 $("bib").onclick=()=>dl("bibliotheque-ARSNH.bib",refs.map((r,i)=>{const key=((authorParts(r.authors)[0]||"ref").split(",")[0].replace(/[^A-Za-z0-9]/g,"")+(r.year||"")+(i+1));return "@article{"+key+",\n author={"+(r.authors||"")+"},\n title={"+(r.title||"")+"},\n journal={"+(r.journal||"")+"},\n year={"+(r.year||"")+"},\n volume={"+(r.volume||"")+"},\n number={"+(r.issue||"")+"},\n pages={"+(r.pages||"")+"},\n doi={"+normDOI(r.doi2)+"}\n}"}).join("\n\n"),"application/x-bibtex");
 $("csv").onclick=()=>{const cell=s=>'"'+String(s||"").replace(/"/g,'""')+'"';dl("bibliotheque-ARSNH.csv",[fields,...refs.map(r=>fields.map(k=>r[k]||""))].map(row=>row.map(cell).join(",")).join("\r\n"),"text/csv;charset=utf-8")};
 render();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
