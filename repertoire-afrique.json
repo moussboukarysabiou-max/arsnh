@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
-    "description": "Répertoire panafricain associant les points d’entrée institutionnels nationaux des 54 pays et des ressources continentales/internationales utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
+    "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -372,7 +372,7 @@
       "reports": [
         "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf"
       ],
-      "reference": "INS Niger, Rapport SMART 2022",
+      "reference": "INS Niger, Rapport SMART 2022  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -431,7 +431,7 @@
         "http://stat-niger.org/wp-content/uploads/2020/06/Rapport_Enquete_Smart_2019.pdf",
         "http://stat-niger.org/wp-content/uploads/2020/06/Rapport_Enquete_Smart_2018.pdf"
       ],
-      "reference": "INS Niger, Archives Enquête Nutrition SMART",
+      "reference": "INS Niger, Archives Enquête Nutrition SMART  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -482,7 +482,7 @@
         "http://stat-niger.org/wp-content/uploads/2020/06/EDSN_MICSIV2012Rapportdesynthese.pdf",
         "http://stat-niger.org/wp-content/uploads/2020/06/EDS8MICS2006.pdf"
       ],
-      "reference": "INS Niger, Archives EDS",
+      "reference": "INS Niger, Archives EDS  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -536,7 +536,7 @@
         "https://microdata.insd.bf/index.php/catalog/72/get-microdata",
         "https://microdata.insd.bf/index.php/metadata/export/72/json"
       ],
-      "reference": "Direction de la Nutrition, ENN Burkina Faso 2018, identifiant ENN-2018",
+      "reference": "Direction de la Nutrition, ENN Burkina Faso 2018, identifiant ENN-2018  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -584,7 +584,7 @@
         "https://microdata.insd.bf/index.php/catalog/71/get-microdata",
         "https://microdata.insd.bf/index.php/metadata/export/71/json"
       ],
-      "reference": "Direction de la Nutrition, ENN Burkina Faso 2019, identifiant ENN-2019",
+      "reference": "Direction de la Nutrition, ENN Burkina Faso 2019, identifiant ENN-2019  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -633,7 +633,7 @@
       "reports": [
         "https://www.insd.bf/sites/default/files/2023-09/EDS%20Burkina%20Faso%202021_VF_07-09-23.pdf"
       ],
-      "reference": "INSD et ICF, Enquête Démographique et de Santé du Burkina Faso 2021, publication 2023",
+      "reference": "INSD et ICF, Enquête Démographique et de Santé du Burkina Faso 2021, publication 2023  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -680,7 +680,7 @@
       "reports": [
         "https://www.nda.gov.za/phocadownloadpap/General_Reports/2021-2025/nfnss-report_october-2024.pdf"
       ],
-      "reference": "Simelane et al., National Food and Nutrition Security Survey: National Report, HSRC, 2024",
+      "reference": "Simelane et al., National Food and Nutrition Security Survey: National Report, HSRC, 2024  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
       "lastVerified": "2026-12-18"
     },
@@ -1232,7 +1232,7 @@
       "license": "Conditions de réutilisation à confirmer auprès de l'INS",
       "limitations": "Le portail général n'est pas un jeu de microdonnées ; les rapports et fichiers doivent être identifiés séparément.",
       "reports": [],
-      "reference": "INS Niger — site institutionnel",
+      "reference": "INS Niger — site institutionnel  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "a_verifier"
     },
     {
@@ -1273,7 +1273,7 @@
       "license": "Conditions de réutilisation à vérifier document par document",
       "limitations": "Distinguer les analyses secondaires des données primaires et vérifier les sources citées.",
       "reports": [],
-      "reference": "PNIN Niger — portail national",
+      "reference": "PNIN Niger — portail national  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "a_verifier"
     },
     {
@@ -1313,7 +1313,7 @@
       "license": "Conditions de diffusion et réutilisation à confirmer auprès de l'INSD",
       "limitations": "La présence d'un indicateur ou d'un fichier dépend de l'enquête et de sa documentation.",
       "reports": [],
-      "reference": "INSD Burkina Faso — portail institutionnel",
+      "reference": "INSD Burkina Faso — portail institutionnel  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "a_verifier"
     },
     {
@@ -1350,7 +1350,7 @@
       "license": "Conditions de réutilisation à confirmer auprès du ministère",
       "limitations": "Ne pas considérer une page institutionnelle comme preuve qu'un protocole particulier est en vigueur.",
       "reports": [],
-      "reference": "Ministère de la Santé — Burkina Faso",
+      "reference": "Ministère de la Santé — Burkina Faso  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "a_verifier"
     },
     {
@@ -2636,7 +2636,7 @@
       "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
       "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
       "reports": [],
-      "reference": "IAOS/ISI, National Statistical Offices — entrée relative au National Statistics and Evaluation Office (Eritrea) ; adresse directe non confirmée.",
+      "reference": "IAOS/ISI, National Statistical Offices — entrée relative au National Statistics and Evaluation Office (Eritrea) ; adresse directe non confirmée.  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "a_verifier",
       "lastVerified": null
     },
@@ -3962,6 +3962,352 @@
       ],
       "reference": "Africa CDC. Systems & Dashboards et annonce du Central Data Repository — pages officielles consultées le 26 décembre 2026.",
       "status": "a_verifier",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-WHO-AFRO-RDHUB",
+      "name": "WHO African Region — Regional Health Data Hub (RDHUB)",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Organisation mondiale de la Santé — Bureau régional de l’Afrique (OMS AFRO)",
+      "type": "Observatoire",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Plateforme régionale de données sanitaires de l’OMS AFRO présentant des indicateurs, profils pays, tendances, tableaux de bord et ressources de connaissance. Le portail distingue des données régionales et des indicateurs nationaux pour les États membres de la Région africaine de l’OMS.",
+      "url": "https://data.afro.who.int/",
+      "coverage": "Région africaine de l’OMS (47 États membres) ; disponibilité par pays et indicateur",
+      "dataTypes": [
+        "Tableaux de bord",
+        "Indicateurs sanitaires",
+        "Profils pays",
+        "Tendances temporelles",
+        "Bibliothèque de connaissances"
+      ],
+      "indicators": [
+        "Couverture des services de santé",
+        "Santé maternelle et infantile",
+        "Maladies transmissibles",
+        "Surveillance épidémiologique",
+        "Mortalité et facteurs de risque"
+      ],
+      "years": [],
+      "frequency": "Actualisation selon les indicateurs et systèmes de notification",
+      "methods": [
+        "Compilation de données nationales",
+        "Surveillance et notification des États membres",
+        "Estimations et séries harmonisées selon indicateur"
+      ],
+      "access": "Consultation publique du portail ; vérifier les options d’export et les métadonnées de chaque indicateur.",
+      "license": "Conditions OMS AFRO et sources primaires indiquées pour chaque indicateur.",
+      "limitations": "Le périmètre OMS AFRO (47 États) n’est pas identique au périmètre géographique des 54 pays africains. Vérifier la couverture et les définitions avant comparaison.",
+      "reports": [
+        "https://data.afro.who.int/home/partnerplatforms",
+        "https://data.afro.who.int/home/healthtopics"
+      ],
+      "reference": "OMS AFRO. Regional Health Data Hub (RDHUB), portail officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-WAHO-DATA",
+      "name": "Organisation Ouest Africaine de la Santé — Portail d’information sanitaire",
+      "country": "Afrique",
+      "region": "Afrique de l'Ouest",
+      "institution": "Organisation Ouest Africaine de la Santé (OOAS/WAHO)",
+      "type": "Base de données",
+      "domains": [
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail régional d’information sanitaire de l’OOAS/WAHO. Il présente des tableaux de bord, alertes de surveillance, maladies prioritaires et indicateurs déclarés par les pays de la région. La page consultée affichait un suivi hebdomadaire des notifications de surveillance intégrée des maladies.",
+      "url": "https://data.wahooas.org/",
+      "coverage": "15 États membres de la CEDEAO ; couverture et déclaration variables selon semaine et indicateur",
+      "dataTypes": [
+        "Tableaux de bord",
+        "Alertes épidémiologiques",
+        "Données de surveillance",
+        "Indicateurs pays"
+      ],
+      "indicators": [
+        "Maladies à potentiel épidémique",
+        "Alertes de surveillance",
+        "Cas et décès notifiés",
+        "Indicateurs de santé publique"
+      ],
+      "years": [],
+      "frequency": "Mise à jour selon la notification des pays ; affichage hebdomadaire",
+      "methods": [
+        "Surveillance intégrée des maladies et riposte",
+        "Agrégation régionale des notifications nationales"
+      ],
+      "access": "Portail public ; tableaux de bord et pages de surveillance accessibles en ligne.",
+      "license": "Vérifier les conditions de réutilisation et la confidentialité des données de surveillance.",
+      "limitations": "Les données déclarées peuvent être incomplètes ou tardives. Une absence de notification ne signifie pas absence de cas. La couverture régionale suit les États membres et ne correspond pas nécessairement aux 16 pays géographiques d’Afrique de l’Ouest.",
+      "reports": [
+        "https://data.wahooas.org/en/dashboard",
+        "https://data.wahooas.org/en/outbreaks"
+      ],
+      "reference": "OOAS/WAHO. WAHO Health Information Portal, portail officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-CILSS-PORTAIL-INTEGRE",
+      "name": "CILSS — Portail intégré des plateformes numériques",
+      "country": "Afrique",
+      "region": "Afrique de l'Ouest",
+      "institution": "Comité permanent Inter-États de Lutte contre la Sécheresse dans le Sahel (CILSS), avec CEDEAO et CORAF",
+      "type": "Portail documentaire",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Nutrition"
+      ],
+      "description": "Portail régional regroupant des plateformes numériques développées dans le cadre du Programme de Résilience du Système Alimentaire (FSRP). Il vise l’accès harmonisé aux services numériques de conseil, d’information agricole et de prévention/gestion des crises agricoles et alimentaires en Afrique de l’Ouest.",
+      "url": "http://portailintegre.cilss.int/en/about-us",
+      "coverage": "Sahel et Afrique de l’Ouest ; couverture selon les plateformes et pays participants",
+      "dataTypes": [
+        "Portails thématiques",
+        "Services numériques",
+        "Informations agroclimatiques",
+        "Publications et outils d’aide à la décision"
+      ],
+      "indicators": [
+        "Résilience des systèmes alimentaires",
+        "Information agricole",
+        "Risques agroclimatiques",
+        "Prévention des crises alimentaires"
+      ],
+      "years": [],
+      "frequency": "Selon la plateforme intégrée et ses producteurs de données",
+      "methods": [
+        "Intégration de services numériques régionaux",
+        "Harmonisation de plateformes et de données multisectorielles"
+      ],
+      "access": "Portail public de présentation ; accès aux services et données selon les plateformes liées.",
+      "license": "Conditions de chaque plateforme et des producteurs de données.",
+      "limitations": "Le portail intégré n’est pas une base unique et homogène. Examiner chaque plateforme, son producteur, son périmètre et sa documentation.",
+      "reports": [
+        "http://portailintegre.cilss.int/en/publications/regional-report-food-and-nutrition-security-sahel-and-west-africa-2025-rrsan"
+      ],
+      "reference": "CILSS. About the CILSS Integrated Platforms Portal, page officielle consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-AFDB-AIH",
+      "name": "Banque africaine de développement — Africa Information Highway (AIH)",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Banque africaine de développement (BAD), Département des statistiques",
+      "type": "Portail documentaire",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture",
+        "Sécurité alimentaire"
+      ],
+      "description": "Réseau de plateformes nationales de données ouvertes et de portails thématiques reliant les pays africains et des organisations régionales. La BAD décrit l’AIH comme un dispositif de diffusion des statistiques officielles et autres statistiques pour renforcer l’accès public, la qualité, la gestion et la diffusion des données.",
+      "url": "https://www.afdb.org/en/knowledge/statistics/africa-information-highway-aih",
+      "coverage": "54 pays africains et 16 organisations régionales selon la présentation de la BAD ; disponibilité effective selon portail national et thème",
+      "dataTypes": [
+        "Portails nationaux de données ouvertes",
+        "Indicateurs statistiques",
+        "Données thématiques",
+        "Bulletins et publications"
+      ],
+      "indicators": [
+        "Indicateurs de développement",
+        "Statistiques économiques et sociales",
+        "Santé",
+        "Énergie",
+        "Agriculture et infrastructures selon portails"
+      ],
+      "years": [],
+      "frequency": "Dépend des plateformes nationales et thématiques",
+      "methods": [
+        "Réseau de portails nationaux et régionaux",
+        "Diffusion de statistiques officielles et autres statistiques"
+      ],
+      "access": "Page institutionnelle publique ; renvoi vers le portail AIH et les portails nationaux. Accès technique à chaque portail à vérifier.",
+      "license": "Conditions définies par les producteurs nationaux et les portails hébergeant les données.",
+      "limitations": "L’existence du réseau ne garantit pas que tous les pays ou thèmes disposent de données récentes, téléchargeables ou comparables. Le portail central et les portails nationaux doivent être contrôlés séparément.",
+      "reports": [
+        "https://dataportal.opendataforafrica.org/"
+      ],
+      "reference": "BAD. Africa Information Highway (AIH), page institutionnelle officielle consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-SADC-STATDB",
+      "name": "SADC — Statistics Database et annuaires statistiques régionaux",
+      "country": "Afrique",
+      "region": "Afrique australe",
+      "institution": "Communauté de développement de l’Afrique australe (SADC)",
+      "type": "Base de données",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture",
+        "Sécurité alimentaire"
+      ],
+      "description": "Portail de statistiques régionales couvrant notamment la population, la santé, l’éducation, les comptes nationaux, les prix, l’agriculture, l’environnement, le tourisme, les transports, l’énergie, l’eau et les TIC. Des annuaires statistiques régionaux sont proposés au téléchargement.",
+      "url": "https://www.sadc.int/sadc-statistics/statistics-database",
+      "coverage": "États membres de la SADC ; disponibilité selon secteur et édition",
+      "dataTypes": [
+        "Tableaux statistiques",
+        "Annuaires régionaux téléchargeables",
+        "Rapports sectoriels"
+      ],
+      "indicators": [
+        "Démographie",
+        "Santé",
+        "Agriculture",
+        "Économie",
+        "Environnement et ressources"
+      ],
+      "years": [
+        "2023",
+        "2024"
+      ],
+      "frequency": "Éditions périodiques des annuaires et mises à jour selon domaine",
+      "methods": [
+        "Compilation de statistiques nationales",
+        "Harmonisation et publication régionale"
+      ],
+      "access": "Page publique ; annuaires statistiques et rapports téléchargeables.",
+      "license": "Respecter les conditions SADC et citer l’édition et le producteur.",
+      "limitations": "Les éditions, définitions et années de référence diffèrent selon secteur. Vérifier les notes méthodologiques des tableaux.",
+      "reports": [
+        "https://www.sadc.int/pillars/food-security"
+      ],
+      "reference": "SADC. Statistics Database, page officielle consultée le 26 décembre 2026 ; annuaires statistiques régionaux 2023 et 2024 affichés.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-ECOWAP-ME",
+      "name": "CEDEAO — ECOWAP/CAADP, système de suivi-évaluation de la politique agricole régionale",
+      "country": "Afrique",
+      "region": "Afrique de l'Ouest",
+      "institution": "Commission de la Communauté économique des États de l’Afrique de l’Ouest (CEDEAO)",
+      "type": "Observatoire",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail de la politique agricole régionale ECOWAP, avec système de suivi-évaluation, tableau de bord, documentation et indicateurs agricoles. Il permet de suivre les objectifs de la politique agricole régionale et les informations par pays.",
+      "url": "https://ecowap.ecowas.int/",
+      "coverage": "Pays de la CEDEAO ; disponibilité selon indicateur, pays et dispositif de suivi",
+      "dataTypes": [
+        "Tableaux de bord",
+        "Indicateurs agricoles",
+        "Documentation",
+        "Suivi-évaluation"
+      ],
+      "indicators": [
+        "Production agricole",
+        "Valeur ajoutée agricole",
+        "Rendements",
+        "Intrants agricoles",
+        "Commerce et priorités agricoles"
+      ],
+      "years": [],
+      "frequency": "Selon le système de suivi-évaluation et les mises à jour des pays",
+      "methods": [
+        "Suivi-évaluation de politique publique",
+        "Compilation d’indicateurs nationaux et régionaux"
+      ],
+      "access": "Portail public ; tableau de bord et base documentaire accessibles.",
+      "license": "Conditions de la CEDEAO et des producteurs nationaux.",
+      "limitations": "Les indicateurs et leur actualité varient. Examiner les fiches techniques, définitions et millésimes avant comparaison.",
+      "reports": [
+        "https://ecowap.ecowas.int/dashboard",
+        "https://ecowap.ecowas.int/Documentation"
+      ],
+      "reference": "CEDEAO. ECOWAP — portail officiel et système de suivi-évaluation consultés le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-IGAD-FOODSEC",
+      "name": "IGAD — Food Security and Agriculture Production Programme",
+      "country": "Afrique",
+      "region": "Afrique de l'Est",
+      "institution": "Autorité intergouvernementale pour le développement (IGAD)",
+      "type": "Portail documentaire",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Nutrition"
+      ],
+      "description": "Programme régional de l’IGAD consacré à la sécurité alimentaire et à la production agricole, avec des initiatives sur la résilience des systèmes alimentaires, les pratiques agricoles durables et la coopération régionale face aux sécheresses, conflits et chocs climatiques.",
+      "url": "https://igad.int/foodsecurity/",
+      "coverage": "Région IGAD ; pays et projets couverts selon les programmes et partenaires",
+      "dataTypes": [
+        "Pages de programme",
+        "Rapports régionaux",
+        "Documents stratégiques",
+        "Informations de projets"
+      ],
+      "indicators": [
+        "Résilience des systèmes alimentaires",
+        "Production agricole",
+        "Sécurité alimentaire",
+        "Nutrition et vulnérabilité selon projets"
+      ],
+      "years": [],
+      "frequency": "Publications et mises à jour selon projets",
+      "methods": [
+        "Coordination régionale",
+        "Programmes multisectoriels",
+        "Analyses et rapports partenaires"
+      ],
+      "access": "Page institutionnelle publique ; rapports et documents accessibles selon publication.",
+      "license": "Conditions IGAD et des organismes partenaires pour chaque document.",
+      "limitations": "Il s’agit d’un portail de programme et de publications, non d’une base régionale harmonisée de microdonnées. Vérifier chaque rapport et son périmètre.",
+      "reports": [
+        "https://igad.int/igad-food-and-nutrition-security-strategy-2025-2034/"
+      ],
+      "reference": "IGAD. Food Security and Agriculture Production Programme, page officielle consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-DESTATS-NSO-DIRECTORY",
+      "name": "Destatis — annuaire des offices nationaux de statistique africains",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Statistisches Bundesamt (Destatis), Office fédéral allemand de la statistique",
+      "type": "Répertoire institutionnel",
+      "domains": [
+        "Démographie et statistiques",
+        "Recherche scientifique"
+      ],
+      "description": "Annuaire institutionnel recensant par ordre alphabétique les offices nationaux de statistique africains et les adresses web publiées pour ces institutions. Il constitue une source secondaire de repérage et de contrôle croisé des noms et liens nationaux, sans remplacer la vérification directe des portails.",
+      "url": "https://www.destatis.de/EN/Service/Address-Book/africa.html",
+      "coverage": "Offices nationaux de statistique africains répertoriés par Destatis ; liste non exhaustive des institutions sectorielles",
+      "dataTypes": [
+        "Répertoire d’institutions",
+        "Liens institutionnels"
+      ],
+      "indicators": [],
+      "years": [],
+      "frequency": "Mise à jour selon Destatis",
+      "methods": [
+        "Compilation d’adresses institutionnelles nationales"
+      ],
+      "access": "Page publique consultable sans authentification.",
+      "license": "Conditions de réutilisation Destatis ; citer l’annuaire comme source secondaire.",
+      "limitations": "La liste ne couvre pas les ministères sectoriels, instituts de santé, observatoires nutritionnels ou toutes les institutions nationales. Les adresses doivent être recontrôlées directement.",
+      "reports": [],
+      "reference": "Destatis. African national statistical offices, annuaire officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
       "lastVerified": "2026-12-26"
     }
   ],
