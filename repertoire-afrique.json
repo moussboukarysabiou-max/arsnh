@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.0",
+    "version": "1.5.1",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -2636,7 +2636,7 @@
       "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
       "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
       "reports": [],
-      "reference": "IAOS/ISI, National Statistical Offices — entrée relative au National Statistics and Evaluation Office (Eritrea) ; adresse directe non confirmée.  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
+      "reference": "IAOS/ISI, National Statistical Offices — entrée relative au National Statistics and Evaluation Office (Eritrea) ; adresse directe non confirmée. ",
       "status": "a_verifier",
       "lastVerified": null
     },
@@ -4009,7 +4009,58 @@
       ],
       "reference": "OMS AFRO. Regional Health Data Hub (RDHUB), portail officiel consulté le 26 décembre 2026.",
       "status": "verifiee",
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Burkina Faso",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Mali",
+        "Mauritanie",
+        "Niger",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Angola",
+        "Cameroun",
+        "République centrafricaine",
+        "Tchad",
+        "Congo",
+        "République démocratique du Congo",
+        "Guinée équatoriale",
+        "Gabon",
+        "Sao Tomé-et-Principe",
+        "Algérie",
+        "Burundi",
+        "Comores",
+        "Djibouti",
+        "Érythrée",
+        "Éthiopie",
+        "Kenya",
+        "Madagascar",
+        "Malawi",
+        "Maurice",
+        "Mozambique",
+        "Rwanda",
+        "Seychelles",
+        "Somalie",
+        "Soudan du Sud",
+        "Tanzanie",
+        "Ouganda",
+        "Zambie",
+        "Zimbabwe",
+        "Afrique du Sud",
+        "Botswana",
+        "Eswatini",
+        "Lesotho",
+        "Namibie"
+      ]
     },
     {
       "id": "AFR-WAHO-DATA",
@@ -4052,7 +4103,24 @@
       ],
       "reference": "OOAS/WAHO. WAHO Health Information Portal, portail officiel consulté le 26 décembre 2026.",
       "status": "verifiee",
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Mali",
+        "Niger",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Burkina Faso"
+      ]
     },
     {
       "id": "AFR-CILSS-PORTAIL-INTEGRE",
@@ -4095,7 +4163,22 @@
       ],
       "reference": "CILSS. About the CILSS Integrated Platforms Portal, page officielle consultée le 26 décembre 2026.",
       "status": "verifiee",
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Burkina Faso",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Guinée",
+        "Guinée-Bissau",
+        "Mali",
+        "Mauritanie",
+        "Niger",
+        "Sénégal",
+        "Tchad",
+        "Togo"
+      ]
     },
     {
       "id": "AFR-AFDB-AIH",
@@ -4187,7 +4270,25 @@
       ],
       "reference": "SADC. Statistics Database, page officielle consultée le 26 décembre 2026 ; annuaires statistiques régionaux 2023 et 2024 affichés.",
       "status": "verifiee",
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Angola",
+        "Botswana",
+        "Comores",
+        "République démocratique du Congo",
+        "Eswatini",
+        "Lesotho",
+        "Madagascar",
+        "Malawi",
+        "Maurice",
+        "Mozambique",
+        "Namibie",
+        "Seychelles",
+        "Afrique du Sud",
+        "Tanzanie",
+        "Zambie",
+        "Zimbabwe"
+      ]
     },
     {
       "id": "AFR-ECOWAP-ME",
@@ -4232,7 +4333,24 @@
       ],
       "reference": "CEDEAO. ECOWAP — portail officiel et système de suivi-évaluation consultés le 26 décembre 2026.",
       "status": "verifiee",
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Burkina Faso",
+        "Mali",
+        "Niger"
+      ]
     },
     {
       "id": "AFR-IGAD-FOODSEC",
@@ -4276,7 +4394,17 @@
       ],
       "reference": "IGAD. Food Security and Agriculture Production Programme, page officielle consultée le 26 décembre 2026.",
       "status": "verifiee",
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Djibouti",
+        "Érythrée",
+        "Éthiopie",
+        "Kenya",
+        "Somalie",
+        "Soudan du Sud",
+        "Soudan",
+        "Ouganda"
+      ]
     },
     {
       "id": "AFR-DESTATS-NSO-DIRECTORY",
