@@ -58,11 +58,11 @@ label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{widt
 </main>
 <script>
 "use strict";
-const URL="https://srygxdxahdlypgylvkvx.supabase.co";
+const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 const $=id=>document.getElementById(id);
 if(!window.supabase){$("loginmsg").textContent="Le module de connexion Supabase ne s’est pas chargé. Actualisez la page ou réessayez dans quelques instants.";throw new Error("Supabase JS SDK indisponible");}
-const db=window.supabase.createClient(URL,KEY);
+const db=window.supabase.createClient(SUPABASE_URL,KEY);
 let rows=[];
 const money=n=>new Intl.NumberFormat("fr-FR").format(Number(n)||0)+" FCFA";
 const date=s=>s?new Date(s).toLocaleString("fr-FR"):"—";
@@ -134,7 +134,7 @@ function exportCsv(){
  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="arsnh-demandes-rechargement.csv";a.click();URL.revokeObjectURL(url);
 }
-$("connect").addEventListener("click",async()=>{const button=$("connect"),msg=$("loginmsg");msg.className="msg";msg.textContent="Connexion en cours…";button.disabled=true;try{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg.className="msg err";msg.textContent="Saisissez votre adresse e-mail et votre mot de passe.";return;}const {data,error}=await db.auth.signInWithPassword({email,password});if(error){msg.className="msg err";msg.textContent="Échec de connexion : "+error.message;return;}msg.className="msg";msg.textContent="Identifiants acceptés. Vérification des droits administrateur…";await start();}catch(e){msg.className="msg err";msg.textContent="Erreur de connexion : "+(e?.message||String(e));}finally{button.disabled=false;}});
+async function loginAdmin(){const button=$("connect"),msg=$("loginmsg");button.disabled=true;msg.className="msg";msg.textContent="Connexion en cours…";try{if(!window.supabase){throw new Error("La bibliothèque Supabase ne se charge pas. Vérifiez votre connexion Internet ou réessayez.");}const email=$("email").value.trim(),password=$("password").value;if(!email||!password)throw new Error("Saisissez votre adresse e-mail et votre mot de passe.");const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;msg.textContent="Identifiants acceptés. Vérification des droits administrateur…";await start();}catch(e){msg.className="msg err";msg.textContent="Connexion impossible : "+(e?.message||String(e));}finally{button.disabled=false;}}window.loginAdmin=loginAdmin;$("connect").onclick=loginAdmin;
 $("refresh").onclick=load;$("logout").onclick=async()=>{await db.auth.signOut();await start();};
 $("search").addEventListener("input",render);$("statusFilter").onchange=render;$("methodFilter").onchange=render;$("export").onclick=exportCsv;
 db.auth.onAuthStateChange(()=>setTimeout(start,0));start();
