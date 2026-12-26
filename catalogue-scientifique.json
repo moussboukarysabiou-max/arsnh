@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Catalogue scientifique transversal ARSNH",
-    "version": "1.0.0",
-    "updated": "2026-12-22",
-    "record_count": 109,
-    "method": "Index statique construit à partir des modules pédagogiques, références, ressources et fiches panafricaines déjà présentes dans le dépôt ARSNH. Les statuts sont conservés prudemment ; la présence dans ce catalogue ne garantit ni le libre accès intégral ni l'actualité d'une recommandation.",
+    "version": "1.1.0",
+    "updated": "2026-12-26",
+    "record_count": 125,
+    "method": "Index statique construit à partir des modules pédagogiques, références, ressources et fiches panafricaines déjà présentes dans le dépôt ARSNH. Les statuts sont conservés prudemment ; la présence dans ce catalogue ne garantit ni le libre accès intégral ni l'actualité d'une recommandation. Enrichissement du 26 décembre 2026 : ajout de portails institutionnels, bases statistiques et cadres méthodologiques. Leur référencement ne vaut pas validation de chaque série, document ou microdonnée ; contrôler la fiche d'origine, la période, la couverture et les conditions d'accès.",
     "domains": [
       "Nutrition humaine et diététique",
       "Sciences des aliments",
@@ -1213,6 +1213,182 @@
       "url": "https://www.sante.gov.bf/",
       "status": "À vérifier — fiche institutionnelle",
       "origin": "Burkina Faso — Ministère de la Santé du Burkina Faso"
+    },
+    {
+      "id": "REF-UNICEF-DATA-NUTRITION",
+      "type": "Portail documentaire",
+      "title": "UNICEF Data — Nutrition",
+      "description": "Données, estimations et publications sur la nutrition de l’enfant et de la mère. Consulter les notes méthodologiques et les millésimes.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "UNICEF Data — Nutrition Données, estimations et publications sur la nutrition de l’enfant et de la mère. Consulter les notes méthodologiques et les millésimes. Nutrition au cours du cycle de vie",
+      "url": "https://data.unicef.org/topic/nutrition/",
+      "status": "Portail institutionnel — données variables selon pays",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-DHS-DATA",
+      "type": "Portail documentaire",
+      "title": "The DHS Program — Data",
+      "description": "Portail des enquêtes démographiques et de santé. Les rapports sont publics ; l’accès aux fichiers individuels peut nécessiter une demande et une autorisation.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "The DHS Program — Data Portail des enquêtes démographiques et de santé. Les rapports sont publics ; l’accès aux fichiers individuels peut nécessiter une demande et une autorisation. Santé publique et épidémiologie",
+      "url": "https://dhsprogram.com/data/",
+      "status": "Rapports publics — microdonnées sur autorisation",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-WB-WDI",
+      "type": "Base de données",
+      "title": "World Bank — World Development Indicators",
+      "description": "Indicateurs internationaux de développement, population, économie et santé. Vérifier les sources primaires et les ruptures de séries.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "World Bank — World Development Indicators Indicateurs internationaux de développement, population, économie et santé. Vérifier les sources primaires et les ruptures de séries. Recherche, biostatistique et données",
+      "url": "https://databank.worldbank.org/source/world-development-indicators",
+      "status": "Données téléchargeables — définitions à vérifier",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-FAO-FBS",
+      "type": "Base de données",
+      "title": "FAO — Food Balance Sheets",
+      "description": "Bilans alimentaires permettant d’étudier les disponibilités et utilisations alimentaires à l’échelle nationale ; ne pas les assimiler à des enquêtes de consommation individuelle.",
+      "domain": "Sciences des aliments",
+      "keywords": "FAO — Food Balance Sheets Bilans alimentaires permettant d’étudier les disponibilités et utilisations alimentaires à l’échelle nationale ; ne pas les assimiler à des enquêtes de consommation individuelle. Sciences des aliments",
+      "url": "https://www.fao.org/faostat/en/#data/FBS",
+      "status": "Données FAOSTAT — interprétation agrégée",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-FAO-FIES",
+      "type": "Référence scientifique",
+      "title": "FAO — Food Insecurity Experience Scale (FIES)",
+      "description": "Méthode de mesure de l’insécurité alimentaire vécue. Distinguer FIES d’autres échelles, notamment HFIAS, qui ne sont pas interchangeables sans précautions.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "FAO — Food Insecurity Experience Scale (FIES) Méthode de mesure de l’insécurité alimentaire vécue. Distinguer FIES d’autres échelles, notamment HFIAS, qui ne sont pas interchangeables sans précautions. Santé publique et épidémiologie",
+      "url": "https://www.fao.org/in-action/voices-of-the-hungry/fies/en/",
+      "status": "Méthodes et données FAO — consulter les guides",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-GNR",
+      "type": "Portail documentaire",
+      "title": "Global Nutrition Report",
+      "description": "Rapports et profils sur les objectifs, engagements et tendances en nutrition. Examiner la provenance et l’année des estimations.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "Global Nutrition Report Rapports et profils sur les objectifs, engagements et tendances en nutrition. Examiner la provenance et l’année des estimations. Nutrition au cours du cycle de vie",
+      "url": "https://globalnutritionreport.org/",
+      "status": "Rapports et profils — éditions à dater",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-IHME-GBD",
+      "type": "Base de données",
+      "title": "IHME — Global Burden of Disease Results",
+      "description": "Explorateur des estimations Global Burden of Disease. Les résultats sont modélisés et doivent être interprétés avec leurs intervalles d’incertitude.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "IHME — Global Burden of Disease Results Explorateur des estimations Global Burden of Disease. Les résultats sont modélisés et doivent être interprétés avec leurs intervalles d’incertitude. Santé publique et épidémiologie",
+      "url": "https://vizhub.healthdata.org/gbd-results/",
+      "status": "Estimations modélisées — incertitude à rapporter",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-WHO-IRIS",
+      "type": "Portail documentaire",
+      "title": "WHO IRIS — Institutional Repository",
+      "description": "Dépôt institutionnel de publications, rapports techniques, lignes directrices et documents OMS.",
+      "domain": "Transversal — plusieurs domaines",
+      "keywords": "WHO IRIS — Institutional Repository Dépôt institutionnel de publications, rapports techniques, lignes directrices et documents OMS. Transversal — plusieurs domaines",
+      "url": "https://iris.who.int/",
+      "status": "Dépôt institutionnel — vérifier version et date",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-FAOLEX",
+      "type": "Base documentaire",
+      "title": "FAOLEX",
+      "description": "Base de législation nationale relative à l’alimentation, l’agriculture, les ressources naturelles et les domaines connexes.",
+      "domain": "Sciences des aliments",
+      "keywords": "FAOLEX Base de législation nationale relative à l’alimentation, l’agriculture, les ressources naturelles et les domaines connexes. Sciences des aliments",
+      "url": "https://www.fao.org/faolex/",
+      "status": "Base juridique — vérifier statut légal national",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-WFP-VAM",
+      "type": "Portail documentaire",
+      "title": "WFP — Vulnerability Analysis and Mapping (VAM)",
+      "description": "Ressources d’analyse de la sécurité alimentaire et de la vulnérabilité. Les produits et fréquences varient selon les pays.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "WFP — Vulnerability Analysis and Mapping (VAM) Ressources d’analyse de la sécurité alimentaire et de la vulnérabilité. Les produits et fréquences varient selon les pays. Santé publique et épidémiologie",
+      "url": "https://www.wfp.org/vam",
+      "status": "Portail institutionnel — couverture variable",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-IPC",
+      "type": "Référence scientifique",
+      "title": "Integrated Food Security Phase Classification (IPC)",
+      "description": "Cadre commun d’analyse et de classification de l’insécurité alimentaire aiguë et de la malnutrition aiguë ; consulter les analyses datées et leurs zones de couverture.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "Integrated Food Security Phase Classification (IPC) Cadre commun d’analyse et de classification de l’insécurité alimentaire aiguë et de la malnutrition aiguë ; consulter les analyses datées et leurs zones de couverture. Santé publique et épidémiologie",
+      "url": "https://www.ipcinfo.org/",
+      "status": "Cadre méthodologique — analyses contextualisées",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-WHO-AFRO",
+      "type": "Portail institutionnel",
+      "title": "WHO Regional Office for Africa — Publications",
+      "description": "Publications régionales de l’OMS Afrique sur les systèmes de santé, la nutrition et les priorités sanitaires.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "WHO Regional Office for Africa — Publications Publications régionales de l’OMS Afrique sur les systèmes de santé, la nutrition et les priorités sanitaires. Santé publique et épidémiologie",
+      "url": "https://www.afro.who.int/publications",
+      "status": "Portail institutionnel — publications à dater",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-UNDATA",
+      "type": "Base de données",
+      "title": "UNData",
+      "description": "Portail de statistiques des Nations Unies provenant de plusieurs organismes. Les définitions et périodes peuvent différer entre séries.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "UNData Portail de statistiques des Nations Unies provenant de plusieurs organismes. Les définitions et périodes peuvent différer entre séries. Recherche, biostatistique et données",
+      "url": "https://data.un.org/",
+      "status": "Statistiques agrégées — métadonnées à vérifier",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-UN-WPP",
+      "type": "Base de données",
+      "title": "UN Population Division — World Population Prospects",
+      "description": "Estimations et projections démographiques des Nations Unies ; distinguer données observées, estimations et projections.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "UN Population Division — World Population Prospects Estimations et projections démographiques des Nations Unies ; distinguer données observées, estimations et projections. Recherche, biostatistique et données",
+      "url": "https://population.un.org/wpp/",
+      "status": "Estimations et projections — édition à préciser",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-GDD",
+      "type": "Base de données",
+      "title": "Global Dietary Database",
+      "description": "Ressources de recherche sur les apports alimentaires et les indicateurs de consommation à l’échelle internationale ; vérifier les pays, années et modalités d’accès.",
+      "domain": "Nutrition humaine et diététique",
+      "keywords": "Global Dietary Database Ressources de recherche sur les apports alimentaires et les indicateurs de consommation à l’échelle internationale ; vérifier les pays, années et modalités d’accès. Nutrition humaine et diététique",
+      "url": "https://www.globaldietarydatabase.org/",
+      "status": "Accès et couverture selon projet",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-INFOODS-DIR",
+      "type": "Répertoire documentaire",
+      "title": "FAO/INFOODS — Food Composition Database Directory",
+      "description": "Point d’entrée vers les tables et bases de composition alimentaire nationales et régionales ; contrôler la représentativité des aliments locaux.",
+      "domain": "Sciences des aliments",
+      "keywords": "FAO/INFOODS — Food Composition Database Directory Point d’entrée vers les tables et bases de composition alimentaire nationales et régionales ; contrôler la représentativité des aliments locaux. Sciences des aliments",
+      "url": "https://www.fao.org/infoods/infoods/tables-and-databases/en/",
+      "status": "Répertoire — tables à examiner individuellement",
+      "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
     }
   ]
 }
