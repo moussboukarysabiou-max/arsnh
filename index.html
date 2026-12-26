@@ -434,6 +434,22 @@ h1,h2{
 }
 .quick-card .btn{background:var(--gold);color:#20332a}
 
+
+/* PARCOURS GUIDÉ — ORIENTATION DES VISITEURS */
+.path-guide{padding:8px 0 54px}
+.path-guide-head{text-align:center;max-width:780px;margin:0 auto 24px}
+.path-guide-head h2{color:var(--green);font-size:clamp(26px,3.5vw,35px);margin:8px 0}
+.path-guide-head p{color:var(--muted);font-size:14px}
+.path-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.path-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;min-height:210px;box-shadow:0 7px 20px rgba(20,55,40,.04)}
+.path-number{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:13px;font-weight:800}
+.path-step h3{font-size:15px;color:var(--green);margin:12px 0 6px}
+.path-step p{font-size:12px;color:var(--muted);margin:0 0 13px}
+.path-step a{margin-top:auto;color:var(--green2);font-size:12px;font-weight:800}
+.path-step a:hover{text-decoration:underline}
+@media(max-width:900px){.path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.path-grid{grid-template-columns:1fr}.path-step{min-height:0}}
+
 /* DOMAINES SCIENTIFIQUES */
 
 .areas{
@@ -737,7 +753,7 @@ if("serviceWorker" in navigator){
       </div>
 
       <nav class="menu-panel" id="mainMenu" aria-label="Navigation principale">
-        <div class="menu-heading">Navigation principale</div>
+        <div class="menu-heading">Découvrir ARSNH</div>
         <a href="index.html"><span class="menu-icon">⌂</span>Accueil</a>
         <a href="a-propos.html"><span class="menu-icon">ℹ</span>À propos de l'ARSNH</a>
         <a href="formations.html"><span class="menu-icon">🎓</span>Formations</a>
@@ -757,7 +773,7 @@ if("serviceWorker" in navigator){
         <a href="recherche-scientifique.html"><span class="menu-icon">🔬</span>Recherche scientifique</a>
 
         <div class="menu-divider"></div>
-        <div class="menu-heading">Plateformes et services</div>
+        <div class="menu-heading">Apprendre et accéder aux plateformes</div>
 
         <a class="menu-feature" href="espace-pedagogique.html">
           <span class="menu-icon">🎓</span>Espace pédagogique
@@ -775,7 +791,7 @@ if("serviceWorker" in navigator){
         <a href="centre-veille-scientifique/"><span class="menu-icon">🔎</span>Centre de veille scientifique</a>
 
         <div class="menu-divider"></div>
-        <div class="menu-heading">Outils et documentation</div>
+        <div class="menu-heading">Rechercher, analyser et consulter</div>
 
         <a href="centre-connaissances.html"><span class="menu-icon">🧠</span>Centre de connaissances</a>
         <a href="encyclopedie-nutrition.html"><span class="menu-icon">📘</span>Encyclopédie de nutrition</a>
@@ -854,6 +870,48 @@ if("serviceWorker" in navigator){
     méthodologiques et des ressources documentaires pour apprendre,
     analyser et contribuer à l'amélioration des connaissances en nutrition.
   </p>
+</section>
+
+
+<!-- PARCOURS GUIDÉ : ORIENTER CHAQUE VISITEUR -->
+<section class="path-guide container" aria-labelledby="pathGuideTitle">
+  <div class="path-guide-head">
+    <span class="section-label">Par où commencer ?</span>
+    <h2 id="pathGuideTitle">Votre parcours sur ARSNH</h2>
+    <p>Choisissez votre objectif. Chaque espace a une fonction précise et vous conduit vers l'étape suivante.</p>
+  </div>
+  <div class="path-grid">
+    <article class="path-step">
+      <span class="path-number">1</span>
+      <h3>Découvrir ARSNH</h3>
+      <p>Comprendre la mission, les domaines scientifiques et le fonctionnement de l'Académie.</p>
+      <a href="a-propos.html">Présenter l'ARSNH →</a>
+    </article>
+    <article class="path-step">
+      <span class="path-number">2</span>
+      <h3>Apprendre</h3>
+      <p>Parcourir les 36 modules, choisir un domaine et suivre les cours à son rythme.</p>
+      <a href="formations.html">Commencer une formation →</a>
+    </article>
+    <article class="path-step">
+      <span class="path-number">3</span>
+      <h3>Rechercher</h3>
+      <p>Explorer les publications, construire une recherche documentaire et consulter les références.</p>
+      <a href="recherche-scientifique.html">Lancer une recherche →</a>
+    </article>
+    <article class="path-step">
+      <span class="path-number">4</span>
+      <h3>Analyser les données</h3>
+      <p>Accéder aux données, aux outils d'analyse et aux espaces de travail scientifique.</p>
+      <a href="data-hub.html">Ouvrir le Data Hub →</a>
+    </article>
+    <article class="path-step">
+      <span class="path-number">5</span>
+      <h3>Consulter les ressources</h3>
+      <p>Retrouver les guides, fiches méthodologiques, bibliothèques et outils pratiques.</p>
+      <a href="centre-connaissances.html">Ouvrir le centre de connaissances →</a>
+    </article>
+  </div>
 </section>
 
 <!-- ACCÈS DIRECT AUX DEUX PLATEFORMES -->
