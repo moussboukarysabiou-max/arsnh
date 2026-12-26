@@ -89,4 +89,5 @@ $("copy").addEventListener("click",async()=>{if(!currentPrompt){buildPrompt();if
 $("download").addEventListener("click",()=>{if(!currentPrompt){buildPrompt();if(!currentPrompt)return;}const blob=new Blob([currentPrompt],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="prompt-arsnh.txt";a.click();URL.revokeObjectURL(url);});
 document.querySelectorAll("[data-example]").forEach(btn=>btn.addEventListener("click",()=>{$("task").value=btn.dataset.example;$("task").scrollIntoView({behavior:"smooth",block:"center"});$("task").focus();}));
 </script>
+<script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
