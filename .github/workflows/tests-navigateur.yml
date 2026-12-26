@@ -2,7 +2,9 @@ name: Tests navigateur ARSNH
 on:
   push:
     paths:
-      - "laboratoire-donnees.html"
+      - "**/*.html"
+      - "**/*.js"
+      - "**/*.css"
       - "tests/**"
       - ".github/workflows/tests-navigateur.yml"
   pull_request:
