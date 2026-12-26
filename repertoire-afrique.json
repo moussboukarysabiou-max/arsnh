@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
-    "description": "Catalogue panafricain couvrant les 54 pays, enrichi d’un point d’entrée institutionnel statistique national par pays lorsque l’adresse est répertoriée. Les liens non contrôlés directement restent signalés À vérifier.",
+    "description": "Répertoire panafricain associant les points d’entrée institutionnels nationaux des 54 pays et des ressources continentales/internationales utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -3341,6 +3341,628 @@
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
       "lastVerified": null
+    },
+    {
+      "id": "AFR-WHO-GHO",
+      "name": "Global Health Observatory (GHO) — portail de données et API",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Organisation mondiale de la Santé (OMS)",
+      "type": "Base de données",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Référentiel mondial de statistiques sanitaires de l’OMS. Le portail permet d’explorer les indicateurs par thème, pays et période. L’API OData permet d’interroger les données programmatiquement. La disponibilité, la définition et l’année de chaque indicateur doivent être contrôlées avant comparaison.",
+      "url": "https://www.who.int/data/gho",
+      "coverage": "Pays africains membres de l’OMS ; disponibilité variable selon l’indicateur",
+      "dataTypes": [
+        "Indicateurs sanitaires",
+        "Séries temporelles",
+        "Métadonnées d’indicateurs",
+        "API OData"
+      ],
+      "indicators": [
+        "Mortalité",
+        "Santé maternelle et infantile",
+        "Maladies transmissibles et non transmissibles",
+        "Couverture sanitaire",
+        "Facteurs de risque"
+      ],
+      "years": [],
+      "frequency": "Selon les indicateurs et les mises à jour de l’OMS",
+      "methods": [
+        "Compilation de données nationales",
+        "Estimations modélisées pour certains indicateurs",
+        "Métadonnées normalisées"
+      ],
+      "access": "Consultation publique ; API OData documentée. Vérifier les conditions et métadonnées de chaque série.",
+      "license": "Conditions de réutilisation de l’OMS et attribution de la source à vérifier pour chaque jeu.",
+      "limitations": "Les indicateurs peuvent provenir de sources, méthodes et périodes différentes. Ne pas assimiler une estimation modélisée à une mesure d’enquête nationale.",
+      "reports": [
+        "https://www.who.int/data/gho/info/gho-odata-api"
+      ],
+      "reference": "OMS. Global Health Observatory ; documentation officielle de l’API OData. Pages consultées le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-UNICEF-MICS",
+      "name": "Multiple Indicator Cluster Surveys (MICS) — catalogue des enquêtes, rapports et microdonnées",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "UNICEF — programme MICS",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Catalogue officiel des enquêtes MICS par pays et par cycle. Les enquêtes couvrent notamment la santé maternelle et infantile, la nutrition, l’alimentation du nourrisson et du jeune enfant, l’eau, l’assainissement, l’éducation et la protection. Le catalogue distingue les rapports, les jeux de données et les produits géospatiaux selon leur disponibilité.",
+      "url": "https://mics.unicef.org/surveys",
+      "coverage": "Plusieurs pays africains ; présence, cycle et disponibilité des fichiers à vérifier pays par pays",
+      "dataTypes": [
+        "Rapports d’enquête",
+        "Microdonnées",
+        "Questionnaires",
+        "Fichiers géospatiaux selon disponibilité"
+      ],
+      "indicators": [
+        "Alimentation du nourrisson et du jeune enfant",
+        "Diversité alimentaire minimale",
+        "Anthropométrie",
+        "Santé maternelle et infantile",
+        "Eau et assainissement"
+      ],
+      "years": [],
+      "frequency": "Cycles d’enquête nationaux ; calendrier variable",
+      "methods": [
+        "Enquête auprès des ménages",
+        "Échantillonnage probabiliste",
+        "Questionnaires standardisés MICS"
+      ],
+      "access": "Catalogue public. Accès aux microdonnées soumis aux conditions et procédures UNICEF propres à chaque enquête.",
+      "license": "Conditions d’accès et de réutilisation définies par UNICEF pour chaque fichier.",
+      "limitations": "Un pays listé ne signifie pas que toutes les éditions disposent de microdonnées téléchargeables. Vérifier le statut de l’enquête et la documentation.",
+      "reports": [],
+      "reference": "UNICEF. MICS Surveys — catalogue officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-DHS-DATA",
+      "name": "The DHS Program — catalogue des enquêtes et jeux de données",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "The DHS Program",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Catalogue des enquêtes démographiques et de santé, enquêtes indicateurs du paludisme et autres opérations DHS. Les ressources comprennent rapports, questionnaires, fichiers de recodage, données GPS et documentation. Les données sont distribuées pour la recherche académique selon les règles d’inscription et d’autorisation du programme.",
+      "url": "https://dhsprogram.com/data/available-datasets.cfm",
+      "coverage": "Pays africains participants ; enquêtes et années variables selon pays",
+      "dataTypes": [
+        "Microdonnées",
+        "Rapports",
+        "Questionnaires",
+        "Données GPS selon autorisation",
+        "Documentation de variables"
+      ],
+      "indicators": [
+        "Anthropométrie et état nutritionnel",
+        "Allaitement et alimentation complémentaire",
+        "Santé maternelle et infantile",
+        "Mortalité",
+        "Fécondité",
+        "Paludisme"
+      ],
+      "years": [],
+      "frequency": "Enquêtes périodiques selon les programmes nationaux",
+      "methods": [
+        "Enquête auprès des ménages",
+        "Plans de sondage complexes",
+        "Pondérations et documentation standardisées"
+      ],
+      "access": "Catalogue public ; téléchargement des microdonnées après création de compte et demande d’accès conforme aux conditions DHS.",
+      "license": "Conditions d’utilisation et de citation du DHS Program ; accès soumis à approbation selon le jeu.",
+      "limitations": "Comparer les indicateurs uniquement après vérification des questionnaires, périodes de référence, populations cibles et changements méthodologiques.",
+      "reports": [
+        "https://dhsprogram.com/data/statcompiler.cfm",
+        "https://dhsprogram.com/data/Guide-to-DHS-Statistics/index.cfm"
+      ],
+      "reference": "The DHS Program. Available Datasets et Data resources — pages officielles consultées le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-FAOSTAT",
+      "name": "FAOSTAT — base statistique de l’alimentation et de l’agriculture",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Organisation des Nations Unies pour l’alimentation et l’agriculture (FAO)",
+      "type": "Base de données",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Base statistique internationale de la FAO couvrant la production végétale et animale, les disponibilités alimentaires, les bilans alimentaires, le commerce, les prix, les intrants et d’autres dimensions des systèmes agroalimentaires. Les séries couvrent plus de 245 pays et territoires, selon le domaine statistique.",
+      "url": "https://www.fao.org/faostat/en/#home",
+      "coverage": "Pays africains et autres pays ; couverture et années variables selon domaine",
+      "dataTypes": [
+        "Séries statistiques téléchargeables",
+        "Indicateurs agrégés",
+        "Données de production et commerce"
+      ],
+      "indicators": [
+        "Production agricole",
+        "Rendements",
+        "Disponibilité alimentaire",
+        "Bilans alimentaires",
+        "Prix",
+        "Commerce agroalimentaire"
+      ],
+      "years": [],
+      "frequency": "Mises à jour variables selon domaine statistique",
+      "methods": [
+        "Collecte auprès des pays",
+        "Compilation statistique internationale",
+        "Estimations et harmonisation selon domaine"
+      ],
+      "access": "Accès public en ligne ; options de consultation et téléchargement selon domaine.",
+      "license": "Consulter les conditions FAO et les notes de citation propres aux jeux de données.",
+      "limitations": "Les données peuvent être estimées, imputées ou révisées. Vérifier définitions, unités, années et notes méthodologiques.",
+      "reports": [
+        "https://www.fao.org/statistics/en"
+      ],
+      "reference": "FAO. FAOSTAT et portail des statistiques de la FAO — pages officielles consultées le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-UNICEF-IYCF",
+      "name": "UNICEF — base mondiale des indicateurs d’alimentation du nourrisson et du jeune enfant (IYCF)",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "UNICEF Data",
+      "type": "Base de données",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Base UNICEF d’estimations nationales et désagrégées des indicateurs recommandés d’alimentation du nourrisson et du jeune enfant. Les données publiées comprennent des réanalyses harmonisées de nombreuses enquêtes DHS et MICS disponibles, notamment pour l’allaitement et l’alimentation complémentaire.",
+      "url": "https://data.unicef.org/resources/dataset/infant-young-child-feeding/",
+      "coverage": "Pays africains disposant de données d’enquête ; couverture à vérifier par indicateur",
+      "dataTypes": [
+        "Bases de données téléchargeables",
+        "Estimations nationales",
+        "Désagrégations infranationales selon disponibilité"
+      ],
+      "indicators": [
+        "Diversité alimentaire minimale",
+        "Régime alimentaire minimum acceptable",
+        "Fréquence minimale des repas",
+        "Allaitement exclusif",
+        "Introduction des aliments solides, semi-solides ou mous"
+      ],
+      "years": [],
+      "frequency": "Mises à jour périodiques ; édition indiquée sur chaque fichier",
+      "methods": [
+        "Réanalyse harmonisée de données DHS et MICS",
+        "Indicateurs standardisés UNICEF/OMS"
+      ],
+      "access": "Données et fichiers publics accessibles depuis la page UNICEF Data.",
+      "license": "Vérifier les conditions UNICEF et les références des enquêtes sources avant réutilisation.",
+      "limitations": "Les estimations harmonisées ne remplacent pas les microdonnées primaires. Vérifier les définitions, notamment les révisions d’indicateurs et la comparabilité historique.",
+      "reports": [
+        "https://data.unicef.org/topic/nutrition/diets/"
+      ],
+      "reference": "UNICEF Data. Infant and young child feeding (IYCF) data, page de données mise à jour en avril 2026 ; consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-JME",
+      "name": "Joint Child Malnutrition Estimates (JME) — estimations conjointes UNICEF/OMS/Banque mondiale",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "UNICEF, Organisation mondiale de la Santé et Banque mondiale",
+      "type": "Base de données",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Série d’estimations conjointes de la malnutrition chez les enfants de moins de cinq ans, produites par le groupe inter-agences UNICEF/OMS/Banque mondiale. Les éditions fournissent des estimations nationales, régionales et mondiales pour le retard de croissance, l’émaciation, le surpoids et l’insuffisance pondérale.",
+      "url": "https://data.unicef.org/resources/jme/",
+      "coverage": "Pays africains ; disponibilité et incertitude propres à chaque indicateur et année",
+      "dataTypes": [
+        "Rapports techniques",
+        "Fichiers Excel téléchargeables",
+        "Estimations modélisées",
+        "Séries historiques"
+      ],
+      "indicators": [
+        "Retard de croissance",
+        "Émaciation",
+        "Émaciation sévère",
+        "Surpoids",
+        "Insuffisance pondérale"
+      ],
+      "years": [
+        "2025"
+      ],
+      "frequency": "Mise à jour environ tous les deux ans",
+      "methods": [
+        "Modélisation statistique inter-agences",
+        "Synthèse d’enquêtes nationales représentatives",
+        "Estimation avec incertitude"
+      ],
+      "access": "Rapports et bases téléchargeables depuis UNICEF Data ; éditions antérieures archivées.",
+      "license": "Conditions de réutilisation des organisations productrices ; citer l’édition JME et la date d’extraction.",
+      "limitations": "Estimations modélisées et non résultats bruts d’une enquête unique. Toujours distinguer année de publication, période des données et intervalles d’incertitude.",
+      "reports": [
+        "https://data.unicef.org/topic/nutrition/malnutrition/"
+      ],
+      "reference": "UNICEF/OMS/Banque mondiale. Joint Child Malnutrition Estimates, édition 2025 ; portail officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-IPC",
+      "name": "IPC — portail d’analyses de l’insécurité alimentaire aiguë et de la malnutrition aiguë",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Integrated Food Security Phase Classification (IPC) et partenaires nationaux",
+      "type": "Observatoire",
+      "domains": [
+        "Nutrition",
+        "Sécurité alimentaire",
+        "Agriculture"
+      ],
+      "description": "Portail des analyses IPC par pays, zones géographiques, type d’analyse et période de validité. Il diffuse les classifications de l’insécurité alimentaire aiguë et de la malnutrition aiguë, avec rapports, cartes et résultats clés lorsque disponibles.",
+      "url": "https://www.ipcinfo.org/ipc-country-analysis/en/",
+      "coverage": "Pays africains participant au processus IPC/CH ; couverture variable selon cycles d’analyse",
+      "dataTypes": [
+        "Rapports d’analyse",
+        "Cartes",
+        "Classifications par phase",
+        "Tableaux de résultats"
+      ],
+      "indicators": [
+        "Population en phase IPC 3 ou plus",
+        "Phases IPC 1 à 5",
+        "Insécurité alimentaire aiguë",
+        "Malnutrition aiguë",
+        "Populations nécessitant une assistance"
+      ],
+      "years": [],
+      "frequency": "Cycles d’analyse et projections périodiques selon pays",
+      "methods": [
+        "Cadre analytique IPC",
+        "Convergence des preuves multisectorielles",
+        "Consensus technique multi-acteurs"
+      ],
+      "access": "Portail public ; rapports et cartes accessibles selon pays et analyse.",
+      "license": "Vérifier les conditions de reproduction des cartes et rapports IPC.",
+      "limitations": "Les périodes observées et projetées doivent être distinguées. Les analyses ne couvrent pas nécessairement tous les pays ni toutes les zones à chaque cycle.",
+      "reports": [
+        "https://www.ipcinfo.org/"
+      ],
+      "reference": "IPC. IPC Country Analysis — portail officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-WFP-HUNGERMAP",
+      "name": "WFP HungerMap LIVE — système mondial de suivi de l’insécurité alimentaire",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Programme alimentaire mondial (PAM/WFP)",
+      "type": "Observatoire",
+      "domains": [
+        "Sécurité alimentaire",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Plateforme de suivi et d’analyse de la faim et de l’insécurité alimentaire aiguë, intégrant des données de suivi, des sources partenaires, des informations sur les marchés, le climat et des analyses prospectives. L’interface permet d’explorer des pays suivis et des tendances.",
+      "url": "https://hungermap.wfp.org/",
+      "coverage": "Plusieurs pays africains parmi plus de 95 pays suivis ; couverture variable selon couches et indicateurs",
+      "dataTypes": [
+        "Tableaux de bord",
+        "Indicateurs de suivi",
+        "Cartes",
+        "Analyses et projections"
+      ],
+      "indicators": [
+        "Insécurité alimentaire aiguë",
+        "Population en situation de crise ou pire",
+        "Tendances de la faim",
+        "Points chauds de l’insécurité alimentaire"
+      ],
+      "years": [],
+      "frequency": "Suivi et actualisation selon indicateur et pays",
+      "methods": [
+        "Suivi de sécurité alimentaire",
+        "Intégration de sources partenaires",
+        "Modélisation et prévisions pour certaines couches"
+      ],
+      "access": "Consultation publique interactive ; disponibilité des données exportables à vérifier selon couche.",
+      "license": "Conditions WFP et des fournisseurs de données ; vérifier les droits de téléchargement et de réutilisation.",
+      "limitations": "Les estimations de suivi et projections ne sont pas équivalentes à une enquête nationale représentative. Vérifier la méthode, la date et la population couverte.",
+      "reports": [
+        "https://www.wfp.org/"
+      ],
+      "reference": "PAM/WFP. HungerMap LIVE — plateforme officielle consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-FEWSNET",
+      "name": "FEWS NET — données de classification de l’insécurité alimentaire aiguë",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Famine Early Warning Systems Network (FEWS NET)",
+      "type": "Base de données",
+      "domains": [
+        "Sécurité alimentaire",
+        "Agriculture"
+      ],
+      "description": "Données actuelles et historiques de classification de l’insécurité alimentaire aiguë, disponibles sous formes géospatiales et graphiques. La page indique des séries régionales remontant à 2009 et des données nationales pour plusieurs pays depuis 2020 ; les publications de données sont mensuelles.",
+      "url": "https://fews.net/data/acute-food-insecurity",
+      "coverage": "Pays et régions africains couverts par FEWS NET ; disponibilité selon pays et période",
+      "dataTypes": [
+        "Shapefiles",
+        "GeoJSON",
+        "Images cartographiques",
+        "Classifications historiques"
+      ],
+      "indicators": [
+        "Classification de l’insécurité alimentaire aiguë",
+        "Sévérité et localisation géographique",
+        "Évolution temporelle"
+      ],
+      "years": [],
+      "frequency": "Publication mensuelle selon la documentation FEWS NET",
+      "methods": [
+        "Analyse intégrée de sécurité alimentaire",
+        "Classification compatible IPC",
+        "Analyse géospatiale"
+      ],
+      "access": "Téléchargement public des fichiers géospatiaux et des produits cartographiques depuis le portail.",
+      "license": "Vérifier les conditions de réutilisation et d’attribution FEWS NET pour chaque produit.",
+      "limitations": "Les classifications FEWS NET sont compatibles IPC mais ne constituent pas automatiquement une analyse IPC officielle. Couverture pays et profondeur historique variables.",
+      "reports": [
+        "https://fews.net/west-africa"
+      ],
+      "reference": "FEWS NET. Acute Food Insecurity Classifications — documentation officielle consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-WORLDPOP",
+      "name": "WorldPop — catalogue de données démographiques spatialisées",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "WorldPop, University of Southampton et partenaires",
+      "type": "Base de données",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé"
+      ],
+      "description": "Catalogue de données géospatiales ouvertes sur la distribution de la population, les structures par âge et sexe, les densités et les estimations maillées. Les jeux peuvent soutenir la planification sanitaire, les dénominateurs de couverture et les analyses spatiales.",
+      "url": "https://www.worldpop.org/datacatalog/",
+      "coverage": "Pays africains selon disponibilité des produits et années",
+      "dataTypes": [
+        "Rasters géospatiaux",
+        "Estimations de population maillées",
+        "Données âge-sexe",
+        "API et métadonnées"
+      ],
+      "indicators": [
+        "Population totale",
+        "Densité de population",
+        "Structures par âge et sexe",
+        "Distribution spatiale de la population"
+      ],
+      "years": [
+        "2015",
+        "2030"
+      ],
+      "frequency": "Versions et millésimes publiés selon projets",
+      "methods": [
+        "Désagrégation spatiale",
+        "Modélisation géostatistique",
+        "Intégration de recensements et covariables"
+      ],
+      "access": "Catalogue public et accès aux fichiers selon licence et produit.",
+      "license": "Licence indiquée sur chaque produit ; vérifier les restrictions et obligations d’attribution.",
+      "limitations": "Estimations modélisées qui ne remplacent pas les résultats officiels de recensement. Résolution, millésime et incertitude varient selon produit.",
+      "reports": [
+        "https://hub.worldpop.org/",
+        "https://www.portal.worldpop.org/demographics/"
+      ],
+      "reference": "WorldPop. Data Catalogue — portail officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-HDX",
+      "name": "Humanitarian Data Exchange (HDX) — catalogue de données humanitaires sur l’Afrique",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "United Nations Office for the Coordination of Humanitarian Affairs (OCHA) — Centre for Humanitarian Data",
+      "type": "Portail documentaire",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Plateforme de découverte et de partage de jeux de données humanitaires. Le catalogue Afrique permet de rechercher des jeux nationaux et régionaux sur les populations, les besoins, les services, la santé, la nutrition, les déplacements et les crises.",
+      "url": "https://data.humdata.org/dataset/?vocab_Topics=africa",
+      "coverage": "Pays africains et jeux régionaux ; couverture dépendante des organisations contributrices",
+      "dataTypes": [
+        "CSV",
+        "XLSX",
+        "GeoJSON",
+        "Shapefiles",
+        "Rasters",
+        "Métadonnées de jeux"
+      ],
+      "indicators": [
+        "Populations affectées",
+        "Déplacements",
+        "Accès aux services",
+        "Indicateurs sanitaires et nutritionnels selon jeu",
+        "Données géographiques"
+      ],
+      "years": [],
+      "frequency": "Mises à jour dépendant du jeu et de l’organisation productrice",
+      "methods": [
+        "Agrégation de jeux de données partenaires",
+        "Métadonnées normalisées",
+        "Contrôle de qualité propre à HDX et aux fournisseurs"
+      ],
+      "access": "Catalogue public ; conditions et formats de téléchargement définis par chaque jeu.",
+      "license": "Licence à vérifier pour chaque jeu ; ne pas supposer que tous les fichiers sont ouverts sous les mêmes conditions.",
+      "limitations": "La qualité, la date, la résolution et la méthodologie varient fortement d’un jeu à l’autre. Lire les métadonnées et la source primaire.",
+      "reports": [
+        "https://data.humdata.org/"
+      ],
+      "reference": "OCHA Centre for Humanitarian Data. HDX Africa datasets — portail consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-WB-MICRODATA",
+      "name": "World Bank Microdata Library — catalogue de microdonnées et enquêtes ménages",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Banque mondiale — Development Data Group",
+      "type": "Portail documentaire",
+      "domains": [
+        "Démographie et statistiques",
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Santé"
+      ],
+      "description": "Bibliothèque de microdonnées regroupant des enquêtes de la Banque mondiale et d’autres organisations. La collection LSMS est particulièrement utile pour l’analyse des conditions de vie, des revenus, de l’agriculture, des dépenses et de la sécurité alimentaire dans plusieurs pays africains.",
+      "url": "https://microdata.worldbank.org/home",
+      "coverage": "Pays africains selon les enquêtes cataloguées ; couverture et accès variables",
+      "dataTypes": [
+        "Microdonnées",
+        "Questionnaires",
+        "Dictionnaires de variables",
+        "Documents méthodologiques"
+      ],
+      "indicators": [
+        "Pauvreté et niveau de vie",
+        "Dépenses et consommation",
+        "Production agricole",
+        "Emploi et revenus",
+        "Sécurité alimentaire selon enquête"
+      ],
+      "years": [],
+      "frequency": "Ajout de catalogues et enquêtes selon disponibilité",
+      "methods": [
+        "Enquêtes ménages",
+        "Enquêtes longitudinales LSMS-ISA",
+        "Plans d’échantillonnage documentés"
+      ],
+      "access": "Catalogue consultable publiquement ; téléchargement soumis aux conditions propres à chaque étude.",
+      "license": "Conditions d’accès et de réutilisation précisées dans chaque fiche d’étude.",
+      "limitations": "Les variables, périodes de rappel et plans de sondage diffèrent. L’existence d’une enquête ne garantit pas qu’elle mesure directement la nutrition.",
+      "reports": [
+        "https://microdata.worldbank.org/catalog/lsms",
+        "https://www.worldbank.org/en/programs/lsms"
+      ],
+      "reference": "Banque mondiale. Microdata Library et Living Standards Measurement Study — pages officielles consultées le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-FAO-FIES",
+      "name": "FAO — Food Insecurity Experience Scale (FIES), mesure de l’accès à l’alimentation",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Organisation des Nations Unies pour l’alimentation et l’agriculture (FAO)",
+      "type": "Portail documentaire",
+      "domains": [
+        "Sécurité alimentaire",
+        "Nutrition"
+      ],
+      "description": "Documentation de l’échelle FIES, instrument fondé sur huit questions pour mesurer l’expérience vécue de l’insécurité alimentaire et sa sévérité. La FAO décrit son utilisation pour produire des mesures comparables entre pays et sous-populations.",
+      "url": "https://www.fao.org/measuring-hunger/access-to-food/about-the-food-insecurity-experience-scale-(fies)/en",
+      "coverage": "Cadre mondial applicable aux pays africains ; données disponibles selon enquêtes et séries",
+      "dataTypes": [
+        "Documentation méthodologique",
+        "Indicateurs dérivés",
+        "Microdonnées FAO selon catalogue"
+      ],
+      "indicators": [
+        "Insécurité alimentaire modérée ou grave",
+        "Insécurité alimentaire grave",
+        "Accès économique à l’alimentation"
+      ],
+      "years": [],
+      "frequency": "Selon enquêtes et cycles de production statistique",
+      "methods": [
+        "Échelle d’expérience fondée sur huit questions",
+        "Modèle de mesure statistique",
+        "Étalonnage sur échelle de référence internationale"
+      ],
+      "access": "Documentation publique ; microdonnées et résultats consultables selon catalogue et conditions.",
+      "license": "Conditions FAO et licences propres aux jeux de données.",
+      "limitations": "La FIES mesure l’accès à l’alimentation et l’expérience d’insécurité alimentaire ; elle ne mesure pas à elle seule la qualité nutritionnelle du régime ni l’état anthropométrique.",
+      "reports": [
+        "https://microdata.fao.org/"
+      ],
+      "reference": "FAO. Food Insecurity Experience Scale — page méthodologique officielle consultée le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-AFRICACDC-SYSTEMS",
+      "name": "Africa CDC — répertoire des systèmes et tableaux de bord",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Africa Centres for Disease Control and Prevention (Africa CDC)",
+      "type": "Plateforme nationale",
+      "domains": [
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Répertoire officiel de systèmes et tableaux de bord Africa CDC. Il référence notamment des outils de gestion, de surveillance et de reporting. Certains systèmes sont réservés aux utilisateurs autorisés et ne constituent pas des jeux de données ouverts.",
+      "url": "https://tools.africacdc.org/",
+      "coverage": "États membres de l’Union africaine ; disponibilité selon système et autorisation",
+      "dataTypes": [
+        "Répertoire de systèmes",
+        "Tableaux de bord",
+        "Outils de surveillance et de reporting"
+      ],
+      "indicators": [
+        "Surveillance de santé publique",
+        "Systèmes d’information et de reporting"
+      ],
+      "years": [],
+      "frequency": "Mise à jour selon les systèmes",
+      "methods": [
+        "Systèmes de surveillance",
+        "Collecte et reporting institutionnels"
+      ],
+      "access": "Page de découverte publique ; plusieurs outils nécessitent une authentification ou des droits institutionnels.",
+      "license": "Conditions propres à chaque système et aux données qu’il héberge.",
+      "limitations": "Ne pas confondre répertoire de logiciels, tableau de bord public et accès effectif aux données. Certains systèmes sont privés ou réservés aux autorités.",
+      "reports": [
+        "https://africacdc.org/news-item/africa-cdc-establishes-central-data-repository-to-strengthen-public-health-surveillance/"
+      ],
+      "reference": "Africa CDC. Systems & Dashboards et annonce du Central Data Repository — pages officielles consultées le 26 décembre 2026.",
+      "status": "a_verifier",
+      "lastVerified": "2026-12-26"
     }
   ],
   "source_record_schema": {
