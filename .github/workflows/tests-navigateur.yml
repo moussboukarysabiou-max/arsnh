@@ -37,6 +37,8 @@ jobs:
           done
           cat /tmp/arsnh-http.log
           exit 1
+      - name: Vérifier toutes les pages ARSNH dans Chromium
+        run: node tests/navigateur-toutes-pages.cjs
       - name: Tester le laboratoire dans Chromium
         run: node tests/navigateur-laboratoire.cjs
       - name: Tester les boutons Parcourir et Analyser
