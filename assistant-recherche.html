@@ -55,10 +55,33 @@ const TERM_MAP=[
 ];
 function queryVariants(raw){
  const q=raw.trim().replace(/[“”"]/g," ").replace(/\s+/g," ");
+ const lower=q.toLocaleLowerCase("fr");
+ // Pour la diversité alimentaire mère-enfant, conserver les concepts liés
+ // dans la même équation au lieu de lancer une recherche OR trop permissive.
+ if((lower.includes("diversité alimentaire")||lower.includes("dietary diversity")) &&
+    (lower.includes("mère")||lower.includes("mere")||lower.includes("maternal")||lower.includes("enfant")||lower.includes("child"))){
+  return [
+   'TITLE_ABS:("dietary diversity" OR "minimum dietary diversity") AND (mother OR maternal OR child OR children OR infant OR women)',
+   'TITLE_ABS:("dietary diversity" OR "food group diversity") AND (concordance OR agreement OR dyad OR mother OR maternal OR child OR infant)',
+   '"dietary diversity" AND (mother OR maternal OR child OR infant)',
+   q
+  ];
+ }
  const translated=TERM_MAP.reduce((s,[re,v])=>s.replace(re,v),q).replace(/\s+/g," ").trim();
- const tokens=q.split(/[;,]+/).map(s=>s.trim()).filter(Boolean);
- const loose=tokens.length>1?tokens.join(" OR "):q;
- return [...new Set([q,translated,loose].filter(Boolean))];
+ return [...new Set([q,translated].filter(Boolean))];
+}
+function relevanceScore(x, raw){
+ const text=[x.title,x.abstract,x.journal].join(" ").toLocaleLowerCase();
+ const topic=String(raw||"").toLocaleLowerCase("fr");
+ if(topic.includes("diversité alimentaire")||topic.includes("dietary diversity")){
+  const diversity=/dietary diversity|minimum dietary diversity|food group diversity|diversité alimentaire|food groups/i.test(text);
+  const nutrition=/diet|nutrition|feeding|food group|alimentation|complementary/i.test(text);
+  const target=/mother|maternal|child|children|infant|women|mère|enfant|dyad/i.test(text);
+  if(!diversity || !nutrition || !target) return -1;
+  return 5+( /concordance|agreement|dyad|correlation|paired/i.test(text)?3:0 )
+    +( /niger|burkina|africa|african|low-income|sub-saharan/i.test(text)?1:0 );
+ }
+ return 0;
 }
 function addDateRange(q,from,to){
  if(!from&&!to)return q;
@@ -81,7 +104,7 @@ async function searchE(q,n){
   try{const j=await fetchJson("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);
    let rows=j.resultList?.result||[];
    if(kind==="REVIEW"){const only=rows.filter(x=>(x.pubTypeList?.pubType||[]).some(t=>/review|systematic review|meta-analysis/i.test(t)));if(only.length)rows=only;}
-   all.push(...rows.map(normE));attempts.push(variant+": "+rows.length);
+   all.push(...rows.map(normE).filter(x=>relevanceScore(x,q)>=0));attempts.push(variant+": "+rows.length+" reçus, "+rows.map(normE).filter(x=>relevanceScore(x,q)>=0).length+" pertinents");
    if(all.length>=n)break;
   }catch(e){attempts.push(variant+": erreur "+e.message);}
  }
@@ -94,7 +117,7 @@ async function searchC(q,n){
   let filters=[];if(from)filters.push("from-pub-date:"+from);if(to)filters.push("until-pub-date:"+to);
   if(kind==="research-article")filters.push("type:journal-article");
   if(filters.length)p.set("filter",filters.join(","));
-  try{const j=await fetchJson("https://api.crossref.org/works?"+p);const rows=j.message?.items||[];all.push(...rows.map(normC));attempts.push(variant+": "+rows.length);if(all.length>=n)break;}
+  try{const j=await fetchJson("https://api.crossref.org/works?"+p);const rows=j.message?.items||[];all.push(...rows.map(normC).filter(x=>relevanceScore(x,q)>=0));attempts.push(variant+": "+rows.length+" reçus, "+rows.map(normC).filter(x=>relevanceScore(x,q)>=0).length+" pertinents");if(all.length>=n)break;}
   catch(e){attempts.push(variant+": erreur "+e.message);}
  }
  searchC.lastAttempts=attempts;return dedupe(all).slice(0,n);
@@ -113,8 +136,8 @@ $("search").onclick=async()=>{
  try{
   const r=await Promise.allSettled(t.map(x=>x[1]));let errors=[];
   r.forEach((x,i)=>{if(x.status==="fulfilled"){found.push(...x.value);lastSources.push(t[i][0]+": "+x.value.length+" résultat(s)");const fn=t[i][0].startsWith("Europe")?searchE:searchC;if(fn.lastAttempts?.length)lastSources.push("Variantes "+t[i][0]+": "+fn.lastAttempts.join(" | "));}else errors.push(t[i][0]+": "+x.reason.message)});
-  found=dedupe(found);found.sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));found=found.slice(0,n*2);render();
-  if(found.length)say(found.length+" référence(s) affichée(s). Les variantes de recherche ont été testées ; vérifiez chaque notice originale.",errors.length?"error":"info");
+  found=dedupe(found);found.sort((a,b)=>relevanceScore(b,q)-relevanceScore(a,q)||(Number(b.year)||0)-(Number(a.year)||0));found=found.slice(0,n*2);render();
+  if(found.length)say(found.length+" référence(s) pertinentes affichées après filtrage thématique. Les résultats restent à vérifier dans les notices originales.",errors.length?"error":"info");
   else say("Aucun résultat trouvé avec les bases interrogées. Vérifiez la connexion, essayez des termes anglais ou retirez temporairement les années et le type de publication. Détails : "+(errors.join(" | ")||lastSources.join(" ; ")), "error");
  }catch(e){say("La recherche a échoué : "+e.message,"error")}
  finally{b.disabled=false;b.textContent="Rechercher les publications"}
