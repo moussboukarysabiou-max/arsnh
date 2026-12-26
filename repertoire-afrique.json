@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.5",
+    "version": "1.5.6",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement. Les notices SMART et ENSAN de l'INSTAT Mali sont distinguées par vague et par champ : une enquête menée dans des districts spécifiques n'est pas assimilée à une enquête nationale, et les indicateurs d'insécurité alimentaire ne sont pas confondus avec les mesures anthropométriques. Les catalogues GSS du Ghana sont utilisés comme source primaire pour les notices DHS et MICS ; la disponibilité effective des fichiers reste soumise aux modalités d'accès de chaque étude.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -6585,6 +6585,267 @@
         "https://microdata.unhcr.org/index.php/catalog/775/get-microdata"
       ],
       "reference": "UNHCR. Standardised Expanded Nutrition Survey (East, South and Lake Region) 2021, notice consultée le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "MLI-INSTAT-SMART-2017",
+      "name": "Mali — Enquête nationale nutritionnelle anthropométrique et de mortalité rétrospective SMART 2017",
+      "country": "Mali",
+      "countryISO3": "MLI",
+      "institution": "Institut national de la statistique (INSTAT), Ministère de la Santé et partenaires",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.instat.ml/index.php/catalog/81",
+      "description": "Notice officielle de la septième édition de l'enquête nationale de nutrition et de mortalité rétrospective conduite selon la méthodologie SMART en août 2017. Le catalogue identifie l'INSTAT comme producteur et propose documentation PDF, métadonnées DDI/XML et JSON, ainsi qu'une rubrique de demande de microdonnées.",
+      "coverage": "Nationale — Mali",
+      "coverageCountries": [
+        "Mali"
+      ],
+      "coverageISO3": [
+        "MLI"
+      ],
+      "years": [
+        "2017"
+      ],
+      "dataTypes": [
+        "Notice d'étude",
+        "Documentation PDF",
+        "Métadonnées DDI/XML et JSON",
+        "Microdonnées soumises aux conditions du catalogue"
+      ],
+      "indicators": [
+        "Anthropométrie et état nutritionnel",
+        "Mortalité rétrospective",
+        "Nutrition des enfants et des femmes selon les instruments"
+      ],
+      "frequency": "Édition annuelle annoncée dans la notice ; vérifier les éditions disponibles.",
+      "methods": [
+        "Méthodologie SMART ; consulter le rapport pour le plan de sondage et les détails de collecte."
+      ],
+      "access": "Notice publique ; accès aux fichiers à vérifier via la rubrique Télécharger les microdonnées.",
+      "license": "Conditions INSTAT et modalités d'accès affichées au catalogue.",
+      "limitations": "Les variables, périodes de rappel, pondérations et fichiers disponibles doivent être contrôlés dans la documentation avant toute analyse.",
+      "reports": [
+        "https://microdata.instat.ml/index.php/catalog/81/pdf-documentation"
+      ],
+      "reference": "INSTAT Mali. MLI-INSTAT-SMART-2017, catalogue officiel consulté le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "MLI-INSTAT-SMART-2011",
+      "name": "Mali — Enquête nationale nutritionnelle anthropométrique et de mortalité rétrospective SMART 2011",
+      "country": "Mali",
+      "countryISO3": "MLI",
+      "institution": "Institut national de la statistique (INSTAT) et Direction nationale de la santé",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.instat.ml/index.php/catalog/78",
+      "description": "Notice nationale de l'enquête SMART 2011, portant sur le statut nutritionnel des enfants de 0 à 59 mois et des femmes de 15 à 49 ans, ainsi que sur la mortalité rétrospective. La couverture géographique indiquée inclut les huit régions et le district de Bamako. Documentation, métadonnées et rubrique d'accès sont présentes.",
+      "coverage": "Nationale — Mali, huit régions et district de Bamako selon la notice",
+      "coverageCountries": [
+        "Mali"
+      ],
+      "coverageISO3": [
+        "MLI"
+      ],
+      "years": [
+        "2011"
+      ],
+      "dataTypes": [
+        "Notice d'étude",
+        "Documentation PDF",
+        "Métadonnées DDI/XML et JSON",
+        "Dictionnaire et demande de microdonnées"
+      ],
+      "indicators": [
+        "Malnutrition infantile",
+        "État nutritionnel des femmes",
+        "Mortalité rétrospective"
+      ],
+      "frequency": "Enquête ponctuelle ; ne pas extrapoler une périodicité à partir de cette seule vague.",
+      "methods": [
+        "Enquête ménage ; consulter la documentation pour le plan de sondage, les indicateurs et pondérations."
+      ],
+      "access": "Notice publique ; accès aux fichiers à vérifier dans la rubrique dédiée.",
+      "license": "Conditions INSTAT affichées au catalogue.",
+      "limitations": "Données anciennes ; vérifier les définitions et protocoles avant comparaison avec des vagues SMART plus récentes.",
+      "reports": [
+        "https://microdata.instat.ml/index.php/catalog/78/pdf-documentation"
+      ],
+      "reference": "INSTAT / Direction nationale de la santé Mali. MLI-INSTAT-SMART-2011, catalogue officiel consulté le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "MLI-AVASAN-ENSAN-2025",
+      "name": "Mali — Enquête nationale sur la sécurité alimentaire et nutritionnelle, septembre 2025 (ENSAN)",
+      "country": "Mali",
+      "countryISO3": "MLI",
+      "institution": "AVASAN ; catalogue de données INSTAT Mali",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.instat.ml/index.php/catalog/130",
+      "description": "Notice de l'ENSAN de septembre 2025. L'objectif est d'évaluer la vulnérabilité à l'insécurité alimentaire et nutritionnelle et de produire des informations utiles au Cadre harmonisé. La notice mentionne SCA, SDAM, CARI, RIMA, FIES et prévalence de la malnutrition aiguë. Les unités d'analyse incluent ménages, femmes en âge de procréer et enfants de 0 à 59 mois. Le producteur indiqué dans la notice est AVASAN.",
+      "coverage": "Nationale — Mali",
+      "coverageCountries": [
+        "Mali"
+      ],
+      "coverageISO3": [
+        "MLI"
+      ],
+      "years": [
+        "2025",
+        "2026"
+      ],
+      "dataTypes": [
+        "Notice d'étude",
+        "Métadonnées DDI/XML et JSON",
+        "Documents connexes",
+        "Microdonnées soumises aux conditions du catalogue"
+      ],
+      "indicators": [
+        "Consommation alimentaire des ménages (SCA)",
+        "Diversité alimentaire des ménages (SDAM)",
+        "Insécurité alimentaire (CARI, FIES)",
+        "Résilience (RIMA)",
+        "Malnutrition aiguë"
+      ],
+      "frequency": "Enquête ponctuelle — septembre 2025.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les méthodes de calcul et le plan de sondage."
+      ],
+      "access": "Notice consultable ; disponibilité et autorisation des fichiers à vérifier via la rubrique de téléchargement.",
+      "license": "Conditions du producteur et du catalogue INSTAT.",
+      "limitations": "La notice indique une version datée de janvier 2026. Ne pas assimiler les indicateurs de sécurité alimentaire aux mesures anthropométriques ni comparer les résultats sans vérifier les définitions et populations.",
+      "reports": [
+        "https://microdata.instat.ml/index.php/catalog/130/related-materials"
+      ],
+      "reference": "AVASAN / INSTAT Mali. ENSAN septembre 2025, catalogue consulté le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "GHA-DHS-2022-MICRODATA",
+      "name": "Ghana — Demographic and Health Survey 2022 (DHS)",
+      "country": "Ghana",
+      "countryISO3": "GHA",
+      "institution": "Ghana Statistical Service (GSS), Ministry of Health et ICF",
+      "type": "Catalogue national de microdonnées",
+      "url": "https://microdata.statsghana.gov.gh/index.php/catalog/123",
+      "description": "Notice officielle du catalogue de microdonnées du Ghana Statistical Service pour la DHS 2022. Les unités d'analyse comprennent les ménages, les enfants de moins de cinq ans, les femmes de 15 à 49 ans et les hommes de 15 à 59 ans. La couverture géographique est nationale. La notice fournit documentation PDF, DDI/XML, JSON et procédure de demande des microdonnées.",
+      "coverage": "Nationale — Ghana",
+      "coverageCountries": [
+        "Ghana"
+      ],
+      "coverageISO3": [
+        "GHA"
+      ],
+      "years": [
+        "2022"
+      ],
+      "dataTypes": [
+        "Notice d'étude",
+        "Documentation PDF",
+        "Métadonnées DDI/XML et JSON",
+        "Microdonnées soumises aux modalités d'accès"
+      ],
+      "indicators": [
+        "Nutrition et anthropométrie des enfants",
+        "Santé maternelle",
+        "Santé reproductive",
+        "Indicateurs démographiques et sanitaires"
+      ],
+      "frequency": "Enquête DHS ponctuelle.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter le rapport et les questionnaires pour le plan de sondage, les pondérations et les variables nutritionnelles."
+      ],
+      "access": "Notice publique ; fichiers accessibles selon les modalités indiquées dans le catalogue GSS.",
+      "license": "Conditions GSS et règles d'accès au catalogue.",
+      "limitations": "Vérifier la disponibilité réelle des fichiers, la documentation et les pondérations avant analyse.",
+      "reports": [
+        "https://microdata.statsghana.gov.gh/index.php/catalog/123/related-materials"
+      ],
+      "reference": "Ghana Statistical Service. DHS 2022, notice officielle consultée le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "GHA-MICS-2006-MICRODATA",
+      "name": "Ghana — Multiple Indicator Cluster Survey 2006 (MICS3)",
+      "country": "Ghana",
+      "countryISO3": "GHA",
+      "institution": "Ghana Statistical Service (GSS) et UNICEF",
+      "type": "Catalogue national de microdonnées",
+      "url": "https://microdata.statsghana.gov.gh/index.php/catalog/15",
+      "description": "Notice du catalogue GSS pour la première vague MICS du Ghana, réalisée en 2006. L'enquête nationale vise notamment les indicateurs de population, santé maternelle et santé de l'enfant. La notice propose métadonnées DDI/XML et JSON, dictionnaire, documents associés et rubrique d'accès aux microdonnées.",
+      "coverage": "Nationale — Ghana",
+      "coverageCountries": [
+        "Ghana"
+      ],
+      "coverageISO3": [
+        "GHA"
+      ],
+      "years": [
+        "2006"
+      ],
+      "dataTypes": [
+        "Notice d'étude",
+        "Métadonnées DDI/XML et JSON",
+        "Dictionnaire de données",
+        "Documents associés",
+        "Microdonnées selon les conditions d'accès"
+      ],
+      "indicators": [
+        "Santé maternelle et infantile",
+        "Nutrition de l'enfant selon les modules",
+        "Eau, hygiène et assainissement",
+        "Indicateurs sociaux et démographiques"
+      ],
+      "frequency": "Enquête ponctuelle — vague MICS 2006.",
+      "methods": [
+        "Enquête ménage MICS ; vérifier questionnaires, échantillonnage et pondérations dans les documents."
+      ],
+      "access": "Notice publique ; accès aux fichiers selon les modalités du catalogue GSS.",
+      "license": "Conditions GSS/UNICEF et règles du catalogue.",
+      "limitations": "Vague ancienne ; vérifier la comparabilité des indicateurs et définitions avec les MICS ultérieures et DHS.",
+      "reports": [
+        "https://microdata.statsghana.gov.gh/index.php/catalog/15/related-materials"
+      ],
+      "reference": "Ghana Statistical Service. MICS 2006, notice officielle consultée le 26 décembre 2026."
     }
   ],
   "source_record_schema": {
