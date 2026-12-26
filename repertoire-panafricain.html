@@ -594,8 +594,9 @@ function sourceMatches(source){
 
   const searchable=[
     source.name,source.institution,source.country,source.region,
-    source.description,source.type,source.coverage,
-    source.methods,source.access,source.license,
+    source.description,source.type,source.coverage,source.reference,source.id,
+    source.countryISO3,(source.coverageISO3||[]).join(" "),
+    source.methods,source.access,source.license,(source.reports||[]).join(" "),
     ...(source.domains||[]),
     ...(source.indicators||[]),
     ...(source.dataTypes||[]),
