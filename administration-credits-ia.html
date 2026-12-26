@@ -1,10 +1,140 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administration crédits IA | ARSNH</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
-:root{--g:#173b32;--gold:#d8a94e;--bg:#f4f6f1;--line:#dfe6df}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.6 Arial;color:#26352e}.head{background:var(--g);color:white;padding:20px 5%}.wrap{max-width:1100px;margin:25px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:15px 0}h1,h2{color:var(--g)}label{display:block;font-weight:bold;margin:12px 0 5px}input{width:100%;padding:11px;border:1px solid #ccd8ce;border-radius:8px}.btn{border:0;background:var(--g);color:white;padding:10px 14px;border-radius:7px;cursor:pointer;font-weight:bold}.btn.red{background:#963b35}.btn:disabled{opacity:.5}.msg{padding:10px;border-radius:8px;margin:10px 0;background:#edf5ef}.err{background:#fff0ef;color:#982c25}.hidden{display:none!important}.table{overflow:auto}table{width:100%;min-width:850px;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--g)}textarea{width:100%;min-height:65px;padding:10px;border:1px solid #ccd8ce;border-radius:8px;font:inherit}
-</style></head><body><header class="head"><b>ARSNH ◆ Administration des crédits IA</b><div>Validation des paiements et suivi des rechargements</div></header><main class="wrap"><section id="login" class="panel"><h1>Connexion administrateur</h1><label for="email">E-mail</label><input id="email" type="email"><label for="password">Mot de passe</label><input id="password" type="password"><p><button id="connect" class="btn">Se connecter</button></p><div id="loginmsg"></div></section><section id="app" class="hidden"><div class="panel"><h1>Demandes de rechargement</h1><p>Vérifiez la transaction directement dans le compte ou l'historique de l'opérateur avant toute validation. Une référence déclarée ne constitue pas une preuve de paiement.</p><button id="refresh" class="btn">Actualiser</button><button id="logout" class="btn red">Déconnexion</button><div id="msg"></div><div id="list" class="table">Chargement…</div></div></section></main><script>
-"use strict";const db=window.supabase.createClient("https://srygxdxahdlypgylvkvx.supabase.co","sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL"),$=id=>document.getElementById(id);
-function message(t,e=false){$("msg").textContent=t;$("msg").className="msg"+(e?" err":"")}
-async function start(){const {data:{user}}=await db.auth.getUser();if(!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return}const {data:admin,error}=await db.rpc("is_arsnh_admin");if(error||admin!==true){await db.auth.signOut();$("loginmsg").textContent="Accès réservé à un administrateur ARSNH.";return}$("login").classList.add("hidden");$("app").classList.remove("hidden");await load()}
-async function load(){const {data,error}=await db.from("arsnh_ai_topups").select("id,user_id,package_id,amount_xof,credits,payment_method,transaction_reference,status,created_at").order("created_at",{ascending:false}).limit(100);if(error){message(error.message,true);return}const table=document.createElement("table");table.innerHTML="<thead><tr><th>Date</th><th>Compte apprenant</th><th>Montant</th><th>Crédits</th><th>Moyen</th><th>Référence</th><th>Statut</th><th>Décision</th></tr></thead>";const body=document.createElement("tbody");(data||[]).forEach(x=>{const tr=document.createElement("tr");const vals=[new Date(x.created_at).toLocaleString("fr-FR"),x.user_id,x.amount_xof+" FCFA",x.credits,x.payment_method,x.transaction_reference,x.status];vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});const td=document.createElement("td");if(x.status==="pending"){const note=document.createElement("textarea");note.placeholder="Note administrative (facultatif)";const yes=document.createElement("button");yes.className="btn";yes.textContent="Paiement vérifié : créditer";yes.onclick=()=>decide(x.id,true,note.value,yes);const no=document.createElement("button");no.className="btn red";no.textContent="Rejeter";no.style.marginTop="6px";no.onclick=()=>decide(x.id,false,note.value,no);td.append(note,yes,no)}else td.textContent="Demande déjà traitée";tr.append(td);body.append(tr)});table.append(body);$("list").replaceChildren(table);if(!data?.length)$("list").textContent="Aucune demande."}
-async function decide(id,approve,note,button){if(approve&&!confirm("Confirmez-vous avoir vérifié le transfert réel dans le compte opérateur ?"))return;if(!approve&&!confirm("Confirmer le rejet de cette demande ?"))return;button.disabled=true;const {data,error}=await db.rpc("arsnh_ai_admin_validate_topup",{p_topup_id:id,p_approve:approve,p_admin_note:note||null});if(error){message(error.message,true);button.disabled=false;return}message(approve?"Paiement validé : les crédits ont été ajoutés.":"Demande rejetée.");await load()}
-$("connect").onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)$("loginmsg").textContent=error.message;else await start()};$("refresh").onclick=load;$("logout").onclick=async()=>{await db.auth.signOut();await start()};db.auth.onAuthStateChange(()=>setTimeout(start,0));start();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>ARSNH ◆ Administration des crédits IA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f4f6f1;--line:#dfe6df;--ink:#26352e;--muted:#68766e;--red:#963b35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 Arial,sans-serif;color:var(--ink)}
+.head{background:var(--g);color:white;padding:19px max(4%,calc((100% - 1240px)/2));display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.head b{font-size:17px}.head a{color:#fff;text-decoration:none;border:1px solid #ffffff55;padding:7px 11px;border-radius:7px}
+.wrap{max-width:1240px;margin:25px auto;padding:0 16px 50px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:15px 0;box-shadow:0 4px 16px #173b3208}
+h1,h2{color:var(--g);margin-top:0}h1{font-size:25px}h2{font-size:18px}
+label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd8ce;border-radius:8px;font:inherit;background:#fff}
+.btn{border:0;background:var(--g);color:white;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:700}.btn.secondary{background:#eaf0eb;color:var(--g)}.btn.red{background:var(--red)}.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row .grow{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.metric{background:#f8faf7;border:1px solid var(--line);border-radius:11px;padding:15px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;color:var(--g);font-size:27px;margin-top:4px}
+.msg{padding:11px;border-radius:8px;margin:12px 0;background:#edf5ef;color:#245744}.msg.err{background:#fff0ef;color:#982c25}.hidden{display:none!important}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:15px 0}.table{overflow:auto}table{width:100%;min-width:1050px;border-collapse:collapse}td,th{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12px}th{color:var(--g);background:#f8faf7;position:sticky;top:0}
+.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;white-space:nowrap}.pending{background:#fff4d9;color:#795400}.verified{background:#e5f3e9;color:#1e6542}.rejected{background:#fde9e7;color:#963b35}
+.identity{font-weight:700;color:var(--g)}.sub{font-size:11px;color:var(--muted);display:block;max-width:230px;overflow-wrap:anywhere}.decision{min-width:190px}.decision textarea{min-height:55px;margin-bottom:6px;font-size:12px}
+.empty{text-align:center;padding:30px;color:var(--muted)}.hint{color:var(--muted);font-size:12px}.auth{max-width:500px;margin:40px auto}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header class="head"><div><b>ARSNH ◆ Administration des crédits IA</b><div>Validation des paiements et suivi des rechargements</div></div><a href="index.html">← Retour à l’ARSNH</a></header>
+<main class="wrap">
+<section id="login" class="panel auth">
+<h1>Connexion administrateur</h1><p class="hint">Accès réservé aux comptes explicitement autorisés par la fonction de sécurité ARSNH.</p>
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username">
+<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password">
+<p><button id="connect" class="btn">Se connecter</button></p><div id="loginmsg" aria-live="polite"></div>
+</section>
+<section id="app" class="hidden">
+<div class="panel">
+<div class="row"><div class="grow"><h1>Tableau de bord des rechargements</h1><p class="hint">Les demandes sont classées de la plus récente à la plus ancienne. Vérifiez toujours le transfert dans le compte opérateur avant de créditer.</p></div><button id="refresh" class="btn secondary">↻ Actualiser</button><button id="export" class="btn secondary">Exporter CSV</button><button id="logout" class="btn red">Déconnexion</button></div>
+<div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
+<div class="grid" aria-label="Indicateurs des demandes">
+<div class="metric"><span>Demandes affichées</span><strong id="m-total">—</strong></div>
+<div class="metric"><span>En attente</span><strong id="m-pending">—</strong></div>
+<div class="metric"><span>Validées</span><strong id="m-verified">—</strong></div>
+<div class="metric"><span>Montant validé</span><strong id="m-amount">—</strong></div>
+</div>
+</div>
+<div class="panel">
+<h2>Demandes de rechargement</h2>
+<div class="filters">
+<input id="search" type="search" placeholder="Rechercher e-mail, référence, identifiant…">
+<select id="statusFilter"><option value="all">Tous les statuts</option><option value="pending">En attente</option><option value="verified">Validées</option><option value="rejected">Rejetées</option></select>
+<select id="methodFilter"><option value="all">Tous les moyens</option><option value="orange_money_bf">Orange Money BF</option><option value="nita">Nita</option><option value="amanata">Amanata</option></select>
+</div>
+<div id="list" class="table"><div class="empty">Chargement des demandes…</div></div>
+<p class="hint">Les indicateurs et l’export portent sur les demandes chargées (maximum 200). Les décisions sont enregistrées dans Supabase avec l’identité de l’administrateur.</p>
+</div>
+</section>
+</main>
+<script>
+"use strict";
+const URL="https://srygxdxahdlypgylvkvx.supabase.co";
+const KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
+const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);
+let rows=[];
+const money=n=>new Intl.NumberFormat("fr-FR").format(Number(n)||0)+" FCFA";
+const date=s=>s?new Date(s).toLocaleString("fr-FR"):"—";
+const methods={orange_money_bf:"Orange Money BF",nita:"Nita",amanata:"Amanata"};
+const statuses={pending:"En attente",verified:"Validée",rejected:"Rejetée"};
+function showMessage(t,error=false){$("msg").textContent=t;$("msg").className="msg"+(error?" err":"");}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function start(){
+ const {data:{user},error}=await db.auth.getUser();
+ if(error||!user){$("login").classList.remove("hidden");$("app").classList.add("hidden");return;}
+ const {data:admin,error:adminError}=await db.rpc("is_arsnh_admin");
+ if(adminError||admin!==true){await db.auth.signOut();$("login").classList.remove("hidden");$("app").classList.add("hidden");$("loginmsg").textContent="Accès refusé : ce compte ne possède pas le rôle administrateur ARSNH.";return;}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");await load();
+}
+async function load(){
+ $("list").innerHTML='<div class="empty">Chargement des demandes…</div>';
+ const {data,error}=await db.rpc("arsnh_ai_admin_list_topups",{p_limit:200});
+ if(error){showMessage("Impossible de charger les demandes : "+error.message,true);$("list").innerHTML='<div class="empty">La liste sécurisée est indisponible. Vérifiez que la migration SQL complémentaire a été exécutée.</div>';return;}
+ rows=data||[];render();
+}
+function filtered(){
+ const q=$("search").value.trim().toLowerCase(),st=$("statusFilter").value,method=$("methodFilter").value;
+ return rows.filter(x=>(st==="all"||x.status===st)&&(method==="all"||x.payment_method===method)&&(!q||[x.user_email,x.user_id,x.transaction_reference,x.id].some(v=>String(v||"").toLowerCase().includes(q))));
+}
+function render(){
+ const pending=rows.filter(x=>x.status==="pending"),verified=rows.filter(x=>x.status==="verified");
+ $("m-total").textContent=rows.length;$("m-pending").textContent=pending.length;$("m-verified").textContent=verified.length;$("m-amount").textContent=money(verified.reduce((a,x)=>a+Number(x.amount_xof||0),0));
+ const list=filtered();if(!list.length){$("list").innerHTML='<div class="empty">Aucune demande ne correspond aux filtres.</div>';return;}
+ const table=document.createElement("table");
+ table.innerHTML="<thead><tr><th>Date</th><th>Apprenant</th><th>Montant / crédits</th><th>Paiement</th><th>Référence</th><th>Statut</th><th>Décision administrative</th></tr></thead>";
+ const body=document.createElement("tbody");
+ list.forEach(x=>{
+  const tr=document.createElement("tr");
+  const email=x.user_email||"E-mail indisponible";
+  const ident=document.createElement("td");ident.innerHTML='<span class="identity">'+esc(email)+'</span><span class="sub">'+esc(x.user_id)+'</span>';tr.append(ident);
+  const dt=document.createElement("td");dt.textContent=date(x.created_at);tr.prepend(dt);
+  const amt=document.createElement("td");amt.innerHTML="<b>"+esc(money(x.amount_xof))+"</b><span class='sub'>"+esc(x.credits)+" crédits</span>";tr.append(amt);
+  const pay=document.createElement("td");pay.textContent=methods[x.payment_method]||x.payment_method;tr.append(pay);
+  const ref=document.createElement("td");ref.textContent=x.transaction_reference;tr.append(ref);
+  const stat=document.createElement("td");stat.innerHTML='<span class="status '+esc(x.status)+'">'+esc(statuses[x.status]||x.status)+'</span>';tr.append(stat);
+  const dec=document.createElement("td");dec.className="decision";
+  if(x.status==="pending"){
+   const note=document.createElement("textarea");note.placeholder="Note administrative (facultative)";
+   const yes=document.createElement("button");yes.className="btn";yes.textContent="Paiement vérifié · Créditer";
+   yes.onclick=()=>decide(x.id,true,note.value,yes);
+   const no=document.createElement("button");no.className="btn red";no.style.marginTop="6px";no.textContent="Rejeter la demande";
+   no.onclick=()=>decide(x.id,false,note.value,no);dec.append(note,yes,no);
+  }else{
+   dec.textContent=x.status==="verified"?"Traitée le "+date(x.verified_at):"Rejetée le "+date(x.verified_at);
+   if(x.admin_note){const n=document.createElement("span");n.className="sub";n.textContent="Note : "+x.admin_note;dec.append(n);}
+  }
+  tr.append(dec);body.append(tr);
+ });
+ table.append(body);$("list").replaceChildren(table);
+}
+async function decide(id,approve,note,button){
+ const prompt=approve?"Confirmez-vous avoir vérifié le transfert réel dans l'historique de l'opérateur ?":"Confirmer le rejet de cette demande ?";
+ if(!confirm(prompt))return;
+ button.disabled=true;
+ const {data,error}=await db.rpc("arsnh_ai_admin_validate_topup",{p_topup_id:id,p_approve:approve,p_admin_note:note.trim()||null});
+ if(error){showMessage(error.message,true);button.disabled=false;return;}
+ showMessage(approve?"Paiement validé : les crédits ont été ajoutés au portefeuille.":"Demande rejetée.");
+ await load();
+}
+function exportCsv(){
+ const data=filtered();if(!data.length){showMessage("Aucune ligne à exporter.",true);return;}
+ const cols=["created_at","user_email","user_id","amount_xof","credits","payment_method","transaction_reference","status","admin_note","verified_at"];
+ const csv=[cols.join(";"),...data.map(x=>cols.map(k=>'"'+String(x[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r\n");
+ const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="arsnh-demandes-rechargement.csv";a.click();URL.revokeObjectURL(url);
+}
+$("connect").onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)$("loginmsg").textContent=error.message;else await start();};
+$("refresh").onclick=load;$("logout").onclick=async()=>{await db.auth.signOut();await start();};
+$("search").addEventListener("input",render);$("statusFilter").onchange=render;$("methodFilter").onchange=render;$("export").onclick=exportCsv;
+db.auth.onAuthStateChange(()=>setTimeout(start,0));start();
+</script>
+</body></html>
