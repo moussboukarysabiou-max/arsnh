@@ -23,6 +23,64 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <main class="wrap">
 <section class="search"><label for="q">Rechercher par titre, synonyme, mécanisme, aliment, indicateur ou mot-clé</label><div class="searchrow"><input id="q" type="search" placeholder="Ex. : biochimie alimentaire, digestion des lipides, fer, MDD, rappel de 24 heures…" autocomplete="off"><button id="clear" type="button">Effacer</button></div><div class="filters" id="filters" aria-label="Filtres par domaine"></div><p class="hint">Essayez aussi les synonymes : « glucides » / « sucres », « dénutrition » / « malnutrition », « diversité alimentaire » / « MDD ».</p></section>
 <div class="layout"><aside class="side"><h2>Explorer les domaines</h2><div class="side-list" id="domainList"></div></aside><section><div class="detail" id="detail" aria-live="polite"></div><div class="results-head"><strong id="count" aria-live="polite">Chargement…</strong><span class="muted">Fiches pédagogiques ARSNH · version initiale</span></div><div class="cards" id="cards"></div><div class="empty" id="empty">Aucune fiche ne correspond à cette recherche. Essayez un terme plus général.</div></section></div>
+<section class="module-index" aria-labelledby="moduleTitle">
+<h2 id="moduleTitle">Parcours d’approfondissement : les 36 modules ARSNH</h2>
+<p>Les fiches encyclopédiques présentent les notions transversales. Les modules ci-dessous permettent d’approfondir progressivement les connaissances par domaine. Chaque intitulé renvoie au contenu pédagogique correspondant ; il ne remplace pas une référence scientifique ou un protocole officiel.</p>
+<div class="module-tools"><label for="moduleFilter">Filtrer les modules</label><input id="moduleFilter" type="search" placeholder="Ex. : micronutriments, sécurité sanitaire, épidémiologie…" autocomplete="off"><span id="moduleCount" aria-live="polite">Chargement du catalogue…</span></div>
+<div id="moduleCards" class="module-cards"></div>
+<p id="moduleError" class="module-error" hidden>Le catalogue des modules n’a pas pu être chargé. Les 12 fiches encyclopédiques restent consultables.</p>
+</section>
+<style>
+.module-index{margin:34px 0 28px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.module-index h2{margin:0 0 8px;color:var(--g);font-size:22px}
+.module-index>p{font-size:12px;color:var(--muted)}
+.module-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.module-tools label{font-size:12px;font-weight:800;color:var(--g)}
+.module-tools input{flex:1;min-width:220px;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:inherit}
+.module-tools span{font-size:11px;color:var(--muted)}
+.module-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.module-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfb}
+.module-card small{display:block;color:#9a7026;font-weight:850;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.module-card h3{font-size:13px;line-height:1.4;color:var(--g);margin:5px 0}
+.module-card p{font-size:11px;color:var(--muted);margin:0 0 8px}
+.module-card a{font-size:11px;font-weight:850;text-decoration:none}
+.module-error{color:#8a4b25;font-size:12px}
+@media(max-width:850px){.module-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.module-cards{grid-template-columns:1fr}}
+</style>
+<script>
+(async()=>{
+"use strict";
+const root=document.getElementById("moduleCards");
+const filter=document.getElementById("moduleFilter");
+const count=document.getElementById("moduleCount");
+const error=document.getElementById("moduleError");
+if(!root||!filter||!count)return;
+let modules=[];
+function draw(){
+ const term=filter.value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
+ const found=modules.filter(m=>!term||[m.title,m.description,m.domain,m.id].join(" ").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().includes(term));
+ root.replaceChildren();
+ found.forEach(m=>{
+  const article=document.createElement("article");article.className="module-card";
+  const small=document.createElement("small");small.textContent=m.id.replace("MODULE-","")+" · "+(m.domain||"Nutrition");article.appendChild(small);
+  const h=document.createElement("h3");h.textContent=m.title;article.appendChild(h);
+  const p=document.createElement("p");p.textContent=m.description||"Approfondissement thématique.";article.appendChild(p);
+  const a=document.createElement("a");a.href=m.url||("formations.html#"+m.id.replace("MODULE-",""));a.textContent="Consulter le module →";article.appendChild(a);
+  root.appendChild(article);
+ });
+ count.textContent=found.length+" module"+(found.length>1?"s":"")+" affiché"+(found.length>1?"s":"")+" sur "+modules.length;
+}
+try{
+ const response=await fetch("catalogue-scientifique.json",{cache:"no-store"});
+ if(!response.ok)throw new Error("HTTP "+response.status);
+ const data=await response.json();
+ modules=(data.records||[]).filter(x=>x.type==="Module de formation").sort((a,b)=>a.id.localeCompare(b.id,"fr",{numeric:true}));
+ if(!modules.length)throw new Error("Aucun module indexé");
+ draw();filter.addEventListener("input",draw);
+}catch(e){count.textContent="Catalogue indisponible";error.hidden=false;console.error("ARSNH encyclopédie : catalogue des modules",e);}
+})();
+</script>
 <div class="method"><strong>Précaution scientifique :</strong> ces fiches sont des synthèses pédagogiques initiales, non des recommandations cliniques individuelles. Les seuils, définitions opérationnelles et protocoles doivent être vérifiés dans les documents normatifs correspondant à la population, au pays et à l'année concernés. Les liens institutionnels sont des points d'accès documentaires ; ils ne garantissent pas qu'un texte intégral soit librement téléchargeable.</div>
 </main><footer><div class="wrap">ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations. · <a href="contact.html">Contact</a></div></footer>
 <script>
