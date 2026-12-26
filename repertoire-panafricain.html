@@ -412,7 +412,7 @@ footer a{color:var(--gold)}
   </section>
 
   <p class="small" style="margin-top:22px">
-    Version de l'interface : 1.3 · Base documentaire externe :
+    Version de l'interface : 1.4 · Base documentaire externe :
     repertoire-afrique.json
   </p>
 </main>
@@ -641,12 +641,15 @@ function createCard(source){
 
   const years=(source.years||[]).map(escapeHtml).join(", ") || "Non précisée";
   const dataTypes=(source.dataTypes||[]).map(escapeHtml).join(", ") || "Non précisés";
+  const isoCoverage=(source.coverageISO3||[]).join(", ") || source.countryISO3 || "Non renseigné";
+  const namedCoverage=(source.coverageCountries||[]).join(", ") || "Non détaillée";
+  const coverageCount=(source.coverageCountries||[]).length;
 
   const safeUrl=source.url && /^https?:\/\//i.test(source.url)
     ? source.url : "";
 
   card.innerHTML=`
-    <div class="source-meta">${escapeHtml(source.country)} · ${escapeHtml(source.region)}</div>
+    <div class="source-meta">${escapeHtml(source.country)} · ${escapeHtml(source.region)}${source.countryISO3 ? " · ISO3 "+escapeHtml(source.countryISO3) : ""}${coverageCount ? " · "+coverageCount+" pays listés" : ""}</div>
     <h3>${escapeHtml(source.name || "Ressource sans nom")}</h3>
     <p><strong>Institution :</strong> ${escapeHtml(source.institution || "À documenter")}</p>
     <p>${escapeHtml(source.description || "Description documentaire à compléter.")}</p>
@@ -658,6 +661,8 @@ function createCard(source){
       <div class="details-content">
         <p><strong>Type :</strong> ${escapeHtml(source.type || "À documenter")}</p>
         <p><strong>Couverture géographique :</strong> ${escapeHtml(source.coverage || "À documenter")}</p>
+        <p><strong>Pays explicitement répertoriés :</strong> ${escapeHtml(namedCoverage)}</p>
+        <p><strong>Codes ISO 3166-1 :</strong> ${escapeHtml(isoCoverage)}</p>
         <p><strong>Types de données :</strong> ${dataTypes}</p>
         <p><strong>Indicateurs :</strong></p>
         <div class="pills">${indicators || "À documenter"}</div>
