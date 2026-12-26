@@ -48,4 +48,5 @@ $("go").addEventListener("click",async()=>{
 });
 window.copy=async id=>{try{await navigator.clipboard.writeText($(id).textContent);show("Texte copié.","info")}catch(e){show("Copie indisponible dans ce navigateur.","error")}};
 window.download=(id,name)=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([$(id).textContent],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)};
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
