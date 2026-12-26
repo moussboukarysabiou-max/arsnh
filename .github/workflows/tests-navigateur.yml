@@ -26,6 +26,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Démarrer le serveur local
         run: |
+          # Reproduire le préfixe /arsnh/ de GitHub Pages sans toucher aux fichiers du site.
+          ln -s "$PWD" arsnh
           python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/arsnh-http.log 2>&1 &
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:4173/laboratoire-donnees.html >/dev/null; then exit 0; fi
