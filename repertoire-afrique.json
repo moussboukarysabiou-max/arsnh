@@ -9,7 +9,7 @@
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -4036,7 +4036,6 @@
         "Guinée équatoriale",
         "Gabon",
         "Sao Tomé-et-Principe",
-        "Algérie",
         "Burundi",
         "Comores",
         "Djibouti",
@@ -4049,7 +4048,6 @@
         "Mozambique",
         "Rwanda",
         "Seychelles",
-        "Somalie",
         "Soudan du Sud",
         "Tanzanie",
         "Ouganda",
@@ -4075,7 +4073,7 @@
       ],
       "description": "Portail régional d’information sanitaire de l’OOAS/WAHO. Il présente des tableaux de bord, alertes de surveillance, maladies prioritaires et indicateurs déclarés par les pays de la région. La page consultée affichait un suivi hebdomadaire des notifications de surveillance intégrée des maladies.",
       "url": "https://data.wahooas.org/",
-      "coverage": "15 États membres de la CEDEAO ; couverture et déclaration variables selon semaine et indicateur",
+      "coverage": "15 pays listés dans le portail de l’OOAS/WAHO au moment du contrôle ; disponibilité variable selon semaine et indicateur.",
       "dataTypes": [
         "Tableaux de bord",
         "Alertes épidémiologiques",
@@ -4096,7 +4094,7 @@
       ],
       "access": "Portail public ; tableaux de bord et pages de surveillance accessibles en ligne.",
       "license": "Vérifier les conditions de réutilisation et la confidentialité des données de surveillance.",
-      "limitations": "Les données déclarées peuvent être incomplètes ou tardives. Une absence de notification ne signifie pas absence de cas. La couverture régionale suit les États membres et ne correspond pas nécessairement aux 16 pays géographiques d’Afrique de l’Ouest.",
+      "limitations": "Les données déclarées peuvent être incomplètes ou tardives. Une absence de notification ne signifie pas absence de cas. Le périmètre du portail doit être distingué de l’appartenance actuelle à la CEDEAO, dont la composition institutionnelle a évolué.",
       "reports": [
         "https://data.wahooas.org/en/dashboard",
         "https://data.wahooas.org/en/outbreaks"
