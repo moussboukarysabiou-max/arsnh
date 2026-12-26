@@ -53,4 +53,5 @@ $('backup').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectU
 $('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.orders)||!Array.isArray(x.money))throw Error();if(!confirm('Remplacer les données locales par cette sauvegarde ?'))return;db={orders:x.orders,money:x.money};save();alert('Sauvegarde importée.')}catch(err){alert('Fichier de sauvegarde invalide.')}e.target.value=''};
 $('erase').onclick=()=>{if(confirm('Effacer définitivement toutes les commandes et tous les mouvements stockés sur cet appareil ? Exportez une sauvegarde avant de continuer.')){db={orders:[],money:[]};save()}};
 $('mDate').value=new Date().toISOString().slice(0,10);load();render();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
