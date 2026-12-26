@@ -20,4 +20,5 @@
 </main><footer><div class="wrap">© ARSNH · OAIN DATA — La rigueur scientifique au service de la nutrition et de la santé des populations.</div></footer>
 <script>
 const q=document.getElementById('q'),d=document.getElementById('domain'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count');function filter(){let n=0;cards.forEach(c=>{let ok=(!q.value||c.innerText.toLocaleLowerCase('fr').includes(q.value.toLocaleLowerCase('fr')))&&(!d.value||c.dataset.domain===d.value);c.hidden=!ok;if(ok)n++});count.textContent=n+' fiche(s) affichée(s) sur '+cards.length}q.addEventListener('input',filter);d.addEventListener('change',filter);
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
