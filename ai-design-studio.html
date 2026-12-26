@@ -32,4 +32,5 @@ document.querySelectorAll('[data-style]').forEach(b=>b.addEventListener('click',
 $('download').addEventListener('click',()=>{let a=document.createElement('a');a.download='visuel-arsnh-'+$('format').value+'.png';a.href=canvas.toDataURL('image/png');a.click();});
 $('reset').addEventListener('click',()=>{ $('brand').value='MON ENTREPRISE';$('headline').value='GRANDE PROMOTION !';$('sub').value='Profitez de nos offres spéciales. Qualité et satisfaction au rendez-vous.';$('offer').value='-20 %';$('cta').value='CONTACTEZ-NOUS';$('contact').value='+226 XX XX XX XX';$('primary').value='#173b32';$('accent').value='#d8a94e';$('font').value='Arial';$('format').value='square';style='promo';document.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('active',x.dataset.style==='promo'));draw();});
 draw();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
