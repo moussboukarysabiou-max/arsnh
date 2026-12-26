@@ -52,7 +52,7 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
  'Bonjour ARSNH Services, je souhaite demander un devis.',
  'Nom : '+v('name'),'WhatsApp : '+v('phone'),'Pays : '+country,
  'Profil : '+v('profile'),'Service : '+v('service'),'Budget : '+v('budget'),
- 'Délai : '+v('deadline),'Description : '+v('details)
+ 'Délai : '+v('deadline'),'Description : '+v('details)
  ].join('\n');
  window.open('https://wa.me/'+number+'?text='+encodeURIComponent(message),'_blank','noopener');
 });
