@@ -488,15 +488,23 @@ async function initLearnerAccount(){
 }
 renderOverview();renderDashboard();renderCatalogue();
 initLearnerAccount();
-// Deep-link robuste : accepte les anciens liens ?module=M01#workspace et les nouveaux #M01.
-const hashModule=(window.location.hash.match(/^#(M[0-9]{2})$/i)||[])[1];
-const queryModule=new URLSearchParams(window.location.search).get('module');
-const requestedModule=(hashModule||queryModule||'').trim().toUpperCase();
-if(/^M[0-9]{2}$/.test(requestedModule) && MODULES.some(m=>m.code===requestedModule)) {
- const code=requestedModule;
- try { history.replaceState(null,'',window.location.pathname+'#workspace'); } catch(e) {}
+// Ouverture automatique et prioritaire du module demandé, sans authentification.
+function arSnhOpenRequestedModule(){
+ const fromHash=(window.location.hash.match(/^#(M[0-9]{2})$/i)||[])[1];
+ const fromQuery=new URLSearchParams(window.location.search).get('module');
+ const code=String(fromHash||fromQuery||'').trim().toUpperCase();
+ if(!/^M[0-9]{2}$/.test(code)||!Array.isArray(MODULES)||!MODULES.some(m=>m.code===code))return false;
+ const workspace=document.getElementById('workspace');
+ if(!workspace)return false;
+ if(workspace.classList.contains('active') && document.getElementById('wsCode')?.textContent===code)return true;
+ try{history.replaceState(null,'',window.location.pathname+'#workspace');}catch(e){}
  openModule(code,'cours');
+ return true;
 }
+// Appel immédiat puis reprise après le chargement complet pour neutraliser les retards de scripts.
+arSnhOpenRequestedModule();
+window.addEventListener('load',arSnhOpenRequestedModule,{once:true});
+setTimeout(arSnhOpenRequestedModule,250);
 
 </script>
 <script src="navigation-retour.js" defer></script>
