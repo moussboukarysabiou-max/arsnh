@@ -24,7 +24,7 @@ for (const file of htmlFiles) {
   let match;
   while ((match = attr.exec(source))) {
     const raw = match[2].trim();
-    if (!raw || raw.startsWith("#") || /^(?:data:|javascript:|mailto:|tel:|blob:)/i.test(raw)) continue;
+    if (!raw || raw.startsWith("#") || /^(?:data:|javascript:|mailto:|tel:|blob:)/i.test(raw) || raw.includes("${") || raw.includes("'+") || raw.includes("'+")) continue;
     let url;
     try { url = new URL(raw, BASE + SITE_PREFIX + path.relative(ROOT, file).replaceAll(path.sep, "/")); }
     catch { continue; }
