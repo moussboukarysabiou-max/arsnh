@@ -16,6 +16,7 @@ label{display:block;font-weight:700;font-size:13px;margin:13px 0 5px}input,selec
 footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/arsnh/arsnh-visual.css?v=1">
 </head>
 <body>
 <header><a href="/arsnh/">← Accueil ARSNH</a><div class="tag">OUTIL MÉTHODOLOGIQUE</div><h1>Atelier de recherche nutritionnelle</h1><div>De l’idée scientifique à une première trame de protocole.</div></header>
@@ -67,4 +68,5 @@ document.getElementById('download').onclick=()=>{const blob=new Blob([build()],{
 document.getElementById('copy').onclick=async()=>{const s=build();try{await navigator.clipboard.writeText(s);alert('Trame copiée.')}catch(e){alert('Copie non autorisée par le navigateur. Utilisez le téléchargement.')}};
 document.getElementById('reset').onclick=()=>{if(confirm('Effacer toutes les informations saisies ?')){ids.forEach(id=>document.getElementById(id).value='');document.getElementById('result').textContent='Renseignez les rubriques puis cliquez sur « Générer la trame ». ';}};
 </script>
+<script src="/arsnh/arsnh-visual.js?v=1" defer></script>
 </body></html>
