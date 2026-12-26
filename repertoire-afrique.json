@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.8",
+    "version": "1.5.9",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement. Les notices SMART et ENSAN de l'INSTAT Mali sont distinguées par vague et par champ : une enquête menée dans des districts spécifiques n'est pas assimilée à une enquête nationale, et les indicateurs d'insécurité alimentaire ne sont pas confondus avec les mesures anthropométriques. Les catalogues GSS du Ghana sont utilisés comme source primaire pour les notices DHS et MICS ; la disponibilité effective des fichiers reste soumise aux modalités d'accès de chaque étude. Les rapports nationaux SMART et ENSAN sont indexés comme rapports ou notes de synthèse selon le document réellement consulté ; ils ne sont pas assimilés à des catalogues de microdonnées. Pour le Cameroun, la DHS 2018 et l'ENSAN 2020 sont des opérations distinctes avec des finalités et des indicateurs différents. Pour le Tchad, la fiche SMART 2024 pointe vers une note de synthèse et le précise explicitement. Les nouvelles fiches nationales et infranationales distinguent explicitement les notices de microdonnées, les rapports d'enquête et les articles secondaires qui ne font que citer un résultat. La fiche béninoise SMART 2023 est limitée à l'Alibori et ne doit pas être interprétée comme une estimation nationale. Les fiches DHS du Sénégal, de la RDC et du Ghana précisent que l'accès aux fichiers individuels dépend des règles des catalogues concernés.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement. Les notices SMART et ENSAN de l'INSTAT Mali sont distinguées par vague et par champ : une enquête menée dans des districts spécifiques n'est pas assimilée à une enquête nationale, et les indicateurs d'insécurité alimentaire ne sont pas confondus avec les mesures anthropométriques. Les catalogues GSS du Ghana sont utilisés comme source primaire pour les notices DHS et MICS ; la disponibilité effective des fichiers reste soumise aux modalités d'accès de chaque étude. Les rapports nationaux SMART et ENSAN sont indexés comme rapports ou notes de synthèse selon le document réellement consulté ; ils ne sont pas assimilés à des catalogues de microdonnées. Pour le Cameroun, la DHS 2018 et l'ENSAN 2020 sont des opérations distinctes avec des finalités et des indicateurs différents. Pour le Tchad, la fiche SMART 2024 pointe vers une note de synthèse et le précise explicitement. Les nouvelles fiches nationales et infranationales distinguent explicitement les notices de microdonnées, les rapports d'enquête et les articles secondaires qui ne font que citer un résultat. La fiche béninoise SMART 2023 est limitée à l'Alibori et ne doit pas être interprétée comme une estimation nationale. Les fiches DHS du Sénégal, de la RDC et du Ghana précisent que l'accès aux fichiers individuels dépend des règles des catalogues concernés. Cette mise à jour ajoute des notices nationales DHS/MICS vérifiées pour le Bénin, la Sierra Leone et le Liberia, ainsi que le rapport MICS5 de Côte d’Ivoire. Les catalogues de microdonnées sont distingués des rapports PDF ; la présence d'une notice ne garantit pas un accès libre aux fichiers individuels.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -7246,6 +7246,211 @@
       "limitations": "Couverture strictement départementale (Alibori) et source secondaire. Ne pas extrapoler à l'ensemble du Bénin ni assimiler cette page au rapport SMART national.",
       "reports": [],
       "reference": "UNICEF Bénin. Le Centre de Nutrition Thérapeutique de Malanville sauve la vie des enfants malnutris, 21 octobre 2024 ; résultat SMART novembre 2023 cité pour l'Alibori."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "BEN-EDSB-V-2017-2018-MICRODATA",
+      "name": "Bénin — Enquête Démographique et de Santé (EDSB-V) 2017–2018",
+      "country": "Bénin",
+      "countryISO3": "BEN",
+      "institution": "Institut National de la Statistique et de l’Analyse Économique (INSAE)",
+      "type": "Catalogue national de microdonnées — enquête DHS",
+      "url": "https://microdata.worldbank.org/catalog/3436/study-description",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Notice du catalogue Microdata Library pour la cinquième EDS du Bénin. Échantillon national représentatif annoncé d'environ 14 430 ménages, tirage aléatoire à deux degrés. Les thèmes documentés incluent la santé maternelle et infantile, la vaccination, la diarrhée, l'alimentation et l'état nutritionnel des enfants et des femmes.",
+      "coverage": "Nationale — Bénin",
+      "coverageCountries": [
+        "Bénin"
+      ],
+      "coverageISO3": [
+        "BEN"
+      ],
+      "years": [
+        "2017",
+        "2018"
+      ],
+      "dataTypes": [
+        "Notice de catalogue",
+        "Documentation PDF",
+        "DDI/XML",
+        "JSON",
+        "Microdonnées selon conditions"
+      ],
+      "indicators": [
+        "Santé maternelle et infantile",
+        "Nutrition des enfants et des femmes",
+        "Allaitement et alimentation",
+        "Vaccination et morbidité infantile"
+      ],
+      "frequency": "Enquête DHS — cinquième vague nationale.",
+      "methods": [
+        "Échantillon national représentatif annoncé d'environ 14 430 ménages ; tirage aléatoire à deux degrés. Vérifier les pondérations et le plan de sondage dans la documentation."
+      ],
+      "access": "Métadonnées et documentation consultables ; accès aux fichiers via la rubrique Get Microdata et les conditions du catalogue.",
+      "license": "Conditions d'accès du catalogue Microdata Library et du programme DHS.",
+      "limitations": "La notice de catalogue ne garantit pas un téléchargement libre sans autorisation. Les indicateurs doivent être calculés selon les définitions DHS et les pondérations.",
+      "reports": [
+        "https://dhsprogram.com/what-we-do/survey/survey-display-491.cfm"
+      ],
+      "reference": "INSAE. Enquête Démographique et de Santé du Bénin 2017–2018 (EDSB-V), référence BEN_2017_DHS_v01_M."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "SLE-DHS-2019-MICRODATA",
+      "name": "Sierra Leone — Demographic and Health Survey 2019",
+      "country": "Sierra Leone",
+      "countryISO3": "SLE",
+      "institution": "Statistics Sierra Leone",
+      "type": "Catalogue national de microdonnées — enquête DHS",
+      "url": "https://microdata.worldbank.org/catalog/3826/study-description",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Notice du catalogue pour la DHS 2019 de Sierra Leone. Enquête nationale représentative annoncée auprès d'environ 13 872 ménages. Le champ couvre notamment les pratiques d'allaitement, l'état nutritionnel des femmes et des enfants, la santé maternelle et infantile et la mortalité.",
+      "coverage": "Nationale — Sierra Leone",
+      "coverageCountries": [
+        "Sierra Leone"
+      ],
+      "coverageISO3": [
+        "SLE"
+      ],
+      "years": [
+        "2019"
+      ],
+      "dataTypes": [
+        "Notice de catalogue",
+        "Documentation PDF",
+        "DDI/XML",
+        "JSON",
+        "Microdonnées selon conditions"
+      ],
+      "indicators": [
+        "État nutritionnel des femmes et des enfants",
+        "Allaitement",
+        "Santé maternelle et infantile",
+        "Mortalité infantile et infanto-juvénile"
+      ],
+      "frequency": "Enquête DHS — vague 2019.",
+      "methods": [
+        "Enquête nationale représentative ; environ 13 872 ménages sélectionnés. Consulter le rapport et les métadonnées pour les pondérations, strates et grappes."
+      ],
+      "access": "Documentation et métadonnées consultables ; fichiers proposés via Get Microdata selon les conditions du catalogue.",
+      "license": "Conditions du catalogue Microdata Library et du programme DHS.",
+      "limitations": "Le catalogue est une porte d'accès aux données, mais les modalités d'accès aux fichiers individuels peuvent nécessiter une demande.",
+      "reports": [
+        "https://www.dhsprogram.com/methodology/survey/survey-display-545.cfm"
+      ],
+      "reference": "Statistics Sierra Leone. Demographic and Health Survey 2019, référence SLE_2019_DHS_v01_M."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "LBR-DHS-2019-2020-MICRODATA",
+      "name": "Liberia — Demographic and Health Survey 2019–2020",
+      "country": "Liberia",
+      "countryISO3": "LBR",
+      "institution": "Liberia Institute of Statistics and Geo-Information Services (LISGIS)",
+      "type": "Catalogue national de microdonnées — enquête DHS",
+      "url": "https://microdata.worldbank.org/catalog/3896/study-description",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Notice du catalogue pour la cinquième DHS du Liberia. Enquête nationale représentative portant notamment sur la santé maternelle et infantile, la mortalité, la nutrition, l'allaitement, la fécondité et la santé reproductive. La notice propose documentation PDF, métadonnées DDI/XML et JSON et accès aux microdonnées selon les règles du catalogue.",
+      "coverage": "Nationale — Liberia",
+      "coverageCountries": [
+        "Liberia"
+      ],
+      "coverageISO3": [
+        "LBR"
+      ],
+      "years": [
+        "2019",
+        "2020"
+      ],
+      "dataTypes": [
+        "Notice de catalogue",
+        "Documentation PDF",
+        "DDI/XML",
+        "JSON",
+        "Microdonnées selon conditions"
+      ],
+      "indicators": [
+        "Nutrition",
+        "Santé maternelle et infantile",
+        "Allaitement",
+        "Mortalité infantile et maternelle"
+      ],
+      "frequency": "Enquête DHS — vague 2019–2020.",
+      "methods": [
+        "Enquête DHS nationale représentative ; consulter la documentation pour le plan de sondage, les pondérations et les définitions des indicateurs."
+      ],
+      "access": "Métadonnées consultables ; fichiers proposés via Get Microdata sous réserve des conditions d'accès.",
+      "license": "Conditions du catalogue Microdata Library et du programme DHS.",
+      "limitations": "Ne pas assimiler la disponibilité de la notice à un accès libre aux fichiers de données.",
+      "reports": [
+        "https://www.dhsprogram.com/methodology/survey/survey-display-537.cfm"
+      ],
+      "reference": "LISGIS. Demographic and Health Survey 2019–2020, référence LBR_2019_DHS_v01_M."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "CIV-MICS-2016-REPORT",
+      "name": "Côte d’Ivoire — Enquête par grappes à indicateurs multiples (MICS5) 2016",
+      "country": "Côte d’Ivoire",
+      "countryISO3": "CIV",
+      "institution": "Institut National de la Statistique (INS), Ministère du Plan et du Développement, avec l’appui de l’UNICEF",
+      "type": "Rapport national d'enquête MICS",
+      "url": "https://www.unicef.org/cotedivoire/sites/unicef.org.cotedivoire/files/2019-01/C%C3%B4te%20d%27Ivoire_MICS%202016.pdf",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Enfance",
+        "Démographie et statistiques"
+      ],
+      "description": "Rapport national MICS5 Côte d'Ivoire 2016, réalisé par l'INS et publié en septembre 2017. L'enquête fournit des informations désagrégées sur la situation des femmes et des enfants et s'inscrit dans le suivi des indicateurs sociaux et sanitaires. Le rapport documente les résultats d'enquête ; il ne constitue pas en lui-même un dépôt de microdonnées.",
+      "coverage": "Nationale — Côte d’Ivoire",
+      "coverageCountries": [
+        "Côte d’Ivoire"
+      ],
+      "coverageISO3": [
+        "CIV"
+      ],
+      "years": [
+        "2016",
+        "2017"
+      ],
+      "dataTypes": [
+        "Rapport PDF",
+        "Résultats d'enquête"
+      ],
+      "indicators": [
+        "Santé et bien-être des enfants et des femmes",
+        "Indicateurs MICS de santé et nutrition selon les tableaux du rapport"
+      ],
+      "frequency": "MICS5 — enquête 2016 ; rapport publié en septembre 2017.",
+      "methods": [
+        "Enquête par grappes à indicateurs multiples (MICS5). Consulter le rapport pour le plan de sondage, les définitions et les limites de chaque indicateur."
+      ],
+      "access": "Rapport PDF accessible sur le site UNICEF Côte d’Ivoire.",
+      "license": "Conditions de réutilisation des publications UNICEF et de l'INS.",
+      "limitations": "Rapport de résultats ; la disponibilité des microdonnées doit être vérifiée séparément auprès de l'INS ou de MICS.",
+      "reports": [],
+      "reference": "INS Côte d’Ivoire. Enquête par grappes à indicateurs multiples — MICS5, 2016 ; rapport publié en septembre 2017."
     }
   ],
   "source_record_schema": {
