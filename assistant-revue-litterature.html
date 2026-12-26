@@ -120,4 +120,5 @@ $("word").onclick=async()=>{try{if(!window.docx)throw Error("Module Word non cha
 function requireRun(){return window.docx.TextRun}
 function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $("extractArea").addEventListener("input",refreshMatrix);
-</script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
