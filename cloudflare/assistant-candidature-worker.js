@@ -68,7 +68,7 @@ export default {async fetch(request,env){
   const raw=await request.text();if(raw.length>10000000)return json({success:false,error:"Fichiers trop volumineux. Réduisez leur taille (6 Mo maximum par fichier)."},413,headers);
   const body=JSON.parse(raw);
   if(url.pathname==="/api/slides"){
-   const topic=String(body.topic||"").trim(),content=String(body.content||"").trim(),count=Math.max(5,Math.min(20,Number(body.slide_count)||10));
+   const topic=String(body.topic||"").trim(),content=String(body.content||"").trim(),requestedCount=Number(body.slide_count);if(!Number.isInteger(requestedCount)||requestedCount<5||requestedCount>100)return json({success:false,error:"Choisissez un nombre entier de diapositives compris entre 5 et 100."},400,headers);const count=requestedCount;
    if(topic.length<4||content.length<100)return json({success:false,error:"Sujet ou contenu source insuffisant."},400,headers);
    const clean={topic:topic.slice(0,220),audience:String(body.audience||"").slice(0,180),purpose:String(body.purpose||"").slice(0,160),domain:String(body.domain||"").slice(0,120),slide_count:count,style:String(body.style||"Institutionnel sobre").slice(0,100),content:content.slice(0,14000),instructions:String(body.instructions||"").slice(0,3000)};
    const prompt=`You are ARSNH's expert presentation designer and scientific editor. Return ONLY valid JSON with keys title, subtitle, slides. Language: ${body.language==="en"?"English":"French"}. PRESENTATION BRIEF: ${JSON.stringify(clean)}
