@@ -219,7 +219,7 @@ footer a{color:var(--gold)}
     </div>
     <div class="stat">
       <strong id="statVerified">0</strong>
-      <span>Sources vérifiées</span>
+      <span>Portails vérifiés (identité et accès)</span>
     </div>
     <div class="stat">
       <strong id="statCountries">0</strong>
@@ -320,6 +320,7 @@ footer a{color:var(--gold)}
       <span><span class="status pending">À vérifier</span> Contrôle nécessaire</span>
       <span><span class="status unavailable">Indisponible</span> Accès non confirmé</span>
     </div>
+    <div class="notice"><strong>Note méthodologique :</strong> les ressources classées sous « Afrique » sont des portails continentaux ou internationaux ; elles restent visibles lorsqu’un pays ou une région est sélectionné, mais leur couverture doit être vérifiée pour chaque indicateur et chaque période. Le statut « Vérifiée » confirme l’identité du portail et l’accès à sa page, pas la validation de chaque fichier ou série hébergée.</div>
 
     <div class="results" id="results">
       <div class="empty">Chargement du répertoire...</div>
@@ -411,7 +412,7 @@ footer a{color:var(--gold)}
   </section>
 
   <p class="small" style="margin-top:22px">
-    Version de l'interface : 1.1 · Base documentaire externe :
+    Version de l'interface : 1.2 · Base documentaire externe :
     repertoire-afrique.json
   </p>
 </main>
@@ -602,8 +603,8 @@ function sourceMatches(source){
   ].join(" ");
 
   const matchesQuery=!query || normalize(searchable).includes(query);
-  const matchesRegion=!region || source.region===region;
-  const matchesCountry=!country || source.country===country;
+  const matchesRegion=!region || source.region===region || source.region==="Afrique";
+  const matchesCountry=!country || source.country===country || source.country==="Afrique";
   const matchesDomain=!domain || source.domains.includes(domain);
   const matchesType=!type || source.type===type;
   const matchesStatus=!status || source.status===status;
