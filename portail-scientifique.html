@@ -33,4 +33,5 @@ async function init(){try{const r=await fetch("./catalogue-scientifique.json?v=1
 [q,domain,type,status].forEach(el=>el.addEventListener("input",render));$("clear").addEventListener("click",()=>{q.value="";domain.value="";type.value="";status.value="";render();q.focus()});init();
 })();
 </script><script src="/arsnh/arsnh-visual.js?v=1" defer></script>
+<script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
