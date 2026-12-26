@@ -844,7 +844,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </section>
 <section class="module-index" aria-labelledby="moduleTitle">
 <h2 id="moduleTitle">Parcours d’approfondissement : les 36 modules ARSNH</h2>
-<p>Les fiches encyclopédiques présentent les notions transversales. Les modules ci-dessous permettent d’approfondir progressivement les connaissances par domaine. Chaque intitulé renvoie au contenu pédagogique correspondant ; il ne remplace pas une référence scientifique ou un protocole officiel.</p>
+<p>Les fiches encyclopédiques présentent les notions transversales. Les modules ci-dessous permettent d’approfondir progressivement les connaissances par domaine. Cliquez sur une carte pour ouvrir directement le module complet dans l’espace de formation : cours, objectifs, travaux dirigés, études de cas, exercices, évaluations, QCM et références. Le parcours conserve les outils de progression de la plateforme.</p>
 <div class="module-tools"><label for="moduleFilter">Filtrer les modules</label><input id="moduleFilter" type="search" placeholder="Ex. : micronutriments, sécurité sanitaire, épidémiologie…" autocomplete="off"><span id="moduleCount" aria-live="polite">Chargement du catalogue…</span></div>
 <div id="moduleCards" class="module-cards"></div>
 <p id="moduleError" class="module-error" hidden>Le catalogue des modules n’a pas pu être chargé. Les fiches encyclopédiques restent consultables.</p>
@@ -858,7 +858,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 .module-tools input{flex:1;min-width:220px;padding:10px;border:1px solid #cbd8d0;border-radius:8px;font:inherit}
 .module-tools span{font-size:11px;color:var(--muted)}
 .module-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.module-card{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfb}
+.module-card{border:1px solid var(--line);border-radius:10px;background:#fbfdfb;transition:transform .15s,border-color .15s,box-shadow .15s}.module-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 7px 20px #173b3212}.module-card-link{display:block;height:100%;padding:13px;text-decoration:none;color:inherit}.module-card-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:9px}.module-card-action{display:inline-block;margin-top:5px;color:var(--g);font-size:11px;font-weight:900}
 .module-card small{display:block;color:#9a7026;font-weight:850;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
 .module-card h3{font-size:13px;line-height:1.4;color:var(--g);margin:5px 0}
 .module-card p{font-size:11px;color:var(--muted);margin:0 0 8px}
@@ -882,11 +882,12 @@ function draw(){
  root.replaceChildren();
  found.forEach(m=>{
   const article=document.createElement("article");article.className="module-card";
-  const small=document.createElement("small");small.textContent=m.id.replace("MODULE-","")+" · "+(m.domain||"Nutrition");article.appendChild(small);
-  const h=document.createElement("h3");h.textContent=m.title;article.appendChild(h);
-  const p=document.createElement("p");p.textContent=m.description||"Approfondissement thématique.";article.appendChild(p);
-  const a=document.createElement("a");a.href=m.url||("formations.html#"+m.id.replace("MODULE-",""));a.textContent="Consulter le module →";article.appendChild(a);
-  root.appendChild(article);
+  const a=document.createElement("a");a.className="module-card-link";a.href="formations.html?module="+encodeURIComponent(m.id.replace("MODULE-",""))+"#workspace";a.setAttribute("aria-label","Ouvrir le parcours complet : "+m.title);
+  const small=document.createElement("small");small.textContent=m.id.replace("MODULE-","")+" · "+(m.domain||"Nutrition");a.appendChild(small);
+  const h=document.createElement("h3");h.textContent=m.title;a.appendChild(h);
+  const p=document.createElement("p");p.textContent=m.description||"Approfondissement thématique.";a.appendChild(p);
+  const action=document.createElement("span");action.className="module-card-action";action.textContent="Ouvrir le parcours complet →";a.appendChild(action);
+  article.appendChild(a);root.appendChild(article);
  });
  count.textContent=found.length+" module"+(found.length>1?"s":"")+" affiché"+(found.length>1?"s":"")+" sur "+modules.length;
 }
