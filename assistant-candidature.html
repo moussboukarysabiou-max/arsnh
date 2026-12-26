@@ -29,8 +29,8 @@
 <div class="field"><label for="achievements">Réalisations, projets ou publications</label><div class="actions"><button class="btn secondary" type="button" onclick="startDictation('achievements')">🎙 Dicter mes réalisations</button></div><textarea id="achievements" maxlength="5000" placeholder="Résultats vérifiables, projets, responsabilités, publications..."></textarea></div>
 <div class="field"><label for="constraints">Préférences et informations utiles</label><textarea id="constraints" maxlength="2500" placeholder="Disponibilité, mobilité, type de contrat, contraintes pertinentes..."></textarea></div>
 </form></section>
-<section class="panel"><h2>2. L'offre ciblée</h2><p class="sub">Collez le texte complet de l'offre pour permettre une analyse précise.</p>
-<div class="field"><label for="offer">Texte de l'offre (vous pouvez aussi importer un fichier)</label><textarea id="offer" maxlength="16000" placeholder="Collez le texte de l'annonce ou laissez l'assistant le lire depuis un fichier importé."></textarea></div>
+<section class="panel"><h2>2. L'offre ciblée</h2><p class="sub">Vous pouvez saisir ou coller le texte, importer le fichier de l’annonce (PDF, Word, TXT, photo ou capture), ou dicter son contenu au microphone.</p>
+<div class="field"><label for="offer">Texte de l’offre — saisie, copier-coller ou dictée vocale</label><div class="actions"><button class="btn secondary" type="button" onclick="startDictation('offer')">🎙 Dicter l’offre</button></div><textarea id="offer" maxlength="16000" placeholder="Collez le texte de l'annonce ou laissez l'assistant le lire depuis un fichier importé."></textarea></div>
 <div class="field"><label for="offerFile">Joindre l'offre — capture d'écran, photo, PDF, Word ou texte</label><input id="offerFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.docx,.txt,text/plain" multiple><p class="sub">Formats : PNG, JPG, WEBP, PDF, DOCX et TXT. Plusieurs captures possibles. Maximum 6 Mo par fichier.</p><div id="fileList" class="sub">Aucun fichier ajouté.</div></div>
 <div class="field"><label for="language">Langue des documents</label><select id="language"><option value="fr">Français</option><option value="en">Anglais</option></select></div>
 <div class="field"><label for="tone">Style de candidature</label><select id="tone"><option value="professionnel, précis et naturel">Professionnel et naturel</option><option value="institutionnel et formel">Institutionnel et formel</option><option value="concis et orienté résultats">Concis et orienté résultats</option></select></div>
@@ -97,6 +97,15 @@ window.startDictation=function(fieldId){
  recognition.onend=()=>{activeRecognition=null;status("Dictée terminée. Relisez et corrigez le texte avant génération.","info");};
  activeRecognition=recognition;recognition.start();
 };
+// Ajouter une commande de dictée aux zones de texte qui n'en possèdent pas déjà.
+const dictationLabels={constraints:"mes préférences",profileExtract:"les informations de mes documents"};
+document.querySelectorAll("textarea").forEach(field=>{
+ if(field.id==="offer"||field.parentElement.querySelector('[onclick*="startDictation"]'))return;
+ const button=document.createElement("button");button.type="button";button.className="btn secondary";button.textContent="🎙 Dicter";
+ button.setAttribute("aria-label","Dicter "+(dictationLabels[field.id]||"ce contenu"));
+ button.addEventListener("click",()=>window.startDictation(field.id));
+ field.parentElement.insertBefore(button,field);
+});
 $("offerFile").addEventListener("change",async e=>{const files=Array.from(e.target.files||[]);offerImages=[];let extracted=[];try{for(const f of files){status("Lecture du fichier : "+f.name+"…","info");const item=await extractOfferFile(f);if(item.type==="image"){if(offerImages.length>=2)throw new Error("Deux captures/photos maximum par envoi.");offerImages.push(item);}else extracted.push("SOURCE : "+item.name+"\n"+item.text);}if(extracted.length)$("offer").value=[$("offer").value.trim(),...extracted].filter(Boolean).join("\n\n");$("fileList").textContent=files.length?files.map(f=>"✓ "+f.name).join(" · "):"Aucun fichier ajouté.";status("Fichiers ajoutés. Vérifiez le texte extrait avant de lancer l'analyse.","info");}catch(err){offerImages=[];$("fileList").textContent="Erreur : "+err.message;status(err.message,"error");e.target.value="";}});
 
 function status(msg,type){const el=$("status");if(el){el.textContent=msg;el.className="status show "+type;}}
