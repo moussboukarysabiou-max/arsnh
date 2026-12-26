@@ -130,6 +130,8 @@ footer strong{color:var(--gold)}
 <div class="hint">Ne renseignez aucune donnée nominative ou information permettant d'identifier un participant.</div>
 </div>
 <button type="submit" class="primary" id="submitButton">Analyser ma demande</button>
+<div class="result-actions" style="margin-top:10px"><button type="button" class="secondary" id="clearHistoryButton">Effacer l’historique local de ce thème</button></div>
+<div class="hint">Les réponses précédentes sont conservées dans ce navigateur pour assurer la continuité du travail. Vous pouvez effacer cet historique à tout moment avec le bouton ci-dessus.</div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 </form>
 </section>
@@ -488,6 +490,18 @@ form.addEventListener("submit",async function(event){
   showStatus("ÉCHEC DE L'ANALYSE : "+message,"error");
  }finally{
   setLoading(false);
+ }
+});
+
+document.getElementById("clearHistoryButton").addEventListener("click",()=>{
+ const theme=themeInput.value.trim();
+ if(!theme){showStatus("Saisissez d’abord le thème dont vous souhaitez effacer l’historique local.","error");themeInput.focus();return;}
+ if(!window.confirm("Effacer définitivement de ce navigateur les réponses enregistrées pour ce thème ? Cette action ne supprime pas les données déjà transmises au serveur."))return;
+ try{
+  localStorage.removeItem(historyKey(theme));
+  showStatus("Historique local de ce thème effacé. Les autres thèmes ne sont pas modifiés.","success");
+ }catch(error){
+  showStatus("Impossible d’effacer l’historique local depuis ce navigateur.","error");
  }
 });
 
