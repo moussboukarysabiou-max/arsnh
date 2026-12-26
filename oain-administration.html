@@ -42,4 +42,5 @@ $("login-form").addEventListener("submit",async e=>{e.preventDefault();msg("logi
 $("logout").addEventListener("click",async()=>{await client.auth.signOut();hideSession()});
 $("role-form").addEventListener("submit",async e=>{e.preventDefault();const id=$("user-id").value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){msg("app-message","UUID invalide. Vérifiez l'identifiant dans Authentication → Users.","error");return}const {data,error}=await client.rpc("oain_admin_set_role",{p_user_id:id,p_app_role:$("role").value,p_is_active:$("active").value==="true"});if(error){msg("app-message","Modification refusée : "+error.message,"error");return}msg("app-message","Rôle enregistré pour "+data.email+".","success");$("user-id").value="";await load()});
 client.auth.getSession().then(async({data})=>{if(data.session){showSession(data.session.user);await load()}});
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
