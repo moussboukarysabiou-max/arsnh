@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.6",
+    "version": "1.5.7",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement. Les notices SMART et ENSAN de l'INSTAT Mali sont distinguées par vague et par champ : une enquête menée dans des districts spécifiques n'est pas assimilée à une enquête nationale, et les indicateurs d'insécurité alimentaire ne sont pas confondus avec les mesures anthropométriques. Les catalogues GSS du Ghana sont utilisés comme source primaire pour les notices DHS et MICS ; la disponibilité effective des fichiers reste soumise aux modalités d'accès de chaque étude.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement. Les notices SMART et ENSAN de l'INSTAT Mali sont distinguées par vague et par champ : une enquête menée dans des districts spécifiques n'est pas assimilée à une enquête nationale, et les indicateurs d'insécurité alimentaire ne sont pas confondus avec les mesures anthropométriques. Les catalogues GSS du Ghana sont utilisés comme source primaire pour les notices DHS et MICS ; la disponibilité effective des fichiers reste soumise aux modalités d'accès de chaque étude. Les rapports nationaux SMART et ENSAN sont indexés comme rapports ou notes de synthèse selon le document réellement consulté ; ils ne sont pas assimilés à des catalogues de microdonnées. Pour le Cameroun, la DHS 2018 et l'ENSAN 2020 sont des opérations distinctes avec des finalités et des indicateurs différents. Pour le Tchad, la fiche SMART 2024 pointe vers une note de synthèse et le précise explicitement.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -6846,6 +6846,210 @@
         "https://microdata.statsghana.gov.gh/index.php/catalog/15/related-materials"
       ],
       "reference": "Ghana Statistical Service. MICS 2006, notice officielle consultée le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "GIN-SMART-2022-REPORT",
+      "name": "Guinée — Enquête nutritionnelle SMART 2022",
+      "country": "Guinée",
+      "countryISO3": "GIN",
+      "institution": "Ministère de la Santé et de l'Hygiène Publique, UNICEF Guinée",
+      "type": "Rapport d'enquête nutritionnelle",
+      "url": "https://www.unicef.org/guinea/rapports/enqu%C3%AAte-nutritionnelle-smart-2022",
+      "domains": [
+        "Nutrition",
+        "Santé"
+      ],
+      "description": "Page officielle UNICEF Guinée présentant l'enquête nutritionnelle SMART 2022. La publication de juillet 2023 est attribuée à l'UNICEF Guinée et au Ministère de la Santé et de l'Hygiène Publique. Deux documents PDF sont proposés : une synthèse et le rapport de l'enquête. Les indicateurs présentés portent sur la malnutrition aiguë globale, la malnutrition aiguë sévère, la malnutrition chronique et l'insuffisance pondérale chez les enfants de moins de cinq ans.",
+      "coverage": "Guinée — enquête nationale, selon la publication",
+      "coverageCountries": [
+        "Guinée"
+      ],
+      "coverageISO3": [
+        "GIN"
+      ],
+      "years": [
+        "2022",
+        "2023"
+      ],
+      "dataTypes": [
+        "Page officielle de publication",
+        "Rapport PDF",
+        "Synthèse PDF"
+      ],
+      "indicators": [
+        "Malnutrition aiguë globale",
+        "Malnutrition aiguë sévère",
+        "Malnutrition chronique",
+        "Insuffisance pondérale chez les moins de cinq ans"
+      ],
+      "frequency": "Enquête ponctuelle — vague 2022.",
+      "methods": [
+        "Méthodologie SMART ; consulter le rapport complet pour l'échantillonnage, les strates, les pondérations et les contrôles qualité."
+      ],
+      "access": "Rapport et synthèse PDF téléchargeables depuis la page UNICEF.",
+      "license": "Conditions de réutilisation UNICEF et références du rapport.",
+      "limitations": "La page de publication confirme l'existence des rapports, mais ne donne pas accès à des microdonnées individuelles. Vérifier le champ géographique et les détails de sondage dans le PDF avant réutilisation.",
+      "reports": [
+        "https://www.unicef.org/guinea/media/9096/file/SMART%202022%20Guin%C3%A9e.pdf",
+        "https://www.unicef.org/guinea/media/9111/file/Enqu%C3%AAte%20SMART%202022.pdf"
+      ],
+      "reference": "UNICEF Guinée / Ministère de la Santé et de l'Hygiène Publique. Enquête nutritionnelle SMART 2022, publication juillet 2023."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "TCD-SMART-2024-SYNTHESIS",
+      "name": "Tchad — Enquête nationale de nutrition et de mortalité rétrospective SMART 2024 (note de synthèse)",
+      "country": "Tchad",
+      "countryISO3": "TCD",
+      "institution": "Gouvernement du Tchad, UNICEF et PAM",
+      "type": "Note de synthèse d'enquête nationale",
+      "url": "https://reliefweb.int/report/chad/enquete-nationale-de-nutrition-et-de-mortalite-retrospective-smart-2024-note-de-synthese-19-janvier-2025",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire"
+      ],
+      "description": "Notice ReliefWeb pour la note de synthèse de l'enquête nationale SMART 2024, publiée initialement le 19 janvier 2025 et mise en ligne le 11 février 2025. Les organisations sources indiquées sont le Gouvernement du Tchad, l'UNICEF et le PAM. Un PDF de synthèse est téléchargeable. Une page UNICEF Tchad rapporte également des résultats issus de l'enquête nationale 2024, notamment des écarts provinciaux et des indicateurs concernant les enfants de moins de deux ans.",
+      "coverage": "Nationale — 23 provinces du Tchad ; vérifier le champ détaillé dans le rapport",
+      "coverageCountries": [
+        "Tchad"
+      ],
+      "coverageISO3": [
+        "TCD"
+      ],
+      "years": [
+        "2024",
+        "2025"
+      ],
+      "dataTypes": [
+        "Notice documentaire",
+        "Note de synthèse PDF",
+        "Informations complémentaires UNICEF"
+      ],
+      "indicators": [
+        "Malnutrition aiguë globale et sévère",
+        "Malnutrition chronique",
+        "Diversité alimentaire des enfants 6–23 mois",
+        "Indicateurs nutritionnels par province"
+      ],
+      "frequency": "Enquête ponctuelle — 2024.",
+      "methods": [
+        "Méthodologie SMART ; le document de synthèse doit être complété par le rapport technique pour les méthodes détaillées."
+      ],
+      "access": "Note de synthèse PDF téléchargeable sur ReliefWeb ; rapport technique complet non confirmé par cette fiche.",
+      "license": "Conditions de réutilisation du document source ; citer Gouvernement du Tchad, UNICEF et PAM.",
+      "limitations": "Cette fiche référence explicitement une note de synthèse, pas un jeu de microdonnées ni nécessairement le rapport technique complet. Ne pas confondre les résultats 2022 rappelés dans le contexte du document avec les résultats de l'enquête 2024.",
+      "reports": [
+        "https://reliefweb.int/attachments/664c67db-dfb9-4d28-95fd-87c169759778/Note%20de%20synth%C3%A8se%20ENN_SMART_TCHAD2024.pdf",
+        "https://www.unicef.org/chad/fr/nutrition-0"
+      ],
+      "reference": "Gouvernement du Tchad / UNICEF / PAM. Enquête nationale de nutrition et de mortalité rétrospective SMART 2024, note de synthèse du 19 janvier 2025."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "CMR-DHS-2018-REPORT",
+      "name": "Cameroun — Cinquième Enquête démographique et de santé 2018 (CDHS-V)",
+      "country": "Cameroun",
+      "countryISO3": "CMR",
+      "institution": "Institut National de la Statistique du Cameroun, Ministère de la Santé publique et ICF",
+      "type": "Rapport d'enquête nationale",
+      "url": "https://ins-cameroun.cm/en/statistique/english-2018-demographic-and-health-survey/",
+      "domains": [
+        "Santé",
+        "Nutrition",
+        "Démographie et statistiques"
+      ],
+      "description": "Page officielle de l'INS du Cameroun présentant les résultats de la cinquième Enquête démographique et de santé, réalisée sur le terrain du 16 juin 2018 au 19 janvier 2019. L'INS a conduit l'opération avec le Ministère de la Santé publique et l'appui technique d'ICF/The DHS Program. Le rapport final en anglais est téléchargeable depuis la page institutionnelle.",
+      "coverage": "Nationale — Cameroun",
+      "coverageCountries": [
+        "Cameroun"
+      ],
+      "coverageISO3": [
+        "CMR"
+      ],
+      "years": [
+        "2018",
+        "2019"
+      ],
+      "dataTypes": [
+        "Rapport final PDF",
+        "Page institutionnelle",
+        "Documentation DHS"
+      ],
+      "indicators": [
+        "Santé maternelle et infantile",
+        "Nutrition et anthropométrie des enfants",
+        "Indicateurs démographiques et sanitaires"
+      ],
+      "frequency": "Enquête DHS — vague 2018.",
+      "methods": [
+        "Enquête démographique et de santé ; consulter le rapport et les questionnaires pour le plan de sondage, les pondérations et les définitions."
+      ],
+      "access": "Rapport PDF accessible depuis la page officielle INS ; les microdonnées sont à rechercher séparément dans le catalogue DHS et selon autorisation.",
+      "license": "Conditions de l'INS et du programme DHS.",
+      "limitations": "La fiche référence le rapport institutionnel, pas une preuve d'accès aux microdonnées. Le rapport publié en anglais sur cette page ne remplace pas les documents méthodologiques complets.",
+      "reports": [
+        "https://ins-cameroun.cm/wp-content/uploads/2025/07/ENG-00-00-Cameroon-DHS-2018-FINAL.pdf",
+        "https://dhsprogram.com/publications/publication-fr360-dhs-final-reports.cfm"
+      ],
+      "reference": "INS Cameroun / Ministère de la Santé publique / ICF. 2018 Demographic and Health Survey, page institutionnelle consultée le 26 décembre 2026."
+    },
+    {
+      "region": "Afrique",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "CMR-ENSAN-2020-REPORT",
+      "name": "Cameroun — Enquête nationale sur la sécurité alimentaire et nutritionnelle, septembre 2020 (ENSAN)",
+      "country": "Cameroun",
+      "countryISO3": "CMR",
+      "institution": "Institut National de la Statistique du Cameroun",
+      "type": "Rapport d'enquête nationale",
+      "url": "https://ins-cameroun.cm/statistique/enquete-nationale-sur-la-securite-alimentaire-et-nutritionnelle-au-cameroun-donnees-de-septembre-2020/",
+      "domains": [
+        "Sécurité alimentaire",
+        "Nutrition",
+        "Agriculture",
+        "Santé"
+      ],
+      "description": "Page officielle de l'INS du Cameroun consacrée à l'Enquête nationale sur la sécurité alimentaire et nutritionnelle — données de septembre 2020. La page, publiée le 30 juin 2023, met à disposition un rapport PDF intitulé ENSAN report. Cette ressource est pertinente pour l'analyse de la sécurité alimentaire et de la situation nutritionnelle au Cameroun.",
+      "coverage": "Nationale — Cameroun, selon l'intitulé de l'enquête",
+      "coverageCountries": [
+        "Cameroun"
+      ],
+      "coverageISO3": [
+        "CMR"
+      ],
+      "years": [
+        "2020",
+        "2023"
+      ],
+      "dataTypes": [
+        "Page institutionnelle",
+        "Rapport PDF"
+      ],
+      "indicators": [
+        "Sécurité alimentaire des ménages",
+        "Vulnérabilité alimentaire et nutritionnelle",
+        "Indicateurs nutritionnels documentés dans le rapport"
+      ],
+      "frequency": "Enquête ponctuelle — septembre 2020.",
+      "methods": [
+        "Enquête nationale ; consulter le rapport pour la méthodologie, le plan de sondage, les indicateurs et les éventuelles pondérations."
+      ],
+      "access": "Rapport PDF téléchargeable depuis la page officielle de l'INS.",
+      "license": "Conditions de réutilisation de l'INS Cameroun.",
+      "limitations": "Ne pas assimiler cette ENSAN à une enquête anthropométrique SMART sans vérifier les indicateurs et modules du rapport. La page consultée ne confirme pas la disponibilité de microdonnées.",
+      "reports": [
+        "https://ins-cameroun.cm/wp-content/uploads/2025/06/2021.04_cmr_ensan_report.pdf"
+      ],
+      "reference": "Institut National de la Statistique du Cameroun. Enquête nationale sur la sécurité alimentaire et nutritionnelle, données de septembre 2020."
     }
   ],
   "source_record_schema": {
