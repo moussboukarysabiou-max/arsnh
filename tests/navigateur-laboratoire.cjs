@@ -52,6 +52,7 @@ async function verifyDownload(download, kind) {
   const page = await browser.newPage({ acceptDownloads: true });
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("response", response => { if (response.status() >= 400) pageErrors.push("HTTP " + response.status() + ": " + response.url()); });
   page.on("console", message => { if (message.type() === "error") pageErrors.push("console: " + message.text()); });
 
   try {
