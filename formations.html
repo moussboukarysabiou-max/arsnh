@@ -469,7 +469,8 @@ async function initLearnerAccount(){
 }
 renderOverview();renderDashboard();renderCatalogue();
 initLearnerAccount();
-const requestedModule=new URLSearchParams(window.location.search).get('module');
+const hashModule=(window.location.hash.match(/^#(M\d{2})$/i)||[])[1];
+const requestedModule=new URLSearchParams(window.location.search).get('module')||hashModule;
 if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) openModule(requestedModule.toUpperCase(),'cours');
 
 </script>
