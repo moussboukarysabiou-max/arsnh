@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.4",
+    "version": "1.5.5",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales. Les fiches DHS/NNHS et SENS sont distinguées selon leur population cible et leur couverture. Les enquêtes SENS menées dans les camps ou sites de réfugiés ne sont jamais présentées comme représentatives au niveau national. Les notices des catalogues nationaux et des bibliothèques internationales peuvent renvoyer vers des microdonnées soumises à demande, licence ou autorisation ; le statut de la notice ne vaut pas autorisation de téléchargement.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -6118,6 +6118,473 @@
         "https://microdata.insd.bf/index.php/catalog/PNIN"
       ],
       "reference": "INSD Burkina Faso / Direction de la Nutrition. Catalogue de microdonnées, notices ENN-2018 (ID 72) et ENN-2019 (ID 71), consultées le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "KEN",
+      "coverageISO3": [
+        "KEN"
+      ],
+      "coverageCountries": [
+        "Kenya"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Kenya",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2022"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "KEN-KDHS-2022-MICRODATA",
+      "name": "Kenya Demographic and Health Survey 2022 — catalogue officiel et microdonnées",
+      "institution": "Kenya National Bureau of Statistics (KNBS), Ministry of Health et The DHS Program",
+      "type": "Catalogue de microdonnées",
+      "url": "https://statistics.knbs.or.ke/nada/index.php/catalog/128",
+      "description": "Notice officielle KNBS pour la 7e Kenya Demographic and Health Survey. L'enquête a été conçue pour produire des estimations nationales, rurales/urbaines et, pour certains indicateurs, au niveau des comtés. La collecte a eu lieu du 17 février au 19 juillet 2022. La notice mentionne huit questionnaires, dont un module nutrition de l'enfant.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Microdonnées sur demande",
+        "Rapport final",
+        "Questionnaires",
+        "Métadonnées et dictionnaire"
+      ],
+      "indicators": [
+        "Nutrition de l'enfant",
+        "Santé maternelle et infantile",
+        "Anthropométrie selon les modules et variables disponibles",
+        "Indicateurs démographiques et sanitaires"
+      ],
+      "reports": [
+        "https://microdata.worldbank.org/catalog/5911",
+        "https://dhsprogram.com/methodology/survey/survey-display-566.cfm"
+      ],
+      "reference": "KNBS. Kenya Demographic and Health Survey 2022, catalogue NADA officiel ; métadonnées consultées le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "ETH",
+      "coverageISO3": [
+        "ETH"
+      ],
+      "coverageCountries": [
+        "Ethiopia"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Ethiopia",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2024",
+        "2025"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "ETH-EDHS-2024-2025-MICRODATA",
+      "name": "Ethiopia Demographic and Health Survey 2024–2025 — catalogue de microdonnées",
+      "institution": "Ethiopian Statistical Service (ESS), Government of Ethiopia et The DHS Program",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.worldbank.org/catalog/8487",
+      "description": "Notice du catalogue de la cinquième Ethiopia Demographic and Health Survey. La fiche identifie l'ESS comme producteur et indique un échantillon représentatif de 805 grappes et 22 540 ménages. Le champ inclut notamment la santé et la nutrition de l'enfant. La notice et les métadonnées sont publiées ; les conditions d'accès aux fichiers doivent être vérifiées dans la rubrique d'accès.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Métadonnées DDI/XML et JSON",
+        "Documentation",
+        "Microdonnées sur demande/autorisation"
+      ],
+      "indicators": [
+        "Santé et nutrition de l'enfant",
+        "Santé maternelle",
+        "Fécondité et mortalité infantile",
+        "Autres indicateurs DHS selon questionnaires"
+      ],
+      "reports": [
+        "https://microdata.worldbank.org/catalog/8487",
+        "https://www.dhsprogram.com/methodology/survey/survey-display-586.cfm"
+      ],
+      "reference": "ESS / The DHS Program. Ethiopia Demographic and Health Survey 2024–2025, notice catalogue consultée le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "MWI",
+      "coverageISO3": [
+        "MWI"
+      ],
+      "coverageCountries": [
+        "Malawi"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Malawi",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2024"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "MWI-MDHS-2024-MICRODATA",
+      "name": "Malawi Demographic and Health Survey 2024 — catalogue de microdonnées et rapports",
+      "institution": "National Statistical Office (NSO), Government of Malawi et The DHS Program",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.worldbank.org/catalog/8246",
+      "description": "Notice de la sixième Malawi Demographic and Health Survey. Le NSO est identifié comme producteur ; l'échantillon national comprend 792 grappes et environ 23 760 ménages. Le catalogue fournit la documentation DDI/JSON et un lien de demande de microdonnées. Le site du NSO diffuse les rapports et présentations thématiques, dont un rapport nutrition.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Métadonnées DDI/XML et JSON",
+        "Rapport principal",
+        "Rapports thématiques",
+        "Microdonnées sur demande"
+      ],
+      "indicators": [
+        "Nutrition de l'enfant",
+        "Santé maternelle et infantile",
+        "Anthropométrie selon les variables documentées",
+        "Indicateurs démographiques et sanitaires"
+      ],
+      "reports": [
+        "https://nsomalawi.mw/statistical-report/malawi-demographic-health-survey-2024/",
+        "https://microdata.worldbank.org/catalog/8246"
+      ],
+      "reference": "NSO Malawi / The DHS Program. Malawi Demographic and Health Survey 2024, notice et portail de rapports consultés le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "TZA",
+      "coverageISO3": [
+        "TZA"
+      ],
+      "coverageCountries": [
+        "Tanzania"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Tanzania",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2022"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "TZA-TDHS-MIS-2022-MICRODATA",
+      "name": "Tanzania Demographic and Health Survey and Malaria Indicator Survey 2022 — catalogue national",
+      "institution": "National Bureau of Statistics (NBS) et Office of the Chief Government Statistician Zanzibar (OCGS)",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.nbs.go.tz/index.php/catalog/38",
+      "description": "Notice du catalogue officiel NBS pour l'enquête TDHS-MIS 2022. Les producteurs identifiés sont le NBS et l'OCGS de Zanzibar. La notice fournit documentation PDF, DDI/XML, JSON, dictionnaire et procédure de demande d'accès aux microdonnées.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Documentation PDF",
+        "Dictionnaire de données",
+        "Métadonnées DDI/XML et JSON",
+        "Microdonnées soumises aux conditions d'accès"
+      ],
+      "indicators": [
+        "Santé et nutrition de l'enfant",
+        "Santé maternelle",
+        "Indicateurs de paludisme",
+        "Indicateurs démographiques et sanitaires"
+      ],
+      "reports": [
+        "https://microdata.worldbank.org/index.php/catalog/6102",
+        "https://dhsprogram.com/publications/publication-fr382-dhs-final-reports.cfm"
+      ],
+      "reference": "NBS / OCGS Tanzania. The 2022 Tanzania Demographic and Health Survey and Malaria Indicator Survey, catalogue officiel consulté le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "NGA",
+      "coverageISO3": [
+        "NGA"
+      ],
+      "coverageCountries": [
+        "Nigeria"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Nigeria",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2014",
+        "2015"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "NGA-NNHS-2014-2015-MICRODATA",
+      "name": "Nigeria National Nutrition and Health Surveys 2014 et 2015 — catalogue national de microdonnées",
+      "institution": "National Bureau of Statistics (NBS), Nigeria",
+      "type": "Catalogue de microdonnées",
+      "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/54",
+      "description": "Deux notices nationales distinctes du catalogue NBS documentent les National Nutrition and Health Surveys 2014 (deuxième round) et 2015 (troisième round). La notice 2014 indique une enquête conduite dans les 36 États et le territoire de la capitale fédérale. La notice 2015 identifie une enquête ménage utilisant la méthodologie SMART. Les deux catalogues offrent documentation, DDI, dictionnaire et demande de microdonnées.",
+      "dataTypes": [
+        "Deux notices d'enquête distinctes",
+        "Documentation PDF",
+        "Métadonnées DDI/XML et JSON",
+        "Dictionnaires de données",
+        "Fichiers soumis aux modalités d'accès"
+      ],
+      "indicators": [
+        "État nutritionnel des enfants",
+        "Anthropométrie selon l'enquête",
+        "Indicateurs de santé des ménages",
+        "Variables SMART selon la vague"
+      ],
+      "reports": [
+        "https://microdata.nigerianstat.gov.ng/index.php/catalog/54",
+        "https://microdata.nigerianstat.gov.ng/index.php/catalog/53"
+      ],
+      "reference": "National Bureau of Statistics Nigeria. National Nutrition and Health Survey 2014 (ID 54) et 2015 (ID 53), notices officielles consultées le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "BFA",
+      "coverageISO3": [
+        "BFA"
+      ],
+      "coverageCountries": [
+        "Burkina Faso"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Burkina Faso",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2014",
+        "2015",
+        "2017"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "BFA-UNHCR-SENS-2014-2017",
+      "name": "Burkina Faso — enquêtes nutritionnelles SENS dans les camps de réfugiés, 2014, 2015 et 2017",
+      "institution": "United Nations High Commissioner for Refugees (UNHCR)",
+      "type": "Catalogue d'enquêtes",
+      "url": "https://microdata.unhcr.org/index.php/catalog/468",
+      "description": "Trois notices distinctes du catalogue UNHCR recensent des Standardized Expanded Nutrition Surveys conduites dans les camps de Mentao et Goudebo en 2015 et 2017, ainsi que Mentao, Goudebo et Sag-Nioniogo en 2014. Ces enquêtes portent sur des populations réfugiées et ne sont pas représentatives de l'ensemble du Burkina Faso. Les notices proposent métadonnées DDI/JSON, documentation, dictionnaires et procédure d'accès.",
+      "dataTypes": [
+        "Trois notices SENS distinctes",
+        "Métadonnées DDI/XML et JSON",
+        "Documentation PDF",
+        "Dictionnaires de données",
+        "Microdonnées sous licence"
+      ],
+      "indicators": [
+        "État nutritionnel des populations réfugiées",
+        "Anthropométrie selon protocole SENS",
+        "Indicateurs de santé et de nutrition documentés par vague"
+      ],
+      "reports": [
+        "https://microdata.unhcr.org/index.php/catalog/466",
+        "https://microdata.unhcr.org/index.php/catalog/467",
+        "https://microdata.unhcr.org/index.php/catalog/468"
+      ],
+      "reference": "UNHCR Microdata Library. SENS Burkina Faso 2014 (ID 466), 2015 (ID 467) et 2017 (ID 468), notices consultées le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "KEN",
+      "coverageISO3": [
+        "KEN"
+      ],
+      "coverageCountries": [
+        "Kenya"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Kenya",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2019"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "KEN-UNHCR-SENS-KAKUMA-2019",
+      "name": "Kenya — SENS 2019 dans les camps de réfugiés de Kakuma et Kalobeyei",
+      "institution": "United Nations High Commissioner for Refugees (UNHCR)",
+      "type": "Enquête nutritionnelle",
+      "url": "https://microdata.unhcr.org/index.php/catalog/486",
+      "description": "Notice SENS de 2019 couvrant les camps de réfugiés de Kakuma et Kalobeyei au Kenya. La notice identifie UNHCR comme producteur et fournit documentation PDF, métadonnées DDI/JSON, dictionnaire et procédure d'accès aux microdonnées. Cette enquête concerne les populations des camps et ne constitue pas une enquête nationale représentative du Kenya.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Documentation PDF",
+        "Dictionnaire",
+        "Métadonnées DDI/XML et JSON",
+        "Microdonnées sous licence"
+      ],
+      "indicators": [
+        "Nutrition des populations réfugiées",
+        "Anthropométrie et indicateurs SENS selon documentation"
+      ],
+      "reports": [
+        "https://microdata.unhcr.org/index.php/catalog/486/study-description",
+        "https://microdata.unhcr.org/index.php/catalog/486/get-microdata"
+      ],
+      "reference": "UNHCR. Standardized Expanded Nutrition Survey, Kakuma and Kalobeyei Refugee Camps 2019, notice consultée le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "ETH",
+      "coverageISO3": [
+        "ETH"
+      ],
+      "coverageCountries": [
+        "Ethiopia"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Ethiopia",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2024"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "ETH-UNHCR-SENS-JIJIGA-2024",
+      "name": "Éthiopie — SENS 2024, opération de Jijiga",
+      "institution": "United Nations High Commissioner for Refugees (UNHCR)",
+      "type": "Enquête nutritionnelle",
+      "url": "https://microdata.unhcr.org/index.php/catalog/1576",
+      "description": "Notice SENS 2024 de l'opération de Jijiga en Éthiopie. La description indique que les données ont été collectées dans les camps d'Awbare, Shedder et Kebribeyah, selon la méthodologie SENS. La notice, créée en octobre 2026, fournit métadonnées DDI/JSON, dictionnaire et informations d'accès. Le périmètre concerne ces camps et non l'ensemble du pays.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Données d'enquête sous conditions",
+        "Documentation PDF",
+        "Dictionnaire de données",
+        "Métadonnées DDI/XML et JSON"
+      ],
+      "indicators": [
+        "Nutrition des populations réfugiées",
+        "Anthropométrie selon protocole SENS",
+        "Indicateurs complémentaires selon questionnaire"
+      ],
+      "reports": [
+        "https://microdata.unhcr.org/index.php/catalog/1576/study-description",
+        "https://microdata.unhcr.org/index.php/catalog/1576/get-microdata"
+      ],
+      "reference": "UNHCR. Standardised Expanded Nutrition Survey (SENS), Jijiga 2024, notice consultée le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "TCD",
+      "coverageISO3": [
+        "TCD"
+      ],
+      "coverageCountries": [
+        "Chad"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "country": "Chad",
+      "region": "Afrique",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "years": [
+        "2021"
+      ],
+      "frequency": "Enquête ponctuelle ; vagues distinctes.",
+      "methods": [
+        "Enquête auprès des ménages ; consulter les documents techniques pour les plans de sondage, questionnaires et pondérations."
+      ],
+      "access": "Notice et métadonnées consultables ; accès aux microdonnées soumis aux conditions affichées dans le catalogue.",
+      "license": "Conditions du producteur et du catalogue ; citer l'étude et sa version.",
+      "limitations": "Ne pas supposer que les microdonnées sont en accès libre. Vérifier les questionnaires, dictionnaires, pondérations, représentativité et comparabilité avant analyse secondaire.",
+      "id": "TCD-UNHCR-SENS-2021",
+      "name": "Tchad — SENS 2021 dans les régions Est, Sud et Lac",
+      "institution": "United Nations High Commissioner for Refugees (UNHCR)",
+      "type": "Enquête nutritionnelle",
+      "url": "https://microdata.unhcr.org/index.php/catalog/775",
+      "description": "Notice SENS de 2021 pour les régions Est, Sud et Lac au Tchad. La fiche identifie UNHCR comme producteur et fournit métadonnées DDI/JSON, dictionnaire, documentation et procédure de demande des microdonnées. Elle porte sur les populations réfugiées des zones couvertes et ne constitue pas une enquête représentative de toute la population tchadienne.",
+      "dataTypes": [
+        "Notice d'étude",
+        "Métadonnées DDI/XML et JSON",
+        "Dictionnaire de données",
+        "Documents connexes",
+        "Microdonnées soumises aux conditions d'accès"
+      ],
+      "indicators": [
+        "Nutrition des populations réfugiées",
+        "Anthropométrie selon protocole SENS",
+        "Indicateurs sanitaires documentés"
+      ],
+      "reports": [
+        "https://microdata.unhcr.org/index.php/catalog/775/study-description",
+        "https://microdata.unhcr.org/index.php/catalog/775/get-microdata"
+      ],
+      "reference": "UNHCR. Standardised Expanded Nutrition Survey (East, South and Lake Region) 2021, notice consultée le 26 décembre 2026."
     }
   ],
   "source_record_schema": {
