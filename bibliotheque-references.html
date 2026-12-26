@@ -38,6 +38,14 @@ footer{background:#102b24;color:#e5eee8;padding:25px 0;font-size:.9rem}footer a{
 <section class="hero"><div class="wrap"><span class="eyebrow">Documentation vérifiable · 36 modules</span><h1>Bibliothèque de références scientifiques</h1><p>Un point d’accès aux documents normatifs, guides techniques et outils méthodologiques utiles aux enseignements de nutrition humaine. Les références sont reliées aux domaines pédagogiques ; elles ne remplacent pas la lecture du document original ni la vérification de son applicabilité nationale.</p></div></section>
 <main class="wrap">
 
+
+<section class="group" id="catalogueArticles" aria-labelledby="catalogueArticlesTitle">
+<h2 id="catalogueArticlesTitle">Catalogue des articles scientifiques ARSNH</h2>
+<p class="scope">Articles indexés dans le catalogue scientifique transversal. Les DOI ouvrent la notice éditeur ; le texte intégral n'est signalé comme libre que lorsqu'une source le confirme. Filtrez par titre, auteur, sujet ou module.</p>
+<div class="online-form"><input id="catalogueArticleFilter" type="search" placeholder="Filtrer les articles, auteurs, DOI ou modules…" aria-label="Filtrer les articles scientifiques"></div>
+<p id="catalogueArticleStatus" class="meta" role="status" aria-live="polite">Chargement du catalogue scientifique…</p>
+<div id="catalogueArticleList"></div>
+</section>
 <section class="group" id="onlineLibrary" aria-labelledby="onlineTitle">
 <h2 id="onlineTitle">Recherche documentaire en ligne</h2>
 <p class="scope">Saisissez un titre, un sujet, un auteur ou quelques mots-clés. La recherche consulte des bases bibliographiques ouvertes et repère les textes intégraux accessibles.</p>
@@ -280,6 +288,43 @@ if(onlineForm){
  }
  onlineForm.addEventListener('submit',search);
 }
+</script>
+
+
+<script>
+(async function loadScientificCatalogue(){
+ const status=document.getElementById('catalogueArticleStatus');
+ const list=document.getElementById('catalogueArticleList');
+ const filter=document.getElementById('catalogueArticleFilter');
+ if(!status||!list||!filter)return;
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+ function render(records){
+  const term=norm(filter.value);
+  const found=records.filter(r=>norm([r.title,r.authors,r.journal,r.description,r.doi,(r.relatedModules||[]).join(' ')].join(' ')).includes(term));
+  list.replaceChildren();
+  found.forEach(r=>{
+   const a=document.createElement('article');a.className='ref';
+   const h=document.createElement('h3');h.textContent=r.title||'Titre non renseigné';a.appendChild(h);
+   const p=document.createElement('p');p.className='meta';p.textContent=[r.authors,r.journal,r.year,r.volume,r.issue,r.pages].filter(Boolean).join(' · ');a.appendChild(p);
+   if(r.description){const d=document.createElement('p');d.textContent=r.description;a.appendChild(d);}
+   const tags=document.createElement('p');tags.innerHTML='';
+   const pill=document.createElement('span');pill.className='pill';pill.textContent='Article scientifique';tags.appendChild(pill);
+   if(r.relatedModules?.length){const m=document.createElement('span');m.className='pill';m.textContent='Modules : '+r.relatedModules.join(', ');tags.appendChild(m);}
+   a.appendChild(tags);
+   const access=document.createElement('p');access.className='meta';access.textContent=r.access||'Accès au texte intégral à vérifier.';a.appendChild(access);
+   if(r.url){const link=document.createElement('a');link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Consulter le DOI / la notice ↗';a.appendChild(link);}
+   list.appendChild(a);
+  });
+  status.textContent=found.length+' article(s) affiché(s) sur '+records.length+' articles indexés.';
+ }
+ try{
+  const response=await fetch('catalogue-scientifique.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();
+  const records=(data.records||[]).filter(r=>r.type==='Article scientifique');
+  render(records);filter.addEventListener('input',()=>render(records));
+ }catch(error){status.textContent='Le catalogue central n’a pas pu être chargé. Réessayez plus tard ou consultez directement le fichier JSON.';}
+})();
 </script>
 
 <script src="navigation-retour.js" defer></script>
