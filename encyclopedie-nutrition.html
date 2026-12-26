@@ -23,6 +23,45 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <main class="wrap">
 <section class="search"><label for="q">Rechercher par titre, synonyme, mécanisme, aliment, indicateur ou mot-clé</label><div class="searchrow"><input id="q" type="search" placeholder="Ex. : biochimie alimentaire, digestion des lipides, fer, MDD, rappel de 24 heures…" autocomplete="off"><button id="clear" type="button">Effacer</button></div><div class="filters" id="filters" aria-label="Filtres par domaine"></div><p class="hint">Essayez aussi les synonymes : « glucides » / « sucres », « dénutrition » / « malnutrition », « diversité alimentaire » / « MDD ».</p></section>
 <div class="layout"><aside class="side"><h2>Explorer les domaines</h2><div class="side-list" id="domainList"></div></aside><section><div class="detail" id="detail" aria-live="polite"></div><div class="results-head"><strong id="count" aria-live="polite">Chargement…</strong><span class="muted">Fiches pédagogiques ARSNH · référentiel pédagogique</span></div><div class="cards" id="cards"></div><div class="empty" id="empty">Aucune fiche ne correspond à cette recherche. Essayez un terme plus général.</div></section></div>
+<section class="africa-foods" aria-labelledby="africaFoodsTitle">
+<h2 id="africaFoodsTitle">Aliments africains et sahéliens : repères pour l’analyse nutritionnelle</h2>
+<p class="africa-intro">Cette section présente des matrices alimentaires courantes en Afrique de l’Ouest et les questions nutritionnelles à examiner. Les indications ci-dessous sont qualitatives : elles ne remplacent pas une table de composition analytique et ne fournissent aucune teneur chiffrée non vérifiée.</p>
+<div class="table-wrap"><table class="comparison-table"><thead><tr><th>Aliment ou groupe</th><th>Points nutritionnels à documenter</th><th>Facteurs de variation à contrôler</th><th>Précaution d’interprétation</th></tr></thead><tbody>
+<tr><td><strong>Mil et sorgho</strong><br>Céréales locales</td><td>Amidon, protéines, fibres, fer, zinc et autres minéraux selon l’espèce et la variété.</td><td>Décorticage, mouture, fermentation, cuisson, dilution et enrichissement éventuel.</td><td>Ne pas attribuer une composition unique à toutes les variétés ni confondre teneur totale et biodisponibilité.</td></tr>
+<tr><td><strong>Niébé et autres légumineuses</strong></td><td>Protéines, amidon, fibres, fer, zinc et facteurs antinutritionnels.</td><td>Trempage, dépelliculage, germination, fermentation et durée de cuisson.</td><td>La qualité protéique et l’absorption des minéraux dépendent du régime global et des procédés.</td></tr>
+<tr><td><strong>Arachide et graines oléagineuses</strong></td><td>Lipides, acides gras, protéines, énergie et micronutriments pertinents.</td><td>Variété, torréfaction, extraction, stockage, humidité et oxydation.</td><td>Évaluer aussi les risques de contamination, notamment les aflatoxines, selon la filière et les conditions de stockage.</td></tr>
+<tr><td><strong>Fonio</strong></td><td>Composition en macronutriments, fibres et minéraux à établir selon le produit analysé.</td><td>Nettoyage, décorticage, lavage, cuisson et formulation du plat.</td><td>Éviter les affirmations comparatives (« plus riche ») sans données comparables sur la même base.</td></tr>
+<tr><td><strong>Feuilles de baobab, moringa et feuilles locales</strong></td><td>Provitamine A/caroténoïdes, vitamine C, folates, calcium, fer et fibres selon l’espèce.</td><td>Espèce botanique, maturité, séchage, exposition à la lumière, stockage et cuisson.</td><td>La teneur mesurée ne prédit pas directement la quantité absorbée ; préciser la partie comestible et l’état frais ou sec.</td></tr>
+<tr><td><strong>Fruits locaux : baobab, mangue, papaye</strong></td><td>Eau, glucides, fibres, vitamine C et caroténoïdes selon le fruit et la maturité.</td><td>Variété, saison, maturité, séchage, pulpe utilisée et conservation.</td><td>Ne pas comparer des valeurs exprimées sur matière fraîche avec des valeurs sur matière sèche.</td></tr>
+<tr><td><strong>Lait et produits fermentés</strong></td><td>Protéines, lipides, calcium, vitamine B12 et lactose selon l’espèce et le produit.</td><td>Espèce animale, écrémage, fermentation, dilution, chauffage et enrichissement.</td><td>La fermentation peut modifier le lactose et la matrice, mais ne garantit pas l’absence de risque microbiologique.</td></tr>
+<tr><td><strong>Poissons séchés ou fumés</strong></td><td>Protéines, lipides, acides gras oméga-3 et minéraux selon l’espèce.</td><td>Espèce, partie consommée, séchage, fumage, salage et stockage.</td><td>Prendre en compte le sel, les contaminants possibles et la variabilité entre espèces.</td></tr>
+</tbody></table></div>
+<h3>Comment construire une comparaison fiable</h3>
+<ol class="africa-steps">
+<li><strong>Identifier précisément l’aliment :</strong> nom local et nom scientifique si possible, variété, partie comestible, état cru ou transformé.</li>
+<li><strong>Décrire le produit :</strong> frais, sec, décortiqué, fermenté, cuit, fumé ou mélangé ; documenter la recette et le rendement de cuisson.</li>
+<li><strong>Choisir une base commune :</strong> généralement 100 g de partie comestible, en précisant matière fraîche ou matière sèche.</li>
+<li><strong>Vérifier la source :</strong> table nationale ou régionale, méthode analytique, année, échantillonnage, unités et valeurs manquantes.</li>
+<li><strong>Interpréter avec prudence :</strong> distinguer teneur, biodisponibilité, portion réellement consommée et contribution au régime alimentaire.</li>
+</ol>
+<div class="africa-sources"><h3>Bases documentaires à consulter</h3>
+<ul>
+<li><a href="https://www.fao.org/infoods/infoods/en/" target="_blank" rel="noopener">FAO/INFOODS — Réseau international des systèmes de données sur la composition des aliments</a> : méthodologie, harmonisation et ressources sur la composition alimentaire.</li>
+<li><a href="https://www.fao.org/infoods/infoods/tables-and-databases/en/" target="_blank" rel="noopener">FAO/INFOODS — Tables et bases de données</a> : rechercher les tables régionales et nationales disponibles, puis contrôler leur couverture.</li>
+<li><a href="https://www.fao.org/food/food-safety-quality/scientific-advice/jemra/en/" target="_blank" rel="noopener">FAO/OMS — Évaluation des risques microbiologiques</a> : ressources pour replacer la composition nutritionnelle dans le contexte de la sécurité sanitaire.</li>
+<li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> : source complémentaire ; vérifier l’identité de l’aliment et ne pas substituer automatiquement un aliment américain à une variété ou préparation africaine.</li>
+</ul></div>
+<p class="africa-note"><strong>Règle éditoriale ARSNH :</strong> aucune valeur chiffrée de composition ne doit être publiée sans référence précise à une table ou à une analyse, avec identification de l’aliment, de la variété, de la préparation, de la base d’expression et de la méthode. Une donnée manquante doit rester signalée comme telle.</p>
+</section>
+<style>
+.africa-foods{margin:30px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.africa-foods h2{color:var(--g);font-size:22px;margin:0 0 8px}
+.africa-foods h3{color:var(--g);font-size:15px;margin:20px 0 8px}
+.africa-intro,.africa-foods li,.africa-note{font-size:12px;color:var(--muted)}
+.africa-steps{padding-left:20px}.africa-steps li{margin:8px 0}
+.africa-sources a{font-weight:700}
+.africa-note{background:#f3f7f4;border-left:4px solid var(--gold);padding:12px 14px;margin-top:18px}
+</style>
 <section class="module-index" aria-labelledby="moduleTitle">
 <h2 id="moduleTitle">Parcours d’approfondissement : les 36 modules ARSNH</h2>
 <p>Les fiches encyclopédiques présentent les notions transversales. Les modules ci-dessous permettent d’approfondir progressivement les connaissances par domaine. Chaque intitulé renvoie au contenu pédagogique correspondant ; il ne remplace pas une référence scientifique ou un protocole officiel.</p>
