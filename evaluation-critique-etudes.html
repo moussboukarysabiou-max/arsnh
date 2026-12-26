@@ -32,4 +32,5 @@ function dl(name,content,type){const u=URL.createObjectURL(new Blob(["\ufeff",co
 $("txt").onclick=()=>dl("evaluation-critique-ARSNH.txt",report(),"text/plain;charset=utf-8");
 $("csv").onclick=()=>{const x=data(),rows=[["Domaine","Jugement","Page/section","Justification"],...x.domains.map(d=>[d.domain,d.judgement,d.page,d.note])];const cell=v=>'"'+String(v||"").replace(/"/g,'""')+'"';dl("evaluation-critique-ARSNH.csv",rows.map(r=>r.map(cell).join(",")).join("\r\n"),"text/csv;charset=utf-8")};
 render();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
