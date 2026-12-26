@@ -31,4 +31,5 @@ function minutes(){let date=v('mdate').replace('T',' à ');$('minutesPaper').inn
 $('refreshQuote').onclick=quote;$('refreshInvoice').onclick=invoice;$('refreshReceipt').onclick=receipt;$('refreshOrder').onclick=order;$('refreshMinutes').onclick=minutes;
 document.querySelectorAll('input,textarea,select').forEach(el=>el.addEventListener('input',()=>{let id=document.querySelector('.section.active')?.id;if(id==='quote')quote();if(id==='invoice')invoice();if(id==='receipt')receipt();if(id==='order')order();if(id==='minutes')minutes();}));
 quote();invoice();receipt();order();minutes();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
