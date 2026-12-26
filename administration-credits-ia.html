@@ -60,7 +60,9 @@ label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{widt
 "use strict";
 const URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
-const $=id=>document.getElementById(id);\nif(!window.supabase){$("loginmsg").textContent="Le module de connexion Supabase ne s’est pas chargé. Actualisez la page ou réessayez dans quelques instants.";throw new Error("Supabase JS SDK indisponible");}\nconst db=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);
+if(!window.supabase){$("loginmsg").textContent="Le module de connexion Supabase ne s’est pas chargé. Actualisez la page ou réessayez dans quelques instants.";throw new Error("Supabase JS SDK indisponible");}
+const db=window.supabase.createClient(URL,KEY);
 let rows=[];
 const money=n=>new Intl.NumberFormat("fr-FR").format(Number(n)||0)+" FCFA";
 const date=s=>s?new Date(s).toLocaleString("fr-FR"):"—";
@@ -128,7 +130,8 @@ async function decide(id,approve,note,button){
 function exportCsv(){
  const data=filtered();if(!data.length){showMessage("Aucune ligne à exporter.",true);return;}
  const cols=["created_at","user_email","user_id","amount_xof","credits","payment_method","transaction_reference","status","admin_note","verified_at"];
- const csv=[cols.join(";"),...data.map(x=>cols.map(k=>'"'+String(x[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r\n");
+ const csv=[cols.join(";"),...data.map(x=>cols.map(k=>'"'+String(x[k]??"").replace(/"/g,'""')+'"').join(";"))].join("\r
+");
  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="arsnh-demandes-rechargement.csv";a.click();URL.revokeObjectURL(url);
 }
