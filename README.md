@@ -1,28 +1,59 @@
-# ARSNH — Site institutionnel V1 (prototype statique)
+# ARSNH — Académie de Recherche en Nutrition Humaine
 
-## Ouvrir le prototype
-1. Décompresser `ARSNH_site_v1.zip`.
-2. Ouvrir le dossier `ARSNH_site_v1`.
-3. Double-cliquer sur `index.html` pour afficher la page d'accueil dans un navigateur.
-4. Utiliser le menu pour consulter les autres pages.
+Plateforme institutionnelle et scientifique indépendante à vocation africaine.
 
-## Pages incluses
-- `index.html` — Accueil
-- `a-propos.html` — À propos
-- `formations.html` — Formations
-- `recherche.html` — Recherche scientifique
-- `skills.html` — Les 12 Skills
-- `ressources.html` — Bibliothèque de ressources
-- `contact.html` — Contact
+- **Site public :** https://moussboukarysabiou-max.github.io/arsnh/
+- **Portail central :** https://moussboukarysabiou-max.github.io/arsnh/portail-arsnh.html
+- **Dépôt :** https://github.com/moussboukarysabiou-max/arsnh
+- **Branche de publication :** `main`
+- **Langue de l’interface :** français
+- **Identité visuelle :** vert profond `#173b32`, vert secondaire `#28634d`, or `#d8a94e`; logo `logo_EwMO.svg`.
 
-## Avant toute mise en ligne
-Ce prototype est un site statique de présentation. Il ne comprend pas de comptes utilisateurs, d'espace membre, de base de données, de formulaire de contact connecté, de paiement ni d'assistant IA.
+## Organisation de la plateforme
 
-Le domaine `arsnh.org` est le domaine privilégié par le porteur du projet ; sa disponibilité et son enregistrement n'ont pas été vérifiés ici. Il faudra choisir un hébergeur, configurer le DNS et HTTPS, valider les informations institutionnelles, les coordonnées et les politiques de confidentialité avant publication.
+Le portail central classe les pages et outils en huit pôles :
+1. Institution et gouvernance
+2. Formation et pédagogie
+3. Recherche scientifique
+4. Données, statistiques et méthodes
+5. Nutrition humaine et santé
+6. IA et transformation numérique
+7. Documentation et connaissances
+8. Expertise et services
 
-Voir `brand-guide.md` pour l'identité de marque et les éléments à compléter.
+Le répertoire du portail donne accès aux pages principales et aux sous-modules présents dans le dépôt. La navigation rapide globale permet de revenir à la page précédente, à l’accueil ou au portail central.
 
+## Principaux ensembles fonctionnels
 
-## ARSNH Search (V3)
+- Formation, modules pédagogiques, espace apprenant et attestations.
+- Recherche bibliographique, veille, revue systématique et outils de méthodologie.
+- Data Hub, OAIN DATA, répertoire panafricain et ressources DHS/MICS.
+- Laboratoire de données, analyses statistiques et outils nutritionnels.
+- Assistants et studios IA, outils professionnels et prestations ARSNH Services.
+- Documentation, bibliothèques et centre de connaissances.
 
-La page indépendante `recherche-scientifique.html` interroge les API publiques d’Europe PMC, PubMed (NCBI E-utilities) et OpenAlex depuis le navigateur. Connexion Internet requise. Prototype expérimental : disponibilité, quotas, CORS et formats des API peuvent évoluer. Aucun compte, historique, base locale ni backend n’est inclus. Vérifier les notices dans les sources originales.
+## Développement et publication
+
+Le site est hébergé par GitHub Pages. Les modifications de la branche `main` déclenchent les workflows de publication configurés dans le dépôt. Vérifier leur état dans l’onglet Actions avant d’annoncer une mise en production.
+
+Pour contribuer :
+1. Examiner les fichiers et dépendances concernés.
+2. Préserver les URL et fonctionnalités existantes.
+3. Ne jamais placer de secrets ou de clés privées dans les fichiers publics.
+4. Tester les parcours, les liens et l’affichage mobile.
+5. Vérifier le déploiement après le commit.
+
+## Sécurité et cadre institutionnel
+
+- Ne jamais attribuer un rôle administrateur par une simple variable ou un contrôle côté navigateur.
+- Les données personnelles, pédagogiques et administratives doivent être protégées côté serveur et par les politiques RLS Supabase.
+- Ne jamais exposer les clés secrètes dans le dépôt.
+- Les sources scientifiques, chiffres et références doivent être vérifiables.
+- Les niveaux pédagogiques internes éventuellement désignés « Master » ou « Doctorat » sont des niveaux internes à l’ARSNH ; ils ne constituent pas des diplômes d’État, grades universitaires reconnus, accréditations ou équivalences officielles.
+- La présence d’une page dans le dépôt ne prouve pas que son service distant, sa base de données ou toutes ses fonctions sont opérationnels.
+
+## Documents de pilotage
+
+- `PLAN-EVOLUTION-ARSNH.md` : plan d’évolution et critères de qualité.
+- `SCHEMA-DIRECTEUR-ET-PLAN-FINALISATION-ARSNH.md` : architecture fonctionnelle et parcours utilisateurs.
+- `ARCHITECTURE-GENERALE-ARSNH.md` : architecture de navigation, règles d’organisation et registre des pôles.
