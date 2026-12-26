@@ -45,10 +45,29 @@ const TERM_MAP=[
 ];
 function queryVariants(raw){
  const q=raw.trim().replace(/[“”"]/g," ").replace(/\s+/g," ");
+ const lower=q.toLocaleLowerCase("fr");
+ if((lower.includes("diversité alimentaire")||lower.includes("dietary diversity")) &&
+    (lower.includes("mère")||lower.includes("mere")||lower.includes("maternal")||lower.includes("enfant")||lower.includes("child"))){
+  return [
+   'TITLE_ABS:("dietary diversity" OR "minimum dietary diversity") AND (mother OR maternal OR child OR children OR infant OR women)',
+   'TITLE_ABS:("dietary diversity" OR "food group diversity") AND (concordance OR agreement OR dyad OR mother OR maternal OR child OR infant)',
+   '"dietary diversity" AND (mother OR maternal OR child OR infant)',
+   q
+  ];
+ }
  const translated=TERM_MAP.reduce((s,[re,v])=>s.replace(re,v),q).replace(/\s+/g," ").trim();
- const tokens=q.split(/[;,]+/).map(s=>s.trim()).filter(Boolean);
- const loose=tokens.length>1?tokens.join(" OR "):q;
- return [...new Set([q,translated,loose].filter(Boolean))];
+ return [...new Set([q,translated].filter(Boolean))];
+}
+function relevantStudy(x, raw){
+ const text=[x.title,x.abstract,x.journal].join(" ").toLocaleLowerCase();
+ const topic=String(raw||"").toLocaleLowerCase("fr");
+ if(topic.includes("diversité alimentaire")||topic.includes("dietary diversity")){
+  const diversity=/dietary diversity|minimum dietary diversity|food group diversity|diversité alimentaire|food groups/i.test(text);
+  const nutrition=/diet|nutrition|feeding|food group|alimentation|complementary/i.test(text);
+  const target=/mother|maternal|child|children|infant|women|mère|enfant|dyad/i.test(text);
+  return diversity && nutrition && target;
+ }
+ return true;
 }
 function addDateRange(q,from,to){
  if(!from&&!to)return q;
@@ -73,12 +92,12 @@ $("search").onclick=async()=>{
    let query=variant;
    if(yr){const [from,to]=yr.split("-");query=addDateRange(variant,from,to);}
    const p=new URLSearchParams({query,format:"json",pageSize:$("limit").value,resultType:"core"});
-   try{const j=await fetchJson("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);const rows=(j.resultList?.result||[]).map(norm);articles.push(...rows);attempts.push(variant+": "+rows.length);if(articles.length>=Number($("limit").value))break;}
+   try{const j=await fetchJson("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);const rows=(j.resultList?.result||[]).map(norm);articles.push(...rows.filter(a=>relevantStudy(a, q)));attempts.push(variant+": "+rows.length+" reçus, "+rows.filter(a=>relevantStudy(a, q)).length+" pertinents");if(articles.length>=Number($("limit").value))break;}
    catch(e){errors.push(e.message);attempts.push(variant+": erreur "+e.message);}
   }
   const seen=new Set();articles=articles.filter(a=>{const key=(a.doi||a.pmid||a.id||a.title).toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).slice(0,Number($("limit").value));
   renderResults();
-  if(articles.length)msg(articles.length+" publication(s) trouvée(s). Variantes testées : "+attempts.join(" | ")+". Vérifiez les notices originales.");
+  if(articles.length)msg(articles.length+" publication(s) correspondant aux concepts principaux affichées. Vérifiez les notices originales et les critères d’inclusion.");
   else msg("Aucune publication trouvée. Variantes testées : "+attempts.join(" | ")+". Essayez des termes anglais, une requête plus courte ou une période plus large. "+(errors.length?"Erreurs : "+errors.join(" ; "):""),"error");
  }catch(e){msg("Recherche impossible : "+e.message,"error");$("results").innerHTML='<div class="empty">Aucun résultat chargé. Vérifiez la connexion puis réessayez.</div>'}
  finally{b.disabled=false;b.textContent="Rechercher dans Europe PMC"}
