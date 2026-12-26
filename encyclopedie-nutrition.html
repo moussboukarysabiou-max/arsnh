@@ -363,6 +363,154 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </ul>
 <div class="assessment-note"><strong>Règle d’interprétation ARSNH :</strong> distinguer systématiquement le dépistage, l’évaluation complète, le diagnostic et la surveillance. Préciser la population, la référence, la méthode, la date et les limites de chaque indicateur. Un résultat biologique ou anthropométrique isolé ne doit pas conduire à une conclusion causale non démontrée. Toute situation clinique préoccupante nécessite une évaluation par un professionnel habilité et l’application du protocole national en vigueur.</div>
 </section>
+
+<style>
+.nut-epi{margin:28px 0;padding:22px;background:#fff;border:1px solid var(--line);border-radius:15px}
+.nut-epi h2,.nut-epi h3{color:var(--g)}
+.nut-epi h2{font-size:21px;margin:0 0 10px}
+.nut-epi h3{font-size:15px;margin:22px 0 9px}
+.nut-epi p,.nut-epi li{font-size:12px;line-height:1.7;color:var(--muted)}
+.nut-epi ul,.nut-epi ol{padding-left:20px}
+.nut-epi table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0}
+.nut-epi th,.nut-epi td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+.nut-epi th{background:var(--soft);color:var(--g)}
+.nut-epi .epi-note{margin-top:16px;padding:13px 15px;background:#f3f7f4;border-left:4px solid var(--gold);border-radius:5px;font-size:12px;color:var(--ink)}
+</style>
+<section class="nut-epi" id="sante-publique-epidemiologie-nutritionnelle" aria-labelledby="nutEpiTitle">
+<h2 id="nutEpiTitle">Nutrition en santé publique et épidémiologie nutritionnelle</h2>
+<p>L’épidémiologie nutritionnelle étudie la distribution des états nutritionnels, des consommations alimentaires et de leurs déterminants dans les populations. Elle contribue à identifier les groupes exposés, comprendre les inégalités, suivre les tendances et évaluer les politiques et interventions. Une analyse rigoureuse distingue les observations descriptives, les associations statistiques et les conclusions causales.</p>
+
+<h3>1. Concepts épidémiologiques fondamentaux</h3>
+<table>
+<thead><tr><th>Concept</th><th>Définition opérationnelle</th><th>Interprétation</th></tr></thead>
+<tbody>
+<tr><td><strong>Population cible</strong></td><td>Ensemble des personnes auxquelles la question d’étude se rapporte.</td><td>Définir lieu, période, âge, critères d’inclusion et contexte.</td></tr>
+<tr><td><strong>Population source</strong></td><td>Population à partir de laquelle les participants sont effectivement sélectionnés.</td><td>Elle conditionne la portée de la généralisation.</td></tr>
+<tr><td><strong>Prévalence</strong></td><td>Proportion de personnes présentant un état ou une caractéristique dans une population à un moment ou pendant une période définie.</td><td>Mesure la fréquence d’un état ; ne mesure pas directement le risque d’apparition.</td></tr>
+<tr><td><strong>Incidence cumulée</strong></td><td>Proportion de personnes initialement indemnes qui développent l’événement au cours d’une période définie.</td><td>Nécessite une population à risque suivie dans le temps.</td></tr>
+<tr><td><strong>Taux d’incidence</strong></td><td>Nombre de nouveaux événements rapporté au temps-personne observé.</td><td>Prend en compte des durées de suivi différentes et la survenue d’événements.</td></tr>
+<tr><td><strong>Association</strong></td><td>Relation statistique observée entre une exposition et un résultat.</td><td>Ne démontre pas à elle seule une relation causale.</td></tr>
+<tr><td><strong>Facteur de confusion</strong></td><td>Variable associée à l’exposition et au résultat, sans être une étape intermédiaire de l’effet étudié, qui peut déformer l’association observée.</td><td>Doit être anticipé dans le protocole et traité avec une méthode appropriée.</td></tr>
+<tr><td><strong>Modification d’effet</strong></td><td>Variation de l’association selon le niveau d’une autre variable.</td><td>Peut justifier des analyses stratifiées ou une présentation d’effets distincts.</td></tr>
+</tbody></table>
+
+<h3>2. Mesures de fréquence et d’association</h3>
+<p>Les mesures doivent être accompagnées de leur numérateur, dénominateur, période, population et méthode de calcul. Les formules ci-dessous sont des rappels généraux ; le choix de l’indicateur dépend du plan d’étude.</p>
+<table>
+<thead><tr><th>Mesure</th><th>Expression simplifiée</th><th>Contexte d’utilisation</th></tr></thead>
+<tbody>
+<tr><td>Prévalence</td><td>Cas existants / population évaluée</td><td>Enquête transversale ou surveillance à une date/période définie.</td></tr>
+<tr><td>Incidence cumulée</td><td>Nouveaux cas pendant la période / personnes à risque au début</td><td>Cohorte avec suivi et définition claire de la période.</td></tr>
+<tr><td>Taux d’incidence</td><td>Nouveaux événements / somme du temps-personne à risque</td><td>Suivi avec durées d’observation variables.</td></tr>
+<tr><td>Rapport de prévalences</td><td>Prévalence chez les exposés / prévalence chez les non exposés</td><td>Comparaison transversale ; interpréter en tenant compte du plan d’échantillonnage.</td></tr>
+<tr><td>Risque relatif</td><td>Incidence chez les exposés / incidence chez les non exposés</td><td>Études de cohorte ou essais adaptés.</td></tr>
+<tr><td>Odds ratio</td><td>Rapport des cotes entre groupes</td><td>Études cas-témoins et modèles logistiques ; ne pas le présenter automatiquement comme un risque relatif.</td></tr>
+<tr><td>Différence de risques</td><td>Risque chez les exposés − risque chez les non exposés</td><td>Mesure une différence absolue, utile pour apprécier l’ampleur de l’écart.</td></tr>
+</tbody></table>
+
+<h3>3. Principaux plans d’étude en nutrition</h3>
+<table>
+<thead><tr><th>Plan</th><th>Objectif typique</th><th>Atouts</th><th>Limites</th></tr></thead>
+<tbody>
+<tr><td><strong>Transversal</strong></td><td>Décrire la prévalence et étudier des associations à un moment donné.</td><td>Rapide, utile pour les enquêtes de situation et la planification.</td><td>Temporalité souvent incertaine ; causalité difficile à établir.</td></tr>
+<tr><td><strong>Cohorte</strong></td><td>Suivre des personnes pour étudier la survenue d’un résultat.</td><td>Permet d’étudier la temporalité et plusieurs résultats d’une exposition.</td><td>Coût, durée, pertes de suivi et confusion résiduelle.</td></tr>
+<tr><td><strong>Cas-témoins</strong></td><td>Comparer rétrospectivement les expositions de personnes avec et sans résultat.</td><td>Utile pour des résultats rares ou à longue latence.</td><td>Biais de sélection et de mémoire ; estimation directe du risque généralement impossible.</td></tr>
+<tr><td><strong>Essai contrôlé</strong></td><td>Évaluer l’effet d’une intervention assignée selon un protocole.</td><td>La randomisation peut réduire la confusion.</td><td>Contraintes éthiques, faisabilité, adhésion et validité externe.</td></tr>
+<tr><td><strong>Écologique</strong></td><td>Comparer des groupes ou territoires à partir de données agrégées.</td><td>Utile pour les politiques et les tendances territoriales.</td><td>Risque d’erreur écologique : les associations de groupe ne prouvent pas celles des individus.</td></tr>
+<tr><td><strong>Qualitatif ou mixte</strong></td><td>Comprendre pratiques, perceptions, normes, contraintes et mécanismes.</td><td>Apporte le contexte et aide à expliquer les résultats quantitatifs.</td><td>Ne vise pas nécessairement l’estimation de fréquences représentatives.</td></tr>
+</tbody></table>
+
+<h3>4. Enquêtes nutritionnelles : préparation et conduite</h3>
+<ol>
+<li><strong>Formuler la question :</strong> préciser le problème, le groupe cible, le territoire, la période et la décision que les résultats doivent éclairer.</li>
+<li><strong>Définir les indicateurs :</strong> sélectionner des définitions standardisées et adaptées à l’âge, au sexe et à l’état physiologique.</li>
+<li><strong>Construire le plan d’échantillonnage :</strong> définir base de sondage, unités, stratification, grappes, probabilité de sélection, non-réponse et effet de plan.</li>
+<li><strong>Calculer la taille d’échantillon :</strong> documenter l’indicateur principal, la précision, le niveau de confiance, la prévalence attendue ou la variance, l’effet de plan et la non-réponse anticipée.</li>
+<li><strong>Préparer les outils :</strong> questionnaires, dictionnaire de variables, instructions de mesure, traduction, test cognitif et prétest terrain.</li>
+<li><strong>Former et standardiser :</strong> former les équipes, vérifier la concordance des mesures, tester les instruments et organiser la supervision.</li>
+<li><strong>Collecter et contrôler :</strong> appliquer les procédures, vérifier quotidiennement les formulaires, suivre les données manquantes et corriger les problèmes documentés.</li>
+<li><strong>Analyser et communiquer :</strong> tenir compte du plan de sondage, présenter les incertitudes et distinguer résultats, interprétation et recommandations.</li>
+</ol>
+
+<h3>5. Échantillonnage et représentativité</h3>
+<p>Un échantillon n’est représentatif que par rapport à une population, un cadre et un processus de sélection définis. La taille élevée ne corrige pas automatiquement un biais de sélection.</p>
+<ul>
+<li><strong>Aléatoire simple :</strong> chaque unité du cadre dispose d’une probabilité connue et égale de sélection.</li>
+<li><strong>Systématique :</strong> sélection selon un pas défini après un départ approprié ; l’ordre du cadre ne doit pas introduire de périodicité problématique.</li>
+<li><strong>Stratifié :</strong> constitution de strates mutuellement exclusives puis sélection dans chaque strate.</li>
+<li><strong>En grappes :</strong> sélection de groupes, parfois en plusieurs degrés ; tenir compte de la corrélation intra-grappe et de l’effet de plan.</li>
+<li><strong>Non probabiliste :</strong> recrutement consécutif, raisonné ou de convenance ; décrire précisément la sélection et limiter les généralisations à la population source.</li>
+</ul>
+<div class="epi-note"><strong>Point de méthode :</strong> un recrutement exhaustif des personnes éligibles fréquentant un centre pendant la période d’étude n’est pas automatiquement représentatif de tous les habitants de la zone. La fréquentation des services, l’accessibilité et le calendrier peuvent influencer la sélection.</div>
+
+<h3>6. Biais, validité et qualité des résultats</h3>
+<table>
+<thead><tr><th>Menace</th><th>Exemple en nutrition</th><th>Prévention ou traitement</th></tr></thead>
+<tbody>
+<tr><td>Biais de sélection</td><td>Recruter uniquement les personnes qui fréquentent un service de santé.</td><td>Définir la population source, documenter les non-participants et choisir un recrutement cohérent avec la question.</td></tr>
+<tr><td>Biais d’information</td><td>Mesures anthropométriques non standardisées ou rappel alimentaire imprécis.</td><td>Formation, standardisation, instruments adaptés, prétest et procédures de contrôle.</td></tr>
+<tr><td>Biais de mémoire</td><td>Oubli d’aliments ou estimation imprécise des quantités consommées.</td><td>Rappel structuré, aides visuelles adaptées et répétition lorsque le protocole le prévoit.</td></tr>
+<tr><td>Confusion</td><td>Association entre diversité alimentaire et croissance influencée par l’âge, l’infection ou le niveau socio-économique.</td><td>Cadre conceptuel préalable, mesure des facteurs pertinents et ajustement justifié.</td></tr>
+<tr><td>Erreur aléatoire</td><td>Variabilité des mesures ou fluctuations journalières des apports.</td><td>Améliorer la précision, répéter les mesures si pertinent et présenter les intervalles d’incertitude.</td></tr>
+<tr><td>Données manquantes</td><td>Absence de mesure ou refus de répondre à certaines questions.</td><td>Décrire l’ampleur et les mécanismes possibles ; choisir une méthode de traitement justifiée.</td></tr>
+</tbody></table>
+
+<h3>7. Analyse statistique : du descriptif à l’interprétation</h3>
+<ul>
+<li><strong>Décrire l’échantillon :</strong> effectifs, proportions, moyennes ou médianes, dispersion, données manquantes et caractéristiques de recrutement.</li>
+<li><strong>Estimer les fréquences :</strong> calculer prévalences ou incidences avec leurs intervalles de confiance et les pondérations requises par le plan.</li>
+<li><strong>Comparer les groupes :</strong> choisir le test selon le type de variable, la distribution, les effectifs attendus, l’indépendance et le plan d’échantillonnage.</li>
+<li><strong>Modéliser :</strong> sélectionner un modèle cohérent avec la nature du résultat, la structure des données et l’objectif de l’étude ; justifier les variables d’ajustement.</li>
+<li><strong>Examiner la robustesse :</strong> analyses de sensibilité, sous-groupes préspécifiés, diagnostics du modèle et discussion des hypothèses.</li>
+<li><strong>Présenter les effets :</strong> rapporter estimations, intervalles de confiance, unités, catégories de référence et pertinence en santé publique ; ne pas se limiter à la valeur p.</li>
+</ul>
+<p>Une association statistiquement significative peut être faible, biaisée ou peu pertinente sur le plan pratique. Inversement, une estimation imprécise peut rester compatible avec un effet important. L’interprétation doit combiner ampleur, précision, cohérence, temporalité, plausibilité et limites du plan d’étude.</p>
+
+<h3>8. Surveillance nutritionnelle et systèmes d’information</h3>
+<p>La surveillance est un processus continu et systématique de collecte, d’analyse, d’interprétation et de diffusion des données afin d’éclairer l’action. Elle se distingue d’une enquête ponctuelle, même si les deux peuvent se compléter.</p>
+<ul>
+<li>Définir les événements, indicateurs, seuils d’alerte, sources, fréquences de collecte et responsabilités.</li>
+<li>Vérifier la complétude, la promptitude, la cohérence, la représentativité et la stabilité des définitions dans le temps.</li>
+<li>Analyser les tendances et les disparités territoriales en tenant compte des changements de couverture et de méthode.</li>
+<li>Organiser un retour d’information aux équipes, aux décideurs et aux communautés concernées.</li>
+<li>Relier les signaux à un protocole de vérification, d’investigation et de réponse documenté.</li>
+</ul>
+
+<h3>9. Évaluer les interventions et programmes nutritionnels</h3>
+<table>
+<thead><tr><th>Niveau</th><th>Question évaluative</th><th>Exemples d’indicateurs</th></tr></thead>
+<tbody>
+<tr><td>Intrants</td><td>Les ressources prévues sont-elles disponibles ?</td><td>Budget mobilisé, personnel formé, équipements disponibles.</td></tr>
+<tr><td>Processus</td><td>Les activités sont-elles exécutées comme prévu ?</td><td>Supervisions réalisées, séances conduites, délais de mise en œuvre.</td></tr>
+<tr><td>Produits</td><td>Quels services ou biens ont été délivrés ?</td><td>Personnes dépistées, consultations, rations ou conseils délivrés.</td></tr>
+<tr><td>Résultats</td><td>Les pratiques ou l’accès aux services ont-ils évolué ?</td><td>Couverture, adoption des pratiques, continuité des soins.</td></tr>
+<tr><td>Impact</td><td>Les résultats de santé à plus long terme ont-ils changé ?</td><td>Évolution d’indicateurs nutritionnels ou sanitaires avec méthode d’attribution adaptée.</td></tr>
+</tbody></table>
+<p>Une amélioration observée après une intervention ne prouve pas que l’intervention en est la cause. L’évaluation d’impact exige un contrefactuel crédible, un protocole explicite et une prise en compte des changements concomitants.</p>
+
+<h3>10. Éthique, équité et communication</h3>
+<ul>
+<li>Obtenir les autorisations éthiques et administratives requises, le consentement libre et éclairé et, pour les mineurs, les autorisations et assentiments prévus par les règles applicables.</li>
+<li>Protéger les données personnelles, limiter les accès et définir la durée de conservation.</li>
+<li>Prévoir une conduite à tenir pour les résultats préoccupants et les références vers les services compétents.</li>
+<li>Analyser les inégalités selon des dimensions pertinentes : sexe, âge, territoire, niveau socio-économique, handicap et accès aux services, en évitant les interprétations stigmatisantes.</li>
+<li>Restituer les résultats dans un langage accessible aux communautés, tout en conservant la précision scientifique dans les rapports techniques.</li>
+</ul>
+
+<h3>11. Référentiels et ressources méthodologiques</h3>
+<ul>
+<li><a href="https://www.who.int/data/nutrition/nlis" target="_blank" rel="noopener">OMS — Nutrition Landscape Information System (NLiS)</a> : indicateurs et profils nutritionnels des pays.</li>
+<li><a href="https://www.who.int/data/gho" target="_blank" rel="noopener">OMS — Global Health Observatory</a> : données sanitaires et indicateurs mondiaux.</li>
+<li><a href="https://dhsprogram.com/" target="_blank" rel="noopener">The DHS Program</a> : enquêtes démographiques et de santé, documentation et données selon les conditions d’accès.</li>
+<li><a href="https://mics.unicef.org/" target="_blank" rel="noopener">UNICEF — Multiple Indicator Cluster Surveys (MICS)</a> : enquêtes auprès des ménages et documentation méthodologique.</li>
+<li><a href="https://www.fao.org/food-agriculture-statistics/data/en/" target="_blank" rel="noopener">FAOSTAT</a> : statistiques agricoles et alimentaires internationales.</li>
+<li><a href="https://www.ennonline.net/fex" target="_blank" rel="noopener">ENN — Field Exchange</a> : ressources et retours d’expérience sur la nutrition en situation d’urgence et les programmes.</li>
+<li><a href="https://www.strobe-statement.org/" target="_blank" rel="noopener">STROBE</a> : recommandations de rapport des études observationnelles.</li>
+<li><a href="https://www.consort-spirit.org/" target="_blank" rel="noopener">CONSORT</a> : recommandations de rapport des essais randomisés.</li>
+<li><a href="https://www.equator-network.org/" target="_blank" rel="noopener">EQUATOR Network</a> : répertoire de recommandations de rapport scientifique.</li>
+</ul>
+<div class="epi-note"><strong>Règle éditoriale ARSNH :</strong> toujours préciser le plan d’étude, la population source, la période, la méthode de sélection, les définitions des indicateurs, les données manquantes et les limites de généralisation. Ne jamais transformer une association en causalité ni une estimation issue d’un échantillon non probabiliste en prévalence représentative d’une population entière.</div>
+</section>
 <section class="module-index" aria-labelledby="moduleTitle">
 <h2 id="moduleTitle">Parcours d’approfondissement : les 36 modules ARSNH</h2>
 <p>Les fiches encyclopédiques présentent les notions transversales. Les modules ci-dessous permettent d’approfondir progressivement les connaissances par domaine. Chaque intitulé renvoie au contenu pédagogique correspondant ; il ne remplace pas une référence scientifique ou un protocole officiel.</p>
