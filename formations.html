@@ -488,7 +488,12 @@ renderOverview();renderDashboard();renderCatalogue();
 initLearnerAccount();
 const hashModule=(window.location.hash.match(/^#(M\d{2})$/i)||[])[1];
 const requestedModule=new URLSearchParams(window.location.search).get('module')||hashModule;
-if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) openModule(requestedModule.toUpperCase(),'cours');
+if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) {
+ const code=requestedModule.toUpperCase();
+ // Le module demandé doit être prioritaire sur les ancres générales (#programme, #dashboard).
+ history.replaceState(null,'',`${window.location.pathname}${window.location.search}#workspace`);
+ requestAnimationFrame(()=>openModule(code,'cours'));
+}
 
 </script>
 <script src="navigation-retour.js" defer></script>
