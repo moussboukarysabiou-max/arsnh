@@ -49,7 +49,7 @@ export default {async fetch(request,env){
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  const url=new URL(request.url);
  if(request.method==="GET"&&url.pathname==="/health")return json({success:true,worker:"arsnh-candidature-api",gemini_key_configured:!!getGeminiKey(env),gemini_key_source:getGeminiKeySource(env),supabase_configured:!!(supabaseUrl&&env.SUPABASE_ANON_KEY)},200,headers);
- if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze","/api/slides"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
+ if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze"].includes(url.pathname))return json({success:false,error:"Route introuvable."},404,headers);
  if(!getGeminiKey(env))return json({success:false,error:"Clé Gemini absente du Worker. Ajoutez le secret GEMINI_API_KEY dans Cloudflare, puis redéployez."},503,headers);
  if(!supabaseUrl||!env.SUPABASE_ANON_KEY)return json({success:false,error:"Le contrôle sécurisé du portefeuille n'est pas configuré."},503,headers);
  const authorization=request.headers.get("Authorization")||"";
@@ -67,16 +67,7 @@ export default {async fetch(request,env){
  try{
   const raw=await request.text();if(raw.length>10000000)return json({success:false,error:"Fichiers trop volumineux. Réduisez leur taille (6 Mo maximum par fichier)."},413,headers);
   const body=JSON.parse(raw);
-  if(url.pathname==="/api/slides"){
-   const topic=String(body.topic||"").trim(),content=String(body.content||"").trim(),requestedCount=Number(body.slide_count);if(!Number.isInteger(requestedCount)||requestedCount<5||requestedCount>100)return json({success:false,error:"Choisissez un nombre entier de diapositives compris entre 5 et 100."},400,headers);const count=requestedCount;
-   if(topic.length<4||content.length<100)return json({success:false,error:"Sujet ou contenu source insuffisant."},400,headers);
-   const clean={topic:topic.slice(0,220),audience:String(body.audience||"").slice(0,180),purpose:String(body.purpose||"").slice(0,160),domain:String(body.domain||"").slice(0,120),slide_count:count,style:String(body.style||"Institutionnel sobre").slice(0,100),content:content.slice(0,14000),instructions:String(body.instructions||"").slice(0,3000)};
-   const prompt=`You are ARSNH's expert presentation designer and scientific editor. Return ONLY valid JSON with keys title, subtitle, slides. Language: ${body.language==="en"?"English":"French"}. PRESENTATION BRIEF: ${JSON.stringify(clean)}
-Create exactly ${count} slides as an array. Each slide object must contain title (short), bullets (3 to 5 concise factual bullet strings), notes (speaker notes with explanation and transitions), source (only if a source is explicitly present in input; otherwise empty string). Slide 1 is title/overview content; final slide is conclusions and next steps or Q&A. Build a logical narrative tailored to audience, purpose and domain. Do not overload slides. Never invent statistics, names, events, dates, findings, references, quotations or claims. Preserve units, denominators, periods and caveats. If input has results, reproduce faithfully and distinguish observed results from interpretation. If source information is missing, write [SOURCE À AJOUTER] in relevant slide notes, not fake citations. Mark missing critical content [À COMPLÉTER]. Avoid unsupported causal claims. Include methodology and limitations when research/results are presented. No speaker notes may introduce new unsupported facts. Visual design requested: ${clean.style}; output should be concise and usable in a 16:9 deck. Return valid JSON only, no markdown fences.`;
-   const out=await askGemini(env,prompt,accessToken,"presentation");if(!Array.isArray(out.slides)||out.slides.length!==count)return json({success:false,error:"Le moteur n'a pas produit le nombre de diapositives attendu."},502,headers);
-   for(const slide of out.slides){if(!slide||typeof slide.title!=="string"||!Array.isArray(slide.bullets)||slide.bullets.length>7)return json({success:false,error:"Structure de diapositive invalide."},502,headers);}
-   return json({success:true,result:{title:String(out.title||topic),subtitle:String(out.subtitle||""),slides:out.slides}},200,headers);
-  }
+
   if(url.pathname==="/api/analyze"){
    const q=String(body.question||"").trim(),summary=Array.isArray(body.summary)?body.summary.slice(0,100):[],sample=Array.isArray(body.sample)?body.sample.slice(0,21):[];
    if(q.length<15||!summary.length||!sample.length||Number(body.row_count)<1)return json({success:false,error:"Question, résumé ou échantillon manquant."},400,headers);
