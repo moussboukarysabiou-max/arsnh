@@ -19,11 +19,14 @@
 <form id="candidateForm">
 <div class="two"><div class="field"><label for="name">Nom et prénom *</label><input id="name" maxlength="120" required placeholder="Votre nom complet"></div><div class="field"><label for="email">E-mail</label><input id="email" type="email" maxlength="160" placeholder="nom@exemple.com"></div></div>
 <div class="two"><div class="field"><label for="phone">Téléphone / WhatsApp</label><input id="phone" maxlength="60" placeholder="+XXX ..."></div><div class="field"><label for="location">Ville et pays</label><input id="location" maxlength="120" placeholder="Ville, pays"></div></div>
+<div class="field"><label for="portraitFile">Photo professionnelle (facultative)</label><input id="portraitFile" type="file" accept="image/png,image/jpeg,image/webp"><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><img id="portraitPreview" alt="Aperçu de votre photo" style="display:none;width:88px;height:108px;object-fit:cover;border-radius:8px;border:1px solid var(--line)"><span class="sub" id="portraitHint">Ajoutez une photo nette, récente et sobre. Elle sera intégrée aux exports du CV, pas à la lettre.</span></div></div>
+<div class="field"><label for="profileFiles">Importer vos documents personnels (CV, diplômes, attestations, certificats)</label><input id="profileFiles" type="file" accept="application/pdf,.docx,.txt,text/plain" multiple><p class="sub">PDF avec texte, Word ou TXT. Maximum 6 Mo par fichier. Les informations extraites seront proposées dans une zone de vérification avant utilisation.</p><div id="profileFileList" class="sub">Aucun document importé.</div></div>
+<div class="field"><label for="profileExtract">Informations extraites des documents — à vérifier et corriger</label><textarea id="profileExtract" maxlength="5000" placeholder="Le texte extrait de vos documents apparaîtra ici. Vérifiez les noms, dates, diplômes et fonctions avant génération."></textarea></div>
 <div class="field"><label for="target">Poste recherché *</label><input id="target" maxlength="180" required placeholder="Intitulé exact du poste"></div>
-<div class="field"><label for="education">Formation et diplômes *</label><textarea id="education" maxlength="5000" required placeholder="Diplômes, établissements, années, formations complémentaires..."></textarea></div>
-<div class="field"><label for="experience">Expériences professionnelles, stages et bénévolat *</label><textarea id="experience" maxlength="9000" required placeholder="Pour chaque expérience : fonction, organisation, dates, missions et réalisations réelles."></textarea></div>
-<div class="field"><label for="skills">Compétences, logiciels et langues</label><textarea id="skills" maxlength="5000" placeholder="Compétences techniques, outils maîtrisés, langues et niveaux réels..."></textarea></div>
-<div class="field"><label for="achievements">Réalisations, projets ou publications</label><textarea id="achievements" maxlength="5000" placeholder="Résultats vérifiables, projets, responsabilités, publications..."></textarea></div>
+<div class="field"><label for="education">Formation et diplômes *</label><div class="actions"><button class="btn secondary" type="button" onclick="startDictation('education')">🎙 Dicter ma formation</button></div><textarea id="education" maxlength="5000" required placeholder="Diplômes, établissements, années, formations complémentaires..."></textarea></div>
+<div class="field"><label for="experience">Expériences professionnelles, stages et bénévolat *</label><div class="actions"><button class="btn secondary" type="button" onclick="startDictation('experience')">🎙 Dicter mes expériences</button></div><textarea id="experience" maxlength="9000" required placeholder="Pour chaque expérience : fonction, organisation, dates, missions et réalisations réelles."></textarea></div>
+<div class="field"><label for="skills">Compétences, logiciels et langues</label><div class="actions"><button class="btn secondary" type="button" onclick="startDictation('skills')">🎙 Dicter mes compétences</button></div><textarea id="skills" maxlength="5000" placeholder="Compétences techniques, outils maîtrisés, langues et niveaux réels..."></textarea></div>
+<div class="field"><label for="achievements">Réalisations, projets ou publications</label><div class="actions"><button class="btn secondary" type="button" onclick="startDictation('achievements')">🎙 Dicter mes réalisations</button></div><textarea id="achievements" maxlength="5000" placeholder="Résultats vérifiables, projets, responsabilités, publications..."></textarea></div>
 <div class="field"><label for="constraints">Préférences et informations utiles</label><textarea id="constraints" maxlength="2500" placeholder="Disponibilité, mobilité, type de contrat, contraintes pertinentes..."></textarea></div>
 </form></section>
 <section class="panel"><h2>2. L'offre ciblée</h2><p class="sub">Collez le texte complet de l'offre pour permettre une analyse précise.</p>
@@ -63,6 +66,37 @@ async function extractOfferFile(file){
  if(name.endsWith(".txt")||file.type==="text/plain")return {type:"text",name,text:(await file.text()).slice(0,14000)};
  throw new Error("Format non accepté : "+file.name);
 }
+
+// Photo facultative, conservée uniquement dans la session du navigateur.
+let portraitDataUrl="";
+$("portraitFile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];portraitDataUrl="";
+ if(!file){$("portraitPreview").style.display="none";return;}
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>3*1024*1024){status("Photo non valide. Utilisez PNG, JPG ou WEBP de 3 Mo maximum.","error");e.target.value="";return;}
+ portraitDataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=reject;r.readAsDataURL(file);});
+ $("portraitPreview").src=portraitDataUrl;$("portraitPreview").style.display="block";$("portraitHint").textContent="Photo chargée : "+file.name+". Elle sera ajoutée au CV exporté.";
+});
+$("profileFiles").addEventListener("change",async e=>{
+ const files=Array.from(e.target.files||[]);let blocks=[];
+ try{
+  for(const file of files){const item=await extractOfferFile(file);if(item.type!=="text")throw new Error("Pour l'instant, les pièces personnelles doivent être des PDF textuels, DOCX ou TXT. Les images scannées ne sont pas encore prises en charge.");blocks.push("DOCUMENT : "+item.name+"\n"+item.text);}
+  $("profileExtract").value=[val("profileExtract"),...blocks].filter(Boolean).join("\n\n").slice(0,5000);
+  $("profileFileList").textContent=files.length?files.map(x=>"✓ "+x.name).join(" · "):"Aucun document importé.";
+  status("Documents lus. Vérifiez les informations extraites et reportez les éléments exacts dans les rubriques correspondantes.","info");
+ }catch(err){$("profileFileList").textContent="Erreur : "+err.message;status(err.message,"error");e.target.value="";}
+});
+let activeRecognition=null;
+window.startDictation=function(fieldId){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech){status("Dictée vocale indisponible sur ce navigateur. Essayez Chrome ou Edge et autorisez le microphone.","error");return;}
+ if(activeRecognition){activeRecognition.stop();activeRecognition=null;}
+ const recognition=new Speech();recognition.lang=val("language")==="en"?"en-US":"fr-FR";recognition.interimResults=false;recognition.continuous=true;
+ const field=$(fieldId);status("Microphone actif : parlez clairement. Le texte sera ajouté au champ sélectionné.","info");
+ recognition.onresult=event=>{let spoken="";for(let i=event.resultIndex;i<event.results.length;i++)if(event.results[i].isFinal)spoken+=event.results[i][0].transcript+" ";field.value=(field.value.trim()?field.value.trim()+"\n":"")+spoken.trim();};
+ recognition.onerror=event=>status("Dictée interrompue : "+event.error+". Vérifiez l'autorisation du microphone.","error");
+ recognition.onend=()=>{activeRecognition=null;status("Dictée terminée. Relisez et corrigez le texte avant génération.","info");};
+ activeRecognition=recognition;recognition.start();
+};
 $("offerFile").addEventListener("change",async e=>{const files=Array.from(e.target.files||[]);offerImages=[];let extracted=[];try{for(const f of files){status("Lecture du fichier : "+f.name+"…","info");const item=await extractOfferFile(f);if(item.type==="image"){if(offerImages.length>=2)throw new Error("Deux captures/photos maximum par envoi.");offerImages.push(item);}else extracted.push("SOURCE : "+item.name+"\n"+item.text);}if(extracted.length)$("offer").value=[$("offer").value.trim(),...extracted].filter(Boolean).join("\n\n");$("fileList").textContent=files.length?files.map(f=>"✓ "+f.name).join(" · "):"Aucun fichier ajouté.";status("Fichiers ajoutés. Vérifiez le texte extrait avant de lancer l'analyse.","info");}catch(err){offerImages=[];$("fileList").textContent="Erreur : "+err.message;status(err.message,"error");e.target.value="";}});
 
 function status(msg,type){const el=$("status");if(el){el.textContent=msg;el.className="status show "+type;}}
@@ -105,7 +139,7 @@ $("generate").addEventListener("click",async()=>{
  const required=["name","target","education","experience","offer"];
  for(const id of required){if(!val(id)){status("Champ obligatoire manquant. Complétez le formulaire avant de lancer l'analyse.","error");$(id).focus();return;}}
  if(val("offer").length<250&&!offerImages.length){status("Ajoutez le texte de l'offre ou importez au moins une capture, une photo ou un document.","error");$("offer").focus();return;}
- const payload={profile:{name:val("name"),email:val("email"),phone:val("phone"),location:val("location"),target:val("target"),education:val("education"),experience:val("experience"),skills:val("skills"),achievements:val("achievements"),constraints:val("constraints")},offer:val("offer"),offer_images:offerImages.map(x=>({mime_type:x.mimeType,data:x.data})),language:val("language"),tone:val("tone")};
+ const payload={profile:{name:val("name"),email:val("email"),phone:val("phone"),location:val("location"),target:val("target"),education:val("education"),experience:val("experience"),skills:val("skills"),achievements:[val("achievements"),val("profileExtract")?"INFORMATIONS EXTRAITES DES DOCUMENTS (À VÉRIFIER) : "+val("profileExtract"):""].filter(Boolean).join("\n\n"),constraints:val("constraints")},offer:val("offer"),offer_images:offerImages.map(x=>({mime_type:x.mimeType,data:x.data})),language:val("language"),tone:val("tone")};
  const btn=$("generate");btn.disabled=true;btn.textContent="Vérification de la connexion…";
  try{
   status("Étape 1/2 : vérification de votre connexion ARSNH…","info");
@@ -159,7 +193,9 @@ window.exportWord=async function(id,filename,title){
   const lib=window.docx;
   if(!lib?.Document||!lib?.Packer)throw new Error("Le module Word n'est pas chargé. Actualisez la page puis réessayez.");
   const lines=exportLines(id);
-  const children=[new lib.Paragraph({text:title,heading:lib.HeadingLevel.TITLE,spacing:{after:320}})];
+  const children=[];
+  if(id==="cv"&&portraitDataUrl){const base64=portraitDataUrl.split(",")[1];const bytes=Uint8Array.from(atob(base64),c=>c.charCodeAt(0));children.push(new lib.Paragraph({children:[new lib.ImageRun({data:bytes,transformation:{width:92,height:112}})],alignment:lib.AlignmentType.RIGHT,spacing:{after:120}}));}
+  children.push(new lib.Paragraph({text:title,heading:lib.HeadingLevel.TITLE,spacing:{after:320}}));
   for(const line of lines){
    const heading=/^(PROFIL|FORMATION|ÉTUDES|EXPÉRIENCES?|EXPÉRIENCES PROFESSIONNELLES|COMPÉTENCES|LANGUES|RÉALISATIONS|PROJETS|PUBLICATIONS|OBJECTIF|OBJET|MADAME|MONSIEUR|À L'ATTENTION)/i.test(line)||(/^.{2,65}$/.test(line)&&line===line.toUpperCase()&&!/[.!?]$/.test(line));
    children.push(new lib.Paragraph({
@@ -183,6 +219,7 @@ window.exportPdf=async function(id,filename,title){
   wrapper.style.cssText="width:700px;padding:42px 48px;background:#fff;color:#26352e;font-family:Arial,sans-serif;font-size:12pt;line-height:1.6;overflow-wrap:anywhere";
   const h=document.createElement("h1");h.textContent=title;h.style.cssText="font-size:19pt;color:#173b32;border-bottom:2px solid #d8a94e;padding-bottom:10px;margin:0 0 22px";
   wrapper.appendChild(h);
+  if(id==="cv"&&portraitDataUrl){const photo=document.createElement("img");photo.src=portraitDataUrl;photo.alt="Photo du candidat";photo.style.cssText="float:right;width:92px;height:112px;object-fit:cover;margin:0 0 14px 18px";wrapper.insertBefore(photo,h);}
   for(const line of lines){const p=document.createElement("p");p.textContent=line;p.style.cssText="margin:0 0 9px;white-space:pre-wrap;text-align:"+(id==="letter"?"justify":"left");if(line===line.toUpperCase()&&line.length<65&&!/[.!?]$/.test(line)){p.style.fontWeight="bold";p.style.color="#173b32";p.style.marginTop="14px";}wrapper.appendChild(p);}
   const opt={margin:[10,10,12,10],filename,image:{type:"jpeg",quality:0.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"]}};
   await window.html2pdf().set(opt).from(wrapper).save();
