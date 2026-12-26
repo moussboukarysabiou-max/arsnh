@@ -21,4 +21,5 @@ $("add").onclick=add;$("clear").onclick=()=>keys.forEach(k=>$(k).value="");$("re
 $("csv").onclick=()=>dl("matrice-extraction-ARSNH.csv",exportDelimited(","),"text/csv;charset=utf-8");
 $("tsv").onclick=()=>dl("matrice-extraction-ARSNH.tsv",exportDelimited("\t"),"text/tab-separated-values;charset=utf-8");
 $("txt").onclick=()=>{const s="ARSNH — MATRICE D'EXTRACTION\nRevue : "+$("review").value+"\nQuestion : "+$("question").value+"\nExtracteurs : "+$("extractors").value+"\nNombre d'études : "+rows.length+"\n\n"+rows.map((r,i)=>(i+1)+". "+(r.citation||r.doi)+"\n"+keys.map((k,j)=>labels[j]+" : "+(r[k]||"NR")).join("\n")).join("\n\n");dl("synthese-descriptive-ARSNH.txt",s,"text/plain;charset=utf-8")};
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
