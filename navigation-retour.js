@@ -21,6 +21,7 @@ back.addEventListener('click',()=>{
  if(internal&&history.length>1)history.back();
  else location.assign('/arsnh/');
 });
+const portal=document.createElement('a');portal.className='arsnh-nav-btn';portal.href='/arsnh/portail-arsnh.html';portal.textContent='☷ Portail';portal.setAttribute('aria-label','Ouvrir le portail central ARSNH');
 const home=document.createElement('a');home.className='arsnh-nav-btn arsnh-nav-home';home.href='/arsnh/';home.textContent='⌂ Accueil';home.setAttribute('aria-label','Retour à l’accueil ARSNH');
-nav.append(back,home);document.body.appendChild(nav);
+nav.append(back,portal,home);document.body.appendChild(nav);
 })();
