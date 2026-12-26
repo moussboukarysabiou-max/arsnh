@@ -186,7 +186,7 @@ $("match").textContent=readable(d.match_summary)||"Consultez l'analyse détaill�
   $("results").style.display="block";$("results").scrollIntoView({behavior:"smooth"});
   status("Succès : CV, lettre et analyse ont été générés. Vérifiez toutes les informations avant utilisation.","info");
  }catch(e){
-  const fallback=e.name==="AbortError"||e.message==="Failed to fetch"||e.message.includes("NetworkError")||e.message.includes("Route introuvable")||e.message.includes("Route non disponible")||e.message.includes("Clé Gemini absente");
+  const fallback=true; // Le mode local doit rester disponible même si la connexion, la session ou le service IA échoue.
   if(fallback){
    const p=payload.profile, split=x=>String(x||"").split(/\n+/).map(v=>v.trim()).filter(Boolean), education=split(p.education), experience=split(p.experience), skills=split(p.skills), name=p.name||"[Nom]", target=p.target||"[Poste visé]", contact=[p.location,p.email,p.phone].filter(Boolean).join(" | ");
    const cv=[name.toUpperCase(),target,contact,"","PROFIL PROFESSIONNEL","Candidature au poste de "+target+". Informations issues exclusivement du formulaire.","","FORMATION",...(education.length?education:["[À compléter]"]),"","EXPÉRIENCES PROFESSIONNELLES",...(experience.length?experience:["[À compléter]"]),"","COMPÉTENCES",...(skills.length?skills:["[À compléter]"])].join("\n");
