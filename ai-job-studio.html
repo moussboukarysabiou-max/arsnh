@@ -29,4 +29,5 @@ document.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('clic
 function addRow(){const tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="Structure" placeholder="Entreprise"></td><td><input aria-label="Poste" placeholder="Poste"></td><td><input aria-label="Date" type="date"></td><td><select aria-label="Statut"><option>À préparer</option><option>Envoyée</option><option>Entretien</option><option>Relance</option><option>Refus</option><option>Acceptée</option></select></td><td><input aria-label="Notes" placeholder="Contact, prochaine action..."></td>'; $('rows').appendChild(tr);}
 $('addrow').addEventListener('click',addRow);addRow();
 $('exporttracker').addEventListener('click',()=>{const data=[['Structure','Poste','Date','Statut','Notes'],...Array.from($('rows').rows).map(r=>Array.from(r.querySelectorAll('input,select')).map(x=>x.value))];const csv=data.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='suivi-candidatures-arsnh.csv';a.click();URL.revokeObjectURL(u);});
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
