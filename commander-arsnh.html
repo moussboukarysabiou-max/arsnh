@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Commander un service ARSNH : choisissez votre besoin, décrivez votre demande et recevez un devis personnalisé par WhatsApp.">
+<title>Commander un service | ARSNH</title>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f5f7f2;--ink:#26352e;--muted:#68766e;--line:#dfe6df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Arial,sans-serif}a{color:inherit}.wrap{width:min(920px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line);padding:15px 0}.head{display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:900;color:var(--g);font-size:21px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:600}.back{font-size:13px;color:var(--g2);font-weight:bold;text-decoration:none}
+.hero{background:linear-gradient(120deg,#102d25,#28634d);color:white;padding:48px 0}.eyebrow{color:#f1d69b;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:bold}.hero h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:12px 0}.hero p{max-width:700px;color:#e1ebe4}
+main{padding:35px 0 60px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(19px,4vw,32px);box-shadow:0 12px 30px #173b320c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;color:var(--g);font-size:13px}input,select,textarea{font:inherit;padding:12px;border:1px solid #cfd9d0;border-radius:8px;background:#fff;width:100%;color:var(--ink)}textarea{min-height:125px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.btn{border:0;border-radius:9px;background:var(--g2);color:white;font-weight:800;padding:14px 20px;cursor:pointer;font-size:14px}.btn:hover{background:var(--g)}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:13px 15px;border-radius:7px;font-size:12px;color:#5b4b2c;margin-top:20px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.step{background:#f7f9f5;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}.step b{display:block;color:var(--g);margin-bottom:4px}footer{background:#102b24;color:#dce9e0;text-align:center;padding:23px;font-size:12px}
+@media(max-width:620px){.grid,.steps{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand">ARSNH <small>Services & solutions numériques</small></div><a class="back" href="index.html">← Retour au site</a></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">ARSNH Services</div><h1>Votre besoin devient une commande.</h1><p>Décrivez ce que vous souhaitez réaliser. Nous étudions votre demande et vous répondons avec un devis clair avant tout engagement.</p></div></section>
+<main class="wrap">
+<section class="panel">
+<h2 style="color:var(--g);margin-top:0">Demander un devis</h2>
+<form id="orderForm">
+<div class="grid">
+<div class="field"><label for="name">Nom et prénom *</label><input id="name" required maxlength="100" placeholder="Votre nom"></div>
+<div class="field"><label for="phone">Votre numéro WhatsApp *</label><input id="phone" required maxlength="30" placeholder="+227 ... / +226 ..."></div>
+<div class="field"><label for="country">Pays *</label><select id="country" required><option value="">Choisir</option><option>Niger</option><option>Burkina Faso</option><option>Autre pays</option></select></div>
+<div class="field"><label for="profile">Vous êtes…</label><select id="profile"><option>Étudiant / chercheur</option><option>Demandeur d'emploi</option><option>Commerçant / entrepreneur</option><option>Association / ONG</option><option>Entreprise / professionnel</option><option>Particulier</option><option>Autre</option></select></div>
+<div class="field full"><label for="service">Quel service recherchez-vous ? *</label><select id="service" required>
+<option value="">Sélectionner un service</option>
+<option>Création ou amélioration de CV</option><option>Lettre de motivation / préparation entretien</option><option>Visuel publicitaire / flyer</option><option>Publications et communication réseaux sociaux</option><option>Devis, facture ou document professionnel</option><option>Rapport, compte rendu ou proposition de projet</option><option>Questionnaire KoboToolbox</option><option>Nettoyage et analyse de données</option><option>Tableau de bord Excel</option><option>Formation pratique à l'intelligence artificielle</option><option>Automatisation ou assistant IA</option><option>Autre demande</option>
+</select></div>
+<div class="field"><label for="budget">Budget indicatif (facultatif)</label><select id="budget"><option>Je souhaite recevoir une proposition</option><option>Moins de 5 000 FCFA</option><option>5 000 à 10 000 FCFA</option><option>10 000 à 25 000 FCFA</option><option>25 000 à 50 000 FCFA</option><option>Plus de 50 000 FCFA</option></select></div>
+<div class="field"><label for="deadline">Délai souhaité</label><select id="deadline"><option>Pas de délai urgent</option><option>Dans les 24 à 48 heures</option><option>Dans la semaine</option><option>Dans les deux semaines</option><option>À convenir</option></select></div>
+<div class="field full"><label for="details">Décrivez votre besoin *</label><textarea id="details" required maxlength="1500" placeholder="Expliquez le résultat attendu, le volume de travail, les fichiers disponibles et toute précision utile. N'inscrivez pas de données personnelles sensibles."></textarea><div class="hint">Ne transmettez pas de mots de passe, de données médicales nominatives ou d'informations confidentielles dans ce formulaire.</div></div>
+</div>
+<div class="actions"><button class="btn" type="submit">Envoyer ma demande sur WhatsApp →</button><span class="hint">Aucun paiement n'est demandé à cette étape.</span></div>
+</form>
+<div class="notice"><b>Comment cela fonctionne ?</b> Votre demande ouvre WhatsApp avec un message prérempli. Vérifiez-le puis envoyez-le. ARSNH examine la demande, précise le périmètre, le délai et le prix dans un devis. Aucun travail ne commence avant votre accord. Un acompte éventuel est indiqué dans le devis.</div>
+</section>
+<div class="steps"><div class="step"><b>1. Vous décrivez</b>Indiquez clairement votre besoin.</div><div class="step"><b>2. Nous évaluons</b>Nous vérifions le travail et préparons un devis.</div><div class="step"><b>3. Vous validez</b>La prestation commence après votre accord.</div></div>
+<p class="hint" style="text-align:center;margin-top:22px">Contact direct : +227 88 25 04 53 (Niger) · +226 44 04 03 73 (Burkina Faso) · sabioumb@gmail.com</p>
+</main>
+<footer>ARSNH — La rigueur scientifique au service de la nutrition et de la santé des populations.</footer>
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const country=v('country');
+ const number=country==='Niger'?'22788250453':country==='Burkina Faso'?'22644040373':'22788250453';
+ const message=[
+ 'Bonjour ARSNH Services, je souhaite demander un devis.',
+ 'Nom : '+v('name'),'WhatsApp : '+v('phone'),'Pays : '+country,
+ 'Profil : '+v('profile'),'Service : '+v('service'),'Budget : '+v('budget'),
+ 'Délai : '+v('deadline),'Description : '+v('details)
+ ].join('\n');
+ window.open('https://wa.me/'+number+'?text='+encodeURIComponent(message),'_blank','noopener');
+});
+</script>
+</body></html>
