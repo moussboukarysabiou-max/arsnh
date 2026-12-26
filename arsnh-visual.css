@@ -1,0 +1,18 @@
+/* ARSNH — identité visuelle transversale */
+:root{--arsnh-forest:#173b32;--arsnh-green:#28634d;--arsnh-gold:#d8a94e}
+html{scroll-behavior:smooth;scroll-padding-top:96px}body{overflow-x:hidden}img{max-width:100%;height:auto}
+a,button,[role=button]{transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+a:hover,button:hover,[role=button]:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--arsnh-gold)!important;outline-offset:3px!important}
+.arsnh-progress{position:fixed;inset:0 auto auto 0;width:0;height:3px;background:var(--arsnh-gold);z-index:99999;pointer-events:none}
+.arsnh-visual-banner{position:relative;isolation:isolate;min-height:clamp(150px,22vw,245px);margin:0 auto 26px;overflow:hidden;background:var(--arsnh-forest);border-radius:0 0 22px 22px;box-shadow:0 14px 36px #173b3218}
+.arsnh-visual-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.86)}
+.arsnh-visual-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102f28e8,#173b32b8 52%,#173b3240)}
+.arsnh-visual-caption{position:absolute;left:clamp(22px,6vw,76px);bottom:24px;color:#fff;font:600 .78rem/1.4 system-ui;letter-spacing:.15em;text-transform:uppercase}
+.arsnh-visual-caption strong{display:block;max-width:82vw;margin-top:8px;font:700 clamp(1.25rem,3vw,2rem)/1.2 system-ui;letter-spacing:0;text-transform:none}
+.arsnh-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.arsnh-reveal.arsnh-visible{opacity:1;transform:none}
+.arsnh-reveal:nth-child(3n+2){transition-delay:65ms}.arsnh-reveal:nth-child(3n){transition-delay:110ms}
+.arsnh-reveal img{transition:transform .35s ease}.arsnh-reveal:hover img{transform:scale(1.025)}
+@media(max-width:640px){.arsnh-visual-banner{min-height:145px;margin-bottom:20px;border-radius:0 0 16px 16px}.arsnh-visual-caption{left:20px;bottom:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.arsnh-reveal{opacity:1;transform:none}}
