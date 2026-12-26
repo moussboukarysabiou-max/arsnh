@@ -1,24 +1,12 @@
 -- ARSNH — Liste administrative sécurisée des rechargements IA
--- À exécuter dans Supabase > SQL Editor après monetisation-ia-v1.sql.
--- Cette RPC expose les e-mails uniquement à un administrateur authentifié.
+-- Version robuste : JSONB évite les incompatibilités de types SQL.
 
 begin;
 
-create or replace function public.arsnh_ai_admin_list_topups(p_limit integer default 200)
-returns table (
-  id uuid,
-  user_id uuid,
-  user_email text,
-  package_id uuid,
-  amount_xof integer,
-  credits integer,
-  payment_method text,
-  transaction_reference text,
-  status text,
-  admin_note text,
-  created_at timestamptz,
-  verified_at timestamptz
-)
+drop function if exists public.arsnh_ai_admin_list_topups(integer);
+
+create function public.arsnh_ai_admin_list_topups(p_limit integer default 200)
+returns setof jsonb
 language plpgsql
 security definer
 set search_path = public, auth
@@ -29,18 +17,22 @@ begin
   end if;
 
   return query
-  select t.id, t.user_id, coalesce(u.email, ''), t.package_id,
-         t.amount_xof, t.credits, t.payment_method,
-         t.transaction_reference, t.status, t.admin_note,
-         t.created_at, t.verified_at
-  from public.arsnh_ai_topups t
-  left join auth.users u on u.id = t.user_id
+  select to_jsonb(t) || jsonb_build_object(
+    'user_email', coalesce(u.email, '')
+  )
+  from public.arsnh_ai_topups as t
+  left join auth.users as u on u.id = t.user_id
   order by t.created_at desc
   limit greatest(1, least(coalesce(p_limit, 200), 500));
 end;
 $$;
 
-revoke all on function public.arsnh_ai_admin_list_topups(integer) from public, anon;
-grant execute on function public.arsnh_ai_admin_list_topups(integer) to authenticated;
+revoke all on function public.arsnh_ai_admin_list_topups(integer)
+from public, anon;
+
+grant execute on function public.arsnh_ai_admin_list_topups(integer)
+to authenticated;
+
+notify pgrst, 'reload schema';
 
 commit;
