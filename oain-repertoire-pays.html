@@ -39,4 +39,5 @@ document.getElementById("reset").addEventListener("click",()=>{q.value="";region
 document.getElementById("csv").addEventListener("click",()=>{const header=["iso3","iso2","name_fr","name_en","oain_region"];const lines=[header,...filtered()].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(";"));const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="oain-repertoire-pays-africains.csv";a.click();URL.revokeObjectURL(url)});
 render();
 </script>
+<script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
