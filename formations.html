@@ -157,7 +157,8 @@ if(tab==='references'){out+=`<h3>Références et ressources documentaires</h3><o
 $('#workspaceBody').innerHTML=out;
 if(tab==='qcm')wireQuiz(m);
 }
-function shuffleList(items){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}\nfunction shuffleQuestion(q){const indexed=shuffleList(q.options.map((label,index)=>({label,index})));return {...q,options:indexed.map(x=>x.label),answer:indexed.findIndex(x=>x.index===q.answer)};}
+function shuffleList(items){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+function shuffleQuestion(q){const indexed=shuffleList(q.options.map((label,index)=>({label,index})));return {...q,options:indexed.map(x=>x.label),answer:indexed.findIndex(x=>x.index===q.answer)};}
 function quizItems(m){
 const bank={
 M01:[
