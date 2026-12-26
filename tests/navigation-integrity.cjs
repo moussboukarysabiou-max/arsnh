@@ -20,6 +20,9 @@ const failures = [];
 let checked = 0;
 for (const file of htmlFiles) {
   const source = fs.readFileSync(file, "utf8");
+  if (!source.includes("navigation-retour.js")) {
+    failures.push({source:path.relative(ROOT,file), reference:"navigation-retour.js absent", resolved:"Ajouter le script de navigation globale"});
+  }
   const attr = /\b(?:href|src|poster)\s*=\s*(["'])(.*?)\1/gi;
   let match;
   while ((match = attr.exec(source))) {
