@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -61,272 +61,380 @@
     {
       "name": "Bénin",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "BJ",
+      "iso3": "BEN"
     },
     {
       "name": "Burkina Faso",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "BF",
+      "iso3": "BFA"
     },
     {
       "name": "Cap-Vert",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "CV",
+      "iso3": "CPV"
     },
     {
       "name": "Côte d'Ivoire",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "CI",
+      "iso3": "CIV"
     },
     {
       "name": "Gambie",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "GM",
+      "iso3": "GMB"
     },
     {
       "name": "Ghana",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "GH",
+      "iso3": "GHA"
     },
     {
       "name": "Guinée",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "GN",
+      "iso3": "GIN"
     },
     {
       "name": "Guinée-Bissau",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "GW",
+      "iso3": "GNB"
     },
     {
       "name": "Liberia",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "LR",
+      "iso3": "LBR"
     },
     {
       "name": "Mali",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ML",
+      "iso3": "MLI"
     },
     {
       "name": "Mauritanie",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "MR",
+      "iso3": "MRT"
     },
     {
       "name": "Niger",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "NE",
+      "iso3": "NER"
     },
     {
       "name": "Nigeria",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "NG",
+      "iso3": "NGA"
     },
     {
       "name": "Sénégal",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SN",
+      "iso3": "SEN"
     },
     {
       "name": "Sierra Leone",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SL",
+      "iso3": "SLE"
     },
     {
       "name": "Togo",
       "region": "Afrique de l'Ouest",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "TG",
+      "iso3": "TGO"
     },
     {
       "name": "Angola",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "AO",
+      "iso3": "AGO"
     },
     {
       "name": "Cameroun",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "CM",
+      "iso3": "CMR"
     },
     {
       "name": "République centrafricaine",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "CF",
+      "iso3": "CAF"
     },
     {
       "name": "Tchad",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "TD",
+      "iso3": "TCD"
     },
     {
       "name": "Congo",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "CG",
+      "iso3": "COG"
     },
     {
       "name": "République démocratique du Congo",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "CD",
+      "iso3": "COD"
     },
     {
       "name": "Guinée équatoriale",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "GQ",
+      "iso3": "GNQ"
     },
     {
       "name": "Gabon",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "GA",
+      "iso3": "GAB"
     },
     {
       "name": "Sao Tomé-et-Principe",
       "region": "Afrique centrale",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ST",
+      "iso3": "STP"
     },
     {
       "name": "Algérie",
       "region": "Afrique du Nord",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "DZ",
+      "iso3": "DZA"
     },
     {
       "name": "Égypte",
       "region": "Afrique du Nord",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "EG",
+      "iso3": "EGY"
     },
     {
       "name": "Libye",
       "region": "Afrique du Nord",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "LY",
+      "iso3": "LBY"
     },
     {
       "name": "Maroc",
       "region": "Afrique du Nord",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "MA",
+      "iso3": "MAR"
     },
     {
       "name": "Soudan",
       "region": "Afrique du Nord",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SD",
+      "iso3": "SDN"
     },
     {
       "name": "Tunisie",
       "region": "Afrique du Nord",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "TN",
+      "iso3": "TUN"
     },
     {
       "name": "Burundi",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "BI",
+      "iso3": "BDI"
     },
     {
       "name": "Comores",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "KM",
+      "iso3": "COM"
     },
     {
       "name": "Djibouti",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "DJ",
+      "iso3": "DJI"
     },
     {
       "name": "Érythrée",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ER",
+      "iso3": "ERI"
     },
     {
       "name": "Éthiopie",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ET",
+      "iso3": "ETH"
     },
     {
       "name": "Kenya",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "KE",
+      "iso3": "KEN"
     },
     {
       "name": "Madagascar",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "MG",
+      "iso3": "MDG"
     },
     {
       "name": "Malawi",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "MW",
+      "iso3": "MWI"
     },
     {
       "name": "Maurice",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "MU",
+      "iso3": "MUS"
     },
     {
       "name": "Mozambique",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "MZ",
+      "iso3": "MOZ"
     },
     {
       "name": "Rwanda",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "RW",
+      "iso3": "RWA"
     },
     {
       "name": "Seychelles",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SC",
+      "iso3": "SYC"
     },
     {
       "name": "Somalie",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SO",
+      "iso3": "SOM"
     },
     {
       "name": "Soudan du Sud",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SS",
+      "iso3": "SSD"
     },
     {
       "name": "Tanzanie",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "TZ",
+      "iso3": "TZA"
     },
     {
       "name": "Ouganda",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "UG",
+      "iso3": "UGA"
     },
     {
       "name": "Zambie",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ZM",
+      "iso3": "ZMB"
     },
     {
       "name": "Zimbabwe",
       "region": "Afrique de l'Est",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ZW",
+      "iso3": "ZWE"
     },
     {
       "name": "Afrique du Sud",
       "region": "Afrique australe",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "ZA",
+      "iso3": "ZAF"
     },
     {
       "name": "Botswana",
       "region": "Afrique australe",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "BW",
+      "iso3": "BWA"
     },
     {
       "name": "Eswatini",
       "region": "Afrique australe",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "SZ",
+      "iso3": "SWZ"
     },
     {
       "name": "Lesotho",
       "region": "Afrique australe",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "LS",
+      "iso3": "LSO"
     },
     {
       "name": "Namibie",
       "region": "Afrique australe",
-      "status": "a_documenter"
+      "status": "a_documenter",
+      "iso2": "NA",
+      "iso3": "NAM"
     }
   ],
   "sources": [
@@ -374,7 +482,8 @@
       ],
       "reference": "INS Niger, Rapport SMART 2022  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "NER"
     },
     {
       "id": "NER-SMART-ARCHIVE",
@@ -433,7 +542,8 @@
       ],
       "reference": "INS Niger, Archives Enquête Nutrition SMART  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "NER"
     },
     {
       "id": "NER-EDS-ARCHIVE",
@@ -484,7 +594,8 @@
       ],
       "reference": "INS Niger, Archives EDS  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "NER"
     },
     {
       "id": "BFA-ENN-2018",
@@ -538,7 +649,8 @@
       ],
       "reference": "Direction de la Nutrition, ENN Burkina Faso 2018, identifiant ENN-2018  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "BFA"
     },
     {
       "id": "BFA-ENN-2019",
@@ -586,7 +698,8 @@
       ],
       "reference": "Direction de la Nutrition, ENN Burkina Faso 2019, identifiant ENN-2019  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "BFA"
     },
     {
       "id": "BFA-EDS-2021",
@@ -635,7 +748,8 @@
       ],
       "reference": "INSD et ICF, Enquête Démographique et de Santé du Burkina Faso 2021, publication 2023  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "BFA"
     },
     {
       "id": "ZAF-NFNSS-2024",
@@ -682,7 +796,8 @@
       ],
       "reference": "Simelane et al., National Food and Nutrition Security Survey: National Report, HSRC, 2024  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
       "status": "verifiee",
-      "lastVerified": "2026-12-18"
+      "lastVerified": "2026-12-18",
+      "countryISO3": "ZAF"
     },
     {
       "id": "PAN-DHS-PROGRAM",
@@ -1233,7 +1348,8 @@
       "limitations": "Le portail général n'est pas un jeu de microdonnées ; les rapports et fichiers doivent être identifiés séparément.",
       "reports": [],
       "reference": "INS Niger — site institutionnel  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
-      "status": "a_verifier"
+      "status": "a_verifier",
+      "countryISO3": "NER"
     },
     {
       "id": "NER-PNIN",
@@ -1274,7 +1390,8 @@
       "limitations": "Distinguer les analyses secondaires des données primaires et vérifier les sources citées.",
       "reports": [],
       "reference": "PNIN Niger — portail national  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
-      "status": "a_verifier"
+      "status": "a_verifier",
+      "countryISO3": "NER"
     },
     {
       "id": "BFA-INSD",
@@ -1314,7 +1431,8 @@
       "limitations": "La présence d'un indicateur ou d'un fichier dépend de l'enquête et de sa documentation.",
       "reports": [],
       "reference": "INSD Burkina Faso — portail institutionnel  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
-      "status": "a_verifier"
+      "status": "a_verifier",
+      "countryISO3": "BFA"
     },
     {
       "id": "BFA-MOH",
@@ -1351,7 +1469,8 @@
       "limitations": "Ne pas considérer une page institutionnelle comme preuve qu'un protocole particulier est en vigueur.",
       "reports": [],
       "reference": "Ministère de la Santé — Burkina Faso  Annuaire de référence : Office fédéral allemand de la statistique (Destatis), « African national statistical offices », https://www.destatis.de/EN/Service/Address-Book/africa.html (consulté le 26 décembre 2026). Cette référence confirme l’institution et l’adresse publiée dans l’annuaire ; elle ne constitue pas un contrôle technique récent du fonctionnement du site ni une validation de son contenu.",
-      "status": "a_verifier"
+      "status": "a_verifier",
+      "countryISO3": "BFA"
     },
     {
       "id": "BEN-NSO",
@@ -1390,7 +1509,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "BEN"
     },
     {
       "id": "CPV-NSO",
@@ -1429,7 +1549,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "CPV"
     },
     {
       "id": "CIV-NSO",
@@ -1468,7 +1589,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "CIV"
     },
     {
       "id": "GMB-NSO",
@@ -1507,7 +1629,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "GMB"
     },
     {
       "id": "GHA-NSO",
@@ -1546,7 +1669,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "GHA"
     },
     {
       "id": "GIN-NSO",
@@ -1585,7 +1709,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "GIN"
     },
     {
       "id": "GNB-NSO",
@@ -1624,7 +1749,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "GNB"
     },
     {
       "id": "LBR-NSO",
@@ -1663,7 +1789,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "LBR"
     },
     {
       "id": "MLI-NSO",
@@ -1702,7 +1829,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MLI"
     },
     {
       "id": "MRT-NSO",
@@ -1741,7 +1869,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MRT"
     },
     {
       "id": "NGA-NSO",
@@ -1780,7 +1909,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "NGA"
     },
     {
       "id": "SEN-NSO",
@@ -1819,7 +1949,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SEN"
     },
     {
       "id": "SLE-NSO",
@@ -1858,7 +1989,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SLE"
     },
     {
       "id": "TGO-NSO",
@@ -1897,7 +2029,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "TGO"
     },
     {
       "id": "AGO-NSO",
@@ -1936,7 +2069,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "AGO"
     },
     {
       "id": "CMR-NSO",
@@ -1975,7 +2109,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "CMR"
     },
     {
       "id": "CAF-NSO",
@@ -2014,7 +2149,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "CAF"
     },
     {
       "id": "TCD-NSO",
@@ -2053,7 +2189,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "TCD"
     },
     {
       "id": "COG-NSO",
@@ -2092,7 +2229,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "COG"
     },
     {
       "id": "COD-NSO",
@@ -2131,7 +2269,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "COD"
     },
     {
       "id": "GNQ-NSO",
@@ -2170,7 +2309,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "GNQ"
     },
     {
       "id": "GAB-NSO",
@@ -2209,7 +2349,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "GAB"
     },
     {
       "id": "STP-NSO",
@@ -2248,7 +2389,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "STP"
     },
     {
       "id": "DZA-NSO",
@@ -2287,7 +2429,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "DZA"
     },
     {
       "id": "EGY-NSO",
@@ -2326,7 +2469,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "EGY"
     },
     {
       "id": "LBY-NSO",
@@ -2365,7 +2509,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "LBY"
     },
     {
       "id": "MAR-NSO",
@@ -2404,7 +2549,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MAR"
     },
     {
       "id": "SDN-NSO",
@@ -2443,7 +2589,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SDN"
     },
     {
       "id": "TUN-NSO",
@@ -2482,7 +2629,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "TUN"
     },
     {
       "id": "BDI-NSO",
@@ -2521,7 +2669,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "BDI"
     },
     {
       "id": "COM-NSO",
@@ -2560,7 +2709,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "COM"
     },
     {
       "id": "DJI-NSO",
@@ -2599,7 +2749,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "DJI"
     },
     {
       "id": "ERI-NSO",
@@ -2638,7 +2789,8 @@
       "reports": [],
       "reference": "IAOS/ISI, National Statistical Offices — entrée relative au National Statistics and Evaluation Office (Eritrea) ; adresse directe non confirmée. ",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "ERI"
     },
     {
       "id": "ETH-NSO",
@@ -2677,7 +2829,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "ETH"
     },
     {
       "id": "KEN-NSO",
@@ -2716,7 +2869,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "KEN"
     },
     {
       "id": "MDG-NSO",
@@ -2755,7 +2909,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MDG"
     },
     {
       "id": "MWI-NSO",
@@ -2794,7 +2949,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MWI"
     },
     {
       "id": "MUS-NSO",
@@ -2833,7 +2989,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MUS"
     },
     {
       "id": "MOZ-NSO",
@@ -2872,7 +3029,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "MOZ"
     },
     {
       "id": "RWA-NSO",
@@ -2911,7 +3069,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "RWA"
     },
     {
       "id": "SYC-NSO",
@@ -2950,7 +3109,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SYC"
     },
     {
       "id": "SOM-NSO",
@@ -2989,7 +3149,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SOM"
     },
     {
       "id": "SSD-NSO",
@@ -3028,7 +3189,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SSD"
     },
     {
       "id": "TZA-NSO",
@@ -3067,7 +3229,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "TZA"
     },
     {
       "id": "UGA-NSO",
@@ -3106,7 +3269,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "UGA"
     },
     {
       "id": "ZMB-NSO",
@@ -3145,7 +3309,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "ZMB"
     },
     {
       "id": "ZWE-NSO",
@@ -3184,7 +3349,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "ZWE"
     },
     {
       "id": "BWA-NSO",
@@ -3223,7 +3389,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "BWA"
     },
     {
       "id": "SWZ-NSO",
@@ -3262,7 +3429,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "SWZ"
     },
     {
       "id": "LSO-NSO",
@@ -3301,7 +3469,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "LSO"
     },
     {
       "id": "NAM-NSO",
@@ -3340,7 +3509,8 @@
       "reports": [],
       "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
       "status": "a_verifier",
-      "lastVerified": null
+      "lastVerified": null,
+      "countryISO3": "NAM"
     },
     {
       "id": "AFR-WHO-GHO",
@@ -4058,6 +4228,55 @@
         "Eswatini",
         "Lesotho",
         "Namibie"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "BFA",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "MLI",
+        "MRT",
+        "NER",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "AGO",
+        "CMR",
+        "CAF",
+        "TCD",
+        "COG",
+        "COD",
+        "GNQ",
+        "GAB",
+        "STP",
+        "BDI",
+        "COM",
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "MDG",
+        "MWI",
+        "MUS",
+        "MOZ",
+        "RWA",
+        "SYC",
+        "SSD",
+        "TZA",
+        "UGA",
+        "ZMB",
+        "ZWE",
+        "ZAF",
+        "BWA",
+        "SWZ",
+        "LSO",
+        "NAM"
       ]
     },
     {
@@ -4118,6 +4337,23 @@
         "Sierra Leone",
         "Togo",
         "Burkina Faso"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "MLI",
+        "NER",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "BFA"
       ]
     },
     {
@@ -4176,6 +4412,21 @@
         "Sénégal",
         "Tchad",
         "Togo"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "BFA",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GIN",
+        "GNB",
+        "MLI",
+        "MRT",
+        "NER",
+        "SEN",
+        "TCD",
+        "TGO"
       ]
     },
     {
@@ -4286,6 +4537,24 @@
         "Tanzanie",
         "Zambie",
         "Zimbabwe"
+      ],
+      "coverageISO3": [
+        "AGO",
+        "BWA",
+        "COM",
+        "COD",
+        "SWZ",
+        "LSO",
+        "MDG",
+        "MWI",
+        "MUS",
+        "MOZ",
+        "NAM",
+        "SYC",
+        "ZAF",
+        "TZA",
+        "ZMB",
+        "ZWE"
       ]
     },
     {
@@ -4348,6 +4617,23 @@
         "Burkina Faso",
         "Mali",
         "Niger"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "BFA",
+        "MLI",
+        "NER"
       ]
     },
     {
@@ -4402,6 +4688,16 @@
         "Soudan du Sud",
         "Soudan",
         "Ouganda"
+      ],
+      "coverageISO3": [
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "SOM",
+        "SSD",
+        "SDN",
+        "UGA"
       ]
     },
     {
@@ -4435,6 +4731,641 @@
       "reference": "Destatis. African national statistical offices, annuaire officiel consulté le 26 décembre 2026.",
       "status": "verifiee",
       "lastVerified": "2026-12-26"
+    },
+    {
+      "id": "AFR-GNR-COUNTRY-PROFILES",
+      "name": "Global Nutrition Report — Country Nutrition Profiles",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Global Nutrition Report",
+      "type": "Observatoire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Profils interactifs régionaux et nationaux rassemblant des indicateurs de nutrition et de progrès vers les cibles mondiales. La plateforme permet de filtrer les pays et régions et de consulter les données disponibles sur la charge de la malnutrition et les engagements nutritionnels.",
+      "url": "https://globalnutritionreport.org/resources/nutrition-profiles/",
+      "coverage": "Profils par pays et région ; disponibilité et indicateurs variables selon pays.",
+      "dataTypes": [
+        "Profils pays",
+        "Graphiques interactifs",
+        "Indicateurs harmonisés",
+        "Séries comparatives"
+      ],
+      "indicators": [
+        "Retard de croissance",
+        "Émaciation",
+        "Surpoids de l'enfant",
+        "Anémie",
+        "Allaitement et alimentation du jeune enfant selon indicateur",
+        "Cibles mondiales de nutrition"
+      ],
+      "years": [],
+      "frequency": "Mises à jour selon disponibilité des sources et éditions du rapport.",
+      "methods": [
+        "Compilation de sources nationales et internationales",
+        "Harmonisation selon les indicateurs et cibles documentés"
+      ],
+      "access": "Consultation publique des profils et graphiques.",
+      "license": "Vérifier les sources primaires, licences et règles de citation des indicateurs réutilisés.",
+      "limitations": "Les années, sources et populations de référence varient selon indicateur et pays. Consulter les notes méthodologiques avant comparaison ; ce portail secondaire ne remplace pas les enquêtes nationales.",
+      "reports": [
+        "https://globalnutritionreport.org/resources/nutrition-profiles/africa/"
+      ],
+      "reference": "Global Nutrition Report. Country Nutrition Profiles, portail officiel consulté le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Burkina Faso",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Mali",
+        "Mauritanie",
+        "Niger",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Angola",
+        "Cameroun",
+        "République centrafricaine",
+        "Tchad",
+        "Congo",
+        "République démocratique du Congo",
+        "Guinée équatoriale",
+        "Gabon",
+        "Sao Tomé-et-Principe",
+        "Algérie",
+        "Égypte",
+        "Libye",
+        "Maroc",
+        "Soudan",
+        "Tunisie",
+        "Burundi",
+        "Comores",
+        "Djibouti",
+        "Érythrée",
+        "Éthiopie",
+        "Kenya",
+        "Madagascar",
+        "Malawi",
+        "Maurice",
+        "Mozambique",
+        "Rwanda",
+        "Seychelles",
+        "Somalie",
+        "Soudan du Sud",
+        "Tanzanie",
+        "Ouganda",
+        "Zambie",
+        "Zimbabwe",
+        "Afrique du Sud",
+        "Botswana",
+        "Eswatini",
+        "Lesotho",
+        "Namibie"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "BFA",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "MLI",
+        "MRT",
+        "NER",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "AGO",
+        "CMR",
+        "CAF",
+        "TCD",
+        "COG",
+        "COD",
+        "GNQ",
+        "GAB",
+        "STP",
+        "DZA",
+        "EGY",
+        "LBY",
+        "MAR",
+        "SDN",
+        "TUN",
+        "BDI",
+        "COM",
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "MDG",
+        "MWI",
+        "MUS",
+        "MOZ",
+        "RWA",
+        "SYC",
+        "SOM",
+        "SSD",
+        "TZA",
+        "UGA",
+        "ZMB",
+        "ZWE",
+        "ZAF",
+        "BWA",
+        "SWZ",
+        "LSO",
+        "NAM"
+      ]
+    },
+    {
+      "id": "AFR-UNICEF-CHILD-FOOD-POVERTY",
+      "name": "UNICEF — Child Food Poverty : rapport, tableaux statistiques et données",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "UNICEF — Data and Analytics Section",
+      "type": "Portail documentaire",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire"
+      ],
+      "description": "Ressource UNICEF sur la pauvreté alimentaire des jeunes enfants, accompagnée d'un rapport mondial, d'un résumé exécutif et de tableaux statistiques. La mesure s'appuie sur la diversité alimentaire des jeunes enfants et documente les privations alimentaires en petite enfance.",
+      "url": "https://data.unicef.org/resources/child-food-poverty-report-2024/",
+      "coverage": "Pays à revenu faible et intermédiaire ; les tableaux couvrent les pays et régions disposant de données.",
+      "dataTypes": [
+        "Rapport analytique",
+        "Tableaux statistiques PDF",
+        "Données par pays et région",
+        "Indicateurs de pauvreté alimentaire de l'enfant"
+      ],
+      "indicators": [
+        "Pauvreté alimentaire de l'enfant",
+        "Pauvreté alimentaire sévère",
+        "Diversité alimentaire des jeunes enfants",
+        "Inégalités et déterminants de l'alimentation"
+      ],
+      "years": [
+        "2024"
+      ],
+      "frequency": "Publication de référence 2024 ; consulter la page pour les éventuelles mises à jour.",
+      "methods": [
+        "Analyse des données de diversité alimentaire",
+        "Compilation de données nationales et estimations UNICEF/OMS selon indicateur"
+      ],
+      "access": "Rapport et tableaux statistiques accessibles publiquement ; vérifier les fichiers de données et leurs conditions de réutilisation.",
+      "license": "Conditions UNICEF et citations des sources primaires à respecter.",
+      "limitations": "Le rapport 2024 est une publication analytique et non un dépôt de microdonnées. Les définitions de pauvreté alimentaire et les périodes de référence doivent être lues dans la méthodologie.",
+      "reports": [
+        "https://data.unicef.org/wp-content/uploads/2024/06/Child-Food-Poverty-CNR.pdf",
+        "https://data.unicef.org/wp-content/uploads/2024/09/CNR-Data-tables-Child-Food-Poverty-report-2024-v9.pdf"
+      ],
+      "reference": "UNICEF. Child Food Poverty: Nutrition deprivation in early childhood, 6 juin 2024 ; page et fichiers statistiques consultés le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Burkina Faso",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Mali",
+        "Mauritanie",
+        "Niger",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Angola",
+        "Cameroun",
+        "République centrafricaine",
+        "Tchad",
+        "Congo",
+        "République démocratique du Congo",
+        "Guinée équatoriale",
+        "Gabon",
+        "Sao Tomé-et-Principe",
+        "Algérie",
+        "Égypte",
+        "Libye",
+        "Maroc",
+        "Soudan",
+        "Tunisie",
+        "Burundi",
+        "Comores",
+        "Djibouti",
+        "Érythrée",
+        "Éthiopie",
+        "Kenya",
+        "Madagascar",
+        "Malawi",
+        "Maurice",
+        "Mozambique",
+        "Rwanda",
+        "Seychelles",
+        "Somalie",
+        "Soudan du Sud",
+        "Tanzanie",
+        "Ouganda",
+        "Zambie",
+        "Zimbabwe",
+        "Afrique du Sud",
+        "Botswana",
+        "Eswatini",
+        "Lesotho",
+        "Namibie"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "BFA",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "MLI",
+        "MRT",
+        "NER",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "AGO",
+        "CMR",
+        "CAF",
+        "TCD",
+        "COG",
+        "COD",
+        "GNQ",
+        "GAB",
+        "STP",
+        "DZA",
+        "EGY",
+        "LBY",
+        "MAR",
+        "SDN",
+        "TUN",
+        "BDI",
+        "COM",
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "MDG",
+        "MWI",
+        "MUS",
+        "MOZ",
+        "RWA",
+        "SYC",
+        "SOM",
+        "SSD",
+        "TZA",
+        "UGA",
+        "ZMB",
+        "ZWE",
+        "ZAF",
+        "BWA",
+        "SWZ",
+        "LSO",
+        "NAM"
+      ]
+    },
+    {
+      "id": "AFR-FAO-GIEWS-COUNTRY-BRIEFS",
+      "name": "FAO GIEWS — Country Briefs et outils de suivi des marchés et récoltes",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Organisation des Nations Unies pour l'alimentation et l'agriculture (FAO) — Global Information and Early Warning System (GIEWS)",
+      "type": "Observatoire",
+      "domains": [
+        "Agriculture",
+        "Sécurité alimentaire",
+        "Démographie et statistiques"
+      ],
+      "description": "Système mondial d'information et d'alerte précoce de la FAO. Les Country Briefs documentent la situation de sécurité alimentaire, les campagnes agricoles, les perspectives de récolte, la production et le commerce des céréales, les prix alimentaires et les politiques. Les archives des notes pays remontent à 2009.",
+      "url": "https://www.fao.org/giews/countrybrief/",
+      "coverage": "Pays suivis par GIEWS, dont plusieurs pays africains ; vérifier la disponibilité de la note pays et sa date.",
+      "dataTypes": [
+        "Notes pays périodiques",
+        "Archives de rapports",
+        "Bilans céréaliers",
+        "Données de prix",
+        "Données d'observation de la Terre"
+      ],
+      "indicators": [
+        "Production céréalière",
+        "Disponibilité et approvisionnement alimentaire",
+        "Prix des denrées",
+        "Perspectives de récolte",
+        "Commerce des céréales",
+        "Situation de sécurité alimentaire"
+      ],
+      "years": [
+        "2009-2026"
+      ],
+      "frequency": "Mises à jour à chaque nouvelle note pays ; fréquence variable selon pays.",
+      "methods": [
+        "Analyse des bilans céréaliers",
+        "Suivi des marchés et des prix",
+        "Observation de la Terre pour le suivi des cultures",
+        "Analyse des récoltes et de la situation alimentaire"
+      ],
+      "access": "Notes pays et archives publiques ; outils associés de données et d'analyse accessibles en ligne.",
+      "license": "Conditions FAO et attribution des données et produits utilisés.",
+      "limitations": "Les estimations et prévisions doivent être distinguées des résultats définitifs. La disponibilité et la date de mise à jour varient selon pays ; compléter par les enquêtes nationales et analyses IPC/Cadre Harmonisé.",
+      "reports": [
+        "https://www.fao.org/giews/data-tools/en/",
+        "https://fpma.fao.org/",
+        "https://www.fao.org/giews/earthobservation/"
+      ],
+      "reference": "FAO GIEWS. Country Briefs et Data & Tools, pages officielles consultées le 26 décembre 2026.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Burkina Faso",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Mali",
+        "Mauritanie",
+        "Niger",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Angola",
+        "Cameroun",
+        "République centrafricaine",
+        "Tchad",
+        "Congo",
+        "République démocratique du Congo",
+        "Guinée équatoriale",
+        "Gabon",
+        "Sao Tomé-et-Principe",
+        "Algérie",
+        "Égypte",
+        "Libye",
+        "Maroc",
+        "Soudan",
+        "Tunisie",
+        "Burundi",
+        "Comores",
+        "Djibouti",
+        "Érythrée",
+        "Éthiopie",
+        "Kenya",
+        "Madagascar",
+        "Malawi",
+        "Maurice",
+        "Mozambique",
+        "Rwanda",
+        "Seychelles",
+        "Somalie",
+        "Soudan du Sud",
+        "Tanzanie",
+        "Ouganda",
+        "Zambie",
+        "Zimbabwe",
+        "Afrique du Sud",
+        "Botswana",
+        "Eswatini",
+        "Lesotho",
+        "Namibie"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "BFA",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "MLI",
+        "MRT",
+        "NER",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "AGO",
+        "CMR",
+        "CAF",
+        "TCD",
+        "COG",
+        "COD",
+        "GNQ",
+        "GAB",
+        "STP",
+        "DZA",
+        "EGY",
+        "LBY",
+        "MAR",
+        "SDN",
+        "TUN",
+        "BDI",
+        "COM",
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "MDG",
+        "MWI",
+        "MUS",
+        "MOZ",
+        "RWA",
+        "SYC",
+        "SOM",
+        "SSD",
+        "TZA",
+        "UGA",
+        "ZMB",
+        "ZWE",
+        "ZAF",
+        "BWA",
+        "SWZ",
+        "LSO",
+        "NAM"
+      ]
+    },
+    {
+      "id": "AFR-WHO-NUTRITION-DATA-PORTAL",
+      "name": "OMS — Nutrition Data Portal : bases de données et profils nutritionnels",
+      "country": "Afrique",
+      "region": "Afrique",
+      "institution": "Organisation mondiale de la Santé (OMS) — Nutrition and Food Safety",
+      "type": "Base de données",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Portail interactif de l'OMS visant à faciliter l'accès aux données de nutrition et indicateurs associés. Il présente des outils de visualisation, profils pays et bases thématiques, notamment les données sur les micronutriments et la croissance/malnutrition de l'enfant. La page signale que le Nutrition Landscape Information System (NLiS) est temporairement désactivé pour correction et migration ; il ne doit donc pas être présenté comme actuellement opérationnel.",
+      "url": "https://platform.who.int/nutrition/nutrition-portals",
+      "coverage": "Portail mondial ; disponibilité des indicateurs et profils variable selon pays et base.",
+      "dataTypes": [
+        "Profils pays",
+        "Tableaux de bord",
+        "Bases thématiques",
+        "Indicateurs nutritionnels"
+      ],
+      "indicators": [
+        "Micronutriments",
+        "Croissance et malnutrition de l'enfant",
+        "Indicateurs du Global Nutrition Monitoring Framework",
+        "Nutrition et santé"
+      ],
+      "years": [],
+      "frequency": "Selon la base et les séries sources.",
+      "methods": [
+        "Compilation de données nationales et internationales",
+        "Visualisation et recherche d'indicateurs"
+      ],
+      "access": "Portail public. Le sous-système NLiS est signalé comme temporairement désactivé ; les autres bases doivent être contrôlées séparément.",
+      "license": "Conditions OMS et sources primaires de chaque indicateur.",
+      "limitations": "Ne pas utiliser NLiS comme service disponible tant que la réactivation n'est pas confirmée. Vérifier l'année, la définition et la source primaire de chaque indicateur.",
+      "reports": [
+        "https://platform.who.int/nutrition/malnutrition-database",
+        "https://platform.who.int/nutrition/nutrition-portals/nlis-redirect"
+      ],
+      "reference": "OMS. Nutrition Data Portal, page officielle consultée le 26 décembre 2026 ; avis de désactivation temporaire de NLiS visible sur la page de redirection.",
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "coverageCountries": [
+        "Bénin",
+        "Burkina Faso",
+        "Cap-Vert",
+        "Côte d'Ivoire",
+        "Gambie",
+        "Ghana",
+        "Guinée",
+        "Guinée-Bissau",
+        "Liberia",
+        "Mali",
+        "Mauritanie",
+        "Niger",
+        "Nigeria",
+        "Sénégal",
+        "Sierra Leone",
+        "Togo",
+        "Angola",
+        "Cameroun",
+        "République centrafricaine",
+        "Tchad",
+        "Congo",
+        "République démocratique du Congo",
+        "Guinée équatoriale",
+        "Gabon",
+        "Sao Tomé-et-Principe",
+        "Algérie",
+        "Égypte",
+        "Libye",
+        "Maroc",
+        "Soudan",
+        "Tunisie",
+        "Burundi",
+        "Comores",
+        "Djibouti",
+        "Érythrée",
+        "Éthiopie",
+        "Kenya",
+        "Madagascar",
+        "Malawi",
+        "Maurice",
+        "Mozambique",
+        "Rwanda",
+        "Seychelles",
+        "Somalie",
+        "Soudan du Sud",
+        "Tanzanie",
+        "Ouganda",
+        "Zambie",
+        "Zimbabwe",
+        "Afrique du Sud",
+        "Botswana",
+        "Eswatini",
+        "Lesotho",
+        "Namibie"
+      ],
+      "coverageISO3": [
+        "BEN",
+        "BFA",
+        "CPV",
+        "CIV",
+        "GMB",
+        "GHA",
+        "GIN",
+        "GNB",
+        "LBR",
+        "MLI",
+        "MRT",
+        "NER",
+        "NGA",
+        "SEN",
+        "SLE",
+        "TGO",
+        "AGO",
+        "CMR",
+        "CAF",
+        "TCD",
+        "COG",
+        "COD",
+        "GNQ",
+        "GAB",
+        "STP",
+        "DZA",
+        "EGY",
+        "LBY",
+        "MAR",
+        "SDN",
+        "TUN",
+        "BDI",
+        "COM",
+        "DJI",
+        "ERI",
+        "ETH",
+        "KEN",
+        "MDG",
+        "MWI",
+        "MUS",
+        "MOZ",
+        "RWA",
+        "SYC",
+        "SOM",
+        "SSD",
+        "TZA",
+        "UGA",
+        "ZMB",
+        "ZWE",
+        "ZAF",
+        "BWA",
+        "SWZ",
+        "LSO",
+        "NAM"
+      ]
     }
   ],
   "source_record_schema": {
