@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.5.3",
+    "version": "1.5.4",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
     "description": "Répertoire panafricain associant les points d’entrée statistiques nationaux des 54 pays, les ressources continentales et les portails régionaux utiles aux analyses en nutrition, santé, agriculture, sécurité alimentaire, démographie et recherche.",
     "created": "2026-12-18",
     "last_updated": "2026-12-26",
-    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires.",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement. Les ressources continentales sont indexées sous le périmètre Afrique et apparaissent lors du filtrage d’un pays ; cela ne signifie pas que chaque indicateur est disponible pour tous les pays. Les fiches indiquent la couverture réelle ou les limites connues. Les portails contrôlés par consultation directe sont marqués vérifiés pour leur identité et leur accès au portail, et non pour chaque jeu de données qu’ils hébergent. Les liens des offices statistiques nationaux sont également recoupés avec l’annuaire Destatis ; ce contrôle secondaire ne remplace pas un test direct du portail national. Les portails régionaux sont décrits séparément des bases nationales et leurs périmètres institutionnels (OMS AFRO, CEDEAO, SADC, IGAD, etc.) ne couvrent pas nécessairement les mêmes pays. Les champs coverageCountries précisent les pays explicitement concernés par certains portails régionaux ; ils servent au filtrage géographique sans présumer que chaque indicateur est disponible pour chaque pays. Le périmètre de l’OMS AFRO (47 États membres) est distinct de la liste géographique des 54 pays africains ; les pays non membres de la Région africaine de l’OMS ne sont pas ajoutés artificiellement à la couverture AFRO. Les fiches pays utilisent également les codes ISO 3166-1 alpha-2 et alpha-3 afin de réduire les ambiguïtés de nommage et de faciliter les rapprochements de données. Les champs coverageISO3 et coverageCountries décrivent un périmètre de consultation ou de suivi ; ils ne garantissent pas la présence de chaque indicateur pour tous les pays. Une nouvelle ressource est marquée vérifiée uniquement après consultation directe de sa page officielle ; la vérification de la page ne valide pas automatiquement les jeux de données liés. Les catalogues MICS et DHS recensent des enquêtes de plusieurs vagues et statuts : une entrée dans un catalogue ne signifie pas qu'un jeu de microdonnées est disponible ni librement téléchargeable. Les modalités d'accès, l'état de publication, les questionnaires, les plans de sondage et les métadonnées doivent être contrôlés enquête par enquête. Le Food Security Portal de l'IFPRI est une plateforme d'accès et d'analyse secondaire ; il ne remplace pas les systèmes nationaux de surveillance ni les enquêtes primaires. Les catalogues nationaux de microdonnées ont été documentés séparément des rapports PDF. Les notices d'enquête peuvent être publiques alors que les fichiers individuels exigent une connexion, une demande et une autorisation. Les enquêtes SMART/ENN 2018, 2019, 2020, 2022 et 2025 sont des opérations distinctes : leurs indicateurs, plans de sondage, questionnaires et populations ne doivent pas être considérés comme directement comparables sans examen des documents techniques. Un lien PDF mal étiqueté ou dont le contenu ne correspond pas au pays annoncé est exclu des fiches nationales.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -5850,6 +5850,274 @@
         "LSO",
         "NAM"
       ]
+    },
+    {
+      "countryISO3": "NER",
+      "coverageISO3": [
+        "NER"
+      ],
+      "coverageCountries": [
+        "Niger"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "NER-SMART-2022-REPORT",
+      "name": "Enquête nutritionnelle et de mortalité rétrospective SMART 2022 — rapport final",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique (INS), Direction de la Nutrition et Ministère de la Santé Publique",
+      "type": "Rapport d'enquête",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Rapport national de l'enquête nutritionnelle et de mortalité rétrospective menée au Niger selon la méthodologie SMART. Le rapport indique une collecte du 20 août au 26 septembre 2022 et identifie l'INS comme institution responsable, en collaboration avec le ministère chargé de la santé. Document primaire pour les estimations nutritionnelles des enfants de moins de cinq ans et les indicateurs associés présentés dans le rapport.",
+      "url": "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf",
+      "coverage": "Enquête nationale au Niger ; consulter le rapport pour les domaines, strates et limites de représentativité.",
+      "dataTypes": [
+        "Rapport PDF",
+        "Résultats anthropométriques",
+        "Indicateurs de mortalité rétrospective",
+        "Tableaux et annexes"
+      ],
+      "indicators": [
+        "Malnutrition aiguë globale et sévère",
+        "Retard de croissance",
+        "Insuffisance pondérale",
+        "Mortalité rétrospective",
+        "Indicateurs complémentaires décrits dans le rapport"
+      ],
+      "years": [
+        "2022"
+      ],
+      "frequency": "Enquête ponctuelle ; édition 2022.",
+      "methods": [
+        "Méthodologie SMART",
+        "Collecte du 20 août au 26 septembre 2022 selon la page de garde du rapport"
+      ],
+      "access": "Rapport PDF en accès public. La disponibilité des microdonnées n'est pas établie par ce lien.",
+      "license": "Respecter les règles de citation de l'INS et les éventuelles conditions de réutilisation des données.",
+      "limitations": "Les estimations concernent les populations et périodes définies par l'enquête. Ne pas confondre le rapport 2022 avec les enquêtes 2020, 2021 ou 2025. Vérifier les pondérations, strates, exclusions et flags avant toute réanalyse.",
+      "reports": [
+        "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf"
+      ],
+      "reference": "INS Niger. Enquête nutritionnelle et de mortalité rétrospective au Niger, rapport SMART 2022, novembre 2022 ; PDF institutionnel consulté le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "NER",
+      "coverageISO3": [
+        "NER"
+      ],
+      "coverageCountries": [
+        "Niger"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "NER-SMART-2020-METADATA",
+      "name": "Enquête nationale de nutrition du Niger — SMART 2020 : documentation et métadonnées",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique (INS), Ministère du Plan",
+      "type": "Catalogue de microdonnées",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Documentation d'étude de l'Enquête Nationale de Nutrition du Niger SMART 2020. Le catalogue fournit l'identifiant DDI-NER-INS-NUTRITIONXX-2020-V01, la description du champ, de l'échantillonnage, de la collecte, du traitement, de l'accessibilité et des fichiers documentés. La documentation référence notamment des bases anthropométriques et femmes de 15 à 49 ans pondérées et anonymisées.",
+      "url": "https://pnin.ins.ne/anadonutrition/etude/18/telecharger/234",
+      "coverage": "Niger ; périmètre géographique et population à reprendre de la documentation complète de l'étude.",
+      "dataTypes": [
+        "Documentation DDI",
+        "Métadonnées d'enquête",
+        "Description des fichiers anonymisés",
+        "Informations d'accès aux données"
+      ],
+      "indicators": [
+        "Anthropométrie des enfants",
+        "Indicateurs nutritionnels décrits dans le rapport",
+        "Variables femmes 15–49 ans selon fichiers disponibles"
+      ],
+      "years": [
+        "2020"
+      ],
+      "frequency": "Enquête ponctuelle ; collecte 2020.",
+      "methods": [
+        "Méthodologie SMART",
+        "Documentation de l'échantillonnage, de la collecte et du traitement dans le rapport DDI"
+      ],
+      "access": "Documentation consultable en ligne. Vérifier les conditions d'accès aux fichiers et les éventuelles procédures d'autorisation avant de conclure que les microdonnées sont téléchargeables.",
+      "license": "Conditions INS Niger et conditions d'accès précisées dans la documentation.",
+      "limitations": "Cette fiche porte sur l'enquête 2020 et sa documentation. Elle ne prouve pas que les microdonnées sont librement téléchargeables. Contrôler les fichiers et les métadonnées avant analyse secondaire.",
+      "reports": [
+        "https://pnin.ins.ne/anadonutrition/etude/18/telecharger/234"
+      ],
+      "reference": "INS Niger. Enquête Nationale de Nutrition du Niger, SMART 2020, documentation d'étude, version 01, août 2021 ; consultée le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "NER",
+      "coverageISO3": [
+        "NER"
+      ],
+      "coverageCountries": [
+        "Niger"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "NER-SMART-2025-CATALOG",
+      "name": "Enquête nationale sur la nutrition et la mortalité des enfants de 0 à 59 mois — Niger 2025",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique du Niger",
+      "type": "Catalogue de microdonnées",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Notice du catalogue national de données de l'INS Niger pour l'enquête nutritionnelle et de mortalité 2025. La fiche identifie l'enquête comme portant sur la nutrition et la mortalité des enfants âgés de 0 à 59 mois et indique une dernière modification des métadonnées au 1er juillet 2026. Le catalogue propose la description de l'étude, les informations connexes, les métadonnées DDI/XML et JSON ainsi qu'un accès soumis à connexion pour les microdonnées.",
+      "url": "https://www.stat-niger.org/anado/index.php/catalog/200",
+      "coverage": "Niger ; enquête annoncée comme nationale. Consulter la documentation pour les strates, la période de collecte et les limites de couverture.",
+      "dataTypes": [
+        "Notice de catalogue",
+        "Métadonnées DDI/XML",
+        "Métadonnées JSON",
+        "Documentation d'étude",
+        "Informations connexes",
+        "Demande d'accès aux microdonnées"
+      ],
+      "indicators": [
+        "Nutrition des enfants de 0 à 59 mois",
+        "Mortalité des enfants de 0 à 59 mois",
+        "Indicateurs définis dans les questionnaires et la documentation"
+      ],
+      "years": [
+        "2025"
+      ],
+      "frequency": "Enquête 2025 ; métadonnées modifiées le 1er juillet 2026 selon le catalogue.",
+      "methods": [
+        "Méthode et protocole détaillés dans la documentation de l'étude ; ne pas présumer de détails non consultés."
+      ],
+      "access": "Catalogue public ; la page de demande des microdonnées redirige vers une connexion. Ne pas présenter les fichiers comme librement accessibles.",
+      "license": "Conditions INS Niger et procédure d'accès affichées par le catalogue.",
+      "limitations": "La présence de la notice ne confirme pas la disponibilité publique des fichiers de données ni l'achèvement de toutes les publications. Vérifier la documentation, les questionnaires et l'état d'accès avant utilisation.",
+      "reports": [
+        "https://www.stat-niger.org/anado/index.php/catalog/200/study-description",
+        "https://www.stat-niger.org/anado/index.php/catalog/200/get-microdata",
+        "https://www.stat-niger.org/anado/index.php/metadata/export/200/ddi"
+      ],
+      "reference": "INS Niger. Catalogue national de données, notice de l'Enquête nutritionnelle et de mortalité 2025, dernière modification indiquée au 1er juillet 2026 ; consultée le 26 décembre 2026."
+    },
+    {
+      "countryISO3": "NER",
+      "coverageISO3": [
+        "NER"
+      ],
+      "coverageCountries": [
+        "Niger"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "NER-PNIN-ANADO-CATALOG",
+      "name": "PNIN Niger — Catalogue central des études et données nutritionnelles",
+      "country": "Niger",
+      "region": "Afrique de l'Ouest",
+      "institution": "Plateforme Nationale d'Information pour la Nutrition (PNIN) Niger et partenaires nationaux",
+      "type": "Catalogue de données",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Sécurité alimentaire",
+        "Agriculture",
+        "Démographie et statistiques"
+      ],
+      "description": "Catalogue central des études de la PNIN Niger. Lors de la consultation, la page indiquait 29 études, avec accès aux notices et à la documentation des enquêtes, notamment sur la vulnérabilité à l'insécurité alimentaire des ménages et les données nutritionnelles. Le catalogue permet d'identifier les producteurs, les métadonnées et les documents associés.",
+      "url": "https://pnin-niger.org/anadonutrition/index.php/catalog",
+      "coverage": "Niger ; études nationales et sous-nationales référencées selon leurs propres périmètres.",
+      "dataTypes": [
+        "Notices d'études",
+        "Métadonnées",
+        "Rapports",
+        "Documentation d'enquête",
+        "Fichiers de données selon conditions d'accès"
+      ],
+      "indicators": [
+        "Nutrition et alimentation",
+        "Vulnérabilité à l'insécurité alimentaire des ménages",
+        "Indicateurs des enquêtes référencées selon étude"
+      ],
+      "years": [],
+      "frequency": "Catalogue évolutif ; le nombre d'études observé lors de la consultation était de 29.",
+      "methods": [
+        "Documentation d'études et métadonnées selon les producteurs et protocoles propres à chaque enquête"
+      ],
+      "access": "Catalogue consultable publiquement ; l'accès aux microdonnées dépend de chaque étude et peut nécessiter une connexion ou une autorisation.",
+      "license": "Conditions spécifiques à chaque jeu de données et à son producteur.",
+      "limitations": "Les 29 études ne sont pas toutes des enquêtes nutritionnelles ni des jeux de microdonnées librement téléchargeables. Lire chaque notice et ses conditions d'accès.",
+      "reports": [
+        "https://pnin-niger.org/anadonutrition/index.php/catalog/central"
+      ],
+      "reference": "PNIN Niger. Catalogue de données central, 29 études affichées lors de la consultation du 26 décembre 2026."
+    },
+    {
+      "countryISO3": "BFA",
+      "coverageISO3": [
+        "BFA"
+      ],
+      "coverageCountries": [
+        "Burkina Faso"
+      ],
+      "status": "verifiee",
+      "lastVerified": "2026-12-26",
+      "id": "BFA-ENN-MICRODATA-2018-2019",
+      "name": "Burkina Faso — Enquêtes Nutritionnelles Nationales ENN 2018 et 2019 : catalogue de microdonnées",
+      "country": "Burkina Faso",
+      "region": "Afrique de l'Ouest",
+      "institution": "Direction de la Nutrition, catalogue de microdonnées INSD et Plateforme PNIN Burkina Faso",
+      "type": "Catalogue de microdonnées",
+      "domains": [
+        "Nutrition",
+        "Santé",
+        "Démographie et statistiques"
+      ],
+      "description": "Deux notices distinctes du catalogue officiel de microdonnées de l'INSD documentent les Enquêtes Nutritionnelles Nationales 2018 (ENN-2018) et 2019 (ENN-2019). Les notices indiquent la Direction de la Nutrition comme producteur, la couverture du Burkina Faso et l'objectif de produire des données actuelles sur la situation nutritionnelle dans les régions et provinces. Les catalogues proposent des descriptions d'étude, dictionnaires de données, documents connexes et procédures de demande des microdonnées.",
+      "url": "https://microdata.insd.bf/index.php/catalog/72",
+      "coverage": "Burkina Faso ; les notices présentent les enquêtes comme nationales et mentionnent des résultats régionaux et provinciaux. Les limites exactes doivent être consultées dans chaque documentation.",
+      "dataTypes": [
+        "Deux notices d'enquête (2018 et 2019)",
+        "Métadonnées DDI/XML et JSON",
+        "Descriptions d'étude",
+        "Dictionnaires de données",
+        "Documents connexes",
+        "Demande d'accès aux microdonnées"
+      ],
+      "indicators": [
+        "État nutritionnel des enfants de 0 à 59 mois",
+        "Anthropométrie et indicateurs associés selon dictionnaire de chaque vague",
+        "Allaitement et alimentation selon modules et variables documentés"
+      ],
+      "years": [
+        "2018",
+        "2019"
+      ],
+      "frequency": "Enquêtes annuelles distinctes ; ne pas supposer une série longitudinale individuelle.",
+      "methods": [
+        "Enquêtes nutritionnelles nationales ; consulter les plans d'échantillonnage, questionnaires et méthodes de chaque vague."
+      ],
+      "access": "Notices et métadonnées publiques ; les microdonnées sont proposées via une procédure d'obtention et peuvent être soumises à autorisation.",
+      "license": "Conditions d'utilisation du catalogue INSD et de la Direction de la Nutrition ; citation de chaque vague.",
+      "limitations": "Les années 2018 et 2019 correspondent à deux études distinctes. Vérifier les variables, la représentativité, les pondérations et la comparabilité avant toute analyse temporelle. La présence d'un bouton d'obtention ne signifie pas téléchargement anonyme immédiat.",
+      "reports": [
+        "https://microdata.insd.bf/index.php/catalog/72/study-description",
+        "https://microdata.insd.bf/index.php/catalog/72/data-dictionary",
+        "https://microdata.insd.bf/index.php/catalog/72/get-microdata",
+        "https://microdata.insd.bf/index.php/catalog/71/study-description",
+        "https://microdata.insd.bf/index.php/catalog/71/data-dictionary",
+        "https://microdata.insd.bf/index.php/catalog/71/get-microdata",
+        "https://microdata.insd.bf/index.php/catalog/PNIN"
+      ],
+      "reference": "INSD Burkina Faso / Direction de la Nutrition. Catalogue de microdonnées, notices ENN-2018 (ID 72) et ENN-2019 (ID 71), consultées le 26 décembre 2026."
     }
   ],
   "source_record_schema": {
