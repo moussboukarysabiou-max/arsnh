@@ -48,7 +48,7 @@ export default {async fetch(request,env){
  if(origin&&origin!==allowed)return json({success:false,error:"Origine non autorisée."},403,headers);
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers});
  const url=new URL(request.url);
- const routePath=routePath.replace(/\\/+$/,"")||"/";
+ const routePath=url.pathname.replace(/\\/+$/,"")||"/";
  if(request.method==="GET"&&routePath==="/health")return json({success:true,worker:"arsnh-candidature-api",gemini_key_configured:!!getGeminiKey(env),gemini_key_source:getGeminiKeySource(env),supabase_configured:!!(supabaseUrl&&env.SUPABASE_ANON_KEY)},200,headers);
  if(request.method!=="POST"||!["/api/generate","/api/interview","/api/document","/api/project","/api/analyze"].includes(routePath))return json({success:false,error:"Route introuvable."},404,headers);
  if(!getGeminiKey(env))return json({success:false,error:"Clé Gemini absente du Worker. Ajoutez le secret GEMINI_API_KEY dans Cloudflare, puis redéployez."},503,headers);
