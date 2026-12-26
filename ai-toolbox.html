@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="ARSNH AI Toolbox : créez des prompts précis, préparez vos tâches et apprenez à mieux utiliser les outils d'intelligence artificielle.">
+<title>ARSNH AI Toolbox — Mieux utiliser l'intelligence artificielle</title>
+<link rel="manifest" href="/arsnh/manifest.json">
+<link rel="stylesheet" href="/arsnh/arsnh-visual.css?v=1">
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f5f6f0;--ink:#26352e;--muted:#68766d;--line:#e1e7df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:900;color:var(--g);font-size:19px}.nav a:last-child{font-size:13px;font-weight:800;color:var(--g2)}
+.hero{background:linear-gradient(120deg,#102b24,#245c48);color:white;padding:65px 0}.eyebrow{color:#f1d79c;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:14px 0}.hero p{max-width:760px;color:#e1ebe4}.tag{display:inline-block;border:1px solid #789487;border-radius:30px;padding:5px 11px;font-size:11px;margin:4px 5px 0 0}
+main{padding:38px 0 70px}.intro{text-align:center;max-width:780px;margin:0 auto 28px}.intro h2{color:var(--g);font-size:30px;margin:0 0 8px}.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 9px 25px rgba(23,59,50,.05)}.panel h2,.panel h3{color:var(--g);margin-top:0}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px;color:var(--g)}input,select,textarea{width:100%;border:1px solid #ccd7ce;border-radius:9px;padding:12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #d8a94e;outline-offset:1px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:12px 17px;background:var(--g);color:#fff;font-weight:800;font-size:13px;cursor:pointer}.btn.gold{background:var(--gold);color:#20332a}.btn.ghost{background:#edf3ed;color:var(--g)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.output{min-height:220px;background:#f7f8f4;border:1px dashed #bac9bd;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.notice{font-size:12px;background:#fff8e8;border-left:3px solid var(--gold);padding:11px 13px;color:#5b513b;margin-top:14px}.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}.example{border:1px solid var(--line);background:#fff;border-radius:13px;padding:16px}.example strong{color:var(--g)}.example p{font-size:12px;color:var(--muted);min-height:55px}.example button{border:0;background:none;padding:0;color:var(--g2);font-weight:800;cursor:pointer}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px}.step b{color:var(--g)}footer{background:#102b24;color:#dce9e0;padding:28px 0;font-size:12px}footer a{color:#f2d89e}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.examples,.steps{grid-template-columns:1fr}.hero{padding:48px 0}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">ARSNH <span style="color:var(--gold)">AI</span></a><a href="index.html">← Retour au site ARSNH</a></div></header>
+<section class="hero"><div class="wrap"><span class="eyebrow">La boîte à outils IA accessible</span><h1>Ne demandez plus au hasard.<br>Donnez de meilleures instructions à l'IA.</h1><p>Construisez des prompts plus clairs pour ChatGPT, Gemini, Claude et d'autres assistants. Définissez votre objectif, votre contexte et le résultat attendu, puis copiez votre instruction.</p><span class="tag">Gratuit à essayer</span><span class="tag">Sans compte</span><span class="tag">Aucune clé API nécessaire</span></div></section>
+<main class="wrap">
+<div class="intro"><h2>Prompt Builder ARSNH</h2><p class="muted">Un bon prompt précise le rôle, la tâche, le contexte, le format et les limites. Remplissez les champs ci-dessous : l'outil assemble une instruction structurée directement dans votre navigateur.</p></div>
+<div class="layout">
+<section class="panel">
+<h2>1. Décrivez votre besoin</h2>
+<div class="field"><label for="domain">Votre domaine</label><select id="domain"><option>Études et apprentissage</option><option>Recherche scientifique</option><option>Emploi et carrière</option><option>Commerce et entrepreneuriat</option><option>Marketing et communication</option><option>Administration et bureautique</option><option>Programmation et numérique</option><option>Gestion de projet et association</option><option>Autre domaine</option></select></div>
+<div class="field"><label for="role">Quel rôle l'IA doit-elle jouer ?</label><input id="role" placeholder="Ex. conseiller en marketing pour une petite entreprise"></div>
+<div class="field"><label for="task">Que voulez-vous obtenir ? *</label><textarea id="task" placeholder="Ex. Préparer un plan de communication de 30 jours pour ma boutique de vêtements." required></textarea></div>
+<div class="field"><label for="context">Contexte et informations utiles</label><textarea id="context" placeholder="Ex. Je suis à Ouagadougou, je cible les jeunes adultes, mon budget est limité..."></textarea></div>
+<div class="field"><label for="audience">À qui le résultat est-il destiné ?</label><input id="audience" placeholder="Ex. clients, jury universitaire, recruteur, équipe"></div>
+<div class="field"><label for="format">Format de réponse souhaité</label><select id="format"><option>Plan structuré avec étapes</option><option>Tableau clair</option><option>Texte professionnel prêt à adapter</option><option>Liste d'actions priorisées</option><option>Explication pédagogique pas à pas</option><option>Code commenté et instructions d'installation</option><option>Autre : demander à l'IA de proposer le format adapté</option></select></div>
+<div class="field"><label for="limits">Contraintes et précautions</label><textarea id="limits" placeholder="Ex. français simple, budget maximum, sources vérifiables, ne rien inventer..."></textarea></div>
+<div class="actions"><button class="btn gold" id="build">Générer mon prompt</button><button class="btn ghost" id="reset" type="button">Effacer</button></div>
+<p class="muted" style="font-size:11px">Les champs sont traités localement dans cette page. Rien n'est envoyé à ARSNH.</p>
+</section>
+<section class="panel">
+<h2>2. Votre prompt prêt à copier</h2>
+<p class="muted" style="font-size:12px">Relisez les éléments générés, complétez les informations manquantes, puis collez le prompt dans l'assistant IA de votre choix.</p>
+<div class="output" id="result" aria-live="polite">Votre prompt apparaîtra ici après avoir décrit votre besoin.</div>
+<div class="actions"><button class="btn" id="copy" type="button">Copier le prompt</button><button class="btn ghost" id="download" type="button">Télécharger en TXT</button></div>
+<div class="notice"><b>Rappel important :</b> un prompt bien construit améliore la précision de la demande, mais ne garantit pas que la réponse de l'IA soit exacte. Vérifiez les faits, les calculs, les références et les conseils sensibles.</div>
+</section>
+</div>
+<section style="margin-top:35px"><div class="intro"><h2>Prompts de départ par besoin</h2><p class="muted">Choisissez un exemple pour préremplir le générateur. Personnalisez-le avant utilisation.</p></div>
+<div class="examples">
+<article class="example"><strong>🎓 Comprendre un cours</strong><p>Obtenir une explication progressive, des exemples et des questions de révision.</p><button data-example="Explique-moi le sujet suivant comme un formateur expérimenté. Commence par les notions de base, donne des exemples concrets, signale les confusions fréquentes et termine par 5 questions de révision avec corrigé : [sujet].">Utiliser cet exemple →</button></article>
+<article class="example"><strong>💼 Développer un commerce</strong><p>Construire des actions commerciales réalistes pour une petite activité.</p><button data-example="Agis comme un conseiller en développement de petites entreprises. Analyse mon activité, mes clients, mes moyens et mes contraintes, puis propose un plan d'actions commerciales priorisé et mesurable sur 30 jours : [décrire l'activité].">Utiliser cet exemple →</button></article>
+<article class="example"><strong>📄 Adapter un CV</strong><p>Faire correspondre un CV à une offre sans inventer d'expérience.</p><button data-example="Agis comme un spécialiste du recrutement. Compare mon CV à cette offre, identifie les compétences pertinentes, propose des améliorations précises et reformule uniquement les expériences réelles. N'invente aucun diplôme, poste, chiffre ou résultat : [coller CV et offre].">Utiliser cet exemple →</button></article>
+<article class="example"><strong>📊 Analyser des données</strong><p>Choisir une méthode adaptée et comprendre ses limites.</p><button data-example="Agis comme un analyste de données rigoureux. Aide-moi à examiner cette base, définir les variables, repérer les valeurs manquantes et incohérences, choisir les analyses adaptées à ma question et expliquer les hypothèses. Ne fabrique aucune donnée ni aucun résultat : [décrire les données et l'objectif].">Utiliser cet exemple →</button></article>
+<article class="example"><strong>📣 Créer une publicité</strong><p>Produire plusieurs propositions adaptées à une clientèle précise.</p><button data-example="Agis comme un concepteur-rédacteur publicitaire. À partir de mon produit, de ma cible, de mon prix et de mon canal de vente, propose trois messages courts, crédibles et différents avec un appel à l'action. N'invente pas de caractéristiques du produit : [détails].">Utiliser cet exemple →</button></article>
+<article class="example"><strong>🗂️ Rédiger un rapport</strong><p>Structurer un rapport professionnel à partir d'informations fournies.</p><button data-example="Agis comme un assistant de rédaction professionnelle. Propose un plan adapté, organise les informations fournies, distingue les faits des interprétations et indique clairement les informations manquantes. N'ajoute aucun chiffre ni événement non fourni : [coller les notes].">Utiliser cet exemple →</button></article>
+</div></section>
+<section class="steps"><div class="step"><b>1. Définir</b><p class="muted">Expliquez clairement votre objectif et donnez le contexte nécessaire.</p></div><div class="step"><b>2. Générer</b><p class="muted">L'outil structure votre demande avec un rôle, une tâche et un format.</p></div><div class="step"><b>3. Vérifier</b><p class="muted">Testez dans votre IA, contrôlez la réponse et améliorez les consignes si nécessaire.</p></div></section>
+<section class="panel" style="margin-top:28px;text-align:center"><h2>Vous avez besoin d'un résultat professionnel ?</h2><p class="muted">ARSNH propose aussi un accompagnement personnalisé pour les documents, les données, les supports de communication et les outils numériques.</p><div class="actions" style="justify-content:center"><a class="btn gold" href="arsnh-services.html">Découvrir ARSNH Services</a><a class="btn ghost" href="https://wa.me/22644040373?text=Bonjour%20ARSNH%2C%20je%20souhaite%20un%20accompagnement%20IA." target="_blank" rel="noopener">Contacter ARSNH</a></div></section>
+</main>
+<footer><div class="wrap"><b>ARSNH AI Toolbox</b><p>La rigueur scientifique au service de la nutrition et de la santé des populations.</p><p><a href="mailto:sabioumb@gmail.com">sabioumb@gmail.com</a> · +227 88 25 04 53 · +226 44 04 03 73</p><p>Outil d'aide à la formulation des demandes. Les réponses sont produites par le service d'IA que l'utilisateur choisit ensuite.</p></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+let currentPrompt="";
+function buildPrompt(){
+ const task=$("task").value.trim();
+ if(!task){$("task").focus();$("result").textContent="Décrivez d'abord ce que vous voulez obtenir.";return;}
+ const parts=[
+ "RÔLE\n"+($("role").value.trim()||"Agis comme un assistant compétent dans le domaine indiqué, avec une approche claire et rigoureuse."),
+ "DOMAINE\n"+$("domain").value,
+ "TÂCHE À RÉALISER\n"+task,
+ $("context").value.trim()?"CONTEXTE\n"+$("context").value.trim():"",
+ $("audience").value.trim()?"PUBLIC DESTINATAIRE\n"+$("audience").value.trim():"",
+ "FORMAT ATTENDU\n"+$("format").value,
+ $("limits").value.trim()?"CONTRAINTES ET PRÉCAUTIONS\n"+$("limits").value.trim():"",
+ "EXIGENCES DE QUALITÉ\n- Commence par vérifier que tu as compris la demande.\n- Si une information indispensable manque, pose des questions ciblées au lieu de supposer.\n- Distingue les faits, les hypothèses et les recommandations.\n- N'invente aucune source, donnée, citation ou expérience.\n- Signale les limites et les éléments qui doivent être vérifiés.\n- Fournis une réponse concrète, structurée et directement exploitable."
+ ].filter(Boolean);
+ currentPrompt=parts.join("\n\n");
+ $("result").textContent=currentPrompt;
+}
+$("build").addEventListener("click",buildPrompt);
+$("reset").addEventListener("click",()=>{["role","task","context","audience","limits"].forEach(id=>$(id).value="");$("domain").selectedIndex=0;$("format").selectedIndex=0;currentPrompt="";$("result").textContent="Votre prompt apparaîtra ici après avoir décrit votre besoin.";});
+$("copy").addEventListener("click",async()=>{if(!currentPrompt){buildPrompt();if(!currentPrompt)return;}try{await navigator.clipboard.writeText(currentPrompt);$("copy").textContent="Copié !";setTimeout(()=>$("copy").textContent="Copier le prompt",1800);}catch(e){$("result").focus();alert("La copie automatique n'est pas disponible. Sélectionnez le texte et copiez-le manuellement.");}});
+$("download").addEventListener("click",()=>{if(!currentPrompt){buildPrompt();if(!currentPrompt)return;}const blob=new Blob([currentPrompt],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="prompt-arsnh.txt";a.click();URL.revokeObjectURL(url);});
+document.querySelectorAll("[data-example]").forEach(btn=>btn.addEventListener("click",()=>{$("task").value=btn.dataset.example;$("task").scrollIntoView({behavior:"smooth",block:"center"});$("task").focus();}));
+</script>
+</body></html>
