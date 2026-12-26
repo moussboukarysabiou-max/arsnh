@@ -18,7 +18,71 @@ const $=id=>document.getElementById(id);let articles=[],selected=new Set(),extra
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function msg(t,c="info"){$("status").textContent=t;$("status").className="status show "+c}
 function norm(x){return {id:String(x.pmid||x.doi||x.id),title:x.title||"Titre non renseigné",authors:x.authorString||"Non rapportés dans la notice",journal:x.journalTitle||"Non rapporté",year:x.pubYear||"",doi:x.doi||"",pmid:x.pmid||"",url:x.doi?"https://doi.org/"+x.doi:x.pmid?"https://pubmed.ncbi.nlm.nih.gov/"+x.pmid+"/":"https://europepmc.org/article/MED/"+x.id,abstract:x.abstractText||"",pubtype:(x.pubTypeList?.pubType||[]).join("; ")||"Non précisé"}}
-$("search").onclick=async()=>{const q=$("q").value.trim();if(q.length<3){msg("Saisissez au moins trois caractères.","error");return}const b=$("search");b.disabled=true;b.textContent="Recherche…";articles=[];selected.clear();extract={};$("results").innerHTML="";$("extractArea").innerHTML='<div class="empty">Recherche en cours…</div>';const p=new URLSearchParams({query:q,format:"json",pageSize:$("limit").value,resultType:"core"});const yr=$("years").value;if(yr){const [a,z]=yr.split("-");p.set("fromDate",a+"-01-01");p.set("toDate",z+"-12-31")}try{const r=await fetch("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);if(!r.ok)throw Error("Europe PMC a répondu HTTP "+r.status);const j=await r.json();articles=(j.resultList?.result||[]).map(norm);renderResults();msg(articles.length+" publication(s) trouvée(s). Vérifiez les notices et sélectionnez les études pertinentes.");}catch(e){msg("Recherche impossible : "+e.message+". Vérifiez votre connexion et réessayez.","error");$("results").innerHTML='<div class="empty">Aucun résultat chargé.</div>'}finally{b.disabled=false;b.textContent="Rechercher dans Europe PMC"}};
+
+// Recherche robuste : variantes bilingues, requêtes assouplies et diagnostic des bases.
+const TERM_MAP=[
+[/\bdiversité alimentaire\b/gi,"dietary diversity"],
+[/\balimentation\b/gi,"feeding nutrition"],
+[/\bnutritionnelle?\b/gi,"nutrition"],
+[/\bmère[s]?\b/gi,"maternal mother"],
+[/\benfant[s]?\b/gi,"child children"],
+[/\bnourrisson[s]?\b/gi,"infant"],
+[/\bcomplémentaire\b/gi,"complementary"],
+[/\bpratique[s]?\b/gi,"practice practices"],
+[/\bretard de croissance\b/gi,"stunting"],
+[/\bmalnutrition\b/gi,"malnutrition undernutrition"],
+[/\banémie\b/gi,"anemia anaemia"],
+[/\bconsommation\b/gi,"consumption intake"],
+[/\bsécurité alimentaire\b/gi,"food security"],
+[/\bfemme[s]?\b/gi,"women female"],
+[/\benceinte[s]?\b/gi,"pregnant pregnancy"],
+[/\ballaitement\b/gi,"breastfeeding"],
+[/\bprévalence\b/gi,"prevalence"],
+[/\bfacteur[s]? associé[s]?\b/gi,"associated factors determinants"],
+[/\bétude[s]?\b/gi,"study studies"],
+[/\bNiger\b/gi,"Niger"],
+[/\bBurkina Faso\b/gi,"Burkina Faso"]
+];
+function queryVariants(raw){
+ const q=raw.trim().replace(/[“”"]/g," ").replace(/\s+/g," ");
+ const translated=TERM_MAP.reduce((s,[re,v])=>s.replace(re,v),q).replace(/\s+/g," ").trim();
+ const tokens=q.split(/[;,]+/).map(s=>s.trim()).filter(Boolean);
+ const loose=tokens.length>1?tokens.join(" OR "):q;
+ return [...new Set([q,translated,loose].filter(Boolean))];
+}
+function addDateRange(q,from,to){
+ if(!from&&!to)return q;
+ const lo=from?from+"-01-01":"1900-01-01", hi=to?to+"-12-31":"2100-12-31";
+ return q+" AND FIRST_PDATE:["+lo+" TO "+hi+"]";
+}
+async function fetchJson(url){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),18000);
+ try{const response=await fetch(url,{signal:controller.signal,headers:{Accept:"application/json"}});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ return await response.json();
+ }catch(e){if(e.name==="AbortError")throw Error("délai dépassé (18 s)");throw e}
+ finally{clearTimeout(timer)}
+}
+
+$("search").onclick=async()=>{
+ const q=$("q").value.trim();if(q.length<3){msg("Saisissez au moins trois caractères.","error");return}
+ const b=$("search");b.disabled=true;b.textContent="Recherche…";articles=[];selected.clear();extract={};$("results").innerHTML="";$("extractArea").innerHTML='<div class="empty">Recherche en cours…</div>';msg("Interrogation d'Europe PMC avec plusieurs formulations de la requête…");
+ const variants=queryVariants(q),yr=$("years").value;let errors=[],attempts=[];
+ try{
+  for(const variant of variants){
+   let query=variant;
+   if(yr){const [from,to]=yr.split("-");query=addDateRange(variant,from,to);}
+   const p=new URLSearchParams({query,format:"json",pageSize:$("limit").value,resultType:"core"});
+   try{const j=await fetchJson("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);const rows=(j.resultList?.result||[]).map(norm);articles.push(...rows);attempts.push(variant+": "+rows.length);if(articles.length>=Number($("limit").value))break;}
+   catch(e){errors.push(e.message);attempts.push(variant+": erreur "+e.message);}
+  }
+  const seen=new Set();articles=articles.filter(a=>{const key=(a.doi||a.pmid||a.id||a.title).toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;}).slice(0,Number($("limit").value));
+  renderResults();
+  if(articles.length)msg(articles.length+" publication(s) trouvée(s). Variantes testées : "+attempts.join(" | ")+". Vérifiez les notices originales.");
+  else msg("Aucune publication trouvée. Variantes testées : "+attempts.join(" | ")+". Essayez des termes anglais, une requête plus courte ou une période plus large. "+(errors.length?"Erreurs : "+errors.join(" ; "):""),"error");
+ }catch(e){msg("Recherche impossible : "+e.message,"error");$("results").innerHTML='<div class="empty">Aucun résultat chargé. Vérifiez la connexion puis réessayez.</div>'}
+ finally{b.disabled=false;b.textContent="Rechercher dans Europe PMC"}
+};
 function renderResults(){$("foundCount").textContent=articles.length+" publication(s)";$("selectAll").disabled=!articles.length;if(!articles.length){$("results").innerHTML='<div class="empty">Aucune publication trouvée. Essayez des synonymes anglais ou une requête plus courte.</div>';return}$("results").innerHTML=articles.map((a,i)=>'<article class="paper"><label><input type="checkbox" data-i="'+i+'" '+(selected.has(a.id)?"checked":"")+'><span style="flex:1"><h3>'+esc(a.title)+'</h3><div class="meta">'+esc(a.authors)+' · '+esc(a.journal)+' · '+esc(a.year)+'</div><div class="meta">'+esc(a.pubtype)+(a.doi?" · DOI "+esc(a.doi):"")+(a.pmid?" · PMID "+esc(a.pmid):"")+'</div>'+(a.abstract?'<details><summary class="small">Afficher le résumé disponible</summary><p class="small">'+esc(a.abstract)+'</p></details>':'<div class="small">Résumé non disponible dans la notice.</div>')+'<a href="'+esc(a.url)+'" target="_blank" rel="noopener">Ouvrir la notice originale ↗</a></span></label></article>').join("");$("results").querySelectorAll("[data-i]").forEach(el=>el.onchange=()=>{const a=articles[Number(el.dataset.i)];el.checked?selected.add(a.id):selected.delete(a.id);renderExtract()});}
 $("selectAll").onclick=()=>{if(articles.length&&articles.every(a=>selected.has(a.id)))selected.clear();else articles.forEach(a=>selected.add(a.id));renderResults();renderExtract()};
 const fields=[["design","Type et plan d'étude"],["setting","Pays, région et cadre"],["population","Population étudiée"],["sample","Taille de l'échantillon"],["age","Âge / caractéristiques des participants"],["exposure","Exposition ou intervention"],["outcome","Critère(s) de jugement"],["methods","Méthodes et instruments de mesure"],["analysis","Méthodes d'analyse statistique"],["results","Principaux résultats rapportés"],["limits","Limites reconnues par les auteurs"],["funding","Financement et conflits d'intérêts"],["pages","Pages / section(s) source(s)"],["quality","Évaluation critique (outil et justification)"]];
