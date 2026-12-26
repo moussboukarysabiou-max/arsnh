@@ -61,8 +61,9 @@ function queryVariants(raw){
  if((lower.includes("diversité alimentaire")||lower.includes("dietary diversity")) &&
     (lower.includes("mère")||lower.includes("mere")||lower.includes("maternal")||lower.includes("enfant")||lower.includes("child"))){
   return [
-   'TITLE_ABS:("dietary diversity" OR "minimum dietary diversity") AND (mother OR maternal OR child OR children OR infant OR women)',
-   'TITLE_ABS:("dietary diversity" OR "food group diversity") AND (concordance OR agreement OR dyad OR mother OR maternal OR child OR infant)',
+   'TITLE_ABS:("dietary diversity" OR "minimum dietary diversity") AND (mother OR maternal OR child OR children OR infant OR women OR dyad OR caregiver)',
+   '("dietary diversity" OR "minimum dietary diversity") AND (mother OR maternal OR child OR children OR infant OR women OR dyad OR caregiver)',
+   '"maternal and child dietary diversity"',
    '"dietary diversity" AND (mother OR maternal OR child OR infant)',
    q
   ];
@@ -75,10 +76,9 @@ function relevanceScore(x, raw){
  const topic=String(raw||"").toLocaleLowerCase("fr");
  if(topic.includes("diversité alimentaire")||topic.includes("dietary diversity")){
   const diversity=/dietary diversity|minimum dietary diversity|food group diversity|diversité alimentaire|food groups/i.test(text);
-  const nutrition=/diet|nutrition|feeding|food group|alimentation|complementary/i.test(text);
-  const target=/mother|maternal|child|children|infant|women|mère|enfant|dyad/i.test(text);
-  if(!diversity || !nutrition || !target) return -1;
-  return 5+( /concordance|agreement|dyad|correlation|paired/i.test(text)?3:0 )
+  const target=/mother|maternal|mother-child|child|children|infant|women|mère|enfant|dyad|caregiver|parent/i.test(text);
+  if(!diversity || !target) return -1;
+  return 5+( /concordance|agreement|dyad|correlation|associated|association|paired|similarit/i.test(text)?3:0 )
     +( /niger|burkina|africa|african|low-income|sub-saharan/i.test(text)?1:0 );
  }
  return 0;
