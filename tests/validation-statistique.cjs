@@ -144,7 +144,7 @@ assert.equal(context.__api.ARSNH_IMPORT_LIMITS.maxFileBytes,20*1024*1024);
 assert.equal(context.__api.ARSNH_IMPORT_LIMITS.maxRows,100000);
 assert.equal(context.__api.ARSNH_IMPORT_LIMITS.maxColumns,500);
 assert.throws(()=>context.__api.normalizeImportRows([["a"],...Array.from({length:100001},()=>["1"])]),/100 000 observations/);
-assert.throws(()=>context.__api.normalizeImportRows([Array(501).fill("x"),["1"]]),/500 variables/);
+assert.throws(()=>context.__api.normalizeImportRows([Array(501).fill("x"),["1"]]),/500 colonnes/);
 assert.throws(()=>context.__api.normalizeImportRows([["a","b"],["1".repeat(1000001),"2"]]),/1 000 000 caractères/);
 passed+=6;
 const lmX=[[1,1],[1,2],[1,3],[1,4],[1,5],[1,6]],lmY=[2,4,5,4,5,7];
