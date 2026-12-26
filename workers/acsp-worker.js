@@ -8,7 +8,10 @@
 const DEFAULT_ORIGIN = "https://moussboukarysabiou-max.github.io";
 const MODEL = "gemini-2.5-flash";
 const MAX_TEXT = 5000;
-const MAX_SOURCES = 12;
+const MAX_SOURCES = 8;
+const SEARCH_TIMEOUT_MS = 5000;
+const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000;
+const searchCache = new Map();
 
 const SYSTEM_INSTRUCTION = `
 Tu es l'assistant scientifique de l'ARSNH (Académie de Recherche en Nutrition Humaine).
@@ -45,7 +48,11 @@ function clean(value, max = 5000) {
   return String(value || "").trim().slice(0, max);
 }
 
-async function fetchJson(url, timeoutMs = 9000) {
+async function fetchJson(url, timeoutMs = SEARCH_TIMEOUT_MS) {
+  const cached = searchCache.get(url);
+  if (cached && cached.expiresAt > Date.now()) return cached.data;
+  if (cached) searchCache.delete(url);
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -54,7 +61,14 @@ async function fetchJson(url, timeoutMs = 9000) {
       headers: { "Accept": "application/json", "User-Agent": "ARSNH-ScientificAssistant/1.0 (research support)" }
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
-    return await response.json();
+    const data = await response.json();
+    // Cache courte en mémoire : accélère les questions répétées sans figer les résultats.
+    if (searchCache.size > 250) {
+      const firstKey = searchCache.keys().next().value;
+      if (firstKey) searchCache.delete(firstKey);
+    }
+    searchCache.set(url, { data, expiresAt: Date.now() + SEARCH_CACHE_TTL_MS });
+    return data;
   } finally {
     clearTimeout(timer);
   }
@@ -150,7 +164,7 @@ function dedupe(records) {
     out.push(r);
     if (out.length >= MAX_SOURCES) break;
   }
-  return out.map((r, i) => ({ id: "S" + (i + 1), ...r, abstract: compactText(r.abstract, 1600) }));
+  return out.map((r, i) => ({ id: "S" + (i + 1), ...r, abstract: compactText(r.abstract, 1000) }));
 }
 
 function buildEvidence(sources) {
@@ -226,15 +240,23 @@ ${evidence}
 Consignes : réponds directement à la question. Utilise [Sx] seulement pour les sources listées ci-dessus. Si les sources ne répondent pas à la question, dis-le sans détour et sépare clairement connaissances générales et éléments documentés. N'invente aucun détail bibliographique. Les bases ont été interrogées, mais cela ne signifie pas que chaque article a été lu intégralement ou évalué en qualité. Pour une demande de protocole, formule des propositions méthodologiques, pas des résultats. `;
 
     try {
-      const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-          generationConfig: { temperature: 0.2, topP: 0.8, maxOutputTokens: 3500 }
-        })
-      });
+      const generationController = new AbortController();
+      const generationTimer = setTimeout(() => generationController.abort(), 25000);
+      let response;
+      try {
+        response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY), {
+          method: "POST",
+          signal: generationController.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: 0.2, topP: 0.8, maxOutputTokens: 2500 }
+          })
+        });
+      } finally {
+        clearTimeout(generationTimer);
+      }
       const result = await response.json();
       if (!response.ok) {
         return json({ success: false, error: "Le service de génération a refusé la requête (HTTP " + response.status + ")." }, 502, allowedOrigin);
