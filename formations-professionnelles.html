@@ -53,4 +53,5 @@
 <script>
 document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const subject='Demande de formation ARSNH — '+v('domain');const body='Bonjour ARSNH,\n\nJe souhaite obtenir des informations sur une formation.\n\nNom : '+v('name')+'\nE-mail : '+v('email')+'\nPays : '+v('country')+'\nProfil : '+v('audience')+'\nDomaine : '+v('domain')+'\nFormat : '+v('format')+'\n\nObjectif et attentes :\n'+v('need')+'\n\nMerci de me communiquer le programme, les modalités, les dates disponibles et le devis éventuel.\n\nCordialement,';document.getElementById('formStatus').textContent='Votre application de messagerie va s’ouvrir. Vérifiez le message et envoyez-le pour transmettre votre demande.';window.location.href='mailto:sabioumb@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
 </script>
+<script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
