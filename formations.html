@@ -502,6 +502,8 @@ function arSnhOpenRequestedModule(){
  return true;
 }
 // Appel immédiat puis reprise après le chargement complet pour neutraliser les retards de scripts.
+// Expose explicitement la fonction au chargeur indépendant des liens directs.
+window.ARSNH_OPEN_MODULE = openModule;
 arSnhOpenRequestedModule();
 window.addEventListener('load',arSnhOpenRequestedModule,{once:true});
 setTimeout(arSnhOpenRequestedModule,250);
