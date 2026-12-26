@@ -2,14 +2,14 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
-    "description": "Catalogue documentaire panafricain avec premiers portails nationaux du Niger et du Burkina Faso et ressources multi-pays. Les fiches non contrôlées sont explicitement signalées.",
+    "description": "Catalogue panafricain couvrant les 54 pays, enrichi d’un point d’entrée institutionnel statistique national par pays lorsque l’adresse est répertoriée. Les liens non contrôlés directement restent signalés À vérifier.",
     "created": "2026-12-18",
-    "last_updated": "2026-12-22",
-    "methodology": "Les portails nationaux sont répertoriés comme points d'entrée documentaires, non comme preuve de disponibilité de chaque rapport ou microdonnée. Le statut a_verifier est conservé tant que l'adresse, le document précis, la version et les conditions d'accès n'ont pas été contrôlés en direct. Citer les documents primaires individuellement.",
+    "last_updated": "2026-12-26",
+    "methodology": "Les fiches de bureaux nationaux de statistique constituent des points d’entrée institutionnels et non une garantie de disponibilité de données nutritionnelles ou de microdonnées. Les adresses reprises d’un annuaire international doivent être recontrôlées sur le site national avant usage scientifique. Le statut vérifiée est réservé aux ressources dont l’identité, l’institution et l’accès ont été contrôlés. Les jeux de données et rapports doivent être cités individuellement.",
     "verification_policy": {
       "verifiee": "Identité de la ressource, institution responsable et adresse officielle contrôlées.",
       "a_verifier": "Ressource identifiée mais vérification documentaire incomplète.",
@@ -1352,6 +1352,1995 @@
       "reports": [],
       "reference": "Ministère de la Santé — Burkina Faso",
       "status": "a_verifier"
+    },
+    {
+      "id": "BEN-NSO",
+      "name": "Institut National de la Statistique et de l’Analyse Économique (INSAE) — portail statistique national",
+      "country": "Bénin",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique et de l’Analyse Économique (INSAE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.insae-bj.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "CPV-NSO",
+      "name": "Instituto Nacional de Estatística (INE) — portail statistique national",
+      "country": "Cap-Vert",
+      "region": "Afrique de l'Ouest",
+      "institution": "Instituto Nacional de Estatística (INE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://ine.cv/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "CIV-NSO",
+      "name": "Institut National de la Statistique (INS) / ANStat — portail statistique national",
+      "country": "Côte d'Ivoire",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique (INS) / ANStat",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.anstat.ci/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "GMB-NSO",
+      "name": "Gambia Bureau of Statistics (GBoS) — portail statistique national",
+      "country": "Gambie",
+      "region": "Afrique de l'Ouest",
+      "institution": "Gambia Bureau of Statistics (GBoS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.gbosdata.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "GHA-NSO",
+      "name": "Ghana Statistical Service — portail statistique national",
+      "country": "Ghana",
+      "region": "Afrique de l'Ouest",
+      "institution": "Ghana Statistical Service",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.statsghana.gov.gh/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "GIN-NSO",
+      "name": "Institut National de la Statistique — portail statistique national",
+      "country": "Guinée",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.stat-guinee.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "GNB-NSO",
+      "name": "Instituto Nacional de Estatística da Guiné-Bissau — portail statistique national",
+      "country": "Guinée-Bissau",
+      "region": "Afrique de l'Ouest",
+      "institution": "Instituto Nacional de Estatística da Guiné-Bissau",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.stat-guinebissau.com/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "LBR-NSO",
+      "name": "Liberia Institute of Statistics and Geo-Information Services (LISGIS) — portail statistique national",
+      "country": "Liberia",
+      "region": "Afrique de l'Ouest",
+      "institution": "Liberia Institute of Statistics and Geo-Information Services (LISGIS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.lisgis.gov.lr/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MLI-NSO",
+      "name": "Institut National de la Statistique (INSTAT) — portail statistique national",
+      "country": "Mali",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique (INSTAT)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.instat-mali.org/fr",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MRT-NSO",
+      "name": "Agence Nationale de la Statistique et de l’Analyse Démographique et Économique (ANSADE) — portail statistique national",
+      "country": "Mauritanie",
+      "region": "Afrique de l'Ouest",
+      "institution": "Agence Nationale de la Statistique et de l’Analyse Démographique et Économique (ANSADE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://ansade.mr/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "NGA-NSO",
+      "name": "National Bureau of Statistics (NBS) — portail statistique national",
+      "country": "Nigeria",
+      "region": "Afrique de l'Ouest",
+      "institution": "National Bureau of Statistics (NBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.nigerianstat.gov.ng/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SEN-NSO",
+      "name": "Agence Nationale de la Statistique et de la Démographie (ANSD) — portail statistique national",
+      "country": "Sénégal",
+      "region": "Afrique de l'Ouest",
+      "institution": "Agence Nationale de la Statistique et de la Démographie (ANSD)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.ansd.sn/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SLE-NSO",
+      "name": "Statistics Sierra Leone — portail statistique national",
+      "country": "Sierra Leone",
+      "region": "Afrique de l'Ouest",
+      "institution": "Statistics Sierra Leone",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.statistics.sl/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "TGO-NSO",
+      "name": "Institut National de la Statistique et des Études Économiques et Démographiques (INSEED) — portail statistique national",
+      "country": "Togo",
+      "region": "Afrique de l'Ouest",
+      "institution": "Institut National de la Statistique et des Études Économiques et Démographiques (INSEED)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.stat-togo.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "AGO-NSO",
+      "name": "Instituto Nacional de Estatística (INE) — portail statistique national",
+      "country": "Angola",
+      "region": "Afrique centrale",
+      "institution": "Instituto Nacional de Estatística (INE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.ine-ao.com/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "CMR-NSO",
+      "name": "Institut National de la Statistique (INS) — portail statistique national",
+      "country": "Cameroun",
+      "region": "Afrique centrale",
+      "institution": "Institut National de la Statistique (INS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://ins-cameroun.cm/en/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "CAF-NSO",
+      "name": "Institut Centrafricain des Statistiques et des Études Économiques et Sociales (ICASEES) — portail statistique national",
+      "country": "République centrafricaine",
+      "region": "Afrique centrale",
+      "institution": "Institut Centrafricain des Statistiques et des Études Économiques et Sociales (ICASEES)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://icasees.org/nada/index.php/home",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "TCD-NSO",
+      "name": "Institut National de la Statistique, des Études Économiques et Démographiques (INSEED) — portail statistique national",
+      "country": "Tchad",
+      "region": "Afrique centrale",
+      "institution": "Institut National de la Statistique, des Études Économiques et Démographiques (INSEED)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.inseed.td/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "COG-NSO",
+      "name": "Centre National de la Statistique et des Études Économiques (CNSEE) — portail statistique national",
+      "country": "Congo",
+      "region": "Afrique centrale",
+      "institution": "Centre National de la Statistique et des Études Économiques (CNSEE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://ins-congo.cg/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "COD-NSO",
+      "name": "Institut National de la Statistique (INS) — portail statistique national",
+      "country": "République démocratique du Congo",
+      "region": "Afrique centrale",
+      "institution": "Institut National de la Statistique (INS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://ins-rdc.org/q_content/publications/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "GNQ-NSO",
+      "name": "Instituto Nacional de Estadística de Guinea Ecuatorial (INEGE) — portail statistique national",
+      "country": "Guinée équatoriale",
+      "region": "Afrique centrale",
+      "institution": "Instituto Nacional de Estadística de Guinea Ecuatorial (INEGE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://inege.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "GAB-NSO",
+      "name": "Direction Générale de la Statistique (DGS) — portail statistique national",
+      "country": "Gabon",
+      "region": "Afrique centrale",
+      "institution": "Direction Générale de la Statistique (DGS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://instatgabon.org/en",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "STP-NSO",
+      "name": "Instituto Nacional de Estatística (INE) — portail statistique national",
+      "country": "Sao Tomé-et-Principe",
+      "region": "Afrique centrale",
+      "institution": "Instituto Nacional de Estatística (INE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.ine.st/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "DZA-NSO",
+      "name": "Office National des Statistiques (ONS) — portail statistique national",
+      "country": "Algérie",
+      "region": "Afrique du Nord",
+      "institution": "Office National des Statistiques (ONS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.ons.dz/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "EGY-NSO",
+      "name": "Central Agency for Public Mobilization and Statistics (CAPMAS) — portail statistique national",
+      "country": "Égypte",
+      "region": "Afrique du Nord",
+      "institution": "Central Agency for Public Mobilization and Statistics (CAPMAS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.capmas.gov.eg/HomePage.aspx",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "LBY-NSO",
+      "name": "Bureau of Statistics and Census — portail statistique national",
+      "country": "Libye",
+      "region": "Afrique du Nord",
+      "institution": "Bureau of Statistics and Census",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://bsc.ly/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MAR-NSO",
+      "name": "Haut-Commissariat au Plan (HCP) — portail statistique national",
+      "country": "Maroc",
+      "region": "Afrique du Nord",
+      "institution": "Haut-Commissariat au Plan (HCP)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.hcp.ma/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SDN-NSO",
+      "name": "Central Bureau of Statistics (CBS) — portail statistique national",
+      "country": "Soudan",
+      "region": "Afrique du Nord",
+      "institution": "Central Bureau of Statistics (CBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://cbs.gov.sd/index.php/en/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "TUN-NSO",
+      "name": "Institut National de la Statistique (INS) — portail statistique national",
+      "country": "Tunisie",
+      "region": "Afrique du Nord",
+      "institution": "Institut National de la Statistique (INS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.ins.tn/en",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "BDI-NSO",
+      "name": "Institut de Statistiques et d’Études Économiques du Burundi (ISTEEBU) — portail statistique national",
+      "country": "Burundi",
+      "region": "Afrique de l'Est",
+      "institution": "Institut de Statistiques et d’Études Économiques du Burundi (ISTEEBU)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.insbu.bi/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "COM-NSO",
+      "name": "Institut National de la Statistique et des Études Économiques et Démographiques (INSEED) — portail statistique national",
+      "country": "Comores",
+      "region": "Afrique de l'Est",
+      "institution": "Institut National de la Statistique et des Études Économiques et Démographiques (INSEED)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.inseed-comores.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "DJI-NSO",
+      "name": "Institut National de la Statistique (INSTAD) — portail statistique national",
+      "country": "Djibouti",
+      "region": "Afrique de l'Est",
+      "institution": "Institut National de la Statistique (INSTAD)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://instad.dj/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "ERI-NSO",
+      "name": "National Statistics and Evaluation Office (NSEO) — portail statistique national",
+      "country": "Érythrée",
+      "region": "Afrique de l'Est",
+      "institution": "National Statistics and Evaluation Office (NSEO)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Aucun lien institutionnel direct confirmé dans l’annuaire consulté ; rechercher une adresse officielle active.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "IAOS/ISI, National Statistical Offices — entrée relative au National Statistics and Evaluation Office (Eritrea) ; adresse directe non confirmée.",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "ETH-NSO",
+      "name": "Ethiopian Statistical Service (ESS) — portail statistique national",
+      "country": "Éthiopie",
+      "region": "Afrique de l'Est",
+      "institution": "Ethiopian Statistical Service (ESS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://ess.gov.et/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "KEN-NSO",
+      "name": "Kenya National Bureau of Statistics (KNBS) — portail statistique national",
+      "country": "Kenya",
+      "region": "Afrique de l'Est",
+      "institution": "Kenya National Bureau of Statistics (KNBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.knbs.or.ke/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MDG-NSO",
+      "name": "Institut National de la Statistique (INSTAT) — portail statistique national",
+      "country": "Madagascar",
+      "region": "Afrique de l'Est",
+      "institution": "Institut National de la Statistique (INSTAT)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.instat.mg/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MWI-NSO",
+      "name": "National Statistical Office of Malawi (NSO) — portail statistique national",
+      "country": "Malawi",
+      "region": "Afrique de l'Est",
+      "institution": "National Statistical Office of Malawi (NSO)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.nsomalawi.mw/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MUS-NSO",
+      "name": "Statistics Mauritius — portail statistique national",
+      "country": "Maurice",
+      "region": "Afrique de l'Est",
+      "institution": "Statistics Mauritius",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://statsmauritius.govmu.org/SitePages/Index.aspx",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "MOZ-NSO",
+      "name": "Instituto Nacional de Estatística (INE) — portail statistique national",
+      "country": "Mozambique",
+      "region": "Afrique de l'Est",
+      "institution": "Instituto Nacional de Estatística (INE)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.ine.gov.mz/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "RWA-NSO",
+      "name": "National Institute of Statistics of Rwanda (NISR) — portail statistique national",
+      "country": "Rwanda",
+      "region": "Afrique de l'Est",
+      "institution": "National Institute of Statistics of Rwanda (NISR)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.statistics.gov.rw/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SYC-NSO",
+      "name": "National Bureau of Statistics (NBS) — portail statistique national",
+      "country": "Seychelles",
+      "region": "Afrique de l'Est",
+      "institution": "National Bureau of Statistics (NBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.nbs.gov.sc/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SOM-NSO",
+      "name": "National Bureau of Statistics (NBS) — portail statistique national",
+      "country": "Somalie",
+      "region": "Afrique de l'Est",
+      "institution": "National Bureau of Statistics (NBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.nbs.gov.so/home",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SSD-NSO",
+      "name": "National Bureau of Statistics (NBS) — portail statistique national",
+      "country": "Soudan du Sud",
+      "region": "Afrique de l'Est",
+      "institution": "National Bureau of Statistics (NBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.ssnbss.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "TZA-NSO",
+      "name": "National Bureau of Statistics (NBS) — portail statistique national",
+      "country": "Tanzanie",
+      "region": "Afrique de l'Est",
+      "institution": "National Bureau of Statistics (NBS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.nbs.go.tz/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "UGA-NSO",
+      "name": "Uganda Bureau of Statistics (UBOS) — portail statistique national",
+      "country": "Ouganda",
+      "region": "Afrique de l'Est",
+      "institution": "Uganda Bureau of Statistics (UBOS)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.ubos.org/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "ZMB-NSO",
+      "name": "Zambia Statistics Agency (ZamStats) — portail statistique national",
+      "country": "Zambie",
+      "region": "Afrique de l'Est",
+      "institution": "Zambia Statistics Agency (ZamStats)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.zamstats.gov.zm/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "ZWE-NSO",
+      "name": "Zimbabwe National Statistics Agency (ZIMSTAT) — portail statistique national",
+      "country": "Zimbabwe",
+      "region": "Afrique de l'Est",
+      "institution": "Zimbabwe National Statistics Agency (ZIMSTAT)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.zimstat.co.zw/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "BWA-NSO",
+      "name": "Statistics Botswana — portail statistique national",
+      "country": "Botswana",
+      "region": "Afrique australe",
+      "institution": "Statistics Botswana",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://www.statsbots.org.bw/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "SWZ-NSO",
+      "name": "Central Statistics Office (CSO) — portail statistique national",
+      "country": "Eswatini",
+      "region": "Afrique australe",
+      "institution": "Central Statistics Office (CSO)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.gov.sz/index.php?option=com_content&view=article&catid=78%3Aeconomic-planning-a-development&id=687%3Acentral-statistics-office&Itemid=258",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "LSO-NSO",
+      "name": "Lesotho Bureau of Statistics — portail statistique national",
+      "country": "Lesotho",
+      "region": "Afrique australe",
+      "institution": "Lesotho Bureau of Statistics",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "http://www.bos.gov.ls/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
+    },
+    {
+      "id": "NAM-NSO",
+      "name": "Namibia Statistics Agency (NSA) — portail statistique national",
+      "country": "Namibie",
+      "region": "Afrique australe",
+      "institution": "Namibia Statistics Agency (NSA)",
+      "type": "Institution",
+      "domains": [
+        "Démographie et statistiques",
+        "Santé",
+        "Agriculture"
+      ],
+      "description": "Point d’entrée institutionnel national pour les statistiques officielles, publications, recensements, enquêtes et indicateurs socio-économiques. La disponibilité effective des séries nutritionnelles, sanitaires ou agricoles doit être vérifiée dans les catalogues et documents publiés par l’organisme.",
+      "url": "https://nsa.org.na/",
+      "coverage": "National",
+      "dataTypes": [
+        "Statistiques officielles",
+        "Publications statistiques",
+        "Recensements et enquêtes selon disponibilité"
+      ],
+      "indicators": [
+        "Population et démographie",
+        "Indicateurs socio-économiques",
+        "Santé et agriculture selon disponibilité"
+      ],
+      "years": [],
+      "frequency": "Selon les opérations statistiques et calendriers de publication de l’organisme",
+      "methods": [
+        "Statistiques administratives",
+        "Enquêtes et recensements selon les programmes nationaux"
+      ],
+      "access": "Portail institutionnel public ; modalités de téléchargement et d’accès aux microdonnées à vérifier.",
+      "license": "Vérifier les conditions propres à chaque publication ou jeu de données.",
+      "limitations": "La présence de l’organisme ne garantit pas la disponibilité de données nutritionnelles, de microdonnées ouvertes ou de séries actualisées. Vérifier les documents primaires et les conditions d’accès.",
+      "reports": [],
+      "reference": "Destatis, African national statistical offices (annuaire consulté le 26 décembre 2026 ; lien national à recontrôler).",
+      "status": "a_verifier",
+      "lastVerified": null
     }
   ],
   "source_record_schema": {
