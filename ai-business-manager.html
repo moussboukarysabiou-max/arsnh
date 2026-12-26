@@ -37,4 +37,5 @@ $('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let 
 $('exportCSV').onclick=()=>{let a=[['Date','Type','Catégorie','Montant_FCFA','Description'],...db.transactions.map(t=>[t.date,t.kind,t.category,t.amount,t.description])];dl('\ufeff'+a.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'transactions-arsnh.csv','text/csv;charset=utf-8');};
 $('exportReport').onclick=()=>{let m=$('month').value||today.slice(0,7),tx=db.transactions.filter(t=>t.date.startsWith(m)),inc=tx.filter(t=>t.kind==='income').reduce((s,t)=>s+t.amount,0),exp=tx.filter(t=>t.kind==='expense').reduce((s,t)=>s+t.amount,0),out='BILAN SIMPLIFIÉ — '+(db.name||'Mon activité')+'\nPériode : '+m+'\nRecettes saisies : '+money(inc)+'\nDépenses saisies : '+money(exp)+'\nDifférence recettes-dépenses : '+money(inc-exp)+'\nCrédits clients ouverts : '+money(db.clients.reduce((s,c)=>s+c.amount,0))+'\nNombre d’opérations : '+tx.length+'\n\nCe bilan est un outil de suivi simplifié et ne constitue pas un état comptable certifié.';dl(out,'bilan-activite-'+m+'.txt','text/plain;charset=utf-8');};
 load();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
