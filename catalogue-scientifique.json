@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Catalogue scientifique transversal ARSNH",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-26",
-    "record_count": 125,
-    "method": "Index statique construit à partir des modules pédagogiques, références, ressources et fiches panafricaines déjà présentes dans le dépôt ARSNH. Les statuts sont conservés prudemment ; la présence dans ce catalogue ne garantit ni le libre accès intégral ni l'actualité d'une recommandation. Enrichissement du 26 décembre 2026 : ajout de portails institutionnels, bases statistiques et cadres méthodologiques. Leur référencement ne vaut pas validation de chaque série, document ou microdonnée ; contrôler la fiche d'origine, la période, la couverture et les conditions d'accès.",
+    "record_count": 158,
+    "method": "Index statique construit à partir des modules pédagogiques, références, ressources et fiches panafricaines déjà présentes dans le dépôt ARSNH. Les statuts sont conservés prudemment ; la présence dans ce catalogue ne garantit ni le libre accès intégral ni l'actualité d'une recommandation. Enrichissement du 26 décembre 2026 : ajout de portails institutionnels, bases statistiques et cadres méthodologiques. Leur référencement ne vaut pas validation de chaque série, document ou microdonnée ; contrôler la fiche d'origine, la période, la couverture et les conditions d'accès. Deuxième enrichissement : références méthodologiques et ressources spécialisées reliées aux modules M01–M36. Les liens sont des points d'accès à contrôler ; les recommandations doivent être vérifiées dans leur version officielle et leur contexte national.",
     "domains": [
       "Nutrition humaine et diététique",
       "Sciences des aliments",
@@ -1389,6 +1389,536 @@
       "url": "https://www.fao.org/infoods/infoods/tables-and-databases/en/",
       "status": "Répertoire — tables à examiner individuellement",
       "origin": "Bibliothèque documentaire ARSNH — ajout éditorial du 26 décembre 2026"
+    },
+    {
+      "id": "REF-FAO-DIETARY-ASSESSMENT",
+      "type": "Référence méthodologique",
+      "title": "FAO — Dietary Assessment: A resource guide to method selection and application",
+      "description": "Guide de référence pour choisir et appliquer des méthodes d'évaluation des apports alimentaires. Vérifier la version, le champ d'application et les limites des méthodes.",
+      "domain": "Nutrition humaine et diététique",
+      "keywords": "fao — dietary assessment: a resource guide to method selection and application guide de référence pour choisir et appliquer des méthodes d'évaluation des apports alimentaires. vérifier la version, le champ d'application et les limites des méthodes. m01 m06 m19 m25 m33",
+      "url": "https://www.fao.org/nutrition/assessment/en/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M01",
+        "M06",
+        "M19",
+        "M25",
+        "M33"
+      ]
+    },
+    {
+      "id": "REF-FAO-FOOD-COMP-DATA",
+      "type": "Référence méthodologique",
+      "title": "FAO/INFOODS — Guidelines for food matching",
+      "description": "Principes de correspondance entre aliments consommés et aliments des tables de composition. Documenter les substitutions, recettes, états de préparation et incertitudes.",
+      "domain": "Sciences des aliments",
+      "keywords": "fao/infoods — guidelines for food matching principes de correspondance entre aliments consommés et aliments des tables de composition. documenter les substitutions, recettes, états de préparation et incertitudes. m07 m20 m33 m34",
+      "url": "https://www.fao.org/infoods/infoods/food-matching/en/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M07",
+        "M20",
+        "M33",
+        "M34"
+      ]
+    },
+    {
+      "id": "REF-WHO-FOODBORNE",
+      "type": "Rapport / ressource technique",
+      "title": "OMS — Foodborne diseases",
+      "description": "Ressources OMS sur les maladies d'origine alimentaire, les risques et la prévention. Distinguer estimations mondiales et données nationales.",
+      "domain": "Sciences des aliments",
+      "keywords": "oms — foodborne diseases ressources oms sur les maladies d'origine alimentaire, les risques et la prévention. distinguer estimations mondiales et données nationales. m10 m11 m12",
+      "url": "https://www.who.int/health-topics/foodborne-diseases",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M10",
+        "M11",
+        "M12"
+      ]
+    },
+    {
+      "id": "REF-WHO-ANTHRO",
+      "type": "Outil logiciel",
+      "title": "OMS — WHO Anthro Survey Analyser",
+      "description": "Outil et documentation pour l'analyse anthropométrique des enfants de moins de cinq ans. Vérifier les références de croissance et les règles de nettoyage des mesures.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "oms — who anthro survey analyser outil et documentation pour l'analyse anthropométrique des enfants de moins de cinq ans. vérifier les références de croissance et les règles de nettoyage des mesures. m15 m16 m19 m26 m28",
+      "url": "https://www.who.int/tools/child-growth-standards/software",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M15",
+        "M16",
+        "M19",
+        "M26",
+        "M28"
+      ]
+    },
+    {
+      "id": "REF-WHO-ANTHROPLUS",
+      "type": "Outil logiciel",
+      "title": "OMS — WHO AnthroPlus",
+      "description": "Outil pour l'évaluation de la croissance des enfants et adolescents d'âge scolaire selon les références OMS applicables.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "oms — who anthroplus outil pour l'évaluation de la croissance des enfants et adolescents d'âge scolaire selon les références oms applicables. m16 m19 m26",
+      "url": "https://www.who.int/tools/growth-reference-data-for-5to19-years/application-tools",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M16",
+        "M19",
+        "M26"
+      ]
+    },
+    {
+      "id": "REF-WHO-IYCF-COUNSELLING",
+      "type": "Guide technique",
+      "title": "OMS/UNICEF — Infant and young child feeding counselling: an integrated course",
+      "description": "Ressource de formation au conseil en alimentation du nourrisson et du jeune enfant. Adapter le contenu aux recommandations nationales et au contexte clinique.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "oms/unicef — infant and young child feeding counselling: an integrated course ressource de formation au conseil en alimentation du nourrisson et du jeune enfant. adapter le contenu aux recommandations nationales et au contexte clinique. m14 m15 m30",
+      "url": "https://www.who.int/publications/i/item/9241544762",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M14",
+        "M15",
+        "M30"
+      ]
+    },
+    {
+      "id": "REF-WHO-ANTENATAL-CARE",
+      "type": "Recommandation clinique",
+      "title": "OMS — WHO recommendations on antenatal care for a positive pregnancy experience",
+      "description": "Recommandations de soins prénatals incluant des interventions nutritionnelles. Vérifier les mises à jour et les recommandations nationales.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "oms — who recommendations on antenatal care for a positive pregnancy experience recommandations de soins prénatals incluant des interventions nutritionnelles. vérifier les mises à jour et les recommandations nationales. m13 m14 m21",
+      "url": "https://www.who.int/publications/i/item/9789241549912",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M13",
+        "M14",
+        "M21"
+      ]
+    },
+    {
+      "id": "REF-WHO-PHYSICAL-ACTIVITY",
+      "type": "Recommandation de santé publique",
+      "title": "OMS — Guidelines on physical activity and sedentary behaviour",
+      "description": "Recommandations sur l'activité physique et la sédentarité par groupe d'âge ; à articuler avec l'évaluation nutritionnelle et le contexte individuel.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "oms — guidelines on physical activity and sedentary behaviour recommandations sur l'activité physique et la sédentarité par groupe d'âge ; à articuler avec l'évaluation nutritionnelle et le contexte individuel. m17 m18 m22",
+      "url": "https://www.who.int/publications/i/item/9789240015128",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M17",
+        "M18",
+        "M22"
+      ]
+    },
+    {
+      "id": "REF-WHO-OBESITY",
+      "type": "Ressource technique",
+      "title": "OMS — Obesity and overweight",
+      "description": "Fiche et ressources OMS sur le surpoids et l'obésité. Pour les décisions cliniques, compléter par les recommandations et protocoles actualisés.",
+      "domain": "Nutrition clinique et thérapeutique",
+      "keywords": "oms — obesity and overweight fiche et ressources oms sur le surpoids et l'obésité. pour les décisions cliniques, compléter par les recommandations et protocoles actualisés. m19 m21 m22 m26",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M19",
+        "M21",
+        "M22",
+        "M26"
+      ]
+    },
+    {
+      "id": "REF-WHO-DIABETES",
+      "type": "Ressource technique",
+      "title": "OMS — Diabetes",
+      "description": "Ressource OMS sur le diabète, sa prévention et sa prise en charge. Ne remplace pas les recommandations cliniques spécifiques ni le jugement médical.",
+      "domain": "Nutrition clinique et thérapeutique",
+      "keywords": "oms — diabetes ressource oms sur le diabète, sa prévention et sa prise en charge. ne remplace pas les recommandations cliniques spécifiques ni le jugement médical. m21 m22",
+      "url": "https://www.who.int/health-topics/diabetes",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M21",
+        "M22"
+      ]
+    },
+    {
+      "id": "REF-ESPEN-GUIDELINES",
+      "type": "Recommandations cliniques",
+      "title": "ESPEN — Clinical Nutrition Guidelines",
+      "description": "Portail des recommandations de nutrition clinique de l'ESPEN. Les documents peuvent être soumis à des droits d'accès ; vérifier année, population et version.",
+      "domain": "Nutrition clinique et thérapeutique",
+      "keywords": "espen — clinical nutrition guidelines portail des recommandations de nutrition clinique de l'espen. les documents peuvent être soumis à des droits d'accès ; vérifier année, population et version. m21 m23 m24",
+      "url": "https://www.espen.org/guidelines-home/espen-guidelines",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M21",
+        "M23",
+        "M24"
+      ]
+    },
+    {
+      "id": "REF-GLIM-CRITERIA",
+      "type": "Consensus scientifique",
+      "title": "GLIM — Global Leadership Initiative on Malnutrition",
+      "description": "Cadre de diagnostic de la malnutrition fondé sur des critères phénotypiques et étiologiques ; lire le consensus original et les mises à jour.",
+      "domain": "Nutrition clinique et thérapeutique",
+      "keywords": "glim — global leadership initiative on malnutrition cadre de diagnostic de la malnutrition fondé sur des critères phénotypiques et étiologiques ; lire le consensus original et les mises à jour. m19 m21 m24",
+      "url": "https://www.espen.org/guidelines-home/glim",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M19",
+        "M21",
+        "M24"
+      ]
+    },
+    {
+      "id": "REF-NIH-ODS",
+      "type": "Base documentaire",
+      "title": "NIH Office of Dietary Supplements — Fact Sheets",
+      "description": "Fiches scientifiques sur les vitamines, minéraux, apports, sources, sécurité et interactions. Références utiles, principalement contextualisées aux États-Unis.",
+      "domain": "Nutrition humaine et diététique",
+      "keywords": "nih office of dietary supplements — fact sheets fiches scientifiques sur les vitamines, minéraux, apports, sources, sécurité et interactions. références utiles, principalement contextualisées aux états-unis. m05 m06 m21",
+      "url": "https://ods.od.nih.gov/factsheets/list-all/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M05",
+        "M06",
+        "M21"
+      ]
+    },
+    {
+      "id": "REF-EFSA-DRVS",
+      "type": "Référence méthodologique",
+      "title": "EFSA — Dietary Reference Values",
+      "description": "Avis et valeurs nutritionnelles de référence de l'Autorité européenne de sécurité des aliments. Ne pas transposer automatiquement les valeurs européennes à d'autres populations.",
+      "domain": "Nutrition humaine et diététique",
+      "keywords": "efsa — dietary reference values avis et valeurs nutritionnelles de référence de l'autorité européenne de sécurité des aliments. ne pas transposer automatiquement les valeurs européennes à d'autres populations. m05 m06",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M05",
+        "M06"
+      ]
+    },
+    {
+      "id": "REF-USDA-FDC-DOCS",
+      "type": "Base de données",
+      "title": "USDA — FoodData Central documentation",
+      "description": "Documentation de la base FoodData Central, types de données et méthodes. Les aliments américains ne représentent pas nécessairement les aliments locaux africains.",
+      "domain": "Sciences des aliments",
+      "keywords": "usda — fooddata central documentation documentation de la base fooddata central, types de données et méthodes. les aliments américains ne représentent pas nécessairement les aliments locaux africains. m07 m20 m34 m35",
+      "url": "https://fdc.nal.usda.gov/api-guide.html",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M07",
+        "M20",
+        "M34",
+        "M35"
+      ]
+    },
+    {
+      "id": "REF-UNICEF-IYCF-COUNSELLING",
+      "type": "Guide technique",
+      "title": "UNICEF — Infant and Young Child Feeding",
+      "description": "Ressources de l'UNICEF sur les pratiques d'alimentation du nourrisson et du jeune enfant, à confronter aux recommandations OMS et aux protocoles nationaux.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "unicef — infant and young child feeding ressources de l'unicef sur les pratiques d'alimentation du nourrisson et du jeune enfant, à confronter aux recommandations oms et aux protocoles nationaux. m14 m15 m30",
+      "url": "https://www.unicef.org/nutrition/infant-and-young-child-feeding",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M14",
+        "M15",
+        "M30"
+      ]
+    },
+    {
+      "id": "REF-FAO-MDDW-GUIDE",
+      "type": "Guide méthodologique",
+      "title": "FAO — Minimum Dietary Diversity for Women: an updated guide for measurement",
+      "description": "Guide de mesure de la diversité alimentaire minimale chez les femmes de 15 à 49 ans. Respecter la définition, les groupes alimentaires et les conditions d'interprétation.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "fao — minimum dietary diversity for women: an updated guide for measurement guide de mesure de la diversité alimentaire minimale chez les femmes de 15 à 49 ans. respecter la définition, les groupes alimentaires et les conditions d'interprétation. m19 m25 m28 m33",
+      "url": "https://www.fao.org/documents/card/en/c/cb3434en",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M19",
+        "M25",
+        "M28",
+        "M33"
+      ]
+    },
+    {
+      "id": "REF-WHO-GROWTH-CHARTS",
+      "type": "Outil technique",
+      "title": "OMS — Child Growth Standards: training course",
+      "description": "Matériel de formation et ressources sur l'interprétation des normes OMS de croissance de l'enfant.",
+      "domain": "Nutrition au cours du cycle de vie",
+      "keywords": "oms — child growth standards: training course matériel de formation et ressources sur l'interprétation des normes oms de croissance de l'enfant. m15 m16 m19 m26",
+      "url": "https://www.who.int/tools/child-growth-standards/training-course",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M15",
+        "M16",
+        "M19",
+        "M26"
+      ]
+    },
+    {
+      "id": "REF-FAO-SCHOOL-FOOD",
+      "type": "Guide technique",
+      "title": "FAO — School-based food and nutrition education",
+      "description": "Ressources sur l'éducation alimentaire et nutritionnelle en milieu scolaire, avec adaptation aux contextes locaux.",
+      "domain": "Santé publique et épidémiologie",
+      "keywords": "fao — school-based food and nutrition education ressources sur l'éducation alimentaire et nutritionnelle en milieu scolaire, avec adaptation aux contextes locaux. m16 m29 m30",
+      "url": "https://www.fao.org/school-food/areas-work/food-nutrition-education/en/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M16",
+        "M29",
+        "M30"
+      ]
+    },
+    {
+      "id": "REF-STROBE-CHECKLIST",
+      "type": "Guide de reporting",
+      "title": "STROBE — Checklists for observational studies",
+      "description": "Listes de vérification pour rapporter les études de cohorte, cas-témoins et transversales. STROBE améliore la transparence du rapport mais ne remplace pas l'évaluation du risque de biais.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "strobe — checklists for observational studies listes de vérification pour rapporter les études de cohorte, cas-témoins et transversales. strobe améliore la transparence du rapport mais ne remplace pas l'évaluation du risque de biais. m25 m31 m36",
+      "url": "https://www.strobe-statement.org/checklists/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M25",
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-PRISMA-2020-EXPLANATION",
+      "type": "Guide de reporting",
+      "title": "PRISMA 2020 — Explanation and elaboration",
+      "description": "Document explicatif des items PRISMA 2020 pour les revues systématiques. À utiliser avec la checklist et le diagramme adaptés.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "prisma 2020 — explanation and elaboration document explicatif des items prisma 2020 pour les revues systématiques. à utiliser avec la checklist et le diagramme adaptés. m31 m36",
+      "url": "https://www.bmj.com/content/372/bmj.n160",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-COREQ",
+      "type": "Guide de reporting",
+      "title": "COREQ — Consolidated criteria for reporting qualitative research",
+      "description": "Checklist de transparence pour les entretiens et groupes de discussion en recherche qualitative.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "coreq — consolidated criteria for reporting qualitative research checklist de transparence pour les entretiens et groupes de discussion en recherche qualitative. m31 m33 m36",
+      "url": "https://www.equator-network.org/reporting-guidelines/coreq/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M33",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-SRQR",
+      "type": "Guide de reporting",
+      "title": "SRQR — Standards for Reporting Qualitative Research",
+      "description": "Normes de rapport des recherches qualitatives ; utiles pour expliciter l'échantillonnage, la collecte, l'analyse et la réflexivité.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "srqr — standards for reporting qualitative research normes de rapport des recherches qualitatives ; utiles pour expliciter l'échantillonnage, la collecte, l'analyse et la réflexivité. m31 m33 m36",
+      "url": "https://www.equator-network.org/reporting-guidelines/srqr/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M33",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-TIDIER",
+      "type": "Guide de reporting",
+      "title": "TIDieR — Template for Intervention Description and Replication",
+      "description": "Checklist pour décrire suffisamment les interventions afin d'en permettre la compréhension et la réplication.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "tidier — template for intervention description and replication checklist pour décrire suffisamment les interventions afin d'en permettre la compréhension et la réplication. m29 m31 m36",
+      "url": "https://www.equator-network.org/reporting-guidelines/tidier/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M29",
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-SAGER",
+      "type": "Guide de reporting",
+      "title": "SAGER — Sex and Gender Equity in Research",
+      "description": "Recommandations pour intégrer et rapporter rigoureusement les variables sexe et genre dans la recherche.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "sager — sex and gender equity in research recommandations pour intégrer et rapporter rigoureusement les variables sexe et genre dans la recherche. m25 m31 m36",
+      "url": "https://www.equator-network.org/reporting-guidelines/sager-guidelines/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M25",
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-ICMJE",
+      "type": "Normes éditoriales",
+      "title": "ICMJE — Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work",
+      "description": "Recommandations éditoriales sur la conduite, le rapport, l'édition et la publication des travaux scientifiques, notamment auteurs, conflits d'intérêts et intégrité.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "icmje — recommendations for the conduct, reporting, editing, and publication of scholarly work recommandations éditoriales sur la conduite, le rapport, l'édition et la publication des travaux scientifiques, notamment auteurs, conflits d'intérêts et intégrité. m31 m36",
+      "url": "https://www.icmje.org/recommendations/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-COPE",
+      "type": "Normes d'intégrité scientifique",
+      "title": "COPE — Core Practices",
+      "description": "Principes et pratiques fondamentales pour l'intégrité de la publication scientifique, la gestion des corrections, rétractations et conflits.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "cope — core practices principes et pratiques fondamentales pour l'intégrité de la publication scientifique, la gestion des corrections, rétractations et conflits. m31 m36",
+      "url": "https://publicationethics.org/core-practices",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-CROSSREF",
+      "type": "Registre bibliographique",
+      "title": "Crossref — Metadata Search",
+      "description": "Service de recherche de métadonnées bibliographiques et DOI. Vérifier les métadonnées auprès de l'éditeur et ne pas traiter une notice DOI comme preuve de qualité scientifique.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "crossref — metadata search service de recherche de métadonnées bibliographiques et doi. vérifier les métadonnées auprès de l'éditeur et ne pas traiter une notice doi comme preuve de qualité scientifique. m31 m36",
+      "url": "https://search.crossref.org/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-OSF",
+      "type": "Plateforme de science ouverte",
+      "title": "Open Science Framework (OSF)",
+      "description": "Plateforme de gestion et de partage de projets, protocoles et matériaux de recherche. Vérifier le statut, la version et la licence des dépôts.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "open science framework (osf) plateforme de gestion et de partage de projets, protocoles et matériaux de recherche. vérifier le statut, la version et la licence des dépôts. m31 m34 m36",
+      "url": "https://osf.io/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M34",
+        "M36"
+      ]
+    },
+    {
+      "id": "REF-ROCR",
+      "type": "Outil statistique",
+      "title": "R — Official Documentation",
+      "description": "Documentation officielle du langage et environnement R pour le calcul statistique et graphique. Privilégier les packages documentés et rapporter les versions utilisées.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "r — official documentation documentation officielle du langage et environnement r pour le calcul statistique et graphique. privilégier les packages documentés et rapporter les versions utilisées. m32 m34 m35",
+      "url": "https://cran.r-project.org/manuals.html",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M32",
+        "M34",
+        "M35"
+      ]
+    },
+    {
+      "id": "REF-PSPP",
+      "type": "Logiciel statistique",
+      "title": "GNU PSPP",
+      "description": "Logiciel libre d'analyse statistique, compatible avec plusieurs workflows de type SPSS. Vérifier les procédures et fonctions disponibles dans la version utilisée.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "gnu pspp logiciel libre d'analyse statistique, compatible avec plusieurs workflows de type spss. vérifier les procédures et fonctions disponibles dans la version utilisée. m32 m34 m35",
+      "url": "https://www.gnu.org/software/pspp/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M32",
+        "M34",
+        "M35"
+      ]
+    },
+    {
+      "id": "REF-JAMOVI",
+      "type": "Logiciel statistique",
+      "title": "jamovi — Documentation",
+      "description": "Logiciel statistique à interface graphique fondé sur R. Documenter modules, versions et options d'analyse.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "jamovi — documentation logiciel statistique à interface graphique fondé sur r. documenter modules, versions et options d'analyse. m32 m34 m35",
+      "url": "https://docs.jamovi.org/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M32",
+        "M34",
+        "M35"
+      ]
+    },
+    {
+      "id": "REF-ZOTERO",
+      "type": "Documentation logicielle",
+      "title": "Zotero — Documentation officielle",
+      "description": "Gestion bibliographique, collecte de métadonnées, organisation des références et insertion des citations. Vérifier les métadonnées avant citation.",
+      "domain": "Recherche, biostatistique et données",
+      "keywords": "zotero — documentation officielle gestion bibliographique, collecte de métadonnées, organisation des références et insertion des citations. vérifier les métadonnées avant citation. m31 m36",
+      "url": "https://www.zotero.org/support/",
+      "status": "Référence à contrôler — vérifier la version, l'accès et l'applicabilité avant citation",
+      "origin": "Sélection éditoriale ARSNH — 26 décembre 2026",
+      "relatedModules": [
+        "M31",
+        "M36"
+      ]
     }
   ]
 }
