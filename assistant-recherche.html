@@ -76,9 +76,12 @@ function relevanceScore(x, raw){
  const topic=String(raw||"").toLocaleLowerCase("fr");
  if(topic.includes("diversité alimentaire")||topic.includes("dietary diversity")){
   const diversity=/dietary diversity|minimum dietary diversity|food group diversity|diversité alimentaire|food groups/i.test(text);
-  const target=/mother|maternal|mother-child|child|children|infant|women|mère|enfant|dyad|caregiver|parent/i.test(text);
-  if(!diversity || !target) return -1;
-  return 5+( /concordance|agreement|dyad|correlation|associated|association|paired|similarit/i.test(text)?3:0 )
+  const child=/child|children|infant|mother-child|dyad|mère|enfant/i.test(text);
+  const maternal=/mother|maternal|women|caregiver|parent|mère/i.test(text);
+  const feeding=/diet|nutrition|feeding|food group|complementary|alimentation/i.test(text);
+  if(!diversity || !feeding || !(child || maternal)) return -1;
+  return 5+(child&&maternal?3:0)
+    +( /concordance|agreement|dyad|correlation|associated|association|paired|similarit/i.test(text)?2:0 )
     +( /niger|burkina|africa|african|low-income|sub-saharan/i.test(text)?1:0 );
  }
  return 0;
