@@ -488,12 +488,13 @@ async function initLearnerAccount(){
 }
 renderOverview();renderDashboard();renderCatalogue();
 initLearnerAccount();
-const hashModule=(window.location.hash.match(/^#(M\d{2})$/i)||[])[1];
-const requestedModule=new URLSearchParams(window.location.search).get('module')||hashModule;
-if(requestedModule && MODULES.some(m=>m.code===requestedModule.toUpperCase())) {
- const code=requestedModule.toUpperCase();
- // Le module demandé doit être prioritaire sur les ancres générales (#programme, #dashboard).
- history.replaceState(null,'',`${window.location.pathname}${window.location.search}#workspace`);
+// Deep-link robuste : accepte les anciens liens ?module=M01#workspace et les nouveaux #M01.
+const hashModule=(window.location.hash.match(/^#(M[0-9]{2})$/i)||[])[1];
+const queryModule=new URLSearchParams(window.location.search).get('module');
+const requestedModule=(hashModule||queryModule||'').trim().toUpperCase();
+if(/^M[0-9]{2}$/.test(requestedModule) && MODULES.some(m=>m.code===requestedModule)) {
+ const code=requestedModule;
+ try { history.replaceState(null,'',window.location.pathname+'#workspace'); } catch(e) {}
  openModule(code,'cours');
 }
 
