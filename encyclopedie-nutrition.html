@@ -921,7 +921,7 @@ function draw(){
  root.replaceChildren();
  found.forEach(m=>{
   const article=document.createElement("article");article.className="module-card";
-  const a=document.createElement("a");a.className="module-card-link";a.href="https://moussboukarysabiou-max.github.io/arsnh/formations.html?module="+encodeURIComponent(m.id.replace("MODULE-",""))+"#workspace";a.setAttribute("aria-label","Ouvrir le parcours complet : "+m.title);
+  const a=document.createElement("a");a.className="module-card-link";a.href="https://moussboukarysabiou-max.github.io/arsnh/formations.html#"+encodeURIComponent(m.id.replace("MODULE-",""));a.setAttribute("aria-label","Ouvrir le parcours complet : "+m.title);
   const small=document.createElement("small");small.textContent=m.id.replace("MODULE-","")+" · "+(m.domain||"Nutrition");a.appendChild(small);
   const h=document.createElement("h3");h.textContent=m.title;a.appendChild(h);
   const p=document.createElement("p");p.textContent=m.description||"Approfondissement thématique.";a.appendChild(p);
@@ -1255,16 +1255,15 @@ q.addEventListener("input",render);$("clear").addEventListener("click",()=>{q.va
 <script src="navigation-retour.js" defer></script>
 
 <script>
-// Ouvre directement le module demandé. Le code est transmis dans le fragment #M01,
-// ce qui évite toute dépendance à l'interprétation du paramètre de requête.
+// Tous les liens de modules (grille principale et cartes générées) ouvrent le cours directement.
 document.addEventListener('click',function(event){
- const link=event.target.closest('a.module-link[href*="formations.html#M"]');
+ const link=event.target.closest('a.module-link, a.module-card-link');
  if(!link)return;
  const target=new URL(link.href,window.location.href);
- const code=target.hash.slice(1).toUpperCase();
- if(!/^M[0-9]{2}$/.test(code))return;
+ const code=(target.hash.match(/^#(M[0-9]{2})$/i)||[])[1] || new URLSearchParams(target.search).get('module');
+ if(!code || !/^M[0-9]{2}$/i.test(code))return;
  event.preventDefault();
- window.location.assign('https://moussboukarysabiou-max.github.io/arsnh/formations.html#'+code);
+ window.location.assign('https://moussboukarysabiou-max.github.io/arsnh/formations.html#'+code.toUpperCase());
 },true);
 </script>
 </body></html>
