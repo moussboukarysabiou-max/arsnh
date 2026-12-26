@@ -1,11 +1,26 @@
-/* Navigation de retour ARSNH — commune aux pages du site */
-(function(){
- if(document.getElementById("arsnh-global-navigation"))return;
- const style=document.createElement("style");
- style.textContent='#arsnh-global-navigation{position:fixed;right:18px;bottom:18px;z-index:99990;display:flex;gap:8px;align-items:center;font-family:Arial,sans-serif}#arsnh-global-navigation a,#arsnh-global-navigation button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:#173b32;color:#fff;text-decoration:none;font-size:12px;font-weight:700;box-shadow:0 5px 18px rgba(0,0,0,.2);cursor:pointer}#arsnh-global-navigation a:hover,#arsnh-global-navigation button:hover{background:#28634d;transform:translateY(-2px)}#arsnh-global-navigation .arsnh-home{background:#d8a94e;color:#173b32;border-color:#d8a94e}@media(max-width:600px){#arsnh-global-navigation{right:10px;bottom:10px;gap:6px}#arsnh-global-navigation a,#arsnh-global-navigation button{min-height:40px;padding:0 11px;font-size:11px}}';
- document.head.appendChild(style);
- const nav=document.createElement("div");nav.id="arsnh-global-navigation";nav.setAttribute("aria-label","Navigation rapide ARSNH");
- const back=document.createElement("button");back.type="button";back.textContent="← Retour";back.addEventListener("click",function(){if(window.history.length>1)window.history.back();else window.location.href="/arsnh/";});
- const home=document.createElement("a");home.className="arsnh-home";home.href="/arsnh/";home.textContent="⌂ Accueil";
- nav.append(back,home);document.body.appendChild(nav);
+/* Navigation globale ARSNH — bouton Retour fiable et toujours accessible */
+(()=>{'use strict';
+if(document.getElementById('arsnh-global-navigation'))return;
+const css=document.createElement('style');
+css.textContent=`
+#arsnh-global-navigation{position:fixed!important;left:18px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;z-index:2147483000!important;display:flex!important;gap:9px!important;align-items:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;font-family:Arial,sans-serif!important}
+#arsnh-global-navigation .arsnh-nav-btn{appearance:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:46px!important;padding:0 17px!important;border:2px solid #fff!important;border-radius:999px!important;background:#173b32!important;color:#fff!important;text-decoration:none!important;font:700 13px/1 Arial,sans-serif!important;box-shadow:0 5px 20px rgba(0,0,0,.24)!important;cursor:pointer!important;white-space:nowrap!important;transform:none!important}
+#arsnh-global-navigation .arsnh-nav-btn:hover{background:#28634d!important;box-shadow:0 7px 22px rgba(0,0,0,.3)!important}
+#arsnh-global-navigation .arsnh-nav-home{background:#d8a94e!important;color:#173b32!important;border-color:#173b32!important}
+#arsnh-global-navigation .arsnh-nav-btn:focus-visible{outline:3px solid #d8a94e!important;outline-offset:3px!important}
+@media(max-width:600px){#arsnh-global-navigation{left:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;gap:6px!important}#arsnh-global-navigation .arsnh-nav-btn{min-height:44px!important;padding:0 13px!important;font-size:12px!important}}
+@media print{#arsnh-global-navigation{display:none!important}}
+`;
+document.head.appendChild(css);
+const nav=document.createElement('nav');nav.id='arsnh-global-navigation';nav.setAttribute('aria-label','Navigation rapide ARSNH');
+const back=document.createElement('button');back.type='button';back.className='arsnh-nav-btn';back.textContent='← Retour';back.title='Revenir à la page précédente';
+back.addEventListener('click',()=>{
+ const ref=document.referrer;
+ let internal=false;
+ try{internal=!!ref&&new URL(ref).origin===location.origin&&new URL(ref).pathname.startsWith('/arsnh/')}catch(e){}
+ if(internal&&history.length>1)history.back();
+ else location.assign('/arsnh/');
+});
+const home=document.createElement('a');home.className='arsnh-nav-btn arsnh-nav-home';home.href='/arsnh/';home.textContent='⌂ Accueil';home.setAttribute('aria-label','Retour à l’accueil ARSNH');
+nav.append(back,home);document.body.appendChild(nav);
 })();
