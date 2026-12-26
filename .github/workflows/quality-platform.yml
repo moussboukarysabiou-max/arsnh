@@ -1,0 +1,40 @@
+name: Qualité globale ARSNH
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**/*.html"
+      - "**/*.js"
+      - "**/*.css"
+      - "tests/**"
+      - ".github/workflows/quality-platform.yml"
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "**/*.js"
+      - "**/*.css"
+      - "tests/**"
+      - ".github/workflows/quality-platform.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navigation-and-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier les liens et ressources locales des pages HTML
+        run: node tests/navigation-integrity.cjs
+      - name: Vérifier la syntaxe des fichiers JavaScript
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find . -path './.git' -prune -o -path './node_modules' -prune -o -type f -name '*.js' -print0)
