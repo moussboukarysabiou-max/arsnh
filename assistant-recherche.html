@@ -28,14 +28,97 @@ function yearOf(x){return Number(x?.pubYear||x?.year||x?.published?.["date-parts
 function normE(x){return {key:"e:"+(x.pmid||x.doi||x.id),title:x.title||"Titre non renseigné",authors:x.authorString||"",journal:x.journalTitle||x.journalInfo?.journal?.title||"",year:yearOf(x),doi:x.doi||"",pmid:x.pmid||"",url:x.doi?"https://doi.org/"+x.doi:x.pmid?"https://pubmed.ncbi.nlm.nih.gov/"+x.pmid+"/":"https://europepmc.org/article/MED/"+(x.id||""),abstract:x.abstractText||"",type:x.pubTypeList?.pubType?.join("; ")||"Notice bibliographique",source:"Europe PMC / PubMed",open:x.isOpenAccess==="Y"}}
 function normC(x){return {key:"c:"+(x.DOI||x.URL),title:(x.title||["Titre non renseigné"])[0],authors:(x.author||[]).map(y=>[y.given,y.family].filter(Boolean).join(" ")).join(", "),journal:(x["container-title"]||[])[0]||"",year:yearOf(x),doi:x.DOI||"",pmid:"",url:x.DOI?"https://doi.org/"+x.DOI:(x.URL||""),abstract:(x.abstract||"").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(),type:x.type||"Notice bibliographique",source:"Crossref",open:false}}
 function dedupe(a){const s=new Set();return a.filter(x=>{const k=(x.doi||x.pmid||x.title).toLowerCase();if(!k||s.has(k))return false;s.add(k);return true})}
-async function searchE(q,n){const p=new URLSearchParams({query:q,format:"json",pageSize:String(n),resultType:"core"});const a=Number($("from").value),b=Number($("to").value);if(a)p.set("fromDate",a+"-01-01");if(b)p.set("toDate",b+"-12-31");const r=await fetch("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);if(!r.ok)throw Error("Europe PMC HTTP "+r.status);const j=await r.json();let rows=j.resultList?.result||[];if($("kind").value==="REVIEW")rows=rows.filter(x=>(x.pubTypeList?.pubType||[]).some(t=>/review/i.test(t)));return rows.map(normE)}
-async function searchC(q,n){const p=new URLSearchParams({query:q,rows:String(n),select:"DOI,title,author,container-title,published,created,URL,type,abstract"});const a=Number($("from").value),b=Number($("to").value);let f=[];if(a)f.push("from-pub-date:"+a);if(b)f.push("until-pub-date:"+b);if($("kind").value==="research-article")f.push("type:journal-article");if(f.length)p.set("filter",f.join(","));const r=await fetch("https://api.crossref.org/works?"+p);if(!r.ok)throw Error("Crossref HTTP "+r.status);const j=await r.json();return (j.message?.items||[]).map(normC)}
+
+// Recherche robuste : variantes bilingues, requêtes assouplies et diagnostic des bases.
+const TERM_MAP=[
+[/\bdiversité alimentaire\b/gi,"dietary diversity"],
+[/\balimentation\b/gi,"feeding nutrition"],
+[/\bnutritionnelle?\b/gi,"nutrition"],
+[/\bmère[s]?\b/gi,"maternal mother"],
+[/\benfant[s]?\b/gi,"child children"],
+[/\bnourrisson[s]?\b/gi,"infant"],
+[/\bcomplémentaire\b/gi,"complementary"],
+[/\bpratique[s]?\b/gi,"practice practices"],
+[/\bretard de croissance\b/gi,"stunting"],
+[/\bmalnutrition\b/gi,"malnutrition undernutrition"],
+[/\banémie\b/gi,"anemia anaemia"],
+[/\bconsommation\b/gi,"consumption intake"],
+[/\bsécurité alimentaire\b/gi,"food security"],
+[/\bfemme[s]?\b/gi,"women female"],
+[/\benceinte[s]?\b/gi,"pregnant pregnancy"],
+[/\ballaitement\b/gi,"breastfeeding"],
+[/\bprévalence\b/gi,"prevalence"],
+[/\bfacteur[s]? associé[s]?\b/gi,"associated factors determinants"],
+[/\bétude[s]?\b/gi,"study studies"],
+[/\bNiger\b/gi,"Niger"],
+[/\bBurkina Faso\b/gi,"Burkina Faso"]
+];
+function queryVariants(raw){
+ const q=raw.trim().replace(/[“”"]/g," ").replace(/\s+/g," ");
+ const translated=TERM_MAP.reduce((s,[re,v])=>s.replace(re,v),q).replace(/\s+/g," ").trim();
+ const tokens=q.split(/[;,]+/).map(s=>s.trim()).filter(Boolean);
+ const loose=tokens.length>1?tokens.join(" OR "):q;
+ return [...new Set([q,translated,loose].filter(Boolean))];
+}
+function addDateRange(q,from,to){
+ if(!from&&!to)return q;
+ const lo=from?from+"-01-01":"1900-01-01", hi=to?to+"-12-31":"2100-12-31";
+ return q+" AND FIRST_PDATE:["+lo+" TO "+hi+"]";
+}
+async function fetchJson(url){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),18000);
+ try{const response=await fetch(url,{signal:controller.signal,headers:{Accept:"application/json"}});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ return await response.json();
+ }catch(e){if(e.name==="AbortError")throw Error("délai dépassé (18 s)");throw e}
+ finally{clearTimeout(timer)}
+}
+
+async function searchE(q,n){
+ const variants=queryVariants(q), from=$("from").value,to=$("to").value,kind=$("kind").value,all=[],attempts=[];
+ for(const variant of variants){
+  const p=new URLSearchParams({query:addDateRange(variant,from,to),format:"json",pageSize:String(n),resultType:"core"});
+  try{const j=await fetchJson("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+p);
+   let rows=j.resultList?.result||[];
+   if(kind==="REVIEW"){const only=rows.filter(x=>(x.pubTypeList?.pubType||[]).some(t=>/review|systematic review|meta-analysis/i.test(t)));if(only.length)rows=only;}
+   all.push(...rows.map(normE));attempts.push(variant+": "+rows.length);
+   if(all.length>=n)break;
+  }catch(e){attempts.push(variant+": erreur "+e.message);}
+ }
+ searchE.lastAttempts=attempts;return dedupe(all).slice(0,n);
+}
+async function searchC(q,n){
+ const variants=queryVariants(q),from=$("from").value,to=$("to").value,kind=$("kind").value,all=[],attempts=[];
+ for(const variant of variants){
+  const p=new URLSearchParams({ "query.bibliographic":variant,rows:String(n),select:"DOI,title,author,container-title,published,created,URL,type,abstract"});
+  let filters=[];if(from)filters.push("from-pub-date:"+from);if(to)filters.push("until-pub-date:"+to);
+  if(kind==="research-article")filters.push("type:journal-article");
+  if(filters.length)p.set("filter",filters.join(","));
+  try{const j=await fetchJson("https://api.crossref.org/works?"+p);const rows=j.message?.items||[];all.push(...rows.map(normC));attempts.push(variant+": "+rows.length);if(all.length>=n)break;}
+  catch(e){attempts.push(variant+": erreur "+e.message);}
+ }
+ searchC.lastAttempts=attempts;return dedupe(all).slice(0,n);
+}
 function buttons(){const n=found.filter(x=>selected.has(x.key)).length;["ris","bib","csv"].forEach(id=>$(id).disabled=!n);$("selectAll").disabled=!found.length;$("selectAll").textContent=n===found.length&&n?"Tout désélectionner":"Tout sélectionner"}
 function render(){if(!found.length)$("results").innerHTML='<div class="empty">Aucune référence trouvée. Essayez des synonymes ou une requête plus courte.</div>';else $("results").innerHTML=found.map((x,i)=>'<article class="paper"><div class="selectline"><input type="checkbox" data-i="'+i+'" '+(selected.has(x.key)?"checked":"")+'><div style="flex:1;min-width:0"><h3>'+esc(x.title)+'</h3><div class="meta">'+esc(x.authors||"Auteurs non fournis")+'</div><div class="meta">'+esc([x.journal,x.year,x.type].filter(Boolean).join(" · "))+'</div><div class="meta">'+esc(x.source)+(x.doi?" · DOI : "+esc(x.doi):"")+(x.pmid?" · PMID : "+esc(x.pmid):"")+(x.open?" · Accès ouvert signalé":"")+'</div>'+(x.abstract?'<details><summary class="small">Consulter le résumé</summary><p class="abstract">'+esc(x.abstract)+'</p></details>':'<p class="small">Résumé non fourni dans cette notice.</p>')+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Ouvrir la notice originale ↗</a>':"")+'</div></div></article>').join("");
 $("results").querySelectorAll("input[data-i]").forEach(el=>el.addEventListener("change",()=>{const x=found[Number(el.dataset.i)];el.checked?selected.add(x.key):selected.delete(x.key);buttons()}));
 $("count").textContent=found.length+" référence(s) affichée(s)";$("sources").textContent=lastSources.join(" · ");buttons()}
 $("selectAll").onclick=()=>{if(found.every(x=>selected.has(x.key)))selected.clear();else found.forEach(x=>selected.add(x.key));render()};
-$("search").onclick=async()=>{const q=$("q").value.trim();if(q.length<3){say("Saisissez au moins trois caractères.","error");return}const b=$("search");b.disabled=true;b.textContent="Recherche…";found=[];selected.clear();lastSources=[];render();say("Interrogation des bases documentaires…");const n=Number($("limit").value),mode=$("source").value,t=[];if(mode!=="crossref")t.push(["Europe PMC / PubMed",searchE(q,n)]);if(mode!=="epmc")t.push(["Crossref",searchC(q,n)]);const r=await Promise.allSettled(t.map(x=>x[1]));let errors=[];r.forEach((x,i)=>{if(x.status==="fulfilled"){found.push(...x.value);lastSources.push(t[i][0]+": "+x.value.length)}else errors.push(t[i][0]+": "+x.reason.message)});found=dedupe(found);found.sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));found=found.slice(0,n*2);render();say(errors.length?(found.length?"Résultats partiels. ":"")+"Bases indisponibles : "+errors.join(" | "):"Recherche terminée. Ouvrez les notices originales et sélectionnez les références utiles.",errors.length?"error":"info");b.disabled=false;b.textContent="Rechercher les publications"};
+$("search").onclick=async()=>{
+ const q=$("q").value.trim();if(q.length<3){say("Saisissez au moins trois caractères.","error");return}
+ const b=$("search");b.disabled=true;b.textContent="Recherche…";found=[];selected.clear();lastSources=[];render();say("Recherche en cours : interrogation des bases et essai de variantes bilingues…");
+ const n=Number($("limit").value),mode=$("source").value,t=[];
+ if(mode!=="crossref")t.push(["Europe PMC / PubMed",searchE(q,n)]);
+ if(mode!=="epmc")t.push(["Crossref",searchC(q,n)]);
+ try{
+  const r=await Promise.allSettled(t.map(x=>x[1]));let errors=[];
+  r.forEach((x,i)=>{if(x.status==="fulfilled"){found.push(...x.value);lastSources.push(t[i][0]+": "+x.value.length+" résultat(s)");const fn=t[i][0].startsWith("Europe")?searchE:searchC;if(fn.lastAttempts?.length)lastSources.push("Variantes "+t[i][0]+": "+fn.lastAttempts.join(" | "));}else errors.push(t[i][0]+": "+x.reason.message)});
+  found=dedupe(found);found.sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0));found=found.slice(0,n*2);render();
+  if(found.length)say(found.length+" référence(s) affichée(s). Les variantes de recherche ont été testées ; vérifiez chaque notice originale.",errors.length?"error":"info");
+  else say("Aucun résultat trouvé avec les bases interrogées. Vérifiez la connexion, essayez des termes anglais ou retirez temporairement les années et le type de publication. Détails : "+(errors.join(" | ")||lastSources.join(" ; ")), "error");
+ }catch(e){say("La recherche a échoué : "+e.message,"error")}
+ finally{b.disabled=false;b.textContent="Rechercher les publications"}
+};
 $("clear").onclick=()=>{$("q").value="";$("from").value="";$("to").value="";found=[];selected.clear();lastSources=[];render();say("Recherche effacée.")};
 function chosen(){return found.filter(x=>selected.has(x.key))}
 function clean(s){return String(s||"").replace(/[{}\\]/g," ").replace(/\s+/g," ").trim()}
