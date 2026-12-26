@@ -279,6 +279,7 @@ footer a{color:var(--gold)}
         <option>Enquête nationale</option>
         <option>Base de données</option>
         <option>Institution</option>
+        <option>Portail institutionnel</option>
         <option>Rapport</option>
         <option>Observatoire</option>
         <option>Portail documentaire</option>
@@ -410,7 +411,7 @@ footer a{color:var(--gold)}
   </section>
 
   <p class="small" style="margin-top:22px">
-    Version de l'interface : 1.0 · Base documentaire externe :
+    Version de l'interface : 1.1 · Base documentaire externe :
     repertoire-afrique.json
   </p>
 </main>
@@ -690,7 +691,7 @@ function render(){
   filteredSources=filtered;
 
   const verified=sources.filter(s=>s.status==="verifiee");
-  const countriesWithSources=new Set(sources.map(s=>s.country).filter(Boolean));
+  const countriesWithSources=new Set(sources.map(s=>s.country).filter(country=>allCountries.some(item=>item.country===country)));
 
   $("statSources").textContent=sources.length;
   $("statVerified").textContent=verified.length;
