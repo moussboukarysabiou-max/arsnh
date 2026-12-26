@@ -1,9 +1,0 @@
-name = "arsnh-candidature-api"
-main = "./assistant-candidature-worker.js"
-compatibility_date = "2026-12-26"
-
-workers_dev = true
-
-[vars]
-ALLOWED_ORIGIN = "https://moussboukarysabiou-max.github.io"
-SUPABASE_URL = "https://srygxdxahdlypgylvkvx.supabase.co"
