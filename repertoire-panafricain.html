@@ -94,6 +94,10 @@ main{max-width:1350px;margin:30px auto;padding:0 20px}
 .country-card span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}
 .country-card span:last-child{color:var(--green2);font-weight:700}
 .coverage-note{font-size:12px;color:var(--muted);margin-top:10px}
+.domain-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
+.domain-shortcut{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:68px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--green);text-align:left;font-weight:700}
+.domain-shortcut span{font-size:11px;font-weight:400;color:var(--muted)}
+.domain-shortcut:hover,.domain-shortcut:focus-visible,.domain-shortcut[aria-pressed="true"]{border-color:var(--green2);background:#edf5ef;outline:2px solid #c4d8ca}
 .filters{
   display:grid;
   grid-template-columns:2fr repeat(3,1fr);
@@ -281,12 +285,16 @@ footer a{color:var(--gold)}
       </select>
       <select id="domainFilter">
         <option value="">Tous les domaines</option>
-        <option>Nutrition</option>
-        <option>Santé</option>
         <option>Agriculture</option>
-        <option>Sécurité alimentaire</option>
         <option>Démographie et statistiques</option>
+        <option>Eau, hygiène et assainissement</option>
+        <option>Économie et politiques publiques</option>
+        <option>Enfance</option>
+        <option>Nutrition</option>
+        <option>Protection sociale</option>
         <option>Recherche scientifique</option>
+        <option>Santé</option>
+        <option>Sécurité alimentaire</option>
       </select>
     </div>
 
@@ -345,8 +353,21 @@ footer a{color:var(--gold)}
     </div>
   </section>
 
-  <h2 class="section-title">Domaines documentaires</h2>
+  <h2 class="section-title">Explorer par domaine dans toute l’Afrique</h2>
+  <p class="section-intro">Choisissez un domaine pour afficher les fiches correspondantes dans l’ensemble des 54 pays et les ressources continentales ou multipays indexées. Les nombres indiquent des fiches, pas des pays distincts.</p>
   <section class="panel">
+    <div class="domain-shortcuts" id="domainShortcuts" aria-label="Accès rapide aux domaines documentaires">
+      <button type="button" class="domain-shortcut" data-domain="Agriculture" aria-pressed="false">Agriculture<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Sécurité alimentaire" aria-pressed="false">Sécurité alimentaire<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Démographie et statistiques" aria-pressed="false">Démographie et statistiques<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Nutrition" aria-pressed="false">Nutrition<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Santé" aria-pressed="false">Santé<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Recherche scientifique" aria-pressed="false">Recherche scientifique<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Eau, hygiène et assainissement" aria-pressed="false">Eau, hygiène et assainissement<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Enfance" aria-pressed="false">Enfance<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Protection sociale" aria-pressed="false">Protection sociale<span>Voir les fiches</span></button>
+      <button type="button" class="domain-shortcut" data-domain="Économie et politiques publiques" aria-pressed="false">Économie et politiques publiques<span>Voir les fiches</span></button>
+    </div>
     <div class="pills">
       <span class="pill">Nutrition humaine</span>
       <span class="pill">Malnutrition aiguë et chronique</span>
@@ -780,6 +801,13 @@ function render(){
   const nationalVerifiedCountries=new Set(sources.filter(s=>s.status==="verifiee"&&!["institution","portail institutionnel"].includes(normalize(s.type))&&allCountries.some(c=>c.country===s.country)).map(s=>s.country));
   $("statNationalVerified").textContent=nationalVerifiedCountries.size;
   $("resultCount").textContent=filtered.length+" ressource(s) trouvée(s)";
+  document.querySelectorAll(".domain-shortcut").forEach(button=>{
+    const domain=button.dataset.domain;
+    const count=sources.filter(source=>(source.domains||[]).includes(domain)).length;
+    button.setAttribute("aria-pressed",String($("domainFilter").value===domain));
+    const countLabel=button.querySelector("span");
+    if(countLabel) countLabel.textContent=count+" fiche(s) indexée(s)";
+  });
 
   const container=$("results");
   container.replaceChildren();
@@ -870,6 +898,20 @@ initializeCountries();
 $("applyFilters").addEventListener("click",render);
 $("resetFilters").addEventListener("click",resetFilters);
 $("exportCsv").addEventListener("click",exportCSV);
+
+document.querySelectorAll(".domain-shortcut").forEach(button=>{
+  button.addEventListener("click",()=>{
+    $("domainFilter").value=button.dataset.domain;
+    $("countryFilter").value="";
+    $("regionFilter").value="";
+    $("typeFilter").value="";
+    $("statusFilter").value="";
+    $("yearFilter").value="";
+    $("search").value="";
+    render();
+    $("explorer").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
 
 loadDatabase();
 </script>
