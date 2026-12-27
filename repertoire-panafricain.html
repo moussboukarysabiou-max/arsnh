@@ -91,7 +91,8 @@ main{max-width:1350px;margin:30px auto;padding:0 20px}
 .country-card{display:block;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);cursor:pointer}
 .country-card:hover,.country-card:focus-visible{border-color:var(--green2);background:#f3f7f4}
 .country-card strong{display:block;color:var(--green);font-size:14px}
-.country-card span{display:block;color:var(--muted);font-size:11px}
+.country-card span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}
+.country-card span:last-child{color:var(--green2);font-weight:700}
 .coverage-note{font-size:12px;color:var(--muted);margin-top:10px}
 .filters{
   display:grid;
@@ -727,11 +728,18 @@ function renderCountryDirectory(){
   const sorted=[...countryDirectory].sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
   sorted.forEach(country=>{
     const name=canonicalCountry(country.name);
-    const count=sources.filter(source=>source.country===name).length;
+    const countrySources=sources.filter(source=>source.country===name);
+    const verifiedResources=countrySources.filter(source=>source.status==="verifiee" && !["institution","portail institutionnel"].includes(normalize(source.type)));
+    const institutions=countrySources.filter(source=>["institution","portail institutionnel"].includes(normalize(source.type)));
+    const institutionName=institutions[0]?.institution || institutions[0]?.name || "Institution nationale à préciser";
+    const detail=verifiedResources.length
+      ? verifiedResources.length+" ressource(s) documentaire(s) vérifiée(s)"
+      : "Portail institutionnel indexé · enquêtes à documenter";
     const button=document.createElement("button");
     button.type="button";
     button.className="country-card";
-    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+count+" fiche(s) nationale(s) indexée(s) · "+escapeHtml(country.region||"Région non précisée")+"</span>";
+    button.setAttribute("aria-label","Filtrer les ressources pour "+name);
+    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+escapeHtml(country.region||"Région non précisée")+"</span><span>"+escapeHtml(institutionName)+"</span><span>"+escapeHtml(detail)+"</span>";
     button.addEventListener("click",()=>{
       $("countryFilter").value=name;
       $("regionFilter").value="";
