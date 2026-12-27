@@ -479,6 +479,20 @@ function normalize(value){
     .trim();
 }
 
+function canonicalCountry(value){
+  const key=normalize(value).replace(/[’']/g,"").replace(/\s+/g," ");
+  const aliases={
+    "ethiopia":"Éthiopie",
+    "tanzania":"Tanzanie",
+    "chad":"Tchad",
+    "cote divoire":"Côte d'Ivoire",
+    "cote d ivoire":"Côte d'Ivoire",
+    "ivory coast":"Côte d'Ivoire"
+  };
+  if(aliases[key]) return aliases[key];
+  return allCountries.find(item=>normalize(item.country)===key)?.country || String(value ?? "").trim();
+}
+
 function escapeHtml(value){
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;",
@@ -532,6 +546,8 @@ async function loadDatabase(){
 
     sources=data.sources.map((source,index)=>({
       ...source,
+      country:canonicalCountry(source.country),
+      coverageCountries:Array.isArray(source.coverageCountries)?source.coverageCountries.map(canonicalCountry):[],
       id:source.id || "source-"+(index+1),
       region:source.region || getRegion(source.country),
       domains:Array.isArray(source.domains)?source.domains:[],
