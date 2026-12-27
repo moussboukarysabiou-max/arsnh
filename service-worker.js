@@ -1,48 +1,49 @@
-/* ARSNH — Service worker hors ligne
-   Les pages et fichiers de base sont préchargés à l'installation.
-   Les ressources consultées ensuite sont conservées automatiquement.
-*/
-const APP_ROOT = "/arsnh/";
+/* ARSNH — Service worker PWA hors connexion, version 8 */
+"use strict";
+const ROOT = "/arsnh/";
 const CACHE_PREFIX = "arsnh-offline-";
-const CACHE_NAME = CACHE_PREFIX + "v7";
+const CACHE_NAME = CACHE_PREFIX + "v8";
+const CORE = [
+  "", "index.html", "manifest.json", "offline.html", "logo_EwMO.svg",
+  "arsnh-visual.css", "arsnh-visual.js", "navigation-retour.js",
+  "a-propos.html", "formations.html", "recherche-scientifique.html",
+  "skills.html", "ressources.html", "contact.html",
+  "laboratoire-donnees.html", "outils-calcul.html",
+  "evaluation-anthropometrique.html", "diversite-alimentaire.html",
+  "data-hub.html", "repertoire-panafricain.html", "repertoire-afrique.json",
+  "plateforme-attestations.html", "analyse-descriptive.html",
+  "portail-arsnh.html", "espace-pedagogique.html", "nutriverse-africa.html",
+  "acsp.html", "arsnh-services.html", "verifier-attestation.html",
+  "academie-arsnh.html", "centre-connaissances.html",
+  "module-03.html", "module-04.html", "module-05.html", "module-07.html",
+  "bibliotheque-videos.html", "domaines-scientifiques.html",
+  "portail-scientifique.html", "charte-scientifique.html",
+  "bibliotheque-references.html", "enseignements.html",
+  "boite-a-outils.html", "references-oms.js", "demande-attestation.html",
+  "boite-a-outils-methodologiques.html", "module-direct.js"
+].map(path => ROOT + path);
 
-const CORE_FILES = [
-  APP_ROOT,
-  APP_ROOT + "index.html",
-  APP_ROOT + "manifest.json",
-  APP_ROOT + "offline.html",
-  APP_ROOT + "a-propos.html",
-  APP_ROOT + "formations.html",
-  APP_ROOT + "recherche-scientifique.html",
-  APP_ROOT + "skills.html",
-  APP_ROOT + "ressources.html",
-  APP_ROOT + "contact.html",
-  APP_ROOT + "laboratoire-donnees.html",
-  APP_ROOT + "outils-calcul.html",
-  APP_ROOT + "evaluation-anthropometrique.html",
-  APP_ROOT + "diversite-alimentaire.html",
-  APP_ROOT + "data-hub.html",
-  APP_ROOT + "repertoire-panafricain.html",
-  APP_ROOT + "repertoire-afrique.json",
-  APP_ROOT + "plateforme-attestations.html",
-  APP_ROOT + "navigation-retour.js",
-  APP_ROOT + "arsnh-visual.js"
-];
+const EXTERNAL_HOSTS = new Set([
+  "cdn.jsdelivr.net", "cdnjs.cloudflare.com",
+  "fonts.googleapis.com", "fonts.gstatic.com"
+]);
+
+async function cacheCore() {
+  const cache = await caches.open(CACHE_NAME);
+  const results = await Promise.allSettled(CORE.map(async url => {
+    const response = await fetch(url, { cache: "reload" });
+    if (!response.ok) throw new Error("HTTP " + response.status + " — " + url);
+    await cache.put(url, response);
+  }));
+  return {
+    cached: results.filter(x => x.status === "fulfilled").length,
+    failed: results.filter(x => x.status === "rejected").length
+  };
+}
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    // Une ressource indisponible ne doit pas empêcher toute l'installation.
-    await Promise.allSettled(CORE_FILES.map(async path => {
-      try {
-        const response = await fetch(path, { cache: "reload" });
-        if (response.ok && response.type === "basic") {
-          await cache.put(path, response);
-        }
-      } catch (error) {
-        console.warn("ARSNH : ressource non préchargée", path, error);
-      }
-    }));
+    await cacheCore();
     await self.skipWaiting();
   })());
 });
@@ -58,73 +59,96 @@ self.addEventListener("activate", event => {
 });
 
 self.addEventListener("message", event => {
-  if (event.data === "SKIP_WAITING") self.skipWaiting();
-  if (event.data === "ARSNH_CLEAR_OFFLINE_CACHE") {
-    event.waitUntil(caches.delete(CACHE_NAME));
+  if (event.data === "SKIP_WAITING") {
+    self.skipWaiting();
+    return;
+  }
+  if (event.data === "ARSNH_PRECACHE") {
+    event.waitUntil((async () => {
+      const result = await cacheCore();
+      if (event.source) event.source.postMessage({
+        type: "ARSNH_PRECACHE_DONE",
+        cached: result.cached,
+        failed: result.failed
+      });
+    })());
   }
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
-
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin ||
-      !url.pathname.startsWith(APP_ROOT)) return;
 
-  const isNavigation = request.mode === "navigate";
-  const isStatic = /\.(?:html|css|js|json|svg|png|jpe?g|webp|ico|woff2?|pdf|csv|xlsx?)$/i.test(url.pathname);
-  if (!isNavigation && !isStatic) return;
+  // Cache hors-ligne des bibliothèques CDN utilisées par les outils.
+  if (url.origin !== self.location.origin) {
+    if (!EXTERNAL_HOSTS.has(url.hostname) ||
+        !["script", "style", "font"].includes(request.destination)) return;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(request);
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response && (response.ok || response.type === "opaque")) {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (_) {
+        return new Response("Bibliothèque non disponible hors connexion. Ouvrez cette fonction une fois avec Internet.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+    })());
+    return;
+  }
+
+  if (!url.pathname.startsWith(ROOT)) return;
+  const navigation = request.mode === "navigate";
+  const staticAsset = /\.(?:html|css|js|json|svg|png|jpe?g|webp|ico|woff2?|pdf|csv|xlsx?)$/i.test(url.pathname);
+  if (!navigation && !staticAsset) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
 
-    if (isNavigation) {
+    if (navigation) {
       try {
         const response = await fetch(request);
         if (response && response.ok) {
           await cache.put(request, response.clone());
           return response;
         }
-      } catch (_) {
-        // Réseau absent : utiliser la copie locale.
-      }
-      const cachedPage = await cache.match(request, { ignoreSearch: true });
-      if (cachedPage) return cachedPage;
-      const rootPage = await cache.match(APP_ROOT);
-      if (rootPage) return rootPage;
-      const offlinePage = await cache.match(APP_ROOT + "offline.html");
-      if (offlinePage) return offlinePage;
-      return new Response("ARSNH est hors ligne. Reconnectez-vous pour charger cette page.", {
-        status: 503,
-        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      } catch (_) {}
+      const cached = await cache.match(request, { ignoreSearch: true });
+      if (cached) return cached;
+      const home = await cache.match(ROOT) || await cache.match(ROOT + "index.html");
+      if (home) return home;
+      const offline = await cache.match(ROOT + "offline.html");
+      if (offline) return offline;
+      return new Response("ARSNH est hors connexion. Retournez à l'accueil ou reconnectez-vous.", {
+        status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
     }
 
-    // Fichiers statiques : réponse locale immédiate, mise à jour réseau ensuite.
     const cached = await cache.match(request, { ignoreSearch: true });
     if (cached) {
+      // Actualisation silencieuse en arrière-plan ; ne bloque jamais l'accès hors ligne.
       event.waitUntil((async () => {
         try {
           const fresh = await fetch(request);
-          if (fresh && fresh.ok && fresh.type === "basic") {
-            await cache.put(request, fresh.clone());
-          }
+          if (fresh && fresh.ok) await cache.put(request, fresh.clone());
         } catch (_) {}
       })());
       return cached;
     }
-
     try {
       const response = await fetch(request);
-      if (response && response.ok && response.type === "basic") {
-        await cache.put(request, response.clone());
-      }
+      if (response && response.ok) await cache.put(request, response.clone());
       return response;
     } catch (_) {
-      return new Response("Cette ressource n'est pas encore disponible hors connexion. Ouvrez-la une fois avec Internet pour la conserver sur cet appareil.", {
-        status: 503,
-        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      return new Response("Cette ressource n'a pas encore été enregistrée. Connectez-vous et ouvrez-la une fois pour l'utiliser hors ligne.", {
+        status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
     }
   })());
