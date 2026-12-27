@@ -24,7 +24,7 @@ function walk(dir, out = []) {
   page.setDefaultNavigationTimeout(12000);
   for (const file of files) {
     const errors = [];
-    const onError = error => errors.push(error.message);
+    const onError = error => errors.push(error.stack || error.message);
     page.on("pageerror", onError);
     try {
       const response = await page.goto(BASE + "/" + file, { waitUntil: "domcontentloaded" });
