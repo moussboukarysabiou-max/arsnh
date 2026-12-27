@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>ARSNH — Mode hors connexion</title>
+<style>
+:root{color-scheme:light;--green:#173b32;--gold:#d8a94e}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f6f1;color:#26352e;font:16px/1.6 system-ui,sans-serif}
+main{max-width:560px;padding:36px;background:white;border-radius:20px;box-shadow:0 12px 40px #173b3218;text-align:center}
+.mark{width:64px;height:64px;margin:0 auto 18px;border-radius:18px;background:var(--green);color:white;display:grid;place-items:center;font-weight:800;font-size:21px}
+h1{color:var(--green);font-size:25px;line-height:1.2}p{color:#59675f}
+a,button{display:inline-block;margin:8px 5px;padding:12px 18px;border:0;border-radius:9px;background:var(--green);color:white;text-decoration:none;font-weight:700;cursor:pointer}
+button{background:var(--gold);color:var(--green)}
+small{display:block;margin-top:16px;color:#778078}
+</style>
+</head>
+<body><main>
+<div class="mark">ARSNH</div>
+<h1>Vous êtes actuellement hors connexion</h1>
+<p>La page demandée n'a pas encore été enregistrée sur cet appareil. Les pages ARSNH déjà consultées et les outils préchargés restent accessibles.</p>
+<a href="/arsnh/">Retourner à l'accueil</a>
+<button onclick="location.reload()">Réessayer</button>
+<small>Reconnectez-vous puis ouvrez la page souhaitée une fois pour la rendre disponible hors ligne.</small>
+</main></body></html>
