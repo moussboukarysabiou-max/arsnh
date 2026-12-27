@@ -4,6 +4,62 @@ const ROOT = "/arsnh/";
 const CACHE_PREFIX = "arsnh-offline-";
 const CACHE_NAME = CACHE_PREFIX + "v8";
 const CORE = [
+  "/arsnh/",
+  "/arsnh/index.html",
+  "/arsnh/manifest.json",
+  "/arsnh/offline.html",
+  "/arsnh/logo_EwMO.svg",
+  "/arsnh/icon-192.png",
+  "/arsnh/icon-512.png",
+  "/arsnh/arsnh-visual.css",
+  "/arsnh/arsnh-visual.js",
+  "/arsnh/navigation-retour.js",
+  "/arsnh/a-propos.html",
+  "/arsnh/formations.html",
+  "/arsnh/recherche-scientifique.html",
+  "/arsnh/skills.html",
+  "/arsnh/ressources.html",
+  "/arsnh/contact.html",
+  "/arsnh/laboratoire-donnees.html",
+  "/arsnh/outils-calcul.html",
+  "/arsnh/evaluation-anthropometrique.html",
+  "/arsnh/diversite-alimentaire.html",
+  "/arsnh/data-hub.html",
+  "/arsnh/repertoire-panafricain.html",
+  "/arsnh/repertoire-afrique.json",
+  "/arsnh/plateforme-attestations.html",
+  "/arsnh/analyse-descriptive.html",
+  "/arsnh/portail-arsnh.html",
+  "/arsnh/espace-pedagogique.html",
+  "/arsnh/nutriverse-africa.html",
+  "/arsnh/acsp.html",
+  "/arsnh/arsnh-services.html",
+  "/arsnh/verifier-attestation.html",
+  "/arsnh/academie-arsnh.html",
+  "/arsnh/centre-connaissances.html",
+  "/arsnh/module-03.html",
+  "/arsnh/module-04.html",
+  "/arsnh/module-05.html",
+  "/arsnh/module-07.html",
+  "/arsnh/bibliotheque-videos.html",
+  "/arsnh/domaines-scientifiques.html",
+  "/arsnh/portail-scientifique.html",
+  "/arsnh/charte-scientifique.html",
+  "/arsnh/bibliotheque-references.html",
+  "/arsnh/enseignements.html",
+  "/arsnh/boite-a-outils.html",
+  "/arsnh/references-oms.js",
+  "/arsnh/demande-attestation.html",
+  "/arsnh/boite-a-outils-methodologiques.html",
+  "/arsnh/module-direct.js",
+  "/arsnh/administration-credits-ia.html",
+  "/arsnh/recherche.html"
+];* ARSNH — Service worker PWA hors connexion, version 8 */
+"use strict";
+const ROOT = "/arsnh/";
+const CACHE_PREFIX = "arsnh-offline-";
+const CACHE_NAME = CACHE_PREFIX + "v8";
+const CORE = [
   "", "index.html", "manifest.json", "offline.html", "logo_EwMO.svg",
   "arsnh-visual.css", "arsnh-visual.js", "navigation-retour.js",
   "a-propos.html", "formations.html", "recherche-scientifique.html",
@@ -25,7 +81,8 @@ const CORE = [
 
 const EXTERNAL_HOSTS = new Set([
   "cdn.jsdelivr.net", "cdnjs.cloudflare.com",
-  "fonts.googleapis.com", "fonts.gstatic.com"
+  "fonts.googleapis.com", "fonts.gstatic.com",
+  "images.unsplash.com", "plus.unsplash.com"
 ]);
 
 async function cacheCore() {
@@ -83,7 +140,7 @@ self.addEventListener("fetch", event => {
   // Cache hors-ligne des bibliothèques CDN utilisées par les outils.
   if (url.origin !== self.location.origin) {
     if (!EXTERNAL_HOSTS.has(url.hostname) ||
-        !["script", "style", "font"].includes(request.destination)) return;
+        !["script", "style", "font", "image"].includes(request.destination)) return;
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request);
