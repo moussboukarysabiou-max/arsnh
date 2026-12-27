@@ -170,11 +170,13 @@ footer{
 footer a{color:var(--gold)}
 .hidden{display:none!important}
 @media(max-width:950px){
+  .domain-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .regions{grid-template-columns:repeat(3,1fr)}
   .filters{grid-template-columns:repeat(2,1fr)}
   .filters.second{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:650px){
+  .domain-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:repeat(2,1fr)}
   .results{grid-template-columns:1fr}
   .regions{grid-template-columns:repeat(2,1fr)}
