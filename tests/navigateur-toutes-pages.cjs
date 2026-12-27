@@ -38,7 +38,7 @@ function walk(dir, out = []) {
       if (!hrefs.includes("/arsnh/portail-arsnh.html") || !hrefs.includes("/arsnh/")) {
         failures.push({ file, check: "liens navigation", detail: JSON.stringify(hrefs) });
       }
-      const inlineSyntax = await page.locator("script:not([src])").evaluateAll(nodes => nodes.map((node, index) => { try { new Function(node.textContent); return null; } catch (error) { return { index, name: error.name, message: error.message, stack: error.stack || "" }; } }).filter(Boolean));
+      const inlineSyntax = await page.locator("script:not([src])").evaluateAll(nodes => nodes.filter(node => node.type !== "module").map((node, index) => { try { new Function(node.textContent); return null; } catch (error) { return { index, name: error.name, message: error.message, stack: error.stack || "" }; } }).filter(Boolean));
       if (inlineSyntax.length) failures.push({ file, check: "syntaxe script inline", detail: JSON.stringify(inlineSyntax) });
       if (errors.length) failures.push({ file, check: "erreur JavaScript", detail: errors.join(" | ") });
       console.log("OK " + file);
