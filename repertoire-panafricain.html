@@ -100,6 +100,7 @@ main{max-width:1350px;margin:30px auto;padding:0 20px}
 .country-domain-link:hover,.country-domain-link:focus-visible{border-color:var(--green2);background:#edf5ef}
 .country-domain-link em{font-style:normal;font-weight:700;white-space:nowrap}
 .country-domain-link .covered{color:#21623c}
+.country-domain-link .pending{color:#805b17}
 .country-domain-link .missing{color:#805b17}
 .coverage-note{font-size:12px;color:var(--muted);margin-top:10px}
 .domain-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
@@ -518,6 +519,7 @@ const allCountries = Object.entries(countryRegions)
 let sources = [];
 let filteredSources = [];
 let countryDirectory = [];
+let catalogDomains = [];
 
 const $ = id => document.getElementById(id);
 
@@ -595,6 +597,7 @@ async function loadDatabase(){
     }
 
     countryDirectory=Array.isArray(data.countries)?data.countries:[];
+    catalogDomains=Array.isArray(data.domains)?data.domains.filter(domain=>typeof domain==="string" && domain.trim()):[];
     sources=data.sources.map((source,index)=>({
       ...source,
       country:canonicalCountry(source.country),
@@ -763,11 +766,11 @@ function renderCountryDirectory(){
   if(!container) return;
   container.replaceChildren();
   const sorted=[...countryDirectory].sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
-  const auditDomains=[
-    "Agriculture","Démographie et statistiques","Eau, hygiène et assainissement",
-    "Économie et politiques publiques","Enfance","Nutrition",
-    "Protection sociale","Recherche scientifique","Santé","Sécurité alimentaire"
+  const auditDomains=catalogDomains.length?catalogDomains:[
+    "Nutrition","Santé","Agriculture","Sécurité alimentaire",
+    "Démographie et statistiques","Recherche scientifique"
   ];
+
   sorted.forEach(country=>{
     const name=canonicalCountry(country.name);
     const countrySources=sources.filter(source=>source.country===name);
@@ -779,13 +782,21 @@ function renderCountryDirectory(){
       ["institution","portail institutionnel"].includes(normalize(source.type))
     );
     const institutionName=institutions[0]?.institution || institutions[0]?.name || "Institution nationale à préciser";
-    const coveredDomains=auditDomains.filter(domain=>
-      verifiedResources.some(source=>(source.domains||[]).includes(domain))
-    );
+    const domainStates=auditDomains.map(domain=>{
+      const matching=countrySources.filter(source=>(source.domains||[]).includes(domain));
+      const verified=matching.some(source=>source.status==="verifiee" &&
+        !["institution","portail institutionnel"].includes(normalize(source.type)));
+      const institutional=matching.some(source=>["institution","portail institutionnel"].includes(normalize(source.type)));
+      const pending=matching.length>0;
+      return {domain,state:verified?"verified":institutional?"institution":pending?"pending":"missing",count:matching.length};
+    });
+    const verifiedDomainCount=domainStates.filter(item=>item.state==="verified").length;
+    const institutionalDomainCount=domainStates.filter(item=>item.state==="institution").length;
+    const pendingDomainCount=domainStates.filter(item=>item.state==="pending").length;
     const detail=verifiedResources.length
       ? verifiedResources.length+" ressource(s) documentaire(s) vérifiée(s)"
       : countrySources.length
-        ? "Point d'entrée institutionnel seulement · enquêtes à documenter"
+        ? "Point d'entrée institutionnel / ressources à contrôler"
         : "Aucune fiche nationale indexée · documentation à construire";
     const entry=document.createElement("div");
     entry.className="country-entry";
@@ -793,7 +804,7 @@ function renderCountryDirectory(){
     button.type="button";
     button.className="country-card";
     button.setAttribute("aria-label","Filtrer les ressources pour "+name);
-    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+escapeHtml(country.region||"Région non précisée")+"</span><span>"+escapeHtml(institutionName)+"</span><span>"+escapeHtml(detail)+"</span><span>"+coveredDomains.length+"/10 domaines avec au moins une fiche documentaire vérifiée</span>";
+    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+escapeHtml(country.region||"Région non précisée")+"</span><span>"+escapeHtml(institutionName)+"</span><span>"+escapeHtml(detail)+"</span><span>"+verifiedDomainCount+"/"+auditDomains.length+" domaines avec ressource vérifiée · "+institutionalDomainCount+" avec point d'entrée institutionnel · "+pendingDomainCount+" à contrôler</span>";
     button.addEventListener("click",()=>{
       $("countryFilter").value=name;
       $("regionFilter").value="";
@@ -805,20 +816,22 @@ function renderCountryDirectory(){
     const audit=document.createElement("details");
     audit.className="country-domain-audit";
     const summary=document.createElement("summary");
-    summary.textContent="État documentaire par domaine ("+coveredDomains.length+"/10)";
+    summary.textContent="État documentaire par domaine ("+verifiedDomainCount+"/"+auditDomains.length+" vérifiés)";
     audit.appendChild(summary);
     const grid=document.createElement("div");
     grid.className="country-domain-grid";
-    auditDomains.forEach(domain=>{
-      const isCovered=coveredDomains.includes(domain);
+    domainStates.forEach(item=>{
       const link=document.createElement("button");
       link.type="button";
       link.className="country-domain-link";
-      link.innerHTML="<span>"+escapeHtml(domain)+"</span><em class='"+(isCovered?"covered":"missing")+"'>"+(isCovered?"Documenté":"À documenter")+"</em>";
+      const label=item.state==="verified"?"Ressource vérifiée":item.state==="institution"?"Point d'entrée institutionnel":item.state==="pending"?"À vérifier":"À documenter";
+      const cssClass=item.state==="verified"?"covered":item.state==="missing"?"missing":"pending";
+      link.innerHTML="<span>"+escapeHtml(item.domain)+"</span><em class='"+cssClass+"'>"+label+"</em>";
+      link.title=item.count+" fiche(s) nationale(s) associée(s) à ce domaine";
       link.addEventListener("click",()=>{
         $("countryFilter").value=name;
         $("regionFilter").value="";
-        $("domainFilter").value=domain;
+        $("domainFilter").value=item.domain;
         $("typeFilter").value="";
         $("statusFilter").value="";
         $("yearFilter").value="";
