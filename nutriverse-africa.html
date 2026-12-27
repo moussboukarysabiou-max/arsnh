@@ -38,6 +38,7 @@
 <div class="module" data-module="food" tabindex="0" role="button"><div class="ico">🌾</div><b>FOODCHAIN INTELLIGENCE</b><span>Analyse des variables agricoles, alimentaires, prix et accès.</span></div>
 <div class="module" data-module="profile" tabindex="0" role="button"><div class="ico">👥</div><b>NUTRI-PROFILE</b><span>Profil d’une population par groupe et indicateur.</span></div>
 <div class="module" data-module="ttest" tabindex="0" role="button"><div class="ico">📐</div><b>WELCH TEST</b><span>Comparer les moyennes de deux groupes indépendants avec intervalle de confiance.</span></div>
+<div class="module" data-module="anova" tabindex="0" role="button"><div class="ico">📈</div><b>ANOVA DE WELCH</b><span>Comparer au moins trois groupes sans supposer des variances égales.</span></div>
 <div class="module" data-module="nonparam" tabindex="0" role="button"><div class="ico">📊</div><b>NON-PARAMETRIC LAB</b><span>Mann–Whitney ou Kruskal–Wallis avec correction des ex æquo.</span></div>
 <div class="module" data-module="graph" tabindex="0" role="button"><div class="ico">🕸️</div><b>KNOWLEDGE GRAPH</b><span>Table de relations croisées entre deux variables catégorielles.</span></div>
 <div class="module" data-module="forecast" tabindex="0" role="button"><div class="ico">📈</div><b>NUTRI-FORECAST</b><span>Tendance linéaire exploratoire sur une variable temporelle.</span></div>
@@ -50,7 +51,7 @@
 <div class="actions"><button class="btn" id="runModule" disabled>Exécuter la composante</button><button class="btn ghost" id="exportModule" disabled>Exporter le résultat CSV</button></div><div id="moduleResult" class="tablewrap" style="margin-top:16px"><div class="empty">Aucun module sélectionné. Les résultats seront calculés à partir du fichier importé.</div></div><p class="hint" id="moduleCaution">Les analyses sont exploratoires et locales. Elles ne constituent ni une validation épidémiologique ni une preuve causale.</p></section>
 <div class="notice" style="margin-top:18px"><b>Principe de rigueur :</b> une observation, une estimation, une projection et un scénario ne sont pas interchangeables. NUTRIVERSE les distinguera explicitement. L'empreinte de synchronisation nutritionnelle territoriale (ESNT) demeure une proposition de recherche à définir, tester et valider ; elle n'est pas encore un indicateur validé.</div>
 </main>
-<footer class="foot"><span><b>ARSNH — Académie de Recherche en Nutrition Humaine</b><br>La rigueur scientifique au service de la nutrition et de la santé des populations.</span><span>NUTRIVERSE AFRICA · Version pilote 1.5 · 28 décembre 2026<br><a href="index.html">Accueil ARSNH</a> · <a href="contact.html">Contact</a></span></footer>
+<footer class="foot"><span><b>ARSNH — Académie de Recherche en Nutrition Humaine</b><br>La rigueur scientifique au service de la nutrition et de la santé des populations.</span><span>NUTRIVERSE AFRICA · Version pilote 1.6 · 28 décembre 2026<br><a href="index.html">Accueil ARSNH</a> · <a href="contact.html">Contact</a></span></footer>
 <script>
 (function(){
 'use strict';
@@ -124,6 +125,7 @@ profile:['NUTRI-PROFILE','Distribution d’un indicateur numérique selon les gr
 graph:['KNOWLEDGE GRAPH','Matrice de contingence entre deux variables catégorielles ; association descriptive, pas causalité.'],
 ttest:['WELCH TEST','Comparaison de deux moyennes indépendantes avec variances inégales, p bilatérale et intervalle de confiance à 95 %.'],
 nonparam:['NON-PARAMETRIC LAB','Mann–Whitney pour deux groupes ou Kruskal–Wallis pour trois groupes et plus ; rangs moyens et correction des ex æquo.'],
+anova:['ANOVA DE WELCH','Comparaison globale de trois groupes ou plus avec correction pour variances inégales ; p-value par loi F.'],
 forecast:['NUTRI-FORECAST','Régression linéaire exploratoire Y = a + bX. À utiliser uniquement avec une variable temporelle numérique et des observations comparables.'],
 twin:['NUTRI-TWIN','Tableau de bord territorial multi-indicateurs avec effectifs et moyennes disponibles.'],
 policy:['POLICY SIMULATOR','Simulation mécanique d’une variation uniforme de la moyenne. Ce scénario ne prédit pas l’effet réel d’une politique.'],
@@ -187,6 +189,25 @@ H=12/(N*(N+1))*H-3*(N+1);H=Math.max(0,H/tieCorrection);const df=names.length-1,p
 outRows.push(['Test','Kruskal–Wallis (approximation chi-deux)'],['Statistique H corrigée des ex æquo',H],['Degrés de liberté',df],['p approximative',p],['Epsilon carré (estimation descriptive)',eps],['Précaution','Si résultat global notable, prévoir des comparaisons post-hoc corrigées ; indépendance des observations requise.']);
 }
 moduleExportRows=outRows;moduleTable(['Mesure','Résultat'],outRows);
+}
+else if(activeModule==='anova'){
+if(metric===null||group===null||metric===group){alert('Sélectionnez un indicateur numérique et une variable catégorielle.');return;}
+const samples=new Map();rows.forEach(r=>{const g=(r[group]||'').trim(),v=parseNum(r[metric]);if(g&&v!==null){if(!samples.has(g))samples.set(g,[]);samples.get(g).push(v);}});
+const names=[...samples.keys()].sort((a,b)=>a.localeCompare(b,'fr')).filter(g=>samples.get(g).length>=2);
+if(names.length<3){alert('Au moins trois groupes avec deux observations valides chacun sont requis.');return;}
+const stats=names.map(g=>{const a=samples.get(g),m=mean(a),v=a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1);return {g,n:a.length,m,v};});
+if(stats.some(s=>!(s.v>0))){alert('Variance nulle ou non définie dans un groupe : analyse interrompue.');return;}
+const k=stats.length,W=stats.reduce((s,x)=>s+x.n/x.v,0),wm=stats.reduce((s,x)=>s+(x.n/x.v)*x.m,0)/W;
+const A=stats.reduce((s,x)=>s+(x.n/x.v)*(x.m-wm)**2,0)/(k-1),B=stats.reduce((s,x)=>s+(1/(x.n-1))*(1-(x.n/x.v)/W)**2,0);
+const F=A/(1+2*(k-2)/(k*k-1)*B),df1=k-1,df2=(k*k-1)/(3*B);
+const lg=z=>{const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-lg(1-z);z-=1;let x=.99999999999980993;for(let i=0;i<p.length;i++)x+=p[i]/(z+i+1);const q=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(q)-q+Math.log(x);};
+const cf=(a,b,x)=>{const qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let hh=d;for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;hh*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const delta=d*c;hh*=delta;if(Math.abs(delta-1)<3e-14)break;}return hh;};
+const ib=(x,a,b)=>{if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lg(a+b)-lg(a)-lg(b)+a*Math.log(x)+b*Math.log1p(-x));return x<(a+1)/(a+b+2)?bt*cf(a,b,x)/a:1-bt*cf(b,a,1-x)/b;};
+const p=ib(df2/(df2+F),df2/2,df1/2);
+const out=[['Mesure','Résultat'],['Test','ANOVA de Welch'],['Variable numérique',headers[metric]],['Variable de groupe',headers[group]],['Nombre de groupes',k],['Statistique F',F],['Degrés de liberté numérateur',df1],['Degrés de liberté dénominateur',df2],['p-value approximative',p],['Moyenne pondérée',wm]];
+stats.forEach(s=>out.push(['Groupe : '+s.g,'n='+s.n+' ; moyenne='+s.m+' ; écart-type='+Math.sqrt(s.v)]));
+out.push(['Précaution','Indépendance requise ; vérifier distributions, valeurs extrêmes et plan de sondage. Le test global ne précise pas quels groupes diffèrent. Post-hoc non inclus.']);
+moduleExportRows=out;moduleTable(['Mesure','Résultat'],out);
 }
 else if(activeModule==='forecast'){if(metric===null||group===null||metric===group){alert('Sélectionnez une variable numérique comme indicateur et une variable numérique comme temps.');return;}const x=numCol(group),y=numCol(metric),pts=x.map((v,i)=>({x:v,y:y[i]})).filter(p=>p.x!==null&&p.y!==null);if(pts.length<3){alert('Au moins trois couples temps-indicateur valides sont nécessaires.');return;}const mx=mean(pts.map(p=>p.x)),my=mean(pts.map(p=>p.y)),den=pts.reduce((s,p)=>s+(p.x-mx)**2,0);if(!den){alert('La variable temporelle ne varie pas.');return;}const b=pts.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0)/den,a=my-b*mx,sst=pts.reduce((s,p)=>s+(p.y-my)**2,0),sse=pts.reduce((s,p)=>s+(p.y-(a+b*p.x))**2,0),r2=sst?1-sse/sst:null,last=Math.max(...pts.map(p=>p.x));out=[['Indicateur','Valeur'],['Modèle','Régression linéaire simple'],['Observations utilisées',pts.length],['Ordonnée à l’origine',a],['Pente par unité de temps',b],['R² descriptif',r2],['Dernière valeur temporelle',last],['Projection à +1 unité',a+b*(last+1)],['Projection à +2 unités',a+b*(last+2)],['Statut','Projection exploratoire non validée']];moduleExportRows=out;moduleTable(['Indicateur','Valeur'],out);}
 else if(activeModule==='policy'){if(metric===null){alert('Sélectionnez un indicateur numérique.');return;}const vals=numCol(metric),m=mean(vals),change=Number($('policyChange').value);if(m===null||!Number.isFinite(change)||change < -100||change>1000){alert('Vérifiez la variation (entre -100 % et +1000 %) et les données numériques.');return;}out=[['Indicateur','Valeur'],['Variable',headers[metric]],['Moyenne observée',m],['Variation hypothétique (%)',change],['Valeur simulée',m*(1+change/100)],['Écart absolu simulé',m*change/100],['Statut','Scénario arithmétique — pas une prévision d’impact']];moduleExportRows=out;moduleTable(['Indicateur','Valeur'],out);}
