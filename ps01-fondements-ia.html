@@ -39,4 +39,5 @@ const qbox=document.getElementById('quiz');
 qs.forEach((q,i)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.innerHTML='<b>Question '+(i+1)+' — '+q[0]+'</b>';d.appendChild(p);q[1].forEach((a,j)=>{const l=document.createElement('label');l.innerHTML='<input type="radio" name="q'+i+'" value="'+j+'"> '+a;d.appendChild(l)});const ex=document.createElement('div');ex.id='exp'+i;ex.className='meta';ex.style.color='#66736b';d.appendChild(ex);qbox.appendChild(d)});
 function grade(){let n=0,answered=0;qs.forEach((q,i)=>{const v=document.querySelector('input[name="q'+i+'"]:checked');const e=document.getElementById('exp'+i);if(v){answered++;if(Number(v.value)===q[2])n++;}e.textContent=(v&&Number(v.value)===q[2]?'Correct. ':'À revoir. ')+q[3]});document.getElementById('score').textContent='Résultat : '+n+'/'+qs.length+' — '+answered+'/'+qs.length+' réponses renseignées. Reprends les leçons associées aux erreurs.'}
 function copyPrompt(){navigator.clipboard?.writeText(document.getElementById('prompt').textContent).then(()=>document.getElementById('copyState').textContent=' — Prompt copié.').catch(()=>document.getElementById('copyState').textContent=' — Sélectionne et copie le texte manuellement.')}
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
