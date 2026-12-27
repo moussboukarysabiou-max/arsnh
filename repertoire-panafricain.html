@@ -87,6 +87,12 @@ main{max-width:1350px;margin:30px auto;padding:0 20px}
 .region-card{padding:13px;text-align:center}
 .region-card strong{display:block;color:var(--green);font-size:14px}
 .region-card span{font-size:12px;color:var(--muted)}
+.country-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.country-card{display:block;width:100%;text-align:left;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);cursor:pointer}
+.country-card:hover,.country-card:focus-visible{border-color:var(--green2);background:#f3f7f4}
+.country-card strong{display:block;color:var(--green);font-size:14px}
+.country-card span{display:block;color:var(--muted);font-size:11px}
+.coverage-note{font-size:12px;color:var(--muted);margin-top:10px}
 .filters{
   display:grid;
   grid-template-columns:2fr repeat(3,1fr);
@@ -241,6 +247,12 @@ footer a{color:var(--gold)}
     <div class="region-card"><strong>Afrique de l'Est</strong><span>18 pays</span></div>
     <div class="region-card"><strong>Afrique australe</strong><span>5 pays</span></div>
   </section>
+  <h3 class="section-title">Les 54 pays africains</h3>
+  <p class="section-intro">Chaque pays est présent dans le périmètre du répertoire. Sélectionnez un pays pour afficher ses fiches nationales et les ressources continentales ou multipays pertinentes.</p>
+  <section id="countryDirectory" class="country-directory" aria-label="Répertoire des 54 pays africains">
+    <p class="coverage-note">Chargement de la liste des pays…</p>
+  </section>
+  <p class="coverage-note">La présence d'un pays dans ce répertoire ne signifie pas que toutes les enquêtes, microdonnées ou séries d'indicateurs sont disponibles. Les ressources restent soumises aux conditions d'accès et de vérification indiquées dans chaque fiche.</p>
 
   <h2 class="section-title" id="explorer">Explorer les ressources documentaires</h2>
   <p class="section-intro">
@@ -468,6 +480,7 @@ const allCountries = Object.entries(countryRegions)
 
 let sources = [];
 let filteredSources = [];
+let countryDirectory = [];
 
 const $ = id => document.getElementById(id);
 
@@ -544,6 +557,7 @@ async function loadDatabase(){
       throw new Error("Structure JSON incorrecte : tableau sources absent.");
     }
 
+    countryDirectory=Array.isArray(data.countries)?data.countries:[];
     sources=data.sources.map((source,index)=>({
       ...source,
       country:canonicalCountry(source.country),
@@ -706,6 +720,34 @@ function createCard(source){
   return card;
 }
 
+function renderCountryDirectory(){
+  const container=$("countryDirectory");
+  if(!container) return;
+  container.replaceChildren();
+  const sorted=[...countryDirectory].sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
+  sorted.forEach(country=>{
+    const name=canonicalCountry(country.name);
+    const count=sources.filter(source=>source.country===name).length;
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="country-card";
+    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+count+" fiche(s) nationale(s) indexée(s) · "+escapeHtml(country.region||"Région non précisée")+"</span>";
+    button.addEventListener("click",()=>{
+      $("countryFilter").value=name;
+      $("regionFilter").value="";
+      render();
+      $("explorer").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    container.appendChild(button);
+  });
+  if(sorted.length!==54){
+    const note=document.createElement("p");
+    note.className="coverage-note";
+    note.textContent="Attention : "+sorted.length+" pays chargés sur les 54 pays attendus.";
+    container.appendChild(note);
+  }
+}
+
 /* =====================================================
    6. MISE À JOUR DES RÉSULTATS ET INDICATEURS
 ===================================================== */
@@ -719,6 +761,7 @@ function render(){
 
   $("statSources").textContent=sources.length;
   $("statVerified").textContent=verified.length;
+  renderCountryDirectory();
   $("statCountries").textContent=countriesWithSources.size;
   $("resultCount").textContent=filtered.length+" ressource(s) trouvée(s)";
 
