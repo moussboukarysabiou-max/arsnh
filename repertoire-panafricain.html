@@ -93,6 +93,14 @@ main{max-width:1350px;margin:30px auto;padding:0 20px}
 .country-card strong{display:block;color:var(--green);font-size:14px}
 .country-card span{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:3px}
 .country-card span:last-child{color:var(--green2);font-weight:700}
+.country-domain-audit{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+.country-domain-audit summary{font-size:11px}
+.country-domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.country-domain-link{display:flex;justify-content:space-between;gap:5px;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:10px;text-align:left}
+.country-domain-link:hover,.country-domain-link:focus-visible{border-color:var(--green2);background:#edf5ef}
+.country-domain-link em{font-style:normal;font-weight:700;white-space:nowrap}
+.country-domain-link .covered{color:#21623c}
+.country-domain-link .missing{color:#805b17}
 .coverage-note{font-size:12px;color:var(--muted);margin-top:10px}
 .domain-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}
 .domain-shortcut{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:68px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--green);text-align:left;font-weight:700}
@@ -170,6 +178,7 @@ footer{
 footer a{color:var(--gold)}
 .hidden{display:none!important}
 @media(max-width:950px){
+  .country-domain-grid{grid-template-columns:1fr}
   .domain-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
   .regions{grid-template-columns:repeat(3,1fr)}
   .filters{grid-template-columns:repeat(2,1fr)}
@@ -753,29 +762,74 @@ function renderCountryDirectory(){
   if(!container) return;
   container.replaceChildren();
   const sorted=[...countryDirectory].sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
+  const auditDomains=[
+    "Agriculture","Démographie et statistiques","Eau, hygiène et assainissement",
+    "Économie et politiques publiques","Enfance","Nutrition",
+    "Protection sociale","Recherche scientifique","Santé","Sécurité alimentaire"
+  ];
   sorted.forEach(country=>{
     const name=canonicalCountry(country.name);
     const countrySources=sources.filter(source=>source.country===name);
-    const verifiedResources=countrySources.filter(source=>source.status==="verifiee" && !["institution","portail institutionnel"].includes(normalize(source.type)));
-    const institutions=countrySources.filter(source=>["institution","portail institutionnel"].includes(normalize(source.type)));
+    const verifiedResources=countrySources.filter(source=>
+      source.status==="verifiee" &&
+      !["institution","portail institutionnel"].includes(normalize(source.type))
+    );
+    const institutions=countrySources.filter(source=>
+      ["institution","portail institutionnel"].includes(normalize(source.type))
+    );
     const institutionName=institutions[0]?.institution || institutions[0]?.name || "Institution nationale à préciser";
+    const coveredDomains=auditDomains.filter(domain=>
+      verifiedResources.some(source=>(source.domains||[]).includes(domain))
+    );
     const detail=verifiedResources.length
       ? verifiedResources.length+" ressource(s) documentaire(s) vérifiée(s)"
       : countrySources.length
         ? "Point d'entrée institutionnel seulement · enquêtes à documenter"
         : "Aucune fiche nationale indexée · documentation à construire";
+    const entry=document.createElement("div");
+    entry.className="country-entry";
     const button=document.createElement("button");
     button.type="button";
     button.className="country-card";
     button.setAttribute("aria-label","Filtrer les ressources pour "+name);
-    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+escapeHtml(country.region||"Région non précisée")+"</span><span>"+escapeHtml(institutionName)+"</span><span>"+escapeHtml(detail)+"</span>";
+    button.innerHTML="<strong>"+escapeHtml(name)+"</strong><span>"+escapeHtml(country.region||"Région non précisée")+"</span><span>"+escapeHtml(institutionName)+"</span><span>"+escapeHtml(detail)+"</span><span>"+coveredDomains.length+"/10 domaines avec au moins une fiche documentaire vérifiée</span>";
     button.addEventListener("click",()=>{
       $("countryFilter").value=name;
       $("regionFilter").value="";
       render();
       $("explorer").scrollIntoView({behavior:"smooth",block:"start"});
     });
-    container.appendChild(button);
+    entry.appendChild(button);
+
+    const audit=document.createElement("details");
+    audit.className="country-domain-audit";
+    const summary=document.createElement("summary");
+    summary.textContent="État documentaire par domaine ("+coveredDomains.length+"/10)";
+    audit.appendChild(summary);
+    const grid=document.createElement("div");
+    grid.className="country-domain-grid";
+    auditDomains.forEach(domain=>{
+      const isCovered=coveredDomains.includes(domain);
+      const link=document.createElement("button");
+      link.type="button";
+      link.className="country-domain-link";
+      link.innerHTML="<span>"+escapeHtml(domain)+"</span><em class='"+(isCovered?"covered":"missing")+"'>"+(isCovered?"Documenté":"À documenter")+"</em>";
+      link.addEventListener("click",()=>{
+        $("countryFilter").value=name;
+        $("regionFilter").value="";
+        $("domainFilter").value=domain;
+        $("typeFilter").value="";
+        $("statusFilter").value="";
+        $("yearFilter").value="";
+        $("search").value="";
+        render();
+        $("explorer").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      grid.appendChild(link);
+    });
+    audit.appendChild(grid);
+    entry.appendChild(audit);
+    container.appendChild(entry);
   });
   if(sorted.length!==54){
     const note=document.createElement("p");
