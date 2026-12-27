@@ -738,7 +738,9 @@ function renderCountryDirectory(){
     const institutionName=institutions[0]?.institution || institutions[0]?.name || "Institution nationale à préciser";
     const detail=verifiedResources.length
       ? verifiedResources.length+" ressource(s) documentaire(s) vérifiée(s)"
-      : "Portail institutionnel indexé · enquêtes à documenter";
+      : countrySources.length
+        ? "Point d'entrée institutionnel seulement · enquêtes à documenter"
+        : "Aucune fiche nationale indexée · documentation à construire";
     const button=document.createElement("button");
     button.type="button";
     button.className="country-card";
