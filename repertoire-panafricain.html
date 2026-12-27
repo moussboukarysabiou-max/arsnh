@@ -677,7 +677,10 @@ function sourceMatches(source){
 
   const matchesQuery=!query || normalize(searchable).includes(query);
   const matchesRegion=!region || source.region===region || source.region==="Afrique";
-  const matchesCountry=!country || source.country===country || source.country==="Afrique" || source.country==="Multi-pays" || (source.coverageCountries||[]).includes(country);
+  const listedCoverage=Array.isArray(source.coverageCountries)?source.coverageCountries:[];
+  const matchesCountry=!country || (listedCoverage.length>0
+    ? listedCoverage.some(item=>canonicalCountry(item)===country)
+    : source.country===country || source.country==="Afrique" || source.country==="Multi-pays");
   const matchesDomain=!domain || source.domains.includes(domain);
   const matchesType=!type || source.type===type;
   const matchesStatus=!status || source.status===status;
