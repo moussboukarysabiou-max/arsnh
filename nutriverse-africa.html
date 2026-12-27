@@ -38,6 +38,7 @@
 <div class="module" data-module="food" tabindex="0" role="button"><div class="ico">🌾</div><b>FOODCHAIN INTELLIGENCE</b><span>Analyse des variables agricoles, alimentaires, prix et accès.</span></div>
 <div class="module" data-module="profile" tabindex="0" role="button"><div class="ico">👥</div><b>NUTRI-PROFILE</b><span>Profil d’une population par groupe et indicateur.</span></div>
 <div class="module" data-module="ttest" tabindex="0" role="button"><div class="ico">📐</div><b>WELCH TEST</b><span>Comparer les moyennes de deux groupes indépendants avec intervalle de confiance.</span></div>
+<div class="module" data-module="nonparam" tabindex="0" role="button"><div class="ico">📊</div><b>NON-PARAMETRIC LAB</b><span>Mann–Whitney ou Kruskal–Wallis avec correction des ex æquo.</span></div>
 <div class="module" data-module="graph" tabindex="0" role="button"><div class="ico">🕸️</div><b>KNOWLEDGE GRAPH</b><span>Table de relations croisées entre deux variables catégorielles.</span></div>
 <div class="module" data-module="forecast" tabindex="0" role="button"><div class="ico">📈</div><b>NUTRI-FORECAST</b><span>Tendance linéaire exploratoire sur une variable temporelle.</span></div>
 <div class="module" data-module="twin" tabindex="0" role="button"><div class="ico">🌐</div><b>NUTRI-TWIN</b><span>Tableau de bord comparatif multi-indicateurs par territoire.</span></div>
@@ -122,6 +123,7 @@ food:['FOODCHAIN INTELLIGENCE','Profil des indicateurs alimentaires ou agricoles
 profile:['NUTRI-PROFILE','Distribution d’un indicateur numérique selon les groupes observés.'],
 graph:['KNOWLEDGE GRAPH','Matrice de contingence entre deux variables catégorielles ; association descriptive, pas causalité.'],
 ttest:['WELCH TEST','Comparaison de deux moyennes indépendantes avec variances inégales, p bilatérale et intervalle de confiance à 95 %.'],
+nonparam:['NON-PARAMETRIC LAB','Mann–Whitney pour deux groupes ou Kruskal–Wallis pour trois groupes et plus ; rangs moyens et correction des ex æquo.'],
 forecast:['NUTRI-FORECAST','Régression linéaire exploratoire Y = a + bX. À utiliser uniquement avec une variable temporelle numérique et des observations comparables.'],
 twin:['NUTRI-TWIN','Tableau de bord territorial multi-indicateurs avec effectifs et moyennes disponibles.'],
 policy:['POLICY SIMULATOR','Simulation mécanique d’une variation uniforme de la moyenne. Ce scénario ne prédit pas l’effet réel d’une politique.'],
@@ -159,6 +161,32 @@ let lo=0,hi=100;for(let k=0;k<90;k++){const mid=(lo+hi)/2;if(tail(mid)>.05)lo=mi
 const diff=ma-mb;
 out=[['Mesure','Résultat'],['Groupe 1',levels[0]],['Effectif groupe 1',a.length],['Moyenne groupe 1',ma],['Écart-type groupe 1',Math.sqrt(va)],['Groupe 2',levels[1]],['Effectif groupe 2',b.length],['Moyenne groupe 2',mb],['Écart-type groupe 2',Math.sqrt(vb)],['Différence des moyennes (G1-G2)',diff],['Erreur standard Welch',se],['Statistique t',t],['Degrés de liberté Welch',df],['p bilatérale',p],['IC 95 % — borne basse',diff-crit*se],['IC 95 % — borne haute',diff+crit*se],['Méthode','Test t de Welch, variances non supposées égales'],['Précaution','Groupes indépendants requis ; vérifier plan de sondage, valeurs extrêmes et distribution.']];
 moduleExportRows=out;moduleTable(['Mesure','Résultat'],out);
+}
+else if(activeModule==='nonparam'){
+if(metric===null||group===null||metric===group){alert('Sélectionnez un indicateur numérique et une variable catégorielle.');return;}
+const samples=new Map();
+rows.forEach((r,i)=>{const g=(r[group]||'').trim(),v=parseNum(r[metric]);if(g&&v!==null){if(!samples.has(g))samples.set(g,[]);samples.get(g).push(v);}});
+const names=[...samples.keys()].sort((a,b)=>a.localeCompare(b,'fr')),all=[];
+names.forEach((g,gi)=>samples.get(g).forEach(v=>all.push({v,g,gi})));
+if(names.length<2||all.length<4){alert('Il faut au moins deux groupes et quatre observations numériques valides.');return;}
+const sorted=[...all].sort((a,b)=>a.v-b.v);let tieSum=0,rankSum=0;
+for(let i=0;i<sorted.length;){let j=i+1;while(j<sorted.length&&sorted[j].v===sorted[i].v)j++;const avg=((i+1)+j)/2,t=j-i;if(t>1)tieSum+=t**3-t;for(let k=i;k<j;k++){sorted[k].rank=avg;sorted[k].gi>=0&&(rankSum+=avg);}i=j;}
+const N=all.length,tieCorrection=1-tieSum/(N**3-N);
+if(tieCorrection<=0){alert('Toutes les valeurs sont identiques : test non informatif.');return;}
+const lg=z=>{const p=[676.5203681218851,-1259.1392167224028,771.3234287776531,-176.6150291621406,12.507343278686905,-0.13857109526572012,9.984369578019572e-6,1.5056327351493116e-7];if(z<.5)return Math.log(Math.PI)-Math.log(Math.sin(Math.PI*z))-lg(1-z);z-=1;let x=.99999999999980993;for(let i=0;i<p.length;i++)x+=p[i]/(z+i+1);const q=z+7.5;return .5*Math.log(2*Math.PI)+(z+.5)*Math.log(q)-q+Math.log(x);};
+const gammaQ=(a,x)=>{if(x<0||a<=0)return NaN;if(x===0)return 1;const gln=lg(a);if(x<a+1){let ap=a,sum=1/a,del=sum;for(let n=1;n<=500;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-14)break;}return Math.max(0,Math.min(1,1-sum*Math.exp(-x+a*Math.log(x)-gln)));}let b=x+1-a,c=1e300,d=1/Math.max(1e-300,b),hh=d;for(let n=1;n<=500;n++){const an=-n*(n-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;hh*=del;if(Math.abs(del-1)<1e-14)break;}return Math.max(0,Math.min(1,Math.exp(-x+a*Math.log(x)-gln)*hh));};
+const erf=z=>{const sign=z<0?-1:1,x=Math.abs(z),t=1/(1+.3275911*x),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return sign*y;};
+const outRows=[['Mesure','Résultat'],['Variable numérique',headers[metric]],['Variable de groupe',headers[group]],['Observations valides',N],['Correction des ex æquo',tieCorrection]];
+if(names.length===2){
+const n1=samples.get(names[0]).length,n2=samples.get(names[1]).length,r1=sorted.filter(x=>x.gi===0).reduce((s,x)=>s+x.rank,0),u1=r1-n1*(n1+1)/2,u2=n1*n2-u1,u=Math.min(u1,u2);
+const variance=n1*n2/12*((N+1)-tieSum/(N*(N-1))),z=(Math.abs(u1-n1*n2/2)-.5)/Math.sqrt(variance),p=1-(.5*(1+erf(Math.abs(z)/Math.SQRT2))-.5)*2;
+outRows.push(['Test','Mann–Whitney U (approximation normale)'],['Groupe 1',names[0]],['Effectif groupe 1',n1],['Groupe 2',names[1]],['Effectif groupe 2',n2],['U minimal',u],['Z avec correction de continuité',z],['p bilatérale approximative',Math.max(0,Math.min(1,2*(1-(.5*(1+erf(Math.abs(z)/Math.SQRT2))))))],['r bisérial (orientation groupe 1 vs 2)',1-2*u1/(n1*n2)],['Précaution','Approximation asymptotique ; petits échantillons : utiliser une p-value exacte validée.']);
+}else{
+let H=0;names.forEach((g,gi)=>{const n=samples.get(g).length,R=sorted.filter(x=>x.gi===gi).reduce((s,x)=>s+x.rank,0);H+=R*R/n;outRows.push(['Groupe '+g,'n='+n+' ; somme des rangs='+R]);});
+H=12/(N*(N+1))*H-3*(N+1);H=Math.max(0,H/tieCorrection);const df=names.length-1,p=gammaQ(df/2,H/2),eps=Math.max(0,(H-names.length+1)/(N-names.length));
+outRows.push(['Test','Kruskal–Wallis (approximation chi-deux)'],['Statistique H corrigée des ex æquo',H],['Degrés de liberté',df],['p approximative',p],['Epsilon carré (estimation descriptive)',eps],['Précaution','Si résultat global notable, prévoir des comparaisons post-hoc corrigées ; indépendance des observations requise.']);
+}
+moduleExportRows=outRows;moduleTable(['Mesure','Résultat'],outRows);
 }
 else if(activeModule==='forecast'){if(metric===null||group===null||metric===group){alert('Sélectionnez une variable numérique comme indicateur et une variable numérique comme temps.');return;}const x=numCol(group),y=numCol(metric),pts=x.map((v,i)=>({x:v,y:y[i]})).filter(p=>p.x!==null&&p.y!==null);if(pts.length<3){alert('Au moins trois couples temps-indicateur valides sont nécessaires.');return;}const mx=mean(pts.map(p=>p.x)),my=mean(pts.map(p=>p.y)),den=pts.reduce((s,p)=>s+(p.x-mx)**2,0);if(!den){alert('La variable temporelle ne varie pas.');return;}const b=pts.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0)/den,a=my-b*mx,sst=pts.reduce((s,p)=>s+(p.y-my)**2,0),sse=pts.reduce((s,p)=>s+(p.y-(a+b*p.x))**2,0),r2=sst?1-sse/sst:null,last=Math.max(...pts.map(p=>p.x));out=[['Indicateur','Valeur'],['Modèle','Régression linéaire simple'],['Observations utilisées',pts.length],['Ordonnée à l’origine',a],['Pente par unité de temps',b],['R² descriptif',r2],['Dernière valeur temporelle',last],['Projection à +1 unité',a+b*(last+1)],['Projection à +2 unités',a+b*(last+2)],['Statut','Projection exploratoire non validée']];moduleExportRows=out;moduleTable(['Indicateur','Valeur'],out);}
 else if(activeModule==='policy'){if(metric===null){alert('Sélectionnez un indicateur numérique.');return;}const vals=numCol(metric),m=mean(vals),change=Number($('policyChange').value);if(m===null||!Number.isFinite(change)||change < -100||change>1000){alert('Vérifiez la variation (entre -100 % et +1000 %) et les données numériques.');return;}out=[['Indicateur','Valeur'],['Variable',headers[metric]],['Moyenne observée',m],['Variation hypothétique (%)',change],['Valeur simulée',m*(1+change/100)],['Écart absolu simulé',m*change/100],['Statut','Scénario arithmétique — pas une prévision d’impact']];moduleExportRows=out;moduleTable(['Indicateur','Valeur'],out);}
