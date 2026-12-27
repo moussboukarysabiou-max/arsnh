@@ -2,7 +2,7 @@
   "metadata": {
     "title": "Répertoire panafricain des données en nutrition et santé",
     "institution": "ARSNH",
-    "version": "1.6.0",
+    "version": "1.6.1",
     "language": "fr",
     "geographic_scope": "Afrique",
     "country_count": 54,
@@ -18,46 +18,124 @@
     "quality_control": {
       "country_records": 54,
       "unique_iso3_codes": 54,
-      "total_source_records": 135,
-      "verified_source_records": 66,
-      "source_records_requiring_review": 69,
-      "countries_with_at_least_one_verified_non_institutional_resource": 16,
-      "countries_with_only_institutional_entry": 38,
-      "records_without_confirmed_http_url": [
+      "source_records": 135,
+      "source_status_counts": {
+        "verifiee": 66,
+        "a_verifier": 69
+      },
+      "country_documentation_status_counts": {
+        "ressource_documentaire_verifiee": 19,
+        "point_entree_institutionnel_seulement": 35
+      },
+      "countries_with_verified_national_documentary_resource": 19,
+      "countries_with_only_institutional_entry": 35,
+      "countries_with_unverified_noninstitutional_resource": 0,
+      "countries_without_national_record": 0,
+      "source_records_missing_last_verified_date": [
+        "PAN-DHS-PROGRAM",
+        "PAN-UNICEF-MICS",
+        "PAN-FAOSTAT",
+        "PAN-WHO-GHO",
+        "PAN-WB-DATA",
+        "PAN-HDX",
+        "PAN-WAHO",
+        "PAN-AGRHYMET",
+        "PAN-CILSS",
+        "PAN-FEWSNET",
+        "PAN-WFP-VAM",
+        "PAN-AFRICACDC",
+        "PAN-IFPRI",
+        "NER-INS-PORTAL",
+        "NER-PNIN",
+        "BFA-INSD",
+        "BFA-MOH",
+        "BEN-NSO",
+        "CPV-NSO",
+        "CIV-NSO",
+        "GMB-NSO",
+        "GHA-NSO",
+        "GIN-NSO",
+        "GNB-NSO",
+        "LBR-NSO",
+        "MLI-NSO",
+        "MRT-NSO",
+        "NGA-NSO",
+        "SEN-NSO",
+        "SLE-NSO",
+        "TGO-NSO",
+        "AGO-NSO",
+        "CMR-NSO",
+        "CAF-NSO",
+        "TCD-NSO",
+        "COG-NSO",
+        "COD-NSO",
+        "GNQ-NSO",
+        "GAB-NSO",
+        "STP-NSO",
+        "DZA-NSO",
+        "EGY-NSO",
+        "LBY-NSO",
+        "MAR-NSO",
+        "SDN-NSO",
+        "TUN-NSO",
+        "BDI-NSO",
+        "COM-NSO",
+        "DJI-NSO",
+        "ERI-NSO",
+        "ETH-NSO",
+        "KEN-NSO",
+        "MDG-NSO",
+        "MWI-NSO",
+        "MUS-NSO",
+        "MOZ-NSO",
+        "RWA-NSO",
+        "SYC-NSO",
+        "SOM-NSO",
+        "SSD-NSO",
+        "TZA-NSO",
+        "UGA-NSO",
+        "ZMB-NSO",
+        "ZWE-NSO",
+        "BWA-NSO",
+        "SWZ-NSO",
+        "LSO-NSO",
+        "NAM-NSO"
+      ],
+      "source_records_without_http_url": [
         "ERI-NSO"
       ],
       "repeated_urls_to_review": [
         {
           "url": "https://pnin.ins.ne/wp-content/uploads/2023/01/RAPPORT-SMART-Niger-2022.pdf",
-          "recordIds": [
+          "record_ids": [
             "NER-SMART-2022",
             "NER-SMART-2022-REPORT"
           ]
         },
         {
           "url": "https://microdata.insd.bf/index.php/catalog/72",
-          "recordIds": [
+          "record_ids": [
             "BFA-ENN-2018",
             "BFA-ENN-MICRODATA-2018-2019"
           ]
         },
         {
           "url": "https://www.who.int/data/gho",
-          "recordIds": [
+          "record_ids": [
             "PAN-WHO-GHO",
             "AFR-WHO-GHO"
           ]
         },
         {
           "url": "https://mics.unicef.org/surveys",
-          "recordIds": [
+          "record_ids": [
             "AFR-UNICEF-MICS",
             "AFR-UNICEF-MICS-CATALOG"
           ]
         }
       ],
       "calculated_on": "2026-12-27",
-      "interpretation": "Une ressource vérifiée correspond à une fiche dont l'identité, l'institution et l'accès au portail ou document ont été contrôlés. Cela ne valide pas automatiquement les variables, la représentativité, la qualité statistique ou la disponibilité des microdonnées. Les entrées institutionnelles seules ne sont pas comptées comme ressources documentaires d'enquête ou de données."
+      "interpretation": "Les statuts pays sont calculés à partir des fiches nationales après harmonisation des noms. Une ressource documentaire vérifiée n'est pas assimilée à une microdonnée librement accessible ni à une validation de ses variables, de son plan de sondage ou de sa représentativité. Les points d'entrée institutionnels sont comptés séparément des ressources documentaires. Les fiches sans lastVerified ne sont pas considérées comme contrôlées à une date connue."
     }
   },
   "domains": [
@@ -107,378 +185,594 @@
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "BJ",
-      "iso3": "BEN"
+      "iso3": "BEN",
+      "national_source_record_count": 3,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 2,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Burkina Faso",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "BF",
-      "iso3": "BFA"
+      "iso3": "BFA",
+      "national_source_record_count": 7,
+      "institutional_entry_count": 2,
+      "verified_documentary_resource_count": 5,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Cap-Vert",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "CV",
-      "iso3": "CPV"
+      "iso3": "CPV",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Côte d'Ivoire",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "CI",
-      "iso3": "CIV"
+      "iso3": "CIV",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Gambie",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "GM",
-      "iso3": "GMB"
+      "iso3": "GMB",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Ghana",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "GH",
-      "iso3": "GHA"
+      "iso3": "GHA",
+      "national_source_record_count": 4,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 3,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Guinée",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "GN",
-      "iso3": "GIN"
+      "iso3": "GIN",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Guinée-Bissau",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "GW",
-      "iso3": "GNB"
+      "iso3": "GNB",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Liberia",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "LR",
-      "iso3": "LBR"
+      "iso3": "LBR",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Mali",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "ML",
-      "iso3": "MLI"
+      "iso3": "MLI",
+      "national_source_record_count": 4,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 3,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Mauritanie",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "MR",
-      "iso3": "MRT"
+      "iso3": "MRT",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Niger",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "NE",
-      "iso3": "NER"
+      "iso3": "NER",
+      "national_source_record_count": 9,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 7,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Nigeria",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "NG",
-      "iso3": "NGA"
+      "iso3": "NGA",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Sénégal",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "SN",
-      "iso3": "SEN"
+      "iso3": "SEN",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Sierra Leone",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "SL",
-      "iso3": "SLE"
+      "iso3": "SLE",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Togo",
       "region": "Afrique de l'Ouest",
       "status": "a_documenter",
       "iso2": "TG",
-      "iso3": "TGO"
+      "iso3": "TGO",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Angola",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "AO",
-      "iso3": "AGO"
+      "iso3": "AGO",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Cameroun",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "CM",
-      "iso3": "CMR"
+      "iso3": "CMR",
+      "national_source_record_count": 3,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 2,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "République centrafricaine",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "CF",
-      "iso3": "CAF"
+      "iso3": "CAF",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Tchad",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "TD",
-      "iso3": "TCD"
+      "iso3": "TCD",
+      "national_source_record_count": 3,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 2,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Congo",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "CG",
-      "iso3": "COG"
+      "iso3": "COG",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "République démocratique du Congo",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "CD",
-      "iso3": "COD"
+      "iso3": "COD",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Guinée équatoriale",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "GQ",
-      "iso3": "GNQ"
+      "iso3": "GNQ",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Gabon",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "GA",
-      "iso3": "GAB"
+      "iso3": "GAB",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Sao Tomé-et-Principe",
       "region": "Afrique centrale",
       "status": "a_documenter",
       "iso2": "ST",
-      "iso3": "STP"
+      "iso3": "STP",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Algérie",
       "region": "Afrique du Nord",
       "status": "a_documenter",
       "iso2": "DZ",
-      "iso3": "DZA"
+      "iso3": "DZA",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Égypte",
       "region": "Afrique du Nord",
       "status": "a_documenter",
       "iso2": "EG",
-      "iso3": "EGY"
+      "iso3": "EGY",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Libye",
       "region": "Afrique du Nord",
       "status": "a_documenter",
       "iso2": "LY",
-      "iso3": "LBY"
+      "iso3": "LBY",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Maroc",
       "region": "Afrique du Nord",
       "status": "a_documenter",
       "iso2": "MA",
-      "iso3": "MAR"
+      "iso3": "MAR",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Soudan",
       "region": "Afrique du Nord",
       "status": "a_documenter",
       "iso2": "SD",
-      "iso3": "SDN"
+      "iso3": "SDN",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Tunisie",
       "region": "Afrique du Nord",
       "status": "a_documenter",
       "iso2": "TN",
-      "iso3": "TUN"
+      "iso3": "TUN",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Burundi",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "BI",
-      "iso3": "BDI"
+      "iso3": "BDI",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Comores",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "KM",
-      "iso3": "COM"
+      "iso3": "COM",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Djibouti",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "DJ",
-      "iso3": "DJI"
+      "iso3": "DJI",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Érythrée",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "ER",
-      "iso3": "ERI"
+      "iso3": "ERI",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Éthiopie",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "ET",
-      "iso3": "ETH"
+      "iso3": "ETH",
+      "national_source_record_count": 3,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 2,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Kenya",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "KE",
-      "iso3": "KEN"
+      "iso3": "KEN",
+      "national_source_record_count": 3,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 2,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Madagascar",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "MG",
-      "iso3": "MDG"
+      "iso3": "MDG",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Malawi",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "MW",
-      "iso3": "MWI"
+      "iso3": "MWI",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Maurice",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "MU",
-      "iso3": "MUS"
+      "iso3": "MUS",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Mozambique",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "MZ",
-      "iso3": "MOZ"
+      "iso3": "MOZ",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Rwanda",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "RW",
-      "iso3": "RWA"
+      "iso3": "RWA",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Seychelles",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "SC",
-      "iso3": "SYC"
+      "iso3": "SYC",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Somalie",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "SO",
-      "iso3": "SOM"
+      "iso3": "SOM",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Soudan du Sud",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "SS",
-      "iso3": "SSD"
+      "iso3": "SSD",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Tanzanie",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "TZ",
-      "iso3": "TZA"
+      "iso3": "TZA",
+      "national_source_record_count": 2,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Ouganda",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "UG",
-      "iso3": "UGA"
+      "iso3": "UGA",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Zambie",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "ZM",
-      "iso3": "ZMB"
+      "iso3": "ZMB",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Zimbabwe",
       "region": "Afrique de l'Est",
       "status": "a_documenter",
       "iso2": "ZW",
-      "iso3": "ZWE"
+      "iso3": "ZWE",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Afrique du Sud",
       "region": "Afrique australe",
       "status": "a_documenter",
       "iso2": "ZA",
-      "iso3": "ZAF"
+      "iso3": "ZAF",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 0,
+      "verified_documentary_resource_count": 1,
+      "documentation_status": "ressource_documentaire_verifiee"
     },
     {
       "name": "Botswana",
       "region": "Afrique australe",
       "status": "a_documenter",
       "iso2": "BW",
-      "iso3": "BWA"
+      "iso3": "BWA",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Eswatini",
       "region": "Afrique australe",
       "status": "a_documenter",
       "iso2": "SZ",
-      "iso3": "SWZ"
+      "iso3": "SWZ",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Lesotho",
       "region": "Afrique australe",
       "status": "a_documenter",
       "iso2": "LS",
-      "iso3": "LSO"
+      "iso3": "LSO",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     },
     {
       "name": "Namibie",
       "region": "Afrique australe",
       "status": "a_documenter",
       "iso2": "NA",
-      "iso3": "NAM"
+      "iso3": "NAM",
+      "national_source_record_count": 1,
+      "institutional_entry_count": 1,
+      "verified_documentary_resource_count": 0,
+      "documentation_status": "point_entree_institutionnel_seulement"
     }
   ],
   "sources": [
@@ -6225,7 +6519,7 @@
       ],
       "status": "verifiee",
       "lastVerified": "2026-12-26",
-      "country": "Ethiopia",
+      "country": "Éthiopie",
       "region": "Afrique",
       "domains": [
         "Nutrition",
@@ -6329,7 +6623,7 @@
       ],
       "status": "verifiee",
       "lastVerified": "2026-12-26",
-      "country": "Tanzania",
+      "country": "Tanzanie",
       "region": "Afrique",
       "domains": [
         "Nutrition",
@@ -6538,7 +6832,7 @@
       ],
       "status": "verifiee",
       "lastVerified": "2026-12-26",
-      "country": "Ethiopia",
+      "country": "Éthiopie",
       "region": "Afrique",
       "domains": [
         "Nutrition",
@@ -6589,7 +6883,7 @@
       ],
       "status": "verifiee",
       "lastVerified": "2026-12-26",
-      "country": "Chad",
+      "country": "Tchad",
       "region": "Afrique",
       "domains": [
         "Nutrition",
@@ -7455,7 +7749,7 @@
       "lastVerified": "2026-12-26",
       "id": "CIV-MICS-2016-REPORT",
       "name": "Côte d’Ivoire — Enquête par grappes à indicateurs multiples (MICS5) 2016",
-      "country": "Côte d’Ivoire",
+      "country": "Côte d'Ivoire",
       "countryISO3": "CIV",
       "institution": "Institut National de la Statistique (INS), Ministère du Plan et du Développement, avec l’appui de l’UNICEF",
       "type": "Rapport national d'enquête MICS",
