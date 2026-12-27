@@ -55,45 +55,30 @@
 let headers=[],rows=[],fileName='',isDemo=false,passport=null,importDiagnostics={delimiter:'',raggedRows:0,paddedCells:0,generatedHeaders:0};
 const $=id=>document.getElementById(id);
 function parseCSV(text){
-const source=String(text??'').replace(/^\\uFEFF/,'');
-const firstLine=(source.split(/\\r?\\n/).find(x=>x.trim()!=='')||'');
-let candidates=[',',';','\\t'],scores=candidates.map(sep=>{let q=false,n=0;for(let i=0;i<firstLine.length;i++){const c=firstLine[i];if(c==='"'){if(q&&firstLine[i+1]==='"'){i++;}else q=!q;}else if(c===sep&&!q)n++;}return n;});
+const source=String(text??'').replace(/^\uFEFF/,'');
+const firstLine=(source.split(/\r?\n/).find(x=>x.trim()!=='')||'');
+const candidates=[',',';','\t'];
+const scores=candidates.map(sep=>{let q=false,n=0;for(let i=0;i<firstLine.length;i++){const c=firstLine[i];if(c==='"'){if(q&&firstLine[i+1]==='"'){i++;}else q=!q;}else if(c===sep&&!q)n++;}return n;});
 const sep=candidates[scores.indexOf(Math.max(...scores))];
 if(Math.max(...scores)===0)throw Error('Séparateur CSV introuvable. Utilisez une virgule, un point-virgule ou une tabulation.');
 let out=[],row=[],cell='',quoted=false,closed=false,line=1,rowLine=1,atFieldStart=true;
 for(let i=0;i<source.length;i++){
 const c=source[i];
-if(quoted){
- if(c==='"'){if(source[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}
- else{cell+=c;if(c==='\\n')line++;}
- continue;
-}
-if(closed&&c!==' '&&c!=='\\t'&&c!==sep&&c!=='\\r'&&c!=='\\n')throw Error('CSV invalide : caractère inattendu après un guillemet fermant (ligne '+line+').');
-if(c==='"'){
- if(!atFieldStart&&cell.trim()!=='')throw Error('CSV invalide : guillemet placé au milieu d’un champ (ligne '+line+').');
- quoted=true;atFieldStart=false;
-}else if(c===sep){row.push(cell.trim());cell='';closed=false;atFieldStart=true;}
-else if(c==='\\n'||c==='\\r'){
- if(c==='\\r'&&source[i+1]==='\\n')i++;
- row.push(cell.trim());if(row.some(v=>v!==''))out.push({values:row,line:rowLine});
- row=[];cell='';closed=false;atFieldStart=true;line++;rowLine=line;
-}else{cell+=c;if(c!==' '&&c!=='\\t')atFieldStart=false;}
+if(quoted){if(c==='"'){if(source[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}else{cell+=c;if(c==='\n')line++;}continue;}
+if(closed&&c!==' '&&c!=='\t'&&c!==sep&&c!=='\r'&&c!=='\n')throw Error('CSV invalide : caractère inattendu après un guillemet fermant (ligne '+line+').');
+if(c==='"'){if(!atFieldStart&&cell.trim()!=='')throw Error('CSV invalide : guillemet placé au milieu d’un champ (ligne '+line+').');quoted=true;atFieldStart=false;}
+else if(c===sep){row.push(cell.trim());cell='';closed=false;atFieldStart=true;}
+else if(c==='\n'||c==='\r'){if(c==='\r'&&source[i+1]==='\n')i++;row.push(cell.trim());if(row.some(v=>v!==''))out.push({values:row,line:rowLine});row=[];cell='';closed=false;atFieldStart=true;line++;rowLine=line;}
+else{cell+=c;if(c!==' '&&c!=='\t')atFieldStart=false;}
 }
 if(quoted)throw Error('CSV invalide : guillemet ouvrant non refermé (ligne '+rowLine+').');
 row.push(cell.trim());if(row.some(v=>v!==''))out.push({values:row,line:rowLine});
 if(out.length<2)throw Error('Le fichier doit contenir une ligne d’en-têtes et au moins une observation.');
-const rawHeaders=out.shift().values;
-const headers=rawHeaders.map((v,i)=>v||('variable_'+(i+1)));
-const generatedHeaders=rawHeaders.filter(v=>!v).length;
-const seen=new Set();
+const rawHeaders=out.shift().values,headers=rawHeaders.map((v,i)=>v||('variable_'+(i+1))),generatedHeaders=rawHeaders.filter(v=>!v).length,seen=new Set();
 for(const name of headers){const key=name.toLocaleLowerCase('fr');if(seen.has(key))throw Error('CSV invalide : nom de variable en double ('+name+'). Renommez les colonnes avant import.');seen.add(key);}
 let raggedRows=0,paddedCells=0;
-const rows=out.map(rec=>{
- if(rec.values.length>headers.length)throw Error('CSV invalide : la ligne '+rec.line+' contient '+rec.values.length+' champs, contre '+headers.length+' colonnes dans l’en-tête.');
- if(rec.values.length<headers.length){raggedRows++;paddedCells+=headers.length-rec.values.length;}
- return headers.map((_,i)=>rec.values[i]??'');
-});
-return {headers,rows,diagnostics:{delimiter:sep==='\\t'?'tabulation':sep,raggedRows,paddedCells,generatedHeaders}};
+const rows=out.map(rec=>{if(rec.values.length>headers.length)throw Error('CSV invalide : la ligne '+rec.line+' contient '+rec.values.length+' champs, contre '+headers.length+' colonnes dans l’en-tête.');if(rec.values.length<headers.length){raggedRows++;paddedCells+=headers.length-rec.values.length;}return headers.map((_,i)=>rec.values[i]??'');});
+return {headers,rows,diagnostics:{delimiter:sep==='\t'?'tabulation':sep,raggedRows,paddedCells,generatedHeaders}};
 }
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function numeric(vals){const x=vals.filter(v=>v!=='');return x.length>0&&x.filter(v=>parseNum(v)!==null).length/x.length>=.85;}
