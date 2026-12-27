@@ -282,7 +282,7 @@ if(onlineForm){
    }
   }
   const found=[...items.values()].sort((a,b)=>(b.open?1:0)-(a.open?1:0));
-  if(found.length){found.forEach(x=>onlineResults.appendChild(card(x)));onlineStatus.textContent=found.length+' notice(s) trouvée(s) à partir de '+okSources+' base(s) interrogée(s). Vérifiez le titre et l'édition avant utilisation.';}
+  if(found.length){found.forEach(x=>onlineResults.appendChild(card(x)));onlineStatus.textContent=found.length+' notice(s) trouvée(s) à partir de '+okSources+' base(s) interrogée(s). Vérifiez le titre et l’édition avant utilisation.';}
   else if(okSources===0){onlineStatus.textContent='Les bases documentaires ne répondent pas actuellement depuis votre navigateur. Réessayez plus tard ou utilisez les accès directs ci-dessus.';}
   else{onlineStatus.textContent='Aucun résultat correspondant n’a été retourné. Essayez le titre exact, un auteur, un DOI ou des mots-clés plus courts.';}
   onlineButton.disabled=false;
