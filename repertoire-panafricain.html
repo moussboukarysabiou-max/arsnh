@@ -616,7 +616,8 @@ async function loadDatabase(){
     $("databaseStatus").textContent=
       "Base chargée : "+(data.metadata?.version || "version non renseignée");
 
-    render();
+    // Ouvrir systématiquement le catalogue complet, sans anciens filtres restaurés.
+    resetFilters();
   }catch(error){
     sources=[];
     $("databaseStatus").textContent=
