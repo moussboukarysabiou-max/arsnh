@@ -9,4 +9,5 @@ $("signup").onclick=async()=>{const {error}=await db.auth.signUp({email:$("email
 $("logout").onclick=async()=>{await db.auth.signOut();await load()};$("refresh").onclick=load;
 $("submit").onclick=async()=>{const pack=$("package").value,ref=$("reference").value.trim(),method=$("method").value;if(!pack){status("topmsg","Aucun forfait disponible actuellement.",true);return}if(ref.length<5){status("topmsg","Saisissez la référence de transaction exacte.",true);return}const b=$("submit");b.disabled=true;try{const {data,error}=await db.rpc("arsnh_ai_create_topup",{p_package_key:pack,p_payment_method:method,p_transaction_reference:ref});if(error)throw error;status("topmsg","Demande enregistrée. Elle sera créditée uniquement après vérification réelle du transfert par l'administration.");$("reference").value="";await load()}catch(e){status("topmsg",e.message,true)}finally{b.disabled=false}};
 db.auth.onAuthStateChange(()=>{setTimeout(load,0)});load();
-</script></body></html>
+</script><script src="/arsnh/navigation-retour.js?v=1" defer></script>
+</body></html>
