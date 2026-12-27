@@ -85,11 +85,11 @@ function numeric(vals){const x=vals.filter(v=>v!=='');return x.length>0&&x.filte
 function analyse(){const n=rows.length,k=headers.length,total=n*k;let miss=0,dups=0;const seen=new Set();rows.forEach(r=>{if(r.every(v=>v===''))return;const key=JSON.stringify(r);if(seen.has(key))dups++;seen.add(key);r.forEach(v=>{if(v==='')miss++;});});const types=headers.map((h,j)=>{const vals=rows.map(r=>r[j]??'');const nums=numeric(vals);const unique=new Set(vals.filter(v=>v!=='')).size;return {name:h,type:nums?'Numérique':'Texte / catégorielle',missing:vals.filter(v=>v==='').length,unique,constant:unique<=1};});const numericCount=types.filter(x=>x.type==='Numérique').length,constant=types.filter(x=>x.constant).length,complete=total?100*(total-miss)/total:0;return {miss,dups,total,complete,types,numericCount,constant};}
 function parseNum(v){
 if(v==null)return null;
-let s=String(v).trim().replace(/[\\s\\u00a0\\u202f]/g,'').replace(/−/g,'-');
+let s=String(v).trim().replace(/[\s\u00a0\u202f]/g,'').replace(/−/g,'-');
 if(!s)return null;
-if(s.includes(',')&&s.includes('.')){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\\./g,'').replace(',','.');else s=s.replace(/,/g,'');}
+if(s.includes(',')&&s.includes('.')){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');}
 else if(s.includes(','))s=s.replace(',','.');
-if(!/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?$/.test(s))return null;
+if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s))return null;
 const n=Number(s);return Number.isFinite(n)?n:null;
 }
 function qtile(v,p){if(!v.length)return null;const x=(v.length-1)*p,l=Math.floor(x),u=Math.ceil(x);return v[l]+(v[u]-v[l])*(x-l);}
