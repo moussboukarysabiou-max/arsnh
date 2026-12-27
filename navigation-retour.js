@@ -25,3 +25,47 @@ const portal=document.createElement('a');portal.className='arsnh-nav-btn';portal
 const home=document.createElement('a');home.className='arsnh-nav-btn arsnh-nav-home';home.href='/arsnh/';home.textContent='⌂ Accueil';home.setAttribute('aria-label','Retour à l’accueil ARSNH');
 nav.append(back,portal,home);document.body.appendChild(nav);
 })();
+/* Indicateur de connexion et préparation du mode hors ligne */
+(()=>{
+  if(document.getElementById('arsnh-offline-panel'))return;
+  const panel=document.createElement('div');
+  panel.id='arsnh-offline-panel';
+  panel.setAttribute('role','status');
+  panel.setAttribute('aria-live','polite');
+  panel.style.cssText='position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147482999;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid #dfe7df;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.14);font:12px/1.3 Arial,sans-serif;color:#173b32;max-width:calc(100vw - 28px)';
+  const state=document.createElement('span');
+  state.style.cssText='font-weight:700;white-space:nowrap';
+  const prepare=document.createElement('button');
+  prepare.type='button';
+  prepare.textContent='Préparer hors ligne';
+  prepare.style.cssText='border:0;border-radius:8px;padding:8px 10px;background:#173b32;color:#fff;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap';
+  function update(){
+    const online=navigator.onLine;
+    state.textContent=online?'● En ligne':'● Hors ligne';
+    state.style.color=online?'#247247':'#a33b32';
+    prepare.hidden=!online;
+    if(!online)prepare.textContent='Mode hors ligne';
+  }
+  prepare.addEventListener('click',()=>{
+    if(!navigator.serviceWorker||!navigator.serviceWorker.controller){
+      prepare.textContent='Ouvrez l’accueil en ligne';
+      return;
+    }
+    prepare.disabled=true;
+    prepare.textContent='Préparation…';
+    navigator.serviceWorker.controller.postMessage('ARSNH_PRECACHE');
+  });
+  if(navigator.serviceWorker){
+    navigator.serviceWorker.addEventListener('message',event=>{
+      if(event.data&&event.data.type==='ARSNH_PRECACHE_DONE'){
+        prepare.disabled=false;
+        prepare.textContent=event.data.failed===0?'Hors ligne prêt':('Prêt · '+event.data.cached+' pages');
+      }
+    });
+  }
+  window.addEventListener('online',update);
+  window.addEventListener('offline',update);
+  panel.append(state,prepare);
+  document.body.appendChild(panel);
+  update();
+})();
