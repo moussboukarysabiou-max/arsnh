@@ -233,6 +233,10 @@ footer a{color:var(--gold)}
       <strong id="statCountries">0</strong>
       <span>Pays disposant d'au moins une fiche</span>
     </div>
+    <div class="stat">
+      <strong id="statNationalVerified">0</strong>
+      <span>Pays avec une ressource documentaire nationale vérifiée</span>
+    </div>
   </section>
 
   <h2 class="section-title">Couverture géographique</h2>
@@ -771,6 +775,8 @@ function render(){
   $("statVerified").textContent=verified.length;
   renderCountryDirectory();
   $("statCountries").textContent=countriesWithSources.size;
+  const nationalVerifiedCountries=new Set(sources.filter(s=>s.status==="verifiee"&&!["institution","portail institutionnel"].includes(normalize(s.type))&&allCountries.some(c=>c.country===s.country)).map(s=>s.country));
+  $("statNationalVerified").textContent=nationalVerifiedCountries.size;
   $("resultCount").textContent=filtered.length+" ressource(s) trouvée(s)";
 
   const container=$("results");
