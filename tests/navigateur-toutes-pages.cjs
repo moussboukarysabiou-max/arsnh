@@ -5,11 +5,12 @@ const { chromium } = require("playwright");
 const BASE = process.env.ARSNH_TEST_BASE || "http://127.0.0.1:4173";
 const ROOT = process.cwd();
 const IGNORE = new Set([".git", "node_modules", ".github"]);
+const NON_HTML_PAGES = new Set(["google3b149e91dc6433c6.html"]);
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!IGNORE.has(entry.name)) walk(path.join(dir, entry.name), out);
-    } else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) {
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html") && !NON_HTML_PAGES.has(path.relative(ROOT, path.join(dir, entry.name)).split(path.sep).join("/"))) {
       out.push(path.relative(ROOT, path.join(dir, entry.name)).split(path.sep).join("/"));
     }
   }
