@@ -36,7 +36,6 @@
 <script>
 const cards=[...document.querySelectorAll('.source')],q=document.getElementById('q'),d=document.getElementById('domain'),t=document.getElementById('type'),count=document.getElementById('count');function filter(){const s=q.value.toLowerCase().trim();let n=0;cards.forEach(c=>{const ok=(!s||(c.innerText+' '+c.dataset.search).toLowerCase().includes(s))&&(!d.value||c.dataset.domain===d.value)&&(!t.value||c.dataset.type===t.value);c.hidden=!ok;if(ok)n++});count.textContent=n+' source(s) affichée(s) sur '+cards.length+' fiches du catalogue.'}q.addEventListener('input',filter);d.addEventListener('change',filter);t.addEventListener('change',filter);filter();
 
-<script>
 (()=>{
 const $=id=>document.getElementById(id);
 let observations=[];
