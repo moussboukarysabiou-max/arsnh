@@ -37,7 +37,7 @@
   "pearson_correlation": -0.8214005083884006,
   "eligibility": {
     "all_mothers_age_15_to_49": true,
-    "all_children_age_183_to_729_days": true,
+    "all_children_age_6_to_23_months": true,
     "all_not_pregnant": true,
     "all_18_indicators_binary": true,
     "all_ids_unique": true
