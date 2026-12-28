@@ -54,6 +54,8 @@ Les études sur les enfants de moins de cinq ans seront admissibles si les résu
 - Résumés sans données suffisantes, sauf inclusion dans une annexe de littérature grise clairement identifiée.
 - Études redondantes d'une même cohorte : conserver toutes les publications pertinentes, identifier les cohortes parentes et éviter de compter les participants plusieurs fois.
 
+
+**Règle de classement des preuves :** l'admissibilité large sert à cartographier les expositions contextuelles, mais seuls les travaux mesurant à la fois le microbiome intestinal et la croissance alimentent la réponse principale microbiome–croissance. Les études alimentation/saison/expositions entériques sans mesure microbienne sont conservées dans une synthèse contextuelle distincte.
 ## 6. Bases et sources à interroger
 
 Sources principales :
@@ -72,22 +74,78 @@ Sources complémentaires :
 
 Documenter pour chaque base : plateforme, date, chaîne exacte, filtres, nombre de résultats exportés et format d'export. Les bases non accessibles ne doivent pas être déclarées comme interrogées.
 
-## 7. Stratégie de recherche PubMed — version de départ à tester
+## 7. Stratégie de recherche PubMed — version révisée à tester
 
-La stratégie suivante est une base de travail à faire relire par un documentaliste ou bibliothécaire scientifique. Elle devra être testée pour sa sensibilité, adaptée à chaque base et conservée intégralement dans le journal de recherche.
+La recherche géographique ne doit pas être imposée comme filtre obligatoire à la recherche principale : les études africaines peuvent être mal indexées géographiquement ou ne mentionner le pays que dans le texte intégral. La stratégie privilégie donc la sensibilité, puis la sélection géographique au dépouillement. Une recherche complémentaire avec termes géographiques peut servir au contrôle de couverture, mais ne remplace pas la recherche sans filtre géographique.
 
-(("Infant"[Mesh] OR infant*[tiab] OR child*[tiab] OR toddler*[tiab] OR "6 month*"[tiab] OR "23 month*"[tiab])
-AND
-("Gastrointestinal Microbiome"[Mesh] OR microbiom*[tiab] OR microbiota[tiab] OR metagenom*[tiab] OR metatranscriptom*[tiab] OR "gut bacteria"[tiab] OR "intestinal microbiota"[tiab])
-AND
-("Growth"[Mesh] OR "Body Height"[Mesh] OR stunting[tiab] OR "linear growth"[tiab] OR "length-for-age"[tiab] OR "height-for-age"[tiab] OR LAZ[tiab] OR HAZ[tiab])
-AND
-("Africa South of the Sahara"[Mesh] OR Africa[tiab] OR Sahel[tiab] OR Niger[tiab] OR Nigeria[tiab] OR Burkina[tiab] OR Mali[tiab] OR Senegal[tiab] OR Ghana[tiab] OR Gambia[tiab] OR Benin[tiab] OR Togo[tiab] OR Chad[tiab] OR Cameroon[tiab] OR Ethiopia[tiab] OR Malawi[tiab] OR Zimbabwe[tiab] OR Zambia[tiab] OR Uganda[tiab] OR Kenya[tiab] OR Tanzania[tiab] OR Mozambique[tiab] OR Rwanda[tiab] OR Burundi[tiab] OR Congo[tiab] OR "South Africa"[tiab]))
-AND
-(humans[Filter])
+### 7.1 Recherche principale : microbiome et croissance chez l'enfant
 
-Une seconde recherche plus large devra omettre le bloc microbiome afin de retrouver les études centrées sur les expositions alimentaires, infectieuses ou saisonnières et la croissance. Les résultats des deux recherches seront fusionnés et dédupliqués.
+```text
+(
+  "Infant"[Mesh] OR "Child, Preschool"[Mesh] OR infant*[tiab] OR child*[tiab]
+  OR toddler*[tiab] OR baby[tiab] OR babies[tiab] OR pediatric[tiab]
+)
+AND
+(
+  "Gastrointestinal Microbiome"[Mesh] OR microbiom*[tiab] OR microbiota[tiab]
+  OR metagenom*[tiab] OR metatranscriptom*[tiab] OR "gut microbial"[tiab]
+  OR "intestinal microbiota"[tiab] OR "gut bacteria"[tiab]
+  OR "microbial function"[tiab] OR "microbial metabolite*"[tiab]
+)
+AND
+(
+  "Growth"[Mesh] OR "Body Height"[Mesh] OR "Body Weights and Measures"[Mesh]
+  OR stunting[tiab] OR "linear growth"[tiab] OR "growth faltering"[tiab]
+  OR "length-for-age"[tiab] OR "height-for-age"[tiab]
+  OR LAZ[tiab] OR HAZ[tiab] OR "length gain"[tiab] OR "growth velocity"[tiab]
+)
+```
 
+### 7.2 Recherche complémentaire : alimentation, saisonnalité et expositions entériques
+
+```text
+(
+  "Infant"[Mesh] OR "Child, Preschool"[Mesh] OR infant*[tiab] OR child*[tiab]
+  OR toddler*[tiab]
+)
+AND
+(
+  "Diet"[Mesh] OR "Dietary Diversity"[Mesh] OR "Food Security"[Mesh]
+  OR diet*[tiab] OR feeding[tiab] OR breastfeeding[tiab]
+  OR "complementary feeding"[tiab] OR season*[tiab]
+  OR enteropathogen*[tiab] OR enteric[tiab] OR "environmental enteric dysfunction"[tiab]
+  OR EED[tiab] OR infection*[tiab] OR inflammation[tiab]
+)
+AND
+(
+  "Growth"[Mesh] OR "Body Height"[Mesh] OR stunting[tiab]
+  OR "linear growth"[tiab] OR "length-for-age"[tiab]
+  OR "height-for-age"[tiab] OR LAZ[tiab] OR HAZ[tiab]
+)
+```
+
+### 7.3 Recherche géographique de contrôle
+
+Effectuer une recherche complémentaire combinant les blocs 7.1 et 7.2 avec les termes Africa, sub-Saharan Africa, West Africa, Sahel et les noms des pays africains. Cette recherche sert à repérer les références non retrouvées par les recherches principales et à contrôler l'exhaustivité géographique. Les résultats ne doivent pas être fusionnés sans déduplication.
+
+### 7.4 Paramètres et journal
+
+- Ne pas appliquer de filtre linguistique ou de date à la recherche initiale, sauf justification documentée.
+- Appliquer le filtre humain uniquement si sa sensibilité est vérifiée ; sinon effectuer le tri humain à l'étape de sélection.
+- Tester la stratégie sur un petit ensemble d'articles sentinelles déjà connus et vérifier qu'ils sont retrouvés.
+- Adapter la syntaxe aux plateformes réellement accessibles (PubMed, Embase, Scopus, Web of Science, Global Index Medicus).
+- Enregistrer la date, la plateforme, la chaîne intégrale, les filtres, le nombre de résultats, le format d'export et le nom de l'opérateur.
+- La recherche complémentaire doit inclure les références citées et les études citantes des études incluses.
+- Les bases non consultées ne doivent jamais être déclarées comme interrogées.
+
+### 7.5 Classification des ensembles de preuves
+
+Classer les études après sélection en trois ensembles distincts :
+1. **Preuve centrale microbiome–croissance :** mesure du microbiome intestinal et mesure de croissance chez les enfants.
+2. **Preuve contextuelle alimentation/entérique/saison–croissance :** mesure d'au moins une exposition alimentaire, entérique ou saisonnière et d'un résultat de croissance, sans mesure nécessaire du microbiome.
+3. **Preuve mécanistique indirecte :** études humaines africaines pertinentes sans résultat de croissance directement exploitable, à présenter séparément et sans les mélanger à la synthèse principale.
+
+Cette classification évite de traiter une étude sur l'alimentation seule comme une preuve directe d'un lien microbiome–croissance.
 ## 8. Sélection des études
 
 - Deux évaluateurs indépendants examinent titres et résumés.
