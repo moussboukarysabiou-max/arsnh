@@ -22,6 +22,16 @@ Comparer les résultats du Laboratoire ARSNH à ceux du script R sur exactement 
 
 Toute différence doit être investiguée avant correction. Ne pas modifier les valeurs attendues pour faire passer un test.
 
+## Cas limites d’éligibilité
+
+Un second jeu synthétique cible les bornes d’âge, la grossesse, les données manquantes, les identifiants dupliqués et les indicateurs incomplets. Exécuter :
+
+```bash
+Rscript tests/laboratoire/reference-cas-limites-dyades.R
+```
+
+Résultats attendus : 4 couples valides ; 2 lignes appartenant à un identifiant dupliqué ; 5 lignes non éligibles ; 1 ligne avec éligibilité manquante ; 3 lignes exclues au total pour identifiant ou données incomplètes (dont la ligne d’éligibilité manquante). Les identifiants dupliqués sont comptés séparément des exclusions ordinaires. Le fichier `attendus-cas-limites-dyades.json` détaille les cas.
+
 ## Limites
 
 Ce script constitue une référence indépendante pour un petit jeu synthétique seulement. Il ne valide pas les autres modules statistiques, les exports, l'interface navigateur, la sécurité, ni la pertinence clinique des indicateurs. Une campagne complète doit ajouter des jeux de tests dédiés aux cas limites et comparer les méthodes inférentielles à des résultats de référence préenregistrés.
