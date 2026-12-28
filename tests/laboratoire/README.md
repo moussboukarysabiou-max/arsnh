@@ -10,7 +10,7 @@ Depuis la racine du dépôt :
 Rscript tests/laboratoire/reference-dyades.R
 ```
 
-Le script vérifie d'abord les colonnes, les identifiants, les valeurs manquantes, les indicateurs binaires et les critères d'éligibilité. Il calcule ensuite les scores mère/enfant, l'accord catégoriel et la corrélation de Pearson, puis écrit `resultats-reference-R.json`.
+Le script vérifie d'abord les colonnes, les identifiants, les valeurs manquantes, les indicateurs binaires et les critères d'éligibilité. L'âge de l'enfant est exprimé en mois révolus, comme dans le module opérationnel de concordance. Il calcule ensuite les scores mère/enfant, l'accord catégoriel et la corrélation de Pearson, puis écrit `resultats-reference-R.json`.
 
 ## Comparaison obligatoire
 
