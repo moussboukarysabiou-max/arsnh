@@ -1,4 +1,4 @@
-/* ARSNH — Service worker PWA hors connexion, version 9 */
+/* ARSNH — Service worker PWA hors connexion, cache applicatif v19 */
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
