@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v10";
+const CACHE_NAME=CACHE_PREFIX+"v11";
 const CORE=[
   "/arsnh/",
   "/arsnh/index.html",
@@ -44,6 +44,9 @@ const CORE=[
   "/arsnh/bibliotheque-videos.html",
   "/arsnh/domaines-scientifiques.html",
   "/arsnh/portail-scientifique.html",
+  "/arsnh/workspace-chercheur.html",
+  "/arsnh/referentiel-indicateurs-nutrition.html",
+  "/arsnh/referentiel-indicateurs-nutrition.json",
   "/arsnh/charte-scientifique.html",
   "/arsnh/bibliotheque-references.html",
   "/arsnh/enseignements.html",
