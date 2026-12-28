@@ -1,0 +1,27 @@
+{
+  "synthetic_only": true,
+  "rows": 14,
+  "expected": {
+    "eligible_pairs": 4,
+    "duplicate_rows_excluded": 2,
+    "not_eligible": 5,
+    "missing_eligibility": 1,
+    "other_excluded": 2,
+    "total_excluded_nonduplicate": 3
+  },
+  "boundary_cases": {
+    "child_age_5": false,
+    "child_age_6": true,
+    "child_age_23": true,
+    "child_age_24": false,
+    "mother_age_14": false,
+    "mother_age_15": true,
+    "mother_age_49": true,
+    "mother_age_50": false,
+    "pregnancy_yes": false,
+    "missing_eligibility": false,
+    "missing_indicator": false,
+    "duplicate_id": false,
+    "missing_id": false
+  }
+}
