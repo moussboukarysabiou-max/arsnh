@@ -66,10 +66,10 @@ order by tablename, policyname;
 
 -- 7. Vérification ciblée des objets de base déjà documentés.
 select
-  to_regclass('public.arsnh_access_roles') as arsn h_access_roles,
+  to_regclass('public.arsnh_access_roles') as arsn_access_roles,
   to_regclass('public.profiles') as profiles,
   to_regclass('public.departments') as departments,
   to_regclass('public.research_projects') as research_projects,
-  to_regclass('public.arsnh_research_projects') as arsn h_research_projects;
+  to_regclass('public.arsnh_research_projects') as arsn_research_projects;
 
 -- FIN — diagnostic strictement en lecture seule.
