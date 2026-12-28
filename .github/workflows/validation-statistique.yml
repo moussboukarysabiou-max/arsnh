@@ -26,3 +26,7 @@ jobs:
         run: Rscript tests/references-statistiques.R
       - name: Vérifier les calculs statistiques JavaScript
         run: node tests/validation-statistique.cjs
+      - name: Vérifier les références dyadiques synthétiques
+        run: Rscript tests/laboratoire/reference-dyades.R
+      - name: Vérifier les cas limites dyadiques
+        run: Rscript tests/laboratoire/reference-cas-limites-dyades.R
