@@ -1,0 +1,1 @@
+record_id,doi,pmid,title,first_author,year,country_if_known,source_database,duplicate_status,reviewer_1_decision,reviewer_1_reason,reviewer_2_decision,reviewer_2_reason,conflict_flag,adjudicator_decision,full_text_retrieved,full_text_exclusion_reason,final_inclusion,evidence_set_A_B_C,age_6_23m_extractable,cohort_parent_id,notes
