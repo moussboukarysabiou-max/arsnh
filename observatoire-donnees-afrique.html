@@ -24,7 +24,7 @@
 <label for="seriesFile">Fichier CSV</label><input id="seriesFile" type="file" accept=".csv,text/csv">
 <p class="muted">Colonnes obligatoires : country, iso3, indicator_id, year, value, unit, source, population. Colonnes facultatives : source_url, definition, notes. Séparateur virgule ou point-virgule ; encodage UTF-8. Une ligne correspond à une estimation publiée pour un pays, un indicateur, une année et une population donnés.</p>
 <div id="seriesStatus" class="notice" role="status" aria-live="polite">Aucun fichier chargé.</div>
-<div class="filters"><select id="seriesCountry" disabled><option value="">Pays</option></select><select id="seriesIndicator" disabled><option value="">Indicateur</option></select><select id="seriesPopulation" disabled><option value="">Population</option></select><button type="button" id="seriesExport" disabled>Exporter la sélection CSV</button></div>
+<div class="filters"><select id="seriesCountry" disabled><option value="">Pays</option></select><select id="seriesIndicator" disabled><option value="">Indicateur</option></select><select id="seriesPopulation" disabled><option value="">Population</option></select><button type="button" id="seriesExport" disabled>Exporter la sélection CSV</button></div><div class="panel" style="margin-top:12px"><h3 style="color:var(--g);margin-top:0">Comparateur multi-pays</h3><p class="muted">Sélectionnez jusqu’à 8 pays. La comparaison est limitée aux mêmes indicateur, unité et population. Elle ne corrige pas les différences de méthodes, plans de sondage ou périodes de collecte.</p><div id="compareCountries" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px"></div><div id="compareStatus" class="notice" style="margin-top:10px">Chargez un fichier pour activer la comparaison.</div><div id="compareChart" aria-live="polite"></div></div>
 <div id="seriesChart" class="panel" style="margin-top:12px;min-height:90px"><p class="muted">Le graphique apparaîtra après l'importation d'un fichier valide.</p></div>
 <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Pays</th><th>ISO3</th><th>Indicateur</th><th>Année</th><th>Valeur</th><th>Unité</th><th>Population</th><th>Source</th><th>Traçabilité</th></tr></thead><tbody id="seriesRows"><tr><td colspan="9">Aucune observation chargée.</td></tr></tbody></table></div>
 <p class="muted">Interprétation : vérifier la définition, la tranche d'âge, la population, le dénominateur, le plan de sondage, la saison, la source primaire et les intervalles d'incertitude avant toute comparaison. Les lignes d'une même série ne sont pas automatiquement comparables.</p>
@@ -58,6 +58,37 @@ function parseCSV(text){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function unique(xs){return [...new Set(xs)].sort((a,b)=>a.localeCompare(b,'fr'))}
 function current(){return observations.filter(o=>o.iso3===$('seriesCountry').value&&o.indicator_id===$('seriesIndicator').value&&(!$('seriesPopulation').value||o.population===$('seriesPopulation').value)).sort((a,b)=>a.year-b.year)}
+
+function renderCompareOptions(){
+ const host=$('compareCountries');host.replaceChildren();
+ const countries=unique(observations.map(o=>o.iso3));
+ countries.forEach(iso=>{const label=document.createElement('label');label.style.cssText='display:flex;gap:7px;align-items:center;padding:7px;border:1px solid var(--line);border-radius:8px;font-size:13px';
+ const input=document.createElement('input');input.type='checkbox';input.value=iso;input.checked=iso===$('seriesCountry').value;input.addEventListener('change',()=>{const chosen=[...host.querySelectorAll('input:checked')];if(chosen.length>8){input.checked=false;$('compareStatus').textContent='Limite de 8 pays par comparaison.';return}renderComparison()});
+ const name=observations.find(o=>o.iso3===iso)?.country||iso;label.append(input,document.createTextNode(name+' ('+iso+')'));host.append(label)});
+ renderComparison();
+}
+function renderComparison(){
+ const host=$('compareChart'),status=$('compareStatus');if(!observations.length)return;
+ const selected=[...$('compareCountries').querySelectorAll('input:checked')].map(x=>x.value);
+ if(selected.length<2){status.textContent='Sélectionnez au moins deux pays pour comparer.';host.replaceChildren();return}
+ const indicator=$('seriesIndicator').value,pop=$('seriesPopulation').value;
+ let rows=observations.filter(o=>selected.includes(o.iso3)&&o.indicator_id===indicator&&(!pop||o.population===pop));
+ const units=unique(rows.map(o=>o.unit)),pops=unique(rows.map(o=>o.population));
+ if(units.length!==1||pops.length!==1){status.textContent='Comparaison refusée : les unités ou les populations diffèrent. Choisissez un indicateur et une population compatibles.';host.replaceChildren();return}
+ const definitions=unique(rows.map(o=>o.definition||'non documentée'));
+ const years=rows.map(o=>o.year),minYear=Math.min(...years),maxYear=Math.max(...years),values=rows.map(o=>o.value),minVal=Math.min(...values),maxVal=Math.max(...values);
+ const w=820,h=330,left=58,right=18,top=24,bottom=42,xspan=maxYear-minYear||1,yspan=maxVal-minVal||1;
+ const palette=['#28634d','#b17a19','#356c9a','#8b4b78','#667b2e','#9b573c','#527f82','#6d63a8'];
+ let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Comparaison multi-pays des observations importées" style="width:100%;height:auto">';
+ for(let k=0;k<5;k++){const y=top+k*(h-top-bottom)/4,val=maxVal-k*(maxVal-minVal)/4;svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(w-right)+'" y2="'+y+'" stroke="#e2e9e4"/><text x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end" fill="#627169" font-size="11">'+Number(val.toFixed(2))+'</text>'}
+ const xTicks=unique([minYear,Math.round((minYear+maxYear)/2),maxYear]);xTicks.forEach(y=>{const x=left+(y-minYear)/xspan*(w-left-right);svg+='<text x="'+x+'" y="'+(h-12)+'" text-anchor="middle" fill="#627169" font-size="11">'+y+'</text>'});
+ selected.forEach((iso,index)=>{const data=rows.filter(o=>o.iso3===iso).sort((a,b)=>a.year-b.year);if(!data.length)return;const pts=data.map(o=>({x:left+(o.year-minYear)/xspan*(w-left-right),y:top+(maxVal-o.value)/yspan*(h-top-bottom),o}));svg+='<polyline points="'+pts.map(p=>p.x+','+p.y).join(' ')+'" fill="none" stroke="'+palette[index%palette.length]+'" stroke-width="2.5"/>';pts.forEach(p=>{svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="'+palette[index%palette.length]+'"><title>'+esc(p.o.country+' · '+p.o.year+' · '+p.o.value+' '+p.o.unit)+'</title></circle>'})});
+ svg+='</svg>';
+ const legend=selected.map((iso,i)=>'<span style="display:inline-flex;gap:5px;align-items:center;margin:4px 12px 4px 0"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+palette[i%palette.length]+'"></i>'+esc(observations.find(o=>o.iso3===iso)?.country||iso)+'</span>').join('');
+ host.innerHTML=svg+'<div>'+legend+'</div>';
+ status.textContent=rows.length+' observation(s) · '+selected.length+' pays sélectionnés · '+indicator+' · '+pops[0]+' · unité '+units[0]+'. Définitions : '+(definitions.length===1?definitions[0]:'plusieurs définitions ou définition non documentée ; vérification manuelle indispensable.')+'. Les lignes relient les observations disponibles et ne signifient pas que les années intermédiaires ont été mesurées.';
+}
+
 function render(){
  const data=current();$('seriesRows').replaceChildren();
  if(!data.length){$('seriesRows').innerHTML='<tr><td colspan="9">Aucune observation pour ces filtres.</td></tr>';$('seriesChart').innerHTML='<p class="muted">Aucune observation à tracer.</p>';return}
@@ -88,6 +119,7 @@ $('seriesFile').addEventListener('change',async e=>{
  fill($('seriesCountry'),unique(valid.map(o=>o.iso3)),'Choisir un pays');
  fill($('seriesIndicator'),unique(valid.map(o=>o.indicator_id)),'Choisir un indicateur');
  fill($('seriesPopulation'),unique(valid.map(o=>o.population)),'Toutes les populations');
+ renderCompareOptions();
  $('seriesCountry').value=valid[0].iso3;$('seriesIndicator').value=valid[0].indicator_id;
  const pop=unique(valid.filter(o=>o.iso3===valid[0].iso3&&o.indicator_id===valid[0].indicator_id).map(o=>o.population));$('seriesPopulation').value=pop.length===1?pop[0]:'';
  const missingUrl=valid.filter(o=>!o.source_url).length;
@@ -96,6 +128,8 @@ $('seriesFile').addEventListener('change',async e=>{
  }catch(err){observations=[];$('seriesStatus').textContent='Import refusé : '+err.message;$('seriesExport').disabled=true}
 });
 ['seriesCountry','seriesIndicator','seriesPopulation'].forEach(id=>$(id).addEventListener('change',render));
+$('seriesCountry').addEventListener('change',()=>{const boxes=[...$('compareCountries').querySelectorAll('input')];boxes.forEach(b=>b.checked=b.value===$('seriesCountry').value);renderComparison()});
+$('seriesIndicator').addEventListener('change',renderComparison);$('seriesPopulation').addEventListener('change',renderComparison);
 $('seriesExport').addEventListener('click',()=>{
  const data=current();if(!data.length)return;
  const headers=['country','iso3','indicator_id','year','value','unit','source','source_url','population','definition','notes'];
