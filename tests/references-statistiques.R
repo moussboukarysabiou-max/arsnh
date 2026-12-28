@@ -83,14 +83,15 @@ bf_ref <- oneway.test(bf_dev ~ bf_group, var.equal=TRUE)
 tab_ch <- matrix(c(10,20,30,40,15,25), nrow=2, byrow=TRUE)
 ch_ref <- suppressWarnings(chisq.test(tab_ch, correct=FALSE))
 
-# Bornes d'éligibilité : mère 15-49 ans, enfant 183-729 jours,
+# Bornes d'éligibilité : mère 15-49 ans, enfant 6-23 mois révolus,
 # statut non enceinte. Les bornes sont testées explicitement.
-mother_age <- c(14, 15, 49, 50)
-child_days <- c(182, 183, 729, 730)
-pregnancy <- c(0, 0, 0, 0)
+mother_age <- c(14, 15, 49, 50, 28, 28)
+child_months <- c(12, 12, 12, 12, 5, 24)
+pregnancy <- c(0, 0, 0, 0, 0, 0)
 eligible <- mother_age >= 15 & mother_age <= 49 &
-            child_days >= 183 & child_days < 730 & pregnancy == 0
-stopifnot(identical(eligible, c(FALSE, TRUE, TRUE, FALSE)))
+            child_months >= 6 & child_months <= 23 &
+            child_months == floor(child_months) & pregnancy == 0
+stopifnot(identical(eligible, c(FALSE, TRUE, TRUE, FALSE, FALSE, FALSE)))
 
 cat("R REFERENCE VALIDATION OK: Fisher, lois t/F/Chi-deux, Welch, ANOVA Welch, Kruskal-Wallis, Pearson, Spearman, kappa et éligibilité dyadique.\\n")
 
