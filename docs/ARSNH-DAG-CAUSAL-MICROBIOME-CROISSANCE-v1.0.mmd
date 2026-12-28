@@ -1,0 +1,56 @@
+flowchart LR
+  %% ARSNH causal framework — longitudinal, time-indexed
+  C["Facteurs pré-exposition<br/>âge, sexe, site, niveau socio-économique,<br/>éducation maternelle, nutrition maternelle,<br/>taille à la naissance, génétique"] 
+  S["Saison / contexte climatique<br/>pluie, température, période agricole"]
+  F["Disponibilité alimentaire<br/>prix, sécurité alimentaire, diversité"]
+  D["Alimentation de l'enfant à t"]
+  W["Eau, assainissement, hygiène<br/>et contacts animaux"]
+  E["Expositions entériques à t<br/>pathogènes, infections, médicaments"]
+  B0["Microbiome intestinal antérieur<br/>à t−1"]
+  B1["Microbiome intestinal à t<br/>taxonomie / fonctions mesurées"]
+  I["Inflammation / dysfonction<br/>intestinale à t"]
+  G0["Croissance antérieure<br/>LAZ / vitesse à t−1"]
+  G1["Croissance ultérieure<br/>ΔLAZ / vitesse à t+1"]
+  A["Allaitement et pratiques<br/>de soins à t"]
+  H["Accès aux soins / traitements"]
+
+  C --> D
+  C --> W
+  C --> E
+  C --> B0
+  C --> G0
+  C --> G1
+  S --> F
+  S --> E
+  S --> D
+  F --> D
+  W --> E
+  W --> B1
+  D --> B1
+  D --> G1
+  A --> D
+  A --> B1
+  A --> G1
+  E --> B1
+  E --> I
+  E --> G1
+  B0 --> B1
+  B0 --> G1
+  B1 --> I
+  B1 --> G1
+  I --> G1
+  G0 --> D
+  G0 --> G1
+  G0 --> A
+  H --> E
+  H --> G1
+  H --> B1
+
+  classDef context fill:#e8eef7,stroke:#496b9a,color:#172b4d;
+  classDef exposure fill:#fff0d8,stroke:#b17a25,color:#573b0b;
+  classDef mediator fill:#e4f3eb,stroke:#367b58,color:#173b32;
+  classDef outcome fill:#f8e4e4,stroke:#a34b4b,color:#5b2020;
+  class C,S,F,W,H context;
+  class D,E,A exposure;
+  class B0,B1,I mediator;
+  class G0,G1 outcome;
