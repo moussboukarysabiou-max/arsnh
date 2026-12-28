@@ -17,7 +17,7 @@ Le script vérifie d'abord les colonnes, les identifiants, les valeurs manquante
 Comparer les résultats du Laboratoire ARSNH à ceux du script R sur exactement les mêmes observations. Vérifier notamment :
 - score mère : 5, 6, 4, 10 ;
 - score enfant : 5, 4, 8, 3 ;
-- accord catégoriel : 2/4 ;
+- accord catégoriel : 1/4 (25 %) ;
 - corrélation de Pearson : environ -0,8214005084.
 
 Toute différence doit être investiguée avant correction. Ne pas modifier les valeurs attendues pour faire passer un test.
