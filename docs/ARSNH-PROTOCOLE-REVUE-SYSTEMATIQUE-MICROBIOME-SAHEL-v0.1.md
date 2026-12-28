@@ -1,7 +1,8 @@
-# ARSNH — Protocole de revue systématique v0.1
+# ARSNH — Protocole de revue systématique v0.2
 ## Saisonnalité, alimentation, microbiome intestinal, expositions entériques et croissance linéaire chez les enfants de 6 à 23 mois en Afrique subsaharienne
 
 **Date :** 28 décembre 2026  
+**Version révisée :** 0.2 — correction de la logique d'éligibilité et séparation des ensembles A/B/C  
 **Statut :** projet de protocole méthodologique — à valider avant exécution et enregistrement  
 **Référentiel de rapport :** PRISMA 2020 ; PRISMA-P pour le protocole ; SWiM si une synthèse quantitative n'est pas appropriée.
 
@@ -38,24 +39,29 @@ Les études sur les enfants de moins de cinq ans seront admissibles si les résu
 
 ## 4. Critères d'inclusion
 
-- Études humaines originales menées dans un ou plusieurs pays d'Afrique subsaharienne.
-- Participants enfants, avec tranche 6–23 mois analysable ou population incluant cette période.
-- Au moins une mesure du microbiome intestinal, d'une exposition alimentaire, d'une exposition entérique ou d'un facteur saisonnier.
-- Au moins un résultat de croissance anthropométrique, avec priorité au LAZ/HAZ ou à la variation longitudinale.
+Les études humaines originales doivent concerner des enfants vivant dans un ou plusieurs pays d'Afrique subsaharienne. La tranche 6–23 mois doit être analysable séparément ou incluse explicitement dans la population ; lorsque les résultats de cette tranche ne sont pas séparables, l'étude est conservée comme preuve indirecte et ne contribue pas à une estimation spécifique 6–23 mois.
+
+L'admissibilité est organisée en trois ensembles distincts, afin de ne pas exclure les études contextuelles utiles ni de les confondre avec la preuve centrale :
+
+- **Ensemble A — microbiome et croissance :** au moins une mesure du microbiome intestinal et au moins un outcome anthropométrique de croissance, avec priorité au LAZ/HAZ, au changement de LAZ/HAZ ou à la vitesse de croissance. Cet ensemble répond à la question principale.
+- **Ensemble B — microbiome et contexte :** au moins une mesure du microbiome intestinal et au moins une mesure d'alimentation, d'allaitement, de saisonnalité, d'exposition entérique ou de biomarqueur intestinal, sans exiger un outcome de croissance exploitable. Cet ensemble documente les voies contextuelles et mécanistiques, mais ne répond pas directement à la question microbiome–croissance.
+- **Ensemble C — contexte et croissance :** au moins une mesure d'alimentation, d'allaitement, de saisonnalité ou d'exposition entérique et au moins un outcome de croissance, sans exiger une mesure du microbiome. Cet ensemble décrit les déterminants contextuels de la croissance et ne constitue pas une preuve directe microbiome–croissance.
+
+Autres conditions :
 - Données empiriques quantitatives ou mixtes avec résultats extractibles.
-- Articles évalués par les pairs ; prépublications à recenser séparément et à soumettre à analyse de sensibilité.
+- Articles évalués par les pairs ; prépublications et littérature grise admissibles à la cartographie, mais identifiées séparément et soumises à analyse de sensibilité.
+- Les protocoles et enregistrements d'essais sans résultats sont conservés dans un registre séparé des études de résultats ; ils ne sont pas comptés comme résultats empiriques.
 
 ## 5. Critères d'exclusion
 
 - Études animales ou in vitro sans données humaines pertinentes.
-- Études conduites exclusivement hors Afrique subsaharienne pour la synthèse principale ; elles pourront être utilisées dans le contexte général, sans être mélangées aux preuves africaines.
-- Études sans mesure pertinente du microbiome, de l'alimentation, des expositions entériques ou de la croissance.
-- Commentaires, éditoriaux, protocoles sans résultats, revues narratives et revues systématiques pour l'extraction des résultats primaires. Les revues seront toutefois utilisées pour repérer des références.
-- Résumés sans données suffisantes, sauf inclusion dans une annexe de littérature grise clairement identifiée.
-- Études redondantes d'une même cohorte : conserver toutes les publications pertinentes, identifier les cohortes parentes et éviter de compter les participants plusieurs fois.
+- Études conduites exclusivement hors Afrique subsaharienne pour les ensembles de preuve africains ; elles peuvent être citées dans le contexte général, sans être mélangées aux synthèses africaines.
+- Études ne satisfaisant aucun des ensembles A, B ou C.
+- Commentaires, éditoriaux, protocoles sans résultats et revues narratives/systématiques pour l'extraction des résultats primaires. Les revues sont utilisées pour le repérage bibliographique ; les protocoles sont consignés séparément.
+- Résumés sans données suffisantes pour établir l'éligibilité ou extraire des informations minimales ; les références restent consignées dans le journal de recherche si nécessaire.
+- Les rapports multiples d'une même cohorte ne sont pas exclus automatiquement : conserver chaque rapport pertinent, identifier la cohorte parente et éviter de compter les mêmes participants comme études indépendantes.
 
-
-**Règle de classement des preuves :** l'admissibilité large sert à cartographier les expositions contextuelles, mais seuls les travaux mesurant à la fois le microbiome intestinal et la croissance alimentent la réponse principale microbiome–croissance. Les études alimentation/saison/expositions entériques sans mesure microbienne sont conservées dans une synthèse contextuelle distincte.
+**Règle de synthèse :** A, B et C sont analysés séparément. Seul l'ensemble A alimente la réponse principale sur microbiome et croissance. B et C servent à examiner les expositions, les mécanismes plausibles et les lacunes de mesure ; ils ne sont jamais fusionnés avec A dans une même estimation d'effet.
 ## 6. Bases et sources à interroger
 
 Sources principales :
@@ -140,12 +146,14 @@ Effectuer une recherche complémentaire combinant les blocs 7.1 et 7.2 avec les 
 
 ### 7.5 Classification des ensembles de preuves
 
-Classer les études après sélection en trois ensembles distincts :
-1. **Preuve centrale microbiome–croissance :** mesure du microbiome intestinal et mesure de croissance chez les enfants.
-2. **Preuve contextuelle alimentation/entérique/saison–croissance :** mesure d'au moins une exposition alimentaire, entérique ou saisonnière et d'un résultat de croissance, sans mesure nécessaire du microbiome.
-3. **Preuve mécanistique indirecte :** études humaines africaines pertinentes sans résultat de croissance directement exploitable, à présenter séparément et sans les mélanger à la synthèse principale.
+Classer chaque rapport dans un ou plusieurs ensembles, car une même étude peut contribuer à plusieurs questions :
+1. **A — microbiome–croissance :** microbiome intestinal et outcome de croissance mesurés chez les mêmes enfants.
+2. **B — microbiome–contexte :** microbiome et alimentation, saison, allaitement ou exposition entérique mesurés, sans outcome de croissance exploitable.
+3. **C — contexte–croissance :** alimentation, saison, allaitement ou exposition entérique et outcome de croissance mesurés, sans mesure du microbiome.
 
-Cette classification évite de traiter une étude sur l'alimentation seule comme une preuve directe d'un lien microbiome–croissance.
+Une étude peut être A+B ou A+C si ses données le permettent. Les analyses doivent toutefois rester séparées par question et par outcome. Le protocole ou l'enregistrement d'un essai sans résultats empiriques est conservé dans un registre distinct et ne reçoit pas de classement A/B/C comme étude de résultats.
+
+Cette classification évite d'exclure des preuves contextuelles pertinentes tout en empêchant de présenter une étude sur l'alimentation seule comme une preuve directe d'un lien microbiome–croissance.
 ## 8. Sélection des études
 
 - Deux évaluateurs indépendants examinent titres et résumés.
