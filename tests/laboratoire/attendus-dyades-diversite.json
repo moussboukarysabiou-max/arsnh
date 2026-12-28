@@ -2,13 +2,44 @@
   "dataset": "dyades-diversite-synthetiques.csv",
   "synthetic_only": true,
   "n": 4,
-  "maternal_score": [5, 6, 4, 10],
-  "child_score": [5, 4, 8, 3],
-  "maternal_minimum_diversity": [true, true, false, true],
-  "child_minimum_diversity": [true, false, true, false],
-  "categorical_agreement_count": 2,
-  "categorical_agreement_proportion": 0.5,
-  "contingency_table": {"both_meet_minimum": 1, "mother_only_meets_minimum": 2, "child_only_meets_minimum": 1, "neither_meets_minimum": 0},
+  "maternal_score": [
+    5,
+    6,
+    4,
+    10
+  ],
+  "child_score": [
+    5,
+    4,
+    8,
+    3
+  ],
+  "maternal_minimum_diversity": [
+    true,
+    true,
+    false,
+    true
+  ],
+  "child_minimum_diversity": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "categorical_agreement_count": 1,
+  "categorical_agreement_proportion": 0.25,
+  "contingency_table": {
+    "both_meet_minimum": 1,
+    "mother_only_meets_minimum": 2,
+    "child_only_meets_minimum": 1,
+    "neither_meets_minimum": 0
+  },
   "pearson_correlation": -0.8214005083884006,
-  "eligibility": {"all_mothers_age_15_to_49": true, "all_children_age_183_to_729_days": true, "all_not_pregnant": true, "all_18_indicators_binary": true, "all_ids_unique": true}
+  "eligibility": {
+    "all_mothers_age_15_to_49": true,
+    "all_children_age_183_to_729_days": true,
+    "all_not_pregnant": true,
+    "all_18_indicators_binary": true,
+    "all_ids_unique": true
+  }
 }
