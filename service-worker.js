@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v13";
+const CACHE_NAME=CACHE_PREFIX+"v14";
 const CORE=[
   "/arsnh/",
   "/arsnh/index.html",
@@ -26,6 +26,7 @@ const CORE=[
   "/arsnh/diversite-alimentaire.html",
   "/arsnh/data-hub.html",
   "/arsnh/observatoire-donnees-afrique.html",
+  "/arsnh/nutri-equity-africa.html",
   "/arsnh/nutri-country-profiles.html",
   "/arsnh/repertoire-panafricain.html",
   "/arsnh/repertoire-afrique.json",
