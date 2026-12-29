@@ -274,7 +274,7 @@ $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user
 
 db.auth.onAuthStateChange(()=>{setTimeout(showSession,0);});
 showSession();
-loadLearnerProgress().catch(e=>console.warn("Dossier pédagogique :",e));
+// Le dossier pédagogique est chargé dans showSession() uniquement après authentification.
 </script>
 <script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
