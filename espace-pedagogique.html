@@ -121,7 +121,19 @@ async function initialize(){
   $("identity").textContent=profile.full_name+" — "+profile.email;$("role").textContent=r.role.toUpperCase();
   if(r.role==="instructor"){$("roleInfo").classList.remove("hidden");$("roleInfo").textContent="Le rôle formateur est enregistré, mais les autorisations de gestion pédagogique de ce rôle ne sont pas encore activées dans les règles de sécurité Supabase. Cet espace ne permet donc pas encore de valider des modules ou de gérer les inscriptions en tant que formateur.";}
   await loadDashboard();
- }catch(err){await db.auth.signOut();loginNotice(err.message);}
+ }catch(err){
+  // Ne pas déconnecter l'utilisateur lorsqu'une erreur de profil, de rôle ou de chargement survient.
+  // La session Supabase reste active afin de permettre le diagnostic et une nouvelle tentative.
+  const message=String(err?.message||err||"Erreur inconnue");
+  if(user){
+   $("login").classList.remove("hidden");
+   $("app").classList.add("hidden");
+   $("logout").classList.add("hidden");
+   loginNotice("Authentification effectuée, mais ouverture de l'espace impossible : "+message+". Votre session est conservée. Contactez la Direction avec ce message.", "error");
+  }else{
+   loginNotice("Initialisation impossible : "+message,"error");
+  }
+ }
 }
 async function loadDashboard(){
  notice("Chargement des formations...");
