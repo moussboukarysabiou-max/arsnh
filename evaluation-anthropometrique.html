@@ -285,8 +285,8 @@ function calculateChild(){
   var combined,explanation;
   if(age<6){combined=status("Classification combinée 6–59 mois non applicable","info");explanation="Chez les moins de 6 mois, une évaluation spécifique est nécessaire.";}
   else if(edema==="yes"){combined=status("Œdèmes bilatéraux présents : signe d'alerte majeur","danger");explanation="Évaluation clinique immédiate selon le protocole national.";}
-  else if(whz< -3||(Number.isFinite(pb)&&pb<115)){combined=status("Critère anthropométrique de malnutrition aiguë sévère","danger");explanation="Au moins un critère sévère est présent. Une évaluation clinique complète est indispensable.";}
-  else if(whz< -2||(Number.isFinite(pb)&&pb<125)){combined=status("Critère anthropométrique de malnutrition aiguë modérée","warning");explanation="Au moins un critère modéré est présent, sans critère sévère identifié.";}
+  else if(whz< -3||(age>=6&&Number.isFinite(pb)&&pb<115)){combined=status("Critère anthropométrique de malnutrition aiguë sévère","danger");explanation="Au moins un critère sévère est présent. Une évaluation clinique complète est indispensable.";}
+  else if(whz< -2||(age>=6&&Number.isFinite(pb)&&pb<125)){combined=status("Critère anthropométrique de malnutrition aiguë modérée","warning");explanation="Au moins un critère modéré est présent, sans critère sévère identifié.";}
   else{combined=status("Aucun critère de malnutrition aiguë détecté par les indicateurs disponibles","normal");explanation="Ce résultat ne remplace pas l'examen clinique ni la recherche d'autres facteurs de risque.";}
 
   var label=age<24?"Longueur corrigée":"Taille corrigée";
