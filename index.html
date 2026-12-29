@@ -1169,6 +1169,117 @@ if("serviceWorker" in navigator){
   </div>
 </footer>
 
+
+<style>
+/* Panneau de disponibilité hors ligne ARSNH */
+#arsnhOfflineWidget{position:fixed;right:18px;bottom:18px;z-index:99990;width:min(350px,calc(100vw - 28px));font:13px/1.5 Arial,sans-serif;color:#26352e}
+#arsnhOfflineWidget .offline-card{background:#fff;border:1px solid #dce6df;border-radius:14px;box-shadow:0 12px 35px rgba(15,45,32,.2);overflow:hidden}
+#arsnhOfflineWidget .offline-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#173b32;color:#fff}
+#arsnhOfflineWidget .offline-head strong{font-size:13px}
+#arsnhOfflineWidget .offline-state{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700}
+#arsnhOfflineWidget .offline-dot{width:9px;height:9px;border-radius:50%;background:#65d49a;display:inline-block}
+#arsnhOfflineWidget.is-offline .offline-dot{background:#f1bd58}
+#arsnhOfflineWidget .offline-body{padding:13px 14px}
+#arsnhOfflineWidget p{margin:0 0 10px;color:#59675f;font-size:12px}
+#arsnhOfflineWidget button{width:100%;border:0;border-radius:8px;padding:11px 12px;background:#d8a94e;color:#173b32;font-weight:800;cursor:pointer}
+#arsnhOfflineWidget button:disabled{opacity:.6;cursor:wait}
+#arsnhOfflineWidget .offline-result{margin-top:9px;font-size:11px;color:#28634d;min-height:16px}
+#arsnhOfflineWidget .offline-details{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#6a766f;font-size:10px}
+#arsnhOfflineWidget .offline-close{background:transparent;color:white;border:0;width:auto;padding:2px 5px;font-size:18px}
+@media(max-width:520px){#arsnhOfflineWidget{right:10px;bottom:10px}}
+</style>
+<aside id="arsnhOfflineWidget" aria-label="Disponibilité hors connexion">
+ <div class="offline-card">
+  <div class="offline-head">
+   <strong>ARSNH · Mode hors ligne</strong>
+   <span class="offline-state"><i class="offline-dot"></i><span id="arsnhConnectionLabel">Vérification…</span></span>
+   <button class="offline-close" id="arsnhOfflineClose" type="button" aria-label="Réduire le panneau">×</button>
+  </div>
+  <div class="offline-body" id="arsnhOfflineBody">
+   <p>Préparez les pages et outils ARSNH pour les consulter lorsque la connexion Internet est indisponible.</p>
+   <button id="arsnhPrecacheButton" type="button">Préparer ARSNH hors ligne</button>
+   <div class="offline-result" id="arsnhOfflineResult" role="status" aria-live="polite">Le préchargement sera effectué sur cet appareil.</div>
+   <div class="offline-details"><span>Les fonctions Supabase nécessitent Internet.</span><span id="arsnhCacheVersion">PWA</span></div>
+  </div>
+ </div>
+</aside>
+<script>
+/* Gestion visible de la connexion et du préchargement hors ligne */
+(()=>{
+ const widget=document.getElementById("arsnhOfflineWidget");
+ const label=document.getElementById("arsnhConnectionLabel");
+ const button=document.getElementById("arsnhPrecacheButton");
+ const result=document.getElementById("arsnhOfflineResult");
+ const close=document.getElementById("arsnhOfflineClose");
+ if(!widget||!button)return;
+ let registration=null,timeout=null;
+ function updateConnection(){
+  const online=navigator.onLine;
+  widget.classList.toggle("is-offline",!online);
+  label.textContent=online?"En ligne":"Hors ligne";
+  if(!online)result.textContent="Connexion absente : seules les ressources déjà enregistrées sont accessibles.";
+  else if(result.textContent.startsWith("Connexion absente"))result.textContent="Connexion rétablie. Vous pouvez préparer le mode hors ligne.";
+ }
+ window.addEventListener("online",updateConnection);
+ window.addEventListener("offline",updateConnection);
+ updateConnection();
+ close.addEventListener("click",()=>{
+  const body=document.getElementById("arsnhOfflineBody");
+  const hidden=body.hidden;
+  body.hidden=!hidden;
+  close.textContent=hidden?"×":"+";
+  close.setAttribute("aria-label",hidden?"Réduire le panneau":"Développer le panneau");
+ });
+ if(!("serviceWorker" in navigator)){
+  button.disabled=true;
+  result.textContent="Ce navigateur ne prend pas en charge le mode hors ligne.";
+  return;
+ }
+ navigator.serviceWorker.addEventListener("message",event=>{
+  const data=event.data||{};
+  if(data.type!=="ARSNH_PRECACHE_DONE")return;
+  clearTimeout(timeout);
+  button.disabled=false;
+  button.textContent="Préparer à nouveau";
+  result.textContent="Préparation terminée : "+data.cached+" ressource(s) enregistrée(s) sur "+data.attempted+".";
+  const details=document.querySelector("#arsnhOfflineWidget .offline-details");
+  if(details)details.firstChild.textContent=data.failed
+   ?data.failed+" ressource(s) indisponible(s) — ouvrez-les en ligne puis réessayez."
+   :"Les ressources principales sont enregistrées sur cet appareil.";
+ });
+ navigator.serviceWorker.ready.then(reg=>{
+  registration=reg;
+  if(!navigator.serviceWorker.controller&&!reg.active){
+   result.textContent="Le service hors ligne est en cours d'activation. Rechargez la page dans un instant.";
+  }
+ }).catch(()=>{result.textContent="Le service hors ligne n'a pas pu être initialisé."});
+ button.addEventListener("click",async()=>{
+  if(!navigator.onLine){
+   result.textContent="Reconnectez-vous à Internet pour effectuer le préchargement initial.";
+   return;
+  }
+  button.disabled=true;
+  button.textContent="Préparation en cours…";
+  result.textContent="Enregistrement des pages, outils et ressources ARSNH…";
+  try{
+   registration=registration||await navigator.serviceWorker.ready;
+   const worker=navigator.serviceWorker.controller||registration.active;
+   if(!worker)throw new Error("Service worker indisponible");
+   worker.postMessage("ARSNH_PRECACHE");
+   timeout=setTimeout(()=>{
+    button.disabled=false;
+    button.textContent="Réessayer le préchargement";
+    result.textContent="Le délai est dépassé. Vérifiez votre connexion puis réessayez.";
+   },90000);
+  }catch(error){
+   button.disabled=false;
+   button.textContent="Réessayer le préchargement";
+   result.textContent="Impossible de lancer le préchargement. Rechargez la page puis réessayez.";
+  }
+ });
+})();
+</script>
+
 <script>
 /* Année automatique */
 document.getElementById("year").textContent=new Date().getFullYear();
