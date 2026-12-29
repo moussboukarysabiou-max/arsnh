@@ -1241,7 +1241,10 @@ if("serviceWorker" in navigator){
   clearTimeout(timeout);
   button.disabled=false;
   button.textContent="Préparer à nouveau";
-  result.textContent="Préparation terminée : "+data.cached+" ressource(s) enregistrée(s) sur "+data.attempted+".";
+  const cached=Number.isFinite(Number(data.cached))?Number(data.cached):0;
+  const failed=Number.isFinite(Number(data.failed))?Number(data.failed):0;
+  const attempted=Number.isFinite(Number(data.attempted))?Number(data.attempted):(cached+failed);
+  result.textContent="Préparation terminée : "+cached+" ressource(s) enregistrée(s) sur "+attempted+".";
   const details=document.querySelector("#arsnhOfflineWidget .offline-details");
   if(details)details.firstChild.textContent=data.failed
    ?data.failed+" ressource(s) indisponible(s) — ouvrez-les en ligne puis réessayez."
