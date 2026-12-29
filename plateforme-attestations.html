@@ -682,7 +682,7 @@ async function loadAttestationRequests() {
 function paymentProviderLabel(provider) {
   return ({
     orange_money_bf:"Orange Money Burkina Faso",
-    nita:"Nita",
+    nita:"NITA / MyNITA",
     amanata:"Amanata Transfert"
   })[provider] || provider || "—";
 }
@@ -697,14 +697,27 @@ async function openAttestationProof(id) {
     showMessage("appMessage","Aucun justificatif n'est associé à cette demande.","info");
     return;
   }
+
+  // Ouvrir la fenêtre pendant le clic utilisateur pour éviter le blocage des pop-up.
+  const popup = window.open("about:blank","_blank");
+  if(!popup) {
+    showMessage("appMessage","Autorisez les fenêtres contextuelles pour consulter le justificatif.","error");
+    return;
+  }
+  popup.opener = null;
+  popup.document.title = "Chargement du justificatif ARSNH…";
+  popup.document.body.textContent = "Chargement sécurisé du justificatif…";
+
   const {data,error} = await db.storage
     .from("arsnh-attestation-proofs")
     .createSignedUrl(request.proof_object_path, 300);
+
   if(error || !data?.signedUrl) {
+    popup.close();
     showMessage("appMessage","Ouverture du justificatif impossible : "+(error?.message || "lien sécurisé indisponible"),"error");
     return;
   }
-  window.open(data.signedUrl,"_blank","noopener,noreferrer");
+  popup.location.replace(data.signedUrl);
 }
 
 function renderAttestationRequests() {
