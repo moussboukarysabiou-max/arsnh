@@ -102,7 +102,7 @@ function buildLearningRecord(progress){
   const result=!evaluated?"consulté — QCM non renseigné":pct>=75?"réussite formative (≥ 75 %)":"QCM réalisé — seuil de réussite non atteint";
   return code+" — "+MODULE_BY_CODE.get(code)+" : "+result+(evaluated?" ("+pct+" %, "+attempts+" tentative(s))":"");
  });
- return {visited,lines,requestTitle:"Parcours ARSNH — modules consultés : "+visited.join(", "),passed:lines.filter(x=>x.includes("réussite formative")).length,evaluated:lines.filter(x=>x.includes("QCM réalisé")||x.includes("réussite formative")).length};
+ return {visited,lines,requestTitle:"Parcours ARSNH — "+visited.length+"/36 modules consultés : "+visited.join(", "),catalogueTotal:MODULE_CATALOG.length,skillsTotal:12,passed:lines.filter(x=>x.includes("réussite formative")).length,evaluated:lines.filter(x=>x.includes("QCM réalisé")||x.includes("réussite formative")).length};
 }
 async function loadLearnerProgress(){
  const local=(()=>{try{return JSON.parse(localStorage.getItem("arsnh_formations_progress_v2")||"{}");}catch(_){return {};}})();
@@ -110,18 +110,18 @@ async function loadLearnerProgress(){
  const {data:{session}}=await db.auth.getSession();
  if(session?.user?.id){
   const {data,error}=await db.from("arsnh_learning_progress").select("visited,quizzes,updated_at").eq("user_id",session.user.id).maybeSingle();
-  if(!error&&data)progress={visited:data.visited||[],quizzes:data.quizzes||{}};
+  if(!error&&data){progress={visited:[...new Set([...(Array.isArray(progress.visited)?progress.visited:[]),...(Array.isArray(data.visited)?data.visited:[])])],quizzes:{...(progress.quizzes||{}),...(data.quizzes||{})}};}
  }
  const record=buildLearningRecord(progress);
  const field=document.getElementById("trainingTitle"),summary=document.getElementById("learningSummary");
  if(!record.visited.length){
   field.value="";field.required=false;field.placeholder="Aucun module consulté n’a été détecté.";
-  summary.textContent="Aucun module consulté détecté. Ouvrez les formations ARSNH, suivez vos modules et synchronisez votre progression avec votre compte avant de demander une attestation.";
+  summary.textContent="Catalogue ARSNH : 36 modules de formation et 12 Skills distinctes. Les Skills constituent un référentiel séparé et ne sont pas comptabilisées comme modules. Aucun des 36 modules n’est encore enregistré comme consulté sur ce compte.";
   return record;
  }
  field.required=true;
- field.value="PARCOURS PÉDAGOGIQUE ARSNH — "+record.visited.length+" module(s) consulté(s)\n"+record.lines.join("\n");
- summary.textContent=record.visited.length+" module(s) consulté(s) · "+record.evaluated+" module(s) évalué(s) · "+record.passed+" réussite(s) formative(s) au seuil interne de 75 %. Données récupérées automatiquement ; la Direction vérifie l’éligibilité.";
+ field.value="PARCOURS PÉDAGOGIQUE ARSNH — "+record.visited.length+"/"+record.catalogueTotal+" modules consultés\\nRéférentiel distinct : "+record.skillsTotal+" Skills (non assimilées aux modules ; progression non intégrée à ce dossier).\\n"+record.lines.join("\\n");
+ summary.textContent=record.visited.length+"/"+record.catalogueTotal+" modules du catalogue réellement consultés · "+record.evaluated+" module(s) avec QCM enregistré · "+record.passed+" réussite(s) formative(s) au seuil interne de 75 %. Les 12 Skills sont un référentiel séparé. Données récupérées automatiquement ; la Direction vérifie l’éligibilité.";
  return record;
 }
 const DIRECTOR_NAME="MOUSSA BOUKARY Sabiou";
