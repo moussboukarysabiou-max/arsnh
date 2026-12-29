@@ -89,39 +89,46 @@ const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const MODULE_CATALOG=[{"code":"M01","title":"Fondements scientifiques de la nutrition humaine"},{"code":"M02","title":"Biochimie nutritionnelle et métabolisme"},{"code":"M03","title":"Physiologie de la digestion et de l’absorption intestinale"},{"code":"M04","title":"Métabolisme énergétique et régulation hormonale"},{"code":"M05","title":"Micronutriments : vitamines, minéraux et oligoéléments"},{"code":"M06","title":"Besoins nutritionnels et références nutritionnelles"},{"code":"M07","title":"Composition chimique et valeur nutritionnelle des aliments"},{"code":"M08","title":"Chimie et biochimie des aliments"},{"code":"M09","title":"Technologie et transformation des aliments"},{"code":"M10","title":"Hygiène alimentaire et sécurité sanitaire des aliments"},{"code":"M11","title":"Microbiologie alimentaire et conservation"},{"code":"M12","title":"Toxicologie alimentaire et environnementale"},{"code":"M13","title":"Nutrition préconceptionnelle et nutrition maternelle"},{"code":"M14","title":"Nutrition pendant la grossesse et l’allaitement"},{"code":"M15","title":"Nutrition du nourrisson et alimentation du jeune enfant"},{"code":"M16","title":"Nutrition de l’enfant et de l’adolescent"},{"code":"M17","title":"Nutrition de l’adulte et de la personne âgée"},{"code":"M18","title":"Nutrition, activité physique et sport"},{"code":"M19","title":"Évaluation de l’état nutritionnel"},{"code":"M20","title":"Diététique générale et planification alimentaire"},{"code":"M21","title":"Nutrition clinique et prise en charge diététique"},{"code":"M22","title":"Nutrition et maladies métaboliques et cardiovasculaires"},{"code":"M23","title":"Nutrition et pathologies digestives, rénales et hépatiques"},{"code":"M24","title":"Nutrition hospitalière, dénutrition et soins nutritionnels"},{"code":"M25","title":"Épidémiologie nutritionnelle"},{"code":"M26","title":"Malnutrition : dénutrition, carences et surcharge pondérale"},{"code":"M27","title":"Sécurité alimentaire, systèmes alimentaires et nutrition"},{"code":"M28","title":"Surveillance nutritionnelle et systèmes d’information"},{"code":"M29","title":"Programmes, politiques et interventions en nutrition"},{"code":"M30","title":"Promotion de la santé, éducation nutritionnelle et changement de comportement"},{"code":"M31","title":"Méthodologie de recherche scientifique"},{"code":"M32","title":"Biostatistique appliquée à la nutrition"},{"code":"M33","title":"Échantillonnage, enquêtes et méthodes de collecte des données"},{"code":"M34","title":"Gestion, nettoyage et analyse des données nutritionnelles"},{"code":"M35","title":"Outils numériques et intelligence artificielle appliqués à la nutrition"},{"code":"M36","title":"Rédaction scientifique, Zotero, publication et intégrité scientifique"}];
-const MODULE_BY_CODE=new Map(MODULE_CATALOG.map(m=>[m.code,m.title]));
-function buildLearningRecord(progress){
- const visited=[...new Set((Array.isArray(progress?.visited)?progress.visited:[]).filter(code=>MODULE_BY_CODE.has(code)))].sort();
- const quizzes=progress?.quizzes&&typeof progress.quizzes==="object"?progress.quizzes:{};
- const lines=visited.map(code=>{
-  const q=quizzes[code]||{},score=Number(q.score),total=Number(q.total);
-  const evaluated=Number.isFinite(score)&&Number.isFinite(total)&&total>0;
-  const pct=evaluated?Math.round(score/total*100):null;
-  const attempts=Array.isArray(q.attempts)?q.attempts.length:0;
-  const result=!evaluated?"consulté — QCM non renseigné":pct>=75?"réussite formative (≥ 75 %)":"QCM réalisé — seuil de réussite non atteint";
-  return code+" — "+MODULE_BY_CODE.get(code)+" : "+result+(evaluated?" ("+pct+" %, "+attempts+" tentative(s))":"");
+function buildLearningRecord(rows){
+ const all=Array.isArray(rows)?rows:[];
+ const followed=all.filter(x=>x.consulted||x.assessment_attempted||x.validated);
+ const unique=new Map();
+ for(const item of followed){
+  const key=item.content_id||item.module_code;
+  const old=unique.get(key);
+  if(!old||(!old.validated&&item.validated)||(!old.consulted&&item.consulted))unique.set(key,item);
+ }
+ const modules=[...unique.values()];
+ const lines=modules.map(m=>{
+  const states=[];
+  if(m.consulted)states.push("consulté");
+  if(m.assessment_attempted)states.push(m.assessment_passed?"évaluation réussie":"évaluation réalisée — réussite non atteinte");
+  if(m.validated)states.push("validé par la Direction");
+  return (m.module_code||m.content_id)+" — "+m.title+" ["+states.join(" ; ")+"]";
  });
- return {visited,lines,requestTitle:"Parcours ARSNH — "+visited.length+"/36 modules consultés : "+visited.join(", "),catalogueTotal:MODULE_CATALOG.length,skillsTotal:12,passed:lines.filter(x=>x.includes("réussite formative")).length,evaluated:lines.filter(x=>x.includes("QCM réalisé")||x.includes("réussite formative")).length};
+ const courses=[...new Set(modules.map(m=>m.course_title).filter(Boolean))];
+ const requestTitle="Parcours ARSNH — "+modules.length+" contenu(s) effectivement suivi(s) : "+modules.map(m=>m.module_code||m.content_id).join(", ")+". Formations : "+courses.join(" ; ");
+ return {modules,lines,requestTitle,courses,total:modules.length,validated:modules.filter(x=>x.validated).length,passed:modules.filter(x=>x.assessment_passed).length,consulted:modules.filter(x=>x.consulted).length};
 }
 async function loadLearnerProgress(){
- const local=(()=>{try{return JSON.parse(localStorage.getItem("arsnh_formations_progress_v2")||"{}");}catch(_){return {};}})();
- let progress={visited:Array.isArray(local.visited)?local.visited:[],quizzes:local.quizzes||{}};
- const {data:{session}}=await db.auth.getSession();
- if(session?.user?.id){
-  const {data,error}=await db.from("arsnh_learning_progress").select("visited,quizzes,updated_at").eq("user_id",session.user.id).maybeSingle();
-  if(!error&&data){progress={visited:[...new Set([...(Array.isArray(progress.visited)?progress.visited:[]),...(Array.isArray(data.visited)?data.visited:[])])],quizzes:{...(progress.quizzes||{}),...(data.quizzes||{})}};}
- }
- const record=buildLearningRecord(progress);
  const field=document.getElementById("trainingTitle"),summary=document.getElementById("learningSummary");
- if(!record.visited.length){
-  field.value="";field.required=false;field.placeholder="Aucun module consulté n’a été détecté.";
-  summary.textContent="Catalogue ARSNH : 36 modules de formation et 12 Skills distinctes. Les Skills constituent un référentiel séparé et ne sont pas comptabilisées comme modules. Aucun des 36 modules n’est encore enregistré comme consulté sur ce compte.";
+ field.value="Chargement du dossier pédagogique sécurisé…";field.required=false;
+ const {data,error}=await db.rpc("arsnh_get_my_pedagogical_record");
+ if(error){
+  field.value="";summary.textContent="Le dossier pédagogique sécurisé est momentanément indisponible. Aucune progression locale n’est utilisée pour établir l’éligibilité.";
+  throw error;
+ }
+ const raw=data&&typeof data==="object"?data:{};
+ const record=buildLearningRecord(raw.modules);
+ if(!record.total){
+  field.value="";field.placeholder="Aucun contenu suivi n’a encore été enregistré dans une formation active.";
+  summary.textContent="Aucune consultation, évaluation ou validation n’est encore enregistrée dans vos formations actives. Les anciennes données locales sont conservées, mais ne constituent pas une preuve officielle de suivi.";
   return record;
  }
  field.required=true;
- field.value="PARCOURS PÉDAGOGIQUE ARSNH — "+record.visited.length+"/"+record.catalogueTotal+" modules consultés\nRéférentiel distinct : "+record.skillsTotal+" Skills (non assimilées aux modules ; progression non intégrée à ce dossier).\n"+record.lines.join("\n");
- summary.textContent=record.visited.length+"/"+record.catalogueTotal+" modules du catalogue réellement consultés · "+record.evaluated+" module(s) avec QCM enregistré · "+record.passed+" réussite(s) formative(s) au seuil interne de 75 %. Les 12 Skills sont un référentiel séparé. Données récupérées automatiquement ; la Direction vérifie l’éligibilité.";
+ field.value="DOSSIER PÉDAGOGIQUE AUTOMATIQUE ARSNH\n"+record.lines.join("\n")+
+  "\n\nSynthèse : "+record.total+" contenu(s) suivi(s) ; "+record.consulted+" consulté(s) ; "+record.passed+" évaluation(s) réussie(s) ; "+record.validated+" validation(s) administrative(s).";
+ summary.textContent=record.total+" contenu(s) réellement suivis, détectés à partir des journaux de consultation, évaluations et validations des formations actives. Consulté, évalué et validé sont des statuts distincts. L’éligibilité finale reste contrôlée par la Direction.";
  return record;
 }
 const DIRECTOR_NAME="MOUSSA BOUKARY Sabiou";
