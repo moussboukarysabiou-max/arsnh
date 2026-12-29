@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v20";
+const CACHE_NAME=CACHE_PREFIX+"v21";
 const CORE=[
   "/arsnh/",
   "/arsnh/index.html",
@@ -77,7 +77,7 @@ async function precacheCore(){
   if(!response.ok)throw new Error("HTTP "+response.status+" "+url);
   await cache.put(url,response);
  }));
- return {cached:results.filter(x=>x.status==="fulfilled").length,failed:results.filter(x=>x.status==="rejected").length};
+ return {attempted:CORE.length,cached:results.filter(x=>x.status==="fulfilled").length,failed:results.filter(x=>x.status==="rejected").length};
 }
 
 self.addEventListener("install",event=>{
@@ -97,7 +97,7 @@ self.addEventListener("message",event=>{
  if(event.data==="ARSNH_PRECACHE"){
   event.waitUntil((async()=>{
    const result=await precacheCore();
-   if(event.source)event.source.postMessage({type:"ARSNH_PRECACHE_DONE",cached:result.cached,failed:result.failed});
+   if(event.source)event.source.postMessage({type:"ARSNH_PRECACHE_DONE",attempted:result.attempted,cached:result.cached,failed:result.failed});
   })());
  }
 });
