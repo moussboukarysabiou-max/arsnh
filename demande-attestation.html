@@ -102,7 +102,7 @@ function buildLearningRecord(progress){
   const result=!evaluated?"consulté — QCM non renseigné":pct>=75?"réussite formative (≥ 75 %)":"QCM réalisé — seuil de réussite non atteint";
   return code+" — "+MODULE_BY_CODE.get(code)+" : "+result+(evaluated?" ("+pct+" %, "+attempts+" tentative(s))":"");
  });
- return {visited,lines,passed:lines.filter(x=>x.includes("réussite formative")).length,evaluated:lines.filter(x=>x.includes("QCM réalisé")||x.includes("réussite formative")).length};
+ return {visited,lines,requestTitle:"Parcours ARSNH — modules consultés : "+visited.join(", "),passed:lines.filter(x=>x.includes("réussite formative")).length,evaluated:lines.filter(x=>x.includes("QCM réalisé")||x.includes("réussite formative")).length};
 }
 async function loadLearnerProgress(){
  const local=(()=>{try{return JSON.parse(localStorage.getItem("arsnh_formations_progress_v2")||"{}");}catch(_){return {};}})();
@@ -251,7 +251,7 @@ $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user
  const {data,error}=await db.rpc("submit_attestation_request",{
   p_learner_name:$("learnerName").value.trim(),
   p_learner_email:$("learnerEmail").value.trim()||user.email||null,
-  p_training_title:$("trainingTitle").value,
+  p_training_title:learning.requestTitle,
   p_completion_date:$("completionDate").value,
   p_payment_provider:$("paymentProvider").value,
   p_payment_reference:$("paymentReference").value.trim(),
