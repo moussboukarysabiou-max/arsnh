@@ -1,9 +1,9 @@
 -- ARSNH — Diagnostic ciblé du dossier pédagogique et du circuit des attestations
--- Version 1.0 | STRICTEMENT LECTURE SEULE
+-- Version 1.1 | STRICTEMENT LECTURE SEULE
 -- Exécuter en une seule fois dans Supabase > SQL Editor.
--- Ce script ne crée, ne modifie et ne supprime aucun objet ni aucune donnée.
--- Objectif : préparer une migration unique et sûre pour transmettre le dossier détaillé
--- des contenus réellement suivis, le rendre visible à la Direction et l'intégrer au PDF.
+-- IMPORTANT : ce script n'appelle AUCUNE fonction métier nécessitant auth.uid().
+-- Il ne crée, ne modifie et ne supprime aucun objet ni aucune donnée.
+-- Il vérifie la structure réelle avant toute migration corrective.
 
 -- 1. Signatures et définitions exactes des RPC existantes.
 select
@@ -87,7 +87,37 @@ from public.arsnh_content_registry
 group by content_type, track
 order by content_type, track;
 
--- 6. Échantillon du dossier de l'utilisateur connecté (aucune donnée d'un autre apprenant).
-select public.arsnh_get_my_pedagogical_record() as dossier_pedagogique_connecte;
+-- 6. Contrôle de présence des objets requis, sans exécuter de fonction.
+select
+  x.object_name,
+  case
+    when x.object_name in ('attestation_requests','certificates',
+                           'arsnh_content_registry','arsnh_courses',
+                           'arsnh_course_modules','arsnh_enrollments',
+                           'arsnh_learning_events','arsnh_module_validations',
+                           'arsnh_assessment_attempts')
+      then case when to_regclass('public.' || x.object_name) is null
+                then 'ABSENT' else 'PRESENT' end
+    else case when to_regprocedure('public.' || x.object_name || '()') is null
+              then 'ABSENT' else 'PRESENT' end
+  end as presence
+from (values
+  ('attestation_requests'),
+  ('certificates'),
+  ('arsnh_content_registry'),
+  ('arsnh_courses'),
+  ('arsnh_course_modules'),
+  ('arsnh_enrollments'),
+  ('arsnh_learning_events'),
+  ('arsnh_module_validations'),
+  ('arsnh_assessment_attempts'),
+  ('arsnh_get_my_pedagogical_record'),
+  ('submit_attestation_request'),
+  ('issue_attestation_request'),
+  ('get_my_issued_attestations')
+) as x(object_name)
+order by x.object_name;
 
--- FIN DU DIAGNOSTIC — transmettre les résultats des blocs 1 à 6.
+-- FIN DU DIAGNOSTIC.
+-- La fonction arsnh_get_my_pedagogical_record() doit être appelée depuis
+-- une session apprenant authentifiée, jamais depuis le SQL Editor anonyme.
