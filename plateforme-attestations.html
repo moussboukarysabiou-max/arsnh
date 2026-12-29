@@ -676,6 +676,37 @@ async function loadAttestationRequests() {
   }
 
   attestationRequests = data || [];
+
+  // Récupère le statut actuel des certificats liés afin qu'une révocation
+  // soit immédiatement visible dans le tableau des demandes.
+  const certificateIds = [...new Set(attestationRequests
+    .map(request => request.certificate_id)
+    .filter(Boolean))];
+
+  if (certificateIds.length) {
+    const {data: linkedCertificates, error: linkedError} = await db
+      .from("certificates")
+      .select("id,status")
+      .in("id", certificateIds);
+
+    if (linkedError) {
+      body.innerHTML = '<tr><td colspan="9">Impossible de vérifier le statut des attestations liées. Actualisez la page.</td></tr>';
+      showMessage("appMessage","Vérification des statuts des attestations impossible : "+linkedError.message,"error");
+      return;
+    }
+
+    const certificateStatusById = new Map(
+      (linkedCertificates || []).map(certificate => [certificate.id, certificate.status])
+    );
+
+    attestationRequests = attestationRequests.map(request => ({
+      ...request,
+      certificate_status: request.certificate_id
+        ? certificateStatusById.get(request.certificate_id) || null
+        : null
+    }));
+  }
+
   renderAttestationRequests();
 }
 
@@ -712,14 +743,20 @@ function renderAttestationRequests() {
     const note = escapeHTML(r.admin_note || "");
     const id = escapeHTML(r.id);
     const isIssued = r.request_status==="issued" && !!r.certificate_id;
+    const isRevoked = isIssued && r.certificate_status==="revoked";
     let actionHtml = isIssued
       ? '<strong>Demande clôturée</strong><br><span class="muted">Contrôles verrouillés après délivrance.</span>'
       : `<button onclick="saveAttestationReview('${id}')">Enregistrer le contrôle</button>
       <br><span class="muted">État : ${escapeHTML(r.request_status)}</span>`;
 
-    if(r.request_status==="issued" && r.certificate_id) {
+    if(isRevoked) {
+      actionHtml += `<br><strong class="status revoked">Attestation révoquée : ${escapeHTML(r.certificate_number || "Numéro attribué")}</strong>
+        <br><span class="muted">Téléchargement désactivé. Consultez le motif de révocation dans le registre.</span>`;
+    } else if(isIssued && r.certificate_status==="approved") {
       actionHtml += `<br><strong>Attestation délivrée : ${escapeHTML(r.certificate_number || "Numéro attribué")}</strong>
         <br><button class="download" onclick="downloadCertificate('${escapeHTML(r.certificate_id)}')">Télécharger le PDF signé</button>`;
+    } else if(isIssued) {
+      actionHtml += '<br><strong>Statut du certificat non vérifié</strong><br><span class="muted">Téléchargement bloqué jusqu’à vérification.</span>';
     } else if(r.academic_status==="eligible" && r.payment_status==="verified") {
       actionHtml += `<br><select id="issue-department-${id}">
         <option value="">Choisir le département</option>
