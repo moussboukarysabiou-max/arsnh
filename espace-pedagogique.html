@@ -108,7 +108,7 @@ img,svg,video{max-width:100%;height:auto}
 </section>
 <section id="app" class="hidden">
 <div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
-<div id="notice"></div>
+<div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Demandes de création de comptes</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les nouveaux comptes restent en attente jusqu’à la décision de la Direction générale.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications reçues restent consultables ici, même si vous les manquez sur votre appareil.</p><div id="notificationsList"></div></section>
 <section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Demandez votre inscription</strong>, puis attendez sa validation par la Direction.</li><li><strong>Accédez à vos modules et examens</strong> dès que votre inscription est activée.</li></ol><p class="muted">Vos examens publiés apparaissent dans votre parcours, dans la rubrique « Examens publiés ».</p></section>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
@@ -144,11 +144,11 @@ $("signupForm").addEventListener("submit",async e=>{
  try{
   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://moussboukarysabiou-max.github.io/arsnh/espace-pedagogique.html"}});
   if(error)throw error;
-  if(data.session&&data.user){user=data.user;loginNotice("Compte créé. Votre profil apprenant est activé. Vous pouvez maintenant accéder au portail.","success");await initialize();}
+  if(data.session&&data.user){user=data.user;loginNotice("Demande de compte envoyée. Elle sera examinée par la Direction générale.","success");await initialize();}
   else{
    $("signupForm").reset();$("signupForm").classList.add("hidden");$("signupPanel").classList.remove("hidden");$("loginForm").classList.remove("hidden");
    $("email").value=email;
-   loginNotice("Compte créé. Consultez votre boîte e-mail (et les courriers indésirables) pour confirmer votre adresse, puis revenez vous connecter. Votre compte est créé comme APPRENANT.","success");
+   loginNotice("Compte créé. Consultez votre boîte e-mail (et les courriers indésirables) pour confirmer votre adresse, puis revenez vous connecter. Votre demande sera examinée par la Direction générale. Vous recevrez une notification après sa décision.","success");
   }
  }catch(err){loginNotice("Création du compte impossible : "+err.message);}
  finally{$("signupBtn").disabled=false;}
@@ -163,7 +163,7 @@ async function logout(){await db.auth.signOut();user=null;profile=null;$("app").
 async function initialize(){
  try{
   const {data:r,error}=await db.from("arsnh_access_roles").select("user_id,role,department_id,active").eq("user_id",user.id).eq("active",true).single();
-  if(error||!r)throw new Error("Aucun rôle ARSNH actif n'est associé à ce compte. Contactez la Direction.");
+  if(error||!r){await showAccountRequestStatus();return;}
   if(!["admin","department_manager","instructor","learner"].includes(r.role))throw new Error("Rôle non autorisé.");
   profile=r;
   $("learnerGuide").classList.toggle("hidden",r.role!=="learner");
@@ -177,9 +177,69 @@ async function initialize(){
   $("welcome").textContent=({admin:"Direction générale",department_manager:"Espace responsable de département",instructor:"Espace formateur",learner:"Espace apprenant"})[r.role];
   $("identity").textContent=profile.full_name+" — "+profile.email;$("role").textContent=r.role.toUpperCase();
   if(r.role==="instructor"){$("roleInfo").classList.remove("hidden");$("roleInfo").textContent="Le rôle formateur est enregistré, mais les autorisations de gestion pédagogique de ce rôle ne sont pas encore activées dans les règles de sécurité Supabase. Cet espace ne permet donc pas encore de valider des modules ou de gérer les inscriptions en tant que formateur.";}
+  $("accountRequestsPanel").classList.toggle("hidden",r.role!=="admin");
+  $("notificationsPanel").classList.remove("hidden");
+  await loadNotifications();
+  if(r.role==="admin")await loadAccountRequests();
   await loadDashboard();
  }catch(err){await db.auth.signOut();loginNotice(err.message);}
 }
+
+async function showAccountRequestStatus(){
+ const result=await db.from("arsnh_account_requests").select("status,requested_at,reviewed_at,review_note").eq("user_id",user.id).maybeSingle();
+ if(result.error||!result.data)throw new Error("Aucun rôle ARSNH actif ni demande en attente. Contactez la Direction.");
+ const req=result.data;$("login").classList.remove("hidden");$("app").classList.add("hidden");
+ let message="Votre demande de compte a bien été reçue. Elle est en attente de validation par la Direction générale. Vous serez averti dès qu’une décision sera prise.";
+ if(req.status==="rejected")message="Votre demande de compte n’a pas été approuvée. Contactez la Direction générale pour obtenir des précisions.";
+ if(req.status==="approved")message="Votre compte a été approuvé. Déconnectez-vous puis reconnectez-vous pour accéder à votre espace.";
+ loginNotice(message,req.status==="rejected"?"error":"info");$("logout").classList.remove("hidden");
+}
+async function loadAccountRequests(){
+ const box=$("accountRequestsList");if(!box)return;box.innerHTML='<p class="muted">Chargement des demandes…</p>';
+ const result=await db.from("arsnh_account_requests").select("id,full_name,email,status,requested_at").eq("status","pending").order("requested_at",{ascending:true});
+ if(result.error){box.innerHTML='<div class="msg error">'+esc(result.error.message)+'</div>';return;}
+ if(!result.data||!result.data.length){box.innerHTML='<p class="muted">Aucune demande en attente.</p>';return;}
+ box.innerHTML=result.data.map(x=>'<article class="course"><div class="row"><strong>'+esc(x.full_name)+'</strong><span class="tag">EN ATTENTE</span></div><p>'+esc(x.email)+'</p><p class="muted">Demande reçue : '+new Date(x.requested_at).toLocaleString("fr-FR")+'</p><button data-request-id="'+x.id+'" data-decision="approved">Approuver le compte</button><button class="secondary" data-request-id="'+x.id+'" data-decision="rejected">Refuser</button></article>').join("");
+ box.querySelectorAll("button[data-request-id]").forEach(button=>button.addEventListener("click",()=>reviewAccountRequest(button.dataset.requestId,button.dataset.decision)));
+}
+async function reviewAccountRequest(id,decision){
+ const note=prompt(decision==="approved"?"Commentaire facultatif pour le dossier :":"Motif du refus (facultatif) :");if(note===null)return;
+ try{const result=await db.rpc("arsnh_review_account_request",{p_request_id:id,p_decision:decision,p_note:note.trim()||null});if(result.error)throw result.error;
+ notice(decision==="approved"?"Compte approuvé. Une notification a été créée pour l’apprenant.":"Demande refusée. Une notification a été créée pour l’apprenant.","success");
+ await loadAccountRequests();await loadNotifications();}catch(err){notice("Décision impossible : "+err.message,"error");}
+}
+async function loadNotifications(){
+ const box=$("notificationsList");if(!box||!user)return;
+ const result=await db.from("arsnh_notifications").select("id,title,body,target_url,read_at,created_at").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(30);
+ if(result.error){box.innerHTML='<p class="muted">Notifications indisponibles : '+esc(result.error.message)+'</p>';return;}
+ if(!result.data||!result.data.length){box.innerHTML='<p class="muted">Aucune notification pour le moment.</p>';return;}
+ box.innerHTML=result.data.map(n=>'<article class="course"><div class="row"><strong>'+esc(n.title)+'</strong><span class="tag">'+(n.read_at?"LUE":"NON LUE")+'</span></div><p>'+esc(n.body)+'</p><p class="muted">'+new Date(n.created_at).toLocaleString("fr-FR")+'</p>'+(n.read_at?"":'<button class="secondary" data-notification-id="'+n.id+'">Marquer comme lue</button>')+'</article>').join("");
+ box.querySelectorAll("button[data-notification-id]").forEach(button=>button.addEventListener("click",()=>markNotificationRead(button.dataset.notificationId)));
+}
+async function markNotificationRead(id){
+ const result=await db.from("arsnh_notifications").update({read_at:new Date().toISOString()}).eq("id",id).eq("recipient_id",user.id);
+ if(result.error){notice("Mise à jour impossible : "+result.error.message,"error");return;}await loadNotifications();
+}
+function urlBase64ToUint8Array(value){
+ const padding="=".repeat((4-value.length%4)%4),raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
+ return Uint8Array.from(Array.from(raw).map(c=>c.charCodeAt(0)));
+}
+async function enableNativePush(){
+ try{
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Ce navigateur ne prend pas en charge les notifications Web Push.");
+  const permission=await Notification.requestPermission();if(permission!=="granted")throw new Error("Autorisation non accordée dans les réglages du navigateur.");
+  const configResult=await db.from("arsnh_push_public_config").select("vapid_public_key").limit(1).maybeSingle();
+  if(configResult.error||!configResult.data)throw new Error("La clé publique VAPID n’est pas encore configurée.");
+  const registration=await navigator.serviceWorker.register("/arsnh/service-worker.js",{scope:"/arsnh/"});
+  const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(configResult.data.vapid_public_key)});
+  const saved=await db.from("arsnh_push_subscriptions").upsert({user_id:user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()},{onConflict:"endpoint"});
+  if(saved.error)throw saved.error;
+  notice("Notifications activées sur cet appareil. Les alertes ARSNH pourront apparaître même lorsque le site est fermé, selon la prise en charge du navigateur et du système.","success");
+ }catch(err){notice("Activation des notifications impossible : "+err.message,"error");}
+}
+$("enablePush").addEventListener("click",enableNativePush);
+$("refreshAccountRequests").addEventListener("click",loadAccountRequests);
+
 async function loadDashboard(){
  notice("Chargement des formations...");
  try{
