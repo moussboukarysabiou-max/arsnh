@@ -8,7 +8,7 @@ css.textContent=`
 #arsnh-global-navigation .arsnh-nav-btn:hover{background:#28634d!important}
 #arsnh-global-navigation .arsnh-nav-home{background:#d8a94e!important;color:#173b32!important;border-color:#173b32!important}
 #arsnh-global-navigation .arsnh-nav-btn:focus-visible{outline:3px solid #d8a94e!important;outline-offset:3px!important}
-@media(max-width:600px){#arsnh-global-navigation{left:10px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;gap:6px!important}#arsnh-global-navigation .arsnh-nav-btn{min-height:44px!important;padding:0 13px!important;font-size:12px!important}}
+@media(max-width:600px){body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}#arsnh-global-navigation{left:0!important;right:0!important;bottom:0!important;width:100%!important;justify-content:space-around!important;gap:5px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))!important;background:#102f28!important;border-top:1px solid #ffffff30!important;box-shadow:0 -5px 22px rgba(0,0,0,.18)!important;border-radius:14px 14px 0 0!important}#arsnh-global-navigation .arsnh-nav-btn{flex:1 1 0!important;min-width:0!important;min-height:48px!important;padding:0 6px!important;font-size:11px!important;white-space:normal!important;text-align:center!important;line-height:1.15!important;border-radius:12px!important}#arsnh-global-navigation .arsnh-nav-btn:first-child{flex:0.9 1 0!important}#arsnh-global-navigation .arsnh-nav-home{flex:0.8 1 0!important}}
 @media print{#arsnh-global-navigation{display:none!important}}
 `;
 document.head.appendChild(css);
