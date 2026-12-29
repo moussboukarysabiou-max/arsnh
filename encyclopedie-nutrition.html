@@ -916,8 +916,8 @@ const error=document.getElementById("moduleError");
 if(!root||!filter||!count)return;
 let modules=[];
 function draw(){
- const term=filter.value.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
- const found=modules.filter(m=>!term||[m.title,m.description,m.domain,m.id].join(" ").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().includes(term));
+ const term=filter.value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+ const found=modules.filter(m=>!term||[m.title,m.description,m.domain,m.id].join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().includes(term));
  root.replaceChildren();
  found.forEach(m=>{
   const article=document.createElement("article");article.className="module-card";
