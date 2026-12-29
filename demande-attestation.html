@@ -21,6 +21,41 @@ button:disabled{opacity:.55;cursor:wait}.secondary{background:#eaf0eb;color:var(
 .method{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfdfb}.method strong{color:var(--g)}.amount{font-size:25px;font-weight:900;color:var(--g)}
 table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{background:#f0f5f1;color:var(--g)}.tablewrap{overflow:auto}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+
+/* ARSNH mobile-first usability layer */
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button,a{min-height:44px}
+input,select,textarea{font-size:16px;max-width:100%}
+img,svg,video{max-width:100%;height:auto}
+@media(max-width:760px){
+ body{font-size:15px;line-height:1.55}
+ header{padding:14px 16px;gap:10px}
+ main,.wrap{width:100%;max-width:none;margin:16px auto;padding-left:12px;padding-right:12px}
+ .panel,.course,.module,.exam{padding:15px;margin:12px 0;border-radius:12px}
+ h1{font-size:clamp(22px,6vw,28px);line-height:1.2}
+ h2{font-size:20px;line-height:1.25}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .row,.section-head{align-items:stretch}
+ .row>*{min-width:0}
+ button,.btn{min-height:46px;padding:12px 15px}
+ form button{width:100%;margin:8px 0 0}
+ input,select,textarea{width:100%;min-height:46px}
+ .table-wrap,.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{min-width:760px}
+ .actions{display:grid;grid-template-columns:1fr}
+ .actions button,.actions a{width:100%;text-align:center}
+ .login{margin:18px auto;max-width:100%}
+ .hero{padding:28px 0}
+ .toolbar{grid-template-columns:1fr}
+ nav{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+}
+@media(max-width:380px){
+ .panel{padding:12px}
+ header strong,.brand{font-size:17px}
+ button{width:100%;margin:5px 0}
+}
+
 </style></head>
 <body>
 <header><div><strong>ARSNH ◆</strong><div>Académie de Recherche en Nutrition Humaine</div><p><a href="formations.html">← Retour aux formations</a></p></div></header>
