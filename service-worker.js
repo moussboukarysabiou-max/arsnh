@@ -1,8 +1,8 @@
-/* ARSNH — Service worker PWA hors connexion, cache applicatif v21 */
+/* ARSNH — Service worker PWA hors connexion, cache applicatif v22 */
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v21";
+const CACHE_NAME=CACHE_PREFIX+"v22";
 const CORE=[
   "/arsnh/",
   "/arsnh/index.html",
@@ -97,7 +97,7 @@ self.addEventListener("message",event=>{
  if(event.data==="ARSNH_PRECACHE"){
   event.waitUntil((async()=>{
    const result=await precacheCore();
-   if(event.source)event.source.postMessage({type:"ARSNH_PRECACHE_DONE",attempted:result.attempted,cached:result.cached,failed:result.failed});
+   if(event.source)event.source.postMessage({type:"ARSNH_PRECACHE_DONE",attempted:result.attempted,total:result.attempted,cached:result.cached,failed:result.failed});
   })());
  }
 });
