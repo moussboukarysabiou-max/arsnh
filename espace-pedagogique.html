@@ -274,6 +274,7 @@ async function setCoursePublication(courseId,publish){
   if(eligible.length!==course.required_modules)throw new Error("Ce parcours doit contenir exactement "+course.required_modules+" contenus du type attendu avant publication.");
   const ids=eligible.map(x=>x.id);
   const {error:me}=await db.from("arsnh_course_modules").update({published:publish}).in("id",ids);if(me)throw me;
+  const {error:registryError}=await db.from("arsnh_content_registry").update({published:publish,portal_status:publish?'published_in_course_portal':'draft_in_course_portal',updated_at:new Date().toISOString()}).in("content_id",eligible.map(x=>x.module_code));if(registryError)throw registryError;
   const {error:courseUpdateError}=await db.from("arsnh_courses").update({published:publish}).eq("id",courseId);if(courseUpdateError)throw courseUpdateError;
   notice(publish?'Parcours publié. Les apprenants peuvent demander leur inscription.':'Parcours retiré du catalogue.',"success");await loadDashboard();
  }catch(err){notice("Modification de publication impossible : "+err.message,"error");}
