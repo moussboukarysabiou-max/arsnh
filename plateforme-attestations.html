@@ -687,6 +687,26 @@ function paymentProviderLabel(provider) {
   })[provider] || provider || "—";
 }
 
+async function openAttestationProof(id) {
+  if(currentProfile?.role!=="admin") {
+    showMessage("appMessage","Consultation réservée à la Direction générale.","error");
+    return;
+  }
+  const request = attestationRequests.find(r=>r.id===id);
+  if(!request?.proof_object_path) {
+    showMessage("appMessage","Aucun justificatif n'est associé à cette demande.","info");
+    return;
+  }
+  const {data,error} = await db.storage
+    .from("arsnh-attestation-proofs")
+    .createSignedUrl(request.proof_object_path, 300);
+  if(error || !data?.signedUrl) {
+    showMessage("appMessage","Ouverture du justificatif impossible : "+(error?.message || "lien sécurisé indisponible"),"error");
+    return;
+  }
+  window.open(data.signedUrl,"_blank","noopener,noreferrer");
+}
+
 function renderAttestationRequests() {
   const body = $("attestationRequestRows");
   if(!attestationRequests.length) {
@@ -725,7 +745,7 @@ function renderAttestationRequests() {
       <td>${escapeHTML(normalizeTrainingTitle(r.training_title))}</td>
       <td>${escapeHTML(formatDate(r.completion_date))}</td>
       <td>${escapeHTML(paymentProviderLabel(r.payment_provider))}<br><strong>${escapeHTML(r.amount_fcfa)} FCFA</strong><br><span class="muted">${escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")}</span></td>
-      <td>${escapeHTML(r.payment_reference)}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span></td>
+      <td>${escapeHTML(r.payment_reference)}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span><br>${r.proof_object_path ? `<button class="secondary" type="button" onclick="openAttestationProof('${id}')">Consulter le justificatif</button>` : '<span class="muted">Justificatif absent</span>'}</td>
       <td><select id="academic-${id}" ${isIssued?"disabled":""}>${academicOptions}</select></td>
       <td><select id="payment-${id}" ${isIssued?"disabled":""}>${paymentOptions}</select></td>
       <td><input id="note-${id}" maxlength="1000" value="${note}" placeholder="Éléments de contrôle / motif" ${isIssued?"disabled":""}></td>
