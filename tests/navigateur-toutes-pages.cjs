@@ -35,7 +35,7 @@ function walk(dir, out = []) {
       const controls = await page.locator("#arsnh-global-navigation .arsnh-nav-btn").count();
       if (controls !== 3) failures.push({ file, check: "navigation", detail: "3 contrôles attendus, reçus : " + controls });
       const hrefs = await page.locator("#arsnh-global-navigation a").evaluateAll(nodes => nodes.map(n => n.getAttribute("href")));
-      if (!hrefs.includes("/arsnh/portail-arsnh.html") || !hrefs.includes("/arsnh/")) {
+      if (!hrefs.includes("/arsnh/espace-pedagogique.html") || !hrefs.includes("/arsnh/")) {
         failures.push({ file, check: "liens navigation", detail: JSON.stringify(hrefs) });
       }
       const inlineSyntax = await page.locator("script:not([src])").evaluateAll(nodes => nodes.filter(node => node.type !== "module").map((node, index) => { try { new Function(node.textContent); return null; } catch (error) { return { index, name: error.name, message: error.message, stack: error.stack || "" }; } }).filter(Boolean));
