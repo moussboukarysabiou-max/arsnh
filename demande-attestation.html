@@ -253,7 +253,7 @@ $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();user=n
 $("refreshBtn").addEventListener("click",async()=>{await loadMyRequests();await loadMyIssuedCertificates();});
 $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user){msg("requestMessage","Veuillez vous reconnecter.","error");return;}const b=$("submitBtn");b.disabled=true;b.textContent="Envoi en cours…";try{
  const learning=await loadLearnerProgress();
- if(!learning.visited.length)throw new Error("Aucun module suivi n’a été détecté. Consultez vos formations et synchronisez votre progression avant de demander une attestation.");
+ if(!learning.total)throw new Error("Aucun contenu pédagogique suivi n’a été détecté dans une formation active. Consultez vos modules depuis l’espace pédagogique avant de demander une attestation.");
  if(!$("declaration").checked)throw new Error("Veuillez confirmer l’exactitude des informations.");
  const {data,error}=await db.rpc("submit_attestation_request",{
   p_learner_name:$("learnerName").value.trim(),
