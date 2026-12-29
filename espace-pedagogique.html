@@ -97,26 +97,10 @@ $("signupForm").addEventListener("submit",async e=>{
  finally{$("signupBtn").disabled=false;}
 });
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=$("email").value.trim();
- const password=$("password").value;
- if(!email||!password){loginNotice("Saisissez votre adresse e-mail et votre mot de passe.");return;}
- $("loginBtn").disabled=true;
- $("loginBtn").textContent="Connexion...";
- loginNotice("Vérification de vos identifiants...");
- try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  user=data.user;
-  loginNotice("Identifiants vérifiés. Ouverture de votre espace ARSNH...","success");
-  await initialize();
- }catch(err){
-  $("email").value=email;
-  loginNotice("Connexion impossible : "+String(err?.message||err));
- }finally{
-  $("loginBtn").disabled=false;
-  $("loginBtn").textContent="Se connecter";
- }
+ e.preventDefault();$("loginBtn").disabled=true;
+ try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;user=data.user;await initialize();}
+ catch(err){loginNotice("Connexion impossible : "+err.message);}
+ finally{$("loginBtn").disabled=false;}
 });
 async function logout(){await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
 async function initialize(){
@@ -137,19 +121,7 @@ async function initialize(){
   $("identity").textContent=profile.full_name+" — "+profile.email;$("role").textContent=r.role.toUpperCase();
   if(r.role==="instructor"){$("roleInfo").classList.remove("hidden");$("roleInfo").textContent="Le rôle formateur est enregistré, mais les autorisations de gestion pédagogique de ce rôle ne sont pas encore activées dans les règles de sécurité Supabase. Cet espace ne permet donc pas encore de valider des modules ou de gérer les inscriptions en tant que formateur.";}
   await loadDashboard();
- }catch(err){
-  // Ne pas déconnecter l'utilisateur lorsqu'une erreur de profil, de rôle ou de chargement survient.
-  // La session Supabase reste active afin de permettre le diagnostic et une nouvelle tentative.
-  const message=String(err?.message||err||"Erreur inconnue");
-  if(user){
-   $("login").classList.remove("hidden");
-   $("app").classList.add("hidden");
-   $("logout").classList.add("hidden");
-   loginNotice("Authentification effectuée, mais ouverture de l'espace impossible : "+message+". Votre session est conservée. Contactez la Direction avec ce message.", "error");
-  }else{
-   loginNotice("Initialisation impossible : "+message,"error");
-  }
- }
+ }catch(err){await db.auth.signOut();loginNotice(err.message);}
 }
 async function loadDashboard(){
  notice("Chargement des formations...");
