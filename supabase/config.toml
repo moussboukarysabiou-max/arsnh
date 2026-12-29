@@ -1,2 +1,5 @@
 [functions.oain-public-dashboard]
 verify_jwt = false
+
+[functions.arsnh-push-dispatch]
+verify_jwt = false
