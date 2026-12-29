@@ -694,7 +694,7 @@ function readableTrainingTitle(value){
  if(!match)return normalizeTrainingTitle(raw);
  const codes=match[1].split(",").map(x=>x.trim()).filter(x=>Object.prototype.hasOwnProperty.call(ARSNH_MODULE_TITLES,x));
  if(!codes.length)return raw;
- return "Parcours pédagogique automatique :\\n"+codes.map(code=>code+" — "+ARSNH_MODULE_TITLES[code]).join("\\n");
+ return "Parcours pédagogique automatique :"+String.fromCharCode(10)+codes.map(code=>code+" — "+ARSNH_MODULE_TITLES[code]).join(String.fromCharCode(10));
 }
 function renderAttestationRequests() {
   const body = $("attestationRequestRows");
@@ -731,7 +731,7 @@ function renderAttestationRequests() {
 
     return `<tr>
       <td><strong>${escapeHTML(r.learner_name)}</strong><br><span class="muted">${escapeHTML(r.learner_email || "E-mail non fourni")}</span></td>
-      <td>${escapeHTML(readableTrainingTitle(r.training_title)).replace(/\\n/g,"<br>")}</td>
+      <td>${escapeHTML(readableTrainingTitle(r.training_title)).split(String.fromCharCode(10)).join("<br>")}</td>
       <td>${escapeHTML(formatDate(r.completion_date))}</td>
       <td>${escapeHTML(paymentProviderLabel(r.payment_provider))}<br><strong>${escapeHTML(r.amount_fcfa)} FCFA</strong><br><span class="muted">${escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")}</span></td>
       <td>${escapeHTML(r.payment_reference || "Référence non renseignée")}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span></td>
