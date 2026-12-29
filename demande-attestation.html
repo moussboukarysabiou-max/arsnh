@@ -120,7 +120,7 @@ async function loadLearnerProgress(){
   return record;
  }
  field.required=true;
- field.value="PARCOURS PÉDAGOGIQUE ARSNH — "+record.visited.length+"/"+record.catalogueTotal+" modules consultés\\nRéférentiel distinct : "+record.skillsTotal+" Skills (non assimilées aux modules ; progression non intégrée à ce dossier).\\n"+record.lines.join("\\n");
+ field.value="PARCOURS PÉDAGOGIQUE ARSNH — "+record.visited.length+"/"+record.catalogueTotal+" modules consultés\nRéférentiel distinct : "+record.skillsTotal+" Skills (non assimilées aux modules ; progression non intégrée à ce dossier).\n"+record.lines.join("\n");
  summary.textContent=record.visited.length+"/"+record.catalogueTotal+" modules du catalogue réellement consultés · "+record.evaluated+" module(s) avec QCM enregistré · "+record.passed+" réussite(s) formative(s) au seuil interne de 75 %. Les 12 Skills sont un référentiel séparé. Données récupérées automatiquement ; la Direction vérifie l’éligibilité.";
  return record;
 }
