@@ -231,12 +231,31 @@ async function loadExamModules(){
  const courseId=$("examCourse")?.value,select=$("examModule");
  if(!courseId||!select)return;
  select.innerHTML='<option value="">Chargement…</option>';
+ $("examCode").value="";$("examTitle").value="";
  try{
-  const {data:rows,error}=await db.from("arsnh_course_modules").select("id,module_code,title,sequence_no").eq("course_id",courseId).like("module_code","M__").order("sequence_no");
+  const {data:course,error:courseError}=await db.from("arsnh_courses").select("course_code").eq("id",courseId).single();
+  if(courseError)throw courseError;
+  let pattern;
+  if(course.course_code==="ARSNH-IA")pattern="PS__";
+  else if(course.course_code==="ARSNH-ENS")pattern="TCH-__";
+  else pattern="M__";
+  const {data:rows,error}=await db.from("arsnh_course_modules")
+   .select("id,module_code,title,sequence_no")
+   .eq("course_id",courseId)
+   .like("module_code",pattern)
+   .order("sequence_no");
   if(error)throw error;
-  select.innerHTML='<option value="">Choisir un module</option>'+(rows||[]).map(m=>'<option value="'+m.id+'" data-code="'+esc(m.module_code)+'" data-title="'+esc(m.title)+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
-  if(!rows?.length)select.innerHTML='<option value="">Aucun module trouvé pour cette formation</option>';
- }catch(err){select.innerHTML='<option value="">Erreur de chargement des modules</option>';notice("Chargement des modules impossible : "+err.message,"error");}
+  const valid=(rows||[]).filter(m=>
+   course.course_code==="ARSNH-IA"?/^PS\\d{2}$/.test(m.module_code):
+   course.course_code==="ARSNH-ENS"?/^TCH-\\d{2}$/.test(m.module_code):
+   /^M\\d{2}$/.test(m.module_code)
+  );
+  select.innerHTML='<option value="">Choisir un module</option>'+valid.map(m=>'<option value="'+m.id+'" data-code="'+esc(m.module_code)+'" data-title="'+esc(m.title)+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
+  if(!valid.length)select.innerHTML='<option value="">Aucun module correspondant trouvé</option>';
+ }catch(err){
+  select.innerHTML='<option value="">Erreur de chargement des modules</option>';
+  notice("Chargement des modules impossible : "+err.message,"error");
+ }
 }
 function fillExamIdentity(){
  const select=$("examModule"),option=select?.selectedOptions?.[0];
@@ -247,13 +266,23 @@ function fillExamIdentity(){
 }
 async function saveAdminAssessment(){
  try{
-  if(!$("examCode").value.trim()||!$("examTitle").value.trim())fillExamIdentity();
-  if(!$("examCode").value.trim()||!$("examTitle").value.trim())throw new Error("Choisissez d’abord la formation et le module pour générer le code et le titre.");
+  const courseId=$("examCourse")?.value;
+  const moduleSelect=$("examModule");
+  const selected=moduleSelect?.selectedOptions?.[0];
+  if(!courseId||!selected?.value)throw new Error("Sélectionnez une formation et un module avant de créer l’examen.");
+  const moduleCode=selected.dataset.code||"";
+  if(!moduleCode)throw new Error("Le code du module sélectionné est indisponible.");
+  const expectedCode=moduleCode+"-EVAL-001";
+  if(!$("examCode").value.trim())$("examCode").value=expectedCode;
+  if(!$("examTitle").value.trim())fillExamIdentity();
+  if($("examCode").value.trim()!==expectedCode)throw new Error("Le code doit suivre le format officiel "+expectedCode+".");
+  if(!$("examTitle").value.trim())throw new Error("Le titre de l’examen est obligatoire.");
 
   const questions=JSON.parse($("examQuestions").value);
-  const args={p_course_id:$("examCourse").value,p_assessment_code:$("examCode").value.trim(),p_title:$("examTitle").value.trim(),p_instructions:$("examInstructions").value.trim(),p_duration_minutes:Number($("examDuration").value),p_max_attempts:Number($("examAttempts").value),p_passing_score:Number($("examPass").value),p_questions:questions};
+  if(!Array.isArray(questions)||questions.length<3)throw new Error("L’évaluation doit contenir au moins trois questions.");
+  const args={p_course_id:courseId,p_assessment_code:expectedCode,p_title:$("examTitle").value.trim(),p_instructions:$("examInstructions").value.trim(),p_duration_minutes:Number($("examDuration").value),p_max_attempts:Number($("examAttempts").value),p_passing_score:Number($("examPass").value),p_questions:questions};
   const {data,error}=await db.rpc("arsnh_admin_save_assessment",args);if(error)throw error;
-  notice("Examen enregistré en brouillon. Vérifiez-le avant publication.","success");await renderAssessmentAdmin();
+  notice("Examen enregistré en brouillon pour "+moduleCode+". Vérifiez-le avant publication.","success");await renderAssessmentAdmin();
  }catch(err){notice("Enregistrement impossible : "+err.message,"error");}
 }
 async function toggleAdminAssessment(id,publish){
