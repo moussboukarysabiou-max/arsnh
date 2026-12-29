@@ -444,7 +444,7 @@ async function showLesson(moduleId){
    });
    if(activityError)notice("Contenu ouvert, mais la consultation n’a pas pu être enregistrée : "+activityError.message,"error");
   }
-  let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById(\\'lessonContent\\').classList.add(\\'hidden\\')">Fermer</button></div>';
+  let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById(\'lessonContent\').classList.add(\'hidden\')">Fermer</button></div>';
   if(c.objective)out+=lessonBlock('Objectif pédagogique',c.objective);if(c.intro)out+=lessonBlock('Introduction',c.intro);
   if(Array.isArray(c.chapters))out+=c.chapters.map(x=>lessonBlock(x.title,x.body)).join('');
   if(c.case)out+=lessonBlock('Étude de cas',typeof c.case==='string'?c.case:JSON.stringify(c.case,null,2));
