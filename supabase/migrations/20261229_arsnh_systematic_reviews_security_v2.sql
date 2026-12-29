@@ -95,11 +95,11 @@ declare
   v_id text;
 begin
   if TG_OP='DELETE' then
-    v_project=old.project_id;
-    v_id=coalesce(to_jsonb(old)->>'id',to_jsonb(old)->>'record_id');
+    v_project=coalesce(to_jsonb(old)->>'project_id',to_jsonb(old)->>'id')::uuid;
+    v_id=coalesce(to_jsonb(old)->>'id',to_jsonb(old)->>'record_id',to_jsonb(old)->>'user_id');
   else
-    v_project=new.project_id;
-    v_id=coalesce(to_jsonb(new)->>'id',to_jsonb(new)->>'record_id');
+    v_project=coalesce(to_jsonb(new)->>'project_id',to_jsonb(new)->>'id')::uuid;
+    v_id=coalesce(to_jsonb(new)->>'id',to_jsonb(new)->>'record_id',to_jsonb(new)->>'user_id');
   end if;
 
   insert into public.arsnh_review_audit(project_id,actor_id,action,entity_table,entity_id,details)
