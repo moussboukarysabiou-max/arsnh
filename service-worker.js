@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v22";
+const CACHE_NAME=CACHE_PREFIX+"v23";
 const CORE=[
   "/arsnh/",
   "/arsnh/index.html",
@@ -167,4 +167,13 @@ self.addEventListener("fetch",event=>{
    return new Response("Cette ressource n'a pas encore été enregistrée. Connectez-vous et ouvrez-la une fois pour l'utiliser hors ligne.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
   }
  })());
+});
+
+self.addEventListener("push",event=>{
+ let data={};try{data=event.data?event.data.json():{};}catch(_){data={body:event.data?.text()||""};}
+ event.waitUntil(self.registration.showNotification(data.title||"ARSNH",{body:data.body||"Vous avez une nouvelle notification.",icon:ROOT+"icon-192.png",badge:ROOT+"icon-192.png",tag:data.notificationId||"arsnh-notification",renotify:false,data:{url:data.url||ROOT+"espace-pedagogique.html"}}));
+});
+self.addEventListener("notificationclick",event=>{
+ event.notification.close();const target=new URL(event.notification.data?.url||ROOT+"espace-pedagogique.html",self.location.origin).href;
+ event.waitUntil((async()=>{const clients=await self.clients.matchAll({type:"window",includeUncontrolled:true});for(const client of clients){if("focus" in client){await client.navigate(target);return client.focus();}}if(self.clients.openWindow)return self.clients.openWindow(target);})());
 });
