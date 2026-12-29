@@ -1,8 +1,8 @@
-/* ARSNH — Service worker PWA hors connexion, cache applicatif v19 */
+/* ARSNH — Service worker PWA hors connexion, cache applicatif v20 */
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v19";
+const CACHE_NAME=CACHE_PREFIX+"v20";
 const CORE=[
   "/arsnh/",
   "/arsnh/index.html",
@@ -64,7 +64,9 @@ const CORE=[
   "/arsnh/boite-a-outils-methodologiques.html",
   "/arsnh/module-direct.js",
   "/arsnh/administration-credits-ia.html",
-  "/arsnh/recherche.html"
+  "/arsnh/recherche.html",
+  "/arsnh/gestion-revues.html",
+  "/arsnh/revue-systematique-prisma.html"
 ];
 const EXTERNAL_HOSTS=new Set(["cdn.jsdelivr.net","cdnjs.cloudflare.com","fonts.googleapis.com","fonts.gstatic.com","images.unsplash.com","plus.unsplash.com"]);
 
@@ -141,6 +143,16 @@ self.addEventListener("fetch",event=>{
    const fallback=await cache.match(ROOT+"offline.html");
    if(fallback)return fallback;
    return new Response("ARSNH est hors connexion. Retournez à l'accueil ou reconnectez-vous.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
+  }
+  // Les pages HTML sont toujours récupérées en priorité sur le réseau afin d'éviter
+  // qu'une ancienne version applicative reste affichée après une mise à jour GitHub Pages.
+  if(/\.html$/i.test(url.pathname)){
+   try{
+    const fresh=await fetch(request,{cache:"no-store"});
+    if(fresh&&fresh.ok){await cache.put(request,fresh.clone());return fresh;}
+   }catch(_){}
+   const savedHtml=await cache.match(request,{ignoreSearch:true});
+   if(savedHtml)return savedHtml;
   }
   const saved=await cache.match(request,{ignoreSearch:true});
   if(saved){
