@@ -687,39 +687,6 @@ function paymentProviderLabel(provider) {
   })[provider] || provider || "—";
 }
 
-async function openAttestationProof(id) {
-  if(currentProfile?.role!=="admin") {
-    showMessage("appMessage","Consultation réservée à la Direction générale.","error");
-    return;
-  }
-  const request = attestationRequests.find(r=>r.id===id);
-  if(!request?.proof_object_path) {
-    showMessage("appMessage","Aucun justificatif n'est associé à cette demande.","info");
-    return;
-  }
-
-  // Ouvrir la fenêtre pendant le clic utilisateur pour éviter le blocage des pop-up.
-  const popup = window.open("about:blank","_blank");
-  if(!popup) {
-    showMessage("appMessage","Autorisez les fenêtres contextuelles pour consulter le justificatif.","error");
-    return;
-  }
-  popup.opener = null;
-  popup.document.title = "Chargement du justificatif ARSNH…";
-  popup.document.body.textContent = "Chargement sécurisé du justificatif…";
-
-  const {data,error} = await db.storage
-    .from("arsnh-attestation-proofs")
-    .createSignedUrl(request.proof_object_path, 300);
-
-  if(error || !data?.signedUrl) {
-    popup.close();
-    showMessage("appMessage","Ouverture du justificatif impossible : "+(error?.message || "lien sécurisé indisponible"),"error");
-    return;
-  }
-  popup.location.replace(data.signedUrl);
-}
-
 function renderAttestationRequests() {
   const body = $("attestationRequestRows");
   if(!attestationRequests.length) {
@@ -758,7 +725,7 @@ function renderAttestationRequests() {
       <td>${escapeHTML(normalizeTrainingTitle(r.training_title))}</td>
       <td>${escapeHTML(formatDate(r.completion_date))}</td>
       <td>${escapeHTML(paymentProviderLabel(r.payment_provider))}<br><strong>${escapeHTML(r.amount_fcfa)} FCFA</strong><br><span class="muted">${escapeHTML(r.transfer_sender_name || "Expéditeur non précisé")}</span></td>
-      <td>${escapeHTML(r.payment_reference)}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span><br>${r.proof_object_path ? `<button class="secondary" type="button" onclick="openAttestationProof('${id}')">Consulter le justificatif</button>` : '<span class="muted">Justificatif absent</span>'}</td>
+      <td>${escapeHTML(r.payment_reference || "Référence non renseignée")}<br><span class="muted">${escapeHTML(formatDate(r.payment_date))}</span></td>
       <td><select id="academic-${id}" ${isIssued?"disabled":""}>${academicOptions}</select></td>
       <td><select id="payment-${id}" ${isIssued?"disabled":""}>${paymentOptions}</select></td>
       <td><input id="note-${id}" maxlength="1000" value="${note}" placeholder="Éléments de contrôle / motif" ${isIssued?"disabled":""}></td>
