@@ -384,15 +384,24 @@ async function openCourse(enrollmentId){
 function lessonBlock(title,body){return '<h3>'+esc(title)+'</h3><div>'+String(body||'').split('\\n').map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>';}
 async function showLesson(moduleId){
  const box=$("lessonContent");box.classList.remove("hidden");box.innerHTML='<p class="muted">Chargement du contenu pédagogique…</p>';
- try{const {data,error}=await db.from("arsnh_module_contents").select("content").eq("module_id",moduleId).single();if(error)throw error;
- const c=data.content||{};let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById(\'lessonContent\').classList.add(\'hidden\')">Fermer</button></div>';
- if(c.objective)out+=lessonBlock('Objectif pédagogique',c.objective);if(c.intro)out+=lessonBlock('Introduction',c.intro);
- if(Array.isArray(c.chapters))out+=c.chapters.map(x=>lessonBlock(x.title,x.body)).join('');
- if(c.case)out+=lessonBlock('Étude de cas',typeof c.case==='string'?c.case:JSON.stringify(c.case,null,2));
- if(c.assessment)out+=lessonBlock('Évaluation formative',typeof c.assessment==='string'?c.assessment:JSON.stringify(c.assessment,null,2));
- if(c.masterTask)out+=lessonBlock('Travail de niveau Master',c.masterTask);if(c.doctoralTask)out+=lessonBlock('Travail de niveau Doctorat',c.doctoralTask);
- if(Array.isArray(c.refs))out+=lessonBlock('Références bibliographiques',c.refs.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\\n'));
- box.innerHTML=out;
+ try{
+  const {data,error}=await db.from("arsnh_module_contents").select("content").eq("module_id",moduleId).single();if(error)throw error;
+  const c=data.content||{};
+  if(profile?.role==="learner"&&user?.id&&activeEnrollment?.id){
+   const {error:activityError}=await db.from("arsnh_learning_events").insert({
+    enrollment_id:activeEnrollment.id,learner_id:user.id,module_id:moduleId,
+    event_type:"lesson_opened",event_data:{source:"espace-pedagogique"}
+   });
+   if(activityError)notice("Contenu ouvert, mais la consultation n’a pas pu être enregistrée : "+activityError.message,"error");
+  }
+  let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById(\\'lessonContent\\').classList.add(\\'hidden\\')">Fermer</button></div>';
+  if(c.objective)out+=lessonBlock('Objectif pédagogique',c.objective);if(c.intro)out+=lessonBlock('Introduction',c.intro);
+  if(Array.isArray(c.chapters))out+=c.chapters.map(x=>lessonBlock(x.title,x.body)).join('');
+  if(c.case)out+=lessonBlock('Étude de cas',typeof c.case==='string'?c.case:JSON.stringify(c.case,null,2));
+  if(c.assessment)out+=lessonBlock('Évaluation formative',typeof c.assessment==='string'?c.assessment:JSON.stringify(c.assessment,null,2));
+  if(c.masterTask)out+=lessonBlock('Travail de niveau Master',c.masterTask);if(c.doctoralTask)out+=lessonBlock('Travail de niveau Doctorat',c.doctoralTask);
+  if(Array.isArray(c.refs))out+=lessonBlock('Références bibliographiques',c.refs.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\\n'));
+  box.innerHTML=out;
  }catch(err){box.innerHTML='<div class="msg error">Contenu indisponible : '+esc(err.message)+'</div>';}
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
