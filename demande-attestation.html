@@ -238,7 +238,7 @@ async function loadMyRequests(){
 async function showSession(){
  const {data}=await db.auth.getSession();user=data.session?.user||null;
  $("authPanel").classList.toggle("hidden",!!user);$("learnerPanel").classList.toggle("hidden",!user);
- if(user){$("who").textContent=user.email||"";$("learnerEmail").value=user.email||"";await loadMyRequests();await loadMyIssuedCertificates();}
+ if(user){$("who").textContent=user.email||"";$("learnerEmail").value=user.email||"";await loadMyRequests();await loadMyIssuedCertificates();await loadLearnerProgress();}
 }
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{const {error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;msg("authMessage","Connexion réussie.","success");await showSession();}catch(e){msg("authMessage","Connexion impossible : "+e.message,"error");}finally{$("loginBtn").disabled=false;}});
 $("signupBtn").addEventListener("click",async()=>{const email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||password.length<8){msg("authMessage","Renseignez un e-mail valide et un mot de passe d’au moins 8 caractères.","error");return;}$("signupBtn").disabled=true;try{const {data,error}=await db.auth.signUp({email,password});if(error)throw error;if(data.session){msg("authMessage","Compte créé et connecté.","success");await showSession();}else msg("authMessage","Compte créé. Consultez votre boîte e-mail pour confirmer l’adresse, puis connectez-vous.","success");}catch(e){msg("authMessage","Création du compte impossible : "+e.message,"error");}finally{$("signupBtn").disabled=false;}});
