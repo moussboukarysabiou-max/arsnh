@@ -61,16 +61,13 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <div class="grid">
 <div><label for="learnerName">Nom complet figurant sur l’attestation *</label><input id="learnerName" maxlength="200" required></div>
 <div><label for="learnerEmail">E-mail de contact</label><input id="learnerEmail" type="email"></div>
-<div><label for="trainingTitle">Intitulé exact de la formation *</label><input id="trainingTitle" maxlength="250" required placeholder="Ex. : Module / formation suivi(e)"></div>
+<div style="grid-column:1/-1"><label for="trainingTitle">Parcours pédagogique détecté automatiquement</label><textarea id="trainingTitle" rows="5" readonly required style="width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;background:#f5f8f5" placeholder="Chargement de votre dossier pédagogique…"></textarea><p id="learningSummary" class="muted">Les modules consultés et les résultats de QCM seront récupérés depuis votre compte ARSNH.</p></div>
 <div><label for="completionDate">Date de fin de formation *</label><input id="completionDate" type="date" required></div>
 <div><label for="paymentProvider">Moyen de paiement *</label><select id="paymentProvider" required><option value="">Choisir</option><option value="orange_money_bf">Orange Money Burkina Faso</option><option value="nita">NITA / MyNITA</option></select></div>
 <div><label for="paymentDate">Date du paiement *</label><input id="paymentDate" type="date" required></div>
 <div><label for="paymentReference">Référence / identifiant de transaction *</label><input id="paymentReference" minlength="3" maxlength="150" required></div>
 <div><label for="senderName">Nom de l’expéditeur (si différent)</label><input id="senderName" maxlength="200"></div>
 </div>
-<label for="paymentProof">Justificatif de paiement (PDF, JPG ou PNG — 5 Mo maximum) *</label>
-<input id="paymentProof" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
-<p class="muted">Le justificatif sera conservé dans un espace privé. Seule la Direction générale pourra le consulter pour vérifier la transaction.</p>
 <label style="display:flex;gap:9px;align-items:flex-start;font-weight:500;margin-top:18px"><input id="declaration" type="checkbox" required style="width:auto;margin-top:5px"> Je certifie que les informations fournies sont exactes et comprends que le paiement et l’éligibilité seront vérifiés par l’ARSNH avant toute délivrance.</label>
 <button type="submit" id="submitBtn" style="margin-top:16px">Envoyer ma demande</button>
 </form>
@@ -92,21 +89,40 @@ const SUPABASE_URL="https://srygxdxahdlypgylvkvx.supabase.co";
 const SUPABASE_KEY="sb_publishable_LKSlug32c7Gv4jwiBypbaw_MXCCrTbL";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const requestParams=new URLSearchParams(window.location.search);
-const requestedModule=(requestParams.get("module")||"").trim().toUpperCase();
-const requestedTraining=(requestParams.get("formation")||"").trim().slice(0,250);
-if(/^M\d{2}$/.test(requestedModule)&&requestedTraining){
- const titleField=document.getElementById("trainingTitle");
- if(titleField){
-  titleField.value="["+requestedModule+"] "+requestedTraining;
-  titleField.dataset.sourceModule=requestedModule;
-  titleField.setAttribute("aria-describedby","modulePrefillHelp");
-  const help=document.createElement("p");
-  help.id="modulePrefillHelp";
-  help.className="muted";
-  help.textContent="Intitulé prérempli depuis le catalogue ARSNH. Le code du module est conservé dans la demande pour faciliter le contrôle administratif. Vérifiez que cette formation correspond bien à votre parcours.";
-  titleField.parentElement.appendChild(help);
+const MODULE_CATALOG=[{"code":"M01","title":"Fondements scientifiques de la nutrition humaine"},{"code":"M02","title":"Biochimie nutritionnelle et métabolisme"},{"code":"M03","title":"Physiologie de la digestion et de l’absorption intestinale"},{"code":"M04","title":"Métabolisme énergétique et régulation hormonale"},{"code":"M05","title":"Micronutriments : vitamines, minéraux et oligoéléments"},{"code":"M06","title":"Besoins nutritionnels et références nutritionnelles"},{"code":"M07","title":"Composition chimique et valeur nutritionnelle des aliments"},{"code":"M08","title":"Chimie et biochimie des aliments"},{"code":"M09","title":"Technologie et transformation des aliments"},{"code":"M10","title":"Hygiène alimentaire et sécurité sanitaire des aliments"},{"code":"M11","title":"Microbiologie alimentaire et conservation"},{"code":"M12","title":"Toxicologie alimentaire et environnementale"},{"code":"M13","title":"Nutrition préconceptionnelle et nutrition maternelle"},{"code":"M14","title":"Nutrition pendant la grossesse et l’allaitement"},{"code":"M15","title":"Nutrition du nourrisson et alimentation du jeune enfant"},{"code":"M16","title":"Nutrition de l’enfant et de l’adolescent"},{"code":"M17","title":"Nutrition de l’adulte et de la personne âgée"},{"code":"M18","title":"Nutrition, activité physique et sport"},{"code":"M19","title":"Évaluation de l’état nutritionnel"},{"code":"M20","title":"Diététique générale et planification alimentaire"},{"code":"M21","title":"Nutrition clinique et prise en charge diététique"},{"code":"M22","title":"Nutrition et maladies métaboliques et cardiovasculaires"},{"code":"M23","title":"Nutrition et pathologies digestives, rénales et hépatiques"},{"code":"M24","title":"Nutrition hospitalière, dénutrition et soins nutritionnels"},{"code":"M25","title":"Épidémiologie nutritionnelle"},{"code":"M26","title":"Malnutrition : dénutrition, carences et surcharge pondérale"},{"code":"M27","title":"Sécurité alimentaire, systèmes alimentaires et nutrition"},{"code":"M28","title":"Surveillance nutritionnelle et systèmes d’information"},{"code":"M29","title":"Programmes, politiques et interventions en nutrition"},{"code":"M30","title":"Promotion de la santé, éducation nutritionnelle et changement de comportement"},{"code":"M31","title":"Méthodologie de recherche scientifique"},{"code":"M32","title":"Biostatistique appliquée à la nutrition"},{"code":"M33","title":"Échantillonnage, enquêtes et méthodes de collecte des données"},{"code":"M34","title":"Gestion, nettoyage et analyse des données nutritionnelles"},{"code":"M35","title":"Outils numériques : KoboToolbox, Excel, R, Python et bases de données"},{"code":"M36","title":"Rédaction scientifique, Zotero, publication et intégrité scientifique"}];
+const MODULE_BY_CODE=new Map(MODULE_CATALOG.map(m=>[m.code,m.title]));
+function buildLearningRecord(progress){
+ const visited=[...new Set((Array.isArray(progress?.visited)?progress.visited:[]).filter(code=>MODULE_BY_CODE.has(code)))].sort();
+ const quizzes=progress?.quizzes&&typeof progress.quizzes==="object"?progress.quizzes:{};
+ const lines=visited.map(code=>{
+  const q=quizzes[code]||{},score=Number(q.score),total=Number(q.total);
+  const evaluated=Number.isFinite(score)&&Number.isFinite(total)&&total>0;
+  const pct=evaluated?Math.round(score/total*100):null;
+  const attempts=Array.isArray(q.attempts)?q.attempts.length:0;
+  const result=!evaluated?"consulté — QCM non renseigné":pct>=75?"réussite formative (≥ 75 %)":"QCM réalisé — seuil de réussite non atteint";
+  return code+" — "+MODULE_BY_CODE.get(code)+" : "+result+(evaluated?" ("+pct+" %, "+attempts+" tentative(s))":"");
+ });
+ return {visited,lines,passed:lines.filter(x=>x.includes("réussite formative")).length,evaluated:lines.filter(x=>x.includes("QCM réalisé")||x.includes("réussite formative")).length};
+}
+async function loadLearnerProgress(){
+ const local=(()=>{try{return JSON.parse(localStorage.getItem("arsnh_formations_progress_v2")||"{}");}catch(_){return {};}})();
+ let progress={visited:Array.isArray(local.visited)?local.visited:[],quizzes:local.quizzes||{}};
+ const {data:{session}}=await db.auth.getSession();
+ if(session?.user?.id){
+  const {data,error}=await db.from("arsnh_learning_progress").select("visited,quizzes,updated_at").eq("user_id",session.user.id).maybeSingle();
+  if(!error&&data)progress={visited:data.visited||[],quizzes:data.quizzes||{}};
  }
+ const record=buildLearningRecord(progress);
+ const field=document.getElementById("trainingTitle"),summary=document.getElementById("learningSummary");
+ if(!record.visited.length){
+  field.value="";field.required=false;field.placeholder="Aucun module consulté n’a été détecté.";
+  summary.textContent="Aucun module consulté détecté. Ouvrez les formations ARSNH, suivez vos modules et synchronisez votre progression avec votre compte avant de demander une attestation.";
+  return record;
+ }
+ field.required=true;
+ field.value="PARCOURS PÉDAGOGIQUE ARSNH — "+record.visited.length+" module(s) consulté(s)\n"+record.lines.join("\n");
+ summary.textContent=record.visited.length+" module(s) consulté(s) · "+record.evaluated+" module(s) évalué(s) · "+record.passed+" réussite(s) formative(s) au seuil interne de 75 %. Données récupérées automatiquement ; la Direction vérifie l’éligibilité.";
+ return record;
 }
 const DIRECTOR_NAME="MOUSSA BOUKARY Sabiou";
 const DIRECTOR_TITLE="Directeur général";
@@ -229,15 +245,13 @@ $("signupBtn").addEventListener("click",async()=>{const email=$("authEmail").val
 $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();user=null;await showSession();});
 $("refreshBtn").addEventListener("click",async()=>{await loadMyRequests();await loadMyIssuedCertificates();});
 $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user){msg("requestMessage","Veuillez vous reconnecter.","error");return;}const b=$("submitBtn");b.disabled=true;b.textContent="Envoi en cours…";try{
- const proofFile=$("paymentProof").files[0];
- if(!proofFile)throw new Error("Joignez le justificatif de paiement.");
- if(proofFile.size>5*1024*1024)throw new Error("Le justificatif dépasse la limite de 5 Mo.");
- const allowed=["application/pdf","image/jpeg","image/png"];
- if(!allowed.includes(proofFile.type))throw new Error("Format non accepté. Utilisez un PDF, JPG ou PNG.");
+ const learning=await loadLearnerProgress();
+ if(!learning.visited.length)throw new Error("Aucun module suivi n’a été détecté. Consultez vos formations et synchronisez votre progression avant de demander une attestation.");
+ if(!$("declaration").checked)throw new Error("Veuillez confirmer l’exactitude des informations.");
  const {data,error}=await db.rpc("submit_attestation_request",{
   p_learner_name:$("learnerName").value.trim(),
   p_learner_email:$("learnerEmail").value.trim()||user.email||null,
-  p_training_title:normalizeTrainingTitle($("trainingTitle").value),
+  p_training_title:$("trainingTitle").value,
   p_completion_date:$("completionDate").value,
   p_payment_provider:$("paymentProvider").value,
   p_payment_reference:$("paymentReference").value.trim(),
@@ -246,18 +260,14 @@ $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user
  });
  if(error)throw error;
  const requestId=String(data);
- const ext=proofFile.type==="application/pdf"?"pdf":proofFile.type==="image/png"?"png":"jpg";
- const objectPath=user.id+"/"+requestId+"-"+Date.now()+"."+ext;
- const {error:uploadError}=await db.storage.from("arsnh-attestation-proofs").upload(objectPath,proofFile,{contentType:proofFile.type,upsert:false});
- if(uploadError)throw new Error("Demande créée, mais dépôt du justificatif impossible : "+uploadError.message+". Contactez la Direction en indiquant la référence "+requestId+".");
- const {error:attachError}=await db.rpc("attach_attestation_payment_proof",{p_request_id:requestId,p_object_path:objectPath});
- if(attachError)throw new Error("Demande créée et justificatif déposé, mais liaison impossible : "+attachError.message+". Référence : "+requestId+". Contactez la Direction.");
- msg("requestMessage","Demande reçue. Référence : "+requestId+". Montant déclaré : 1 000 FCFA. Votre justificatif est enregistré. La Direction générale vérifiera le paiement et l’éligibilité avant toute délivrance.","success");
- $("requestForm").reset();$("learnerEmail").value=user.email||"";await loadMyRequests();
+ msg("requestMessage","Demande reçue. Référence : "+requestId+". Montant déclaré : 1 000 FCFA. Votre parcours pédagogique a été joint automatiquement à la demande. Aucun reçu n’est à téléverser. La Direction vérifiera séparément la transaction et l’éligibilité.","success");
+ $("requestForm").reset();$("learnerEmail").value=user.email||"";await loadLearnerProgress();await loadMyRequests();
  }catch(e){msg("requestMessage","Envoi impossible : "+e.message,"error");}finally{b.disabled=false;b.textContent="Envoyer ma demande";}
 });
+
 db.auth.onAuthStateChange(()=>{setTimeout(showSession,0);});
 showSession();
+loadLearnerProgress().catch(e=>console.warn("Dossier pédagogique :",e));
 </script>
 <script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body></html>
