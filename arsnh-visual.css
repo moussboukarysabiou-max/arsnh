@@ -16,3 +16,41 @@ a:hover,button:hover,[role=button]:hover{transform:translateY(-1px)}
 .arsnh-reveal img{transition:transform .35s ease}.arsnh-reveal:hover img{transform:scale(1.025)}
 @media(max-width:640px){.arsnh-visual-banner{min-height:145px;margin-bottom:20px;border-radius:0 0 16px 16px}.arsnh-visual-caption{left:20px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.arsnh-reveal{opacity:1;transform:none}}
+
+/* ARSNH — couche mobile-first transversale (smartphones, tablettes, desktop) */
+:root{--arsnh-touch:48px}
+html{width:100%;max-width:100%;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{min-width:320px;padding-bottom:env(safe-area-inset-bottom,0px)}
+button,input,select,textarea{font:inherit}
+button,a,[role="button"],input[type="submit"]{touch-action:manipulation}
+input,select,textarea{max-width:100%;min-height:var(--arsnh-touch)}
+button,input[type="button"],input[type="submit"],.btn,.button{min-height:var(--arsnh-touch)}
+img,video,iframe{max-width:100%}
+pre,code{overflow-wrap:anywhere;white-space:pre-wrap}
+table{max-width:100%;border-collapse:collapse}
+@media(max-width:760px){
+ html{scroll-padding-top:72px}
+ body{font-size:15px;line-height:1.6}
+ .wrap,.container,.conteneur,.shell,.page-container{width:min(100% - 28px,100%);max-width:100%;margin-left:auto;margin-right:auto}
+ header .bar,header nav,.topbar,.navbar,.nav-inner{flex-wrap:wrap;gap:10px}
+ header nav,.navbar nav{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;padding:8px 0}
+ h1{font-size:clamp(1.55rem,7vw,2.25rem);line-height:1.16}
+ h2{font-size:clamp(1.25rem,5.5vw,1.7rem);line-height:1.25}
+ h3{font-size:1.08rem}
+ .grid,.cards,.card-grid,.modules-grid,.tools-grid,.features-grid,.stats-grid,.poles-grid,.services-grid{grid-template-columns:1fr!important}
+ .hero,.hero-grid,.two-col,.two-columns,.layout,.content-grid{grid-template-columns:1fr!important}
+ .card,.module-card,.domain-card,.resource-card,.tool-card,.feature-card,.stat-card,.quick-card,.step-card{min-width:0;overflow-wrap:anywhere}
+ .btn,.button,.actions a,.actions button{max-width:100%;white-space:normal}
+ form{max-width:100%}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;font-size:16px}
+ textarea{min-height:120px}
+ .table-wrap,.table-responsive,.overflow-x-auto{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{display:block;width:100%;overflow-x:auto;white-space:nowrap}
+ footer{padding-bottom:90px}
+}
+@media(max-width:420px){
+ .wrap,.container,.conteneur,.shell,.page-container{width:calc(100% - 22px)}
+ .card,.module-card,.domain-card,.resource-card,.tool-card,.feature-card{padding:16px!important}
+ .btn,.button{width:100%;justify-content:center}
+}
+@media(hover:none){a:hover,button:hover,[role=button]:hover{transform:none}}
