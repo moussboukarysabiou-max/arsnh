@@ -44,10 +44,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <h2>1. Effectuer le paiement après la formation</h2><p class="amount">1 000 FCFA</p>
 <div class="grid">
 <div class="method"><strong>Orange Money — Burkina Faso</strong><p>Numéro : <b>+226 44 04 03 73</b><br>Bénéficiaire : Mahamadou Bello Issa Adam</p></div>
-<div class="method"><strong>Nita</strong><p>Numéro : <b>+227 88 25 04 53</b><br>Bénéficiaire : Sabiou Moussa Boukary</p></div>
-<div class="method"><strong>Amanata Transfert</strong><p>Numéro : <b>+227 88 25 04 53</b><br>Bénéficiaire : Sabiou Moussa Boukary</p></div>
+<div class="method"><strong>NITA / MyNITA</strong><p>Utilisez votre application ou le canal NITA habituel. Vérifiez le bénéficiaire et conservez la référence de transaction.</p></div>
 </div>
-<p class="muted">Vérifiez soigneusement le bénéficiaire avant de confirmer le transfert. Conservez la référence de transaction. Aucun paiement n’est demandé pour accéder aux cours ou suivre une formation.</p>
+<p class="muted">Vérifiez soigneusement le bénéficiaire avant de confirmer le transfert. Conservez la référence de transaction. Aucun paiement n’est demandé pour accéder aux cours ou suivre une formation. Le paiement n’est pas vérifié automatiquement : la Direction générale contrôle la transaction.</p>
 </section>
 <section class="panel">
 <h2>2. Soumettre ma demande</h2>
@@ -64,11 +63,14 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 <div><label for="learnerEmail">E-mail de contact</label><input id="learnerEmail" type="email"></div>
 <div><label for="trainingTitle">Intitulé exact de la formation *</label><input id="trainingTitle" maxlength="250" required placeholder="Ex. : Module / formation suivi(e)"></div>
 <div><label for="completionDate">Date de fin de formation *</label><input id="completionDate" type="date" required></div>
-<div><label for="paymentProvider">Moyen de paiement *</label><select id="paymentProvider" required><option value="">Choisir</option><option value="orange_money_bf">Orange Money Burkina Faso</option><option value="nita">Nita</option><option value="amanata">Amanata Transfert</option></select></div>
+<div><label for="paymentProvider">Moyen de paiement *</label><select id="paymentProvider" required><option value="">Choisir</option><option value="orange_money_bf">Orange Money Burkina Faso</option><option value="nita">NITA / MyNITA</option></select></div>
 <div><label for="paymentDate">Date du paiement *</label><input id="paymentDate" type="date" required></div>
 <div><label for="paymentReference">Référence / identifiant de transaction *</label><input id="paymentReference" minlength="3" maxlength="150" required></div>
 <div><label for="senderName">Nom de l’expéditeur (si différent)</label><input id="senderName" maxlength="200"></div>
 </div>
+<label for="paymentProof">Justificatif de paiement (PDF, JPG ou PNG — 5 Mo maximum) *</label>
+<input id="paymentProof" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+<p class="muted">Le justificatif sera conservé dans un espace privé. Seule la Direction générale pourra le consulter pour vérifier la transaction.</p>
 <label style="display:flex;gap:9px;align-items:flex-start;font-weight:500;margin-top:18px"><input id="declaration" type="checkbox" required style="width:auto;margin-top:5px"> Je certifie que les informations fournies sont exactes et comprends que le paiement et l’éligibilité seront vérifiés par l’ARSNH avant toute délivrance.</label>
 <button type="submit" id="submitBtn" style="margin-top:16px">Envoyer ma demande</button>
 </form>
@@ -227,6 +229,11 @@ $("signupBtn").addEventListener("click",async()=>{const email=$("authEmail").val
 $("logoutBtn").addEventListener("click",async()=>{await db.auth.signOut();user=null;await showSession();});
 $("refreshBtn").addEventListener("click",async()=>{await loadMyRequests();await loadMyIssuedCertificates();});
 $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user){msg("requestMessage","Veuillez vous reconnecter.","error");return;}const b=$("submitBtn");b.disabled=true;b.textContent="Envoi en cours…";try{
+ const proofFile=$("paymentProof").files[0];
+ if(!proofFile)throw new Error("Joignez le justificatif de paiement.");
+ if(proofFile.size>5*1024*1024)throw new Error("Le justificatif dépasse la limite de 5 Mo.");
+ const allowed=["application/pdf","image/jpeg","image/png"];
+ if(!allowed.includes(proofFile.type))throw new Error("Format non accepté. Utilisez un PDF, JPG ou PNG.");
  const {data,error}=await db.rpc("submit_attestation_request",{
   p_learner_name:$("learnerName").value.trim(),
   p_learner_email:$("learnerEmail").value.trim()||user.email||null,
@@ -238,7 +245,14 @@ $("requestForm").addEventListener("submit",async e=>{e.preventDefault();if(!user
   p_transfer_sender_name:$("senderName").value.trim()||null
  });
  if(error)throw error;
- msg("requestMessage","Votre demande a été transmise. Référence interne : "+data+". Elle sera examinée par l’ARSNH. La soumission ne vaut pas validation du paiement ni délivrance de l’attestation.","success");
+ const requestId=String(data);
+ const ext=proofFile.type==="application/pdf"?"pdf":proofFile.type==="image/png"?"png":"jpg";
+ const objectPath=user.id+"/"+requestId+"-"+Date.now()+"."+ext;
+ const {error:uploadError}=await db.storage.from("arsnh-attestation-proofs").upload(objectPath,proofFile,{contentType:proofFile.type,upsert:false});
+ if(uploadError)throw new Error("Demande créée, mais dépôt du justificatif impossible : "+uploadError.message+". Contactez la Direction en indiquant la référence "+requestId+".");
+ const {error:attachError}=await db.rpc("attach_attestation_payment_proof",{p_request_id:requestId,p_object_path:objectPath});
+ if(attachError)throw new Error("Demande créée et justificatif déposé, mais liaison impossible : "+attachError.message+". Référence : "+requestId+". Contactez la Direction.");
+ msg("requestMessage","Demande reçue. Référence : "+requestId+". Montant déclaré : 1 000 FCFA. Votre justificatif est enregistré. La Direction générale vérifiera le paiement et l’éligibilité avant toute délivrance.","success");
  $("requestForm").reset();$("learnerEmail").value=user.email||"";await loadMyRequests();
  }catch(e){msg("requestMessage","Envoi impossible : "+e.message,"error");}finally{b.disabled=false;b.textContent="Envoyer ma demande";}
 });
