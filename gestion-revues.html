@@ -65,4 +65,5 @@ $("saveDecision").onclick=async()=>{try{const rec=$("recordSelect").value,decisi
 $("saveAdj").onclick=async()=>{try{const record_id=$("adjRecord").value,final_decision=$("adjDecision").value,stage=$("adjStage").value,exclusion_reason=$("adjReason").value.trim(),rationale=$("adjRationale").value.trim();if(!rationale)throw Error("La justification est obligatoire.");if(final_decision==="exclude"&&!exclusion_reason)throw Error("Le motif d'exclusion est obligatoire.");const {error}=await db.from("arsnh_review_adjudications").insert({record_id,project_id:active.id,adjudicator_id:user.id,stage,final_decision,exclusion_reason:final_decision==="exclude"?exclusion_reason:null,rationale});if(error)throw error;msg("adjMsg","Arbitrage enregistré.");await loadRecords()}catch(e){msg("adjMsg",e.message,true)}};
 $("refreshBtn").onclick=()=>loadRecords().catch(e=>msg("globalMsg",e.message,true));
 (async()=>{const {data}=await db.auth.getSession();if(data.session){user=data.session.user;try{await showApp()}catch(e){msg("globalMsg",e.message,true)}}})();
-</script></body></html>
+</script><script src="navigation-retour.js" defer></script>
+</body></html>
