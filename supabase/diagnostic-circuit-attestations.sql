@@ -1,9 +1,7 @@
--- ARSNH — Diagnostic intégral du circuit des attestations
--- Version : 1.0 | Lecture seule | 29 décembre 2026
--- À exécuter EN UNE SEULE FOIS dans Supabase > SQL Editor.
+-- ARSNH — Diagnostic du circuit des attestations
+-- Version 1.1 | Lecture seule | À exécuter en une seule fois dans Supabase SQL Editor.
 -- Ce script ne crée, ne modifie et ne supprime aucune donnée.
--- Il retourne un document JSON unique pour permettre de construire ensuite
--- une migration compatible avec le schéma réellement installé.
+-- Il décrit les tables, colonnes, contraintes, politiques RLS, fonctions et buckets concernés.
 
 select jsonb_pretty(
   jsonb_build_object(
@@ -11,64 +9,56 @@ select jsonb_pretty(
     'tables', (
       select coalesce(jsonb_agg(
         jsonb_build_object(
-          'schema', c.table_schema,
-          'table', c.table_name,
+          'schema', t.table_schema,
+          'table', t.table_name,
           'columns', (
             select coalesce(jsonb_agg(
               jsonb_build_object(
-                'name', col.column_name,
-                'type', col.data_type,
-                'udt', col.udt_name,
-                'nullable', col.is_nullable,
-                'default', col.column_default
-              ) order by col.ordinal_position
+                'name', c.column_name,
+                'type', c.data_type,
+                'udt', c.udt_name,
+                'nullable', c.is_nullable,
+                'default', c.column_default
+              ) order by c.ordinal_position
             ), '[]'::jsonb)
-            from information_schema.columns col
-            where col.table_schema = c.table_schema
-              and col.table_name = c.table_name
+            from information_schema.columns c
+            where c.table_schema = t.table_schema
+              and c.table_name = t.table_name
           ),
           'constraints', (
             select coalesce(jsonb_agg(
-              jsonb_build_object(
-                'name', tc.constraint_name,
-                'type', tc.constraint_type
-              ) order by tc.constraint_name
+              jsonb_build_object('name', tc.constraint_name, 'type', tc.constraint_type)
+              order by tc.constraint_name
             ), '[]'::jsonb)
             from information_schema.table_constraints tc
-            where tc.table_schema = c.table_schema
-              and tc.table_name = c.table_name
+            where tc.table_schema = t.table_schema
+              and tc.table_name = t.table_name
           ),
           'rls_enabled', coalesce((
-            select cls.relrowsecurity
-            from pg_class cls
-            join pg_namespace ns on ns.oid = cls.relnamespace
-            where ns.nspname = c.table_schema
-              and cls.relname = c.table_name
+            select cl.relrowsecurity
+            from pg_class cl
+            join pg_namespace ns on ns.oid = cl.relnamespace
+            where ns.nspname = t.table_schema and cl.relname = t.table_name
           ), false)
-        ) order by c.table_name
+        ) order by t.table_name
       ), '[]'::jsonb)
-      from information_schema.tables c
-      where c.table_schema = 'public'
-        and c.table_type = 'BASE TABLE'
+      from information_schema.tables t
+      where t.table_schema = 'public'
+        and t.table_type = 'BASE TABLE'
         and (
-          c.table_name ilike '%attest%'
-          or c.table_name ilike '%certif%'
-          or c.table_name ilike '%access_role%'
-          or c.table_name ilike '%enroll%'
-          or c.table_name = 'profiles'
-          or c.table_name = 'departments'
+          t.table_name ilike '%attest%'
+          or t.table_name ilike '%certif%'
+          or t.table_name ilike '%access_role%'
+          or t.table_name ilike '%enroll%'
+          or t.table_name in ('profiles','departments')
         )
     ),
     'policies', (
       select coalesce(jsonb_agg(
         jsonb_build_object(
-          'table', schemaname || '.' || tablename,
-          'policy', policyname,
-          'command', cmd,
-          'roles', roles,
-          'using', qual,
-          'with_check', with_check
-        ) order by tablename, policyname
+          'schema', schemaname, 'table', tablename, 'policy', policyname,
+          'command', cmd, 'roles', roles, 'using', qual, 'with_check', with_check
+        ) order by schemaname, tablename, policyname
       ), '[]'::jsonb)
       from pg_policies
       where schemaname in ('public','storage')
@@ -99,23 +89,13 @@ select jsonb_pretty(
     'storage_buckets', (
       select coalesce(jsonb_agg(
         jsonb_build_object(
-          'id', id,
-          'name', name,
-          'public', public,
-          'file_size_limit', file_size_limit,
-          'allowed_mime_types', allowed_mime_types
-        ) order by id
+          'id', b.id, 'name', b.name, 'public', b.public,
+          'file_size_limit', b.file_size_limit,
+          'allowed_mime_types', b.allowed_mime_types
+        ) order by b.id
       ), '[]'::jsonb)
-      from storage.buckets
-      where id ilike '%attest%' or id ilike '%certif%'
-    ),
-    'admin_roles_summary', (
-      select jsonb_build_object(
-        'active_admin_count', count(*) filter (where role = 'admin' and active = true),
-        'active_department_manager_count', count(*) filter (where role = 'department_manager' and active = true),
-        'active_learner_count', count(*) filter (where role = 'learner' and active = true)
-      )
-      from public.arsnh_access_roles
+      from storage.buckets b
+      where b.id ilike '%attest%' or b.id ilike '%certif%'
     )
   )
 ) as diagnostic_arsnh_attestations;
