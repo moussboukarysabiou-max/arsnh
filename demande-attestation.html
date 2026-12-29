@@ -107,7 +107,7 @@ function buildLearningRecord(rows){
   return (m.module_code||m.content_id)+" — "+m.title+" ["+states.join(" ; ")+"]";
  });
  const courses=[...new Set(modules.map(m=>m.course_title).filter(Boolean))];
- const requestTitle="Parcours ARSNH — "+modules.length+" contenu(s) effectivement suivi(s) : "+modules.map(m=>m.module_code||m.content_id).join(", ")+". Formations : "+courses.join(" ; ");
+ const requestTitle="DOSSIER PÉDAGOGIQUE AUTOMATIQUE ARSNH\n"+lines.join("\n")+"\n\nSYNTHÈSE : "+modules.length+" contenu(s) suivi(s) ; "+modules.filter(x=>x.consulted).length+" consulté(s) ; "+modules.filter(x=>x.assessment_attempted).length+" évaluation(s) tentée(s) ; "+modules.filter(x=>x.assessment_passed).length+" évaluation(s) réussie(s) ; "+modules.filter(x=>x.validated).length+" validation(s) administrative(s).\nFORMATIONS : "+courses.join(" ; ");
  return {modules,lines,requestTitle,courses,total:modules.length,validated:modules.filter(x=>x.validated).length,passed:modules.filter(x=>x.assessment_passed).length,consulted:modules.filter(x=>x.consulted).length};
 }
 async function loadLearnerProgress(){
