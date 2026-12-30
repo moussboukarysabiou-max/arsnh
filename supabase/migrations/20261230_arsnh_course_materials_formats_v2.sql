@@ -21,3 +21,15 @@ set allowed_mime_types = array[
 file_size_limit = 20971520,
 public = false
 where id = 'arsnh-course-materials';
+
+-- Autoriser chaque utilisateur à supprimer uniquement ses propres notifications.
+drop policy if exists "arsnh notifications own delete" on public.arsnh_notifications;
+create policy "arsnh notifications own delete" on public.arsnh_notifications
+ for delete to authenticated using(recipient_id=auth.uid());
+grant delete on public.arsnh_notifications to authenticated;
+
+-- Autoriser la Direction générale à supprimer les annonces erronées ou obsolètes.
+drop policy if exists "arsnh announcements admin delete" on public.arsnh_announcements;
+create policy "arsnh announcements admin delete" on public.arsnh_announcements
+ for delete to authenticated using(public.arsnh_is_admin());
+grant delete on public.arsnh_announcements to authenticated;
