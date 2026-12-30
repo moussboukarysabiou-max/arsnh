@@ -119,6 +119,7 @@ img,svg,video{max-width:100%;height:auto}
 <section id="catalog" class="panel"><div class="row"><div><h2>Catalogue des formations</h2><p class="muted">Formations internes ARSNH. L’inscription est automatique pour les comptes apprenants actifs.</p></div><button class="secondary" onclick="loadDashboard()">Actualiser</button></div><div id="courses" class="grid"></div></section>
 <section id="teachingCatalog" class="panel"><h2>Centre d’enseignement en nutrition humaine et santé</h2><p class="muted">Catalogue complémentaire : 10 enseignements structurés avec cours théoriques, études de cas, TD/TP, QCM corrigés et références. La publication est indépendante des 6 formations et 36 modules du parcours pédagogique.</p><div id="teachingCourses" class="grid"><p class="muted">Chargement du catalogue complémentaire…</p></div><p class="muted">Les contenus détaillés restent consultables dans le référentiel pédagogique source. La publication dans cet espace contrôle leur visibilité dans le portail ; elle ne transforme pas ces enseignements en diplômes d’État ni en équivalences académiques.</p></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
+<section id="enrollmentStatsPanel" class="panel hidden"><h2>Suivi global des inscriptions</h2><div id="enrollmentStats"></div></section>
 <section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>1. Mes modules de formation</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>2. Mes examens à passer</h3><div id="exams"></div><h3>3. Mes résultats</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
 </section>
 </main>
@@ -248,7 +249,7 @@ async function loadDashboard(){
   let cq=db.from("arsnh_courses").select("id,course_code,title,description,department_id,passing_score,required_modules,published").order("title");
   if(profile.role==="learner")cq=cq.eq("published",true);
   const {data:c,error:ce}=await cq;if(ce)throw ce;courses=c||[];
-  let eq=db.from("arsnh_enrollments").select("id,course_id,learner_id,status,enrolled_at").order("enrolled_at",{ascending:false});
+  let eq=db.from("arsnh_enrollments").select("id,course_id,learner_id,status,enrolled_at,activation_method").order("enrolled_at",{ascending:false});
   const {data:en,error:ee}=await eq;if(ee)throw ee;enrollments=en||[];
   renderCourses();
   await renderTeachingCatalog();
@@ -258,7 +259,8 @@ async function loadDashboard(){
    await renderCertificates();
   const manager=["admin","department_manager"].includes(profile.role);
   $("pendingPanel").classList.toggle("hidden",!manager);
-  if(manager)renderPending();
+  if(manager){renderPending();renderEnrollmentStats();}
+  $("enrollmentStatsPanel").classList.toggle("hidden",!manager);
   notice("");
  }catch(err){notice("Erreur de chargement : "+err.message,"error");}
 }
@@ -521,13 +523,27 @@ async function requestEnrollment(courseId){
   await loadDashboard();
  }catch(err){notice("Inscription impossible : "+(err.message||"Erreur inconnue"),"error");}
 }
+function renderEnrollmentStats(){
+ const host=$("enrollmentStats");
+ if(!host)return;
+ const count=status=>enrollments.filter(e=>e.status===status).length;
+ const active=enrollments.filter(e=>e.status==="active");
+ const automatic=active.filter(e=>e.activation_method==="automatic").length;
+ const manual=active.filter(e=>e.activation_method==="manual").length;
+ const unknown=active.length-automatic-manual;
+ const rows=courses.map(c=>{
+  const list=enrollments.filter(e=>e.course_id===c.id);
+  return {title:c.title,total:list.length,active:list.filter(e=>e.status==="active").length,pending:list.filter(e=>e.status==="pending").length,completed:list.filter(e=>e.status==="completed").length,suspended:list.filter(e=>e.status==="suspended").length};
+ }).filter(x=>x.total>0).sort((a,b)=>b.total-a.total||a.title.localeCompare(b.title,"fr"));
+ host.innerHTML='<div class="grid"><div class="module"><strong>Total : '+enrollments.length+'</strong></div><div class="module"><strong>Actives : '+count("active")+'</strong></div><div class="module"><strong>En attente : '+count("pending")+'</strong></div><div class="module"><strong>Terminées : '+count("completed")+'</strong></div><div class="module"><strong>Suspendues : '+count("suspended")+'</strong></div><div class="module"><strong>Retirées : '+count("withdrawn")+'</strong></div></div><h3>Traçabilité des activations actives</h3><p>Automatiques : <strong>'+automatic+'</strong> · Manuelles : <strong>'+manual+'</strong> · Anciennes/non renseignées : <strong>'+unknown+'</strong></p><h3>Répartition par formation</h3>'+(rows.length?'<div class="table-wrap"><table><thead><tr><th>Formation</th><th>Total</th><th>Actives</th><th>En attente</th><th>Terminées</th><th>Suspendues</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.title)+'</td><td>'+r.total+'</td><td>'+r.active+'</td><td>'+r.pending+'</td><td>'+r.completed+'</td><td>'+r.suspended+'</td></tr>').join("")+'</tbody></table></div>':'<p class="muted">Aucune inscription enregistrée.</p>');
+}
 function renderPending(){
  const rows=enrollments.filter(e=>e.status==="pending");
  $("pending").innerHTML=rows.length?rows.map(e=>'<div class="module"><strong>'+esc(courses.find(c=>c.id===e.course_id)?.title||"Formation")+'</strong><p class="muted">Identifiant apprenant : '+esc(e.learner_id)+' · '+new Date(e.enrolled_at).toLocaleDateString("fr-FR")+'</p><button onclick="activateEnrollment(\''+e.id+'\')">Activer l’inscription</button></div>').join(""):'<p class="muted">Aucune demande en attente accessible.</p>';
 }
 async function activateEnrollment(id){
  if(!confirm("Activer cette inscription ?"))return;
- try{const {error}=await db.from("arsnh_enrollments").update({status:"active"}).eq("id",id);if(error)throw error;notice("Inscription activée.","success");await loadDashboard();}
+ try{const {error}=await db.from("arsnh_enrollments").update({status:"active",activation_method:"manual"}).eq("id",id);if(error)throw error;notice("Inscription activée manuellement.","success");await loadDashboard();}
  catch(err){notice("Activation impossible : "+err.message,"error");}
 }
 async function openManagerCourse(courseId){
