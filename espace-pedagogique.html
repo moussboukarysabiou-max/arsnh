@@ -108,7 +108,7 @@ img,svg,video{max-width:100%;height:auto}
 </section>
 <section id="app" class="hidden">
 <div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
-<div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Demandes de création de comptes</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les comptes apprenants sont désormais activés automatiquement à l’inscription. Cette liste sert uniquement au suivi des anciennes demandes.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications reçues restent consultables ici, même si vous les manquez sur votre appareil.</p><div id="notificationsList"></div></section>
+<div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Demandes de création de comptes</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les comptes apprenants sont désormais activés automatiquement à l’inscription. Cette liste sert uniquement au suivi des anciennes demandes.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications sont regroupées par catégorie. Vous pouvez supprimer un message ou vider votre propre boîte de notifications.</p><div class="row"><p id="notificationSummary" class="muted"></p><button class="secondary" id="deleteAllNotifications" type="button">Tout supprimer</button></div><div id="notificationsList"></div></section>
 <section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Inscrivez-vous</strong> à la formation choisie.</li><li><strong>Accédez immédiatement</strong> à tous les modules et examens publiés après confirmation de l’inscription.</li></ol><div class="msg success"><strong>Progression libre et accélérée :</strong> vous pouvez étudier 2 ou 3 modules par jour, ou davantage selon votre disponibilité. Aucun délai obligatoire ne vous impose d’attendre le lendemain ou le week-end pour poursuivre.</div><p class="muted">Les évaluations publiées sont accessibles 7 jours sur 7, du lundi au dimanche. Vous choisissez le moment où vous les passez. Les modules et examens déjà publiés restent accessibles pendant toute la durée de votre parcours.</p></section>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
@@ -226,14 +226,52 @@ async function reviewAccountRequest(id,decision){
  notice(decision==="approved"?"Compte approuvé. Une notification a été créée pour l’apprenant.":"Demande refusée. Une notification a été créée pour l’apprenant.","success");
  await loadAccountRequests();await loadNotifications();}catch(err){notice("Décision impossible : "+err.message,"error");}
 }
+function notificationCategory(n){
+ const s=(String(n.title||"")+" "+String(n.body||"")).toLocaleLowerCase("fr");
+ if(/inscription|compte|activation|approuv|demande/.test(s))return "Comptes et inscriptions";
+ if(/formation|module|cours|enseignement|pédagog|pedagog/.test(s))return "Formations et modules";
+ if(/examen|évaluation|evaluation|résultat|resultat|note|qcm/.test(s))return "Examens et résultats";
+ if(/attestation|certificat|certification/.test(s))return "Attestations";
+ return "Annonces et informations";
+}
 async function loadNotifications(){
  const box=$("notificationsList");if(!box||!user)return;
- const result=await db.from("arsnh_notifications").select("id,title,body,target_url,read_at,created_at").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(30);
+ const result=await db.from("arsnh_notifications").select("id,title,body,target_url,read_at,created_at").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(100);
  if(result.error){box.innerHTML='<p class="muted">Notifications indisponibles : '+esc(result.error.message)+'</p>';return;}
- if(!result.data||!result.data.length){box.innerHTML='<p class="muted">Aucune notification pour le moment.</p>';return;}
- box.innerHTML=result.data.map(n=>'<article class="course"><div class="row"><strong>'+esc(n.title)+'</strong><span class="tag">'+(n.read_at?"LUE":"NON LUE")+'</span></div><p>'+esc(n.body)+'</p><p class="muted">'+new Date(n.created_at).toLocaleString("fr-FR")+'</p>'+(n.read_at?"":'<button class="secondary" data-notification-id="'+n.id+'">Marquer comme lue</button>')+'</article>').join("");
- box.querySelectorAll("button[data-notification-id]").forEach(button=>button.addEventListener("click",()=>markNotificationRead(button.dataset.notificationId)));
+ const rows=result.data||[],unread=rows.filter(n=>!n.read_at).length;
+ $("notificationSummary").textContent=rows.length+" notification(s) affichée(s) · "+unread+" non lue(s)";
+ $("deleteAllNotifications").disabled=!rows.length;
+ if(!rows.length){box.innerHTML='<p class="muted">Aucune notification pour le moment.</p>';return;}
+ const groups=new Map();
+ rows.forEach(n=>{const category=notificationCategory(n);if(!groups.has(category))groups.set(category,[]);groups.get(category).push(n);});
+ box.innerHTML=[...groups.entries()].map(([category,items])=>{
+  const pending=items.filter(n=>!n.read_at).length;
+  return '<details class="module" open><summary style="cursor:pointer;font-weight:bold;color:var(--g)">'+esc(category)+' · '+items.length+' message(s)'+(pending?' · '+pending+' non lue(s)':'')+'</summary>'+
+   items.map(n=>'<article class="course"><div class="row"><strong>'+esc(n.title)+'</strong><span class="tag">'+(n.read_at?"LUE":"NON LUE")+'</span></div><p>'+esc(n.body)+'</p><p class="muted">'+new Date(n.created_at).toLocaleString("fr-FR")+'</p><div class="row">'+(n.target_url?'<a href="'+esc(n.target_url)+'" target="_blank" rel="noopener">Ouvrir</a>':'<span></span>')+'<div>'+(n.read_at?"":'<button class="secondary" data-notification-read="'+n.id+'" type="button">Marquer comme lue</button>')+'<button class="secondary" data-notification-delete="'+n.id+'" type="button" style="background:#fcebea;color:#8d2929">Supprimer</button></div></div></article>').join("")+'</details>';
+ }).join("");
+ box.querySelectorAll("button[data-notification-read]").forEach(button=>button.addEventListener("click",()=>markNotificationRead(button.dataset.notificationRead)));
+ box.querySelectorAll("button[data-notification-delete]").forEach(button=>button.addEventListener("click",()=>deleteNotification(button.dataset.notificationDelete)));
 }
+async function deleteNotification(id){
+ if(!user||!id)return;
+ if(!confirm("Supprimer définitivement cette notification de votre boîte ?"))return;
+ try{
+  const {error}=await db.from("arsnh_notifications").delete().eq("id",id).eq("recipient_id",user.id);
+  if(error)throw error;
+  await loadNotifications();notice("Notification supprimée de votre boîte.","success");
+ }catch(err){notice("Suppression impossible : "+err.message,"error");}
+}
+async function deleteAllNotifications(){
+ if(!user)return;
+ if(!confirm("Supprimer définitivement toutes les notifications de votre propre boîte ? Cette action est irréversible."))return;
+ const button=$("deleteAllNotifications");button.disabled=true;
+ try{
+  const {error}=await db.from("arsnh_notifications").delete().eq("recipient_id",user.id);
+  if(error)throw error;
+  await loadNotifications();notice("Votre boîte de notifications a été vidée.","success");
+ }catch(err){notice("Suppression globale impossible : "+err.message,"error");button.disabled=false;}
+}
+$("deleteAllNotifications").addEventListener("click",deleteAllNotifications);
 async function markNotificationRead(id){
  const result=await db.from("arsnh_notifications").update({read_at:new Date().toISOString()}).eq("id",id).eq("recipient_id",user.id);
  if(result.error){notice("Mise à jour impossible : "+result.error.message,"error");return;}await loadNotifications();
