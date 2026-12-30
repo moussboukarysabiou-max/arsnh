@@ -120,7 +120,20 @@ img,svg,video{max-width:100%;height:auto}
 <section id="teachingCatalog" class="panel"><h2>Centre d’enseignement en nutrition humaine et santé</h2><p class="muted">Catalogue complémentaire : 10 enseignements structurés avec cours théoriques, études de cas, TD/TP, QCM corrigés et références. La publication est indépendante des 6 formations et 36 modules du parcours pédagogique.</p><div id="teachingCourses" class="grid"><p class="muted">Chargement du catalogue complémentaire…</p></div><p class="muted">Les contenus détaillés restent consultables dans le référentiel pédagogique source. La publication dans cet espace contrôle leur visibilité dans le portail ; elle ne transforme pas ces enseignements en diplômes d’État ni en équivalences académiques.</p></section>
 <section id="pendingPanel" class="panel hidden"><h2>Demandes d'inscription en attente</h2><div id="pending"></div></section>
 <section id="enrollmentStatsPanel" class="panel hidden"><h2>Suivi global des inscriptions</h2><div id="enrollmentStats"></div></section>
-<section id="enrollmentRegistryPanel" class="panel hidden"><div class="row"><div><h2>Registre chronologique des inscriptions</h2><p class="muted">Une ligne par inscription : identité, e-mail, date et heure, formation et statut.</p></div><button class="secondary" id="refreshEnrollmentRegistry" type="button">Actualiser le registre</button></div><div id="enrollmentRegistryList"><p class="muted">Chargement du registre…</p></div></section>
+<section id="enrollmentRegistryPanel" class="panel hidden">
+<div class="row"><div><h2>Registre chronologique des inscriptions</h2><p class="muted">Registre unique pour toutes les formations et tous les modules. Une ligne correspond à une inscription.</p></div><div><button class="secondary" id="refreshEnrollmentRegistry" type="button">Actualiser</button><button id="exportEnrollmentRegistry" type="button">Exporter en Excel (CSV)</button></div></div>
+<div id="enrollmentRegistrySummary" class="grid"></div>
+<div class="grid" style="margin:14px 0">
+<div><label for="registrySearch">Rechercher un apprenant</label><input id="registrySearch" type="search" placeholder="Nom ou adresse e-mail"></div>
+<div><label for="registryCourse">Filtrer par formation / module</label><select id="registryCourse"><option value="">Toutes les formations</option></select></div>
+<div><label for="registryStatus">Filtrer par statut</label><select id="registryStatus"><option value="">Tous les statuts</option><option value="active">Active</option><option value="pending">En attente</option><option value="completed">Terminée</option><option value="suspended">Suspendue</option><option value="withdrawn">Retirée</option></select></div>
+<div><label for="registryFrom">Inscription à partir du</label><input id="registryFrom" type="date"></div>
+<div><label for="registryTo">Inscription jusqu’au</label><input id="registryTo" type="date"></div>
+<div><label for="registryPageSize">Lignes par page</label><select id="registryPageSize"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div>
+</div>
+<div id="enrollmentRegistryList"><p class="muted">Chargement du registre…</p></div>
+<div class="row"><p id="registryPageInfo" class="muted"></p><div><button class="secondary" id="registryPrev" type="button">Précédent</button><button class="secondary" id="registryNext" type="button">Suivant</button></div></div>
+</section>
 <section id="workspace" class="panel hidden"><div class="row"><div><h2 id="courseTitle">Parcours</h2><p id="progressText" class="muted"></p></div><button class="secondary" onclick="closeWorkspace()">Fermer</button></div><div class="bar"><div id="progressBar"></div></div><div class="grid"><div><h3>1. Mes modules de formation</h3><div id="modules"></div><div id="lessonContent" class="module hidden"></div></div><div><h3>2. Mes examens à passer</h3><div id="exams"></div><h3>3. Mes résultats</h3><div id="history"></div></div></div><div id="examBox" class="hidden"></div></section>
 </section>
 </main>
@@ -526,18 +539,74 @@ async function requestEnrollment(courseId){
   await loadDashboard();
  }catch(err){notice("Inscription impossible : "+(err.message||"Erreur inconnue"),"error");}
 }
+let enrollmentRegistryRows=[];
+let enrollmentRegistryPage=1;
+function getFilteredEnrollmentRegistry(){
+ const q=$("registrySearch").value.trim().toLocaleLowerCase("fr");
+ const course=$("registryCourse").value,status=$("registryStatus").value;
+ const from=$("registryFrom").value,to=$("registryTo").value;
+ return enrollmentRegistryRows.filter(x=>{
+  const hay=(String(x.learner_name||"")+" "+String(x.learner_email||"")).toLocaleLowerCase("fr");
+  if(q&&!hay.includes(q))return false;
+  if(course&&x.course_title!==course)return false;
+  if(status&&x.enrollment_status!==status)return false;
+  const day=x.enrolled_at?new Date(x.enrolled_at).toISOString().slice(0,10):"";
+  if(from&&(!day||day<from))return false;
+  if(to&&(!day||day>to))return false;
+  return true;
+ });
+}
+function renderEnrollmentRegistry(){
+ const box=$("enrollmentRegistryList");if(!box)return;
+ const rows=getFilteredEnrollmentRegistry();
+ const pageSize=Number($("registryPageSize").value)||25;
+ const pages=Math.max(1,Math.ceil(rows.length/pageSize));
+ enrollmentRegistryPage=Math.min(Math.max(1,enrollmentRegistryPage),pages);
+ const start=(enrollmentRegistryPage-1)*pageSize;
+ const visible=rows.slice(start,start+pageSize);
+ const people=new Set(rows.map(x=>String(x.learner_email||x.learner_name||"").toLocaleLowerCase("fr")).filter(Boolean));
+ $("enrollmentRegistrySummary").innerHTML='<div class="module"><strong>'+rows.length+'</strong><p class="muted">Inscription(s) correspondant aux filtres</p></div><div class="module"><strong>'+people.size+'</strong><p class="muted">Apprenant(s) distinct(s) dans le résultat</p></div><div class="module"><strong>'+enrollmentRegistryRows.length+'</strong><p class="muted">Total des inscriptions enregistrées</p></div>';
+ if(!rows.length){box.innerHTML='<p class="muted">Aucune inscription ne correspond aux filtres sélectionnés.</p>';}
+ else{
+  box.innerHTML='<div class="table-wrap"><table><thead><tr><th>N°</th><th>Nom et prénom</th><th>Adresse e-mail</th><th>Date et heure</th><th>Formation / module</th><th>Statut</th></tr></thead><tbody>'+
+   visible.map((x,i)=>'<tr><td>'+(start+i+1)+'</td><td>'+esc(x.learner_name||"Non renseigné")+'</td><td>'+esc(x.learner_email||"Non renseigné")+'</td><td>'+esc(x.enrolled_at?new Date(x.enrolled_at).toLocaleString("fr-FR"):"—")+'</td><td>'+esc(x.course_title||"Formation supprimée")+'</td><td>'+esc(x.enrollment_status||"—")+'</td></tr>').join("")+
+   '</tbody></table></div>';
+ }
+ $("registryPageInfo").textContent=rows.length?("Affichage de "+(start+1)+" à "+Math.min(start+pageSize,rows.length)+" sur "+rows.length+" inscription(s) — page "+enrollmentRegistryPage+"/"+pages):"0 inscription";
+ $("registryPrev").disabled=enrollmentRegistryPage<=1;
+ $("registryNext").disabled=enrollmentRegistryPage>=pages;
+}
 async function loadEnrollmentRegistry(){
  const box=$("enrollmentRegistryList");if(!box)return;
  box.innerHTML='<p class="muted">Chargement du registre…</p>';
  try{
   const {data:rows,error}=await db.rpc("arsnh_admin_enrollment_registry");
   if(error)throw error;
-  if(!rows||!rows.length){box.innerHTML='<p class="muted">Aucune inscription enregistrée pour le moment.</p>';return;}
-  box.innerHTML='<div class="table-wrap"><table><thead><tr><th>N°</th><th>Nom et prénom</th><th>Adresse e-mail</th><th>Date et heure</th><th>Module / formation</th><th>Statut</th></tr></thead><tbody>'+
-   rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.learner_name||"Non renseigné")+'</td><td>'+esc(x.learner_email||"Non renseigné")+'</td><td>'+esc(x.enrolled_at?new Date(x.enrolled_at).toLocaleString("fr-FR"):"—")+'</td><td>'+esc(x.course_title||"Formation supprimée")+'</td><td>'+esc(x.enrollment_status||"—")+'</td></tr>').join("")+
-   '</tbody></table></div><p class="muted">'+rows.length+' inscription(s) au total. La liste est triée de la plus récente à la plus ancienne.</p>';
- }catch(err){box.innerHTML='<div class="msg error">Registre indisponible : '+esc(err.message||"Erreur inconnue")+'. Vérifiez que la fonction SQL arsnh_admin_enrollment_registry a été créée.</div>';}
+  enrollmentRegistryRows=(rows||[]).slice().sort((a,b)=>new Date(b.enrolled_at||0)-new Date(a.enrolled_at||0));
+  const coursesList=[...new Set(enrollmentRegistryRows.map(x=>x.course_title).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr"));
+  const courseSelect=$("registryCourse"),previous=courseSelect.value;
+  courseSelect.innerHTML='<option value="">Toutes les formations</option>'+coursesList.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");
+  if(coursesList.includes(previous))courseSelect.value=previous;
+  enrollmentRegistryPage=1;renderEnrollmentRegistry();
+ }catch(err){box.innerHTML='<div class="msg error">Registre indisponible : '+esc(err.message||"Erreur inconnue")+'.</div>';}
 }
+function exportEnrollmentRegistry(){
+ const rows=getFilteredEnrollmentRegistry();
+ if(!rows.length){notice("Aucune inscription à exporter avec les filtres actuels.","info");return;}
+ const headers=["N°","Nom et prénom","Adresse e-mail","Date et heure","Formation / module","Statut","Méthode d’activation"];
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const lines=[headers,...rows.map((x,i)=>[i+1,x.learner_name,x.learner_email,x.enrolled_at?new Date(x.enrolled_at).toLocaleString("fr-FR"):"",x.course_title,x.enrollment_status,x.activation_method])].map(row=>row.map(quote).join(";"));
+ const blob=new Blob(["\\uFEFF"+lines.join("\\r\\n")],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="ARSNH_registre_inscriptions_"+new Date().toISOString().slice(0,10)+".csv";
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+["registrySearch","registryCourse","registryStatus","registryFrom","registryTo","registryPageSize"].forEach(id=>{
+ $(id).addEventListener(id==="registrySearch"?"input":"change",()=>{enrollmentRegistryPage=1;renderEnrollmentRegistry();});
+});
+$("registryPrev").addEventListener("click",()=>{enrollmentRegistryPage--;renderEnrollmentRegistry();});
+$("registryNext").addEventListener("click",()=>{enrollmentRegistryPage++;renderEnrollmentRegistry();});
+$("exportEnrollmentRegistry").addEventListener("click",exportEnrollmentRegistry);
 function renderEnrollmentStats(){
  const host=$("enrollmentStats");
  if(!host)return;
