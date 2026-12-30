@@ -160,7 +160,19 @@ $("signupForm").addEventListener("submit",async e=>{
    $("email").value=email;
    loginNotice("Votre compte a été créé. Connectez-vous avec votre adresse e-mail et le mot de passe choisi. Si la connexion échoue, contactez la Direction ARSNH.","success");
   }
- }catch(err){loginNotice("Création du compte impossible : "+err.message);}
+ }catch(err){
+  const detail=String(err?.message||err||"");
+  if(/already registered|user already registered|already exists|already been registered/i.test(detail)){
+   $("signupForm").classList.add("hidden");
+   $("signupPanel").classList.remove("hidden");
+   $("loginForm").classList.remove("hidden");
+   $("email").value=email;
+   $("password").value="";
+   loginNotice("Cette adresse e-mail possède déjà un compte ARSNH. Ne créez pas un autre compte : connectez-vous avec cette adresse et votre mot de passe. Si vous avez oublié votre mot de passe, contactez la Direction ARSNH pour une réinitialisation sécurisée.","info");
+  }else{
+   loginNotice("Création du compte impossible : "+detail);
+  }
+ }
  finally{$("signupBtn").disabled=false;}
 });
 async function resendConfirmation(){
