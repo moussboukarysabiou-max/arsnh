@@ -112,7 +112,7 @@ img,svg,video{max-width:100%;height:auto}
 <div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Demandes de création de comptes</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les comptes apprenants sont désormais activés automatiquement à l’inscription. Cette liste sert uniquement au suivi des anciennes demandes.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications sont regroupées par catégorie. Vous pouvez supprimer un message ou vider votre propre boîte de notifications.</p><div class="row"><p id="notificationSummary" class="muted"></p><button class="secondary" id="deleteAllNotifications" type="button">Tout supprimer</button></div><div id="notificationsList"></div></section>
 <section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Inscrivez-vous</strong> à la formation choisie.</li><li><strong>Accédez immédiatement</strong> à tous les modules et examens publiés après confirmation de l’inscription.</li></ol><div class="msg success"><strong>Progression libre et accélérée :</strong> vous pouvez étudier 2 ou 3 modules par jour, ou davantage selon votre disponibilité. Aucun délai obligatoire ne vous impose d’attendre le lendemain ou le week-end pour poursuivre.</div><p class="muted">Les évaluations publiées sont accessibles 7 jours sur 7, du lundi au dimanche. Vous choisissez le moment où vous les passez. Les modules et examens déjà publiés restent accessibles pendant toute la durée de votre parcours.</p></section>
 <div id="roleInfo" class="panel hidden"></div>
-<section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
+<section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div><hr><section id="adminDocumentLibrary"><h2>Médiathèque documentaire ARSNH</h2><p class="muted">Un seul espace pour déposer, classer, publier, télécharger et supprimer les documents. Les fichiers restent privés tant qu’ils ne sont pas publiés dans un module.</p><div class="upload-area"><label for="libraryFile">Fichier à déposer (tous formats · 20 Mo maximum)</label><input class="material-file-input" id="libraryFile" type="file"><label for="libraryTitle">Titre du document</label><input id="libraryTitle" maxlength="180" placeholder="Titre affiché aux apprenants (facultatif)"><label for="libraryModule">Destination pédagogique</label><select id="libraryModule"><option value="">Bibliothèque privée — non publié</option></select><label class="option"><input id="libraryPublish" type="checkbox"> Publier immédiatement dans le module choisi</label><button id="libraryUpload" type="button" onclick="uploadLibraryDocument()">Déposer dans la médiathèque</button></div><div id="libraryNotice"></div><div id="libraryList"><p class="muted">Chargement de la médiathèque…</p></div></section></section>
 <section id="adminAnnouncements" class="panel hidden"><h2>Annonces générales — Direction générale</h2><p class="muted">Publiez les nouveautés du site, les informations institutionnelles, les nouvelles fonctionnalités et les annonces importantes. La publication déclenche une notification pour tous les comptes apprenants actifs.</p><form id="announcementForm"><label for="announcementTitle">Titre de l’annonce</label><input id="announcementTitle" maxlength="180" required placeholder="Ex. Nouvelle fonctionnalité disponible"><label for="announcementBody">Message</label><textarea id="announcementBody" rows="4" maxlength="5000" required placeholder="Décrivez clairement la nouveauté ou l’information…"></textarea><label for="announcementUrl">Lien à ouvrir (facultatif)</label><input id="announcementUrl" maxlength="500" value="/arsnh/espace-pedagogique.html" placeholder="/arsnh/espace-pedagogique.html"><button id="publishAnnouncement" type="submit">Publier et notifier les apprenants</button></form><div id="announcementNotice"></div><hr><h3>Annonces déjà publiées</h3><div id="announcementList"></div></section>
 <section id="adminCertificates" class="panel hidden"><h2>Gestion des attestations — Direction générale</h2><p class="muted">Délivrez une attestation PDF uniquement après validation des conditions pédagogiques.</p><div id="certificateIssueForm"></div><hr><h3>Attestations délivrées</h3><div id="adminCertificatesList"></div></section>
  <section id="learnerCertificates" class="panel hidden"><h2>Mes attestations</h2><p class="muted">Vos attestations personnelles déposées par la Direction générale.</p><div id="learnerCertificatesList"></div></section>
@@ -398,9 +398,69 @@ async function renderAdminCatalog(){
    }).join('');
    const courseDocs=(materials||[]).filter(d=>list.some(m=>m.id===d.module_id));
    const moduleOptions=list.map(m=>'<option value="'+m.id+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
-   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><div class="upload-area"><h4>Déposer un document pour cette formation</h4><label for="materialModule-'+c.id+'">1. Choisir le module concerné</label><select id="materialModule-'+c.id+'">'+moduleOptions+'</select><label for="materialFile-'+c.id+'">2. Choisir le fichier (tous types de fichiers acceptés — 20 Mo maximum)</label><input class="material-file-input" id="materialFile-'+c.id+'" type="file"><button type="button" onclick="uploadCourseMaterial(\''+c.id+'\')">Ajouter le document</button></div><details><summary>Modules et documents déposés — '+list.length+' module(s), '+courseDocs.length+' fichier(s)</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
+   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
   }).join('')||'<p>Aucune formation.</p>';
+  await renderDocumentLibrary();
  }catch(err){host.innerHTML='<div class="msg error">Chargement des formations impossible : '+esc(err.message)+'</div>';}
+}
+async function renderDocumentLibrary(){
+ const host=$("libraryList");if(!host)return;
+ host.innerHTML='<p class="muted">Chargement des documents…</p>';
+ try{
+  const [{data:mods,error:me},{data:docs,error:de}]=await Promise.all([
+   db.from("arsnh_course_modules").select("id,course_id,module_code,title,published").order("sequence_no"),
+   db.from("arsnh_document_library").select("id,course_id,module_id,title,original_filename,object_path,mime_type,file_size,published,created_at").order("created_at",{ascending:false})
+  ]);
+  if(me)throw me;if(de)throw de;
+  window.__arsnhLibraryModules=mods||[];
+  const selector=$("libraryModule");
+  if(selector){
+   const selected=selector.value;
+   selector.innerHTML='<option value="">Bibliothèque privée — non publié</option>'+(mods||[]).map(m=>'<option value="'+m.id+'">'+esc(m.module_code)+' — '+esc(m.title)+(m.published?' (module publié)':' (module brouillon)')+'</option>').join('');
+   if(selected)selector.value=selected;
+  }
+  const rows=await Promise.all((docs||[]).map(async d=>{
+   const {data,error}=await db.storage.from("arsnh-document-library").createSignedUrl(d.object_path,3600);
+   const module=(mods||[]).find(m=>m.id===d.module_id);
+   return '<article class="module"><div class="row"><strong>'+esc(d.title||d.original_filename)+'</strong><span class="tag">'+(d.published?'PUBLIÉ':'PRIVÉ')+'</span></div><p class="muted">'+esc(d.original_filename)+' · '+(d.file_size/1048576).toFixed(2)+' Mo · '+(module?esc(module.module_code+' — '+module.title):'Bibliothèque privée')+' · '+new Date(d.created_at).toLocaleString("fr-FR")+'</p>'+(error?'':'<a href="'+esc(data.signedUrl)+'" target="_blank" rel="noopener">Télécharger / consulter</a>')+'<div class="row"><button class="secondary" type="button" onclick="toggleLibraryPublication('+esc(JSON.stringify(d.id))+','+(d.published?'false':'true')+')">'+(d.published?'Retirer de la publication':'Publier')+'</button><button class="secondary" type="button" onclick="deleteLibraryDocument('+esc(JSON.stringify(d.id))+','+esc(JSON.stringify(d.object_path))+')">Supprimer</button></div></article>';
+  }));
+  host.innerHTML=rows.join("")||'<p class="muted">Aucun document dans la médiathèque.</p>';
+ }catch(err){host.innerHTML='<div class="msg error">Médiathèque indisponible : '+esc(err.message)+'</div>';}
+}
+async function uploadLibraryDocument(){
+ const file=$("libraryFile")?.files?.[0],moduleId=$("libraryModule")?.value||null,publish=$("libraryPublish")?.checked===true;
+ if(!file){$("libraryNotice").innerHTML='<div class="msg error">Choisissez un fichier.</div>';return;}
+ if(file.size<=0||file.size>20*1024*1024){$("libraryNotice").innerHTML='<div class="msg error">Le fichier doit peser au maximum 20 Mo.</div>';return;}
+ if(publish&&!moduleId){$("libraryNotice").innerHTML='<div class="msg error">Choisissez un module avant de publier. Sinon, laissez le document privé.</div>';return;}
+ const mime=file.type||"application/octet-stream",safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-120),path=user.id+"/"+(window.crypto?.randomUUID?.()||String(Date.now()))+"_"+safeName;
+ const module=(window.__arsnhLibraryModules||[]).find(m=>m.id===moduleId);
+ const btn=$("libraryUpload");btn.disabled=true;btn.textContent="Dépôt en cours…";
+ try{
+  const {error:up}=await db.storage.from("arsnh-document-library").upload(path,file,{contentType:mime,upsert:false});if(up)throw up;
+  const {error:ins}=await db.from("arsnh_document_library").insert({course_id:module?.course_id||null,module_id:moduleId,title:$("libraryTitle").value.trim()||file.name,original_filename:file.name,object_path:path,mime_type:mime,file_size:file.size,published:publish,uploaded_by:user.id});
+  if(ins){await db.storage.from("arsnh-document-library").remove([path]);throw ins;}
+  $("libraryFile").value="";$("libraryTitle").value="";$("libraryPublish").checked=false;
+  $("libraryNotice").innerHTML='<div class="msg success">Document déposé dans la médiathèque.</div>';
+  await renderDocumentLibrary();
+ }catch(err){$("libraryNotice").innerHTML='<div class="msg error">Dépôt impossible : '+esc(err.message)+'</div>';}
+ finally{btn.disabled=false;btn.textContent="Déposer dans la médiathèque";}
+}
+async function toggleLibraryPublication(id,publish){
+ try{
+  const row=await db.from("arsnh_document_library").select("module_id").eq("id",id).single();if(row.error)throw row.error;
+  if(publish&&!row.data.module_id)throw new Error("Associez d’abord ce document à un module.");
+  const {error}=await db.from("arsnh_document_library").update({published:publish,updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;
+  await renderDocumentLibrary();
+ }catch(err){$("libraryNotice").innerHTML='<div class="msg error">Modification impossible : '+esc(err.message)+'</div>';}
+}
+async function deleteLibraryDocument(id,path){
+ if(!confirm("Supprimer définitivement ce document de la médiathèque ?"))return;
+ try{
+  const {data,error}=await db.from("arsnh_document_library").delete().eq("id",id).select("id");if(error)throw error;
+  if(!data?.length)throw new Error("Aucune fiche supprimée : vérifiez les droits Supabase.");
+  const {error:storageError}=await db.storage.from("arsnh-document-library").remove([path]);if(storageError)throw storageError;
+  await renderDocumentLibrary();
+ }catch(err){$("libraryNotice").innerHTML='<div class="msg error">Suppression impossible : '+esc(err.message)+'</div>';}
 }
 async function uploadCourseMaterial(courseId){
  const moduleId=$("materialModule-"+courseId)?.value,input=$("materialFile-"+courseId),file=input?.files?.[0];
@@ -797,6 +857,12 @@ async function openCourse(enrollmentId){
   for(const doc of (materials||[])){
    const {data:signed,error:signedError}=await db.storage.from("arsnh-course-materials").createSignedUrl(doc.object_path,3600);
    if(!signedError&&signed?.signedUrl){if(!materialLinks.has(doc.module_id))materialLinks.set(doc.module_id,[]);materialLinks.get(doc.module_id).push({title:doc.title,name:doc.original_filename,url:signed.signedUrl,size:doc.file_size});}
+  }
+  const {data:libraryDocs,error:libraryError}=await db.from("arsnh_document_library").select("id,module_id,title,original_filename,object_path,file_size").in("module_id",moduleIds).eq("published",true);
+  if(libraryError)throw libraryError;
+  for(const doc of (libraryDocs||[])){
+   const {data:signed,error:signedError}=await db.storage.from("arsnh-document-library").createSignedUrl(doc.object_path,3600);
+   if(!signedError&&signed?.signedUrl){if(!materialLinks.has(doc.module_id))materialLinks.set(doc.module_id,[]);materialLinks.get(doc.module_id).push({title:doc.title||doc.original_filename,name:doc.original_filename,url:signed.signedUrl,size:doc.file_size});}
   }
   const {data:contentLinks,error:linkError}=await db.from("arsnh_content_registry").select("content_id,source_path").in("content_id",moduleCodes);
   if(linkError)throw linkError;
