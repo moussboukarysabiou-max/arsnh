@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v26";
+const CACHE_NAME=CACHE_PREFIX+"v27";
 const CORE=[
   "/arsnh/","/arsnh/index.html","/arsnh/manifest.json","/arsnh/offline.html",
   "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png","/arsnh/notification-icon.svg",
@@ -135,7 +135,9 @@ self.addEventListener("push",event=>{
   badge:ROOT+"notification-icon.svg",
   image:ROOT+"icon-512.png",
   tag:data.notificationId||"arsnh-notification",
-  renotify:false,
+  renotify:true,
+  silent:false,
+  vibrate:[200,100,200,100,300],
   dir:"auto",
   timestamp:Date.now(),
   data:{url:data.url||ROOT+"espace-pedagogique.html"}
