@@ -547,10 +547,22 @@ $("announcementForm").addEventListener("submit",async event=>{
  const button=$("publishAnnouncement");button.disabled=true;button.textContent="Publication en cours…";
  $("announcementNotice").innerHTML="";
  try{
-  const {error}=await db.from("arsnh_announcements").insert({title,body,target_url:targetUrl,published:true});
-  if(error)throw error;
+  const {error:announcementError}=await db.from("arsnh_announcements").insert({title,body,target_url:targetUrl,published:true});
+  if(announcementError)throw announcementError;
+
+  // Complète les notifications historiques en ciblant tous les comptes
+  // disposant d'au moins un appareil Web Push enregistré. La RPC déduplique
+  // les notifications déjà créées pour les apprenants actifs.
+  const {data:pushCount,error:pushError}=await db.rpc("arsnh_notify_push_subscribers",{
+   p_title:title,p_body:body,p_target_url:targetUrl
+  });
+
   $("announcementForm").reset();$("announcementUrl").value="/arsnh/espace-pedagogique.html";
-  $("announcementNotice").innerHTML='<div class="msg success">Annonce publiée. La notification a été créée pour les apprenants actifs et transmise aux appareils abonnés.</div>';
+  if(pushError){
+   $("announcementNotice").innerHTML='<div class="msg error">Annonce publiée, mais la diffusion aux abonnés push n’a pas été confirmée : '+esc(pushError.message)+'. Vérifiez que la migration SQL « 20261230_arsnh_push_broadcast_to_subscribers_v1.sql » a été exécutée.</div>';
+  }else{
+   $("announcementNotice").innerHTML='<div class="msg success">Annonce publiée. '+Number(pushCount||0)+' notification(s) complémentaire(s) créée(s) pour les appareils abonnés. Les notifications déjà adressées aux apprenants actifs ne sont pas dupliquées.</div>';
+  }
   await renderAnnouncementsAdmin();
  }catch(err){$("announcementNotice").innerHTML='<div class="msg error">Publication impossible : '+esc(err.message)+'</div>';}
  finally{button.disabled=false;button.textContent="Publier et notifier les apprenants";}
