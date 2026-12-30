@@ -82,6 +82,19 @@ img,svg,video{max-width:100%;height:auto}
 <form id="loginForm" onsubmit="return false;"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
 <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="loginBtn" type="button" onclick="loginNow()">Se connecter</button></form>
+<p><button type="button" class="secondary" id="showRecovery">Mot de passe oublié ?</button></p>
+<form id="recoveryRequestForm" class="hidden" onsubmit="return false;">
+<h2>Récupérer mon compte</h2><p class="muted">Saisissez l’adresse e-mail associée à votre compte. Si elle correspond à un compte ARSNH, un lien sécurisé de réinitialisation vous sera envoyé.</p>
+<label for="recoveryEmail">Adresse e-mail</label><input id="recoveryEmail" type="email" autocomplete="email" required>
+<button id="sendRecoveryBtn" type="button" onclick="sendRecoveryLink()">Envoyer le lien de récupération</button>
+<button type="button" class="secondary" id="cancelRecovery">Retour à la connexion</button>
+</form>
+<form id="recoveryUpdateForm" class="hidden" onsubmit="return false;">
+<h2>Définir un nouveau mot de passe</h2><p class="muted">Choisissez un nouveau mot de passe d’au moins 8 caractères pour retrouver l’accès à votre espace ARSNH.</p>
+<label for="newPassword">Nouveau mot de passe</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+<label for="newPasswordConfirm">Confirmer le nouveau mot de passe</label><input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required>
+<button id="saveNewPasswordBtn" type="button" onclick="saveNewPassword()">Enregistrer le nouveau mot de passe</button>
+</form>
 <p class="muted">Votre compte est activé automatiquement après sa création. Connectez-vous avec votre adresse e-mail et votre mot de passe.</p>
 <hr>
 <div id="signupPanel">
@@ -144,6 +157,41 @@ function notice(message,type="info"){ $("notice").innerHTML=message?'<div class=
 function loginNotice(message,type="error"){ $("loginMsg").innerHTML='<div class="msg '+type+'">'+esc(message)+'</div>'; }
 $("showSignup").addEventListener("click",()=>{$("signupPanel").classList.add("hidden");$("loginForm").classList.add("hidden");$("signupForm").classList.remove("hidden");$("loginMsg").innerHTML="";});
 $("cancelSignup").addEventListener("click",()=>{$("signupForm").classList.add("hidden");$("signupPanel").classList.remove("hidden");$("loginForm").classList.remove("hidden");$("loginMsg").innerHTML="";});
+$("showRecovery").addEventListener("click",()=>{ $("loginForm").classList.add("hidden");$("signupPanel").classList.add("hidden");$("signupForm").classList.add("hidden");$("recoveryRequestForm").classList.remove("hidden");$("recoveryEmail").value=$("email").value.trim();$("loginMsg").innerHTML=""; });
+$("cancelRecovery").addEventListener("click",()=>{ $("recoveryRequestForm").classList.add("hidden");$("loginForm").classList.remove("hidden");$("signupPanel").classList.remove("hidden");$("loginMsg").innerHTML=""; });
+async function sendRecoveryLink(){
+ const email=$("recoveryEmail").value.trim();
+ if(!email){loginNotice("Saisissez votre adresse e-mail.");return;}
+ const btn=$("sendRecoveryBtn");btn.disabled=true;loginNotice("Préparation de l’envoi du lien sécurisé…","info");
+ try{
+  const redirectTo=window.location.origin+window.location.pathname;
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  loginNotice("Si cette adresse correspond à un compte ARSNH, un lien de récupération vient d’être envoyé. Vérifiez votre boîte de réception et vos courriers indésirables. Le lien est personnel et ne doit pas être partagé.","success");
+ }catch(err){loginNotice("Envoi du lien impossible : "+(err?.message||String(err)));}
+ finally{btn.disabled=false;}
+}
+function showPasswordUpdate(){
+ $("loginForm").classList.add("hidden");$("signupPanel").classList.add("hidden");$("signupForm").classList.add("hidden");$("recoveryRequestForm").classList.add("hidden");$("recoveryUpdateForm").classList.remove("hidden");
+ loginNotice("Lien de récupération reconnu. Définissez maintenant votre nouveau mot de passe.","success");
+}
+async function saveNewPassword(){
+ const p=$("newPassword").value,p2=$("newPasswordConfirm").value;
+ if(p.length<8){loginNotice("Le nouveau mot de passe doit contenir au moins 8 caractères.");return;}
+ if(p!==p2){loginNotice("Les deux mots de passe ne correspondent pas.");return;}
+ const btn=$("saveNewPasswordBtn");btn.disabled=true;
+ try{
+  const {data,error}=await db.auth.updateUser({password:p});
+  if(error)throw error;
+  if(!data?.user)throw new Error("La mise à jour du compte n’a pas été confirmée.");
+  await db.auth.signOut();
+  $("recoveryUpdateForm").classList.add("hidden");$("loginForm").classList.remove("hidden");$("signupPanel").classList.remove("hidden");
+  $("email").value=data.user.email||$("recoveryEmail").value;$("password").value="";$("newPassword").value="";$("newPasswordConfirm").value="";
+  if(window.history?.replaceState)window.history.replaceState({},document.title,window.location.pathname);
+  loginNotice("Votre mot de passe a été mis à jour. Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.","success");
+ }catch(err){loginNotice("Mise à jour du mot de passe impossible : "+(err?.message||String(err)));}
+ finally{btn.disabled=false;}
+}
 $("signupForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value,password2=$("signupPassword2").value;
@@ -1035,7 +1083,15 @@ async function submitExam(event){
   notice("Résultat enregistré par Supabase.","success");await openCourse(activeEnrollment.id);
  }catch(err){notice("Soumission refusée : "+err.message,"error");btn.disabled=false;btn.textContent="Soumettre définitivement";}
 }
-(async()=>{try{const {data:{session},error}=await db.auth.getSession();if(error)throw error;if(session){user=session.user;await initialize();}}catch(err){loginNotice("Restauration de session impossible : "+err.message);}})();
+(async()=>{try{
+ const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+ const recoveryHash=window.location.hash.includes("type=recovery");
+ if(recoveryHash&&session){showPasswordUpdate();return;}
+ if(session){user=session.user;await initialize();}
+ }catch(err){loginNotice("Restauration de session impossible : "+err.message);}})();
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"&&session){showPasswordUpdate();}
+});
 </script>
 
 <script src="navigation-retour.js" defer></script>
