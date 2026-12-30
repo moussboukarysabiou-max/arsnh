@@ -322,17 +322,40 @@ function urlBase64ToUint8Array(value){
  return Uint8Array.from(Array.from(raw).map(c=>c.charCodeAt(0)));
 }
 async function enableNativePush(){
+ const button=$("enablePush");
+ if(button)button.disabled=true;
  try{
   if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))throw new Error("Ce navigateur ne prend pas en charge les notifications Web Push.");
-  const permission=await Notification.requestPermission();if(permission!=="granted")throw new Error("Autorisation non accordée dans les réglages du navigateur.");
+  if(!user?.id)throw new Error("Connectez-vous à votre compte ARSNH avant d’activer les notifications.");
+  let permission=Notification.permission;
+  if(permission!=="granted")permission=await Notification.requestPermission();
+  if(permission!=="granted")throw new Error("Autorisation non accordée. Autorisez les notifications ARSNH dans les réglages du navigateur.");
   const configResult=await db.from("arsnh_push_public_config").select("vapid_public_key").limit(1).maybeSingle();
-  if(configResult.error||!configResult.data)throw new Error("La clé publique VAPID n’est pas encore configurée.");
+  if(configResult.error)throw configResult.error;
+  if(!configResult.data?.vapid_public_key)throw new Error("La clé publique VAPID n’est pas configurée.");
+  const applicationServerKey=urlBase64ToUint8Array(configResult.data.vapid_public_key);
   const registration=await navigator.serviceWorker.register("/arsnh/service-worker.js",{scope:"/arsnh/"});
-  const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(configResult.data.vapid_public_key)});
+  await navigator.serviceWorker.ready;
+  let subscription=await registration.pushManager.getSubscription();
+  if(subscription){
+   const existingKey=subscription.options?.applicationServerKey;
+   const sameKey=existingKey&&existingKey.length===applicationServerKey.length&&existingKey.every((value,index)=>value===applicationServerKey[index]);
+   if(!sameKey){
+    const removed=await subscription.unsubscribe();
+    if(!removed)throw new Error("L’ancien abonnement push n’a pas pu être renouvelé. Réessayez depuis les réglages du navigateur.");
+    subscription=null;
+   }
+  }
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
   const saved=await db.rpc("arsnh_register_push_subscription",{p_endpoint:subscription.endpoint,p_subscription:subscription.toJSON()});
   if(saved.error)throw saved.error;
-  notice("Notifications activées sur cet appareil. Les alertes ARSNH pourront apparaître même lorsque le site est fermé, selon la prise en charge du navigateur et du système.","success");
- }catch(err){notice("Activation des notifications impossible : "+err.message,"error");}
+  if(button)button.textContent="Notifications activées sur cet appareil";
+  notice("Notifications push activées et appareil enregistré pour votre compte ARSNH. Les alertes peuvent apparaître même lorsque le site est fermé, selon le navigateur et les réglages du système.","success");
+ }catch(err){
+  notice("Activation des notifications impossible : "+(err?.message||String(err)),"error");
+ }finally{
+  if(button)button.disabled=false;
+ }
 }
 $("enablePush").addEventListener("click",enableNativePush);
 $("refreshAccountRequests").addEventListener("click",loadAccountRequests);
