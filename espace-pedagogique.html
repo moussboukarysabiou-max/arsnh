@@ -596,7 +596,7 @@ function exportEnrollmentRegistry(){
  const headers=["N°","Nom et prénom","Adresse e-mail","Date et heure","Formation / module","Statut","Méthode d’activation"];
  const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const lines=[headers,...rows.map((x,i)=>[i+1,x.learner_name,x.learner_email,x.enrolled_at?new Date(x.enrolled_at).toLocaleString("fr-FR"):"",x.course_title,x.enrollment_status,x.activation_method])].map(row=>row.map(quote).join(";"));
- const blob=new Blob(["\\uFEFF"+lines.join("\\r\\n")],{type:"text/csv;charset=utf-8;"});
+ const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
  a.href=url;a.download="ARSNH_registre_inscriptions_"+new Date().toISOString().slice(0,10)+".csv";
  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
