@@ -47,7 +47,7 @@ using (
     select 1
     from public.arsnh_course_modules m
     join public.arsnh_enrollments e on e.course_id = m.course_id
-    where m.id = module_id
+    where m.id = arsn_h_course_materials.module_id
       and m.published = true
       and e.learner_id = auth.uid()
       and e.status = 'active'
