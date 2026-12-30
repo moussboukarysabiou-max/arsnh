@@ -86,9 +86,9 @@ img,svg,video{max-width:100%;height:auto}
 <section id="login" class="panel login">
 <h1>Connexion</h1><p class="muted">Accès sécurisé aux formations et au suivi pédagogique ARSNH.</p>
 <div id="loginMsg"></div>
-<form id="loginForm" onsubmit="event.preventDefault();if(!window.supabase||!window.supabase.createClient){document.getElementById('loginMsg').textContent='Le service de connexion ne s’est pas chargé. Actualisez la page et réessayez.';}"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
+<form id="loginForm" onsubmit="return false;"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
 <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
-<button id="loginBtn" type="submit">Se connecter</button></form>
+<button id="loginBtn" type="button" onclick="loginNow()">Se connecter</button></form>
 <hr>
 <div id="signupPanel">
 <h2>Pas encore de compte ?</h2>
@@ -169,12 +169,14 @@ $("signupForm").addEventListener("submit",async e=>{
  }catch(err){loginNotice("Création du compte impossible : "+err.message);}
  finally{$("signupBtn").disabled=false;}
 });
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginBtn").disabled=true;
- try{const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;user=data.user;await initialize();}
- catch(err){loginNotice("Connexion impossible : "+err.message);}
+async function loginNow(){
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){loginNotice("Veuillez saisir votre adresse e-mail et votre mot de passe.");return;}
+ $("loginBtn").disabled=true;loginNotice("Connexion en cours…","info");
+ try{if(!window.supabase||!db)throw new Error("Le service de connexion Supabase ne s’est pas chargé. Vérifiez la connexion Internet puis actualisez la page.");const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!data?.user)throw new Error("Supabase n’a retourné aucun compte utilisateur.");user=data.user;await initialize();}
+ catch(err){loginNotice("Connexion impossible : "+(err?.message||String(err)));}
  finally{$("loginBtn").disabled=false;}
-});
+}
 async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
 async function initialize(){
  try{
