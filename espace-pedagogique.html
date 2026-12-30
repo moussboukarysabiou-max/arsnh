@@ -168,7 +168,7 @@ async function sendRecoveryLink(){
   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
   if(error)throw error;
   loginNotice("Si cette adresse correspond à un compte ARSNH, un lien de récupération vient d’être envoyé. Vérifiez votre boîte de réception et vos courriers indésirables. Le lien est personnel et ne doit pas être partagé.","success");
- }catch(err){const detail=String(err?.message||err||"");const wait=detail.match(/only request this after (\\d+) seconds?/i);if(wait){loginNotice("Supabase impose une pause de sécurité. Attendez encore "+wait[1]+" seconde(s), puis faites une seule nouvelle demande. Ne cliquez pas plusieurs fois.","error");}else if(/rate limit|too many requests/i.test(detail)){loginNotice("Trop de demandes ont été envoyées récemment. Patientez avant de réessayer une seule fois.","error");}else{loginNotice("Envoi du lien impossible : "+detail);}}
+ }catch(err){const detail=String(err?.message||err||"");const wait=detail.match(/only request this after (\d+) seconds?/i);if(wait){loginNotice("Supabase impose une pause de sécurité. Attendez encore "+wait[1]+" seconde(s), puis faites une seule nouvelle demande. Ne cliquez pas plusieurs fois.","error");}else if(/rate limit|too many requests/i.test(detail)){loginNotice("Trop de demandes ont été envoyées récemment. Patientez avant de réessayer une seule fois.","error");}else{loginNotice("Envoi du lien impossible : "+detail);}}
  finally{btn.disabled=false;}
 }
 function showPasswordUpdate(){
