@@ -86,7 +86,7 @@ img,svg,video{max-width:100%;height:auto}
 <section id="login" class="panel login">
 <h1>Connexion</h1><p class="muted">Accès sécurisé aux formations et au suivi pédagogique ARSNH.</p>
 <div id="loginMsg"></div>
-<form id="loginForm" onsubmit="event.preventDefault();if(!window.supabase||!window.supabase.createClient){document.getElementById(\'loginMsg\').textContent=\'Le service de connexion ne s’est pas chargé. Actualisez la page et réessayez.\';}"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
+<form id="loginForm" onsubmit="event.preventDefault();if(!window.supabase||!window.supabase.createClient){document.getElementById('loginMsg').textContent='Le service de connexion ne s’est pas chargé. Actualisez la page et réessayez.';}"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
 <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="loginBtn" type="submit">Se connecter</button></form>
 <hr>
@@ -364,7 +364,7 @@ async function renderTeachingCatalog(){
   let query=db.from("arsnh_teachings").select("id,source_course_id,slug,title,domain,level,description,published").order("source_course_id");
   if(profile.role!=="admin")query=query.eq("published",true);
   const {data:rows,error}=await query;if(error)throw error;
-  host.innerHTML=(rows||[]).map(t=>'<article class="course"><div class="row"><span class="tag">Enseignement '+String(t.source_course_id).padStart(2,"0")+'</span><span class="tag">'+(t.published?'PUBLIÉ':'BROUILLON')+'</span></div><h3>'+esc(t.title)+'</h3><p>'+esc(t.description)+'</p><p class="muted">Domaine : '+esc(t.domain)+' · Niveau : '+esc(t.level)+'</p><p><a href="enseignements.html" target="_blank" rel="noopener">Ouvrir le contenu pédagogique complet →</a></p>'+(profile.role==="admin"?'<button onclick="setTeachingPublication(\''+t.id+'\','+(t.published?'false':'true')+')">'+(t.published?'Retirer du portail':'Publier dans le portail')+'</button>':'')+'</article>').join("")||'<p class="muted">Aucun enseignement publié pour le moment.</p>';
+  host.innerHTML=(rows||[]).map(t=>'<article class="course"><div class="row"><span class="tag">Enseignement '+String(t.source_course_id).padStart(2,"0")+'</span><span class="tag">'+(t.published?'PUBLIÉ':'BROUILLON')+'</span></div><h3>'+esc(t.title)+'</h3><p>'+esc(t.description)+'</p><p class="muted">Domaine : '+esc(t.domain)+' · Niveau : '+esc(t.level)+'</p><p><a href="enseignements.html" target="_blank" rel="noopener">Ouvrir le contenu pédagogique complet →</a></p>'+(profile.role==="admin"?'<button onclick="setTeachingPublication(''+t.id+'','+(t.published?'false':'true')+')">'+(t.published?'Retirer du portail':'Publier dans le portail')+'</button>':'')+'</article>').join("")||'<p class="muted">Aucun enseignement publié pour le moment.</p>';
  }catch(err){host.innerHTML='<div class="msg error">Catalogue complémentaire indisponible : '+esc(err.message)+'</div>';}
 }
 async function setTeachingPublication(id,publish){
@@ -391,11 +391,11 @@ async function renderAdminCatalog(){
    const ready=list.length===c.required_modules&&list.length>0;
    const moduleRows=list.map(m=>{
     const docs=(materials||[]).filter(x=>x.module_id===m.id);
-    return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+(m.published?'Publié':'Brouillon')+' · '+docs.length+' document(s) associé(s)</p>'+(docs.length?docs.map(d=>'<p>📎 '+esc(d.original_filename)+' ('+(d.file_size/1048576).toFixed(2)+' Mo) <button class="secondary" type="button" onclick="deleteCourseMaterial(\''+d.id+'\',\''+String(d.object_path||'').replace(/'/g,'%27')+'\')">Supprimer</button></p>').join(''):'<p class="muted">Aucun document associé.</p>')+'</div>';
+    return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+(m.published?'Publié':'Brouillon')+' · '+docs.length+' document(s) associé(s)</p>'+(docs.length?docs.map(d=>'<p>📎 '+esc(d.original_filename)+' ('+(d.file_size/1048576).toFixed(2)+' Mo) <button class="secondary" type="button" onclick="deleteCourseMaterial(''+d.id+'',''+String(d.object_path||'').replace(/'/g,'%27')+'')">Supprimer</button></p>').join(''):'<p class="muted">Aucun document associé.</p>')+'</div>';
    }).join('');
    const courseDocs=(materials||[]).filter(d=>list.some(m=>m.id===d.module_id));
    const moduleOptions=list.map(m=>'<option value="'+m.id+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
-   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><div class="upload-area"><h4>Déposer un document pour cette formation</h4><label for="materialModule-'+c.id+'">1. Choisir le module concerné</label><select id="materialModule-'+c.id+'">'+moduleOptions+'</select><label for="materialFile-'+c.id+'">2. Choisir le fichier (PDF, Word, Excel, PowerPoint, OpenDocument, TXT, CSV ou image — 20 Mo maximum)</label><input class="material-file-input" id="materialFile-'+c.id+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.jpg,.jpeg,.png,.webp"><button type="button" onclick="uploadCourseMaterial(\''+c.id+'\')">Ajouter le document</button></div><details><summary>Modules et documents déposés — '+list.length+' module(s), '+courseDocs.length+' fichier(s)</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
+   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><div class="upload-area"><h4>Déposer un document pour cette formation</h4><label for="materialModule-'+c.id+'">1. Choisir le module concerné</label><select id="materialModule-'+c.id+'">'+moduleOptions+'</select><label for="materialFile-'+c.id+'">2. Choisir le fichier (PDF, Word, Excel, PowerPoint, OpenDocument, TXT, CSV ou image — 20 Mo maximum)</label><input class="material-file-input" id="materialFile-'+c.id+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.jpg,.jpeg,.png,.webp"><button type="button" onclick="uploadCourseMaterial(''+c.id+'')">Ajouter le document</button></div><details><summary>Modules et documents déposés — '+list.length+' module(s), '+courseDocs.length+' fichier(s)</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(''+c.id+'','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
   }).join('')||'<p>Aucune formation.</p>';
 }
 async function uploadCourseMaterial(courseId){
@@ -431,7 +431,7 @@ async function renderAnnouncementsAdmin(){
  try{
   const {data,error}=await db.from("arsnh_announcements").select("id,title,body,target_url,published,published_at,created_at").order("created_at",{ascending:false}).limit(30);
   if(error)throw error;
-  list.innerHTML=(data||[]).map(a=>'<article class="module"><div class="row"><strong>'+esc(a.title)+'</strong><span class="tag">'+(a.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(a.body)+'</p><p class="muted">'+(a.published_at?'Publiée le '+new Date(a.published_at).toLocaleString("fr-FR"):'Créée le '+new Date(a.created_at).toLocaleString("fr-FR"))+' · Lien : '+esc(a.target_url||'/arsnh/espace-pedagogique.html')+'</p><button class="secondary" type="button" onclick="deleteAnnouncement(\''+a.id+'\')">Supprimer cette annonce</button></article>').join("")||'<p class="muted">Aucune annonce publiée.</p>';
+  list.innerHTML=(data||[]).map(a=>'<article class="module"><div class="row"><strong>'+esc(a.title)+'</strong><span class="tag">'+(a.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(a.body)+'</p><p class="muted">'+(a.published_at?'Publiée le '+new Date(a.published_at).toLocaleString("fr-FR"):'Créée le '+new Date(a.created_at).toLocaleString("fr-FR"))+' · Lien : '+esc(a.target_url||'/arsnh/espace-pedagogique.html')+'</p><button class="secondary" type="button" onclick="deleteAnnouncement(''+a.id+'')">Supprimer cette annonce</button></article>').join("")||'<p class="muted">Aucune annonce publiée.</p>';
  }catch(err){list.innerHTML='<div class="msg error">Chargement des annonces impossible : '+esc(err.message)+'</div>';}
 }
 async function deleteAnnouncement(id){
@@ -507,7 +507,7 @@ async function renderAssessmentAdmin(){
   const allAssessments=as||[];
   const draftAssessments=allAssessments.filter(a=>!a.published);
   const publishedAssessments=allAssessments.filter(a=>a.published);
-  const renderAssessmentRows=rows=>rows.map(a=>'<article class="module"><strong>'+esc(a.title)+'</strong><p class="muted">'+esc(a.assessment_code)+' · '+esc(cs.find(c=>c.id===a.course_id)?.title||'Formation')+' · '+a.duration_minutes+' min · seuil '+a.passing_score+' %</p><button '+(a.published?'class="secondary"':'')+' onclick="toggleAdminAssessment(\''+a.id+'\','+(a.published?'false':'true')+')">'+(a.published?'Retirer':'Publier')+'</button></article>').join('');
+  const renderAssessmentRows=rows=>rows.map(a=>'<article class="module"><strong>'+esc(a.title)+'</strong><p class="muted">'+esc(a.assessment_code)+' · '+esc(cs.find(c=>c.id===a.course_id)?.title||'Formation')+' · '+a.duration_minutes+' min · seuil '+a.passing_score+' %</p><button '+(a.published?'class="secondary"':'')+' onclick="toggleAdminAssessment(''+a.id+'','+(a.published?'false':'true')+')">'+(a.published?'Retirer':'Publier')+'</button></article>').join('');
   list.innerHTML='<h3>Évaluations en brouillon — '+draftAssessments.length+'</h3><p class="muted">Ces examens sont enregistrés mais invisibles aux apprenants. Utilisez « Publier » le jour de leur mise en ligne.</p>'+(renderAssessmentRows(draftAssessments)||'<p class="muted">Aucun brouillon en attente.</p>')+'<h3 style="margin-top:24px">Évaluations déjà publiées — '+publishedAssessments.length+'</h3>'+(renderAssessmentRows(publishedAssessments)||'<p class="muted">Aucune évaluation publiée.</p>')+'<p class="muted" style="margin-top:16px">Total enregistré : '+allAssessments.length+' évaluation(s).</p>';
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
@@ -619,14 +619,14 @@ async function renderCertificates(){
     try{
       const {data:rows,error}=await db.from("arsnh_certificates").select("id,learner_id,enrollment_id,certificate_code,title,file_path,issued_at").order("issued_at",{ascending:false});
       if(error)throw error;
-      list.innerHTML=(rows||[]).map(x=>'<article class="module"><strong>'+esc(x.title)+'</strong><p>'+esc(x.certificate_code)+' · Apprenant : '+esc(x.learner_id)+'</p><p class="muted">'+new Date(x.issued_at).toLocaleString("fr-FR")+'</p><button class="secondary" onclick="downloadCertificate(\''+esc(x.file_path)+'\')">Ouvrir le PDF</button></article>').join("")||'<p class="muted">Aucune attestation délivrée.</p>';
+      list.innerHTML=(rows||[]).map(x=>'<article class="module"><strong>'+esc(x.title)+'</strong><p>'+esc(x.certificate_code)+' · Apprenant : '+esc(x.learner_id)+'</p><p class="muted">'+new Date(x.issued_at).toLocaleString("fr-FR")+'</p><button class="secondary" onclick="downloadCertificate(''+esc(x.file_path)+'')">Ouvrir le PDF</button></article>').join("")||'<p class="muted">Aucune attestation délivrée.</p>';
     }catch(err){list.innerHTML='<div class="msg error">Chargement des attestations impossible : '+esc(err.message)+'</div>';}
   }else if(profile.role==="learner"){
     const host=$("learnerCertificatesList");
     try{
       const {data:rows,error}=await db.from("arsnh_certificates").select("id,certificate_code,title,file_path,issued_at").eq("learner_id",user.id).order("issued_at",{ascending:false});
       if(error)throw error;
-      host.innerHTML=(rows||[]).map(x=>'<article class="module"><strong>'+esc(x.title)+'</strong><p>'+esc(x.certificate_code)+'</p><p class="muted">Délivrée le '+new Date(x.issued_at).toLocaleDateString("fr-FR")+'</p><button onclick="downloadCertificate(\''+esc(x.file_path)+'\')">Télécharger mon attestation PDF</button></article>').join("")||'<p class="muted">Aucune attestation disponible pour le moment. La Direction la déposera ici après validation de votre parcours.</p>';
+      host.innerHTML=(rows||[]).map(x=>'<article class="module"><strong>'+esc(x.title)+'</strong><p>'+esc(x.certificate_code)+'</p><p class="muted">Délivrée le '+new Date(x.issued_at).toLocaleDateString("fr-FR")+'</p><button onclick="downloadCertificate(''+esc(x.file_path)+'')">Télécharger mon attestation PDF</button></article>').join("")||'<p class="muted">Aucune attestation disponible pour le moment. La Direction la déposera ici après validation de votre parcours.</p>';
     }catch(err){host.innerHTML='<div class="msg error">Chargement de vos attestations impossible : '+esc(err.message)+'</div>';}
   }
 }
@@ -660,8 +660,8 @@ function renderCourses(){
  $("courses").innerHTML=courses.length?courses.map(c=>{
   const mine=enrollments.find(e=>e.course_id===c.id&&e.learner_id===user.id);
   let action="";
-  if(profile.role==="learner")action=!mine?'<button onclick="requestEnrollment(\''+c.id+'\')">S’inscrire et accéder à la formation</button>':mine.status==="active"?'<button onclick="openCourse(\''+mine.id+'\')">Accéder à mes cours et examens</button>':'<div><span class="tag">Inscription : '+esc(mine.status)+'</span><p class="muted">Cette inscription n’est pas actuellement accessible. Contactez l’administration ARSNH si nécessaire.</p></div>';
-  else if(["admin","department_manager"].includes(profile.role))action='<button class="secondary" onclick="openManagerCourse(\''+c.id+'\')">Suivre les apprenants</button>';
+  if(profile.role==="learner")action=!mine?'<button onclick="requestEnrollment(''+c.id+'')">S’inscrire et accéder à la formation</button>':mine.status==="active"?'<button onclick="openCourse(''+mine.id+'')">Accéder à mes cours et examens</button>':'<div><span class="tag">Inscription : '+esc(mine.status)+'</span><p class="muted">Cette inscription n’est pas actuellement accessible. Contactez l’administration ARSNH si nécessaire.</p></div>';
+  else if(["admin","department_manager"].includes(profile.role))action='<button class="secondary" onclick="openManagerCourse(''+c.id+'')">Suivre les apprenants</button>';
   else action='<span class="muted">Consultation non activée pour le rôle formateur.</span>';
   return '<article class="course"><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.description||"Formation ARSNH")+'</p><p class="muted">Modules requis : '+c.required_modules+' · Seuil de réussite : '+c.passing_score+'/100</p>'+action+'</article>';
  }).join(""):'<p class="muted">Aucune formation publiée ou accessible.</p>';
@@ -761,7 +761,7 @@ function renderEnrollmentStats(){
 }
 function renderPending(){
  const rows=enrollments.filter(e=>e.status==="pending");
- $("pending").innerHTML=rows.length?rows.map(e=>'<div class="module"><strong>'+esc(courses.find(c=>c.id===e.course_id)?.title||"Formation")+'</strong><p class="muted">Identifiant apprenant : '+esc(e.learner_id)+' · '+new Date(e.enrolled_at).toLocaleDateString("fr-FR")+'</p><button onclick="activateEnrollment(\''+e.id+'\')">Activer l’inscription</button></div>').join(""):'<p class="muted">Aucune demande en attente accessible.</p>';
+ $("pending").innerHTML=rows.length?rows.map(e=>'<div class="module"><strong>'+esc(courses.find(c=>c.id===e.course_id)?.title||"Formation")+'</strong><p class="muted">Identifiant apprenant : '+esc(e.learner_id)+' · '+new Date(e.enrolled_at).toLocaleDateString("fr-FR")+'</p><button onclick="activateEnrollment(''+e.id+'')">Activer l’inscription</button></div>').join(""):'<p class="muted">Aucune demande en attente accessible.</p>';
 }
 async function activateEnrollment(id){
  if(!confirm("Activer cette inscription ?"))return;
@@ -809,14 +809,14 @@ async function openCourse(enrollmentId){
    const exam=publishedExams.find(a=>a.assessment_code===m.module_code+"-EVAL-001");
    if(exam)moduleExamIds.add(exam.id);
    const examHtml=exam
-    ?'<div class="exam"><strong>Évaluation du module '+esc(m.module_code)+'</strong><p class="muted">'+esc(exam.title)+' · '+exam.duration_minutes+' min · seuil '+exam.passing_score+'/100 · '+exam.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+exam.id+'\')">Passer l’évaluation du module</button>':'<span class="muted">Évaluation publiée</span>')+'</div>'
+    ?'<div class="exam"><strong>Évaluation du module '+esc(m.module_code)+'</strong><p class="muted">'+esc(exam.title)+' · '+exam.duration_minutes+' min · seuil '+exam.passing_score+'/100 · '+exam.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(''+exam.id+'')">Passer l’évaluation du module</button>':'<span class="muted">Évaluation publiée</span>')+'</div>'
     :'<p class="muted">Évaluation de ce module : non publiée ou non disponible.</p>';
    const docs=(materialLinks.get(m.id)||[]);
    const docsHtml=docs.length?'<div class="exam"><strong>Documents pédagogiques</strong>'+docs.map(d=>'<p><a href="'+esc(d.url)+'" target="_blank" rel="noopener">'+esc(d.title)+'</a> · '+(d.size/1048576).toFixed(2)+' Mo</p>').join('')+'</div>':'';
-   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p>'+(sourceByCode.get(m.module_code)?'<button class="secondary" onclick="openRegisteredContent(\''+m.id+'\',\''+String(sourceByCode.get(m.module_code)).replace(/'/g,'%27')+'\')">Ouvrir le cours complet</button>':'<button class="secondary" onclick="showLesson(\''+m.id+'\')">Consulter le contenu</button>')+docsHtml+examHtml+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',true)">Valider</button><button class="secondary" onclick="validateModule(\''+enrollmentId+'\',\''+m.id+'\',false)">Demander une reprise</button>':'')+'</div>';
+   return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+m.estimated_minutes+' minutes · '+status+'</p>'+(sourceByCode.get(m.module_code)?'<button class="secondary" onclick="openRegisteredContent(''+m.id+'',''+String(sourceByCode.get(m.module_code)).replace(/'/g,'%27')+'')">Ouvrir le cours complet</button>':'<button class="secondary" onclick="showLesson(''+m.id+'')">Consulter le contenu</button>')+docsHtml+examHtml+(v?.reviewer_note?'<p>'+esc(v.reviewer_note)+'</p>':'')+(manager?'<button onclick="validateModule(''+enrollmentId+'',''+m.id+'',true)">Valider</button><button class="secondary" onclick="validateModule(''+enrollmentId+'',''+m.id+'',false)">Demander une reprise</button>':'')+'</div>';
   }).join(""):'<p class="muted">Aucun module publié.</p>';
   const supplementaryExams=publishedExams.filter(a=>!moduleExamIds.has(a.id));
-  $("exams").innerHTML=supplementaryExams.length?supplementaryExams.map(a=>'<div class="exam"><strong>'+esc(a.title)+'</strong><p class="muted">'+a.duration_minutes+' min · seuil '+a.passing_score+'/100 · '+a.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(\''+a.id+'\')">Passer l’évaluation complémentaire</button>':'<span class="muted">Évaluation publiée</span>')+'</div>').join(""):'<p class="muted">Les évaluations propres aux modules sont affichées sous chaque module. Aucune évaluation complémentaire publiée.</p>';
+  $("exams").innerHTML=supplementaryExams.length?supplementaryExams.map(a=>'<div class="exam"><strong>'+esc(a.title)+'</strong><p class="muted">'+a.duration_minutes+' min · seuil '+a.passing_score+'/100 · '+a.max_attempts+' tentative(s)</p>'+(profile.role==="learner"?'<button onclick="startExam(''+a.id+'')">Passer l’évaluation complémentaire</button>':'<span class="muted">Évaluation publiée</span>')+'</div>').join(""):'<p class="muted">Les évaluations propres aux modules sont affichées sous chaque module. Aucune évaluation complémentaire publiée.</p>';
   const {data:attempts,error:ae}=await db.from("arsnh_assessment_attempts").select("assessment_code,attempt_no,score,passed,submitted_at").eq("enrollment_id",enrollmentId).order("submitted_at",{ascending:false});if(ae)throw ae;
   $("history").innerHTML=attempts.length?attempts.map(a=>'<div class="module"><strong>'+esc(a.assessment_code)+' — '+Number(a.score).toFixed(2)+'/100</strong><p class="muted">'+(a.passed?"Réussi":"Non réussi")+' · tentative '+a.attempt_no+' · '+new Date(a.submitted_at).toLocaleString("fr-FR")+'</p></div>').join(""):'<p class="muted">Aucune tentative enregistrée.</p>';
   $("workspace").scrollIntoView({behavior:"smooth",block:"start"});
@@ -844,7 +844,7 @@ async function showLesson(moduleId){
    });
    if(activityError)notice("Contenu ouvert, mais la consultation n’a pas pu être enregistrée : "+activityError.message,"error");
   }
-  let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById(\'lessonContent\').classList.add(\'hidden\')">Fermer</button></div>';
+  let out='<div class="row"><h2>'+esc(c.code||'Module')+' — '+esc(c.title||'Contenu pédagogique')+'</h2><button class="secondary" onclick="document.getElementById('lessonContent').classList.add('hidden')">Fermer</button></div>';
   if(c.objective)out+=lessonBlock('Objectif pédagogique',c.objective);if(c.intro)out+=lessonBlock('Introduction',c.intro);
   if(Array.isArray(c.chapters))out+=c.chapters.map(x=>lessonBlock(x.title,x.body)).join('');
   if(c.case)out+=lessonBlock('Étude de cas',typeof c.case==='string'?c.case:JSON.stringify(c.case,null,2));
