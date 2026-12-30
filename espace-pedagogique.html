@@ -507,7 +507,25 @@ async function setCoursePublication(courseId,publish){
   const {error:me}=await db.from("arsnh_course_modules").update({published:publish}).in("id",ids);if(me)throw me;
   const {error:registryError}=await db.from("arsnh_content_registry").update({published:publish,portal_status:publish?'published_in_course_portal':'draft_in_course_portal',updated_at:new Date().toISOString()}).in("content_id",eligible.map(x=>x.module_code));if(registryError)throw registryError;
   const {error:courseUpdateError}=await db.from("arsnh_courses").update({published:publish}).eq("id",courseId);if(courseUpdateError)throw courseUpdateError;
-  notice(publish?'Parcours publié. Les apprenants peuvent demander leur inscription.':'Parcours retiré du catalogue.',"success");await loadDashboard();
+  let notificationMessage="";
+  if(publish){
+   try{
+    const {data:activeEnrollments,error:enrollmentError}=await db.from("arsnh_enrollments").select("learner_id").eq("course_id",courseId).eq("status","active");
+    if(enrollmentError)throw enrollmentError;
+    const learnerIds=[...new Set((activeEnrollments||[]).map(x=>x.learner_id).filter(Boolean))];
+    if(learnerIds.length){
+     const title="Nouvelle publication : "+course.course_code;
+     const body="La formation « "+course.course_code+" » et ses contenus publiés sont disponibles dans votre espace pédagogique. Connectez-vous pour poursuivre votre parcours.";
+     const notifications=learnerIds.map(recipient_id=>({recipient_id,event_type:"course_published",title,body,target_url:"/arsnh/espace-pedagogique.html"}));
+     const {error:notificationError}=await db.from("arsnh_notifications").insert(notifications);
+     if(notificationError)throw notificationError;
+     notificationMessage=" Notification créée pour "+learnerIds.length+" apprenant(s) inscrit(s) ; l’envoi push dépend de leur abonnement actif.";
+    }else notificationMessage=" Aucun apprenant n’est actuellement inscrit à cette formation : aucune notification individuelle n’a été créée.";
+   }catch(notificationError){
+    notificationMessage=" Attention : la formation est publiée, mais la notification n’a pas pu être créée ("+notificationError.message+").";
+   }
+  }
+  notice((publish?'Parcours publié. Les apprenants peuvent demander leur inscription.':'Parcours retiré du catalogue.')+notificationMessage,"success");await loadDashboard();
  }catch(err){notice("Modification de publication impossible : "+err.message,"error");}
 }
 
