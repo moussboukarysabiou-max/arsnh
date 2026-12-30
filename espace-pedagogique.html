@@ -202,7 +202,11 @@ async function initialize(){
   startNotificationMonitoring();
   if(r.role==="admin")await loadAccountRequests();
   await loadDashboard();
- }catch(err){await db.auth.signOut();loginNotice(err.message);}
+ }catch(err){
+   console.error("ARSNH initialize:",err);
+   $("login").classList.remove("hidden");$("app").classList.add("hidden");$("logout").classList.remove("hidden");
+   loginNotice("Connexion reconnue, mais le chargement de votre espace a échoué : "+(err?.message||String(err))+". Votre session est conservée. Réessayez après actualisation ou transmettez ce message à la Direction.", "error");
+  }
 }
 
 async function showAccountRequestStatus(){
