@@ -17,7 +17,7 @@ label{display:block;font-weight:bold;font-size:13px;margin:12px 0 6px}input{widt
 button{border:0;border-radius:7px;padding:11px 15px;background:var(--g2);color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
 button.secondary{background:#e8eee9;color:var(--g)}button:disabled{opacity:.5;cursor:wait}
 .hidden{display:none!important}.msg{padding:12px;border-radius:7px;margin:12px 0;line-height:1.5}.error{background:#fcebea;color:#8d2929}.success{background:#e5f4e9;color:#23643b}.info{background:#edf3f7;color:#315b75}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.tag{font-size:12px;color:var(--g2);font-weight:bold}.bar{height:9px;background:#e8eee9;border-radius:8px;overflow:hidden;margin:12px 0}.bar>div{height:100%;background:var(--g2);width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.tag{font-size:12px;color:var(--g2);font-weight:bold}.upload-area{border:2px dashed #9eb6a5;background:#f3f8f4;border-radius:10px;padding:14px;margin:12px 0}.material-file-input{display:block;width:100%;min-height:54px;padding:10px;background:#fff;border:2px solid #28634d;border-radius:8px}.upload-area button{width:100%;margin:8px 0 0}.bar{height:9px;background:#e8eee9;border-radius:8px;overflow:hidden;margin:12px 0}.bar>div{height:100%;background:var(--g2);width:0}
 .option{display:block;border:1px solid var(--line);padding:10px;border-radius:7px;margin:7px 0;font-weight:normal}.option input{width:auto;margin-right:8px}
 hr{border:0;border-top:1px solid var(--line);margin:22px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
@@ -175,7 +175,7 @@ $("loginForm").addEventListener("submit",async e=>{
  catch(err){loginNotice("Connexion impossible : "+err.message);}
  finally{$("loginBtn").disabled=false;}
 });
-async function logout(){await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
+async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
 async function initialize(){
  try{
   const {data:r,error}=await db.from("arsnh_access_roles").select("user_id,role,department_id,active").eq("user_id",user.id).eq("active",true).single();
@@ -197,7 +197,9 @@ async function initialize(){
   $("accountRequestsPanel").classList.toggle("hidden",r.role!=="admin");
   $("enrollmentRegistryPanel").classList.toggle("hidden",!["admin","department_manager"].includes(r.role));
   $("notificationsPanel").classList.remove("hidden");
+  knownNotificationIds=new Set();notificationHistoryLoaded=false;
   await loadNotifications();
+  startNotificationMonitoring();
   if(r.role==="admin")await loadAccountRequests();
   await loadDashboard();
  }catch(err){await db.auth.signOut();loginNotice(err.message);}
@@ -234,11 +236,34 @@ function notificationCategory(n){
  if(/attestation|certificat|certification/.test(s))return "Attestations";
  return "Annonces et informations";
 }
-async function loadNotifications(){
+let knownNotificationIds=new Set();
+let notificationHistoryLoaded=false;
+let notificationRealtimeChannel=null;
+let notificationPollHandle=null;
+function showNotificationWindow(n){
+ const old=document.getElementById("arsnh-live-notice");if(old)old.remove();
+ const panel=document.createElement("div");panel.id="arsnh-live-notice";panel.setAttribute("role","alert");
+ panel.style.cssText="position:fixed;z-index:99999;right:18px;top:18px;max-width:min(420px,calc(100vw - 36px));background:#173b32;color:#fff;padding:18px 20px;border-radius:12px;box-shadow:0 10px 35px #0004;border-left:5px solid #d8a94e";
+ const heading=document.createElement("strong");heading.textContent=n.title||"Notification ARSNH";
+ const body=document.createElement("p");body.textContent=n.body||"Vous avez reçu une nouvelle notification.";body.style.cssText="margin:8px 0 12px;line-height:1.45";
+ const close=document.createElement("button");close.type="button";close.textContent="Fermer";close.style.cssText="background:#fff;color:#173b32;margin:0";
+ close.addEventListener("click",()=>panel.remove());panel.append(heading,body,close);document.body.appendChild(panel);
+ window.setTimeout(()=>panel.remove(),12000);
+ if("Notification" in window&&Notification.permission==="granted"){
+  try{const popup=new Notification(n.title||"ARSNH",{body:n.body||"Nouvelle information",icon:"/arsnh/icon-192.png",tag:"arsnh-"+n.id});popup.onclick=()=>{window.focus();if(n.target_url)window.location.href=n.target_url;popup.close();};}catch(_){}
+ }
+}
+async function loadNotifications(announceNew=false){
  const box=$("notificationsList");if(!box||!user)return;
  const result=await db.from("arsnh_notifications").select("id,title,body,target_url,read_at,created_at").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(100);
  if(result.error){box.innerHTML='<p class="muted">Notifications indisponibles : '+esc(result.error.message)+'</p>';return;}
- const rows=result.data||[],unread=rows.filter(n=>!n.read_at).length;
+ const rows=result.data||[];
+ if(notificationHistoryLoaded&&announceNew){
+  const fresh=rows.filter(n=>!knownNotificationIds.has(n.id));
+  fresh.slice(0,3).reverse().forEach(showNotificationWindow);
+ }
+ rows.forEach(n=>knownNotificationIds.add(n.id));notificationHistoryLoaded=true;
+ const unread=rows.filter(n=>!n.read_at).length;
  $("notificationSummary").textContent=rows.length+" notification(s) affichée(s) · "+unread+" non lue(s)";
  $("deleteAllNotifications").disabled=!rows.length;
  if(!rows.length){box.innerHTML='<p class="muted">Aucune notification pour le moment.</p>';return;}
@@ -251,6 +276,14 @@ async function loadNotifications(){
  }).join("");
  box.querySelectorAll("button[data-notification-read]").forEach(button=>button.addEventListener("click",()=>markNotificationRead(button.dataset.notificationRead)));
  box.querySelectorAll("button[data-notification-delete]").forEach(button=>button.addEventListener("click",()=>deleteNotification(button.dataset.notificationDelete)));
+}
+function startNotificationMonitoring(){
+ if(notificationPollHandle)window.clearInterval(notificationPollHandle);
+ notificationPollHandle=window.setInterval(()=>loadNotifications(true),20000);
+ if(notificationRealtimeChannel){db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}
+ notificationRealtimeChannel=db.channel("arsnh-notifications-"+user.id)
+  .on("postgres_changes",{event:"INSERT",schema:"public",table:"arsnh_notifications",filter:"recipient_id=eq."+user.id},()=>loadNotifications(true))
+  .subscribe();
 }
 async function deleteNotification(id){
  if(!user||!id)return;
@@ -353,9 +386,9 @@ async function renderAdminCatalog(){
    const ready=list.length===c.required_modules&&list.length>0;
    const moduleRows=list.map(m=>{
     const docs=(materials||[]).filter(x=>x.module_id===m.id);
-    return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+(m.published?'Publié':'Brouillon')+' · '+docs.length+' document(s) associé(s)</p>'+(docs.length?docs.map(d=>'<p>📎 '+esc(d.title)+' — '+esc(d.original_filename)+' ('+(d.file_size/1048576).toFixed(2)+' Mo)</p>').join(''):'')+'<label for="materialFile-'+m.id+'">Ajouter un support (PDF, Word, Excel ou photo)</label><input id="materialFile-'+m.id+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/jpeg,image/png,image/webp"><button type="button" class="secondary" onclick="uploadCourseMaterial(\''+c.id+'\',\''+m.id+'\')">Déposer le document</button></div>';
+    return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+(m.published?'Publié':'Brouillon')+' · '+docs.length+' document(s) associé(s)</p>'+(docs.length?docs.map(d=>'<p>📎 '+esc(d.title)+' — '+esc(d.original_filename)+' ('+(d.file_size/1048576).toFixed(2)+' Mo)</p>').join(''):'')+'<div class="upload-area"><label for="materialFile-'+m.id+'">1. Choisir le fichier (PDF, Word, Excel ou photo)</label><input class="material-file-input" id="materialFile-'+m.id+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/jpeg,image/png,image/webp"><button type="button" onclick="uploadCourseMaterial(\''+c.id+'\',\''+m.id+'\')">Déposer le document</button></div>';
    }).join('');
-   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><details><summary>Gérer les modules et leurs documents</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
+   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><div class="msg info"><strong>Dépôt de fichiers :</strong> les champs de sélection et les boutons d’envoi sont affichés ci-dessous pour chaque module.</div><details open><summary>Gérer les modules et leurs documents — '+list.length+' module(s)</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
   }).join('')||'<p>Aucune formation.</p>';
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
