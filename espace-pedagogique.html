@@ -81,10 +81,12 @@ img,svg,video{max-width:100%;height:auto}
 <form id="loginForm" onsubmit="return false;"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
 <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="loginBtn" type="button" onclick="loginNow()">Se connecter</button></form>
+<button id="resendConfirmation" type="button" class="secondary" onclick="resendConfirmation()">Renvoyer l’e-mail de confirmation</button>
+<p class="muted">Si vous venez de créer votre compte, confirmez votre adresse e-mail avant de vous connecter. En cas de difficulté, utilisez le bouton ci-dessus.</p>
 <hr>
 <div id="signupPanel">
 <h2>Pas encore de compte ?</h2>
-<p class="muted">Créez votre compte apprenant ARSNH pour demander votre inscription aux formations publiées.</p>
+<p class="muted">Créez votre compte en quelques étapes, puis confirmez votre adresse e-mail pour accéder à votre espace.</p>
 <button type="button" class="secondary" id="showSignup">Créer un compte apprenant</button>
 </div>
 <form id="signupForm" class="hidden">
@@ -95,12 +97,12 @@ img,svg,video{max-width:100%;height:auto}
 <label for="signupPassword2">Confirmer le mot de passe</label><input id="signupPassword2" type="password" autocomplete="new-password" minlength="8" required>
 <button id="signupBtn" type="submit">Créer mon compte</button>
 <button type="button" class="secondary" id="cancelSignup">Retour à la connexion</button>
-<p class="muted">Votre compte apprenant est activé automatiquement après la création et la confirmation de votre adresse e-mail. Les droits administrateur restent réservés à la Direction générale.</p>
+<p class="muted">Votre rôle apprenant est attribué automatiquement. Il suffit de confirmer votre adresse e-mail pour vous connecter. Les droits administrateur restent réservés à la Direction générale.</p>
 </form>
 </section>
 <section id="app" class="hidden">
 <div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
-<div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Demandes de création de comptes</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les comptes apprenants sont désormais activés automatiquement à l’inscription. Cette liste sert uniquement au suivi des anciennes demandes.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications sont regroupées par catégorie. Vous pouvez supprimer un message ou vider votre propre boîte de notifications.</p><div class="row"><p id="notificationSummary" class="muted"></p><button class="secondary" id="deleteAllNotifications" type="button">Tout supprimer</button></div><div id="notificationsList"></div></section>
+<div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Suivi des comptes apprenants</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les nouveaux comptes sont activés automatiquement. Cette liste conserve aussi la trace des anciennes demandes ; aucune validation manuelle n’est nécessaire pour les nouveaux apprenants.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications sont regroupées par catégorie. Vous pouvez supprimer un message ou vider votre propre boîte de notifications.</p><div class="row"><p id="notificationSummary" class="muted"></p><button class="secondary" id="deleteAllNotifications" type="button">Tout supprimer</button></div><div id="notificationsList"></div></section>
 <section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Inscrivez-vous</strong> à la formation choisie.</li><li><strong>Accédez immédiatement</strong> à tous les modules et examens publiés après confirmation de l’inscription.</li></ol><div class="msg success"><strong>Progression libre et accélérée :</strong> vous pouvez étudier 2 ou 3 modules par jour, ou davantage selon votre disponibilité. Aucun délai obligatoire ne vous impose d’attendre le lendemain ou le week-end pour poursuivre.</div><p class="muted">Les évaluations publiées sont accessibles 7 jours sur 7, du lundi au dimanche. Vous choisissez le moment où vous les passez. Les modules et examens déjà publiés restent accessibles pendant toute la durée de votre parcours.</p></section>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div><hr><section id="adminDocumentLibrary"><h2>Médiathèque documentaire ARSNH</h2><p class="muted">Un seul espace pour déposer, classer, publier, télécharger et supprimer les documents. Les fichiers restent privés tant qu’ils ne sont pas publiés dans un module.</p><div class="upload-area"><label for="libraryFile">Fichier à déposer (tous formats · 20 Mo maximum)</label><input class="material-file-input" id="libraryFile" type="file"><label for="libraryTitle">Titre du document</label><input id="libraryTitle" maxlength="180" placeholder="Titre affiché aux apprenants (facultatif)"><label for="libraryModule">Destination pédagogique</label><select id="libraryModule"><option value="">Bibliothèque privée — non publié</option></select><label class="option"><input id="libraryPublish" type="checkbox"> Publier immédiatement dans le module choisi</label><button id="libraryUpload" type="button" onclick="uploadLibraryDocument()">Déposer dans la médiathèque</button></div><div id="libraryNotice"></div><div id="libraryList"><p class="muted">Chargement de la médiathèque…</p></div></section></section>
@@ -156,17 +158,28 @@ $("signupForm").addEventListener("submit",async e=>{
   else{
    $("signupForm").reset();$("signupForm").classList.add("hidden");$("signupPanel").classList.remove("hidden");$("loginForm").classList.remove("hidden");
    $("email").value=email;
-   loginNotice("Compte créé. Consultez votre boîte e-mail (et les courriers indésirables) pour confirmer votre adresse. Votre rôle apprenant est attribué automatiquement ; connectez-vous ensuite pour accéder à l’espace pédagogique.","success");
+   loginNotice("Votre compte a été créé ! Ouvrez l’e-mail envoyé par ARSNH et cliquez sur « Confirmer mon adresse ». Ensuite, revenez ici et connectez-vous. Si le message n’arrive pas, utilisez « Renvoyer l’e-mail de confirmation ».","success");
   }
  }catch(err){loginNotice("Création du compte impossible : "+err.message);}
  finally{$("signupBtn").disabled=false;}
 });
+async function resendConfirmation(){
+ const email=($("email").value||$("signupEmail").value||"").trim();
+ if(!email){loginNotice("Saisissez votre adresse e-mail dans le champ de connexion, puis cliquez sur « Renvoyer l’e-mail de confirmation ».");return;}
+ const btn=$("resendConfirmation");btn.disabled=true;loginNotice("Envoi du lien de confirmation…","info");
+ try{
+  const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://moussboukarysabiou-max.github.io/arsnh/espace-pedagogique.html"}});
+  if(error)throw error;
+  loginNotice("Si cette adresse correspond à un compte qui attend une confirmation, un nouveau lien vient d’être envoyé. Vérifiez votre boîte de réception et vos courriers indésirables.","success");
+ }catch(err){loginNotice("Impossible de renvoyer le lien pour le moment : "+(err?.message||String(err)));}
+ finally{btn.disabled=false;}
+}
 async function loginNow(){
  const email=$("email").value.trim(),password=$("password").value;
  if(!email||!password){loginNotice("Veuillez saisir votre adresse e-mail et votre mot de passe.");return;}
  $("loginBtn").disabled=true;loginNotice("Connexion en cours…","info");
  try{if(!window.supabase?.createClient||!db)throw new Error("Le service sécurisé de connexion ne s’est pas chargé depuis les serveurs disponibles. Vérifiez votre connexion Internet ou réessayez dans quelques instants. Aucun compte n’a été modifié.");const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!data?.user)throw new Error("Supabase n’a retourné aucun compte utilisateur.");user=data.user;await initialize();}
- catch(err){loginNotice("Connexion impossible : "+(err?.message||String(err)));}
+ catch(err){const detail=String(err?.message||err||"");if(/email not confirmed|email_not_confirmed/i.test(detail)){loginNotice("Votre adresse e-mail n’est pas encore confirmée. Ouvrez le message ARSNH ou cliquez sur « Renvoyer l’e-mail de confirmation ».");}else if(/invalid login credentials/i.test(detail)){loginNotice("Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants. Si votre compte vient d’être créé, confirmez d’abord votre adresse e-mail ou demandez un nouveau lien.");}else{loginNotice("Connexion impossible : "+detail);}}
  finally{$("loginBtn").disabled=false;}
 }
 async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
@@ -213,12 +226,12 @@ async function showAccountRequestStatus(){
  loginNotice(message,req.status==="rejected"?"error":"info");$("logout").classList.remove("hidden");
 }
 async function loadAccountRequests(){
- const box=$("accountRequestsList");if(!box)return;box.innerHTML='<p class="muted">Chargement des demandes…</p>';
- const result=await db.from("arsnh_account_requests").select("id,full_name,email,status,requested_at").eq("status","pending").order("requested_at",{ascending:true});
+ const box=$("accountRequestsList");if(!box)return;box.innerHTML='<p class="muted">Chargement des comptes…</p>';
+ const result=await db.from("arsnh_account_requests").select("id,full_name,email,status,requested_at").order("requested_at",{ascending:false}).limit(100);
  if(result.error){box.innerHTML='<div class="msg error">'+esc(result.error.message)+'</div>';return;}
- if(!result.data||!result.data.length){box.innerHTML='<p class="muted">Aucune demande en attente.</p>';return;}
- box.innerHTML=result.data.map(x=>'<article class="course"><div class="row"><strong>'+esc(x.full_name)+'</strong><span class="tag">EN ATTENTE</span></div><p>'+esc(x.email)+'</p><p class="muted">Demande reçue : '+new Date(x.requested_at).toLocaleString("fr-FR")+'</p><button data-request-id="'+x.id+'" data-decision="approved">Approuver le compte</button><button class="secondary" data-request-id="'+x.id+'" data-decision="rejected">Refuser</button></article>').join("");
- box.querySelectorAll("button[data-request-id]").forEach(button=>button.addEventListener("click",()=>reviewAccountRequest(button.dataset.requestId,button.dataset.decision)));
+ if(!result.data||!result.data.length){box.innerHTML='<p class="muted">Aucun compte enregistré dans ce registre pour le moment.</p>';return;}
+ const labels={approved:"Compte créé — accès automatique",pending:"Ancienne demande à vérifier",rejected:"Demande refusée auparavant"};
+ box.innerHTML=result.data.map(x=>'<article class="course"><div class="row"><strong>'+esc(x.full_name)+'</strong><span class="tag">'+esc(labels[x.status]||x.status)+'</span></div><p>'+esc(x.email)+'</p><p class="muted">Enregistrement : '+new Date(x.requested_at).toLocaleString("fr-FR")+'</p></article>').join("");
 }
 async function reviewAccountRequest(id,decision){
  const note=prompt(decision==="approved"?"Commentaire facultatif pour le dossier :":"Motif du refus (facultatif) :");if(note===null)return;
