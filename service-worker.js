@@ -1,71 +1,30 @@
-/* ARSNH — Service worker PWA hors connexion, cache applicatif v22 */
+/* ARSNH — Service worker PWA hors connexion, cache applicatif v24 */
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v23";
+const CACHE_NAME=CACHE_PREFIX+"v24";
 const CORE=[
-  "/arsnh/",
-  "/arsnh/index.html",
-  "/arsnh/manifest.json",
-  "/arsnh/offline.html",
-  "/arsnh/logo_EwMO.svg",
-  "/arsnh/icon-192.png",
-  "/arsnh/icon-512.png",
-  "/arsnh/arsnh-visual.css",
-  "/arsnh/arsnh-visual.js",
-  "/arsnh/navigation-retour.js",
-  "/arsnh/a-propos.html",
-  "/arsnh/formations.html",
-  "/arsnh/recherche-scientifique.html",
-  "/arsnh/skills.html",
-  "/arsnh/ressources.html",
-  "/arsnh/contact.html",
-  "/arsnh/laboratoire-donnees.html",
-  "/arsnh/outils-calcul.html",
-  "/arsnh/evaluation-anthropometrique.html",
-  "/arsnh/diversite-alimentaire.html",
-  "/arsnh/data-hub.html",
-  "/arsnh/observatoire-donnees-afrique.html",
-  "/arsnh/nutri-equity-africa.html",
-  "/arsnh/nutri-stat-africa.html",
-  "/arsnh/arsnh-evidence-africa.html",
-  "/arsnh/nutri-career-africa.html",
-  "/arsnh/nutri-policy-africa.html",
-  "/arsnh/nutri-country-profiles.html",
-  "/arsnh/nutri-intelligence-africa.html",
-  "/arsnh/repertoire-panafricain.html",
-  "/arsnh/repertoire-afrique.json",
-  "/arsnh/plateforme-attestations.html",
-  "/arsnh/analyse-descriptive.html",
-  "/arsnh/portail-arsnh.html",
-  "/arsnh/espace-pedagogique.html",
-  "/arsnh/nutriverse-africa.html",
-  "/arsnh/acsp.html",
-  "/arsnh/arsnh-services.html",
-  "/arsnh/verifier-attestation.html",
-  "/arsnh/academie-arsnh.html",
-  "/arsnh/centre-connaissances.html",
-  "/arsnh/module-03.html",
-  "/arsnh/module-04.html",
-  "/arsnh/module-05.html",
-  "/arsnh/module-07.html",
-  "/arsnh/bibliotheque-videos.html",
-  "/arsnh/domaines-scientifiques.html",
-  "/arsnh/portail-scientifique.html",
-  "/arsnh/workspace-chercheur.html",
-  "/arsnh/referentiel-indicateurs-nutrition.html",
-  "/arsnh/referentiel-indicateurs-nutrition.json",
-  "/arsnh/charte-scientifique.html",
-  "/arsnh/bibliotheque-references.html",
-  "/arsnh/enseignements.html",
-  "/arsnh/boite-a-outils.html",
-  "/arsnh/references-oms.js",
-  "/arsnh/demande-attestation.html",
-  "/arsnh/boite-a-outils-methodologiques.html",
-  "/arsnh/module-direct.js",
-  "/arsnh/administration-credits-ia.html",
-  "/arsnh/recherche.html",
-  "/arsnh/gestion-revues.html",
+  "/arsnh/","/arsnh/index.html","/arsnh/manifest.json","/arsnh/offline.html",
+  "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png",
+  "/arsnh/arsnh-visual.css","/arsnh/arsnh-visual.js","/arsnh/navigation-retour.js",
+  "/arsnh/a-propos.html","/arsnh/formations.html","/arsnh/recherche-scientifique.html",
+  "/arsnh/skills.html","/arsnh/ressources.html","/arsnh/contact.html",
+  "/arsnh/laboratoire-donnees.html","/arsnh/outils-calcul.html","/arsnh/evaluation-anthropometrique.html",
+  "/arsnh/diversite-alimentaire.html","/arsnh/data-hub.html","/arsnh/observatoire-donnees-afrique.html",
+  "/arsnh/nutri-equity-africa.html","/arsnh/nutri-stat-africa.html","/arsnh/arsnh-evidence-africa.html",
+  "/arsnh/nutri-career-africa.html","/arsnh/nutri-policy-africa.html","/arsnh/nutri-country-profiles.html",
+  "/arsnh/nutri-intelligence-africa.html","/arsnh/repertoire-panafricain.html","/arsnh/repertoire-afrique.json",
+  "/arsnh/plateforme-attestations.html","/arsnh/analyse-descriptive.html","/arsnh/portail-arsnh.html",
+  "/arsnh/espace-pedagogique.html","/arsnh/nutriverse-africa.html","/arsnh/acsp.html",
+  "/arsnh/arsnh-services.html","/arsnh/verifier-attestation.html","/arsnh/academie-arsnh.html",
+  "/arsnh/centre-connaissances.html","/arsnh/module-03.html","/arsnh/module-04.html",
+  "/arsnh/module-05.html","/arsnh/module-07.html","/arsnh/bibliotheque-videos.html",
+  "/arsnh/domaines-scientifiques.html","/arsnh/portail-scientifique.html","/arsnh/workspace-chercheur.html",
+  "/arsnh/referentiel-indicateurs-nutrition.html","/arsnh/referentiel-indicateurs-nutrition.json",
+  "/arsnh/charte-scientifique.html","/arsnh/bibliotheque-references.html","/arsnh/enseignements.html",
+  "/arsnh/boite-a-outils.html","/arsnh/references-oms.js","/arsnh/demande-attestation.html",
+  "/arsnh/boite-a-outils-methodologiques.html","/arsnh/module-direct.js",
+  "/arsnh/administration-credits-ia.html","/arsnh/recherche.html","/arsnh/gestion-revues.html",
   "/arsnh/revue-systematique-prisma.html"
 ];
 const EXTERNAL_HOSTS=new Set(["cdn.jsdelivr.net","cdnjs.cloudflare.com","fonts.googleapis.com","fonts.gstatic.com","images.unsplash.com","plus.unsplash.com"]);
@@ -144,8 +103,6 @@ self.addEventListener("fetch",event=>{
    if(fallback)return fallback;
    return new Response("ARSNH est hors connexion. Retournez à l'accueil ou reconnectez-vous.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
   }
-  // Les pages HTML sont toujours récupérées en priorité sur le réseau afin d'éviter
-  // qu'une ancienne version applicative reste affichée après une mise à jour GitHub Pages.
   if(/\.html$/i.test(url.pathname)){
    try{
     const fresh=await fetch(request,{cache:"no-store"});
@@ -170,10 +127,30 @@ self.addEventListener("fetch",event=>{
 });
 
 self.addEventListener("push",event=>{
- let data={};try{data=event.data?event.data.json():{};}catch(_){data={body:event.data?.text()||""};}
- event.waitUntil(self.registration.showNotification(data.title||"ARSNH",{body:data.body||"Vous avez une nouvelle notification.",icon:ROOT+"icon-192.png",badge:ROOT+"icon-192.png",tag:data.notificationId||"arsnh-notification",renotify:false,data:{url:data.url||ROOT+"espace-pedagogique.html"}}));
+ let data={};
+ try{data=event.data?event.data.json():{};}catch(_){data={body:event.data?.text()||""};}
+ const options={
+  body:data.body||"Vous avez une nouvelle notification.",
+  icon:ROOT+"icon-192.png",
+  badge:ROOT+"icon-192.png",
+  image:ROOT+"icon-512.png",
+  tag:data.notificationId||"arsnh-notification",
+  renotify:false,
+  dir:"auto",
+  timestamp:Date.now(),
+  data:{url:data.url||ROOT+"espace-pedagogique.html"}
+ };
+ event.waitUntil(self.registration.showNotification(data.title||"ARSNH",options));
 });
+
 self.addEventListener("notificationclick",event=>{
- event.notification.close();const target=new URL(event.notification.data?.url||ROOT+"espace-pedagogique.html",self.location.origin).href;
- event.waitUntil((async()=>{const clients=await self.clients.matchAll({type:"window",includeUncontrolled:true});for(const client of clients){if("focus" in client){await client.navigate(target);return client.focus();}}if(self.clients.openWindow)return self.clients.openWindow(target);})());
+ event.notification.close();
+ const target=new URL(event.notification.data?.url||ROOT+"espace-pedagogique.html",self.location.origin).href;
+ event.waitUntil((async()=>{
+  const clients=await self.clients.matchAll({type:"window",includeUncontrolled:true});
+  for(const client of clients){
+   if("focus" in client){await client.navigate(target);return client.focus();}
+  }
+  if(self.clients.openWindow)return self.clients.openWindow(target);
+ })());
 });
