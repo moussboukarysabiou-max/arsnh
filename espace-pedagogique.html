@@ -274,9 +274,15 @@ async function loadNotifications(announceNew=false){
  const result=await db.from("arsnh_notifications").select("id,title,body,target_url,read_at,created_at").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(100);
  if(result.error){box.innerHTML='<p class="muted">Notifications indisponibles : '+esc(result.error.message)+'</p>';return;}
  const rows=result.data||[];
+ const fresh=rows.filter(n=>!knownNotificationIds.has(n.id));
  if(notificationHistoryLoaded&&announceNew){
-  const fresh=rows.filter(n=>!knownNotificationIds.has(n.id));
   fresh.slice(0,3).reverse().forEach(showNotificationWindow);
+ }else if(!notificationHistoryLoaded){
+  // À l'ouverture de l'espace, afficher le dernier message récent encore non lu.
+  const recentUnread=rows.filter(n=>!n.read_at&&
+   Number.isFinite(new Date(n.created_at).getTime())&&
+   Date.now()-new Date(n.created_at).getTime()<=10*60*1000);
+  recentUnread.slice(0,1).reverse().forEach(showNotificationWindow);
  }
  rows.forEach(n=>knownNotificationIds.add(n.id));notificationHistoryLoaded=true;
  const unread=rows.filter(n=>!n.read_at).length;
@@ -295,7 +301,7 @@ async function loadNotifications(announceNew=false){
 }
 function startNotificationMonitoring(){
  if(notificationPollHandle)window.clearInterval(notificationPollHandle);
- notificationPollHandle=window.setInterval(()=>loadNotifications(true),20000);
+ notificationPollHandle=window.setInterval(()=>loadNotifications(true),10000);
  if(notificationRealtimeChannel){db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}
  notificationRealtimeChannel=db.channel("arsnh-notifications-"+user.id)
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"arsnh_notifications",filter:"recipient_id=eq."+user.id},()=>loadNotifications(true))
