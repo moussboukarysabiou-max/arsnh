@@ -159,6 +159,23 @@ $("showSignup").addEventListener("click",()=>{$("signupPanel").classList.add("hi
 $("cancelSignup").addEventListener("click",()=>{$("signupForm").classList.add("hidden");$("signupPanel").classList.remove("hidden");$("loginForm").classList.remove("hidden");$("loginMsg").innerHTML="";});
 $("showRecovery").addEventListener("click",()=>{ $("loginForm").classList.add("hidden");$("signupPanel").classList.add("hidden");$("signupForm").classList.add("hidden");$("recoveryRequestForm").classList.remove("hidden");$("recoveryEmail").value=$("email").value.trim();$("loginMsg").innerHTML=""; });
 $("cancelRecovery").addEventListener("click",()=>{ $("recoveryRequestForm").classList.add("hidden");$("loginForm").classList.remove("hidden");$("signupPanel").classList.remove("hidden");$("loginMsg").innerHTML=""; });
+
+/* Séparation des parcours d'accès : apprenants / Direction.
+   Le mode ne change ni Supabase, ni les comptes, ni les données pédagogiques. */
+const accessMode=new URLSearchParams(window.location.search).get("mode")||"connexion";
+if(accessMode==="inscription"){
+ $("login").querySelector("h1").textContent="Créer un compte apprenant";
+ $("login").querySelector("p.muted").textContent="Inscription réservée aux nouveaux apprenants. Si vous possédez déjà un compte, choisissez « Me connecter ».";
+ $("loginForm").classList.add("hidden");
+ $("signupPanel").classList.add("hidden");
+ $("signupForm").classList.remove("hidden");
+}else if(accessMode==="direction"){
+ $("login").querySelector("h1").textContent="Connexion — Direction ARSNH";
+ $("login").querySelector("p.muted").textContent="Espace réservé à la Direction et aux responsables autorisés. Les comptes apprenants doivent utiliser leur espace dédié.";
+ $("signupPanel").classList.add("hidden");
+ $("signupForm").classList.add("hidden");
+}
+
 async function sendRecoveryLink(){
  const email=$("recoveryEmail").value.trim();
  if(!email){loginNotice("Saisissez votre adresse e-mail.");return;}
@@ -248,6 +265,7 @@ async function initialize(){
   const {data:r,error}=await db.from("arsnh_access_roles").select("user_id,role,department_id,active").eq("user_id",user.id).eq("active",true).single();
   if(error||!r){await showAccountRequestStatus();return;}
   if(!["admin","department_manager","instructor","learner"].includes(r.role))throw new Error("Rôle non autorisé.");
+   if(accessMode==="direction"&&!["admin","department_manager"].includes(r.role)){await db.auth.signOut();user=null;throw new Error("Accès réservé à la Direction ARSNH. Veuillez utiliser l’espace apprenant.");}
   profile=r;
   $("learnerGuide").classList.toggle("hidden",r.role!=="learner");
   $("adminCatalog").classList.toggle("hidden",r.role!=="admin");
