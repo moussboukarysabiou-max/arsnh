@@ -22,6 +22,7 @@ button.secondary{background:#e8eee9;color:var(--g)}button:disabled{opacity:.5;cu
 .option{display:block;border:1px solid var(--line);padding:10px;border-radius:7px;margin:7px 0;font-weight:normal}.option input{width:auto;margin-right:8px}
 hr{border:0;border-top:1px solid var(--line);margin:22px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.header-actions{display:flex;align-items:center;gap:8px}.notification-bell{position:relative;background:#fff;color:var(--g);border:1px solid #d8a94e;border-radius:999px;min-width:48px;min-height:44px;font-size:19px;padding:8px 13px}.notification-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;margin-left:3px;border-radius:999px;background:#b42318;color:#fff;font-size:11px;font-weight:bold;vertical-align:top}.notification-count.hidden{display:none!important}
 
 /* ARSNH mobile-first usability layer */
 html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
@@ -73,7 +74,7 @@ img,svg,video{max-width:100%;height:auto}
 <link rel="stylesheet" href="/arsnh/arsnh-visual.css?v=2">
 </head>
 <body>
-<header><div><strong>ARSNH ◆ Espace pédagogique</strong><small>La rigueur scientifique au service de la nutrition et de la santé des populations.</small></div><button id="logout" class="hidden" onclick="logout()">Déconnexion</button></header>
+<header><div><strong>ARSNH ◆ Espace pédagogique</strong><small>La rigueur scientifique au service de la nutrition et de la santé des populations.</small></div><div class="header-actions"><button id="notificationBell" class="notification-bell hidden" type="button" aria-label="Ouvrir les notifications ARSNH" title="Notifications ARSNH">🔔 <span id="notificationBellCount" class="notification-count hidden">0</span></button><button id="logout" class="hidden" onclick="logout()">Déconnexion</button></div></header>
 <main>
 <section id="login" class="panel login">
 <h1>Connexion</h1><p class="muted">Accès sécurisé aux formations et au suivi pédagogique ARSNH.</p>
@@ -181,7 +182,7 @@ async function loginNow(){
  catch(err){const detail=String(err?.message||err||"");if(/email not confirmed|email_not_confirmed/i.test(detail)){loginNotice("La connexion de ce compte nécessite encore une confirmation d’adresse e-mail. Contactez la Direction ARSNH pour assistance.");}else if(/invalid login credentials/i.test(detail)){loginNotice("Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants ou contactez la Direction ARSNH si le problème persiste.");}else{loginNotice("Connexion impossible : "+detail);}}
  finally{$("loginBtn").disabled=false;}
 }
-async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
+async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("notificationBell").classList.add("hidden");$("notificationBellCount").classList.add("hidden");$("notificationBellCount").textContent="0";$("password").value="";}
 async function initialize(){
  try{
   const {data:r,error}=await db.from("arsnh_access_roles").select("user_id,role,department_id,active").eq("user_id",user.id).eq("active",true).single();
@@ -196,7 +197,7 @@ async function initialize(){
   $("learnerCertificates").classList.toggle("hidden",r.role!=="learner");
   const {data:p}=await db.from("profiles").select("full_name,email").eq("id",user.id).maybeSingle();
   profile.full_name=p?.full_name||user.user_metadata?.full_name||user.email;profile.email=p?.email||user.email;
-  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");
+  $("login").classList.add("hidden");$("app").classList.remove("hidden");$("logout").classList.remove("hidden");$("notificationBell").classList.remove("hidden");
   $("welcome").textContent=({admin:"Direction générale",department_manager:"Espace responsable de département",instructor:"Espace formateur",learner:"Espace apprenant"})[r.role];
   $("identity").textContent=profile.full_name+" — "+profile.email;$("role").textContent=r.role.toUpperCase();
   if(r.role==="instructor"){$("roleInfo").classList.remove("hidden");$("roleInfo").textContent="Le rôle formateur est enregistré, mais les autorisations de gestion pédagogique de ce rôle ne sont pas encore activées dans les règles de sécurité Supabase. Cet espace ne permet donc pas encore de valider des modules ou de gérer les inscriptions en tant que formateur.";}
@@ -286,6 +287,7 @@ async function loadNotifications(announceNew=false){
  }
  rows.forEach(n=>knownNotificationIds.add(n.id));notificationHistoryLoaded=true;
  const unread=rows.filter(n=>!n.read_at).length;
+ const bellCount=$("notificationBellCount");if(bellCount){bellCount.textContent=unread>99?"99+":String(unread);bellCount.classList.toggle("hidden",unread===0);}
  $("notificationSummary").textContent=rows.length+" notification(s) affichée(s) · "+unread+" non lue(s)";
  $("deleteAllNotifications").disabled=!rows.length;
  if(!rows.length){box.innerHTML='<p class="muted">Aucune notification pour le moment.</p>';return;}
@@ -373,6 +375,7 @@ async function enableNativePush(){
  }
 }
 $("enablePush").addEventListener("click",enableNativePush);
+$("notificationBell").addEventListener("click",()=>{const panel=$("notificationsPanel");if(panel){panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"start"});}});
 $("refreshAccountRequests").addEventListener("click",loadAccountRequests);
 $("refreshEnrollmentRegistry").addEventListener("click",loadEnrollmentRegistry);
 
