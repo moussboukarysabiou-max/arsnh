@@ -168,7 +168,7 @@ async function sendRecoveryLink(){
   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
   if(error)throw error;
   loginNotice("Si cette adresse correspond à un compte ARSNH, un lien de récupération vient d’être envoyé. Vérifiez votre boîte de réception et vos courriers indésirables. Le lien est personnel et ne doit pas être partagé.","success");
- }catch(err){loginNotice("Envoi du lien impossible : "+(err?.message||String(err)));}
+ }catch(err){const detail=String(err?.message||err||"");const wait=detail.match(/only request this after (\\d+) seconds?/i);if(wait){loginNotice("Supabase impose une pause de sécurité. Attendez encore "+wait[1]+" seconde(s), puis faites une seule nouvelle demande. Ne cliquez pas plusieurs fois.","error");}else if(/rate limit|too many requests/i.test(detail)){loginNotice("Trop de demandes ont été envoyées récemment. Patientez avant de réessayer une seule fois.","error");}else{loginNotice("Envoi du lien impossible : "+detail);}}
  finally{btn.disabled=false;}
 }
 function showPasswordUpdate(){
@@ -216,7 +216,7 @@ $("signupForm").addEventListener("submit",async e=>{
    $("loginForm").classList.remove("hidden");
    $("email").value=email;
    $("password").value="";
-   loginNotice("Cette adresse e-mail possède déjà un compte ARSNH. Ne créez pas un autre compte : connectez-vous avec cette adresse et votre mot de passe. Si vous avez oublié votre mot de passe, contactez la Direction ARSNH pour une réinitialisation sécurisée.","info");
+   $("showRecovery").click();$("recoveryEmail").value=email;loginNotice("Cette adresse possède déjà un compte ARSNH. Pour retrouver votre accès, utilisez le formulaire de récupération ci-dessous. Vous recevrez un lien personnel à cette adresse e-mail.","info");
   }else{
    loginNotice("Création du compte impossible : "+detail);
   }
@@ -239,7 +239,7 @@ async function loginNow(){
  if(!email||!password){loginNotice("Veuillez saisir votre adresse e-mail et votre mot de passe.");return;}
  $("loginBtn").disabled=true;loginNotice("Connexion en cours…","info");
  try{if(!window.supabase?.createClient||!db)throw new Error("Le service sécurisé de connexion ne s’est pas chargé depuis les serveurs disponibles. Vérifiez votre connexion Internet ou réessayez dans quelques instants. Aucun compte n’a été modifié.");const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!data?.user)throw new Error("Supabase n’a retourné aucun compte utilisateur.");user=data.user;await initialize();}
- catch(err){const detail=String(err?.message||err||"");if(/email not confirmed|email_not_confirmed/i.test(detail)){loginNotice("La connexion de ce compte nécessite encore une confirmation d’adresse e-mail. Contactez la Direction ARSNH pour assistance.");}else if(/invalid login credentials/i.test(detail)){loginNotice("Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants ou contactez la Direction ARSNH si le problème persiste.");}else{loginNotice("Connexion impossible : "+detail);}}
+ catch(err){const detail=String(err?.message||err||"");if(/email not confirmed|email_not_confirmed/i.test(detail)){loginNotice("La connexion de ce compte nécessite encore une confirmation d’adresse e-mail. Contactez la Direction ARSNH pour assistance.");}else if(/invalid login credentials/i.test(detail)){$("showRecovery").click();$("recoveryEmail").value=email;loginNotice("Le compte existe peut-être déjà, mais le mot de passe saisi ne correspond pas. Votre adresse est préremplie : cliquez sur « Envoyer le lien de récupération » pour choisir un nouveau mot de passe. Votre compte et vos données seront conservés.","info");}else{loginNotice("Connexion impossible : "+detail);}}
  finally{$("loginBtn").disabled=false;}
 }
 async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("notificationBell").classList.add("hidden");$("notificationBellCount").classList.add("hidden");$("notificationBellCount").textContent="0";$("password").value="";}
