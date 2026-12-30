@@ -2,10 +2,10 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v24";
+const CACHE_NAME=CACHE_PREFIX+"v25";
 const CORE=[
   "/arsnh/","/arsnh/index.html","/arsnh/manifest.json","/arsnh/offline.html",
-  "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png",
+  "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png","/arsnh/notification-icon.svg",
   "/arsnh/arsnh-visual.css","/arsnh/arsnh-visual.js","/arsnh/navigation-retour.js",
   "/arsnh/a-propos.html","/arsnh/formations.html","/arsnh/recherche-scientifique.html",
   "/arsnh/skills.html","/arsnh/ressources.html","/arsnh/contact.html",
@@ -131,8 +131,8 @@ self.addEventListener("push",event=>{
  try{data=event.data?event.data.json():{};}catch(_){data={body:event.data?.text()||""};}
  const options={
   body:data.body||"Vous avez une nouvelle notification.",
-  icon:ROOT+"icon-192.png",
-  badge:ROOT+"icon-192.png",
+  icon:ROOT+"icon-512.png",
+  badge:ROOT+"notification-icon.svg",
   image:ROOT+"icon-512.png",
   tag:data.notificationId||"arsnh-notification",
   renotify:false,
