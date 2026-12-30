@@ -112,6 +112,7 @@ img,svg,video{max-width:100%;height:auto}
 <section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Demandez votre inscription</strong>, puis attendez sa validation par la Direction.</li><li><strong>Accédez à vos modules et examens</strong> dès que votre inscription est activée.</li></ol><p class="muted">Vos examens publiés apparaissent dans votre parcours, dans la rubrique « Examens publiés ».</p></section>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div></section>
+<section id="adminAnnouncements" class="panel hidden"><h2>Annonces générales — Direction générale</h2><p class="muted">Publiez les nouveautés du site, les informations institutionnelles, les nouvelles fonctionnalités et les annonces importantes. La publication déclenche une notification pour tous les comptes apprenants actifs.</p><form id="announcementForm"><label for="announcementTitle">Titre de l’annonce</label><input id="announcementTitle" maxlength="180" required placeholder="Ex. Nouvelle fonctionnalité disponible"><label for="announcementBody">Message</label><textarea id="announcementBody" rows="4" maxlength="5000" required placeholder="Décrivez clairement la nouveauté ou l’information…"></textarea><label for="announcementUrl">Lien à ouvrir (facultatif)</label><input id="announcementUrl" maxlength="500" value="/arsnh/espace-pedagogique.html" placeholder="/arsnh/espace-pedagogique.html"><button id="publishAnnouncement" type="submit">Publier et notifier les apprenants</button></form><div id="announcementNotice"></div><hr><h3>Annonces déjà publiées</h3><div id="announcementList"></div></section>
 <section id="adminCertificates" class="panel hidden"><h2>Gestion des attestations — Direction générale</h2><p class="muted">Délivrez une attestation PDF uniquement après validation des conditions pédagogiques.</p><div id="certificateIssueForm"></div><hr><h3>Attestations délivrées</h3><div id="adminCertificatesList"></div></section>
  <section id="learnerCertificates" class="panel hidden"><h2>Mes attestations</h2><p class="muted">Vos attestations personnelles déposées par la Direction générale.</p><div id="learnerCertificatesList"></div></section>
  <section id="adminAssessments" class="panel hidden"><h2>Gestion des examens — Direction générale</h2><p class="muted">Créez les QCM, définissez les bonnes réponses et publiez les évaluations. Les corrigés restent protégés côté serveur.</p><div id="assessmentAdminForm"></div><hr><h3>Examens prêts à publier — gestion quotidienne</h3><p class="muted">Cette liste est votre espace de publication quotidienne. Un examen en brouillon peut être publié le jour de votre choix sans le recréer. Un examen publié peut être retiré du portail, puis republié ultérieurement.</p><div id="assessmentAdminList"></div><hr><h3>Résultats et notes des apprenants</h3><div id="assessmentGrades"></div></section>
@@ -168,6 +169,7 @@ async function initialize(){
   profile=r;
   $("learnerGuide").classList.toggle("hidden",r.role!=="learner");
   $("adminCatalog").classList.toggle("hidden",r.role!=="admin");
+  $("adminAnnouncements").classList.toggle("hidden",r.role!=="admin");
   $("adminAssessments").classList.toggle("hidden",r.role!=="admin");
   $("adminCertificates").classList.toggle("hidden",r.role!=="admin");
   $("learnerCertificates").classList.toggle("hidden",r.role!=="learner");
@@ -251,6 +253,7 @@ async function loadDashboard(){
   renderCourses();
   await renderTeachingCatalog();
   if(profile.role==="admin")renderAdminCatalog();
+   if(profile.role==="admin")await renderAnnouncementsAdmin();
   if(profile.role==="admin")renderAssessmentAdmin();
    await renderCertificates();
   const manager=["admin","department_manager"].includes(profile.role);
@@ -293,6 +296,32 @@ async function renderAdminCatalog(){
  }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
 
+async function renderAnnouncementsAdmin(){
+ const list=$("announcementList");if(!list)return;
+ list.innerHTML='<p class="muted">Chargement des annonces…</p>';
+ try{
+  const {data,error}=await db.from("arsnh_announcements").select("id,title,body,target_url,published,published_at,created_at").order("created_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  list.innerHTML=(data||[]).map(a=>'<article class="module"><div class="row"><strong>'+esc(a.title)+'</strong><span class="tag">'+(a.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(a.body)+'</p><p class="muted">'+(a.published_at?'Publiée le '+new Date(a.published_at).toLocaleString("fr-FR"):'Créée le '+new Date(a.created_at).toLocaleString("fr-FR"))+' · Lien : '+esc(a.target_url||'/arsnh/espace-pedagogique.html')+'</p></article>').join("")||'<p class="muted">Aucune annonce publiée.</p>';
+ }catch(err){list.innerHTML='<div class="msg error">Chargement des annonces impossible : '+esc(err.message)+'</div>';}
+}
+$("announcementForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(profile?.role!=="admin"){notice("Action réservée à la Direction générale.","error");return;}
+ const title=$("announcementTitle").value.trim(),body=$("announcementBody").value.trim(),targetUrl=$("announcementUrl").value.trim()||"/arsnh/espace-pedagogique.html";
+ if(!title||!body){$("announcementNotice").innerHTML='<div class="msg error">Le titre et le message sont obligatoires.</div>';return;}
+ if(!targetUrl.startsWith("/")&&!targetUrl.startsWith("https://")){$("announcementNotice").innerHTML='<div class="msg error">Le lien doit commencer par / ou https://.</div>';return;}
+ const button=$("publishAnnouncement");button.disabled=true;button.textContent="Publication en cours…";
+ $("announcementNotice").innerHTML="";
+ try{
+  const {error}=await db.from("arsnh_announcements").insert({title,body,target_url:targetUrl,published:true});
+  if(error)throw error;
+  $("announcementForm").reset();$("announcementUrl").value="/arsnh/espace-pedagogique.html";
+  $("announcementNotice").innerHTML='<div class="msg success">Annonce publiée. La notification a été créée pour les apprenants actifs et transmise aux appareils abonnés.</div>';
+  await renderAnnouncementsAdmin();
+ }catch(err){$("announcementNotice").innerHTML='<div class="msg error">Publication impossible : '+esc(err.message)+'</div>';}
+ finally{button.disabled=false;button.textContent="Publier et notifier les apprenants";}
+});
 function renderAdminGrades(){
  const host=$("gradeRows");if(!host)return;
  const person=$("gradePersonFilter")?.value||"",module=$("gradeModuleFilter")?.value||"";
