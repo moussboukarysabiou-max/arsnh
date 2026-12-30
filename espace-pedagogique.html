@@ -250,12 +250,18 @@ let knownNotificationIds=new Set();
 let notificationHistoryLoaded=false;
 let notificationRealtimeChannel=null;
 let notificationPollHandle=null;
+function normalizeNotificationBody(body){
+ const value=String(body||"");
+ return value
+  .replace(/Son rôle apprenant est attribué automatiquement\s*;?\s*la confirmation de son e-mail reste nécessaire avant la connexion\.?/gi,"Son compte apprenant est activé automatiquement. Il peut se connecter avec son adresse e-mail et son mot de passe.")
+  .replace(/La confirmation de son e-mail reste nécessaire avant la connexion\.?/gi,"Son compte est activé automatiquement : aucune confirmation par e-mail n’est nécessaire pour les nouveaux comptes.");
+}
 function showNotificationWindow(n){
  const old=document.getElementById("arsnh-live-notice");if(old)old.remove();
  const panel=document.createElement("div");panel.id="arsnh-live-notice";panel.setAttribute("role","alert");
  panel.style.cssText="position:fixed;z-index:99999;right:18px;top:18px;max-width:min(420px,calc(100vw - 36px));background:#173b32;color:#fff;padding:18px 20px;border-radius:12px;box-shadow:0 10px 35px #0004;border-left:5px solid #d8a94e";
  const heading=document.createElement("strong");heading.textContent=n.title||"Notification ARSNH";
- const body=document.createElement("p");body.textContent=n.body||"Vous avez reçu une nouvelle notification.";body.style.cssText="margin:8px 0 12px;line-height:1.45";
+ const body=document.createElement("p");body.textContent=normalizeNotificationBody(n.body)||"Vous avez reçu une nouvelle notification.";body.style.cssText="margin:8px 0 12px;line-height:1.45";
  const close=document.createElement("button");close.type="button";close.textContent="Fermer";close.style.cssText="background:#fff;color:#173b32;margin:0";
  close.addEventListener("click",()=>panel.remove());panel.append(heading,body,close);document.body.appendChild(panel);
  window.setTimeout(()=>panel.remove(),12000);
@@ -282,7 +288,7 @@ async function loadNotifications(announceNew=false){
  box.innerHTML=[...groups.entries()].map(([category,items])=>{
   const pending=items.filter(n=>!n.read_at).length;
   return '<details class="module" open><summary style="cursor:pointer;font-weight:bold;color:var(--g)">'+esc(category)+' · '+items.length+' message(s)'+(pending?' · '+pending+' non lue(s)':'')+'</summary>'+
-   items.map(n=>'<article class="course"><div class="row"><strong>'+esc(n.title)+'</strong><span class="tag">'+(n.read_at?"LUE":"NON LUE")+'</span></div><p>'+esc(n.body)+'</p><p class="muted">'+new Date(n.created_at).toLocaleString("fr-FR")+'</p><div class="row">'+(n.target_url?'<a href="'+esc(n.target_url)+'" target="_blank" rel="noopener">Ouvrir</a>':'<span></span>')+'<div>'+(n.read_at?"":'<button class="secondary" data-notification-read="'+n.id+'" type="button">Marquer comme lue</button>')+'<button class="secondary" data-notification-delete="'+n.id+'" type="button" style="background:#fcebea;color:#8d2929">Supprimer</button></div></div></article>').join("")+'</details>';
+   items.map(n=>'<article class="course"><div class="row"><strong>'+esc(n.title)+'</strong><span class="tag">'+(n.read_at?"LUE":"NON LUE")+'</span></div><p>'+esc(normalizeNotificationBody(n.body))+'</p><p class="muted">'+new Date(n.created_at).toLocaleString("fr-FR")+'</p><div class="row">'+(n.target_url?'<a href="'+esc(n.target_url)+'" target="_blank" rel="noopener">Ouvrir</a>':'<span></span>')+'<div>'+(n.read_at?"":'<button class="secondary" data-notification-read="'+n.id+'" type="button">Marquer comme lue</button>')+'<button class="secondary" data-notification-delete="'+n.id+'" type="button" style="background:#fcebea;color:#8d2929">Supprimer</button></div></div></article>').join("")+'</details>';
  }).join("");
  box.querySelectorAll("button[data-notification-read]").forEach(button=>button.addEventListener("click",()=>markNotificationRead(button.dataset.notificationRead)));
  box.querySelectorAll("button[data-notification-delete]").forEach(button=>button.addEventListener("click",()=>deleteNotification(button.dataset.notificationDelete)));
