@@ -234,7 +234,7 @@ async function enableNativePush(){
   if(configResult.error||!configResult.data)throw new Error("La clé publique VAPID n’est pas encore configurée.");
   const registration=await navigator.serviceWorker.register("/arsnh/service-worker.js",{scope:"/arsnh/"});
   const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(configResult.data.vapid_public_key)});
-  const saved=await db.from("arsnh_push_subscriptions").upsert({user_id:user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()},{onConflict:"endpoint"});
+  const saved=await db.rpc("arsnh_register_push_subscription",{p_endpoint:subscription.endpoint,p_subscription:subscription.toJSON()});
   if(saved.error)throw saved.error;
   notice("Notifications activées sur cet appareil. Les alertes ARSNH pourront apparaître même lorsque le site est fermé, selon la prise en charge du navigateur et du système.","success");
  }catch(err){notice("Activation des notifications impossible : "+err.message,"error");}
