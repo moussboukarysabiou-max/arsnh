@@ -289,8 +289,8 @@ async function deleteNotification(id){
  if(!user||!id)return;
  if(!confirm("Supprimer définitivement cette notification de votre boîte ?"))return;
  try{
-  const {error}=await db.from("arsnh_notifications").delete().eq("id",id).eq("recipient_id",user.id);
-  if(error)throw error;
+  const {data,error}=await db.from("arsnh_notifications").delete().eq("id",id).eq("recipient_id",user.id).select("id");if(error)throw error;
+  if(!data?.length)throw new Error("Aucune notification supprimée : la règle de sécurité Supabase bloque cette opération.");
   await loadNotifications();notice("Notification supprimée de votre boîte.","success");
  }catch(err){notice("Suppression impossible : "+err.message,"error");}
 }
@@ -299,10 +299,11 @@ async function deleteAllNotifications(){
  if(!confirm("Supprimer définitivement toutes les notifications de votre propre boîte ? Cette action est irréversible."))return;
  const button=$("deleteAllNotifications");button.disabled=true;
  try{
-  const {error}=await db.from("arsnh_notifications").delete().eq("recipient_id",user.id);
-  if(error)throw error;
-  await loadNotifications();notice("Votre boîte de notifications a été vidée.","success");
- }catch(err){notice("Suppression globale impossible : "+err.message,"error");button.disabled=false;}
+  const {data,error}=await db.from("arsnh_notifications").delete().eq("recipient_id",user.id).select("id");if(error)throw error;
+  if(!data?.length)throw new Error("Aucune notification supprimée : vérifiez la règle de suppression personnelle dans Supabase.");
+  await loadNotifications();notice(data.length+" notification(s) supprimée(s) de votre boîte.","success");
+ }catch(err){notice("Suppression globale impossible : "+err.message,"error");}
+ finally{button.disabled=false;}
 }
 $("deleteAllNotifications").addEventListener("click",deleteAllNotifications);
 async function markNotificationRead(id){
@@ -377,7 +378,7 @@ async function renderAdminCatalog(){
   const [{data:rows,error},{data:mods,error:me},{data:materials,error:matError}]=await Promise.all([
    db.from("arsnh_courses").select("id,course_code,title,description,required_modules,published").order("course_code"),
    db.from("arsnh_course_modules").select("id,course_id,module_code,title,published").order("sequence_no"),
-   db.from("arsnh_course_materials").select("id,module_id,title,original_filename,file_size,created_at").order("created_at",{ascending:false})
+   db.from("arsnh_course_materials").select("id,course_id,module_id,title,original_filename,object_path,file_size,created_at").order("created_at",{ascending:false})
   ]);
   if(error)throw error;if(me)throw me;if(matError)throw matError;
   host.innerHTML=(rows||[]).map(c=>{
@@ -386,30 +387,39 @@ async function renderAdminCatalog(){
    const ready=list.length===c.required_modules&&list.length>0;
    const moduleRows=list.map(m=>{
     const docs=(materials||[]).filter(x=>x.module_id===m.id);
-    return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+(m.published?'Publié':'Brouillon')+' · '+docs.length+' document(s) associé(s)</p>'+(docs.length?docs.map(d=>'<p>📎 '+esc(d.title)+' — '+esc(d.original_filename)+' ('+(d.file_size/1048576).toFixed(2)+' Mo)</p>').join(''):'')+'<div class="upload-area"><label for="materialFile-'+m.id+'">1. Choisir le fichier (PDF, Word, Excel ou photo)</label><input class="material-file-input" id="materialFile-'+m.id+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.webp,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/jpeg,image/png,image/webp"><button type="button" onclick="uploadCourseMaterial(\''+c.id+'\',\''+m.id+'\')">Déposer le document</button></div>';
+    return '<div class="module"><strong>'+esc(m.module_code)+' — '+esc(m.title)+'</strong><p class="muted">'+(m.published?'Publié':'Brouillon')+' · '+docs.length+' document(s) associé(s)</p>'+(docs.length?docs.map(d=>'<p>📎 '+esc(d.original_filename)+' ('+(d.file_size/1048576).toFixed(2)+' Mo) <button class="secondary" type="button" onclick="deleteCourseMaterial(\''+d.id+'\',\''+String(d.object_path||'').replace(/'/g,'%27')+'\')">Supprimer</button></p>').join(''):'<p class="muted">Aucun document associé.</p>')+'</div>';
    }).join('');
-   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><div class="msg info"><strong>Dépôt de fichiers :</strong> les champs de sélection et les boutons d’envoi sont affichés ci-dessous pour chaque module.</div><details open><summary>Gérer les modules et leurs documents — '+list.length+' module(s)</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
+   const courseDocs=(materials||[]).filter(d=>list.some(m=>m.id===d.module_id));
+   const moduleOptions=list.map(m=>'<option value="'+m.id+'">'+esc(m.module_code)+' — '+esc(m.title)+'</option>').join('');
+   return '<article class="course"><div class="row"><div><div class="tag">'+esc(c.course_code)+'</div><h3>'+esc(c.title)+'</h3></div><span class="tag">'+(c.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(c.description||'')+'</p><p class="muted">'+list.length+' / '+c.required_modules+' contenus présents · '+list.filter(m=>m.published).length+' publiés</p><div class="upload-area"><h4>Déposer un document pour cette formation</h4><label for="materialModule-'+c.id+'">1. Choisir le module concerné</label><select id="materialModule-'+c.id+'">'+moduleOptions+'</select><label for="materialFile-'+c.id+'">2. Choisir le fichier (PDF, Word, Excel, PowerPoint, OpenDocument, TXT, CSV ou image — 20 Mo maximum)</label><input class="material-file-input" id="materialFile-'+c.id+'" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.jpg,.jpeg,.png,.webp"><button type="button" onclick="uploadCourseMaterial(\''+c.id+'\')">Ajouter le document</button></div><details><summary>Modules et documents déposés — '+list.length+' module(s), '+courseDocs.length+' fichier(s)</summary>'+moduleRows+'</details><button '+(!ready?'disabled':'')+' onclick="setCoursePublication(\''+c.id+'\','+(c.published?'false':'true')+')">'+(c.published?'Retirer de la publication':'Publier la formation et ses contenus')+'</button></article>';
   }).join('')||'<p>Aucune formation.</p>';
- }catch(err){host.innerHTML='<div class="msg error">'+esc(err.message)+'</div>';}
 }
-async function uploadCourseMaterial(courseId,moduleId){
- const input=$("materialFile-"+moduleId),file=input?.files?.[0];
+async function uploadCourseMaterial(courseId){
+ const moduleId=$("materialModule-"+courseId)?.value,input=$("materialFile-"+courseId),file=input?.files?.[0];
+ if(!moduleId){notice("Choisissez le module auquel rattacher le document.","error");return;}
  if(!file){notice("Choisissez d’abord un document à déposer.","error");return;}
- const allowed=new Set(["pdf","doc","docx","xls","xlsx","jpg","jpeg","png","webp"]);
  const ext=(file.name.split(".").pop()||"").toLowerCase();
- if(!allowed.has(ext)){notice("Format refusé. Formats acceptés : PDF, Word, Excel, JPG, PNG et WEBP.","error");return;}
+ const mimeByExt={pdf:"application/pdf",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",odt:"application/vnd.oasis.opendocument.text",ods:"application/vnd.oasis.opendocument.spreadsheet",odp:"application/vnd.oasis.opendocument.presentation",txt:"text/plain",csv:"text/csv",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"};
+ const mime=mimeByExt[ext];
+ if(!mime){notice("Format refusé. Formats acceptés : PDF, Word, Excel, PowerPoint, OpenDocument, TXT, CSV et images JPG/PNG/WEBP.","error");return;}
  if(file.size<=0||file.size>20*1024*1024){notice("Le fichier doit peser au maximum 20 Mo.","error");return;}
- const mimeByExt={pdf:"application/pdf",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"};
- const mime=mimeByExt[ext],safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-120);
- const token=(window.crypto?.randomUUID?.()||String(Date.now())),path=courseId+"/"+moduleId+"/"+token+"_"+safeName;
+ const safeName=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-120),token=(window.crypto?.randomUUID?.()||String(Date.now())),path=courseId+"/"+moduleId+"/"+token+"_"+safeName;
  try{
-  const {error:uploadError}=await db.storage.from("arsnh-course-materials").upload(path,file,{contentType:mime,upsert:false});
-  if(uploadError)throw uploadError;
+  const {error:uploadError}=await db.storage.from("arsnh-course-materials").upload(path,file,{contentType:mime,upsert:false});if(uploadError)throw uploadError;
   const {error:insertError}=await db.from("arsnh_course_materials").insert({course_id:courseId,module_id:moduleId,title:file.name,original_filename:file.name,object_path:path,mime_type:mime,file_size:file.size,uploaded_by:user.id});
   if(insertError){await db.storage.from("arsnh-course-materials").remove([path]);throw insertError;}
-  notice("Document déposé avec succès. Il sera accessible aux apprenants inscrits lorsque le module sera publié.","success");
-  await renderAdminCatalog();
+  notice("Document ajouté à la formation et associé au module choisi.","success");await renderAdminCatalog();
  }catch(err){notice("Dépôt impossible : "+err.message,"error");}
+}
+async function deleteCourseMaterial(id,path){
+ if(!["admin","department_manager"].includes(profile?.role)){notice("Suppression réservée à l’équipe pédagogique autorisée.","error");return;}
+ if(!confirm("Supprimer définitivement ce document pédagogique ?"))return;
+ try{
+  const {error:storageError}=await db.storage.from("arsnh-course-materials").remove([decodeURIComponent(path)]);if(storageError)throw storageError;
+  const {data,error}=await db.from("arsnh_course_materials").delete().eq("id",id).select("id");if(error)throw error;
+  if(!data?.length)throw new Error("La suppression de la fiche est bloquée par les autorisations Supabase.");
+  notice("Document supprimé.","success");await renderAdminCatalog();
+ }catch(err){notice("Suppression du document impossible : "+err.message,"error");}
 }
 async function renderAnnouncementsAdmin(){
  const list=$("announcementList");if(!list)return;
@@ -417,8 +427,17 @@ async function renderAnnouncementsAdmin(){
  try{
   const {data,error}=await db.from("arsnh_announcements").select("id,title,body,target_url,published,published_at,created_at").order("created_at",{ascending:false}).limit(30);
   if(error)throw error;
-  list.innerHTML=(data||[]).map(a=>'<article class="module"><div class="row"><strong>'+esc(a.title)+'</strong><span class="tag">'+(a.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(a.body)+'</p><p class="muted">'+(a.published_at?'Publiée le '+new Date(a.published_at).toLocaleString("fr-FR"):'Créée le '+new Date(a.created_at).toLocaleString("fr-FR"))+' · Lien : '+esc(a.target_url||'/arsnh/espace-pedagogique.html')+'</p></article>').join("")||'<p class="muted">Aucune annonce publiée.</p>';
+  list.innerHTML=(data||[]).map(a=>'<article class="module"><div class="row"><strong>'+esc(a.title)+'</strong><span class="tag">'+(a.published?'PUBLIÉE':'BROUILLON')+'</span></div><p>'+esc(a.body)+'</p><p class="muted">'+(a.published_at?'Publiée le '+new Date(a.published_at).toLocaleString("fr-FR"):'Créée le '+new Date(a.created_at).toLocaleString("fr-FR"))+' · Lien : '+esc(a.target_url||'/arsnh/espace-pedagogique.html')+'</p><button class="secondary" type="button" onclick="deleteAnnouncement(\''+a.id+'\')">Supprimer cette annonce</button></article>').join("")||'<p class="muted">Aucune annonce publiée.</p>';
  }catch(err){list.innerHTML='<div class="msg error">Chargement des annonces impossible : '+esc(err.message)+'</div>';}
+}
+async function deleteAnnouncement(id){
+ if(profile?.role!=="admin"){notice("Action réservée à la Direction générale.","error");return;}
+ if(!confirm("Supprimer cette annonce ? Les notifications déjà envoyées aux apprenants ne seront pas effacées."))return;
+ try{
+  const {data,error}=await db.from("arsnh_announcements").delete().eq("id",id).select("id");if(error)throw error;
+  if(!data?.length)throw new Error("Aucune annonce supprimée : vérifiez les autorisations Supabase.");
+  notice("Annonce supprimée. Les notifications déjà reçues restent dans les boîtes des apprenants.","success");await renderAnnouncementsAdmin();
+ }catch(err){notice("Suppression de l’annonce impossible : "+err.message,"error");}
 }
 $("announcementForm").addEventListener("submit",async event=>{
  event.preventDefault();
