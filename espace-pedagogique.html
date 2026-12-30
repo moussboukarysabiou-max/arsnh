@@ -81,12 +81,11 @@ img,svg,video{max-width:100%;height:auto}
 <form id="loginForm" onsubmit="return false;"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Saisir votre adresse e-mail" required>
 <label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="loginBtn" type="button" onclick="loginNow()">Se connecter</button></form>
-<button id="resendConfirmation" type="button" class="secondary" onclick="resendConfirmation()">Renvoyer l’e-mail de confirmation</button>
-<p class="muted">Si vous venez de créer votre compte, confirmez votre adresse e-mail avant de vous connecter. En cas de difficulté, utilisez le bouton ci-dessus.</p>
+<p class="muted">Votre compte est activé automatiquement après sa création. Connectez-vous avec votre adresse e-mail et votre mot de passe.</p>
 <hr>
 <div id="signupPanel">
 <h2>Pas encore de compte ?</h2>
-<p class="muted">Créez votre compte en quelques étapes, puis confirmez votre adresse e-mail pour accéder à votre espace.</p>
+<p class="muted">Créez votre compte et accédez directement à votre espace pédagogique.</p>
 <button type="button" class="secondary" id="showSignup">Créer un compte apprenant</button>
 </div>
 <form id="signupForm" class="hidden">
@@ -97,7 +96,7 @@ img,svg,video{max-width:100%;height:auto}
 <label for="signupPassword2">Confirmer le mot de passe</label><input id="signupPassword2" type="password" autocomplete="new-password" minlength="8" required>
 <button id="signupBtn" type="submit">Créer mon compte</button>
 <button type="button" class="secondary" id="cancelSignup">Retour à la connexion</button>
-<p class="muted">Votre rôle apprenant est attribué automatiquement. Il suffit de confirmer votre adresse e-mail pour vous connecter. Les droits administrateur restent réservés à la Direction générale.</p>
+<p class="muted">Votre rôle apprenant est attribué automatiquement et votre accès est activé sans validation manuelle. Les droits administrateur restent réservés à la Direction générale.</p>
 </form>
 </section>
 <section id="app" class="hidden">
@@ -154,11 +153,11 @@ $("signupForm").addEventListener("submit",async e=>{
  try{
   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://moussboukarysabiou-max.github.io/arsnh/espace-pedagogique.html"}});
   if(error)throw error;
-  if(data.session&&data.user){user=data.user;loginNotice("Compte apprenant créé. Votre accès est activé automatiquement après confirmation de votre adresse e-mail.","success");await initialize();}
+  if(data.session&&data.user){user=data.user;loginNotice("Votre compte apprenant est créé et activé. Vous accédez maintenant à votre espace.","success");await initialize();}
   else{
    $("signupForm").reset();$("signupForm").classList.add("hidden");$("signupPanel").classList.remove("hidden");$("loginForm").classList.remove("hidden");
    $("email").value=email;
-   loginNotice("Votre compte a été créé ! Ouvrez l’e-mail envoyé par ARSNH et cliquez sur « Confirmer mon adresse ». Ensuite, revenez ici et connectez-vous. Si le message n’arrive pas, utilisez « Renvoyer l’e-mail de confirmation ».","success");
+   loginNotice("Votre compte a été créé. Connectez-vous avec votre adresse e-mail et le mot de passe choisi. Si la connexion échoue, contactez la Direction ARSNH.","success");
   }
  }catch(err){loginNotice("Création du compte impossible : "+err.message);}
  finally{$("signupBtn").disabled=false;}
@@ -179,7 +178,7 @@ async function loginNow(){
  if(!email||!password){loginNotice("Veuillez saisir votre adresse e-mail et votre mot de passe.");return;}
  $("loginBtn").disabled=true;loginNotice("Connexion en cours…","info");
  try{if(!window.supabase?.createClient||!db)throw new Error("Le service sécurisé de connexion ne s’est pas chargé depuis les serveurs disponibles. Vérifiez votre connexion Internet ou réessayez dans quelques instants. Aucun compte n’a été modifié.");const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;if(!data?.user)throw new Error("Supabase n’a retourné aucun compte utilisateur.");user=data.user;await initialize();}
- catch(err){const detail=String(err?.message||err||"");if(/email not confirmed|email_not_confirmed/i.test(detail)){loginNotice("Votre adresse e-mail n’est pas encore confirmée. Ouvrez le message ARSNH ou cliquez sur « Renvoyer l’e-mail de confirmation ».");}else if(/invalid login credentials/i.test(detail)){loginNotice("Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants. Si votre compte vient d’être créé, confirmez d’abord votre adresse e-mail ou demandez un nouveau lien.");}else{loginNotice("Connexion impossible : "+detail);}}
+ catch(err){const detail=String(err?.message||err||"");if(/email not confirmed|email_not_confirmed/i.test(detail)){loginNotice("La connexion de ce compte nécessite encore une confirmation d’adresse e-mail. Contactez la Direction ARSNH pour assistance.");}else if(/invalid login credentials/i.test(detail)){loginNotice("Adresse e-mail ou mot de passe incorrect. Vérifiez vos identifiants ou contactez la Direction ARSNH si le problème persiste.");}else{loginNotice("Connexion impossible : "+detail);}}
  finally{$("loginBtn").disabled=false;}
 }
 async function logout(){if(notificationPollHandle)window.clearInterval(notificationPollHandle);notificationPollHandle=null;if(notificationRealtimeChannel){await db.removeChannel(notificationRealtimeChannel);notificationRealtimeChannel=null;}knownNotificationIds=new Set();notificationHistoryLoaded=false;await db.auth.signOut();user=null;profile=null;$("app").classList.add("hidden");$("login").classList.remove("hidden");$("logout").classList.add("hidden");$("password").value="";}
