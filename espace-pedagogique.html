@@ -284,6 +284,7 @@ async function initialize(){
   $("notificationsPanel").classList.remove("hidden");
   knownNotificationIds=new Set();notificationHistoryLoaded=false;
   await loadNotifications();
+  await restoreExistingPushSubscription();
   startNotificationMonitoring();
   if(r.role==="admin")await loadAccountRequests();
   await loadDashboard();
@@ -416,6 +417,29 @@ function urlBase64ToUint8Array(value){
  const padding="=".repeat((4-value.length%4)%4),raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
  return Uint8Array.from(Array.from(raw).map(c=>c.charCodeAt(0)));
 }
+// Restaure silencieusement un abonnement déjà autorisé sur cet appareil.
+// Aucune demande d'autorisation n'est déclenchée ici : le premier accord reste une action explicite de l'utilisateur.
+async function restoreExistingPushSubscription(){
+ try{
+  if(!user?.id||!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return false;
+  if(Notification.permission!=="granted")return false;
+  const configResult=await db.from("arsnh_push_public_config").select("vapid_public_key").limit(1).maybeSingle();
+  if(configResult.error||!configResult.data?.vapid_public_key)return false;
+  const registration=await navigator.serviceWorker.register("/arsnh/service-worker.js",{scope:"/arsnh/"});
+  await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription();
+  if(!subscription)return false;
+  const saved=await db.rpc("arsnh_register_push_subscription",{p_endpoint:subscription.endpoint,p_subscription:subscription.toJSON()});
+  if(saved.error)throw saved.error;
+  const button=$("enablePush");
+  if(button){button.textContent="Notifications activées sur cet appareil";button.title="Cet appareil est déjà abonné aux notifications ARSNH.";}
+  return true;
+ }catch(error){
+  console.warn("ARSNH : restauration de l'abonnement push différée.",error);
+  return false;
+ }
+}
+
 async function enableNativePush(){
  const button=$("enablePush");
  if(button)button.disabled=true;
