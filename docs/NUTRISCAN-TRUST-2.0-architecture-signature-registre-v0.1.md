@@ -27,6 +27,8 @@ Le paquet v2 est un objet JSON avec les champs :
 
 Les octets du fichier source et le journal TRACE complet peuvent être joints au paquet selon le niveau de confidentialité. Le paquet ne doit pas contenir automatiquement des données individuelles sensibles.
 
+Schéma JSON initial du paquet : [`docs/schemas/nutriscan-trust-proof-v2.schema.json`](schemas/nutriscan-trust-proof-v2.schema.json). Ce schéma contrôle la structure, pas la validité cryptographique.
+
 ## 3. Algorithme cryptographique proposé
 
 - Hachage : SHA-256.
