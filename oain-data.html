@@ -105,6 +105,7 @@
       <a href="data-hub.html">Data Hub</a>
       <a href="oain-dashboard.html">Tableau de bord</a>
       <a href="#laboratoire-veille">Laboratoire de veille</a>
+      <a href="#moteur-alertes">Moteur d’alertes</a>
       <a href="laboratoire-donnees.html">Analyse statistique</a>
     </nav>
   </div>
@@ -553,7 +554,7 @@
      if(seen.has(r.year))alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Doublon pays-indicateur-année',detail:'Plusieurs observations existent pour la même clé; vérifier source et niveau géographique.',priority:'À vérifier',source:r.source});
      seen.add(r.year);
      if(i){const p=series[i-1],gap=r.year-p.year;if(gap>1)alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Année(s) manquante(s)',detail:(gap-1)+' année(s) entre '+p.year+' et '+r.year+'.',priority:'Information',source:r.source});
-      if(gap===1&&p.value!==0){const change=((r.value-p.value)/Math.abs(p.value))*100;if(Math.abs(change)>=threshold)alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Variation annuelle importante',detail=(change>0?'+':'')+change.toFixed(1)+' % entre '+p.year+' et '+r.year+'.',priority:'À vérifier',source:r.source});}
+      if(gap===1&&p.value!==0){const change=((r.value-p.value)/Math.abs(p.value))*100;if(Math.abs(change)>=threshold)alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Variation annuelle importante',detail:(change>0?'+':'')+change.toFixed(1)+' % entre '+p.year+' et '+r.year+'.',priority:'À vérifier',source:r.source});}
      }
     });
    });
