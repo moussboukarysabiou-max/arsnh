@@ -26,7 +26,7 @@ Date de contrôle : 2027-01-01
 - Le test avec un compte authentifié réel n'a pas été exécuté : les parcours de connexion, création de projet, invitation, lecture/écriture selon chaque rôle et export restent à valider dans le navigateur.
 - La déduplication est fondée sur une correspondance DOI normalisée. Elle ne détecte pas les doublons sans DOI ou les variantes bibliographiques sans DOI.
 - Le formulaire d'extraction et celui d'évaluation critique affichent l'historique des versions, mais l'interface actuelle ne propose pas encore un affichage détaillé comparatif des contenus JSON par version.
-- Les liens entre une affirmation rédigée dans un rapport et un passage précis d'une source ne sont pas encore modélisés comme des objets de première classe. Le champ de localisation de source est un repère textuel, pas une preuve de citation vérifiée.
+- Le Passeport de preuve est maintenant intégré à la page et au schéma. La localisation et l'extrait sont enregistrés ; la vérification humaine reste une validation documentaire par un chercheur, elle ne garantit pas à elle seule l'exactitude de l'affirmation.
 - Le calcul du résumé PRISMA doit être confronté à des jeux de tests contrôlés, notamment pour les décisions discordantes, les arbitrages et les étapes titre/résumé et texte intégral.
 - Le flux d'invitation suppose que le collaborateur possède déjà un compte ARSNH confirmé.
 - Les exports JSON/CSV doivent faire l'objet d'un test réel avec plusieurs rôles afin de confirmer les droits d'accès et la complétude des données.
@@ -41,6 +41,14 @@ Date de contrôle : 2027-01-01
 6. Enregistrer deux versions d'extraction et d'évaluation, puis contrôler leur historique et leurs localisateurs.
 7. Exporter le dossier et vérifier qu'aucune donnée d'un autre projet n'est présente.
 8. Supprimer le projet de test uniquement après validation, selon une procédure de conservation approuvée.
+
+## Mise à jour du 1er janvier 2027
+
+- Onglet « Passeport de preuve » intégré à `arsnh-evidence-africa.html`.
+- Formulaires de création d'affirmation et d'association à une référence, avec localisation obligatoire.
+- Approbation/rejet et validation humaine limités côté interface et côté base au propriétaire ou à l'arbitre.
+- Les nouvelles tables sont incluses dans l'export JSON du projet.
+- Vérification du HTML public en direct : onglet, panneau et formulaires retrouvés dans la page publiée. Cette vérification ne remplace pas un test d'authentification ni une écriture réelle.
 
 ## Statut
 
