@@ -124,9 +124,9 @@ $('analyze').addEventListener('click',()=>{
 });
 $('scoreInputs').innerHTML=dims.map(([k,l])=>'<label for="s_'+k+'">'+l+( [ 'provenance','periode','geographie','verification'].includes(k)?' <span class="pill warn">critique</span>':'')+'</label><select id="s_'+k+'"><option value="NA">Non évalué / N.A.</option><option value="0">0 — Insuffisant</option><option value="1">1 — Partiel</option><option value="2">2 — Satisfaisant</option></select>').join('');
 $('calcIre').addEventListener('click',()=>{
- const vals=dims.map(([k,l,critical])=>({key:k,label:l,critical,value:$('s_'+k).value}));const applicable=vals.filter(x=>x.value!=='NA'),criticalMissing=vals.filter(x=>x.critical&&x.value==='NA'),n=applicable.length,sum=applicable.reduce((a,x)=>a+Number(x.value),0);
+ const vals=dims.map(([k,l,critical])=>({key:k,label:l,critical,value:$('s_'+k).value}));const applicable=vals.filter(x=>x.value!=='NA'),criticalMissing=vals.filter(x=>x.critical&&(x.value==='NA'||x.value==='0')),n=applicable.length,sum=applicable.reduce((a,x)=>a+Number(x.value),0);
  const blocked=n<5||criticalMissing.length>0;const score=blocked?null:Math.round(100*sum/(2*n)*10)/10;
- ire={sourceName:$('sourceName').value,sourceUrl:$('sourceUrl').value,dimensions:vals,applicable:n,criticalMissing:criticalMissing.map(x=>x.label),score,blocked,interpretation:blocked?'Non interprétable — métadonnées critiques absentes ou moins de cinq dimensions évaluées.':'Score descriptif de documentation, non validation de la qualité intrinsèque.'};
+ ire={sourceName:$('sourceName').value,sourceUrl:$('sourceUrl').value,dimensions:vals,applicable:n,criticalMissing:criticalMissing.map(x=>x.label),score,blocked,interpretation:blocked?'Non interprétable — métadonnées critiques absentes/insuffisantes ou moins de cinq dimensions évaluées.':'Score descriptif de documentation, non validation de la qualité intrinsèque.'};
  $('ireResult').innerHTML=blocked?'<span class="pill bad">IRE non calculable</span><p>'+esc(ire.interpretation)+'</p>':'<strong>IRE : '+score+'/100</strong><p>'+esc(ire.interpretation)+'</p><p class="small">'+n+' dimensions évaluées. Le score ne doit pas être comparé entre sources sans protocole harmonisé.</p>';
  renderMatrix();
 });
