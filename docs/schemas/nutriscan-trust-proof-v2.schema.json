@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://moussboukarysabiou-max.github.io/arsnh/docs/schemas/nutriscan-trust-proof-v2.schema.json",
+  "title": "NUTRISCAN TRUST Proof v2",
+  "description": "Schema de conception pour un paquet de preuve signé. Ce schéma ne vérifie ni les hashes ni la signature cryptographique.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "createdAtClient", "source", "trace", "method", "signer", "signature"],
+  "properties": {
+    "schema": { "const": "nutriscan.trust-proof.v2" },
+    "createdAtClient": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fileName", "sizeBytes", "sha256"],
+      "properties": {
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "mediaType": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "sha256"],
+      "properties": {
+        "schema": { "const": "nutriscan.trace-ledger.v1" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["productVersion", "methodVersion", "parameters"],
+      "properties": {
+        "productVersion": { "type": "string", "minLength": 1 },
+        "methodVersion": { "type": "string", "minLength": 1 },
+        "parameters": { "type": "object" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "signer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["keyId", "algorithm", "publicKeyFingerprint", "publicKey"],
+      "properties": {
+        "keyId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "algorithm": { "const": "Ed25519" },
+        "publicKeyFingerprint": { "$ref": "#/$defs/sha256" },
+        "publicKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "organizationClaim": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["encoding", "value", "signedManifest"],
+      "properties": {
+        "encoding": { "const": "base64url" },
+        "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "signedManifest": { "type": "object" }
+      }
+    },
+    "attachments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "traceLedger": { "type": "object" }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}
