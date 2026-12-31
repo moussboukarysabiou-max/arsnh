@@ -11,9 +11,9 @@ TRUST ajoute des empreintes SHA-256 au dossier TRACE pour faciliter la comparais
 ## 2. Fonctionnement implémenté
 
 À la demande de l'utilisateur, le navigateur :
-1. construit le dossier TRACE de la session ;
-2. construit une représentation JSON des en-têtes et lignes CSV décodées ;
-3. calcule une empreinte SHA-256 de cette représentation UTF-8 ;
+1. lit les octets exacts du fichier sélectionné (ou génère les octets UTF-8 de l'exemple intégré) ;
+2. construit le dossier TRACE de la session ;
+3. calcule une empreinte SHA-256 des octets du fichier source ;
 4. calcule une empreinte SHA-256 du JSON TRACE exact ;
 5. exporte un fichier JSON regroupant la preuve et le dossier TRACE.
 
@@ -21,10 +21,10 @@ Le calcul utilise l'API Web Crypto (`crypto.subtle.digest`) et nécessite un con
 
 ## 3. Portée exacte des empreintes
 
-- `sourceContentUtf8` : empreinte du contenu CSV après décodage puis sérialisation JSON des en-têtes et lignes. **Ce n'est pas l'empreinte binaire du fichier original.**
+- `sourceFileBytes` : empreinte SHA-256 des octets exacts du fichier sélectionné et lus par le navigateur. Pour l'exemple intégré, les octets UTF-8 sont générés dans le navigateur.
 - `traceLedgerUtf8` : empreinte du texte JSON TRACE tel qu'il est produit lors de l'export.
 
-Pour vérifier une empreinte, il faut reconstruire exactement la représentation définie, puis recalculer SHA-256. Un changement de formatage JSON peut changer l'empreinte même si les données logiques paraissent identiques.
+Pour vérifier l'empreinte source, recalculer SHA-256 sur les octets du fichier original. Pour l'empreinte TRACE, recalculer sur le texte JSON exact fourni dans le dossier. Un changement de formatage JSON peut changer l'empreinte TRACE même si les données logiques paraissent identiques.
 
 ## 4. Ce que TRUST ne prouve pas
 
@@ -58,7 +58,7 @@ Les contrôles automatisés statiques ne remplacent pas ces essais manuels.
 
 ## 7. Étapes ultérieures
 
-Avant d'envisager une preuve opposable ou un service multi-utilisateur : hacher les octets exacts du fichier d'origine, définir une sérialisation canonique versionnée, signer avec des clés protégées, gérer révocation et rotation des clés, établir un horodatage fiable, conserver les preuves dans un stockage contrôlé et faire auditer la sécurité et le cadre juridique.
+Avant d'envisager une preuve opposable ou un service multi-utilisateur : définir une sérialisation canonique versionnée, signer avec des clés protégées, gérer révocation et rotation des clés, établir un horodatage fiable, conserver les preuves dans un stockage contrôlé et faire auditer la sécurité et le cadre juridique.
 
 ## 8. Propriété intellectuelle
 
