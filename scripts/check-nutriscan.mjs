@@ -25,4 +25,5 @@ assert.match(main, /URL\.createObjectURL/);
 assert.match(main, /exportCsv/);
 assert.match(passport, /required/);
 assert.match(passport, /new Date/);
-console.log('OK garde-fous SVN, cas MAD nul, exports CSV/JSON et champs requis du passeport.');\nconsole.log('OK intégration passeport/IFANT, export JSON et traitement local sans requête réseau.');
+console.log('OK garde-fous SVN, cas MAD nul, exports CSV/JSON et champs requis du passeport.');
+console.log('OK intégration passeport/IFANT, export JSON et traitement local sans requête réseau.');
