@@ -22,7 +22,7 @@
  * GET  /capabilities
  */
 
-const VERSION = "8.5";
+const VERSION = "8.6";
 const SERVICE = "ARSNH-ACSP";
 
 const STAGES = {
@@ -1010,13 +1010,17 @@ async function callGemini(env, prompt) {
       );
     }
 
-    if (response.status === 429) {
-      throw new Error(
-        "Limite d'utilisation Gemini atteinte. Réessaie ultérieurement."
-      );
-    }
-
-    throw new Error(apiMessage.slice(0, 500));
+    const providerMessage = String(apiMessage || "Message fournisseur indisponible.")
+      .replace(/AIza[0-9A-Za-z_-]{20,}/g, "[MASQUÉ]")
+      .slice(0, 700);
+    const diagnostic = new Error(
+      `Gemini HTTP ${response.status} | modèle=${model} | ${providerMessage}`
+    );
+    diagnostic.name = "GeminiProviderError";
+    diagnostic.code = response.status === 429 ? "GEMINI_QUOTA_OR_RATE_LIMIT" : "GEMINI_HTTP_ERROR";
+    diagnostic.httpStatus = response.status;
+    diagnostic.model = model;
+    throw diagnostic;
   }
 
   const answer = (data?.candidates?.[0]?.content?.parts || [])
@@ -1484,13 +1488,32 @@ export default {
         for (const [key, value] of Object.entries(headers)) responseHeaders.set(key, value);
         return new Response(response.body, { status: response.status, headers: responseHeaders });
       } catch (error) {
-        const message = String(error?.message || "");
+        const requestId = request.headers.get("cf-ray") || crypto.randomUUID();
+        const message = String(error?.message || "Erreur inconnue").slice(0, 900);
+        const diagnostic = {
+          requestId,
+          route: "/api/agent",
+          version: VERSION,
+          errorName: String(error?.name || "Error").slice(0, 100),
+          errorCode: String(error?.code || "UNCLASSIFIED").slice(0, 100),
+          httpStatus: Number.isInteger(error?.httpStatus) ? error.httpStatus : null,
+          model: String(error?.model || "").slice(0, 100),
+          message
+        };
+        // Journalisation sans clé API, URL contenant la clé, prompt ni données personnelles.
+        console.error("[ARSNH_AGENT_ERROR]", JSON.stringify(diagnostic));
         return json({
           success: false,
           service: SERVICE,
           version: VERSION,
           mode: "agent",
-          error: message.slice(0, 700) || "Une erreur inattendue est survenue pendant l'exécution de la mission."
+          error: message || "Une erreur inattendue est survenue pendant l'exécution de la mission.",
+          requestId,
+          diagnostic: {
+            code: diagnostic.errorCode,
+            httpStatus: diagnostic.httpStatus,
+            model: diagnostic.model || null
+          }
         }, 500, headers);
       }
     }
