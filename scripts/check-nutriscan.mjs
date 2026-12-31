@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const files = ['nutriscan-africa.html', 'nutriscan-passeport-preuve.html', 'nutriscan-trust-verifier.html'];
+const files = ['nutriscan-africa.html', 'nutriscan-passeport-preuve.html', 'nutriscan-trust-verifier.html', 'nutriscan-trust-v2.html'];
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const blocks = [...html.matchAll(/<script>([\s\S]*?)<\/script>/gi)];
@@ -9,7 +9,7 @@ for (const file of files) {
   for (const [, source] of blocks) new vm.Script(source, { filename: file });
   console.log('OK syntaxe JavaScript : ' + file);
 }
-const main = readFileSync(files[0], 'utf8'), passport = readFileSync(files[1], 'utf8'), verifier = readFileSync(files[2], 'utf8');
+const main = readFileSync(files[0], 'utf8'), passport = readFileSync(files[1], 'utf8'), verifier = readFileSync(files[2], 'utf8'), signer = readFileSync(files[3], 'utf8');
 const traceSpec = readFileSync('docs/NUTRISCAN-TRACE-specification-fonctionnelle-v0.1.md', 'utf8');
 const trustSpec = readFileSync('docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md', 'utf8');
 const benchmark = readFileSync('docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv', 'utf8');
@@ -35,3 +35,18 @@ assert.match(verifier, /MAX=50\*1024\*1024/); assert.match(verifier, /Aucune don
 assert.doesNotMatch(verifier, /\bfetch\s*\(|XMLHttpRequest|sendBeacon/); assert.match(verifier, /ne constitue pas une authentification ni une certification/);
 console.log('OK garde-fous SVN, passeport, TRACE, preuve SHA-256 et vérificateur local.');
 console.log('OK jeu synthétique : 4 scénarios, 42 observations.');
+
+assert.match(signer, /Ed25519/);
+assert.match(signer, /PBKDF2/);
+assert.match(signer, /AES-GCM/);
+assert.match(signer, /310000/);
+assert.match(signer, /nutriscan\.trust-proof\.v2/);
+assert.match(signer, /crypto\.subtle\.sign/);
+assert.match(signer, /sourceFileBytes/);
+assert.match(signer, /traceLedgerUtf8/);
+assert.match(verifier, /crypto\.subtle\.verify/);
+assert.match(verifier, /nutriscan\.trust-manifest\.v2/);
+assert.match(verifier, /trustedFp/);
+assert.doesNotMatch(signer, /\\bfetch\\s*\\(|XMLHttpRequest|sendBeacon/);
+assert.doesNotMatch(verifier, /\\bfetch\\s*\\(|XMLHttpRequest|sendBeacon/);
+console.log('OK TRUST v2 : coffre chiffré, signature Ed25519, contrôle indépendant et empreinte de confiance.');
