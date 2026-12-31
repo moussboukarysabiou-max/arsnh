@@ -186,6 +186,36 @@
     <p style="margin-top:17px;font-size:12px;color:var(--muted)">Consulter aussi le <a href="observatoire-donnees-afrique.html">répertoire documentaire ARSNH</a>, le <a href="catalogue-pays-enquetes.html">catalogue des pays et enquêtes</a> et le <a href="referentiel-indicateurs-nutrition.html">référentiel des indicateurs nutritionnels</a>.</p>
   </section>
 
+  <section class="section" id="passeport-indicateur" aria-labelledby="passport-title">
+    <div class="section-head"><span class="kicker">Innovation · Traçabilité scientifique</span><h2 id="passport-title">Passeport de traçabilité d’un indicateur</h2><p class="lead">Créez une fiche structurée pour documenter l’origine et les caractéristiques d’un indicateur avant toute intégration dans OAIN DATA.</p></div>
+    <div class="panel">
+      <div class="notice"><strong>Mode local de préparation.</strong> Les informations restent dans le navigateur et sont exportées en JSON. Elles ne sont ni envoyées à Supabase ni publiées automatiquement. Toute fiche porte le statut « draft » ; seule une revue scientifique formelle peut autoriser une validation.</div>
+      <form id="oainPassportForm">
+        <div class="principles">
+          <div><label for="opCountry">Pays (code ISO3)</label><input id="opCountry" name="country_iso3" required pattern="[A-Za-z]{3}" maxlength="3" placeholder="NER"></div>
+          <div><label for="opIndicator">Nom de l’indicateur</label><input id="opIndicator" name="indicator_name" required maxlength="180" placeholder="Prévalence du retard de croissance"></div>
+          <div><label for="opYear">Année de référence</label><input id="opYear" name="reference_year" type="number" required min="1900" max="2200" placeholder="2024"></div>
+          <div><label for="opGeo">Niveau géographique</label><select id="opGeo" name="geographic_level" required><option value="">Sélectionner…</option><option>National</option><option>Régional</option><option>District</option><option>Commune</option><option>Autre / à préciser</option></select></div>
+          <div><label for="opPopulation">Population cible</label><input id="opPopulation" name="population_group" required maxlength="220" placeholder="Enfants de moins de 5 ans"></div>
+          <div><label for="opValue">Valeur publiée</label><input id="opValue" name="value" type="number" step="any" placeholder="Laisser vide si non publiée"></div>
+          <div><label for="opUnit">Unité</label><input id="opUnit" name="unit" maxlength="60" placeholder="%, mg/dL, nombre…"></div>
+          <div><label for="opType">Type d’estimation</label><select id="opType" name="estimate_type"><option value="">Non précisé</option><option>Prévalence</option><option>Moyenne</option><option>Effectif</option><option>Taux</option><option>Autre</option></select></div>
+          <div><label for="opNumerator">Numérateur (si applicable)</label><input id="opNumerator" name="numerator" type="number" min="0" step="any"></div>
+          <div><label for="opDenominator">Dénominateur (si applicable)</label><input id="opDenominator" name="denominator" type="number" min="0" step="any"></div>
+          <div><label for="opLower">Borne inférieure IC</label><input id="opLower" name="ci_lower" type="number" step="any"></div>
+          <div><label for="opUpper">Borne supérieure IC</label><input id="opUpper" name="ci_upper" type="number" step="any"></div>
+          <div><label for="opSource">Titre de la source primaire</label><input id="opSource" name="source_title" required maxlength="240" placeholder="Rapport, enquête ou base officielle"></div>
+          <div><label for="opPubYear">Année de publication</label><input id="opPubYear" name="publication_year" type="number" min="1900" max="2200"></div>
+          <div><label for="opUrl">URL de la source</label><input id="opUrl" name="source_url" type="url" required maxlength="1000" placeholder="https://…"></div>
+          <div><label for="opMethod">Méthode / version méthodologique</label><input id="opMethod" name="methodology_version" maxlength="180" placeholder="Référence et version du standard"></div>
+        </div>
+        <label for="opNotes">Limites, couverture et notes de vérification</label><textarea id="opNotes" name="notes" rows="4" maxlength="3000" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit" placeholder="Couverture, pondérations, limites, ruptures de série…"></textarea>
+        <div class="actions"><button class="btn btn-primary" type="submit" style="border:0;cursor:pointer">Générer le passeport JSON</button><button class="btn" type="reset" style="background:#edf3ed;color:var(--g);border:0">Effacer le formulaire</button></div>
+      </form>
+      <p id="opStatus" role="status" aria-live="polite" style="font-size:13px;color:var(--muted);margin-top:14px">Aucun passeport généré.</p>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="etat-title">
     <div class="section-head">
       <span class="kicker">Transparence du développement</span>
@@ -226,6 +256,30 @@
     <div>Version publique de présentation · 24 décembre 2026 · <a href="index.html" style="color:#f0d79f">Retour à l'ARSNH</a></div>
   </div>
 </footer>
+<script>
+(()=>{
+ const form=document.getElementById('oainPassportForm');if(!form)return;
+ const status=document.getElementById('opStatus');
+ form.addEventListener('submit',event=>{
+  event.preventDefault();if(!form.reportValidity())return;
+  const data=Object.fromEntries(new FormData(form).entries());
+  ['reference_year','publication_year','value','numerator','denominator','ci_lower','ci_upper'].forEach(k=>{if(data[k]==='')delete data[k];else if(data[k]!==undefined)data[k]=Number(data[k]);});
+  data.country_iso3=String(data.country_iso3||'').toUpperCase();
+  if(data.denominator!==undefined&&data.denominator<=0){status.textContent='Le dénominateur doit être strictement positif.';return;}
+  if(data.numerator!==undefined&&data.denominator!==undefined&&data.numerator>data.denominator){status.textContent='Le numérateur ne peut pas dépasser le dénominateur.';return;}
+  if(data.ci_lower!==undefined&&data.ci_upper!==undefined&&data.ci_lower>data.ci_upper){status.textContent='La borne inférieure ne peut pas dépasser la borne supérieure.';return;}
+  let source;try{source=new URL(data.source_url)}catch(e){status.textContent='URL de source invalide.';return;}
+  if(source.protocol!=='https:'){status.textContent='Utilisez une URL HTTPS pour la source primaire.';return;}
+  Object.assign(data,{schema:'ARSNH-OAIN-indicator-passport',schema_version:'1.0.0',record_status:'draft',created_at:new Date().toISOString(),validation_note:'Fiche préparatoire non validée. Une revue documentaire et scientifique indépendante est requise.'});
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  const code=data.country_iso3+'_'+String(data.indicator_name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50);
+  a.href=url;a.download='ARSNH-OAIN-passeport-'+code+'-'+data.reference_year+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  status.textContent='Passeport JSON généré et téléchargé. Statut : draft — aucune validation ni publication automatique.';
+ });
+ form.addEventListener('reset',()=>{status.textContent='Formulaire réinitialisé. Aucun passeport généré.';});
+})();
+</script>
+
 <script src="/arsnh/navigation-retour.js?v=1" defer></script>
 </body>
 </html>
