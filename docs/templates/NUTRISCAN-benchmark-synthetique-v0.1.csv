@@ -1,0 +1,43 @@
+indicateur;date;valeur;territoire;source
+Prévalence malnutrition aiguë globale;2025-01-01;8.1;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-02-01;8.2;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-03-01;8;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-04-01;8.3;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-05-01;8.1;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-06-01;8.2;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-07-01;8.4;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-08-01;8.1;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-09-01;8.2;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-10-01;8;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-11-01;8.3;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-12-01;8.2;Territoire A — série stable;SYNTHETIQUE — scénario stable
+Prévalence malnutrition aiguë globale;2025-01-01;7.9;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-02-01;8.1;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-03-01;8;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-04-01;8.2;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-05-01;8.1;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-06-01;8;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-07-01;8.2;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-08-01;8.1;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-09-01;8;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-10-01;15.8;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-11-01;8.2;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-12-01;8.1;Territoire B — anomalie isolée;SYNTHETIQUE — anomalie isolée injectée
+Prévalence malnutrition aiguë globale;2025-01-01;9.1;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-02-01;9;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-03-01;9.2;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-04-01;9.1;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-05-01;9.3;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-06-01;9;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-07-01;9.2;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-08-01;9.1;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-09-01;9;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-10-01;;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-11-01;9.2;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-12-01;9.1;Territoire C — donnée manquante;SYNTHETIQUE — une observation manquante
+Prévalence malnutrition aiguë globale;2025-01-01;6.1;Territoire D — série courte;SYNTHETIQUE — seulement six observations
+Prévalence malnutrition aiguë globale;2025-02-01;6.3;Territoire D — série courte;SYNTHETIQUE — seulement six observations
+Prévalence malnutrition aiguë globale;2025-03-01;6.2;Territoire D — série courte;SYNTHETIQUE — seulement six observations
+Prévalence malnutrition aiguë globale;2025-04-01;6.4;Territoire D — série courte;SYNTHETIQUE — seulement six observations
+Prévalence malnutrition aiguë globale;2025-05-01;6.3;Territoire D — série courte;SYNTHETIQUE — seulement six observations
+Prévalence malnutrition aiguë globale;2025-06-01;6.2;Territoire D — série courte;SYNTHETIQUE — seulement six observations
