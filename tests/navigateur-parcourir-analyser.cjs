@@ -79,8 +79,8 @@ async function main() {
   await test("Précontrôle OAIN : import, contrôle et rapport", async () => {
     await page.goto(BASE + "/oain-precontrole-import.html");
     const csv = [
-      "country_iso3,indicator_code,reference_year,value,unit,value_status,source_reference",
-      "NER,WHZ_LT2SD,2024,12.5,%,available,Source officielle test"
+      "country_iso3,indicator_code,reference_year,geographic_level,geographic_name,estimate_type,value,unit,numerator,denominator,ci_lower,ci_upper,is_weighted,methodology_version,value_status,source_reference",
+      "NER,WASTING_U5,2024,national,,prevalence,12.5,Pourcentage,,,,,,WHO-CGS-2006,available,TEST AUTOMATISE FICTIF — NE PAS UTILISER COMME DONNEE SCIENTIFIQUE"
     ].join("\n");
     await page.locator("#file").setInputFiles({
       name: "oain-test.csv",
