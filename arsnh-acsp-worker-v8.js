@@ -22,7 +22,7 @@
  * GET  /capabilities
  */
 
-const VERSION = "8.2";
+const VERSION = "8.3";
 const SERVICE = "ARSNH-ACSP";
 
 const STAGES = {
@@ -1244,7 +1244,9 @@ async function handleAssist(request, env) {
 
 function wantsLiteratureSearch(task, explicitQuery) {
   if (explicitQuery) return true;
-  return /bibliograph|litt[eé]rature|articles? scientifique|pubmed|europe pmc|crossref|doi|revue de la litt[eé]rature|[eé]tat de l'art|document[eé]s?|sources?|r[eé]f[eé]rences?|preuves? scientifiques|donn[eé]es [eé]pid[eé]miologiques|publications?|[eé]tudes? (sur|de|concernant)|recherche documentaire/i.test(task);
+  // Les missions scientifiques et d'innovation doivent déclencher la recherche
+  // même si l'utilisateur ne prononce pas les mots « bibliographie » ou « sources ».
+  return /bibliograph|litt[eé]rature|articles? scientifique|pubmed|europe pmc|crossref|doi|revue de la litt[eé]rature|[eé]tat de l'art|document[eé]s?|sources?|r[eé]f[eé]rences?|preuves? scientifiques|donn[eé]es [eé]pid[eé]miologiques|publications?|[eé]tudes? (sur|de|concernant)|recherche documentaire|farine|nutrition|aliment|compl[eé]ment|moringa|baobab|ni[eé]b[eé]|sorgho|millet|c[eé]r[eé]ale|l[eé]gumineuse|formul(er|ation)|d[eé]velopp(er|ement)|[eé]valu(er|ation)|exp[eé]riment|prototype|proc[eé]d[eé]|fortifi|micronutriment|malnutrition|sant[eé] publique|protocole|faisabilit[eé]|innovation/i.test(task);
 }
 
 function buildAgentPrompt({ task, context, history, sources, executedActions, literatureSummary }) {
