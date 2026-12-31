@@ -38,4 +38,4 @@ Un paquet peut être intègre et signé tout en contenant des données erronées
 - Faire examiner les obligations applicables dans chaque pays d'exploitation.
 
 ## Décision de sécurité
-La version v1 est une preuve d'intégrité locale, pas un service de certification. TRUST 2.0 reste en conception jusqu'à réalisation et audit des mécanismes de signature, vérification, révocation et gouvernance.
+La version v1 est une preuve d'intégrité locale. TRUST 2.0 dispose d'un prototype expérimental local de signature Ed25519 et de vérification indépendante ; il n'est pas certifié et n'a pas encore subi de recette navigateur multi-plateforme ni d'audit de sécurité. Le schéma du registre privé est une proposition documentaire non déployée : aucune identité n'est vérifiée, aucune révocation effective ni aucun checkpoint ne sont publiés. La signature ne valide jamais la qualité scientifique des données.
