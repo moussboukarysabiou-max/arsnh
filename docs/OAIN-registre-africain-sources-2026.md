@@ -67,3 +67,8 @@ Les nombres sont un état technique du registre à la date de contrôle, pas un 
 - DHS Program : https://dhsprogram.com/data/
 - World Bank Open Data : https://data.worldbank.org/
 - African Health Observatory : https://aho.afro.who.int/
+
+
+## Inventaire continental des enquêtes nationales
+
+La matrice de travail couvrant les 54 pays, avec codes ISO3, domaines DHS/MICS/SMART/sécurité alimentaire/données administratives et statuts normalisés, est disponible dans [`OAIN-inventaire-continental-enquetes-nationales-v1.md`](OAIN-inventaire-continental-enquetes-nationales-v1.md). Les statuts initiaux sont « À vérifier » : ils ne signifient ni présence ni absence d'enquête. Aucune couverture nationale n'est déclarée confirmée sans preuve issue d'un catalogue officiel ou d'un producteur national.
