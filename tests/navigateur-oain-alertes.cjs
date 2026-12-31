@@ -24,8 +24,8 @@ const BASE = process.env.ARSNH_TEST_BASE || "http://127.0.0.1:4173";
     const lines = [
       'NER,WASTING_U5,2020,national,,prevalence,5.0,Pourcentage,,,,,,WHO-CGS-2006,available,"Rapport national 2020',
       'Référence bibliographique complémentaire"',
+      'NER,WASTING_U5,2020,national,,prevalence,5.2,Pourcentage,,,,,,WHO-CGS-2006,available,"Autre enquête 2020"',
       'NER,WASTING_U5,2021,national,,prevalence,7.0,Pourcentage,,,,,,WHO-CGS-2006,available,"Source JME 2021"',
-      'NER,WASTING_U5,2021,national,,prevalence,7.2,Pourcentage,,,,,,WHO-CGS-2006,available,"Autre enquête 2021"',
       'NER,UNDERWEIGHT_U5,2020,national,,prevalence,10.0,Pourcentage,,,,,,WHO-CGS-2006,available,"Source A"',
       'NER,UNDERWEIGHT_U5,2021,national,,prevalence,15.0,Pourcentage,,,,,,WHO-CGS-2006,available,"Source B"',
       'NER,UNDERWEIGHT_U5,2022,national,,prevalence,,Pourcentage,,,,,,WHO-CGS-2006,missing,"Valeur absente"'
@@ -54,18 +54,33 @@ const BASE = process.env.ARSNH_TEST_BASE || "http://127.0.0.1:4173";
     assert.match(download.suggestedFilename(), /ARSNH-OAIN-journal-alertes-nutritionnelles\.json/);
     const file = await download.path();
     const data = JSON.parse(await fs.readFile(file, "utf8"));
-    assert.equal(data.version, "1.1.0");
-    assert.equal(data.observations_validated, 5);
+    assert.equal(data.version, "1.2.0");
+    assert.equal(data.records_received, 6);
+    assert.equal(data.observations_analyzed, 5);
     assert.equal(data.missing_values_excluded, 1);
     assert.equal(data.series_count, 2);
     assert.equal(data.alerts.length, 2);
+    const duplicateAlert = data.alerts.find(a => /Observations multiples/.test(a.signal));
+    assert.ok(duplicateAlert, "Le doublon doit être conservé dans le journal.");
+    assert.match(duplicateAlert.source, /Référence bibliographique complémentaire/, "Le retour à la ligne dans source_reference doit être préservé.");
     assert.equal(data.parsing_issues.length, 0);
     assert.match(data.methodology, /revue humaine obligatoire/i);
 
     // Le contenu importé ne doit jamais être injecté comme HTML exécutable.
     assert.equal(await page.locator("#oainAlertResult script, #oainAlertResult img").count(), 0);
     assert.equal(errors.length, 0, "Erreurs navigateur : " + errors.join(" | "));
-    console.log("OAIN ALERT ENGINE BROWSER TEST OK: JME aliases, multiline quoted fields, missing values, duplicate-year quarantine, annual variation, JSON export.");
+
+    // Rejet explicite d'un champ entre guillemets non terminé.
+    await page.locator("#oainAlertReset").click();
+    await page.locator("#oainAlertFile").setInputFiles({
+      name: "csv-malforme.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(header + '\\nNER,WASTING_U5,2020,national,,prevalence,5,Pourcentage,,,,,,WHO-CGS-2006,available,"citation sans fermeture', "utf8")
+    });
+    await page.locator("#oainAlertRun").click();
+    await page.waitForFunction(() => /Champ CSV entre guillemets non terminé/.test(document.querySelector("#oainAlertResult")?.innerText || ""));
+    assert.equal(errors.length, 0, "Erreurs navigateur : " + errors.join(" | "));
+    console.log("OAIN ALERT ENGINE BROWSER TEST OK: JME aliases, multiline quoted fields, malformed quote rejection, missing values, duplicate-year quarantine, annual variation, JSON export.");
   } finally {
     await browser.close();
   }
