@@ -96,6 +96,8 @@
       <a href="observatoire-donnees-afrique.html">Répertoire des sources</a>
       <a href="data-hub.html">Data Hub</a>
       <a href="oain-dashboard.html">Tableau de bord</a>
+      <a href="#laboratoire-veille">Laboratoire de veille</a>
+      <a href="laboratoire-donnees.html">Analyse statistique</a>
     </nav>
   </div>
 </header>
@@ -146,6 +148,38 @@
       <article class="card"><div class="icon">📥</div><h3>Importation et qualité</h3><p>Préparation des imports, conservation des données brutes, journalisation et détection des anomalies avant toute intégration.</p></article>
       <article class="card"><div class="icon">📊</div><h3>Analyses et tableaux de bord</h3><p>Couverture documentaire, analyses descriptives et visualisations. Les comparaisons exigent des définitions et méthodes compatibles.</p></article>
       <article class="card"><div class="icon">🗺️</div><h3>Cartographie et territoire</h3><p>Préparation d'une évolution géographique avec PostGIS. Les cartes de prévalence ne seront publiées qu'avec des données validées.</p></article>
+    </div>
+  </section>
+
+
+  <section class="section" id="laboratoire-veille" aria-labelledby="veille-title">
+    <div class="section-head">
+      <span class="kicker">Centre intégré · OAIN DATA</span>
+      <h2 id="veille-title">Laboratoire africain de veille et d'intelligence nutritionnelle</h2>
+      <p class="lead">Un parcours cohérent de la source à l'analyse : chaque étape produit une trace vérifiable et prépare la suivante. Les outils d'aide ne remplacent pas la validation scientifique.</p>
+    </div>
+    <div class="notice"><strong>Règle de gouvernance :</strong> aucune observation ne passe directement de l'importation à la publication. La provenance, les métadonnées, les droits d'utilisation, les contrôles qualité et la revue humaine doivent être documentés. Une alerte n'est pas une preuve d'erreur ; une fiche remplie n'est pas une validation.</div>
+    <div class="grid" style="margin-top:16px">
+      <article class="card"><div class="icon">📚</div><h3>1. Identifier la source</h3><p>Consulter le catalogue des producteurs, enquêtes, publications, licences et périodes disponibles.</p><p style="margin-top:10px"><a href="oain-sources-documentaires.html">Ouvrir le répertoire des sources →</a></p></article>
+      <article class="card"><div class="icon">🪪</div><h3>2. Documenter l'indicateur</h3><p>Créer un passeport avec définition, population, période, unité, dénominateur, méthode et référence primaire.</p><p style="margin-top:10px"><a href="#passeport-indicateur">Créer un passeport →</a></p></article>
+      <article class="card"><div class="icon">🧾</div><h3>3. Précontrôler le fichier</h3><p>Examiner la structure d'un CSV, les colonnes attendues et les problèmes détectables avant importation.</p><p style="margin-top:10px"><a href="oain-precontrole-import.html">Ouvrir le précontrôle CSV →</a></p></article>
+      <article class="card"><div class="icon">⚖️</div><h3>4. Évaluer la comparabilité</h3><p>Comparer les métadonnées de deux observations et identifier les écarts à harmoniser ou à justifier.</p><p style="margin-top:10px"><a href="#comparateur-panafricain">Lancer le comparateur →</a></p></article>
+      <article class="card"><div class="icon">📈</div><h3>5. Surveiller les séries</h3><p>Détecter les années manquantes, doublons, variations brusques et valeurs atypiques à investiguer.</p><p style="margin-top:10px"><a href="#detecteur-anomalies">Analyser une série →</a></p></article>
+      <article class="card"><div class="icon">🔬</div><h3>6. Approfondir l'analyse</h3><p>Utiliser l'environnement statistique ARSNH pour les analyses descriptives, inférentielles et spécialisées.</p><p style="margin-top:10px"><a href="laboratoire-donnees.html">Accéder au laboratoire statistique →</a></p></article>
+      <article class="card"><div class="icon">📖</div><h3>Référentiel scientifique</h3><p>Consulter les définitions, codes, domaines et références méthodologiques des indicateurs suivis.</p><p style="margin-top:10px"><a href="oain-catalogue-indicateurs.html">Ouvrir le catalogue des indicateurs →</a></p></article>
+      <article class="card"><div class="icon">🛡️</div><h3>Gouvernance et dépôt</h3><p>Respecter les droits d'accès, la confidentialité, les conditions de réutilisation et les circuits d'autorisation.</p><p style="margin-top:10px"><a href="oain-depot-securise.html">Consulter le dépôt sécurisé →</a></p></article>
+      <article class="card"><div class="icon">📊</div><h3>Pilotage institutionnel</h3><p>Consulter les compteurs documentaires et l'état des données validées, sans confondre référentiel et prévalence.</p><p style="margin-top:10px"><a href="oain-dashboard.html">Ouvrir le tableau de bord →</a></p></article>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>Chaîne de traitement et portes de validation</h3>
+      <div class="principles" style="margin-top:12px">
+        <div class="principle"><b>Gate A — Admissibilité de la source</b><span>Producteur, document primaire, licence, date et couverture identifiés. Les restrictions d'accès aux microdonnées sont respectées.</span></div>
+        <div class="principle"><b>Gate B — Complétude des métadonnées</b><span>Définition, population, territoire, période, unité, méthode, dénominateur et incertitude documentés ou explicitement marqués indisponibles.</span></div>
+        <div class="principle"><b>Gate C — Qualité technique</b><span>Structure, types, doublons, valeurs manquantes, bornes, cohérence et traçabilité des transformations contrôlés.</span></div>
+        <div class="principle"><b>Gate D — Revue méthodologique</b><span>Comparabilité, ruptures de série, changements de protocole, pondérations et limites interprétatives examinés par une personne compétente.</span></div>
+        <div class="principle"><b>Gate E — Autorisation de diffusion</b><span>Validation documentée, contrôle de confidentialité, droits de diffusion et version publiée identifiés. Aucun outil de cette page ne publie automatiquement.</span></div>
+        <div class="principle"><b>Principe transversal — Reproductibilité</b><span>Conserver le fichier source autorisé, la version des métadonnées, les règles de nettoyage, le rapport de contrôle et la décision de revue.</span></div>
+      </div>
     </div>
   </section>
 
@@ -371,16 +405,16 @@
   const missing=[];
   fields.forEach(k=>{if(!a[k]||!b[k])missing.push(k);});
   if(missing.length){result.style.display='block';result.textContent='Évaluation impossible : renseignez tous les champs obligatoires pour les deux observations. Aucune conclusion n’est tirée des informations manquantes.';return;}
-  const critical=[['def','Définition de l’indicateur'],['pop','Population cible / tranche d’âge'],['geo','Niveau géographique'],['unit','Unité de mesure'],['type','Type d’estimation'],['den','Définition du dénominateur']];
-  const caveats=[['period','Période de référence'],['method','Méthode / protocole / standard']];
-  const hard=[],soft=[];
-  critical.forEach(([k,label])=>{if(norm(a[k])!==norm(b[k]))hard.push(label+': les informations déclarées diffèrent.');});
-  caveats.forEach(([k,label])=>{if(norm(a[k])!==norm(b[k]))soft.push(label+': vérifier l’effet de cette différence dans les documents sources.');});
+  const core=[['def','Définition de l’indicateur'],['pop','Population cible / tranche d’âge'],['geo','Niveau géographique'],['unit','Unité de mesure'],['type','Type d’estimation'],['den','Définition du dénominateur']];
+  const context=[['period','Période de référence'],['method','Méthode / protocole / standard']];
+  const differences=[],contextDifferences=[];
+  core.forEach(([k,label])=>{if(norm(a[k])!==norm(b[k]))differences.push(label+': les informations saisies ne sont pas identiques ; une harmonisation ou une justification documentée est nécessaire.');});
+  context.forEach(([k,label])=>{if(norm(a[k])!==norm(b[k]))contextDifferences.push(label+': examiner l’effet de cette différence dans les documents sources.');});
   let heading,explanation;
-  if(hard.length){heading='NON COMPARABLES EN L’ÉTAT';explanation='Au moins une caractéristique essentielle déclarée diffère. Ne pas calculer de comparaison directe avant harmonisation ou justification méthodologique documentée.';}
-  else if(soft.length){heading='COMPARABILITÉ AVEC RÉSERVES';explanation='Les caractéristiques essentielles saisies concordent, mais des différences de période ou de méthode doivent être examinées dans les protocoles et rapports sources.';}
-  else{heading='COMPATIBILITÉ INITIALE DES MÉTADONNÉES';explanation='Aucune différence n’a été détectée dans les champs renseignés. Cela ne prouve pas à lui seul la comparabilité statistique : vérifier les plans d’échantillonnage, pondérations, instruments, qualité et incertitudes.';}
-  const items=hard.concat(soft);
+  if(differences.length){heading='COMPARAISON DIRECTE NON RECOMMANDÉE';explanation='Au moins une caractéristique centrale diffère dans les métadonnées saisies. Cela ne prouve pas une impossibilité absolue de comparaison : documenter les conversions, harmonisations et décisions méthodologiques avant toute analyse commune.';}
+  else if(contextDifferences.length){heading='COMPARABILITÉ À CONFIRMER';explanation='Les champs centraux renseignés concordent, mais des différences de période ou de méthode doivent être examinées dans les protocoles, les plans d’échantillonnage et les rapports sources.';}
+  else{heading='COMPATIBILITÉ INITIALE DES MÉTADONNÉES';explanation='Aucune différence textuelle n’a été détectée dans les champs renseignés. Cela ne prouve pas la comparabilité statistique : vérifier les instruments, plans d’échantillonnage, pondérations, méthodes de mesure, qualité et incertitudes.';}
+  const items=differences.concat(contextDifferences);
   result.style.display='block';
   result.innerHTML='<strong>'+heading+'</strong><p>'+explanation+'</p>'+(items.length?'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>Aucun écart déclaré détecté dans les champs comparés.</p>')+'<p><strong>Sources examinées :</strong> '+escapeHtml(a.name)+' ; '+escapeHtml(b.name)+'.</p><p><strong>Limite :</strong> cet avis est une aide au dépistage méthodologique, pas une certification ni une autorisation de publication.</p>';
  });
