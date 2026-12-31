@@ -1,5 +1,17 @@
 # NUTRISCAN AFRICA — Journal des versions
 
+## 0.1.2 — 31 décembre 2026
+### Préparation de la validation exploratoire
+- Ajout d'un jeu de données synthétiques multi-territoires : 42 observations et quatre profils (stable, anomalie isolée, donnée manquante, série courte).
+- Ajout d'un protocole de validation exploratoire IFANT avec huit scénarios et critères d'acceptation préliminaires.
+- Renforcement du script de contrôle : intégrité du jeu synthétique, seuil minimal de série, cas MAD nul, exports et champs du passeport.
+- Extension des déclencheurs GitHub Actions au jeu de données synthétiques.
+
+### Vérifications
+- Fichiers et contenus relus depuis GitHub après publication.
+- Aucune exécution réussie du workflow NUTRISCAN 0.1.2 n'est encore attestée.
+- Scénarios du protocole non exécutés dans un navigateur réel ; aucune performance statistique ou opérationnelle n'est revendiquée.
+
 ## 0.1.1 — 31 décembre 2026
 ### Corrections et intégration
 - Import du Passeport JSON dans le prototype IFANT.
