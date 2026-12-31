@@ -172,4 +172,4 @@ $('exportTrace').addEventListener('click',()=>{traceEvent('TRACE_EXPORT',{eventC
 $('exportCsv').addEventListener('click',()=>{const cols=['ligne','indicateur','date','valeur','territoire','source','date_valide','valeur_valide'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const out=[cols.join(';'),...rows.map(r=>[r.line,r.indicator,r.dateText,r.value??'',r.territory,r.source,!!r.date,r.value!==null].map(q).join(';'))].join('\n');download('nutriscan-observations-controlees.csv','\uFEFF'+out,'text/csv;charset=utf-8')});
 })();
 </script>
-</body></html>
+<script src="navigation-retour.js" defer></script></body></html>
