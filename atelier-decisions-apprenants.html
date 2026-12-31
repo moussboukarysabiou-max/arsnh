@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<meta name="description" content="Simulations de situations professionnelles, décisions argumentées et portfolio de compétences pour les apprenants ARSNH.">
+<title>ARSNH — Atelier des décisions professionnelles</title>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--bg:#f4f7f4;--ink:#26352e;--muted:#66756c;--line:#dce5dd;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}.top{background:linear-gradient(120deg,#102e26,#28634d);color:white;padding:25px 0 35px}.wrap{width:min(1100px,92%);margin:auto}.brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;font-size:10px;letter-spacing:.12em;opacity:.8}.top h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:26px 0 10px}.top p{max-width:800px;color:#e0eae3}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.nav a,.btn{border:1px solid #ffffff55;border-radius:9px;padding:9px 13px;text-decoration:none;font-weight:700;font-size:13px}.layout{display:grid;grid-template-columns:280px 1fr;gap:18px;margin:22px auto 60px}.panel,.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 20px #173b3208}.panel{align-self:start;position:sticky;top:15px}.panel h2,.card h2{color:var(--g);font-size:18px;margin:0 0 12px}.case-list{display:grid;gap:8px}.case{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;cursor:pointer;color:var(--ink)}.case.active{border-color:var(--g2);background:#edf4ef}.case b{display:block;color:var(--g)}.case small{color:var(--muted)}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;background:#edf4ef;color:var(--g2);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}.scenario{font-size:16px;background:#f5f8f5;border-left:4px solid var(--gold);padding:15px;border-radius:8px;margin:14px 0}.choices{display:grid;gap:9px;margin:15px 0}.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}.choice:hover{border-color:var(--g2);background:#f7faf7}.choice input{margin-top:5px;accent-color:var(--g2)}.btn{background:var(--g);color:#fff;border:0;cursor:pointer}.btn.alt{background:#edf3ee;color:var(--g)}.btn.gold{background:var(--gold);color:#26352e}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.feedback{display:none;border:1px solid var(--line);background:#f7faf7;border-radius:12px;padding:15px;margin-top:16px}.feedback.show{display:block}.feedback h3{color:var(--g);margin:0 0 8px}.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.metric div{background:#f2f6f2;border-radius:10px;padding:11px}.metric b{display:block;font-size:21px;color:var(--g)}textarea{width:100%;min-height:90px;border:1px solid #cbd8ce;border-radius:9px;padding:11px;font:inherit}.progress{height:8px;background:#e8eee9;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--g2);transition:width .2s}.hidden{display:none!important}footer{padding:25px 0;background:#102b24;color:#dce8df;font-size:12px}@media(max-width:800px){.layout{grid-template-columns:1fr}.panel{position:static}.metric{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brand">ARSNH <small>ACADÉMIE DE RECHERCHE EN NUTRITION HUMAINE</small></div>
+<h1>Atelier des décisions professionnelles</h1>
+<p>Une situation réaliste. Des choix à justifier. Des conséquences à analyser. Entraînez votre jugement professionnel, pas seulement votre mémoire.</p>
+<div class="nav"><a href="portail-arsnh.html">← Portail ARSNH</a><a href="espace-pedagogique.html">Espace apprenant</a><a href="formations.html">Formations</a></div>
+</div></header>
+<main class="wrap layout">
+<aside class="panel">
+<h2>Votre parcours de simulation</h2>
+<p class="muted">Choisissez une situation. Votre progression est enregistrée sur cet appareil.</p>
+<div class="metric"><div><b id="doneCount">0/3</b><small class="muted">Cas traités</small></div><div><b id="bestScore">0</b><small class="muted">Points cumulés</small></div><div><b id="level">Débutant</b><small class="muted">Niveau indicatif</small></div></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="case-list" id="caseList"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
+<p class="muted">Les résultats constituent un entraînement formatif. Ils ne sont ni une évaluation académique officielle ni une attestation de compétence.</p>
+<button class="btn alt" id="exportBtn" type="button" style="width:100%">Exporter mon portfolio</button>
+</aside>
+<section class="main">
+<article class="card" id="workspace">
+<span class="tag">SIMULATION GUIDÉE · APPRENTISSAGE ACTIF</span>
+<h2 id="caseTitle">Sélectionnez une situation</h2>
+<p class="muted" id="caseMeta">Nutrition · Recherche · Qualité et données</p>
+<div class="scenario" id="caseStory">Vous allez travailler sur des situations professionnelles contextualisées en Afrique de l’Ouest. Lisez les informations, choisissez une décision et examinez le retour pédagogique.</div>
+<div id="decisionArea" class="hidden">
+<h3 id="question" style="color:var(--g);font-size:16px"></h3>
+<div class="choices" id="choices"></div>
+<div class="actions"><button class="btn" id="submitBtn" type="button" disabled>Valider ma décision</button></div>
+<div class="feedback" id="feedback" aria-live="polite">
+<h3 id="feedbackTitle"></h3><p id="feedbackText"></p><p><b>Pourquoi ?</b> <span id="feedbackWhy"></span></p>
+<div class="metric"><div><b id="earned">0</b><small class="muted">Points obtenus</small></div><div><b id="quality">—</b><small class="muted">Qualité du raisonnement</small></div><div><b id="attempt">1</b><small class="muted">Tentative</small></div></div>
+<h3>Votre justification professionnelle</h3>
+<p class="muted">Expliquez brièvement les éléments qui ont guidé votre choix et les informations qui vous manqueraient avant d'agir sur le terrain.</p>
+<textarea id="reflection" placeholder="Je retiens que… Pour décider avec plus de certitude, je vérifierais…"></textarea>
+<div class="actions"><button class="btn gold" id="saveReflection" type="button">Enregistrer ma réflexion</button><button class="btn alt" id="nextBtn" type="button">Situation suivante →</button></div>
+</div>
+</div>
+</article>
+<article class="card"><h2>La méthode ARSNH : décider avec rigueur</h2>
+<p><b>1. Observer :</b> distinguer les faits, les hypothèses et les données manquantes.</p>
+<p><b>2. Arbitrer :</b> comparer les options selon les objectifs, les risques, l'éthique et les ressources disponibles.</p>
+<p><b>3. Justifier :</b> mobiliser des références fiables et expliquer les limites de sa décision.</p>
+<p><b>4. Réviser :</b> tirer les enseignements du retour et identifier ce qu'il faut vérifier sur le terrain.</p>
+</article>
+</section>
+</main>
+<footer><div class="wrap">ARSNH · La rigueur scientifique au service de la nutrition et de la santé des populations. <span id="saveStatus">Progression locale sur cet appareil.</span></div></footer>
+<script>
+const cases=[
+{id:"nutrition",title:"Enquête nutritionnelle : une donnée incohérente",domain:"Évaluation nutritionnelle · Qualité des données",story:"Lors d'une enquête auprès de ménages, un enquêteur rapporte qu'un enfant de 18 mois a consommé huit groupes alimentaires la veille. Pourtant, le rappel des aliments décrit essentiellement une bouillie de mil, de l'eau et un peu de sucre. Le formulaire est déjà synchronisé.",question:"Quelle est la première décision méthodologiquement la plus défendable ?",choices:[{t:"Corriger directement le score à partir de votre intuition.",s:0,why:"Une correction intuitive détruit la traçabilité et peut introduire un biais."},{t:"Recontacter l'enquêteur, revoir le rappel et les règles de codage, puis documenter toute correction.",s:3,why:"Il faut vérifier la source, le codage et la cohérence avant toute modification, en conservant une piste d'audit."},{t:"Conserver la valeur, car les données synchronisées ne doivent jamais être modifiées.",s:1,why:"La synchronisation ne rend pas une donnée exacte. Une correction contrôlée et documentée est possible."}],lesson:"La qualité d'une donnée repose sur la vérification, la traçabilité et des règles de correction préétablies."},
+{id:"recherche",title:"Protocole : résultat inattendu",domain:"Méthodologie de recherche · Éthique",story:"Votre étude transversale montre une association inattendue entre deux variables. L'effectif est limité, plusieurs facteurs de confusion sont plausibles et le protocole initial ne prévoyait pas cette analyse.",question:"Comment présenter ce résultat dans votre mémoire ou article ?",choices:[{t:"Le présenter comme une preuve de causalité pour renforcer l'impact.",s:0,why:"Une étude transversale ne permet généralement pas d'établir la temporalité ni la causalité."},{t:"L'ignorer systématiquement puisqu'il n'était pas prévu.",s:1,why:"Un résultat exploratoire peut être rapporté avec transparence, sans le présenter comme confirmatoire."},{t:"Le qualifier d'exploratoire, vérifier les hypothèses et limites, puis distinguer analyses prévues et post hoc.",s:3,why:"Cette approche préserve la transparence analytique et évite de surinterpréter une association."}],lesson:"Distinguer hypothèses a priori, analyses exploratoires, association et causalité est essentiel à l'intégrité scientifique."},
+{id:"qualite",title:"Transformation alimentaire : perte de matière",domain:"Technologie alimentaire · Traçabilité",story:"Une unité transforme un lot de mil en farine. Le poids final est inférieur au poids initial. L'équipe veut publier un rendement, mais les pesées des déchets, de l'humidité et des sous-produits ne sont pas toutes disponibles.",question:"Quelle démarche permet de produire une information fiable ?",choices:[{t:"Calculer le rendement avec les deux poids disponibles et le présenter comme bilan complet.",s:0,why:"Le rapport entre poids final et initial peut être un rendement apparent, mais ne décrit pas les flux non mesurés."},{t:"Distinguer rendement apparent et bilan matière, inventorier les flux manquants et documenter les conditions de mesure.",s:3,why:"Un bilan matière exige de caractériser les entrées et sorties pertinentes, les pertes et les incertitudes."},{t:"Remplacer les poids manquants par des valeurs moyennes non documentées.",s:0,why:"Des valeurs supposées non signalées créent une fausse précision et compromettent la reproductibilité."}],lesson:"La traçabilité exige de distinguer mesures observées, estimations, hypothèses et données manquantes."}
+];
+let active=0,answered=false,results=JSON.parse(localStorage.getItem("arsnh_decision_lab_v1")||"{}");
+const $=id=>document.getElementById(id);
+function updateStats(){const done=cases.filter(c=>results[c.id]?.score!==undefined).length;const total=cases.reduce((n,c)=>n+(results[c.id]?.score||0),0);$("doneCount").textContent=done+"/3";$("bestScore").textContent=total+"/9";$("level").textContent=total>=8?"Avancé":total>=4?"En progression":"Débutant";$("progressBar").style.width=(done/3*100)+"%";$("caseList").innerHTML=cases.map((c,i)=>'<button class="case '+(i===active?'active':'')+'" data-i="'+i+'"><b>'+(results[c.id]?"✓ ":"")+c.title+'</b><small>'+c.domain+'</small></button>').join("");document.querySelectorAll(".case").forEach(b=>b.addEventListener("click",()=>loadCase(Number(b.dataset.i))));}
+function loadCase(i){active=i;answered=false;const c=cases[i];$("caseTitle").textContent=c.title;$("caseMeta").textContent=c.domain;$("caseStory").textContent=c.story;$("question").textContent=c.question;$("choices").innerHTML=c.choices.map((x,j)=>'<label class="choice"><input type="radio" name="decision" value="'+j+'"><span>'+x.t+'</span></label>').join("");$("decisionArea").classList.remove("hidden");$("feedback").classList.remove("show");$("submitBtn").disabled=true;$("reflection").value=results[c.id]?.reflection||"";document.querySelectorAll('input[name="decision"]').forEach(x=>x.addEventListener("change",()=>{$("submitBtn").disabled=false}));updateStats();}
+$("submitBtn").addEventListener("click",()=>{if(answered)return;const c=cases[active],pick=document.querySelector('input[name="decision"]:checked');if(!pick)return;answered=true;const choice=c.choices[Number(pick.value)],prior=results[c.id]?.score||0;const score=Math.max(prior,choice.s);results[c.id]={score,choice:Number(pick.value),reflection:results[c.id]?.reflection||"",completed:true};localStorage.setItem("arsnh_decision_lab_v1",JSON.stringify(results));$("feedbackTitle").textContent=choice.s===3?"Décision bien argumentée":choice.s===1?"Décision partiellement défendable":"Point de vigilance";$("feedbackText").textContent=c.lesson;$("feedbackWhy").textContent=choice.why;$("earned").textContent=choice.s+"/3";$("quality").textContent=choice.s===3?"Solide":choice.s===1?"Partielle":"À retravailler";$("attempt").textContent="1";$("feedback").classList.add("show");$("submitBtn").disabled=true;document.querySelectorAll('input[name="decision"]').forEach(x=>x.disabled=true);updateStats();});
+$("saveReflection").addEventListener("click",()=>{const c=cases[active];results[c.id]=results[c.id]||{};results[c.id].reflection=$("reflection").value;localStorage.setItem("arsnh_decision_lab_v1",JSON.stringify(results));$("saveStatus").textContent="Réflexion enregistrée sur cet appareil.";});
+$("nextBtn").addEventListener("click",()=>loadCase((active+1)%cases.length));
+$("exportBtn").addEventListener("click",()=>{const lines=["PORTFOLIO D'APPRENTISSAGE — ARSNH","Date : "+new Date().toLocaleDateString("fr-FR"),"","Résultats indicatifs :"];cases.forEach(c=>{const r=results[c.id]||{};lines.push("\n"+c.title+" — "+(r.score===undefined?"Non traité":r.score+"/3"));if(r.reflection)lines.push("Réflexion : "+r.reflection);});lines.push("\nCe document est un relevé personnel d'entraînement, pas une attestation officielle.");const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="portfolio-apprentissage-arsnh.txt";a.click();URL.revokeObjectURL(a.href);});
+updateStats();loadCase(0);
+</script>
+</body></html>
