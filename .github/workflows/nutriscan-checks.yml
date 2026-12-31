@@ -6,6 +6,8 @@ on:
       - 'nutriscan-passeport-preuve.html'
       - 'scripts/check-nutriscan.mjs'
       - 'docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md'
+      - 'docs/NUTRISCAN-TRUST-2.0-architecture-signature-registre-v0.1.md'
+      - 'docs/NUTRISCAN-TRUST-modele-menace-gouvernance-v0.1.md'
       - 'docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv'
       - '.github/workflows/nutriscan-checks.yml'
   pull_request:
@@ -14,6 +16,8 @@ on:
       - 'nutriscan-passeport-preuve.html'
       - 'scripts/check-nutriscan.mjs'
       - 'docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md'
+      - 'docs/NUTRISCAN-TRUST-2.0-architecture-signature-registre-v0.1.md'
+      - 'docs/NUTRISCAN-TRUST-modele-menace-gouvernance-v0.1.md'
       - 'docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv'
       - '.github/workflows/nutriscan-checks.yml'
   workflow_dispatch:
