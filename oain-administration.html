@@ -56,12 +56,15 @@ msgEl.className="status";msgEl.textContent=rows.length+" fiche(s) de traçabilit
 async function loadScientificWorkflow(){
 const [sr,rr,dr,roleCheck]=await Promise.all([client.rpc("oain_admin_list_sources"),client.rpc("oain_admin_list_submissions"),client.rpc("oain_admin_list_datasets"),client.rpc("oain_has_role",{p_roles:["admin","scientific_admin"]})]);
 const reviewEnabled=roleCheck.data===true;
-const {data:registrySources}=await client.rpc("oain_admin_list_sources");
-$("registry-source").innerHTML=(registrySources||[]).map(x=>'<option value="'+x.source_id+'">'+esc(x.name)+' (#'+x.source_id+')</option>').join("");
-$("source-registry-panel").classList.toggle("hidden",intelligenceCheck.error||intelligenceCheck.data!==true);
-await loadSourceRegistry();
 const intelligenceCheck=await client.rpc("oain_has_role",{p_roles:["admin","scientific_admin","analyst"]});
 $("intelligence-panel").classList.toggle("hidden",intelligenceCheck.error||intelligenceCheck.data!==true);
+$("source-registry-panel").classList.toggle("hidden",intelligenceCheck.error||intelligenceCheck.data!==true);
+if(!intelligenceCheck.error&&intelligenceCheck.data===true){
+ const {data:registrySources,error:registrySourcesError}=await client.rpc("oain_admin_list_sources");
+ if(registrySourcesError){msg("source-registry-message","Chargement des sources impossible : "+registrySourcesError.message,"error");}
+ else {$("registry-source").innerHTML=(registrySources||[]).map(x=>'<option value="'+x.source_id+'">'+esc(x.name)+' (#'+x.source_id+')</option>').join("");}
+ await loadSourceRegistry();
+}
 if(sr.error){$("review-sources").innerHTML='<tr><td colspan="6">'+esc(sr.error.message)+'</td></tr>'}else{
 $("review-sources").innerHTML=(sr.data||[]).map(x=>'<tr><td>'+esc(x.name)+'<br><small>#'+x.source_id+'</small></td><td>'+esc(x.organization||"—")+'</td><td>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Ouvrir</a>':"URL absente")+'</td><td>'+esc(x.status)+'</td><td><details><summary>Consulter la note</summary><small>'+esc(x.notes||"Aucune note documentaire.")+'</small></details></td><td>'+(reviewEnabled?'<button data-source="'+x.source_id+'" data-status="verified">Vérifier</button> <button class="secondary" data-source="'+x.source_id+'" data-status="in_review">En revue</button> <button class="danger" data-source="'+x.source_id+'" data-status="rejected">Rejeter</button>':"Réservé à la direction scientifique")+'</td></tr>').join("")||'<tr><td colspan="6">Aucune source enregistrée.</td></tr>'}
 if(rr.error){$("review-submissions").innerHTML='<tr><td colspan="6">'+esc(rr.error.message)+'</td></tr>'}else{
@@ -74,6 +77,8 @@ $("registry-status-filter").addEventListener("change",loadSourceRegistry);
 $("source-registry-form").addEventListener("submit",async e=>{
  e.preventDefault();
  const start=$("registry-start").value,end=$("registry-end").value,dataset=$("registry-dataset").value.trim(),redistribution=$("registry-redistribution").value;
+ if(start&&end&&Number(start)>Number(end)){msg("source-registry-message","La période est incohérente : l'année de début dépasse l'année de fin.","error");return;}
+ if(dataset&&!/^\\d+$/.test(dataset)){msg("source-registry-message","L'identifiant du jeu de données doit être un entier positif.","error");return;}
  const payload={
  p_source_id:Number($("registry-source").value),p_dataset_id:dataset?Number(dataset):null,
  p_country_iso3:$("registry-country").value.trim().toUpperCase()||null,
