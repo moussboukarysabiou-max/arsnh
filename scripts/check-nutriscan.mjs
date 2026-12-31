@@ -13,6 +13,9 @@ const main = readFileSync(files[0], 'utf8'), passport = readFileSync(files[1], '
 const traceSpec = readFileSync('docs/NUTRISCAN-TRACE-specification-fonctionnelle-v0.1.md', 'utf8');
 const trustSpec = readFileSync('docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md', 'utf8');
 const benchmark = readFileSync('docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv', 'utf8');
+const registrySql = readFileSync('docs/sql/NUTRISCAN-TRUST-registre-prive-schema-v0.1.sql', 'utf8');
+const registryChecks = readFileSync('docs/sql/NUTRISCAN-TRUST-registre-prive-verification-v0.1.sql', 'utf8');
+const registryQa = readFileSync('docs/NUTRISCAN-TRUST-recette-securite-registre-prive-v0.1.md', 'utf8');
 const benchmarkRows = benchmark.trim().split(/\r?\n/);
 assert.equal(benchmarkRows.length, 43, 'Le benchmark doit contenir un en-tête et 42 observations.');
 assert.match(benchmark, /Territoire A — série stable/); assert.match(benchmark, /Territoire B — anomalie isolée/);
@@ -50,3 +53,16 @@ assert.match(verifier, /trustedFp/);
 assert.ok(!signer.includes('fetch(') && !signer.includes('XMLHttpRequest') && !signer.includes('sendBeacon'));
 assert.ok(!verifier.includes('fetch(') && !verifier.includes('XMLHttpRequest') && !verifier.includes('sendBeacon'));
 console.log('OK TRUST v2 : coffre chiffré, signature Ed25519, contrôle indépendant et empreinte de confiance.');
+
+assert.match(registrySql, /create schema if not exists nutriscan_trust_private/);
+assert.match(registrySql, /revoke all on schema nutriscan_trust_private from public, anon, authenticated/);
+assert.match(registrySql, /enable row level security/);
+assert.match(registrySql, /reject_append_only_mutation/);
+assert.match(registrySql, /security invoker/);
+assert.match(registrySql, /grant select, insert on nutriscan_trust_private\.key_events to service_role/);
+assert.match(registryChecks, /pg_policies/);
+assert.match(registryChecks, /has_table_privilege/);
+assert.match(registryQa, /SEC-01/);
+assert.match(registryQa, /INT-10/);
+assert.match(registryQa, /non exécuté/);
+console.log('OK registre TRUST : schéma privé, RLS, droits minimaux, audit append-only et recette documentée.');
