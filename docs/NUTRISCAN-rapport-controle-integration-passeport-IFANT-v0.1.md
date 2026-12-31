@@ -6,7 +6,7 @@
 Le prototype principal `nutriscan-africa.html` accepte désormais l'import d'un passeport JSON produit par `nutriscan-passeport-preuve.html`.
 
 Après sélection du fichier :
-- le prototype vérifie la présence du schéma `nutriscan.evidence-passport.v1) et des blocs indicateur, source et comparabilité ;
+- le prototype vérifie la présence du schéma `nutriscan.evidence-passport.v1` et des blocs indicateur, source et comparabilité ;
 - il renseigne la référence de source et le lien documentaire dans les champs IRE ;
 - il conserve les métadonnées du passeport dans le rapport JSON IFANT ;
 - il signale que la cotation IRE doit toujours être effectuée manuellement.
