@@ -133,7 +133,7 @@ async function openProject(id){
  activeProject=id;const p=current();if(!p)return;
  $("projectTitle").value=p.title||"";$("researchQuestion").value=p.research_question||"";$("projectStatus").value=p.status||"draft";
  $("projectIntro").textContent="Protocole "+(p.protocol_version||"0.1")+" · Créé le "+new Date(p.created_at).toLocaleDateString("fr-FR");
- await refreshProjects();await Promise.all([loadSummary(),loadSearches(),loadRecords(),loadAuditIfAllowed()]);
+ await refreshProjects();await Promise.all([loadSummary(),loadSearches(),loadRecords()]);await Promise.all([loadAuditIfAllowed(),loadExtractionHistory(),loadAppraisalHistory()]);
 }
 async function loadSummary(){
  if(!requireProject())return;const {data,error}=await db.rpc("arsnh_review_prisma_summary",{p_project:activeProject});if(error)throw error;
