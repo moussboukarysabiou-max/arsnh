@@ -1,5 +1,11 @@
 # NUTRISCAN AFRICA — Journal des versions
 
+## TRUST 2.0 — conception
+- Ajout de l'architecture cible pour signature Ed25519, manifeste canonique, vérification indépendante, cycle de vie des clés et registre append-only.
+- Ajout du modèle de menace et des règles de gouvernance/confidentialité.
+- Ces éléments sont des spécifications de conception : aucune signature numérique, gestion de clés, révocation ou registre n'est encore implémenté.
+- Correction d'une assertion statique devenue obsolète après le passage au hash des octets originaux.
+
 ## 0.1.4 — 31 décembre 2026
 ### NUTRISCAN TRUST — empreintes SHA-256 locales
 - Ajout d'un export de preuve contenant une empreinte SHA-256 des octets exacts du fichier importé et une empreinte SHA-256 du dossier TRACE.
