@@ -340,11 +340,11 @@ async function searchPubMed(query) {
     const response = await fetch(abstractUrl.toString(), { signal: AbortSignal.timeout(15000) });
     if (response.ok) {
       const xml = await response.text();
-      const articles = xml.match(/<PubmedArticle\\b[\\s\\S]*?<\\/PubmedArticle>/g) || [];
+      const articles = xml.match(/<PubmedArticle\b[\s\S]*?<\/PubmedArticle>/g) || [];
       for (const article of articles) {
-        const pmid = article.match(/<PMID[^>]*>(\\d+)<\\/PMID>/)?.[1];
-        const parts = [...article.matchAll(/<AbstractText(?:\\s[^>]*)?>([\\s\\S]*?)<\\/AbstractText>/g)]
-          .map(x => x[1].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\\s+/g, " ").trim());
+        const pmid = article.match(/<PMID[^>]*>(\d+)<\/PMID>/)?.[1];
+        const parts = [...article.matchAll(/<AbstractText(?:\s[^>]*)?>([\s\S]*?)<\/AbstractText>/g)]
+          .map(x => x[1].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim());
         if (pmid && parts.length) abstractById.set(pmid, parts.join(" "));
       }
     }
@@ -425,7 +425,7 @@ async function searchCrossref(query) {
       journal: item["container-title"]?.[0] || "",
       doi,
       url: doi ? `https://doi.org/${doi}` : item.URL,
-      abstract: String(item.abstract || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim(),
+      abstract: String(item.abstract || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(),
       source: "Crossref",
       documentType: item.type || "Type non précisé"
     });
