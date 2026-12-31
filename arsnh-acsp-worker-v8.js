@@ -22,7 +22,7 @@
  * GET  /capabilities
  */
 
-const VERSION = "8.1";
+const VERSION = "8.2";
 const SERVICE = "ARSNH-ACSP";
 
 const STAGES = {
@@ -629,64 +629,58 @@ function scoreSourceRelevance(source, topicText) {
 
 async function searchLiterature(query, topicText = query) {
   const warnings = [];
+  const databaseNames = ["Europe PMC", "PubMed", "Crossref"];
   if (!query) {
     return {
-      sources: [],
-      warnings: ["La question ne contient pas de termes suffisants pour une recherche bibliographique."],
-      retrievedCount: 0,
-      rejectedCount: 0
+      sources: [], warnings: ["La question ne contient pas de termes suffisants pour une recherche bibliographique."],
+      retrievedCount: 0, rawRetrievedCount: 0, deduplicatedCount: 0, rejectedCount: 0,
+      retainedCount: 0, databaseStatus: databaseNames.map(name => ({ name, status: "not_run", retrieved: 0, error: null }))
     };
   }
 
   const results = await Promise.allSettled([
-    searchEuropePMC(query),
-    searchPubMed(query),
-    searchCrossref(query)
+    searchEuropePMC(query), searchPubMed(query), searchCrossref(query)
   ]);
-  const names = ["Europe PMC", "PubMed", "Crossref"];
   const collected = [];
-  results.forEach((result, index) => {
-    if (result.status === "fulfilled") collected.push(...result.value);
-    else warnings.push(names[index] + " : recherche indisponible pour cette requête.");
+  const databaseStatus = results.map((result, index) => {
+    if (result.status === "fulfilled") {
+      const count = Array.isArray(result.value) ? result.value.length : 0;
+      collected.push(...(Array.isArray(result.value) ? result.value : []));
+      return { name: databaseNames[index], status: count ? "success" : "accessible_no_results", retrieved: count, error: null };
+    }
+    const message = String(result.reason?.message || result.reason || "Erreur inconnue").slice(0, 240);
+    warnings.push(databaseNames[index] + " : " + message);
+    return { name: databaseNames[index], status: "error", retrieved: 0, error: message };
   });
 
+  const rawRetrievedCount = collected.length;
   const uniqueSources = deduplicateSources(collected);
-  const evaluated = uniqueSources.map(source => ({
-    source,
-    relevance: scoreSourceRelevance(source, topicText)
-  }));
+  const evaluated = uniqueSources.map(source => ({ source, relevance: scoreSourceRelevance(source, topicText) }));
   const sources = evaluated.filter(item => item.relevance.relevant).map(item => {
-    item.source.relevance = {
-      score: item.relevance.score,
-      matchedConcepts: item.relevance.matched
-    };
+    item.source.relevance = { score: item.relevance.score, matchedConcepts: item.relevance.matched };
     return item.source;
   });
   const rejectedCount = uniqueSources.length - sources.length;
 
-  if (rejectedCount > 0) {
-    warnings.push(rejectedCount + " référence(s) écartée(s) car leur titre/résumé ne correspondait pas suffisamment aux concepts du sujet. Vérifier les requêtes si des références pertinentes semblent manquer.");
-  }
-  if (uniqueSources.length && !sources.length) {
-    warnings.push("Des notices ont été récupérées, mais aucune n'a satisfait le seuil de pertinence thématique. Elles ne sont pas présentées comme preuves.");
-  }
+  if (rejectedCount > 0) warnings.push(rejectedCount + " notice(s) rejetée(s) après dédoublonnage pour pertinence thématique insuffisante.");
+  if (uniqueSources.length && !sources.length) warnings.push("Des notices ont été récupérées, mais aucune n'a satisfait le seuil de pertinence. Elles ne sont pas présentées comme preuves.");
+  if (databaseStatus.every(item => item.status === "error")) warnings.push("ÉCHEC GLOBAL : aucune des trois bases n'a répondu. Zéro résultat ne peut pas être interprété comme une absence de littérature.");
+  else if (databaseStatus.some(item => item.status === "error")) warnings.push("Recherche partielle : au moins une base est en erreur. Les résultats ne couvrent pas toutes les sources prévues.");
 
   await verifySources(sources);
   sources.forEach((source, index) => {
     source.id = "S" + (index + 1);
     if (source.pmcid) source.fullTextAvailable = true;
-    if (source.metadataConsistency === "titre_a_verifier" || source.metadataConsistency === "annee_a_verifier") {
-      warnings.push(source.id + " : incohérence possible entre les métadonnées de la référence et les données Crossref.");
-    }
-    if (source.doi && source.doiVerified === null) {
-      warnings.push(source.id + " : le DOI n'a pas pu être vérifié pendant cette requête.");
-    }
+    if (source.metadataConsistency === "titre_a_verifier" || source.metadataConsistency === "annee_a_verifier") warnings.push(source.id + " : incohérence possible entre les métadonnées et Crossref.");
+    if (source.doi && source.doiVerified === null) warnings.push(source.id + " : DOI non vérifié pendant cette requête.");
   });
+  if (!sources.length && !databaseStatus.every(item => item.status === "error")) warnings.push("Aucune référence pertinente n'a été validée par le filtre. Ne pas inventer de références.");
 
-  if (!sources.length) {
-    warnings.push("Aucune référence pertinente et exploitable n'a été validée par le filtre thématique. Ne pas inventer de références bibliographiques.");
-  }
-  return { sources, warnings, retrievedCount: uniqueSources.length, rejectedCount };
+  return {
+    sources, warnings, rawRetrievedCount, retrievedCount: uniqueSources.length,
+    deduplicatedCount: rawRetrievedCount - uniqueSources.length,
+    rejectedCount, retainedCount: sources.length, databaseStatus
+  };
 }
 /* -------------------------------------------------------
    CONSTRUCTION DU CONTEXTE SCIENTIFIQUE
@@ -1253,7 +1247,7 @@ function wantsLiteratureSearch(task, explicitQuery) {
   return /bibliograph|litt[eé]rature|articles? scientifique|pubmed|europe pmc|crossref|doi|revue de la litt[eé]rature|[eé]tat de l'art|document[eé]s?|sources?|r[eé]f[eé]rences?|preuves? scientifiques|donn[eé]es [eé]pid[eé]miologiques|publications?|[eé]tudes? (sur|de|concernant)|recherche documentaire/i.test(task);
 }
 
-function buildAgentPrompt({ task, context, history, sources, executedActions }) {
+function buildAgentPrompt({ task, context, history, sources, executedActions, literatureSummary }) {
   const sourceText = formatSourcesForModel(sources || []);
   const historyText = formatHistory(history || []);
   return `
@@ -1288,7 +1282,7 @@ MODE OPÉRATOIRE OBLIGATOIRE
 9. N’utilise jamais une notice hors sujet comme preuve. Si aucune source ne correspond, écris explicitement « aucune source pertinente récupérée » et présente les affirmations non documentées comme hypothèses à vérifier.
 10. Ne donne pas de seuil réglementaire, valeur clinique, dosage, effectif d’étude ou montant présenté comme validé sans source ou calcul explicite. Distingue exigences réglementaires, recommandations, hypothèses et estimations.
 11. Pour chaque affirmation scientifique importante, rattache une source pertinente ou indique « à documenter ». Un DOI valide ne prouve pas la pertinence de l’article.
-12. Réponds en français, de façon précise, structurée et orientée résultat.
+12. Reproduis exactement les statistiques documentaires calculées par le serveur : récupérées uniques = retenues + rejetées. Ne confonds jamais notices brutes, notices dédoublonnées et références retenues. Si une base est en erreur, ne dis jamais qu’elle n’a trouvé aucun résultat.\n13. Réponds en français, de façon précise, structurée et orientée résultat.
 
 FORMAT DE SORTIE
 ## Résultat de la mission
@@ -1333,7 +1327,7 @@ async function handleAgent(request, env) {
   const history = Array.isArray(body.history) ? body.history.slice(-8) : [];
   const explicitQuery = cleanText(body.searchQuery || body.topic || "", 500);
   const executedActions = [];
-  let literature = { sources: [], warnings: [] };
+  let literature = { sources: [], warnings: [], retrievedCount: 0, rawRetrievedCount: 0, deduplicatedCount: 0, rejectedCount: 0, retainedCount: 0, databaseStatus: [] };
 
   // Capacité réelle disponible : recherche bibliographique via les bases connectées.
   if (wantsLiteratureSearch(task, explicitQuery)) {
@@ -1349,7 +1343,7 @@ async function handleAgent(request, env) {
   }
 
   // Gemini réalise le travail de conception/rédaction à partir des capacités réellement utilisées.
-  const prompt = buildAgentPrompt({ task, context, history, sources: literature.sources, executedActions });
+  const literatureSummary = { performed: wantsLiteratureSearch(task, explicitQuery), rawRecordsRetrieved: literature.rawRetrievedCount || 0, uniqueRecordsAfterDeduplication: literature.retrievedCount || 0, duplicateRecordsRemoved: literature.deduplicatedCount || 0, relevantReferencesRetained: literature.retainedCount || 0, recordsRejectedForLowRelevance: literature.rejectedCount || 0, accountingCheck: (literature.retrievedCount || 0) === (literature.retainedCount || 0) + (literature.rejectedCount || 0), databases: literature.databaseStatus || [] };\n  const prompt = buildAgentPrompt({ task, context, history, sources: literature.sources, executedActions, literatureSummary });
   const answer = await callGemini(env, prompt);
   const citationControl = auditCitations(answer, literature.sources);
 
