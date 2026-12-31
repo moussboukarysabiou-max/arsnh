@@ -22,7 +22,7 @@
  * GET  /capabilities
  */
 
-const VERSION = "8.0";
+const VERSION = "8.1";
 const SERVICE = "ARSNH-ACSP";
 
 const STAGES = {
@@ -590,13 +590,51 @@ async function verifySources(sources) {
    RECHERCHE BIBLIOGRAPHIQUE COMPLÈTE
 ------------------------------------------------------- */
 
-async function searchLiterature(query) {
-  const warnings = [];
+function getTopicConcepts(text) {
+  const value = normalizeTitle(text);
+  const concepts = [
+    { id: "infant_child", label: "nourrissons et jeunes enfants", terms: ["infant", "infantile", "nourrisson", "enfant", "children", "under five"] },
+    { id: "complementary_feeding", label: "alimentation complémentaire", terms: ["complementary feeding", "complementary food", "alimentation complementaire", "farine infantile", "bouillie", "weaning"] },
+    { id: "geography", label: "Sahel, Niger et Afrique de l'Ouest", terms: ["sahel", "niger", "west africa", "afrique de l ouest", "sub saharan africa"] },
+    { id: "cereals_legumes", label: "céréales et légumineuses locales", terms: ["millet", "pearl millet", "sorghum", "sorgho", "cowpea", "niebe", "cereal"] },
+    { id: "moringa", label: "moringa", terms: ["moringa", "moringa oleifera"] },
+    { id: "baobab", label: "baobab", terms: ["baobab", "adansonia digitata"] },
+    { id: "mycotoxins", label: "aflatoxines et mycotoxines", terms: ["aflatoxin", "aflatoxine", "mycotoxin", "aspergillus"] },
+    { id: "solar_processing", label: "séchage et transformation solaire", terms: ["solar drying", "solar dryer", "sechage solaire", "sechoir solaire"] },
+    { id: "malnutrition", label: "malnutrition et croissance", terms: ["malnutrition", "wasting", "stunting", "acute malnutrition"] },
+    { id: "micronutrients", label: "micronutriments et biodisponibilité", terms: ["micronutrient", "iron", "zinc", "vitamin a", "bioavailability", "fortification"] }
+  ];
+  return concepts.filter(concept =>
+    concept.terms.some(term => value.includes(normalizeTitle(term)))
+  );
+}
 
+function scoreSourceRelevance(source, topicText) {
+  const concepts = getTopicConcepts(topicText);
+  if (!concepts.length) return { score: 0, matched: [], relevant: false };
+  const document = normalizeTitle([source.title || "", source.abstract || ""].join(" "));
+  const matched = concepts.filter(concept =>
+    concept.terms.some(term => document.includes(normalizeTitle(term)))
+  );
+  const ids = matched.map(concept => concept.id);
+  const technical = ["moringa", "baobab", "mycotoxins", "solar_processing", "cereals_legumes"];
+  const hasTechnical = ids.some(id => technical.includes(id));
+  const hasChildContext = ids.includes("infant_child") || ids.includes("complementary_feeding") || ids.includes("malnutrition");
+  return {
+    score: matched.length,
+    matched: matched.map(concept => concept.label),
+    relevant: matched.length >= 2 || (hasTechnical && hasChildContext)
+  };
+}
+
+async function searchLiterature(query, topicText = query) {
+  const warnings = [];
   if (!query) {
     return {
       sources: [],
-      warnings: ["La question ne contient pas de termes suffisants pour une recherche bibliographique."]
+      warnings: ["La question ne contient pas de termes suffisants pour une recherche bibliographique."],
+      retrievedCount: 0,
+      rejectedCount: 0
     };
   }
 
@@ -605,55 +643,51 @@ async function searchLiterature(query) {
     searchPubMed(query),
     searchCrossref(query)
   ]);
-
   const names = ["Europe PMC", "PubMed", "Crossref"];
   const collected = [];
-
   results.forEach((result, index) => {
-    if (result.status === "fulfilled") {
-      collected.push(...result.value);
-    } else {
-      warnings.push(
-        `${names[index]} : recherche indisponible pour cette requête.`
-      );
-    }
+    if (result.status === "fulfilled") collected.push(...result.value);
+    else warnings.push(names[index] + " : recherche indisponible pour cette requête.");
   });
 
-  const sources = deduplicateSources(collected);
+  const uniqueSources = deduplicateSources(collected);
+  const evaluated = uniqueSources.map(source => ({
+    source,
+    relevance: scoreSourceRelevance(source, topicText)
+  }));
+  const sources = evaluated.filter(item => item.relevance.relevant).map(item => {
+    item.source.relevance = {
+      score: item.relevance.score,
+      matchedConcepts: item.relevance.matched
+    };
+    return item.source;
+  });
+  const rejectedCount = uniqueSources.length - sources.length;
+
+  if (rejectedCount > 0) {
+    warnings.push(rejectedCount + " référence(s) écartée(s) car leur titre/résumé ne correspondait pas suffisamment aux concepts du sujet. Vérifier les requêtes si des références pertinentes semblent manquer.");
+  }
+  if (uniqueSources.length && !sources.length) {
+    warnings.push("Des notices ont été récupérées, mais aucune n'a satisfait le seuil de pertinence thématique. Elles ne sont pas présentées comme preuves.");
+  }
+
   await verifySources(sources);
-
   sources.forEach((source, index) => {
-    source.id = `S${index + 1}`;
-
-    if (source.pmcid) {
-      source.fullTextAvailable = true;
+    source.id = "S" + (index + 1);
+    if (source.pmcid) source.fullTextAvailable = true;
+    if (source.metadataConsistency === "titre_a_verifier" || source.metadataConsistency === "annee_a_verifier") {
+      warnings.push(source.id + " : incohérence possible entre les métadonnées de la référence et les données Crossref.");
     }
-
-    if (
-      source.metadataConsistency === "titre_a_verifier" ||
-      source.metadataConsistency === "annee_a_verifier"
-    ) {
-      warnings.push(
-        `${source.id} : incohérence possible entre les métadonnées de la référence et les données Crossref.`
-      );
-    }
-
     if (source.doi && source.doiVerified === null) {
-      warnings.push(
-        `${source.id} : le DOI n'a pas pu être vérifié pendant cette requête.`
-      );
+      warnings.push(source.id + " : le DOI n'a pas pu être vérifié pendant cette requête.");
     }
   });
 
   if (!sources.length) {
-    warnings.push(
-      "Aucune référence exploitable n'a été récupérée. Ne pas inventer de références bibliographiques."
-    );
+    warnings.push("Aucune référence pertinente et exploitable n'a été validée par le filtre thématique. Ne pas inventer de références bibliographiques.");
   }
-
-  return { sources, warnings };
+  return { sources, warnings, retrievedCount: uniqueSources.length, rejectedCount };
 }
-
 /* -------------------------------------------------------
    CONSTRUCTION DU CONTEXTE SCIENTIFIQUE
 ------------------------------------------------------- */
@@ -1143,7 +1177,7 @@ async function handleAssist(request, env) {
   const searchText = explicitSearch || question;
   const searchQuery = buildSearchQuery(searchText);
 
-  const literature = await searchLiterature(searchQuery);
+  const literature = await searchLiterature(searchQuery, explicitSearch || question);
 
   const prompt = buildScientificPrompt({
     stage,
@@ -1193,6 +1227,8 @@ async function handleAssist(request, env) {
         "Crossref"
       ],
       referencesFound: literature.sources.length,
+      recordsRetrievedBeforeRelevanceFilter: literature.retrievedCount || literature.sources.length,
+      recordsRejectedForLowRelevance: literature.rejectedCount || 0,
       doiChecksPerformed: literature.sources.filter(
         source => source.doi
       ).length,
@@ -1249,6 +1285,9 @@ MODE OPÉRATOIRE OBLIGATOIRE
 6. Ne prétends jamais avoir envoyé, publié, acheté, supprimé, modifié un compte, créé un fichier distant ou contacté une personne si aucun outil correspondant n'a été appelé.
 7. N'exécute aucune action irréversible ou engageant l'utilisateur. Demande une validation humaine avant publication, envoi, paiement, suppression ou partage.
 8. Pour les sujets scientifiques, applique les règles de rigueur : aucune référence, donnée, statistique ou conclusion inventée. Cite uniquement les sources fournies sous la forme [S1], [S2], etc.
+9. N’utilise jamais une notice hors sujet comme preuve. Si aucune source ne correspond, écris explicitement « aucune source pertinente récupérée » et présente les affirmations non documentées comme hypothèses à vérifier.
+10. Ne donne pas de seuil réglementaire, valeur clinique, dosage, effectif d’étude ou montant présenté comme validé sans source ou calcul explicite. Distingue exigences réglementaires, recommandations, hypothèses et estimations.
+11. Pour chaque affirmation scientifique importante, rattache une source pertinente ou indique « à documenter ». Un DOI valide ne prouve pas la pertinence de l’article.
 9. Réponds en français, de façon précise, structurée et orientée résultat.
 
 FORMAT DE SORTIE
@@ -1300,7 +1339,7 @@ async function handleAgent(request, env) {
   if (wantsLiteratureSearch(task, explicitQuery)) {
     const query = buildSearchQuery(explicitQuery || task);
     if (query) {
-      literature = await searchLiterature(query);
+      literature = await searchLiterature(query, explicitQuery || task);
       executedActions.push(
         `Recherche bibliographique ciblée exécutée dans Europe PMC, PubMed et Crossref ; ${literature.sources.length} référence(s) récupérée(s), avec contrôle des DOI disponibles.`
       );
@@ -1329,6 +1368,14 @@ async function handleAgent(request, env) {
       requiresHumanApprovalForExternalActions: true
     },
     sources: literature.sources,
+    literatureSearch: {
+      performed: wantsLiteratureSearch(task, explicitQuery),
+      databases: ["Europe PMC", "PubMed", "Crossref"],
+      recordsRetrievedBeforeRelevanceFilter: literature.retrievedCount || literature.sources.length,
+      relevantReferencesRetained: literature.sources.length,
+      recordsRejectedForLowRelevance: literature.rejectedCount || 0,
+      note: "Filtrage thématique des titres et résumés ; ce contrôle ne remplace pas la lecture critique des articles."
+    },
     warnings: [
       ...literature.warnings,
       "L'agent ne peut agir que sur les capacités et intégrations effectivement configurées dans ce Worker.",
