@@ -290,6 +290,9 @@ async function initialize(){
   knownNotificationIds=new Set();notificationHistoryLoaded=false;
   await loadNotifications();
   startNotificationMonitoring();
+  // Si cet appareil possède déjà une autorisation Push, rattacher son abonnement
+  // au compte actuellement connecté. Aucun prompt de permission n'est déclenché ici.
+  await syncExistingPushSubscription();
   if(r.role==="admin")await loadAccountRequests();
   await loadDashboard();
  }catch(err){
@@ -421,6 +424,22 @@ function urlBase64ToUint8Array(value){
  const padding="=".repeat((4-value.length%4)%4),raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
  return Uint8Array.from(Array.from(raw).map(c=>c.charCodeAt(0)));
 }
+async function syncExistingPushSubscription(){
+ try{
+  if(!user?.id||!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return;
+  if(Notification.permission!=="granted")return;
+  const registration=await navigator.serviceWorker.register("/arsnh/service-worker.js",{scope:"/arsnh/"});
+  await navigator.serviceWorker.ready;
+  const subscription=await registration.pushManager.getSubscription();
+  if(!subscription)return;
+  const saved=await db.rpc("arsnh_register_push_subscription",{p_endpoint:subscription.endpoint,p_subscription:subscription.toJSON()});
+  if(saved.error)throw saved.error;
+  console.info("ARSNH Push : abonnement de cet appareil synchronisé avec le compte connecté.");
+ }catch(err){
+  // La connexion au compte ne doit jamais échouer à cause d'une synchronisation Push.
+  console.warn("ARSNH Push : synchronisation de l'appareil impossible :",err?.message||err);
+ }
+}
 async function enableNativePush(){
  const button=$("enablePush");
  if(button)button.disabled=true;
@@ -450,7 +469,7 @@ async function enableNativePush(){
   const saved=await db.rpc("arsnh_register_push_subscription",{p_endpoint:subscription.endpoint,p_subscription:subscription.toJSON()});
   if(saved.error)throw saved.error;
   if(button)button.textContent="Notifications activées sur cet appareil";
-  notice("Notifications push activées et appareil enregistré pour votre compte ARSNH. Les alertes peuvent apparaître même lorsque le site est fermé, selon le navigateur et les réglages du système.","success");
+  notice("Notifications système activées et appareil enregistré pour ce compte ARSNH. Sur iPhone/iPad, ARSNH doit être installé depuis « Ajouter à l’écran d’accueil » et ouvert depuis son icône. Gardez les autorisations de notifications actives dans les réglages du système.","success");
  }catch(err){
   notice("Activation des notifications impossible : "+(err?.message||String(err)),"error");
  }finally{
