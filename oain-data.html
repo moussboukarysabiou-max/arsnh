@@ -526,9 +526,9 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const show=(title,html)=>{out.style.display='block';out.innerHTML='<div class="panel" style="padding:18px"><h3 style="color:var(--g);margin:0 0 10px">'+esc(title)+'</h3>'+html+'</div>';};
  const parse=(text)=>{
-  const source=text.replace(/^\\uFEFF/,'');
-  const firstLine=source.split(/\\r?\\n/,1)[0];
-  const candidates=[';','\\t',','];let delim=candidates.sort((a,b)=>firstLine.split(b).length-firstLine.split(a).length)[0];
+  const source=text.replace(/^\uFEFF/,'');
+  const firstLine=source.split(/\r?\n/,1)[0];
+  const candidates=[';','\t',','];let delim=candidates.sort((a,b)=>firstLine.split(b).length-firstLine.split(a).length)[0];
   const records=[];let record=[],field='',quoted=false;
   for(let i=0;i<source.length;i++){
    const ch=source[i];
@@ -536,8 +536,8 @@
     if(quoted&&source[i+1]==='"'){field+='"';i++;}
     else quoted=!quoted;
    }else if(ch===delim&&!quoted){record.push(field.trim());field='';}
-   else if((ch==='\\n'||ch==='\\r')&&!quoted){
-    if(ch==='\\r'&&source[i+1]==='\\n')i++;
+   else if((ch==='\n'||ch==='\r')&&!quoted){
+    if(ch==='\r'&&source[i+1]==='\n')i++;
     record.push(field.trim());field='';
     if(record.some(v=>v!==''))records.push(record);
     record=[];
@@ -546,7 +546,7 @@
   if(quoted)throw Error('Champ CSV entre guillemets non terminé : vérifiez les guillemets du fichier.');
   record.push(field.trim());if(record.some(v=>v!==''))records.push(record);
   if(records.length<2)throw Error('Le fichier doit contenir un en-tête et au moins une ligne.');
-  const headers=records[0].map(x=>x.toLowerCase().replace(/^\\uFEFF/,''));
+  const headers=records[0].map(x=>x.toLowerCase().replace(/^\uFEFF/,''));
   const aliases={country:['country','country_iso3'],indicator:['indicator','indicator_code'],year:['year','reference_year'],value:['value'],unit:['unit'],source:['source','source_reference'],status:['status','value_status'],estimate_type:['estimate_type']};
   const idx=k=>{for(const name of aliases[k]||[k]){const n=headers.indexOf(name);if(n>=0)return n;}return -1;};
   for(const k of ['country','indicator','year','value'])if(idx(k)<0)throw Error('Colonne obligatoire absente : '+(aliases[k]||[k]).join(' ou ')+'.');
