@@ -531,37 +531,41 @@
   const candidates=[';','\t',','];let delim=candidates.sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
   const split=line=>{const a=[];let v='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){v+='"';i++;}else q=!q;}else if(ch===delim&&!q){a.push(v.trim());v='';}else v+=ch;}a.push(v.trim());return a;};
   const headers=split(lines[0]).map(x=>x.toLowerCase().replace(/^\uFEFF/,''));
-  const idx=k=>headers.indexOf(k);
-  for(const k of ['country','indicator','year','value'])if(idx(k)<0)throw Error('Colonne obligatoire absente : '+k+'.');
-  const rows=[],issues=[];
+  const aliases={country:['country','country_iso3'],indicator:['indicator','indicator_code'],year:['year','reference_year'],value:['value'],unit:['unit'],source:['source','source_reference'],status:['status','value_status'],estimate_type:['estimate_type']};
+  const idx=k=>{for(const name of aliases[k]||[k]){const n=headers.indexOf(name);if(n>=0)return n;}return -1;};
+  for(const k of ['country','indicator','year','value'])if(idx(k)<0)throw Error('Colonne obligatoire absente : '+(aliases[k]||[k]).join(' ou ')+'.');
+  const rows=[],issues=[];let missingValues=0;
   lines.slice(1).forEach((line,i)=>{
-   const p=split(line),country=p[idx('country')],indicator=p[idx('indicator')],year=Number(p[idx('year')]),raw=p[idx('value')],value=Number(String(raw).replace(',','.'));
-   if(!country||!indicator||!Number.isInteger(year)||year<1900||year>2200||raw===''||!Number.isFinite(value)){issues.push('Ligne '+(i+2)+' ignorée : champs obligatoires invalides ou valeur manquante.');return;}
-   rows.push({country,indicator,year,value,unit:idx('unit')>=0?p[idx('unit')]||'': '',source:idx('source')>=0?p[idx('source')]||'':''});
+   const p=split(line),country=p[idx('country')],indicator=p[idx('indicator')],year=Number(p[idx('year')]),raw=p[idx('value')],status=idx('status')>=0?(p[idx('status')]||''):'';
+   if(raw===''||status.toLowerCase()==='missing'){missingValues++;return;}
+   const value=Number(String(raw).replace(',','.'));
+   if(!country||!indicator||!Number.isInteger(year)||year<1900||year>2200||!Number.isFinite(value)){issues.push('Ligne '+(i+2)+' ignorée : pays, indicateur, année ou valeur invalide.');return;}
+   rows.push({country,indicator,year,value,unit:idx('unit')>=0?p[idx('unit')]||'':'',source:idx('source')>=0?p[idx('source')]||'':'',estimate_type:idx('estimate_type')>=0?p[idx('estimate_type')]||'':''});
   });
-  if(!rows.length)throw Error('Aucune observation valide trouvée. Vérifiez les colonnes et les valeurs.');
-  return {rows,issues};
+  if(!rows.length)throw Error('Aucune observation exploitable avec une valeur disponible. Vérifiez le fichier.');
+  return {rows,issues,missingValues};
  };
  run.addEventListener('click',async()=>{
   const f=file.files&&file.files[0];if(!f){show('Fichier requis','<p>Sélectionnez un fichier CSV avant de lancer la veille.</p>');return;}
   const threshold=Number($('oainAlertThreshold').value);if(!Number.isFinite(threshold)||threshold<=0){show('Seuil invalide','<p>Le seuil doit être un nombre strictement positif.</p>');return;}
   try{
-   const {rows,issues}=parse(await f.text()),groups=new Map(),alerts=[];
-   rows.forEach(r=>{const key=r.country+'|'+r.indicator; if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);});
+   const {rows,issues,missingValues}=parse(await f.text()),groups=new Map(),alerts=[];
+   rows.forEach(r=>{const key=[r.country,r.indicator,r.estimate_type,r.unit].join('|');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);});
    groups.forEach(series=>{
     series.sort((a,b)=>a.year-b.year);
-    const seen=new Set();series.forEach((r,i)=>{
-     if(seen.has(r.year))alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Doublon pays-indicateur-année',detail:'Plusieurs observations existent pour la même clé; vérifier source et niveau géographique.',priority:'À vérifier',source:r.source});
-     seen.add(r.year);
-     if(i){const p=series[i-1],gap=r.year-p.year;if(gap>1)alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Année(s) manquante(s)',detail:(gap-1)+' année(s) entre '+p.year+' et '+r.year+'.',priority:'Information',source:r.source});
-      if(gap===1&&p.value!==0){const change=((r.value-p.value)/Math.abs(p.value))*100;if(Math.abs(change)>=threshold)alerts.push({country:r.country,indicator:r.indicator,year:r.year,signal:'Variation annuelle importante',detail:(change>0?'+':'')+change.toFixed(1)+' % entre '+p.year+' et '+r.year+'.',priority:'À vérifier',source:r.source});}
-     }
-    });
+    const byYear=new Map();series.forEach(r=>{if(!byYear.has(r.year))byYear.set(r.year,[]);byYear.get(r.year).push(r);});
+    const uniqueYears=[...byYear.keys()].sort((a,b)=>a-b);
+    byYear.forEach((sameYear,year)=>{if(sameYear.length>1)alerts.push({country:sameYear[0].country,indicator:sameYear[0].indicator,year,signal:'Observations multiples pour une même année',detail:sameYear.length+' observations disponibles. Vérifier les sources et ne pas les agréger automatiquement.',priority:'Revue méthodologique',source:sameYear.map(x=>x.source).filter(Boolean).join(' | ')});});
+    if([...byYear.values()].some(a=>a.length>1))return;
+    uniqueYears.forEach((year,i)=>{const r=byYear.get(year)[0];if(i){const prevYear=uniqueYears[i-1],p=byYear.get(prevYear)[0],gap=year-prevYear;
+      if(gap>1)alerts.push({country:r.country,indicator:r.indicator,year,signal:'Année(s) manquante(s)',detail:(gap-1)+' année(s) entre '+prevYear+' et '+year+'.',priority:'Information',source:r.source});
+      if(gap===1&&p.value!==0){const change=((r.value-p.value)/Math.abs(p.value))*100;if(Math.abs(change)>=threshold)alerts.push({country:r.country,indicator:r.indicator,year,signal:'Variation annuelle importante',detail:(change>0?'+':'')+change.toFixed(1)+' % entre '+prevYear+' et '+year+'.',priority:'À vérifier',source:r.source});}
+    }});
    });
-   report={schema:'ARSNH-OAIN-nutrition-intelligence-alerts',version:'1.0.0',generated_at:new Date().toISOString(),input_file:f.name,threshold_percent:threshold,observations_validated:rows.length,series_count:groups.size,alerts,parsing_issues:issues,methodology:'Règles exploratoires sur variations annuelles, doublons et lacunes temporelles. Aucun diagnostic, classement de risque ou prédiction. Vérification humaine obligatoire.'};
+   report={schema:'ARSNH-OAIN-nutrition-intelligence-alerts',version:'1.1.0',generated_at:new Date().toISOString(),input_file:f.name,threshold_percent:threshold,observations_validated:rows.length,missing_values_excluded:missingValues,series_count:groups.size,alerts,parsing_issues:issues,methodology:'Alias OAIN/JME pris en charge. Valeurs manquantes exclues sans imputation. Séries avec observations multiples la même année signalées et non comparées automatiquement. Aucun diagnostic ni prédiction; revue humaine obligatoire.'};
    exp.disabled=false;
    const body=alerts.length?'<div class="tablewrap"><table><thead><tr><th>Pays</th><th>Indicateur</th><th>Année</th><th>Signal</th><th>Détail</th><th>Priorité</th></tr></thead><tbody>'+alerts.map(a=>'<tr><td>'+esc(a.country)+'</td><td>'+esc(a.indicator)+'</td><td>'+a.year+'</td><td>'+esc(a.signal)+'</td><td>'+esc(a.detail)+'</td><td>'+esc(a.priority)+'</td></tr>').join('')+'</tbody></table></div>':'<p>Aucun signal détecté avec les règles et le seuil choisis. Cela ne garantit pas l’absence d’erreur.</p>';
-   show('Rapport de veille exploratoire','<p><strong>'+rows.length+'</strong> observations analysées · <strong>'+groups.size+'</strong> séries · <strong>'+alerts.length+'</strong> signaux détectés.</p>'+body+(issues.length?'<h4>Qualité de lecture</h4><ul>'+issues.slice(0,30).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p style="font-size:12px;color:var(--muted)">Le rapport conserve les paramètres, le nom du fichier et les limites. Un signal est une piste d’investigation, jamais une preuve de dégradation nutritionnelle.</p>');
+   show('Rapport de veille exploratoire','<p><strong>'+rows.length+'</strong> observations analysées · <strong>'+groups.size+'</strong> séries · <strong>'+missingValues+'</strong> valeurs manquantes laissées de côté · <strong>'+alerts.length+'</strong> signaux détectés.</p>'+body+(issues.length?'<h4>Qualité de lecture</h4><ul>'+issues.slice(0,30).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p style="font-size:12px;color:var(--muted)">Le rapport conserve les paramètres, le nom du fichier et les limites. Un signal est une piste d’investigation, jamais une preuve de dégradation nutritionnelle.</p>');
   }catch(e){show('Analyse impossible','<p>'+esc(e.message||'Erreur de lecture du fichier.')+'</p>');}
  });
  exp.addEventListener('click',()=>{if(!report)return;const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ARSNH-OAIN-journal-alertes-nutritionnelles.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);});
