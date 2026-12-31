@@ -1346,7 +1346,8 @@ async function handleAgent(request, env) {
   }
 
   // Gemini réalise le travail de conception/rédaction à partir des capacités réellement utilisées.
-  const literatureSummary = { performed: wantsLiteratureSearch(task, explicitQuery), rawRecordsRetrieved: literature.rawRetrievedCount || 0, uniqueRecordsAfterDeduplication: literature.retrievedCount || 0, duplicateRecordsRemoved: literature.deduplicatedCount || 0, relevantReferencesRetained: literature.retainedCount || 0, recordsRejectedForLowRelevance: literature.rejectedCount || 0, accountingCheck: (literature.retrievedCount || 0) === (literature.retainedCount || 0) + (literature.rejectedCount || 0), databases: literature.databaseStatus || [] };\n  const prompt = buildAgentPrompt({ task, context, history, sources: literature.sources, executedActions, literatureSummary });
+  const literatureSummary = { performed: wantsLiteratureSearch(task, explicitQuery), rawRecordsRetrieved: literature.rawRetrievedCount || 0, uniqueRecordsAfterDeduplication: literature.retrievedCount || 0, duplicateRecordsRemoved: literature.deduplicatedCount || 0, relevantReferencesRetained: literature.retainedCount || 0, recordsRejectedForLowRelevance: literature.rejectedCount || 0, accountingCheck: (literature.retrievedCount || 0) === (literature.retainedCount || 0) + (literature.rejectedCount || 0), databases: literature.databaseStatus || [] };
+  const prompt = buildAgentPrompt({ task, context, history, sources: literature.sources, executedActions, literatureSummary });
   const answer = await callGemini(env, prompt);
   const citationControl = auditCitations(answer, literature.sources);
 
