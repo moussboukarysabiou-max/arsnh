@@ -5,6 +5,8 @@ on:
       - 'nutriscan-africa.html'
       - 'nutriscan-passeport-preuve.html'
       - 'nutriscan-trust-verifier.html'
+      - 'nutriscan-trust-v2.html'
+      - 'docs/NUTRISCAN-TRUST-2.0-guide-signature-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
       - 'nutriscan-trust-verifier.html'
       - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
