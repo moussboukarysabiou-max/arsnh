@@ -17,11 +17,25 @@ Deno.serve(async (req) => {
  const subs=await res.json();
  const message=JSON.stringify({title:n.title,body:n.body,url:n.target_url||"/arsnh/espace-pedagogique.html",notificationId:n.id});
  const results=await Promise.allSettled(subs.map(async (s:any)=>{
-  try{await webpush.sendNotification(s.subscription,message);}
-  catch(e:any){
-   if(e?.statusCode===404||e?.statusCode===410) await fetch(url+"/rest/v1/arsnh_push_subscriptions?id=eq."+s.id,{method:"DELETE",headers:{...headers,Prefer:"return=minimal"}});
-   throw e;
+  try{
+   // TTL laisse au service Push le temps de remettre l'alerte après une coupure temporaire.
+   await webpush.sendNotification(s.subscription,message,{TTL:604800,urgency:"high"});
+   return {subscriptionId:s.id,status:"accepted"};
+  }catch(e:any){
+   const status=Number(e?.statusCode||0);
+   if(status===404||status===410){
+    await fetch(url+"/rest/v1/arsnh_push_subscriptions?id=eq."+s.id,{method:"DELETE",headers:{...headers,Prefer:"return=minimal"}});
+   }
+   throw {subscriptionId:s.id,statusCode:status,message:String(e?.message||"Push delivery failed")};
   }
  }));
- return new Response(JSON.stringify({subscriptions:subs.length,delivered:results.filter(x=>x.status==="fulfilled").length,failed:results.filter(x=>x.status==="rejected").length}),{headers:{"Content-Type":"application/json"}});
+ const delivered=results.filter(x=>x.status==="fulfilled").length;
+ const errors=results.filter(x=>x.status==="rejected").map((x:any)=>x.reason);
+ return new Response(JSON.stringify({
+  notificationId:n.id||null,
+  subscriptions:subs.length,
+  delivered,
+  failed:results.length-delivered,
+  errors
+ }),{headers:{"Content-Type":"application/json"}});
 });
