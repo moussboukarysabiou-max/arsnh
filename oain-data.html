@@ -216,6 +216,51 @@
     </div>
   </section>
 
+
+  <section class="section" id="comparateur-panafricain" aria-labelledby="compare-title">
+    <div class="section-head">
+      <span class="kicker">Innovation · Comparabilité des données</span>
+      <h2 id="compare-title">Comparateur panafricain de comparabilité nutritionnelle</h2>
+      <p class="lead">Renseignez les métadonnées de deux observations. L'outil repère les différences susceptibles d'empêcher une comparaison valide, avant même d'examiner les valeurs numériques.</p>
+    </div>
+    <div class="panel">
+      <div class="notice"><strong>Outil de pré-analyse méthodologique.</strong> Le résultat est une alerte heuristique fondée uniquement sur les champs renseignés. Il ne remplace ni la lecture des protocoles et rapports sources, ni l'expertise d'un statisticien ou d'un comité scientifique. Aucune valeur chiffrée n'est comparée ou publiée ; les données saisies restent dans votre navigateur.</div>
+      <div class="grid" style="margin-top:20px">
+        <fieldset class="card" style="min-width:0">
+          <legend style="font-weight:850;color:var(--g);padding:0 6px">Observation A</legend>
+          <label for="cmpAname">Pays / enquête / source</label><input id="cmpAname" required maxlength="180" placeholder="Ex. Niger — DHS 2021">
+          <label for="cmpAdef">Définition opérationnelle exacte de l'indicateur</label><textarea id="cmpAdef" required rows="3" maxlength="700" placeholder="Définition, seuils, critères d'inclusion…"></textarea>
+          <label for="cmpApop">Population cible et tranche d'âge</label><input id="cmpApop" required maxlength="220" placeholder="Ex. enfants de 0 à 59 mois">
+          <label for="cmpAperiod">Période de référence</label><input id="cmpAperiod" required maxlength="100" placeholder="Ex. collecte 2021">
+          <label for="cmpAgeo">Niveau géographique</label><select id="cmpAgeo" required><option value="">Choisir…</option><option>National</option><option>Régional</option><option>District</option><option>Commune</option><option>Autre / préciser dans les notes</option></select>
+          <label for="cmpAunit">Unité de mesure</label><input id="cmpAunit" required maxlength="60" placeholder="Ex. %">
+          <label for="cmpAtype">Type d'estimation</label><select id="cmpAtype" required><option value="">Choisir…</option><option>Prévalence</option><option>Incidence</option><option>Moyenne</option><option>Effectif</option><option>Taux</option><option>Autre</option></select>
+          <label for="cmpAden">Définition du dénominateur</label><textarea id="cmpAden" required rows="2" maxlength="400" placeholder="Qui est inclus dans le dénominateur ?"></textarea>
+          <label for="cmpAmethod">Méthode / protocole / standard</label><textarea id="cmpAmethod" required rows="2" maxlength="400" placeholder="Protocole, référence, version, méthode de mesure…"></textarea>
+          <label for="cmpAnotes">Notes ou limites (facultatif)</label><textarea id="cmpAnotes" rows="2" maxlength="500"></textarea>
+        </fieldset>
+        <fieldset class="card" style="min-width:0">
+          <legend style="font-weight:850;color:var(--g);padding:0 6px">Observation B</legend>
+          <label for="cmpBname">Pays / enquête / source</label><input id="cmpBname" required maxlength="180" placeholder="Ex. Burkina Faso — DHS 2021">
+          <label for="cmpBdef">Définition opérationnelle exacte de l'indicateur</label><textarea id="cmpBdef" required rows="3" maxlength="700" placeholder="Définition, seuils, critères d'inclusion…"></textarea>
+          <label for="cmpBpop">Population cible et tranche d'âge</label><input id="cmpBpop" required maxlength="220" placeholder="Ex. enfants de 0 à 59 mois">
+          <label for="cmpBperiod">Période de référence</label><input id="cmpBperiod" required maxlength="100" placeholder="Ex. collecte 2021">
+          <label for="cmpBgeo">Niveau géographique</label><select id="cmpBgeo" required><option value="">Choisir…</option><option>National</option><option>Régional</option><option>District</option><option>Commune</option><option>Autre / préciser dans les notes</option></select>
+          <label for="cmpBunit">Unité de mesure</label><input id="cmpBunit" required maxlength="60" placeholder="Ex. %">
+          <label for="cmpBtype">Type d'estimation</label><select id="cmpBtype" required><option value="">Choisir…</option><option>Prévalence</option><option>Incidence</option><option>Moyenne</option><option>Effectif</option><option>Taux</option><option>Autre</option></select>
+          <label for="cmpBden">Définition du dénominateur</label><textarea id="cmpBden" required rows="2" maxlength="400" placeholder="Qui est inclus dans le dénominateur ?"></textarea>
+          <label for="cmpBmethod">Méthode / protocole / standard</label><textarea id="cmpBmethod" required rows="2" maxlength="400" placeholder="Protocole, référence, version, méthode de mesure…"></textarea>
+          <label for="cmpBnotes">Notes ou limites (facultatif)</label><textarea id="cmpBnotes" rows="2" maxlength="500"></textarea>
+        </fieldset>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="cmpRun" type="button" style="border:0;cursor:pointer">Évaluer la comparabilité</button>
+        <button class="btn" id="cmpReset" type="button" style="background:#edf3ed;color:var(--g);border:0;cursor:pointer">Réinitialiser</button>
+      </div>
+      <div id="cmpResult" aria-live="polite" role="status" class="notice" style="display:none;margin-top:20px"></div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="etat-title">
     <div class="section-head">
       <span class="kicker">Transparence du développement</span>
@@ -277,6 +322,38 @@
   status.textContent='Passeport JSON généré et téléchargé. Statut : draft — aucune validation ni publication automatique.';
  });
  form.addEventListener('reset',()=>{status.textContent='Formulaire réinitialisé. Aucun passeport généré.';});
+})();
+</script>
+
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const fields=['name','def','pop','period','geo','unit','type','den','method'];
+ const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+ const get=side=>Object.fromEntries(fields.map(k=>[k,$('cmp'+side+k.charAt(0).toUpperCase()+k.slice(1)).value.trim()]));
+ const run=$('cmpRun'),result=$('cmpResult');
+ if(!run||!result)return;
+ run.addEventListener('click',()=>{
+  const a=get('A'),b=get('B');
+  const missing=[];
+  fields.forEach(k=>{if(!a[k]||!b[k])missing.push(k);});
+  if(missing.length){result.style.display='block';result.textContent='Évaluation impossible : renseignez tous les champs obligatoires pour les deux observations. Aucune conclusion n’est tirée des informations manquantes.';return;}
+  const critical=[['def','Définition de l’indicateur'],['pop','Population cible / tranche d’âge'],['geo','Niveau géographique'],['unit','Unité de mesure'],['type','Type d’estimation'],['den','Définition du dénominateur']];
+  const caveats=[['period','Période de référence'],['method','Méthode / protocole / standard']];
+  const hard=[],soft=[];
+  critical.forEach(([k,label])=>{if(norm(a[k])!==norm(b[k]))hard.push(label+': les informations déclarées diffèrent.');});
+  caveats.forEach(([k,label])=>{if(norm(a[k])!==norm(b[k]))soft.push(label+': vérifier l’effet de cette différence dans les documents sources.');});
+  let heading,explanation;
+  if(hard.length){heading='NON COMPARABLES EN L’ÉTAT';explanation='Au moins une caractéristique essentielle déclarée diffère. Ne pas calculer de comparaison directe avant harmonisation ou justification méthodologique documentée.';}
+  else if(soft.length){heading='COMPARABILITÉ AVEC RÉSERVES';explanation='Les caractéristiques essentielles saisies concordent, mais des différences de période ou de méthode doivent être examinées dans les protocoles et rapports sources.';}
+  else{heading='COMPATIBILITÉ INITIALE DES MÉTADONNÉES';explanation='Aucune différence n’a été détectée dans les champs renseignés. Cela ne prouve pas à lui seul la comparabilité statistique : vérifier les plans d’échantillonnage, pondérations, instruments, qualité et incertitudes.';}
+  const items=hard.concat(soft);
+  result.style.display='block';
+  result.innerHTML='<strong>'+heading+'</strong><p>'+explanation+'</p>'+(items.length?'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>Aucun écart déclaré détecté dans les champs comparés.</p>')+'<p><strong>Sources examinées :</strong> '+escapeHtml(a.name)+' ; '+escapeHtml(b.name)+'.</p><p><strong>Limite :</strong> cet avis est une aide au dépistage méthodologique, pas une certification ni une autorisation de publication.</p>';
+ });
+ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ $('cmpReset').addEventListener('click',()=>{fields.forEach(k=>['A','B'].forEach(side=>{const el=$('cmp'+side+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.value='';}));result.style.display='none';result.textContent='';});
 })();
 </script>
 
