@@ -1,5 +1,18 @@
 # NUTRISCAN AFRICA — Journal des versions
 
+## 0.1.4 — 31 décembre 2026
+### NUTRISCAN TRUST — empreintes SHA-256 locales
+- Ajout d'un export de preuve contenant une empreinte SHA-256 du contenu CSV décodé puis sérialisé en JSON et une empreinte SHA-256 du dossier TRACE.
+- Ajout d'une spécification de portée, de limites cryptographiques, de sécurité et de recette.
+- Renforcement des assertions statiques pour contrôler la présence de Web Crypto et les avertissements de portée.
+
+### Limites et vérifications
+- Le hash source n'est pas le hash binaire du fichier original ; il porte sur une représentation JSON reconstruite.
+- Aucune signature, identité vérifiée, autorité d'horodatage ou conservation inviolable n'est fournie.
+- Les empreintes ne prouvent ni l'origine ni la véracité des données.
+- Tests réels en navigateur et recalcul indépendant des empreintes encore à effectuer.
+
+
 ## 0.1.3 — 31 décembre 2026
 ### NUTRISCAN TRACE — traçabilité locale
 - Ajout d'un journal local des événements d'import, d'association des colonnes, de normalisation, d'évaluation IRE et d'examen SVN.
