@@ -1270,6 +1270,9 @@ ${executedActions.length ? executedActions.map((x, i) => `${i + 1}. ${x}`).join(
 SOURCES DOCUMENTAIRES DISPONIBLES
 ${sourceText}
 
+STATISTIQUES DOCUMENTAIRES CALCULÉES PAR LE SERVEUR (SOURCE DE VÉRITÉ, NE PAS LES MODIFIER)
+${JSON.stringify(literatureSummary || { performed: false, note: "Recherche non exécutée" })}
+
 MODE OPÉRATOIRE OBLIGATOIRE
 1. Comprends le résultat concret attendu et traite directement la demande.
 2. Décompose brièvement la mission en étapes utiles, puis réalise dans cette réponse tout le travail intellectuel et rédactionnel réalisable avec les informations disponibles.
@@ -1365,10 +1368,14 @@ async function handleAgent(request, env) {
     literatureSearch: {
       performed: wantsLiteratureSearch(task, explicitQuery),
       databases: ["Europe PMC", "PubMed", "Crossref"],
-      recordsRetrievedBeforeRelevanceFilter: literature.retrievedCount || literature.sources.length,
-      relevantReferencesRetained: literature.sources.length,
+      rawRecordsRetrieved: literature.rawRetrievedCount || 0,
+      recordsRetrievedBeforeRelevanceFilter: literature.retrievedCount || 0,
+      duplicateRecordsRemoved: literature.deduplicatedCount || 0,
+      relevantReferencesRetained: literature.retainedCount || 0,
       recordsRejectedForLowRelevance: literature.rejectedCount || 0,
-      note: "Filtrage thématique des titres et résumés ; ce contrôle ne remplace pas la lecture critique des articles."
+      accountingCheck: (literature.retrievedCount || 0) === (literature.retainedCount || 0) + (literature.rejectedCount || 0),
+      databaseStatus: literature.databaseStatus || [],
+      note: "Les comptes uniques vérifient récupérées = retenues + rejetées ; les doublons sont comptés séparément. Le filtrage des titres/résumés ne remplace pas la lecture critique."
     },
     warnings: [
       ...literature.warnings,
