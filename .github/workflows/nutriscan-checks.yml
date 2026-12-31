@@ -5,12 +5,14 @@ on:
       - 'nutriscan-africa.html'
       - 'nutriscan-passeport-preuve.html'
       - 'scripts/check-nutriscan.mjs'
+      - 'docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv'
       - '.github/workflows/nutriscan-checks.yml'
   pull_request:
     paths:
       - 'nutriscan-africa.html'
       - 'nutriscan-passeport-preuve.html'
       - 'scripts/check-nutriscan.mjs'
+      - 'docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv'
       - '.github/workflows/nutriscan-checks.yml'
   workflow_dispatch:
 jobs:
