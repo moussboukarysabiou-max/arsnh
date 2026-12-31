@@ -105,7 +105,23 @@ Le registre ne doit pas recevoir de données nutritionnelles individuelles ou de
 - Horodatage fiable ou affichage explicite « date déclarée par le client ».
 - Documentation de gouvernance du registre et procédure d'incident.
 
-## 9. Ce qui existe réellement dans le prototype actuel
+## 9. État réel du prototype et du pilote registre
+
+### Prototype local TRUST v2
+- Une interface locale de signature Ed25519 est publiée dans `nutriscan-trust-v2.html`.
+- Un vérificateur indépendant est publié dans `nutriscan-trust-verifier.html`.
+- Le coffre de clé local utilise PBKDF2-SHA-256 et AES-256-GCM.
+- Le manifeste utilise une canonicalisation JSON personnalisée et versionnée, non certifiée RFC 8785/JCS.
+- Le contrôle statique GitHub Actions et le déploiement Pages ont été observés réussis sur les commits documentés dans le journal des versions.
+- Les essais réels multi-navigateurs, la revue de sécurité et l'interopérabilité avec une seconde implémentation ne sont pas attestés.
+
+### Pilote privé du registre
+- Un schéma SQL de conception est publié dans `docs/sql/NUTRISCAN-TRUST-registre-prive-schema-v0.1.sql`.
+- Des contrôles structurels en lecture seule et une recette sécurité sont publiés.
+- Le schéma n'a pas été appliqué à Supabase. Aucun endpoint, registre serveur, compte vérifié, révocation effective ou checkpoint n'est déployé.
+- Le projet Supabase ARSNH n'a pas été modifié dans cette étape.
+
+Ces éléments ne constituent ni une certification, ni une validation scientifique, ni une attestation d'identité. Le registre ne doit pas être ouvert avant déploiement dédié, tests d'accès négatifs, revue indépendante et validation de la gouvernance.
 
 La version actuelle fournit des empreintes SHA-256 locales dans `nutriscan.trust-proof.v1`. Elle ne fournit pas encore :
 - de signature Ed25519 ;
