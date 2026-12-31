@@ -2,7 +2,7 @@
 
 ## 0.1.4 — 31 décembre 2026
 ### NUTRISCAN TRUST — empreintes SHA-256 locales
-- Ajout d'un export de preuve contenant une empreinte SHA-256 du contenu CSV décodé puis sérialisé en JSON et une empreinte SHA-256 du dossier TRACE.
+- Ajout d'un export de preuve contenant une empreinte SHA-256 des octets exacts du fichier importé et une empreinte SHA-256 du dossier TRACE.
 - Ajout d'une spécification de portée, de limites cryptographiques, de sécurité et de recette.
 - Renforcement des assertions statiques pour contrôler la présence de Web Crypto et les avertissements de portée.
 
