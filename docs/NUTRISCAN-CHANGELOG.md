@@ -1,5 +1,19 @@
 # NUTRISCAN AFRICA — Journal des versions
 
+## 0.1.3 — 31 décembre 2026
+### NUTRISCAN TRACE — traçabilité locale
+- Ajout d'un journal local des événements d'import, d'association des colonnes, de normalisation, d'évaluation IRE et d'examen SVN.
+- Ajout d'une traçabilité par ligne : numéro de ligne source, champs sélectionnés, valeurs normalisées et indicateurs de qualité.
+- Ajout de l'export JSON TRACE et intégration du dossier de traçabilité complet au rapport IFANT JSON.
+- Ajout de la spécification fonctionnelle et des contrôles de régression associés.
+- Avertissement explicite sur les données potentiellement sensibles présentes dans les valeurs brutes sélectionnées.
+
+### Limites et vérifications
+- TRACE est un journal descriptif local, modifiable et non signé.
+- Aucun hash cryptographique, horodatage tiers, identité vérifiée ou registre append-only n'est implémenté.
+- Le code et les assertions statiques ne remplacent pas les tests en navigateur réel.
+- La recette fonctionnelle et la revue de protection des données restent à effectuer.
+
 ## 0.1.2 — 31 décembre 2026
 ### Préparation de la validation exploratoire
 - Ajout d'un jeu de données synthétiques multi-territoires : 42 observations et quatre profils (stable, anomalie isolée, donnée manquante, série courte).
