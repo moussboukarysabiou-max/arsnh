@@ -7,6 +7,15 @@
 - La recette manuelle multi-navigateurs n'est pas attestée ; les essais automatisés via navigateur n'ont pas pu être exécutés en raison de crédits Firecrawl insuffisants.
 - Le prototype emploie une canonicalisation JSON personnalisée versionnée, non certifiée RFC 8785/JCS. Identité du signataire, horodatage tiers, registre, révocation et audit de sécurité restent hors périmètre implémenté.
 
+
+## 0.1.6 — 31 décembre 2026
+### Pilote privé du registre TRUST — préparation technique
+- Ajout du schéma SQL proposé dans `docs/sql/NUTRISCAN-TRUST-registre-prive-schema-v0.1.sql` : clés Ed25519 publiques, événements de cycle de vie, preuves à empreintes minimales, checkpoints et audit.
+- Schéma isolé dans `nutriscan_trust_private`, sans privilèges Data API pour `anon` et `authenticated`; RLS activé et opérations réservées au backend de confiance.
+- Ajout de triggers append-only pour les événements et checkpoints, ainsi que d'un audit déclenché sur les insertions/modifications des clés et preuves.
+- Ajout de contrôles SQL structurels en lecture seule et d'une recette de sécurité négative/métier.
+- **Aucun SQL n'a été appliqué à Supabase.** Aucun registre, endpoint, compte administrateur ou checkpoint n'est déployé. Le projet Supabase ARSNH n'a pas été modifié.
+
 ## 0.1.5 — 31 décembre 2026
 ### Gouvernance du registre TRUST
 - Ajout de `docs/NUTRISCAN-TRUST-specification-registre-confiance-revocation-v0.1.md` : modèle d'enregistrement des clés, événements append-only, transitions de cycle de vie, rôles séparés, API conceptuelle, checkpoints, contrôles de sécurité, confidentialité et critères de sortie du pilote.
