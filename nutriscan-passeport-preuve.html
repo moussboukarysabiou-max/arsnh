@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUTRISCAN AFRICA — Passeport de preuve</title>
+<style>
+:root{--g:#173b32;--g2:#28634d;--gold:#d8a94e;--ink:#17231f;--muted:#65736d;--line:#dce5df;--bg:#f4f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui, sans-serif}header{background:var(--g);color:#fff;padding:25px max(18px,calc((100% - 1000px)/2));border-bottom:5px solid var(--gold)}h1{margin:4px 0;font-size:clamp(1.5rem,4vw,2.2rem)}header p{margin:0;color:#e1ebe4}main{max-width:1000px;margin:22px auto;padding:0 14px 50px}.notice,.card{background:white;border:1px solid var(--line);border-radius:11px;padding:17px;margin-bottom:14px}.notice{border-left:4px solid var(--gold);background:#fff9ed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-weight:650;font-size:.86rem;margin:9px 0 4px}input,select,textarea{width:100%;padding:9px;border:1px solid #cbd7cf;border-radius:7px;font:inherit;background:white}textarea{min-height:76px;resize:vertical}h2{font-size:1.08rem;color:var(--g);margin:0 0 10px}button{border:0;border-radius:8px;padding:10px 14px;background:var(--g2);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#e8efea;color:var(--g)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.small{font-size:.82rem;color:var(--muted)}.status{background:#eef5ef;padding:12px;border-radius:8px;margin-top:12px}.status.warn{background:#fff2dc}.tag{display:inline-block;border-radius:20px;padding:3px 9px;background:#e9f1eb;font-size:.76rem;font-weight:700}.tag.warn{background:#fff0d5;color:#805916}footer{max-width:1000px;margin:auto;padding:18px;color:var(--muted);font-size:.8rem}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div style="color:#e7c77f;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700">ARSNH · NUTRISCAN AFRICA</div><h1>Passeport de preuve nutritionnelle</h1><p>Fiche de traçabilité, qualification et interprétation d'un indicateur.</p></header>
+<main>
+<div class="notice"><strong>Outil expérimental local.</strong> Le passeport structure les métadonnées et facilite l'audit. Il ne certifie pas l'exactitude d'une source, ne remplace pas une revue scientifique et ne produit aucune alerte officielle. Les informations restent dans votre navigateur jusqu'à l'export manuel.</div>
+<form id="passport">
+<section class="card"><h2>1. Identification de l'indicateur</h2><div class="grid">
+<div><label for="pid">Identifiant du passeport *</label><input id="pid" required placeholder="Ex. NUT-NE-2026-0001"></div>
+<div><label for="indicator">Nom de l'indicateur *</label><input id="indicator" required placeholder="Ex. Prévalence de la MAG"></div>
+<div><label for="definition">Définition opérationnelle *</label><textarea id="definition" required placeholder="Définition exacte telle que publiée par la source"></textarea></div>
+<div><label for="unit">Unité *</label><input id="unit" required placeholder="% ; cas pour 10 000 ; score..."></div>
+<div><label for="population">Population cible</label><input id="population" placeholder="Ex. Enfants de 6 à 59 mois"></div>
+<div><label for="disaggregation">Désagrégations disponibles</label><input id="disaggregation" placeholder="Sexe, âge, milieu, région..."></div>
+</div></section>
+<section class="card"><h2>2. Source et provenance</h2><div class="grid">
+<div><label for="producer">Producteur / organisme *</label><input id="producer" required></div>
+<div><label for="title">Titre du document source *</label><input id="title" required></div>
+<div><label for="url">URL, DOI ou référence d'archive</label><input id="url" type="text" placeholder="Lien ou cote documentaire"></div>
+<div><label for="sourceType">Type de source *</label><select id="sourceType"><option value="">Sélectionner</option><option>Donnée d'enquête</option><option>Donnée de routine administrative</option><option>Donnée de surveillance</option><option>Estimation modélisée</option><option>Publication scientifique</option><option>Autre</option></select></div>
+<div><label for="status">Statut de la donnée *</label><select id="status"><option value="">Sélectionner</option><option>Observée</option><option>Estimée</option><option>Modélisée</option><option>Déclarée administrativement</option><option>Proxy contextuel</option><option>Non déterminé</option></select></div>
+<div><label for="extractDate">Date d'extraction / réception</label><input id="extractDate" type="date"></div>
+</div></section>
+<section class="card"><h2>3. Période, territoire et méthode</h2><div class="grid">
+<div><label for="start">Début de période *</label><input id="start" type="date" required></div>
+<div><label for="end">Fin de période *</label><input id="end" type="date" required></div>
+<div><label for="geo">Territoire couvert *</label><input id="geo" required placeholder="Pays, région, district, commune..."></div>
+<div><label for="geoCode">Code géographique / référentiel</label><input id="geoCode" placeholder="Code officiel et version du découpage"></div>
+<div><label for="method">Méthode de production</label><textarea id="method" placeholder="Plan d'échantillonnage, collecte, calcul, pondération..."></textarea></div>
+<div><label for="denominator">Numérateur / dénominateur</label><textarea id="denominator" placeholder="Préciser les composantes du calcul, si applicable"></textarea></div>
+<div><label for="limitations">Limites documentées</label><textarea id="limitations" placeholder="Biais, couverture, non-réponse, précision, rupture de série..."></textarea></div>
+<div><label for="license">Licence / autorisation d'utilisation</label><input id="license" placeholder="Licence, accord, restrictions, propriétaire"></div>
+</div></section>
+<section class="card"><h2>4. Contrôle de comparabilité</h2><p class="small">Ces champs permettent de vérifier qu'une comparaison est défendable. Ne pas laisser croire que deux indicateurs sont équivalents si leurs définitions ou populations diffèrent.</p><div class="grid">
+<div><label for="definitionMatch">Définition identique ou harmonisée ?</label><select id="definitionMatch"><option value="unknown">Non évalué</option><option value="yes">Oui, preuve documentée</option><option value="partial">Partiellement</option><option value="no">Non</option></select></div>
+<div><label for="unitMatch">Unité compatible ?</label><select id="unitMatch"><option value="unknown">Non évalué</option><option value="yes">Oui</option><option value="partial">Conversion nécessaire/documentée</option><option value="no">Non</option></select></div>
+<div><label for="populationMatch">Population cible compatible ?</label><select id="populationMatch"><option value="unknown">Non évalué</option><option value="yes">Oui</option><option value="partial">Partiellement</option><option value="no">Non</option></select></div>
+<div><label for="periodMatch">Périodes comparables ?</label><select id="periodMatch"><option value="unknown">Non évalué</option><option value="yes">Oui</option><option value="partial">Partiellement</option><option value="no">Non</option></select></div>
+<div><label for="geoMatch">Échelles géographiques compatibles ?</label><select id="geoMatch"><option value="unknown">Non évalué</option><option value="yes">Oui</option><option value="partial">Partiellement</option><option value="no">Non</option></select></div>
+<div><label for="denomMatch">Dénominateur approprié et documenté ?</label><select id="denomMatch"><option value="unknown">Non évalué</option><option value="yes">Oui</option><option value="partial">Partiellement</option><option value="no">Non / absent</option></select></div>
+</div></section>
+<section class="card"><h2>5. Revue, responsabilité et historique</h2><div class="grid">
+<div><label for="reviewer">Évaluateur / fonction</label><input id="reviewer"></div>
+<div><label for="reviewDate">Date de revue</label><input id="reviewDate" type="date"></div>
+<div><label for="decision">Statut de revue *</label><select id="decision" required><option value="">Sélectionner</option><option>À documenter</option><option>En revue</option><option>Admissible sous réserve</option><option>Non admissible</option><option>Bloqué — comparabilité insuffisante</option></select></div>
+<div><label for="version">Version du passeport</label><input id="version" value="1.0"></div>
+<div style="grid-column:1/-1"><label for="notes">Justification, transformations et journal des modifications</label><textarea id="notes" placeholder="Décrire les décisions, corrections, conversions et références de contrôle."></textarea></div>
+</div>
+<div class="actions"><button type="submit">Générer le passeport JSON</button><button type="button" class="secondary" id="print">Imprimer / enregistrer en PDF</button><button type="reset" class="secondary">Effacer le formulaire</button></div><div id="result" class="status" aria-live="polite">Complétez les champs obligatoires puis générez le passeport.</div>
+</section>
+</form>
+</main><footer>NUTRISCAN AFRICA · Passeport de preuve v0.1 · Outil local expérimental · Les décisions de santé publique relèvent des autorités compétentes.</footer>
+<script>
+(()=>{'use strict';const form=document.getElementById('passport'),$=id=>document.getElementById(id);let last=null;
+const fields=['pid','indicator','definition','unit','population','disaggregation','producer','title','url','sourceType','status','extractDate','start','end','geo','geoCode','method','denominator','limitations','license','definitionMatch','unitMatch','populationMatch','periodMatch','geoMatch','denomMatch','reviewer','reviewDate','decision','version','notes'];
+function val(id){return $(id).value.trim()}
+function assess(){const checks=['definitionMatch','unitMatch','populationMatch','periodMatch','geoMatch','denomMatch'].map(id=>({field:id,value:val(id)}));const incompatible=checks.filter(x=>x.value==='no'),unknown=checks.filter(x=>x.value==='unknown');let state=incompatible.length?'Comparabilité non établie — comparaison à bloquer ou à justifier par une méthode explicite.':unknown.length?'Comparabilité indéterminée — contrôles incomplets.':'Compatibilité déclarée sous réserve d'une vérification documentaire.';return {checks,comparabilityStatus:state};}
+form.addEventListener('submit',e=>{e.preventDefault();if(!$('sourceType').value||!$('status').value){$('result').textContent='Sélectionnez le type et le statut de la donnée.';return}if(val('end')<val('start')){$('result').textContent='La fin de période doit être postérieure ou égale au début.';return}
+const data={schema:'nutriscan.evidence-passport.v1',product:'NUTRISCAN AFRICA',passportId:val('pid'),version:val('version')||'1.0',createdAt:new Date().toISOString(),indicator:{name:val('indicator'),operationalDefinition:val('definition'),unit:val('unit'),targetPopulation:val('population'),disaggregations:val('disaggregation')},source:{producer:val('producer'),documentTitle:val('title'),reference:val('url'),sourceType:val('sourceType'),dataStatus:val('status'),extractionDate:val('extractDate'),licenseOrAuthorization:val('license')},coverage:{periodStart:val('start'),periodEnd:val('end'),geography:val('geo'),geographicCodeAndVersion:val('geoCode')},methodology:{productionMethod:val('method'),numeratorDenominator:val('denominator'),knownLimitations:val('limitations')},comparability:assess(),review:{reviewer:val('reviewer'),reviewDate:val('reviewDate'),decision:val('decision'),justificationAndChangeLog:val('notes')},governance:{personalDataIncluded:false,statement:'Le passeport décrit les métadonnées fournies par l’utilisateur ; il ne certifie pas indépendamment la source ni la validité de l’indicateur.'}};
+last=data;const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(data.passportId||'nutriscan-passeport')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('result').innerHTML='<strong>Passeport généré.</strong><br><span class="tag '+(data.comparability.comparabilityStatus.startsWith('Comparabilité non')?'warn':'')+'">'+data.comparability.comparabilityStatus+'</span><p class="small">Le fichier JSON a été préparé localement. Vérifiez les pièces sources et les métadonnées avant de transmettre le passeport.</p>';});
+$('print').addEventListener('click',()=>window.print());
+form.addEventListener('reset',()=>{last=null;$('result').textContent='Formulaire effacé.'});
+})();
+</script></body></html>
