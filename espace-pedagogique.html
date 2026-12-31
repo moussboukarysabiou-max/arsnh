@@ -120,7 +120,7 @@ img,svg,video{max-width:100%;height:auto}
 </section>
 <section id="app" class="hidden">
 <div class="row"><div><h1 id="welcome">Tableau de bord</h1><p id="identity" class="muted"></p></div><span id="role" class="tag"></span></div>
-<div id="notice"></div><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Suivi des comptes apprenants</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les nouveaux comptes sont activés automatiquement. Cette liste conserve aussi la trace des anciennes demandes ; aucune validation manuelle n’est nécessaire pour les nouveaux apprenants.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications système peuvent apparaître même lorsque vous êtes déconnecté et que le site est fermé, si cet appareil est autorisé et abonné. Sur iPhone (iOS 16.4 ou ultérieur), ajoutez d’abord ARSNH à l’écran d’accueil, ouvrez ARSNH depuis son icône, puis activez les notifications. Sur Android et ordinateur, utilisez un navigateur compatible et autorisez les notifications.</p><p class="muted">Les notifications sont également conservées dans votre boîte ARSNH. Vous pouvez supprimer un message ou vider votre propre boîte de notifications.</p><div class="row"><p id="notificationSummary" class="muted"></p><button class="secondary" id="deleteAllNotifications" type="button">Tout supprimer</button></div><div id="notificationsList"></div></section>
+<div id="notice"></div><section id="pushCoveragePanel" class="panel hidden"><div class="row"><h2>Couverture des notifications Push</h2><button class="secondary" id="refreshPushCoverage" type="button">Actualiser</button></div><p class="muted">Suivi agrégé des comptes actifs ayant autorisé les notifications sur au moins un appareil. Aucun lien privé ni contenu d’abonnement n’est affiché.</p><div id="pushCoverageContent"><p class="muted">Chargement des statistiques…</p></div></section><section id="accountRequestsPanel" class="panel hidden"><div class="row"><h2>Suivi des comptes apprenants</h2><button class="secondary" id="refreshAccountRequests">Actualiser</button></div><p class="muted">Les nouveaux comptes sont activés automatiquement. Cette liste conserve aussi la trace des anciennes demandes ; aucune validation manuelle n’est nécessaire pour les nouveaux apprenants.</p><div id="accountRequestsList"></div></section><section id="notificationsPanel" class="panel hidden"><div class="row"><h2>Notifications ARSNH</h2><button class="secondary" id="enablePush">Activer les notifications sur cet appareil</button></div><p class="muted">Les notifications système peuvent apparaître même lorsque vous êtes déconnecté et que le site est fermé, si cet appareil est autorisé et abonné. Sur iPhone (iOS 16.4 ou ultérieur), ajoutez d’abord ARSNH à l’écran d’accueil, ouvrez ARSNH depuis son icône, puis activez les notifications. Sur Android et ordinateur, utilisez un navigateur compatible et autorisez les notifications.</p><p class="muted">Les notifications sont également conservées dans votre boîte ARSNH. Vous pouvez supprimer un message ou vider votre propre boîte de notifications.</p><div class="row"><p id="notificationSummary" class="muted"></p><button class="secondary" id="deleteAllNotifications" type="button">Tout supprimer</button></div><div id="notificationsList"></div></section>
 <section id="learnerGuide" class="panel hidden"><h2>Bienvenue dans votre espace apprenant</h2><p>Votre parcours se déroule en trois étapes simples :</p><ol><li><strong>Choisissez une formation</strong> dans le catalogue ci-dessous.</li><li><strong>Inscrivez-vous</strong> à la formation choisie.</li><li><strong>Accédez immédiatement</strong> à tous les modules et examens publiés après confirmation de l’inscription.</li></ol><div class="msg success"><strong>Progression libre et accélérée :</strong> vous pouvez étudier 2 ou 3 modules par jour, ou davantage selon votre disponibilité. Aucun délai obligatoire ne vous impose d’attendre le lendemain ou le week-end pour poursuivre.</div><p class="muted">Les évaluations publiées sont accessibles 7 jours sur 7, du lundi au dimanche. Vous choisissez le moment où vous les passez. Les modules et examens déjà publiés restent accessibles pendant toute la durée de votre parcours.</p></section>
 <div id="roleInfo" class="panel hidden"></div>
 <section id="adminCatalog" class="panel hidden"><h2>Gestion du catalogue — Direction générale</h2><p class="muted">Contrôlez les contenus avant publication. La publication d’une formation ouvre l’accès aux inscriptions.</p><div id="adminCourses"></div><hr><section id="adminDocumentLibrary"><h2>Médiathèque documentaire ARSNH</h2><p class="muted">Un seul espace pour déposer, classer, publier, télécharger et supprimer les documents. Les fichiers restent privés tant qu’ils ne sont pas publiés dans un module.</p><div class="upload-area"><label for="libraryFile">Fichier à déposer (tous formats · 20 Mo maximum)</label><input class="material-file-input" id="libraryFile" type="file"><label for="libraryTitle">Titre du document</label><input id="libraryTitle" maxlength="180" placeholder="Titre affiché aux apprenants (facultatif)"><label for="libraryModule">Destination pédagogique</label><select id="libraryModule"><option value="">Bibliothèque privée — non publié</option></select><label class="option"><input id="libraryPublish" type="checkbox"> Publier immédiatement dans le module choisi</label><button id="libraryUpload" type="button" onclick="uploadLibraryDocument()">Déposer dans la médiathèque</button></div><div id="libraryNotice"></div><div id="libraryList"><p class="muted">Chargement de la médiathèque…</p></div></section></section>
@@ -285,6 +285,7 @@ async function initialize(){
   $("identity").textContent=profile.full_name+" — "+profile.email;$("role").textContent=r.role.toUpperCase();
   if(r.role==="instructor"){$("roleInfo").classList.remove("hidden");$("roleInfo").textContent="Le rôle formateur est enregistré, mais les autorisations de gestion pédagogique de ce rôle ne sont pas encore activées dans les règles de sécurité Supabase. Cet espace ne permet donc pas encore de valider des modules ou de gérer les inscriptions en tant que formateur.";}
   $("accountRequestsPanel").classList.toggle("hidden",r.role!=="admin");
+  $("pushCoveragePanel").classList.toggle("hidden",r.role!=="admin");
   $("enrollmentRegistryPanel").classList.toggle("hidden",!["admin","department_manager"].includes(r.role));
   $("notificationsPanel").classList.remove("hidden");
   knownNotificationIds=new Set();notificationHistoryLoaded=false;
@@ -293,7 +294,7 @@ async function initialize(){
   // Si cet appareil possède déjà une autorisation Push, rattacher son abonnement
   // au compte actuellement connecté. Aucun prompt de permission n'est déclenché ici.
   await syncExistingPushSubscription();
-  if(r.role==="admin")await loadAccountRequests();
+  if(r.role==="admin"){await loadAccountRequests();await loadPushCoverage();}
   await loadDashboard();
  }catch(err){
    console.error("ARSNH initialize:",err);
@@ -310,6 +311,23 @@ async function showAccountRequestStatus(){
  if(req.status==="rejected")message="Votre demande de compte n’a pas été approuvée. Contactez la Direction générale pour obtenir des précisions.";
  if(req.status==="approved")message="Votre compte a été approuvé. Déconnectez-vous puis reconnectez-vous pour accéder à votre espace.";
  loginNotice(message,req.status==="rejected"?"error":"info");$("logout").classList.remove("hidden");
+}
+async function loadPushCoverage(){
+ const box=$("pushCoverageContent");if(!box||profile?.role!=="admin")return;
+ box.innerHTML='<p class="muted">Actualisation des statistiques…</p>';
+ try{
+  const {data,error}=await db.rpc("arsnh_get_push_coverage");if(error)throw error;
+  const groups=[
+   {label:"Apprenants",key:"learners",data:data.learners||{}},
+   {label:"Direction générale",key:"admins",data:data.admins||{}},
+   {label:"Responsables de département",key:"department_managers",data:data.department_managers||{}}
+  ];
+  box.innerHTML='<div class="grid">'+groups.map(g=>{
+   const total=Number(g.data.active_accounts)||0,enabled=Number(g.data.accounts_with_push)||0,devices=Number(g.data.registered_devices)||0;
+   const percent=total?Math.round(enabled/total*100):0,missing=Math.max(0,total-enabled);
+   return '<article class="module"><strong>'+g.label+'</strong><p><strong>'+enabled+'</strong> / '+total+' comptes abonnés · '+missing+' sans abonnement</p><div class="bar"><div style="width:'+percent+'%"></div></div><p class="muted">'+percent+' % des comptes · '+devices+' appareil(s) enregistré(s)</p></article>';
+  }).join('')+'</div><p class="muted">Dernière actualisation : '+(data.updated_at?new Date(data.updated_at).toLocaleString("fr-FR"):"—")+'</p><p class="muted">Un compte est considéré comme abonné dès qu’au moins un appareil est enregistré. Chaque appareil supplémentaire doit être autorisé séparément par son utilisateur.</p>';
+ }catch(err){box.innerHTML='<div class="msg error">Statistiques indisponibles : '+esc(err.message)+'</div>';}
 }
 async function loadAccountRequests(){
  const box=$("accountRequestsList");if(!box)return;box.innerHTML='<p class="muted">Chargement des comptes…</p>';
@@ -479,6 +497,7 @@ async function enableNativePush(){
 $("enablePush").addEventListener("click",enableNativePush);
 $("notificationBell").addEventListener("click",()=>{const panel=$("notificationsPanel");if(panel){panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"start"});}});
 $("refreshAccountRequests").addEventListener("click",loadAccountRequests);
+$("refreshPushCoverage").addEventListener("click",loadPushCoverage);
 $("refreshEnrollmentRegistry").addEventListener("click",loadEnrollmentRegistry);
 
 async function loadDashboard(){
