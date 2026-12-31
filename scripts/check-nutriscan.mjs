@@ -12,6 +12,7 @@ for (const file of files) {
 }
 const main = readFileSync(files[0], 'utf8');
 const passport = readFileSync(files[1], 'utf8');
+const traceSpec = readFileSync('docs/NUTRISCAN-TRACE-specification-fonctionnelle-v0.1.md', 'utf8');
 const benchmark = readFileSync('docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv', 'utf8');
 const benchmarkRows = benchmark.trim().split(/\\r?\\n/);
 assert.equal(benchmarkRows.length, 43, 'Le benchmark doit contenir un en-tête et 42 observations.');
@@ -22,6 +23,15 @@ assert.match(benchmark, /Territoire D — série courte/);
 assert.match(benchmark, /SYNTHETIQUE/);
 assert.match(main, /nutriscan\.evidence-passport\.v1/);
 assert.match(main, /evidencePassport:evidencePassport\?/);
+assert.match(main, /nutriscan\.trace-ledger\.v1/);
+assert.match(main, /function buildTrace\(/);
+assert.match(main, /rowLineage=rows\.map/);
+assert.match(main, /IRE_ASSESSMENT/);
+assert.match(main, /SVN_ASSESSMENT/);
+assert.match(main, /id="exportTrace"/);
+assert.match(main, /trace:buildTrace\(\)/);
+assert.match(traceSpec, /absence de signature/);
+assert.match(traceSpec, /Protection des données/);
 assert.match(main, /Les notes IRE restent à évaluer manuellement/);
 assert.match(passport, /schema:'nutriscan\.evidence-passport\.v1'/);
 assert.match(passport, /JSON\.stringify\(data,null,2\)/);
