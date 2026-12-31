@@ -51,12 +51,48 @@ if(dr.error){$("review-datasets").innerHTML='<tr><td colspan="6">'+esc(dr.error.
 }
 $("review-datasets").addEventListener("click",async e=>{const b=e.target.closest("button[data-dataset]");if(!b)return;const note=prompt("Justification scientifique détaillée (30 caractères minimum) :");if(!note)return;const {data,error}=await client.rpc("oain_admin_validate_dataset",{p_dataset_id:Number(b.dataset.dataset),p_validation_note:note});if(error){msg("app-message","Validation refusée : "+error.message,"error");return}msg("app-message",data.message,"success");await load()});
 $("review-sources").addEventListener("click",async e=>{const b=e.target.closest("button[data-source]");if(!b)return;const note=prompt("Justification documentaire (20 caractères minimum) :");if(!note)return;const {error}=await client.rpc("oain_admin_update_source_verification",{p_source_id:Number(b.dataset.source),p_status:b.dataset.status,p_note:note});if(error){msg("app-message","Action refusée : "+error.message,"error");return}msg("app-message","Statut de source mis à jour.","success");await loadScientificWorkflow()});
-$("review-submissions").addEventListener("click",async e=>{const b=e.target.closest("button[data-submission]");if(!b)return;const id=b.dataset.submission,action=b.dataset.action;
-if(action==="detail"){const {data,error}=await client.rpc("oain_admin_get_submission",{p_submission_id:id});if(error){msg("app-message",error.message,"error");return}const sub=data.submission;const rows=data.rows||[];$("submission-detail").classList.remove("hidden");$("submission-detail").textContent="Dépôt "+sub.file_name+" — "+sub.status+" — "+sub.row_count+" lignes. Détail des contrôles : "+rows.map(x=>"L"+x.row_number+" "+x.quality_status+(x.quality_issues?.length?" : "+x.quality_issues.join(", "):"")).join(" | ");return}
-if(action==="review"||action==="reject"){const note=prompt("Justification scientifique (15 caractères minimum) :");if(!note)return;const {error}=await client.rpc("oain_admin_review_submission",{p_submission_id:id,p_decision:action==="reject"?"rejected":"under_review",p_note:note});if(error){msg("app-message",error.message,"error");return}msg("app-message","Décision enregistrée et auditée.","success");await loadScientificWorkflow();return}
-if(action==="integrate"){const source=prompt("Identifiant numérique de la source institutionnelle déjà vérifiée :");if(!source||!/^\d+$/.test(source))return;const code=prompt("Code unique du jeu de données (ex. UNICEF_MICS_NER_2024) :");if(!code)return;const title=prompt("Titre documentaire complet du jeu de données :");if(!title)return;const description=prompt("Description / période / population / limites (facultatif) :")||"";const {data,error}=await client.rpc("oain_admin_integrate_submission",{p_submission_id:id,p_source_id:Number(source),p_dataset_code:code,p_dataset_title:title,p_description:description});if(error){msg("app-message","Intégration refusée : "+error.message,"error");return}msg("app-message",data.message+" ("+data.observations_integrated+" observations).","success");await load();}}
+$("review-submissions").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-submission]");
+  if (!b) return;
+  const id = b.dataset.submission;
+  const action = b.dataset.action;
+  if (action === "detail") {
+    const result = await client.rpc("oain_admin_get_submission", {p_submission_id:id});
+    if (result.error) { msg("app-message", result.error.message, "error"); return; }
+    const sub = result.data.submission;
+    const rows = result.data.rows || [];
+    $("submission-detail").classList.remove("hidden");
+    $("submission-detail").textContent = "Dépôt " + sub.file_name + " — " + sub.status + " — " + sub.row_count + " lignes. " +
+      rows.map(x => "L" + x.row_number + " " + x.quality_status + (x.quality_issues && x.quality_issues.length ? " : " + x.quality_issues.join(", ") : "")).join(" | ");
+    return;
+  }
+  if (action === "review" || action === "reject") {
+    const note = prompt("Justification scientifique (15 caractères minimum) :");
+    if (!note) return;
+    const result = await client.rpc("oain_admin_review_submission", {
+      p_submission_id:id, p_decision: action === "reject" ? "rejected" : "under_review", p_note:note
+    });
+    if (result.error) { msg("app-message", result.error.message, "error"); return; }
+    msg("app-message", "Décision enregistrée et auditée.", "success");
+    await loadScientificWorkflow();
+    return;
+  }
+  if (action === "integrate") {
+    const source = prompt("Identifiant numérique de la source institutionnelle déjà vérifiée :");
+    if (!source || !/^\\d+$/.test(source)) return;
+    const code = prompt("Code unique du jeu de données (ex. UNICEF_MICS_NER_2024) :");
+    if (!code) return;
+    const title = prompt("Titre documentaire complet du jeu de données :");
+    if (!title) return;
+    const description = prompt("Description / période / population / limites (facultatif) :") || "";
+    const result = await client.rpc("oain_admin_integrate_submission", {
+      p_submission_id:id, p_source_id:Number(source), p_dataset_code:code, p_dataset_title:title, p_description:description
+    });
+    if (result.error) { msg("app-message", "Intégration refusée : " + result.error.message, "error"); return; }
+    msg("app-message", result.data.message + " (" + result.data.observations_integrated + " observations).", "success");
+    await load();
+  }
 });
-
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();msg("login-message","Connexion en cours…");const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){msg("login-message","Connexion impossible : "+error.message,"error");return}showSession(data.user);await load()});
 $("logout").addEventListener("click",async()=>{await client.auth.signOut();hideSession()});
 $("role-form").addEventListener("submit",async e=>{e.preventDefault();const id=$("user-id").value.trim();if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){msg("app-message","UUID invalide. Vérifiez l'identifiant dans Authentication → Users.","error");return}const {data,error}=await client.rpc("oain_admin_set_role",{p_user_id:id,p_app_role:$("role").value,p_is_active:$("active").value==="true"});if(error){msg("app-message","Modification refusée : "+error.message,"error");return}msg("app-message","Rôle enregistré pour "+data.email+".","success");$("user-id").value="";await load()});
