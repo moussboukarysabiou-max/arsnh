@@ -39,7 +39,7 @@
    <button data-tab="records">Références & sélection</button>
    <button data-tab="extraction">Extraction</button>
    <button data-tab="appraisal">Évaluation critique</button>
-   <button data-tab="audit">Traçabilité & exports</button>
+   <button data-tab="audit">Traçabilité & exports</button><button data-tab="team">Équipe & accès</button>
   </div>
  </div>
 </aside>
@@ -99,7 +99,13 @@
 }</textarea></div>
   <button class="btn" id="saveAppraisal">Enregistrer l’évaluation</button><div id="appraisalHistory" class="list" style="margin-top:12px"></div>
  </section>
- <section class="panel tab" id="audit">
+ <section class="panel tab" id="team">
+<h2>Équipe et contrôle des accès</h2>
+<p class="muted">Le propriétaire peut ajouter des comptes ARSNH déjà confirmés. Une notification est envoyée dans le compte du collaborateur.</p>
+<div class="record-grid"><div class="field"><label for="memberEmail">Adresse e-mail du compte ARSNH</label><input id="memberEmail" type="email" placeholder="collaborateur@exemple.org"></div><div class="field"><label for="memberRole">Rôle attribué</label><select id="memberRole"><option value="reviewer">Évaluateur / extracteur</option><option value="adjudicator">Arbitre</option><option value="read_only">Lecture seule</option></select></div></div>
+<button class="btn" id="addMember">Ajouter le collaborateur</button><div id="memberStatus" class="status"></div>
+<h2 style="margin-top:22px">Membres du projet</h2><div class="scroll"><table><thead><tr><th>Identifiant</th><th>Rôle</th><th>Statut</th><th>Ajouté le</th></tr></thead><tbody id="memberRows"><tr><td colspan="4">Aucun membre chargé.</td></tr></tbody></table></div>
+<div class="notice">Lecture seule : consultation. Évaluateur : sélection et extraction. Arbitre : arbitrage. Propriétaire : gestion complète du projet et des accès.</div></section><section class="panel tab" id="audit">
   <h2>Traçabilité, arbitrage et exports</h2><p class="muted">Le journal conserve les opérations réalisées. Les arbitrages sont réservés aux propriétaires de projet et aux membres ayant le rôle d’arbitre.</p>
   <div class="record-grid"><div class="field"><label for="adjRecord">Référence à arbitrer</label><select id="adjRecord"></select></div><div class="field"><label for="adjStage">Étape</label><select id="adjStage"><option value="title_abstract">Titre / résumé</option><option value="full_text">Texte intégral</option></select></div><div class="field"><label for="adjDecision">Décision finale</label><select id="adjDecision"><option value="include">Inclure</option><option value="exclude">Exclure</option></select></div><div class="field"><label for="adjReason">Motif d’exclusion si nécessaire</label><input id="adjReason"></div><div class="field full"><label for="adjRationale">Justification de l’arbitrage</label><textarea id="adjRationale"></textarea></div></div>
   <button class="btn" id="submitAdjudication">Enregistrer l’arbitrage</button>
@@ -133,7 +139,7 @@ async function openProject(id){
  activeProject=id;const p=current();if(!p)return;
  $("projectTitle").value=p.title||"";$("researchQuestion").value=p.research_question||"";$("projectStatus").value=p.status||"draft";
  $("projectIntro").textContent="Protocole "+(p.protocol_version||"0.1")+" · Créé le "+new Date(p.created_at).toLocaleDateString("fr-FR");
- await refreshProjects();await Promise.all([loadSummary(),loadSearches(),loadRecords()]);await Promise.all([loadAuditIfAllowed(),loadExtractionHistory(),loadAppraisalHistory()]);
+ await refreshProjects();await Promise.all([loadSummary(),loadSearches(),loadRecords()]);await Promise.all([loadAuditIfAllowed(),loadExtractionHistory(),loadAppraisalHistory(),loadMembers()]);
 }
 async function loadSummary(){
  if(!requireProject())return;const {data,error}=await db.rpc("arsnh_review_prisma_summary",{p_project:activeProject});if(error)throw error;
@@ -170,6 +176,13 @@ async function loadExtractionHistory(){if(!activeProject)return;const {data,erro
 $("saveAppraisal").onclick=async()=>{try{if(!requireProject())return;const record_id=$("appRecord").value;if(!record_id)throw new Error("Sélectionnez une étude.");let appraisal_data;try{appraisal_data=JSON.parse($("appraisalData").value);}catch{throw new Error("Les jugements doivent être un JSON valide.");}const framework=$("framework").value;const {data:prior,error:pe}=await db.from("arsnh_review_appraisals").select("revision_no").eq("record_id",record_id).eq("evaluator_id",user.id).eq("framework",framework).order("revision_no",{ascending:false}).limit(1);if(pe)throw pe;const revision_no=(prior?.[0]?.revision_no||0)+1;const {error}=await db.from("arsnh_review_appraisals").insert({project_id:activeProject,record_id,evaluator_id:user.id,framework,revision_no,appraisal_data,overall_judgement:$("overallJudgement").value||null,source_locator:$("appLocator").value.trim()||null});if(error)throw error;await loadAppraisalHistory();msg("Évaluation version "+revision_no+" enregistrée.");}catch(e){msg(e.message,true);}};
 async function loadAppraisalHistory(){if(!activeProject)return;const {data,error}=await db.from("arsnh_review_appraisals").select("id,record_id,evaluator_id,framework,revision_no,overall_judgement,source_locator,created_at").eq("project_id",activeProject).order("created_at",{ascending:false}).limit(100);if(error)throw error;$("appraisalHistory").innerHTML=(data||[]).map(x=>'<div class="item"><strong>'+esc(records.find(r=>r.id===x.record_id)?.title||x.record_id)+'</strong><div class="small">'+esc(x.framework)+' · v'+x.revision_no+' · '+esc(x.overall_judgement||"Jugement non renseigné")+' · '+esc(x.evaluator_id)+' · '+esc(x.source_locator||"")+'</div></div>').join("")||'<p class="small">Aucune évaluation critique enregistrée.</p>';}
 $("submitAdjudication").onclick=async()=>{try{if(!requireProject())return;const record_id=$("adjRecord").value;if(!record_id)throw new Error("Sélectionnez une référence.");const final_decision=$("adjDecision").value,exclusion_reason=$("adjReason").value.trim(),rationale=$("adjRationale").value.trim();if(!rationale)throw new Error("La justification de l’arbitrage est obligatoire.");if(final_decision==="exclude"&&!exclusion_reason)throw new Error("Le motif d’exclusion est obligatoire.");const {error}=await db.from("arsnh_review_adjudications").insert({project_id:activeProject,record_id,adjudicator_id:user.id,stage:$("adjStage").value,final_decision,exclusion_reason:final_decision==="exclude"?exclusion_reason:null,rationale});if(error)throw error;await loadSummary();await loadRecords();msg("Arbitrage final enregistré.");}catch(e){msg(e.message,true);}};
+async function loadMembers(){
+ if(!activeProject)return;
+ const {data,error}=await db.from("arsnh_review_members").select("user_id,member_role,active,added_at").eq("project_id",activeProject).order("added_at",{ascending:true});
+ if(error)throw error;
+ $("memberRows").innerHTML=(data||[]).map(x=>'<tr><td>'+esc(x.user_id)+'</td><td>'+esc(x.member_role)+'</td><td>'+(x.active?'<span class="pill">Actif</span>':'Inactif')+'</td><td>'+new Date(x.added_at).toLocaleDateString("fr-FR")+'</td></tr>').join("")||'<tr><td colspan="4">Aucun membre.</td></tr>';
+}
+$("addMember").onclick=async()=>{try{if(!requireProject())return;const email=$("memberEmail").value.trim();if(!email)throw new Error("Saisissez l’adresse e-mail du compte ARSNH.");$("addMember").disabled=true;const {error}=await db.rpc("arsnh_review_add_member",{p_project:activeProject,p_email:email,p_role:$("memberRole").value});if(error)throw error;$("memberEmail").value="";await loadMembers();msg("Collaborateur ajouté. Une notification a été envoyée dans son compte ARSNH.",false,"memberStatus");}catch(e){msg(e.message,true,"memberStatus");}finally{$("addMember").disabled=false;}};
 async function loadAuditIfAllowed(){try{await loadAudit();}catch(e){$("auditRows").innerHTML='<tr><td colspan="5">Journal réservé au propriétaire ou à l’arbitre du projet.</td></tr>';}}
 async function loadAudit(){if(!requireProject())return;const {data,error}=await db.from("arsnh_review_audit").select("id,actor_id,action,entity_table,entity_id,details,created_at").eq("project_id",activeProject).order("created_at",{ascending:false}).limit(100);if(error)throw error;$("auditRows").innerHTML=(data||[]).map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString("fr-FR")+'</td><td>'+esc(x.actor_id||"système")+'</td><td>'+esc(x.action)+'</td><td>'+esc(x.entity_table)+'<br>'+esc(x.entity_id||"")+'</td><td>'+esc(JSON.stringify(x.details||{}))+'</td></tr>').join("")||'<tr><td colspan="5">Aucune opération journalisée.</td></tr>';}
 $("loadAudit").onclick=()=>loadAudit().catch(e=>msg(e.message,true));
