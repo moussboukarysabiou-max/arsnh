@@ -9,13 +9,18 @@ on:
       - 'docs/NUTRISCAN-TRUST-2.0-guide-signature-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
       - 'nutriscan-trust-verifier.html'
+      - 'nutriscan-trust-v2.html'
       - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
+      - 'docs/NUTRISCAN-TRUST-2.0-guide-signature-v0.1.md'
       - 'scripts/check-nutriscan.mjs'
       - 'docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-2.0-architecture-signature-registre-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-modele-menace-gouvernance-v0.1.md'
       - 'docs/schemas/nutriscan-trust-proof-v2.schema.json'
       - 'docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv'
+      - 'docs/sql/NUTRISCAN-TRUST-registre-prive-schema-v0.1.sql'
+      - 'docs/sql/NUTRISCAN-TRUST-registre-prive-verification-v0.1.sql'
+      - 'docs/NUTRISCAN-TRUST-recette-securite-registre-prive-v0.1.md'
       - '.github/workflows/nutriscan-checks.yml'
   pull_request:
     paths:
