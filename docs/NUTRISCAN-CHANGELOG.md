@@ -1,10 +1,17 @@
 # NUTRISCAN AFRICA — Journal des versions
 
-## TRUST 2.0 — conception
-- Ajout de l'architecture cible pour signature Ed25519, manifeste canonique, vérification indépendante, cycle de vie des clés et registre append-only.
-- Ajout du modèle de menace et des règles de gouvernance/confidentialité.
-- Ces éléments sont des spécifications de conception : aucune signature numérique, gestion de clés, révocation ou registre n'est encore implémenté.
-- Correction d'une assertion statique devenue obsolète après le passage au hash des octets originaux.
+## État courant — TRUST 2.0 expérimental
+- Prototype local de signature Ed25519 et vérificateur indépendant publiés : `nutriscan-trust-v2.html` et `nutriscan-trust-verifier.html`.
+- Le coffre de clé local utilise une dérivation PBKDF2-SHA-256 et un chiffrement AES-256-GCM ; le contrôle statique GitHub Actions a été observé réussi sur le commit `6a4863c`.
+- Le déploiement GitHub Pages a été observé réussi sur le commit `4355980`.
+- La recette manuelle multi-navigateurs n'est pas attestée ; les essais automatisés via navigateur n'ont pas pu être exécutés en raison de crédits Firecrawl insuffisants.
+- Le prototype emploie une canonicalisation JSON personnalisée versionnée, non certifiée RFC 8785/JCS. Identité du signataire, horodatage tiers, registre, révocation et audit de sécurité restent hors périmètre implémenté.
+
+## 0.1.5 — 31 décembre 2026
+### Gouvernance du registre TRUST
+- Ajout de `docs/NUTRISCAN-TRUST-specification-registre-confiance-revocation-v0.1.md` : modèle d'enregistrement des clés, événements append-only, transitions de cycle de vie, rôles séparés, API conceptuelle, checkpoints, contrôles de sécurité, confidentialité et critères de sortie du pilote.
+- La spécification définit une architecture cible ; aucun endpoint ni registre serveur n'est déployé par ce commit.
+- Aucune identité n'est déclarée vérifiée et aucune clé n'est déclarée approuvée par cette documentation.
 
 ## 0.1.4 — 31 décembre 2026
 ### NUTRISCAN TRUST — empreintes SHA-256 locales
