@@ -42,7 +42,7 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 <p class="small">Le passeport est généré localement au format JSON. Il ne certifie pas la source et ne remplace pas une revue scientifique.</p>
 </div>
 <div class="card span4">
-<h2>2. Format attendu</h2>
+<h2>3. Format attendu</h2>
 <p class="small">Exemple d’en-têtes acceptés (accents et casse tolérés) :</p>
 <p><code>indicateur;date;valeur;territoire;source</code></p>
 <p class="small">Dates conseillées : AAAA-MM-JJ. Valeurs numériques avec point ou virgule décimale. Les données manquantes restent manquantes : elles ne sont jamais transformées en zéro.</p>
@@ -60,7 +60,7 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 <h2>6. Fiabilité de la preuve — IRE</h2>
 <p class="small">Évalue la documentation de la source importée. Attribuez 0 (non documenté/insuffisant), 1 (partiel) ou 2 (documenté/satisfaisant). « Non applicable » est exclu du dénominateur. Une dimension critique absente bloque l’interprétation.</p>
 <div class="scoregrid" id="scoreInputs"></div>
-<label for="sourceName">Nom / référence de la source</label><input id="sourceName" type="text" placeholder="Ex. Enquête nutritionnelle nationale, année">
+<label for="passportFile">Importer le passeport de preuve (JSON)</label><input id="passportFile" type="file" accept=".json,application/json"><div id="passportStatus" class="small" aria-live="polite">Aucun passeport importé. Le calcul IRE reste manuel.</div><label for="sourceName">Nom / référence de la source</label><input id="sourceName" type="text" placeholder="Ex. Enquête nutritionnelle nationale, année">
 <label for="sourceUrl">Lien ou référence documentaire (facultatif)</label><input id="sourceUrl" type="text" placeholder="URL, DOI, cote ou référence">
 <div class="actions"><button id="calcIre">Calculer l’IRE</button></div><div id="ireResult" class="status">En attente de l’évaluation documentaire.</div>
 </div>
@@ -83,7 +83,7 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-let rawRows=[], rows=[], headers=[], mapping={}, sourceFile='', ire=null, signal=null, report=null;
+let rawRows=[], rows=[], headers=[], mapping={}, sourceFile='', ire=null, signal=null, report=null, evidencePassport=null;
 const dims=[
 ['provenance','Provenance et identité de la source',true],
 ['periode','Période de collecte clairement documentée',true],
@@ -103,7 +103,7 @@ function parseCSV(text){
 }
 function findHeader(candidates){return headers.find(h=>candidates.includes(norm(h)))||''}
 function inferMapping(){return {indicator:findHeader(['indicateur','indicator','nomindicateur','variable']),date:findHeader(['date','datedebut','periode','period','mois','annee']),value:findHeader(['valeur','value','resultat','estimate','estimation']),territory:findHeader(['territoire','region','district','commune','pays','zone','localite']),source:findHeader(['source','referencesource','enquete','survey'])}}
-function dateValue(s){if(!s)return null;let d=new Date(s);if(!isNaN(d))return d;let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m){d=new Date(+m[3],+m[2]-1,+m[1]);if(!isNaN(d))return d}return null}
+$('passportFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.schema!=='nutriscan.evidence-passport.v1'||!p.indicator||!p.source||!p.comparability)throw Error('Schéma de passeport non reconnu.');evidencePassport=p;$('sourceName').value=[p.source.producer,p.source.documentTitle].filter(Boolean).join(' — ');$('sourceUrl').value=p.source.reference||'';$('passportStatus').textContent='Passeport importé : '+(p.passportId||'sans identifiant')+' · '+(p.indicator.name||'indicateur non nommé')+'. Les notes IRE restent à évaluer manuellement.';renderMatrix();}catch(err){evidencePassport=null;$('passportStatus').textContent='Import refusé : '+err.message;}});\nfunction dateValue(s){if(!s)return null;let d=new Date(s);if(!isNaN(d))return d;let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m){d=new Date(+m[3],+m[2]-1,+m[1]);if(!isNaN(d))return d}return null}
 function numberValue(s){if(s==null||String(s).trim()==='')return null;let n=Number(String(s).trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:null}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setStatus(msg,bad=false){$('fileStatus').textContent=msg;$('fileStatus').className='status'+(bad?' error':'')}
@@ -154,7 +154,7 @@ function renderMatrix(){
  let msg='La matrice IFANT attend les deux évaluations. Elle conserve séparément la robustesse documentaire et le signal statistique.';
  if(ire&&signal)msg='Robustesse documentaire : '+i+'. Signal temporel : '+s+'. Un signal accompagné d’une preuve fragile impose une vérification de terrain et documentaire ; il ne doit pas être présenté comme un fait confirmé.';
  $('matrix').innerHTML='<div class="kpis"><div class="kpi"><strong>'+i+'</strong><span>Fiabilité de la preuve</span></div><div class="kpi"><strong>'+s+'</strong><span>Vigilance statistique</span></div><div class="kpi"><strong>'+rows.length+'</strong><span>Observations importées</span></div><div class="kpi"><strong>V0.1</strong><span>Statut méthodologique</span></div></div><p>'+esc(msg)+'</p>';
- report={product:'NUTRISCAN AFRICA',module:'IFANT',version:'0.1',generatedAt:new Date().toISOString(),sourceFile,recordCount:rows.length,quality:{missingValues:rows.filter(r=>r.value===null).length,invalidDates:rows.filter(r=>!r.date).length},IRE:ire,SVN:signal,limitations:['Prototype non validé scientifiquement.','Signal statistique exploratoire, non alerte sanitaire.','Aucune causalité ou prédiction établie.','Vérifier les unités, définitions, pondérations, plans de sondage et métadonnées avant interprétation.']};
+ report={product:'NUTRISCAN AFRICA',module:'IFANT',version:'0.1',generatedAt:new Date().toISOString(),sourceFile,recordCount:rows.length,quality:{missingValues:rows.filter(r=>r.value===null).length,invalidDates:rows.filter(r=>!r.date).length},IRE:ire,evidencePassport:evidencePassport?{schema:evidencePassport.schema,passportId:evidencePassport.passportId,version:evidencePassport.version,indicator:evidencePassport.indicator,source:evidencePassport.source,coverage:evidencePassport.coverage,comparability:evidencePassport.comparability,review:evidencePassport.review}:null,SVN:signal,limitations:['Prototype non validé scientifiquement.','Signal statistique exploratoire, non alerte sanitaire.','Aucune causalité ou prédiction établie.','Vérifier les unités, définitions, pondérations, plans de sondage et métadonnées avant interprétation.']};
 }
 function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('exportJson').addEventListener('click',()=>{renderMatrix();download('nutriscan-ifant-rapport.json',JSON.stringify(report,null,2),'application/json')});
