@@ -31,7 +31,7 @@ assert.match(main, /if\s*\(mad===0\)/); assert.match(main, /URL\.createObjectURL
 assert.match(passport, /required/); assert.match(passport, /new Date/);
 assert.match(verifier, /nutriscan\.trust-proof\.v1/); assert.match(verifier, /sourceFile\.arrayBuffer\(\)/);
 assert.match(verifier, /JSON\.stringify\(t\)/); assert.match(verifier, /crypto\.subtle\.digest\('SHA-256'/);
-assert.match(verifier, /MAX=50\*1024\*1024/); assert.match(verifier, /Aucune donnée n’est envoyée à un serveur/);
+assert.match(verifier, /MAX=50\*1024\*1024/); assert.match(verifier, /aucune donnée n’est envoyée à un serveur/);
 assert.doesNotMatch(verifier, /\bfetch\s*\(|XMLHttpRequest|sendBeacon/); assert.match(verifier, /ne constitue pas une authentification ni une certification/);
 console.log('OK garde-fous SVN, passeport, TRACE, preuve SHA-256 et vérificateur local.');
 console.log('OK jeu synthétique : 4 scénarios, 42 observations.');
