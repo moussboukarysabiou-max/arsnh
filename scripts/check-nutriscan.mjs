@@ -47,6 +47,6 @@ assert.match(signer, /traceLedgerUtf8/);
 assert.match(verifier, /crypto\.subtle\.verify/);
 assert.match(verifier, /nutriscan\.trust-manifest\.v2/);
 assert.match(verifier, /trustedFp/);
-assert.doesNotMatch(signer, /\\bfetch\\s*\\(|XMLHttpRequest|sendBeacon/);
-assert.doesNotMatch(verifier, /\\bfetch\\s*\\(|XMLHttpRequest|sendBeacon/);
+assert.ok(!signer.includes('fetch(') && !signer.includes('XMLHttpRequest') && !signer.includes('sendBeacon'));
+assert.ok(!verifier.includes('fetch(') && !verifier.includes('XMLHttpRequest') && !verifier.includes('sendBeacon'));
 console.log('OK TRUST v2 : coffre chiffré, signature Ed25519, contrôle indépendant et empreinte de confiance.');
