@@ -7,7 +7,7 @@
 <main><div class="notice"><strong>Vérification d’intégrité uniquement.</strong> Cet outil compare les empreintes recalculées aux empreintes contenues dans le dossier. Il ne vérifie ni l’identité d’un auteur, ni l’origine authentique des données, ni leur véracité. La preuve v1 n’est pas signée.</div>
 <section class="card"><h2>1. Charger le dossier de preuve</h2><label for="proofFile">Dossier NUTRISCAN TRUST (JSON)</label><input id="proofFile" type="file" accept=".json,application/json"><label for="sourceFile">Fichier source original (CSV ou autre format)</label><input id="sourceFile" type="file"><p class="small">Sélectionnez le fichier source exact importé lors de la création de la preuve. Le vérificateur lit les octets sans modifier le fichier. Taille maximale : 50 Mo par fichier.</p><button id="verify" disabled>Vérifier les empreintes</button><div id="status" class="status" role="status" aria-live="polite">En attente du dossier JSON et du fichier source.</div></section>
 <section class="card"><h2>2. Résultats séparés</h2><div id="format" class="result"><h3>Format du dossier</h3><p class="small">Non vérifié.</p></div><div id="source" class="result"><h3>Empreinte du fichier source</h3><p class="small">Non vérifiée.</p></div><div id="trace" class="result"><h3>Empreinte du journal TRACE</h3><p class="small">Non vérifiée.</p></div></section>
-<section class="card"><h2>3. Interprétation</h2><p>« Correspondance exacte » signifie que le contenu recalculé produit la même empreinte SHA-256 que celle inscrite dans le dossier. Une différence peut signaler un fichier différent, une altération ou une représentation incompatible.</p><p><strong>Limite essentielle :</strong> une personne capable de modifier le fichier, le journal et le dossier de preuve peut recalculer les empreintes. Cette version ne comporte aucune signature Ed25519, identité vérifiée, autorité d’horodatage ou registre de confiance.</p><p class="small">Traitement local : aucune donnée n’est envoyée à un serveur et aucun fichier n’est conservé par cette page.</p></section></main>
+<section class="card"><h2>3. Interprétation</h2><p>« Correspondance exacte » signifie que le contenu recalculé produit la même empreinte SHA-256 que celle inscrite dans le dossier. Une différence peut signaler un fichier différent, une altération ou une représentation incompatible.</p><p><strong>Limite essentielle :</strong> une personne capable de modifier le fichier, le journal et le dossier de preuve peut recalculer les empreintes. Cette version ne comporte aucune signature Ed25519, identité vérifiée, autorité d’horodatage ou registre de confiance.</p><p class="small">Traitement local : aucune donnée n’est envoyée à un serveur et aucun fichier n’est conservé par cette page.</p></section><section class="card" style="margin-top:18px"><h2>Vérification d’une preuve signée TRUST v2</h2><p class="small">Sélectionnez le paquet v2 signé et le fichier source original. Facultatif mais recommandé : saisissez l’empreinte de clé publique obtenue par un canal indépendant pour contrôler la confiance dans le signataire.</p><label for="v2Proof">Paquet signé v2 (JSON)</label><input id="v2Proof" type="file" accept=".json,application/json"><label for="v2Source">Fichier source original</label><input id="v2Source" type="file"><label for="trustedFp">Empreinte publique de confiance (SHA-256, facultatif)</label><input id="trustedFp" type="text" placeholder="64 caractères hexadécimaux"><button id="verifyV2">Vérifier la signature Ed25519 et les empreintes</button><div id="v2Result" class="status" role="status">En attente d’une preuve v2.</div><div id="v2Details"></div></section></main>
 <footer>NUTRISCAN TRUST · Vérificateur expérimental v0.1 · Format accepté : nutriscan.trust-proof.v1 · Pas de certification ni de validation scientifique.</footer>
 <script>
 (function(){
@@ -36,6 +36,39 @@ $('verify').addEventListener('click',async()=>{
   show('trace','Empreinte du journal TRACE',(traceMatch?'<strong>Correspondance exacte.</strong>':'<strong>Empreinte différente.</strong>')+'<p class="small">Attendue : <span class="hash">'+esc(expectedTrace)+'</span></p><p class="small">Calculée : <span class="hash">'+esc(actualTrace)+'</span></p>',traceMatch?'ok':'bad');
   $('status').className='status '+(sourceMatch&&traceMatch?'ok':'bad');$('status').textContent=sourceMatch&&traceMatch?'Les deux empreintes correspondent. Cela ne constitue pas une authentification ni une certification.':'Au moins une empreinte ne correspond pas. Ne considérez pas ce dossier comme intègre sans investigation.';
  }catch(err){$('status').className='status bad';$('status').textContent='Vérification impossible : '+err.message}
+ finally{btn.disabled=false}
+});
+})();
+</script><script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),enc=new TextEncoder();
+function b64(s){if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('Encodage Base64URL invalide.');const x=s.replace(/-/g,'+').replace(/_/g,'/');const z=atob(x+'='.repeat((4-x.length%4)%4));return Uint8Array.from(z,c=>c.charCodeAt(0))}
+function canonical(v){if(v===null||typeof v==='string'||typeof v==='boolean')return JSON.stringify(v);if(typeof v==='number'){if(!Number.isFinite(v))throw Error('Nombre non fini.');return JSON.stringify(v)}if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';throw Error('Type non autorisé.')}
+async function digest(bytes){const d=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function show(msg,ok){$('v2Result').className='status '+(ok?'ok':'bad');$('v2Result').textContent=msg}
+$('verifyV2').addEventListener('click',async()=>{
+ const btn=$('verifyV2');btn.disabled=true;
+ try{
+  if(!globalThis.crypto?.subtle)throw Error('Web Crypto indisponible. Utilisez HTTPS ou localhost.');
+  const pf=$('v2Proof').files[0],sf=$('v2Source').files[0];if(!pf||!sf)throw Error('Sélectionnez le paquet v2 et le fichier source.');
+  if(pf.size>50*1024*1024||sf.size>50*1024*1024)throw Error('Limite de 50 Mo par fichier.');
+  const p=JSON.parse(await pf.text()),m=p.signature?.signedManifest;
+  if(p.schema!=='nutriscan.trust-proof.v2'||p.signature?.encoding!=='base64url'||m?.schema!=='nutriscan.trust-manifest.v2'||m.signer?.algorithm!=='Ed25519'||m.source?.sha256==null||m.trace?.sha256==null||p.attachments?.traceLedger?.schema!=='nutriscan.trace-ledger.v1')throw Error('Schéma v2 incomplet ou non pris en charge.');
+  if(canonical(p.source)!==canonical(m.source)||canonical(p.trace)!==canonical(m.trace)||canonical(p.method)!==canonical(m.method)||canonical(p.signer)!==canonical(m.signer)||p.createdAtClient!==m.createdAtClient)throw Error('Les champs du paquet ne correspondent pas au manifeste signé.');
+  const srcHash=await digest(await sf.arrayBuffer()),traceHash=await digest(enc.encode(JSON.stringify(p.attachments.traceLedger)));
+  const sourceOk=srcHash===m.source.sha256,traceOk=traceHash===m.trace.sha256;
+  const pub=b64(m.signer.publicKey),fp=await digest(pub);
+  if(fp!==m.signer.publicKeyFingerprint)throw Error('L’empreinte de la clé publique intégrée est incorrecte.');
+  const key=await crypto.subtle.importKey('raw',pub,{name:'Ed25519'},false,['verify']);
+  const sigOk=await crypto.subtle.verify({name:'Ed25519'},key,b64(p.signature.value),enc.encode(canonical(m)));
+  const claimed=$('trustedFp').value.trim().toLowerCase(),fpSyntax=!claimed||/^[a-f0-9]{64}$/.test(claimed);
+  if(!fpSyntax)throw Error('L’empreinte de confiance doit contenir 64 caractères hexadécimaux.');
+  const trusted=!!claimed&&claimed===fp;
+  $('v2Details').innerHTML='<div class="result '+(sourceOk?'ok':'bad')+'"><strong>Fichier source :</strong> '+(sourceOk?'empreinte concordante':'empreinte différente')+'</div><div class="result '+(traceOk?'ok':'bad')+'"><strong>Journal TRACE :</strong> '+(traceOk?'empreinte concordante':'empreinte différente')+'</div><div class="result '+(sigOk?'ok':'bad')+'"><strong>Signature Ed25519 :</strong> '+(sigOk?'valide':'invalide')+'</div><div class="result '+(trusted?'ok':'warn')+'"><strong>Confiance dans la clé :</strong> '+(trusted?'empreinte conforme à la référence indépendante':'non établie — comparer cette empreinte par un canal indépendant')+'<p class="hash">'+fp+'</p></div>';
+  const all=sourceOk&&traceOk&&sigOk;
+  show(all?(trusted?'Signature valide, contenus intègres et empreinte de clé conforme à votre référence.':'Signature et empreintes valides, mais identité/confiance du signataire non établie.'):'Échec : au moins un contrôle cryptographique ou d’intégrité ne correspond pas.',all);
+ }catch(e){$('v2Details').textContent='';show('Vérification impossible : '+e.message,false)}
  finally{btn.disabled=false}
 });
 })();
