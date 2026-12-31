@@ -22,7 +22,7 @@
  * GET  /capabilities
  */
 
-const VERSION = "8.3";
+const VERSION = "8.4";
 const SERVICE = "ARSNH-ACSP";
 
 const STAGES = {
@@ -66,7 +66,7 @@ const STOPWORDS = new Set([
   "question", "questions", "merci", "bonjour", "aussi", "donc",
   "mais", "tout", "tous", "toutes", "quelque", "certains",
   "certaines", "from", "with", "that", "this", "and", "the",
-  "for", "into", "among", "using", "study", "studies"
+  "for", "into", "among", "using", "study", "studies", "or", "and"
 ]);
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -330,6 +330,28 @@ async function searchPubMed(query) {
 
   const summaryData = await fetchJson(summaryUrl.toString());
 
+  // Récupération des résumés PubMed pour améliorer le filtrage thématique.
+  const abstractById = new Map();
+  try {
+    const abstractUrl = new URL("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi");
+    abstractUrl.searchParams.set("db", "pubmed");
+    abstractUrl.searchParams.set("id", ids.join(","));
+    abstractUrl.searchParams.set("retmode", "xml");
+    const response = await fetch(abstractUrl.toString(), { signal: AbortSignal.timeout(15000) });
+    if (response.ok) {
+      const xml = await response.text();
+      const articles = xml.match(/<PubmedArticle\\b[\\s\\S]*?<\\/PubmedArticle>/g) || [];
+      for (const article of articles) {
+        const pmid = article.match(/<PMID[^>]*>(\\d+)<\\/PMID>/)?.[1];
+        const parts = [...article.matchAll(/<AbstractText(?:\\s[^>]*)?>([\\s\\S]*?)<\\/AbstractText>/g)]
+          .map(x => x[1].replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\\s+/g, " ").trim());
+        if (pmid && parts.length) abstractById.set(pmid, parts.join(" "));
+      }
+    }
+  } catch {
+    // Les notices restent exploitables si le service de résumés est indisponible.
+  }
+
   return ids.map(id => {
     const record = summaryData?.result?.[id];
     if (!record) return null;
@@ -352,7 +374,7 @@ async function searchPubMed(query) {
       pmid: id,
       pmcid,
       url: `https://pubmed.ncbi.nlm.nih.gov/${id}/`,
-      abstract: "",
+      abstract: abstractById.get(String(id)) || "",
       source: "PubMed",
       documentType: record.pubtype?.[0] || "Publication scientifique"
     });
@@ -372,7 +394,7 @@ async function searchCrossref(query) {
   url.searchParams.set("rows", "6");
   url.searchParams.set(
     "select",
-    "DOI,title,author,published-print,published-online,published,container-title,type,URL"
+    "DOI,title,author,published-print,published-online,published,container-title,type,URL,abstract"
   );
 
   const data = await fetchJson(url.toString());
@@ -403,7 +425,7 @@ async function searchCrossref(query) {
       journal: item["container-title"]?.[0] || "",
       doi,
       url: doi ? `https://doi.org/${doi}` : item.URL,
-      abstract: "",
+      abstract: String(item.abstract || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim(),
       source: "Crossref",
       documentType: item.type || "Type non précisé"
     });
@@ -707,6 +729,7 @@ function formatSourcesForModel(sources) {
             : "Indéterminé"
       }`,
       `Cohérence des métadonnées : ${source.metadataConsistency}`,
+      `Statut bibliographique : ${source.doiVerified === true && source.metadataConsistency === "coherente" ? "Métadonnées cohérentes avec Crossref" : "Référence à vérifier avant citation académique"}`,
       `Type : ${source.documentType}`,
       `Source : ${source.source}`,
       `Résumé : ${source.abstract || "Résumé non disponible dans les données récupérées"}`,
@@ -1378,7 +1401,7 @@ async function handleAgent(request, env) {
       recordsRejectedForLowRelevance: literature.rejectedCount || 0,
       accountingCheck: (literature.retrievedCount || 0) === (literature.retainedCount || 0) + (literature.rejectedCount || 0),
       databaseStatus: literature.databaseStatus || [],
-      note: "Les comptes uniques vérifient récupérées = retenues + rejetées ; les doublons sont comptés séparément. Le filtrage des titres/résumés ne remplace pas la lecture critique."
+      note: "Les comptes uniques vérifient récupérées = retenues + rejetées ; les doublons sont comptés séparément. Les résumés disponibles alimentent le filtre thématique. La résolution d'un DOI ne valide ni la qualité ni la pertinence scientifique : lecture critique obligatoire."
     },
     warnings: [
       ...literature.warnings,
