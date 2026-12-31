@@ -346,7 +346,7 @@
         <div><label for="oainAlertFile">Fichier CSV à analyser</label><input id="oainAlertFile" type="file" accept=".csv,.txt,text/csv"></div>
         <div><label for="oainAlertThreshold">Seuil de variation annuelle (%)</label><input id="oainAlertThreshold" type="number" min="1" max="1000" value="20"></div>
       </div>
-      <p style="font-size:12px;color:var(--muted)">Colonnes obligatoires acceptées : <code>country</code> ou <code>country_iso3</code>, <code>indicator</code> ou <code>indicator_code</code>, <code>year</code> ou <code>reference_year</code>, et <code>value</code>. Colonnes facultatives : <code>unit</code>, <code>source</code> ou <code>source_reference</code>, <code>value_status</code>, <code>estimate_type</code>. Les fichiers OAIN/JME précontrôlés sont compatibles. Délimiteurs acceptés : point-virgule, tabulation ou virgule. Les valeurs manquantes restent exclues sans être remplacées par zéro.</p>
+      <p style="font-size:12px;color:var(--muted)">Colonnes obligatoires acceptées : <code>country</code> ou <code>country_iso3</code>, <code>indicator</code> ou <code>indicator_code</code>, <code>year</code> ou <code>reference_year</code>, et <code>value</code>. Colonnes facultatives : <code>unit</code>, <code>source</code> ou <code>source_reference</code>, <code>value_status</code>, <code>estimate_type</code>. Les fichiers OAIN/JME précontrôlés sont compatibles, y compris les champs entre guillemets contenant des retours à la ligne. Délimiteurs acceptés : point-virgule, tabulation ou virgule. Les valeurs manquantes restent exclues sans être remplacées par zéro.</p>
       <div class="actions">
         <button class="btn btn-primary" id="oainAlertRun" type="button" style="border:0;cursor:pointer">Lancer la veille</button>
         <button class="btn" id="oainAlertExport" type="button" disabled style="background:#edf3ed;color:var(--g);border:0;cursor:pointer">Exporter le journal JSON</button>
@@ -543,6 +543,7 @@
     record=[];
    }else field+=ch;
   }
+  if(quoted)throw Error('Champ CSV entre guillemets non terminé : vérifiez les guillemets du fichier.');
   record.push(field.trim());if(record.some(v=>v!==''))records.push(record);
   if(records.length<2)throw Error('Le fichier doit contenir un en-tête et au moins une ligne.');
   const headers=records[0].map(x=>x.toLowerCase().replace(/^\\uFEFF/,''));
@@ -551,6 +552,7 @@
   for(const k of ['country','indicator','year','value'])if(idx(k)<0)throw Error('Colonne obligatoire absente : '+(aliases[k]||[k]).join(' ou ')+'.');
   const rows=[],issues=[];let missingValues=0;
   records.slice(1).forEach((p,i)=>{
+   if(p.length!==headers.length){issues.push('Enregistrement '+(i+2)+' ignoré : '+p.length+' champs reçus au lieu de '+headers.length+'.');return;}
    const country=p[idx('country')]||'',indicator=p[idx('indicator')]||'',year=Number(p[idx('year')]),raw=p[idx('value')]||'',status=idx('status')>=0?(p[idx('status')]||''):'';
    if(raw===''||status.toLowerCase()==='missing'){missingValues++;return;}
    const value=Number(String(raw).replace(',','.'));
@@ -577,7 +579,7 @@
       if(gap===1&&p.value!==0){const change=((r.value-p.value)/Math.abs(p.value))*100;if(Math.abs(change)>=threshold)alerts.push({country:r.country,indicator:r.indicator,year,signal:'Variation annuelle importante',detail:(change>0?'+':'')+change.toFixed(1)+' % entre '+prevYear+' et '+year+'.',priority:'À vérifier',source:r.source});}
     }});
    });
-   report={schema:'ARSNH-OAIN-nutrition-intelligence-alerts',version:'1.1.0',generated_at:new Date().toISOString(),input_file:f.name,threshold_percent:threshold,observations_validated:rows.length,missing_values_excluded:missingValues,series_count:groups.size,alerts,parsing_issues:issues,methodology:'Alias OAIN/JME pris en charge. Valeurs manquantes exclues sans imputation. Séries avec observations multiples la même année signalées et non comparées automatiquement. Aucun diagnostic ni prédiction; revue humaine obligatoire.'};
+   report={schema:'ARSNH-OAIN-nutrition-intelligence-alerts',version:'1.2.0',generated_at:new Date().toISOString(),input_file:f.name,threshold_percent:threshold,records_received:rows.length+missingValues+issues.length,observations_analyzed:rows.length,missing_values_excluded:missingValues,series_count:groups.size,alerts,parsing_issues:issues,methodology:'Alias OAIN/JME pris en charge. Valeurs manquantes exclues sans imputation. Séries avec observations multiples la même année signalées et non comparées automatiquement. Aucun diagnostic ni prédiction; revue humaine obligatoire.'};
    exp.disabled=false;
    const body=alerts.length?'<div class="tablewrap"><table><thead><tr><th>Pays</th><th>Indicateur</th><th>Année</th><th>Signal</th><th>Détail</th><th>Priorité</th></tr></thead><tbody>'+alerts.map(a=>'<tr><td>'+esc(a.country)+'</td><td>'+esc(a.indicator)+'</td><td>'+a.year+'</td><td>'+esc(a.signal)+'</td><td>'+esc(a.detail)+'</td><td>'+esc(a.priority)+'</td></tr>').join('')+'</tbody></table></div>':'<p>Aucun signal détecté avec les règles et le seuil choisis. Cela ne garantit pas l’absence d’erreur.</p>';
    show('Rapport de veille exploratoire','<p><strong>'+rows.length+'</strong> observations analysées · <strong>'+groups.size+'</strong> séries · <strong>'+missingValues+'</strong> valeurs manquantes laissées de côté · <strong>'+alerts.length+'</strong> signaux détectés.</p>'+body+(issues.length?'<h4>Qualité de lecture</h4><ul>'+issues.slice(0,30).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p style="font-size:12px;color:var(--muted)">Le rapport conserve les paramètres, le nom du fichier et les limites. Un signal est une piste d’investigation, jamais une preuve de dégradation nutritionnelle.</p>');
