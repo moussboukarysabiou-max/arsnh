@@ -36,7 +36,7 @@ assert.match(main, /crypto\.subtle\.digest\('SHA-256'/);
 assert.match(main, /sourceFileBytes/);
 assert.match(main, /f\.arrayBuffer\(\)/);
 assert.match(main, /traceLedgerUtf8/);
-assert.match(trustSpec, /Ce n'est pas l'empreinte binaire du fichier original/);
+assert.match(trustSpec, /sourceFileBytes/);
 assert.match(trustSpec, /Aucune signature numérique/);
 assert.match(main, /trace:buildTrace\(\)/);
 assert.match(traceSpec, /absence de signature/);
