@@ -2,9 +2,9 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v36";
+const CACHE_NAME=CACHE_PREFIX+"v37";
 const CORE=[
-  "/arsnh/","/arsnh/index.html","/arsnh/presentation-arsnh.html","/arsnh/manifest.json","/arsnh/offline.html",
+  "/arsnh/","/arsnh/index.html","/arsnh/presentation-arsnh.html","/arsnh/ai-innovation-studio.html","/arsnh/manifest.json","/arsnh/offline.html",
   "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png","/arsnh/notification-icon.svg",
   "/arsnh/arsnh-visual.css","/arsnh/arsnh-visual.js","/arsnh/navigation-retour.js",
   "/arsnh/a-propos.html","/arsnh/formations.html","/arsnh/recherche-scientifique.html",
