@@ -129,4 +129,39 @@ drop trigger if exists arsn_h_review_audit_claim_sources on public.arsnh_review_
 create trigger arsn_h_review_audit_claim_sources after insert or update or delete on public.arsnh_review_claim_sources
 for each row execute function public.arsnh_review_write_audit();
 
+
+-- Protection serveur : seuls owner/adjudicator peuvent approuver ou rejeter.
+create or replace function public.arsnh_review_guard_claim_validation()
+returns trigger language plpgsql security definer
+set search_path = pg_catalog, public
+as $
+begin
+  if tg_op = 'INSERT' then
+    if new.validation_status not in ('draft','under_review') then
+      if not public.arsnh_review_has_role(new.project_id, array['owner','adjudicator']::text[]) then
+        raise exception 'Only the owner or adjudicator may approve or reject a claim.';
+      end if;
+      new.validated_by := auth.uid();
+      new.validated_at := now();
+    end if;
+  elsif new.validation_status is distinct from old.validation_status
+     or new.validated_by is distinct from old.validated_by
+     or new.validated_at is distinct from old.validated_at then
+    if not public.arsnh_review_has_role(new.project_id, array['owner','adjudicator']::text[]) then
+      raise exception 'Only the owner or adjudicator may change claim validation.';
+    end if;
+    if new.validation_status in ('approved','rejected') then
+      new.validated_by := auth.uid();
+      new.validated_at := now();
+    end if;
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists arsn_h_review_claim_validation_guard on public.arsnh_review_claims;
+create trigger arsn_h_review_claim_validation_guard
+before insert or update on public.arsnh_review_claims
+for each row execute function public.arsnh_review_guard_claim_validation();
+
 commit;
