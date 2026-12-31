@@ -252,7 +252,7 @@ Consignes : réponds directement à la question. Utilise [Sx] seulement pour les
 
     try {
       const generationController = new AbortController();
-      const generationTimer = setTimeout(() => generationController.abort(), 25000);
+      const generationTimer = setTimeout(() => generationController.abort(), isAgent ? 45000 : 25000);
       let response;
       try {
         response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY), {
