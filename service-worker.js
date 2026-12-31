@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v33";
+const CACHE_NAME=CACHE_PREFIX+"v34";
 const CORE=[
   "/arsnh/","/arsnh/index.html","/arsnh/manifest.json","/arsnh/offline.html",
   "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png","/arsnh/notification-icon.svg",
