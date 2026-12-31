@@ -526,20 +526,35 @@
  const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const show=(title,html)=>{out.style.display='block';out.innerHTML='<div class="panel" style="padding:18px"><h3 style="color:var(--g);margin:0 0 10px">'+esc(title)+'</h3>'+html+'</div>';};
  const parse=(text)=>{
-  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
-  if(lines.length<2)throw Error('Le fichier doit contenir un en-tête et au moins une ligne.');
-  const candidates=[';','\t',','];let delim=candidates.sort((a,b)=>lines[0].split(b).length-lines[0].split(a).length)[0];
-  const split=line=>{const a=[];let v='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){v+='"';i++;}else q=!q;}else if(ch===delim&&!q){a.push(v.trim());v='';}else v+=ch;}a.push(v.trim());return a;};
-  const headers=split(lines[0]).map(x=>x.toLowerCase().replace(/^\uFEFF/,''));
+  const source=text.replace(/^\\uFEFF/,'');
+  const firstLine=source.split(/\\r?\\n/,1)[0];
+  const candidates=[';','\\t',','];let delim=candidates.sort((a,b)=>firstLine.split(b).length-firstLine.split(a).length)[0];
+  const records=[];let record=[],field='',quoted=false;
+  for(let i=0;i<source.length;i++){
+   const ch=source[i];
+   if(ch==='"'){
+    if(quoted&&source[i+1]==='"'){field+='"';i++;}
+    else quoted=!quoted;
+   }else if(ch===delim&&!quoted){record.push(field.trim());field='';}
+   else if((ch==='\\n'||ch==='\\r')&&!quoted){
+    if(ch==='\\r'&&source[i+1]==='\\n')i++;
+    record.push(field.trim());field='';
+    if(record.some(v=>v!==''))records.push(record);
+    record=[];
+   }else field+=ch;
+  }
+  record.push(field.trim());if(record.some(v=>v!==''))records.push(record);
+  if(records.length<2)throw Error('Le fichier doit contenir un en-tête et au moins une ligne.');
+  const headers=records[0].map(x=>x.toLowerCase().replace(/^\\uFEFF/,''));
   const aliases={country:['country','country_iso3'],indicator:['indicator','indicator_code'],year:['year','reference_year'],value:['value'],unit:['unit'],source:['source','source_reference'],status:['status','value_status'],estimate_type:['estimate_type']};
   const idx=k=>{for(const name of aliases[k]||[k]){const n=headers.indexOf(name);if(n>=0)return n;}return -1;};
   for(const k of ['country','indicator','year','value'])if(idx(k)<0)throw Error('Colonne obligatoire absente : '+(aliases[k]||[k]).join(' ou ')+'.');
   const rows=[],issues=[];let missingValues=0;
-  lines.slice(1).forEach((line,i)=>{
-   const p=split(line),country=p[idx('country')],indicator=p[idx('indicator')],year=Number(p[idx('year')]),raw=p[idx('value')],status=idx('status')>=0?(p[idx('status')]||''):'';
+  records.slice(1).forEach((p,i)=>{
+   const country=p[idx('country')]||'',indicator=p[idx('indicator')]||'',year=Number(p[idx('year')]),raw=p[idx('value')]||'',status=idx('status')>=0?(p[idx('status')]||''):'';
    if(raw===''||status.toLowerCase()==='missing'){missingValues++;return;}
    const value=Number(String(raw).replace(',','.'));
-   if(!country||!indicator||!Number.isInteger(year)||year<1900||year>2200||!Number.isFinite(value)){issues.push('Ligne '+(i+2)+' ignorée : pays, indicateur, année ou valeur invalide.');return;}
+   if(!country||!indicator||!Number.isInteger(year)||year<1900||year>2200||!Number.isFinite(value)){issues.push('Enregistrement '+(i+2)+' ignoré : pays, indicateur, année ou valeur invalide.');return;}
    rows.push({country,indicator,year,value,unit:idx('unit')>=0?p[idx('unit')]||'':'',source:idx('source')>=0?p[idx('source')]||'':'',estimate_type:idx('estimate_type')>=0?p[idx('estimate_type')]||'':''});
   });
   if(!rows.length)throw Error('Aucune observation exploitable avec une valeur disponible. Vérifiez le fichier.');
