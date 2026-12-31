@@ -331,10 +331,13 @@
  const $=id=>document.getElementById(id);
  const fields=['name','def','pop','period','geo','unit','type','den','method'];
  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
- const get=side=>Object.fromEntries(fields.map(k=>[k,$('cmp'+side+k.charAt(0).toUpperCase()+k.slice(1)).value.trim()]));
+ const get=side=>Object.fromEntries(fields.map(k=>[k,$('cmp'+side+k).value.trim()]));
  const run=$('cmpRun'),result=$('cmpResult');
  if(!run||!result)return;
  run.addEventListener('click',()=>{
+  const required=[...document.querySelectorAll('#comparateur-panafricain [required]')];
+  const invalid=required.find(el=>!el.value.trim());
+  if(invalid){invalid.focus();invalid.reportValidity();return;}
   const a=get('A'),b=get('B');
   const missing=[];
   fields.forEach(k=>{if(!a[k]||!b[k])missing.push(k);});
@@ -353,7 +356,7 @@
   result.innerHTML='<strong>'+heading+'</strong><p>'+explanation+'</p>'+(items.length?'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>Aucun écart déclaré détecté dans les champs comparés.</p>')+'<p><strong>Sources examinées :</strong> '+escapeHtml(a.name)+' ; '+escapeHtml(b.name)+'.</p><p><strong>Limite :</strong> cet avis est une aide au dépistage méthodologique, pas une certification ni une autorisation de publication.</p>';
  });
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- $('cmpReset').addEventListener('click',()=>{fields.forEach(k=>['A','B'].forEach(side=>{const el=$('cmp'+side+k.charAt(0).toUpperCase()+k.slice(1));if(el)el.value='';}));result.style.display='none';result.textContent='';});
+ $('cmpReset').addEventListener('click',()=>{fields.forEach(k=>['A','B'].forEach(side=>{const el=$('cmp'+side+k);if(el)el.value='';}));result.style.display='none';result.textContent='';});
 })();
 </script>
 
