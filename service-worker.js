@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v28";
+const CACHE_NAME=CACHE_PREFIX+"v29";
 const CORE=[
   "/arsnh/","/arsnh/index.html","/arsnh/manifest.json","/arsnh/offline.html",
   "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png","/arsnh/notification-icon.svg",
@@ -20,6 +20,7 @@ const CORE=[
   "/arsnh/centre-connaissances.html","/arsnh/module-03.html","/arsnh/module-04.html",
   "/arsnh/module-05.html","/arsnh/module-07.html","/arsnh/bibliotheque-videos.html",
   "/arsnh/domaines-scientifiques.html","/arsnh/portail-scientifique.html","/arsnh/workspace-chercheur.html","/arsnh/laboratoire-innovation.html",
+  "/arsnh/programmes/sahel-assiette.html","/arsnh/programmes/oaini-afrique.html","/arsnh/programmes/afrifood-trace.html",
   "/arsnh/referentiel-indicateurs-nutrition.html","/arsnh/referentiel-indicateurs-nutrition.json",
   "/arsnh/charte-scientifique.html","/arsnh/bibliotheque-references.html","/arsnh/enseignements.html",
   "/arsnh/boite-a-outils.html","/arsnh/references-oms.js","/arsnh/demande-attestation.html",
