@@ -4,7 +4,7 @@
 -- Aucune publication automatique. Les fonctions sensibles vérifient le rôle côté serveur.
 BEGIN;
 CREATE UNIQUE INDEX IF NOT EXISTS oain_observations_natural_key_uidx
-ON oain.observations(dataset_id,indicator_id,country_id,reference_year,geographic_level,(COALESCE(geographic_name,'')));
+ON oain.observations(dataset_id,indicator_id,country_id,reference_year,geographic_level,(COALESCE(geographic_name,'')),source_reference);
 CREATE OR REPLACE FUNCTION public.oain_admin_get_submission(p_submission_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -419,7 +419,7 @@ BEGIN
       v_issues := v_issues || jsonb_build_array('Intervalle de confiance inversé');
     END IF;
 
-    v_key := concat_ws('|',v_iso,v_indicator,COALESCE(v_year::text,''),v_geo,COALESCE(v_row->>'geographic_name',''));
+    v_key := concat_ws('|',v_iso,v_indicator,COALESCE(v_year::text,''),v_geo,COALESCE(v_row->>'geographic_name',''),COALESCE(v_source,''));
     IF v_key=ANY(v_seen) THEN
       v_issues := v_issues || jsonb_build_array('Doublon dans le fichier pour le même pays, indicateur, année et territoire');
     ELSE v_seen := array_append(v_seen,v_key); END IF;
@@ -450,6 +450,7 @@ BEGIN
   );
 END;
 $function$
+
 
 REVOKE ALL ON FUNCTION public.oain_submit_dataset(text,jsonb) FROM PUBLIC,anon;
 REVOKE ALL ON FUNCTION public.oain_admin_list_sources() FROM PUBLIC,anon;
@@ -489,6 +490,38 @@ $function$
 
 REVOKE ALL ON FUNCTION public.oain_admin_list_datasets() FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.oain_admin_list_datasets() TO authenticated;
+
+-- JME March 2026 catalogue: source stays in review; no third-party data copied or published.
+INSERT INTO oain.indicators(domain_id,indicator_code,indicator_name,definition,unit,reference_standard,methodology_version,is_active)
+VALUES
+(2,'SEVERE_WASTING_U5','Prévalence de l’émaciation sévère chez les enfants de moins de 5 ans','Proportion des enfants âgés de 0 à 59 mois dont le poids-pour-taille ou poids-pour-longueur est inférieur à -3 écarts-types de la médiane des normes OMS de croissance de l’enfant.','Pourcentage','WHO Child Growth Standards (2006); UNICEF-WHO-World Bank Joint Child Malnutrition Estimates (JME), édition mars 2026.','WHO-CGS-2006',true),
+(2,'OVERWEIGHT_U5','Prévalence du surpoids chez les enfants de moins de 5 ans','Proportion des enfants âgés de 0 à 59 mois dont le poids-pour-taille ou poids-pour-longueur est supérieur à +2 écarts-types de la médiane des normes OMS de croissance de l’enfant.','Pourcentage','WHO Child Growth Standards (2006); UNICEF-WHO-World Bank Joint Child Malnutrition Estimates (JME), édition mars 2026.','WHO-CGS-2006',true)
+ON CONFLICT(indicator_code) DO UPDATE SET indicator_name=EXCLUDED.indicator_name,definition=EXCLUDED.definition,unit=EXCLUDED.unit,reference_standard=EXCLUDED.reference_standard,methodology_version=EXCLUDED.methodology_version,is_active=true;
+
+INSERT INTO oain.data_sources(organization_id,source_name,source_type,official_url,verification_status,notes)
+SELECT 2,'UNICEF–OMS–Banque mondiale — Joint Child Malnutrition Estimates (JME), édition mars 2026 — données d’enquêtes harmonisées','institutional',
+'https://www.who.int/teams/nutrition-and-food-safety/monitoring-nutritional-status-and-food-safety-and-events/joint-child-malnutrition-estimates/latest-estimates',
+'in_review','Source officielle hébergée par l’OMS; édition mars 2026. Les données d’enquêtes proviennent de rapports nationaux et de sources tierces identifiées dans le classeur. Provenance institutionnelle vérifiée; droits de redistribution et conditions applicables aux composantes tierces à clarifier avant intégration ou diffusion dans OAIN.'
+WHERE NOT EXISTS (SELECT 1 FROM oain.data_sources WHERE source_name='UNICEF–OMS–Banque mondiale — Joint Child Malnutrition Estimates (JME), édition mars 2026 — données d’enquêtes harmonisées');
+
+INSERT INTO oain.datasets(source_id,dataset_code,dataset_title,description,reference_period_start,reference_period_end,publication_year,source_url,dataset_status)
+SELECT s.source_id,'JME_2026_AFRICA_AGEADJ_SURVEYS','JME mars 2026 — données d’enquêtes harmonisées, Afrique, onglet Age-Adjusted',
+'Fiche de catalogage uniquement. Sous-ensemble Afrique : 54 pays, période de référence observée 1985–2024. Les valeurs Age-Adjusted peuvent différer des résultats des rapports nationaux en raison des ajustements documentés dans Notes. Aucune observation n’est copiée dans OAIN tant que les droits sur les composantes tierces ne sont pas clarifiés.',
+make_date(1985,1,1),make_date(2024,12,31),2026,
+'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/jme-database-march2026-edition.xlsx?sfvrsn=19e265c4_3','draft'
+FROM oain.data_sources s
+WHERE s.source_name='UNICEF–OMS–Banque mondiale — Joint Child Malnutrition Estimates (JME), édition mars 2026 — données d’enquêtes harmonisées'
+AND NOT EXISTS (SELECT 1 FROM oain.datasets d WHERE d.dataset_code='JME_2026_AFRICA_AGEADJ_SURVEYS');
+
+INSERT INTO oain.datasets(source_id,dataset_code,dataset_title,description,reference_period_start,reference_period_end,publication_year,source_url,dataset_status)
+SELECT s.source_id,'JME_2026_AFRICA_MODELLED_STUNTING_OVERWEIGHT','JME mars 2026 — estimations modélisées de retard de croissance et surpoids, Afrique',
+'Fiche de catalogage uniquement. Série modélisée distincte des données d’enquête, couvrant 2000–2024 avec estimations ponctuelles, limites d’incertitude et désagrégations par sexe. Aucune valeur modélisée n’est copiée dans OAIN tant que les droits de réutilisation ne sont pas clarifiés.',
+make_date(2000,1,1),make_date(2024,12,31),2026,
+'https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/jme-country-estimates-march2026.xlsx?sfvrsn=65301f6b_3','draft'
+FROM oain.data_sources s
+WHERE s.source_name='UNICEF–OMS–Banque mondiale — Joint Child Malnutrition Estimates (JME), édition mars 2026 — données d’enquêtes harmonisées'
+AND NOT EXISTS (SELECT 1 FROM oain.datasets d WHERE d.dataset_code='JME_2026_AFRICA_MODELLED_STUNTING_OVERWEIGHT');
+
 COMMIT;
 -- Vérification : les sept fonctions et l'index unique doivent être présents.
 SELECT routine_name FROM information_schema.routines WHERE routine_schema='public'
