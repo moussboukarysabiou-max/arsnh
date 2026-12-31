@@ -8,6 +8,7 @@ on:
       - 'docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-2.0-architecture-signature-registre-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-modele-menace-gouvernance-v0.1.md'
+      - 'docs/schemas/nutriscan-trust-proof-v2.schema.json'
       - 'docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv'
       - '.github/workflows/nutriscan-checks.yml'
   pull_request:
