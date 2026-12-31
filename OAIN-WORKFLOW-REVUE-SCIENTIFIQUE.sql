@@ -465,6 +465,30 @@ GRANT EXECUTE ON FUNCTION public.oain_admin_review_submission(uuid,text,text) TO
 GRANT EXECUTE ON FUNCTION public.oain_admin_update_source_verification(bigint,text,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.oain_admin_integrate_submission(uuid,bigint,text,text,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.oain_admin_validate_dataset(bigint,text) TO authenticated;
+CREATE OR REPLACE FUNCTION public.oain_admin_list_datasets()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public', 'oain', 'auth'
+AS $function$
+DECLARE v jsonb;
+BEGIN
+  IF NOT public.oain_has_role(ARRAY['admin','scientific_admin','analyst']) THEN
+    RAISE EXCEPTION 'Accès réservé aux responsables autorisés.' USING ERRCODE='42501';
+  END IF;
+  SELECT COALESCE(jsonb_agg(jsonb_build_object(
+    'dataset_id',d.dataset_id,'code',d.dataset_code,'title',d.dataset_title,
+    'status',d.dataset_status,'source_id',d.source_id,'source_name',s.source_name,
+    'observations',(SELECT count(*) FROM oain.observations ob WHERE ob.dataset_id=d.dataset_id),
+    'updated_at',d.updated_at
+  ) ORDER BY d.updated_at DESC),'[]'::jsonb)
+  INTO v FROM oain.datasets d JOIN oain.data_sources s ON s.source_id=d.source_id;
+  RETURN v;
+END;
+$function$
+
+REVOKE ALL ON FUNCTION public.oain_admin_list_datasets() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.oain_admin_list_datasets() TO authenticated;
 COMMIT;
 -- Vérification : les sept fonctions et l'index unique doivent être présents.
 SELECT routine_name FROM information_schema.routines WHERE routine_schema='public'
