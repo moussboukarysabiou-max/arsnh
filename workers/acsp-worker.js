@@ -197,7 +197,8 @@ export default {
     }
     if (origin !== allowedOrigin) return json({ success: false, error: "Origine non autorisée." }, 403, allowedOrigin);
     const url = new URL(request.url);
-    if (url.pathname !== "/api/assist") return json({ success: false, error: "Route introuvable." }, 404, allowedOrigin);
+    const isAgent = url.pathname === "/api/agent";
+    if (url.pathname !== "/api/assist" && !isAgent) return json({ success: false, error: "Route introuvable." }, 404, allowedOrigin);
     if (request.method !== "POST") return json({ success: false, error: "Méthode non autorisée." }, 405, allowedOrigin);
     if (!env.GEMINI_API_KEY) return json({ success: false, error: "Configuration serveur incomplète : clé Gemini absente." }, 503, allowedOrigin);
 
@@ -205,17 +206,18 @@ export default {
     try { body = await request.json(); }
     catch { return json({ success: false, error: "Corps JSON invalide." }, 400, allowedOrigin); }
 
-    const theme = clean(body.theme, MAX_TEXT);
+    const theme = clean(isAgent ? body.instruction : body.theme, MAX_TEXT);
     const stage = clean(body.stage, 80);
     const context = clean(body.context, 3000);
     if (!theme) return json({ success: false, error: "Veuillez préciser votre question ou votre thème." }, 400, allowedOrigin);
     if (theme.length < 4) return json({ success: false, error: "La question est trop courte pour une analyse fiable." }, 400, allowedOrigin);
 
+    const searchTheme = clean(body.search_query || theme, 350);
     const tasks = await Promise.allSettled([
-      searchEuropePMC(theme),
-      searchPubMed(theme),
-      searchCrossref(theme),
-      searchOpenAlex(theme)
+      searchEuropePMC(searchTheme),
+      searchPubMed(searchTheme),
+      searchCrossref(searchTheme),
+      searchOpenAlex(searchTheme)
     ]);
     const records = [];
     const databaseStatus = {};
@@ -227,7 +229,16 @@ export default {
     const sources = dedupe(records);
     const evidence = buildEvidence(sources);
 
-    const userPrompt = `
+    const userPrompt = isAgent ? `
+MISSION À EXÉCUTER : ${theme}
+CONTEXTE ET MATÉRIEL FOURNIS : ${context || "Aucun contexte supplémentaire."}
+
+DOSSIER DOCUMENTAIRE RÉELLEMENT RETOURNÉ PAR LES BASES :
+${evidence}
+
+ÉTAT DES BASES : ${JSON.stringify(databaseStatus)}
+
+Tu es un agent d'exécution intellectuelle et documentaire de l'ARSNH. Ne te contente pas de conseiller l'utilisateur sur la manière de faire : réalise maintenant le maximum du travail demandé. Décompose la mission, traite ses sous-tâches et fournis les livrables concrets demandés, directement réutilisables. Pour un protocole, rédige un protocole exploitable ; pour une candidature, produis une trame complète ; pour un prototype logiciel, fournis une spécification fonctionnelle et un exemple de réalisation ; pour une analyse, travaille uniquement sur les données réellement fournies. N'invente aucune donnée ni référence. Ne prétends jamais avoir exécuté un essai terrain, un achat, un dépôt légal, un envoi ou une validation institutionnelle. Sépare le travail réalisé dans cette réponse, les éléments proposés mais non exécutés, les informations manquantes et les actions nécessitant une validation humaine. Utilise [Sx] uniquement pour les sources listées. Les notices et résumés ne prouvent pas la lecture intégrale ni la qualité des études. Termine par les livrables produits, les limites et les prochaines actions concrètes. ` : `
 QUESTION / THÈME : ${theme}
 ÉTAPE DEMANDÉE : ${stage || "Réponse directe"}
 CONTEXTE FOURNI PAR L'UTILISATEUR : ${context || "Aucun contexte supplémentaire."}
@@ -251,7 +262,7 @@ Consignes : réponds directement à la question. Utilise [Sx] seulement pour les
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: 0.2, topP: 0.8, maxOutputTokens: 2500 }
+            generationConfig: { temperature: 0.2, topP: 0.8, maxOutputTokens: isAgent ? 6500 : 2500 }
           })
         });
       } finally {
@@ -269,7 +280,8 @@ Consignes : réponds directement à la question. Utilise [Sx] seulement pour les
         model: MODEL,
         sources,
         databaseStatus,
-        disclaimer: "Les notices et résumés ne remplacent pas la lecture critique des textes intégraux."
+        disclaimer: isAgent ? "Livrables de travail : aucune action externe ou validation humaine n’est exécutée automatiquement." : "Les notices et résumés ne remplacent pas la lecture critique des textes intégraux.",
+        taskMode: isAgent ? "agent" : "assistant"
       }, 200, allowedOrigin);
     } catch (error) {
       return json({ success: false, error: "Erreur temporaire lors de la recherche documentaire ou de la génération. Réessayez plus tard." }, 502, allowedOrigin);
