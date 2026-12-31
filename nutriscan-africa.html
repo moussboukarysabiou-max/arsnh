@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prototype autonome NUTRISCAN AFRICA : qualité des données, fiabilité des preuves et signaux statistiques exploratoires.">
+<title>NUTRISCAN AFRICA — Prototype IFANT</title>
+<style>
+:root{--green:#173b32;--green2:#28634d;--gold:#d8a94e;--ink:#17231f;--muted:#65736d;--line:#dce5df;--bg:#f4f7f4;--white:#fff;--red:#a43e37;--amber:#8b641c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--green);color:white;padding:26px max(20px,calc((100% - 1180px)/2));border-bottom:5px solid var(--gold)}
+header .eyebrow{color:#e7c77f;text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;font-weight:700}h1{margin:.25rem 0;font-size:clamp(1.6rem,4vw,2.3rem)}header p{margin:.25rem 0;color:#e3ece6}
+main{max-width:1180px;margin:24px auto;padding:0 18px 60px}.notice{background:#fff8e9;border:1px solid #ead7a8;border-left:4px solid var(--gold);padding:13px 16px;border-radius:8px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #183b3210}.span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}
+h2{font-size:1.12rem;margin:0 0 12px;color:var(--green)}h3{font-size:1rem;margin:14px 0 8px}
+label{display:block;font-size:.86rem;font-weight:650;margin:10px 0 5px}input,select,button{font:inherit}input[type=file],input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid #cbd7cf;border-radius:7px;background:white;color:var(--ink)}
+button,.btn{border:0;border-radius:8px;background:var(--green2);color:white;padding:10px 15px;font-weight:650;cursor:pointer}button:hover,.btn:hover{filter:brightness(1.08)}button.secondary{background:#e8efea;color:var(--green)}button.gold{background:var(--gold);color:#30240b}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.small{font-size:.82rem;color:var(--muted)}.muted{color:var(--muted)}.status{padding:9px 12px;border-radius:7px;background:#edf4ef;margin-top:10px}.error{background:#fff0ef;color:#8c2924}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{background:#f2f6f3;padding:12px;border-radius:9px}.kpi strong{display:block;font-size:1.5rem;color:var(--green)}.kpi span{font-size:.78rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f2f6f3;color:var(--green)}.tablewrap{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:8px}
+.scoregrid{display:grid;grid-template-columns:1fr 100px;gap:8px;align-items:center}.scoregrid label{margin:3px 0}.scoregrid select{padding:7px}
+.pill{display:inline-block;border-radius:20px;padding:3px 9px;background:#edf3ef;font-size:.76rem;font-weight:700}.pill.warn{background:#fff1d6;color:#805916}.pill.bad{background:#ffeded;color:#9a3029}.pill.good{background:#e7f4ea;color:#21643a}
+footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+.hidden{display:none!important}
+@media(max-width:760px){.span8,.span6,.span4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,1fr)}main{padding:0 12px 40px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">ARSNH · Innovation en nutrition</div><h1>NUTRISCAN AFRICA</h1><p>Prototype de l’Indice de Fiabilité et d’Alerte Nutritionnelle Territoriale (IFANT)</p></header>
+<main>
+<div class="notice"><strong>Version expérimentale — aide à l’analyse, pas outil de diagnostic.</strong><br>Les scores et signaux affichés sont exploratoires. Ils ne constituent ni une prévision validée, ni une alerte sanitaire officielle. La fiabilité des preuves et le niveau de signal sont évalués séparément.</div>
+<section class="grid">
+<div class="card span8">
+<h2>1. Importer un jeu de données</h2>
+<p class="small">Fichier CSV UTF-8. Une ligne doit représenter une observation. Colonnes minimales : indicateur, date, valeur. Le séparateur virgule, point-virgule ou tabulation est détecté automatiquement.</p>
+<label for="file">Fichier CSV</label><input id="file" type="file" accept=".csv,text/csv">
+<div class="actions"><button id="loadSample" class="secondary">Charger l’exemple synthétique</button><button id="analyze" disabled>Analyser le fichier</button></div>
+<div id="fileStatus" class="status" role="status">Aucun fichier chargé.</div>
+</div>
+<div class="card span4">
+<h2>2. Format attendu</h2>
+<p class="small">Exemple d’en-têtes acceptés (accents et casse tolérés) :</p>
+<p><code>indicateur;date;valeur;territoire;source</code></p>
+<p class="small">Dates conseillées : AAAA-MM-JJ. Valeurs numériques avec point ou virgule décimale. Les données manquantes restent manquantes : elles ne sont jamais transformées en zéro.</p>
+<a href="docs/templates/NUTRISCAN-exemple-donnees-synthetiques.csv" class="small">Télécharger le CSV d’exemple</a>
+</div>
+<div class="card span12 hidden" id="mappingCard">
+<h2>3. Vérifier les colonnes reconnues</h2><div id="mapping"></div>
+</div>
+<div class="card span12 hidden" id="results">
+<h2>4. Contrôle initial du jeu de données</h2>
+<div class="kpis" id="kpis"></div><div id="quality" style="margin-top:14px"></div>
+<h3>Aperçu des observations (maximum 30 lignes)</h3><div class="tablewrap" id="preview"></div>
+</div>
+<div class="card span6 hidden" id="ireCard">
+<h2>5. Fiabilité de la preuve — IRE</h2>
+<p class="small">Évalue la documentation de la source importée. Attribuez 0 (non documenté/insuffisant), 1 (partiel) ou 2 (documenté/satisfaisant). « Non applicable » est exclu du dénominateur. Une dimension critique absente bloque l’interprétation.</p>
+<div class="scoregrid" id="scoreInputs"></div>
+<label for="sourceName">Nom / référence de la source</label><input id="sourceName" type="text" placeholder="Ex. Enquête nutritionnelle nationale, année">
+<label for="sourceUrl">Lien ou référence documentaire (facultatif)</label><input id="sourceUrl" type="text" placeholder="URL, DOI, cote ou référence">
+<div class="actions"><button id="calcIre">Calculer l’IRE</button></div><div id="ireResult" class="status">En attente de l’évaluation documentaire.</div>
+</div>
+<div class="card span6 hidden" id="signalCard">
+<h2>6. Signal temporel exploratoire — SVN</h2>
+<p class="small">Recherche des valeurs atypiques au sein d’une même série indicateur-territoire, avec médiane et écart absolu médian (MAD). Minimum requis : 8 observations valides par série. Ce test ne prouve pas une urgence nutritionnelle.</p>
+<label for="indicator">Indicateur</label><select id="indicator"></select>
+<label for="territory">Territoire</label><select id="territory"></select>
+<label for="sensitivity">Seuil exploratoire (z robuste)</label><select id="sensitivity"><option value="3.5">3,5 — plus conservateur</option><option value="3">3,0</option><option value="2.5">2,5 — plus sensible</option></select>
+<div class="actions"><button id="calcSignal">Examiner la série</button></div><div id="signalResult" class="status">Aucune série examinée.</div>
+</div>
+<div class="card span12 hidden" id="reportCard">
+<h2>7. Synthèse et export</h2><div id="matrix"></div><div class="actions"><button id="exportJson" class="secondary">Exporter le rapport JSON</button><button id="exportCsv" class="secondary">Exporter les observations contrôlées (CSV)</button></div>
+<p class="small">Le rapport conserve les paramètres, limites et résultats calculés dans le navigateur. Les données ne sont envoyées à aucun serveur par ce prototype.</p>
+</div>
+</section>
+</main>
+<footer>NUTRISCAN AFRICA · Prototype local v0.1 · Méthode en cours de validation scientifique · Aucune donnée n’est téléversée automatiquement.</footer>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let rawRows=[], rows=[], headers=[], mapping={}, sourceFile='', ire=null, signal=null, report=null;
+const dims=[
+['provenance','Provenance et identité de la source',true],
+['periode','Période de collecte clairement documentée',true],
+['geographie','Couverture géographique et limites connues',true],
+['representativite','Population cible et représentativité',false],
+['methodes','Méthodes de collecte et définitions',false],
+['completude','Complétude et gestion des valeurs manquantes',false],
+['harmonisation','Comparabilité des définitions et unités',false],
+['verification','Document source vérifiable et traçable',true]
+];
+const norm=s=>String(s??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+function detectSep(line){const opts=[';',',','\t'];return opts.sort((a,b)=>line.split(b).length-line.split(a).length)[0]}
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()!=='');if(lines.length<2)throw Error('Le fichier doit contenir un en-tête et au moins une ligne.');
+ const sep=detectSep(lines[0]);function parseLine(line){let out=[],v='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'&&q&&line[i+1]==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===sep&&!q){out.push(v);v=''}else v+=c}out.push(v);return out}
+ const hs=parseLine(lines[0]).map(x=>x.trim());const data=lines.slice(1).map(parseLine).filter(r=>r.some(v=>v.trim()!=='')).map(r=>Object.fromEntries(hs.map((h,i)=>[h,(r[i]??'').trim()])));return {hs,data,sep};
+}
+function findHeader(candidates){return headers.find(h=>candidates.includes(norm(h)))||''}
+function inferMapping(){return {indicator:findHeader(['indicateur','indicator','nomindicateur','variable']),date:findHeader(['date','datedebut','periode','period','mois','annee']),value:findHeader(['valeur','value','resultat','estimate','estimation']),territory:findHeader(['territoire','region','district','commune','pays','zone','localite']),source:findHeader(['source','referencesource','enquete','survey'])}}
+function dateValue(s){if(!s)return null;let d=new Date(s);if(!isNaN(d))return d;let m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m){d=new Date(+m[3],+m[2]-1,+m[1]);if(!isNaN(d))return d}return null}
+function numberValue(s){if(s==null||String(s).trim()==='')return null;let n=Number(String(s).trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:null}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setStatus(msg,bad=false){$('fileStatus').textContent=msg;$('fileStatus').className='status'+(bad?' error':'')}
+function ingest(text,name){const p=parseCSV(text);headers=p.hs;rawRows=p.data;sourceFile=name;mapping=inferMapping();$('mappingCard').classList.remove('hidden');$('results').classList.add('hidden');$('ireCard').classList.add('hidden');$('signalCard').classList.add('hidden');$('reportCard').classList.add('hidden');
+ const fields=[['indicator','Indicateur'],['date','Date / période'],['value','Valeur numérique'],['territory','Territoire (facultatif)'],['source','Source (facultatif)']];
+ $('mapping').innerHTML=fields.map(([k,l])=>'<label>'+l+'</label><select data-map="'+k+'"><option value="">— Non associé —</option>'+headers.map(h=>'<option '+(mapping[k]===h?'selected':'')+' value="'+esc(h)+'">'+esc(h)+'</option>').join('')+'</select>').join('');
+ $('mapping').querySelectorAll('select').forEach(el=>el.addEventListener('change',()=>{mapping[el.dataset.map]=el.value;$('analyze').disabled=!(mapping.indicator&&mapping.date&&mapping.value)}));
+ $('analyze').disabled=!(mapping.indicator&&mapping.date&&mapping.value);
+ setStatus(rawRows.length+' lignes chargées · séparateur détecté : '+(p.sep==='\t'?'tabulation':p.sep)+' · associez les colonnes si nécessaire.');
+}
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{ingest(await f.text(),f.name)}catch(err){setStatus(err.message,true)}});
+$('loadSample').addEventListener('click',()=>{const sample='indicateur;date;valeur;territoire;source\nPrévalence malnutrition aiguë globale;2025-01-01;8.1;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-02-01;8.4;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-03-01;8.0;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-04-01;8.2;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-05-01;8.3;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-06-01;8.1;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-07-01;8.4;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-08-01;8.2;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-09-01;15.8;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-10-01;8.1;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-11-01;;Zone A;Données fictives\nPrévalence malnutrition aiguë globale;2025-12-01;8.3;Zone A;Données fictives';try{ingest(sample,'EXEMPLE_SYNTHETIQUE.csv')}catch(err){setStatus(err.message,true)}});
+$('analyze').addEventListener('click',()=>{
+ if(!(mapping.indicator&&mapping.date&&mapping.value))return;
+ rows=rawRows.map((r,i)=>({line:i+2,indicator:r[mapping.indicator]||'',dateText:r[mapping.date]||'',date:dateValue(r[mapping.date]),value:numberValue(r[mapping.value]),territory:mapping.territory?(r[mapping.territory]||'Non précisé'):'Non précisé',source:mapping.source?(r[mapping.source]||'Non précisée'):'Non précisée',raw:r}));
+ const invalidDate=rows.filter(r=>!r.date).length, missingValue=rows.filter(r=>r.value===null).length, missingIndicator=rows.filter(r=>!r.indicator).length, duplicates=new Set(), seen=new Set();rows.forEach(r=>{const k=[r.indicator,r.dateText,r.territory,r.value].join('|');if(seen.has(k))duplicates.add(k);seen.add(k)});
+ $('kpis').innerHTML=[['Lignes',rows.length],['Valeurs manquantes',missingValue],['Dates non reconnues',invalidDate],['Doublons potentiels',duplicates.size]].map(([l,v])=>'<div class="kpi"><strong>'+v+'</strong><span>'+l+'</span></div>').join('');
+ const issues=[];if(missingIndicator)issues.push(missingIndicator+' ligne(s) sans indicateur.');if(invalidDate)issues.push(invalidDate+' date(s) non interprétable(s), exclues des analyses temporelles.');if(missingValue)issues.push(missingValue+' valeur(s) absente(s), conservées comme manquantes (jamais remplacées par zéro).');if(duplicates.size)issues.push(duplicates.size+' combinaison(s) en doublon potentiel ; aucune suppression automatique.');
+ $('quality').innerHTML='<strong>Contrôles de qualité</strong><ul>'+ (issues.length?issues.map(x=>'<li>'+esc(x)+'</li>').join(''):'<li>Aucun problème élémentaire détecté. Cela ne garantit pas la validité scientifique des données.</li>')+'</ul>';
+ $('preview').innerHTML='<table><thead><tr><th>Ligne</th><th>Indicateur</th><th>Date</th><th>Valeur</th><th>Territoire</th><th>Source</th></tr></thead><tbody>'+rows.slice(0,30).map(r=>'<tr><td>'+r.line+'</td><td>'+esc(r.indicator)+'</td><td>'+esc(r.dateText)+'</td><td>'+(r.value===null?'—':r.value)+'</td><td>'+esc(r.territory)+'</td><td>'+esc(r.source)+'</td></tr>').join('')+'</tbody></table>';
+ const inds=[...new Set(rows.map(r=>r.indicator).filter(Boolean))].sort(), terr=[...new Set(rows.map(r=>r.territory))].sort();
+ $('indicator').innerHTML=inds.map(x=>'<option>'+esc(x)+'</option>').join('');$('territory').innerHTML=terr.map(x=>'<option>'+esc(x)+'</option>').join('');
+ $('results').classList.remove('hidden');$('ireCard').classList.remove('hidden');$('signalCard').classList.remove('hidden');$('reportCard').classList.remove('hidden');ire=null;signal=null;renderMatrix();
+});
+$('scoreInputs').innerHTML=dims.map(([k,l])=>'<label for="s_'+k+'">'+l+( [ 'provenance','periode','geographie','verification'].includes(k)?' <span class="pill warn">critique</span>':'')+'</label><select id="s_'+k+'"><option value="NA">Non évalué / N.A.</option><option value="0">0 — Insuffisant</option><option value="1">1 — Partiel</option><option value="2">2 — Satisfaisant</option></select>').join('');
+$('calcIre').addEventListener('click',()=>{
+ const vals=dims.map(([k,l,critical])=>({key:k,label:l,critical,value:$('s_'+k).value}));const applicable=vals.filter(x=>x.value!=='NA'),criticalMissing=vals.filter(x=>x.critical&&x.value==='NA'),n=applicable.length,sum=applicable.reduce((a,x)=>a+Number(x.value),0);
+ const blocked=n<5||criticalMissing.length>0;const score=blocked?null:Math.round(100*sum/(2*n)*10)/10;
+ ire={sourceName:$('sourceName').value,sourceUrl:$('sourceUrl').value,dimensions:vals,applicable:n,criticalMissing:criticalMissing.map(x=>x.label),score,blocked,interpretation:blocked?'Non interprétable — métadonnées critiques absentes ou moins de cinq dimensions évaluées.':'Score descriptif de documentation, non validation de la qualité intrinsèque.'};
+ $('ireResult').innerHTML=blocked?'<span class="pill bad">IRE non calculable</span><p>'+esc(ire.interpretation)+'</p>':'<strong>IRE : '+score+'/100</strong><p>'+esc(ire.interpretation)+'</p><p class="small">'+n+' dimensions évaluées. Le score ne doit pas être comparé entre sources sans protocole harmonisé.</p>';
+ renderMatrix();
+});
+$('calcSignal').addEventListener('click',()=>{
+ const ind=$('indicator').value,ter=$('territory').value,threshold=Number($('sensitivity').value);
+ const series=rows.filter(r=>r.indicator===ind&&r.territory===ter&&r.date&&r.value!==null).sort((a,b)=>a.date-b.date);
+ if(series.length<8){signal={status:'indeterminate',reason:'Moins de 8 observations valides dans cette série.',n:series.length,ind,ter};$('signalResult').innerHTML='<span class="pill warn">Indéterminé</span><p>'+signal.reason+' Observations valides : '+series.length+'.</p>';renderMatrix();return}
+ const vals=series.map(r=>r.value).sort((a,b)=>a-b),median=med(vals),deviations=vals.map(v=>Math.abs(v-median)).sort((a,b)=>a-b),mad=med(deviations);
+ if(mad===0){signal={status:'indeterminate',reason:'MAD nul : dispersion insuffisante pour un score robuste stable.',n:series.length,ind,ter,median,mad};$('signalResult').innerHTML='<span class="pill warn">Indéterminé</span><p>'+signal.reason+'</p>';renderMatrix();return}
+ const flagged=series.map(r=>({date:r.dateText,value:r.value,z:0,line:r.line})).map(x=>({...x,z:0.6745*(x.value-median)/mad})).filter(x=>Math.abs(x.z)>=threshold);
+ signal={status:flagged.length?'exploratory_signal':'no_outlier_detected',n:series.length,ind,ter,median,mad,threshold,flagged,method:'Médiane et MAD ; z robuste = 0,6745 × (valeur − médiane) / MAD'};
+ $('signalResult').innerHTML='<span class="pill '+(flagged.length?'warn':'good')+'">'+(flagged.length?'Signal atypique à vérifier':'Aucune valeur atypique détectée')+'</span><p>'+series.length+' observations · médiane '+fmt(median)+' · MAD '+fmt(mad)+' · seuil '+threshold+'.</p>'+(flagged.length?'<ul>'+flagged.map(x=>'<li>'+esc(x.date)+' : '+fmt(x.value)+' (z robuste '+fmt(x.z)+')</li>').join('')+'</ul>':'<p>Aucune observation ne dépasse le seuil exploratoire choisi.</p>')+'<p class="small">Ce résultat est sensible au choix du seuil et à la structure de la série. Il ne constitue pas une alerte officielle.</p>';
+ renderMatrix();
+});
+function med(a){const n=a.length,m=Math.floor(n/2);return n%2?a[m]:(a[m-1]+a[m])/2}
+function fmt(n){return Number(n).toLocaleString('fr-FR',{maximumFractionDigits:3})}
+function renderMatrix(){
+ const i=ire? (ire.blocked?'IRE bloqué':('IRE '+ire.score+'/100')):'IRE non évalué';const s=signal?(signal.status==='indeterminate'?'SVN indéterminé':signal.status==='exploratory_signal'?'Signal exploratoire détecté':'Aucune anomalie détectée'):'SVN non évalué';
+ let msg='La matrice IFANT attend les deux évaluations. Elle conserve séparément la robustesse documentaire et le signal statistique.';
+ if(ire&&signal)msg='Robustesse documentaire : '+i+'. Signal temporel : '+s+'. Un signal accompagné d’une preuve fragile impose une vérification de terrain et documentaire ; il ne doit pas être présenté comme un fait confirmé.';
+ $('matrix').innerHTML='<div class="kpis"><div class="kpi"><strong>'+i+'</strong><span>Fiabilité de la preuve</span></div><div class="kpi"><strong>'+s+'</strong><span>Vigilance statistique</span></div><div class="kpi"><strong>'+rows.length+'</strong><span>Observations importées</span></div><div class="kpi"><strong>V0.1</strong><span>Statut méthodologique</span></div></div><p>'+esc(msg)+'</p>';
+ report={product:'NUTRISCAN AFRICA',module:'IFANT',version:'0.1',generatedAt:new Date().toISOString(),sourceFile,recordCount:rows.length,quality:{missingValues:rows.filter(r=>r.value===null).length,invalidDates:rows.filter(r=>!r.date).length},IRE:ire,SVN:signal,limitations:['Prototype non validé scientifiquement.','Signal statistique exploratoire, non alerte sanitaire.','Aucune causalité ou prédiction établie.','Vérifier les unités, définitions, pondérations, plans de sondage et métadonnées avant interprétation.']};
+}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportJson').addEventListener('click',()=>{renderMatrix();download('nutriscan-ifant-rapport.json',JSON.stringify(report,null,2),'application/json')});
+$('exportCsv').addEventListener('click',()=>{const cols=['ligne','indicateur','date','valeur','territoire','source','date_valide','valeur_valide'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const out=[cols.join(';'),...rows.map(r=>[r.line,r.indicator,r.dateText,r.value??'',r.territory,r.source,!!r.date,r.value!==null].map(q).join(';'))].join('\n');download('nutriscan-observations-controlees.csv','\uFEFF'+out,'text/csv;charset=utf-8')});
+})();
+</script>
+</body></html>
