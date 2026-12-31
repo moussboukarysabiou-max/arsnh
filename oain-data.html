@@ -261,6 +261,35 @@
     </div>
   </section>
 
+
+  <section class="section" id="detecteur-anomalies" aria-labelledby="anomaly-title">
+    <div class="section-head">
+      <span class="kicker">Innovation · Surveillance de la qualité</span>
+      <h2 id="anomaly-title">Détecteur d’anomalies des séries nutritionnelles</h2>
+      <p class="lead">Analysez une série annuelle pour repérer les ruptures, les valeurs atypiques, les années manquantes et les problèmes de structure avant l'interprétation.</p>
+    </div>
+    <div class="panel">
+      <div class="notice"><strong>Outil de contrôle exploratoire.</strong> Les alertes ne prouvent pas qu'une donnée est erronée : une variation peut refléter une crise, une nouvelle enquête, un changement de méthode ou une évolution réelle. L'analyse se fait localement dans le navigateur ; aucun fichier n'est transmis. Vérifiez toujours les rapports et métadonnées de la source.</div>
+      <div class="principles" style="margin-top:18px">
+        <div><label for="anIndicator">Indicateur analysé</label><input id="anIndicator" maxlength="180" placeholder="Ex. Prévalence du retard de croissance"></div>
+        <div><label for="anUnit">Unité</label><input id="anUnit" maxlength="50" placeholder="Ex. %"></div>
+        <div><label for="anMin">Valeur minimale plausible (facultatif)</label><input id="anMin" type="number" step="any" placeholder="Ex. 0"></div>
+        <div><label for="anMax">Valeur maximale plausible (facultatif)</label><input id="anMax" type="number" step="any" placeholder="Ex. 100"></div>
+        <div><label for="anChange">Seuil d'alerte de variation annuelle (%)</label><input id="anChange" type="number" min="1" max="1000" step="1" value="30"></div>
+        <div><label for="anSource">Source / enquête (facultatif)</label><input id="anSource" maxlength="220" placeholder="Ex. Enquête nationale 2018–2023"></div>
+      </div>
+      <label for="anData">Série annuelle — une ligne par observation : année ; valeur</label>
+      <textarea id="anData" rows="9" maxlength="30000" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace" placeholder="Année;Valeur&#10;2018;32.4&#10;2019;31.8&#10;2020;30.9&#10;2021;45.2&#10;2023;29.7"></textarea>
+      <p style="font-size:11px;color:var(--muted);margin:7px 0">Formats acceptés : année;valeur, année,valeur ou année [tabulation] valeur. Le séparateur décimal peut être un point ou une virgule. La première ligne peut contenir des en-têtes.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="anRun" type="button" style="border:0;cursor:pointer">Analyser la série</button>
+        <button class="btn" id="anReset" type="button" style="background:#edf3ed;color:var(--g);border:0;cursor:pointer">Effacer</button>
+        <button class="btn" id="anExport" type="button" style="background:#edf3ed;color:var(--g);border:0;cursor:pointer" disabled>Exporter le rapport JSON</button>
+      </div>
+      <div id="anResult" aria-live="polite" role="status" style="display:none;margin-top:20px"></div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="etat-title">
     <div class="section-head">
       <span class="kicker">Transparence du développement</span>
@@ -357,6 +386,67 @@
  });
  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  $('cmpReset').addEventListener('click',()=>{fields.forEach(k=>['A','B'].forEach(side=>{const el=$('cmp'+side+k);if(el)el.value='';}));result.style.display='none';result.textContent='';});
+})();
+</script>
+
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const input=$('anData'),result=$('anResult'),exportBtn=$('anExport');
+ if(!input||!result||!exportBtn)return;
+ let lastReport=null;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const median=a=>{const x=[...a].sort((p,q)=>p-q),m=Math.floor(x.length/2);return x.length%2?x[m]:(x[m-1]+x[m])/2;};
+ const show=(title,body)=>{result.style.display='block';result.innerHTML='<div class="panel" style="padding:18px"><h3 style="color:var(--g);margin:0 0 8px">'+esc(title)+'</h3>'+body+'</div>';};
+ $('anRun').addEventListener('click',()=>{
+  const raw=input.value.trim();
+  if(!raw){show('Données manquantes','<p>Collez une série annuelle avant de lancer l’analyse.</p>');return;}
+  const minVal=$('anMin').value===''?null:Number($('anMin').value),maxVal=$('anMax').value===''?null:Number($('anMax').value),threshold=Number($('anChange').value);
+  if((minVal!==null&&!Number.isFinite(minVal))||(maxVal!==null&&!Number.isFinite(maxVal))||(minVal!==null&&maxVal!==null&&minVal>maxVal)||!Number.isFinite(threshold)||threshold<=0){show('Paramètres à corriger','<p>Vérifiez les limites de plausibilité et le seuil de variation annuelle.</p>');return;}
+  const rows=[],parseErrors=[],seen=new Map();
+  raw.split(/\r?\n/).forEach((line,i)=>{
+   const t=line.trim();if(!t)return;
+   const parts=t.split(/[;,\t]/);
+   if(parts.length<2){parseErrors.push('Ligne '+(i+1)+' : deux colonnes année et valeur sont attendues.');return;}
+   const y=Number(parts[0].trim()),v=Number(parts[1].trim().replace(',','.'));
+   if(!Number.isInteger(y)||y<1900||y>2200||!Number.isFinite(v)){
+    if(i===0&&/annee|année|year|valeur|value/i.test(t))return;
+    parseErrors.push('Ligne '+(i+1)+' : année ou valeur non valide.');return;
+   }
+   if(seen.has(y)){parseErrors.push('Année en doublon : '+y+'.');return;}
+   seen.set(y,true);rows.push({year:y,value:v,source_line:i+1});
+  });
+  if(rows.length<2){show('Série insuffisante','<p>Au moins deux observations annuelles valides sont nécessaires.</p>'+(parseErrors.length?'<ul>'+parseErrors.map(esc).map(x=>'<li>'+x+'</li>').join('')+'</ul>':''));return;}
+  rows.sort((a,b)=>a.year-b.year);
+  const alerts=[];
+  rows.forEach((r,i)=>{
+   if(minVal!==null&&r.value<minVal)alerts.push({year:r.year,type:'Hors limite basse',detail:'Valeur '+r.value+' inférieure à '+minVal+'.',severity:'À vérifier'});
+   if(maxVal!==null&&r.value>maxVal)alerts.push({year:r.year,type:'Hors limite haute',detail:'Valeur '+r.value+' supérieure à '+maxVal+'.',severity:'À vérifier'});
+   if(i>0){
+    const p=rows[i-1],gap=r.year-p.year;
+    if(gap>1)alerts.push({year:r.year,type:'Années manquantes',detail:(gap-1)+' année(s) absente(s) entre '+p.year+' et '+r.year+'.',severity:'Information'});
+    if(gap===1){
+     if(p.value===0&&r.value!==0)alerts.push({year:r.year,type:'Variation depuis zéro',detail:'Variation relative non calculable à partir de zéro ; vérifier la série.',severity:'À vérifier'});
+     else if(p.value!==0){const pct=Math.abs((r.value-p.value)/Math.abs(p.value))*100;if(pct>=threshold)alerts.push({year:r.year,type:'Variation annuelle brusque',detail:'Variation de '+pct.toFixed(1)+' % entre '+p.year+' et '+r.year+'.',severity:'À vérifier'});}
+    }
+   }
+  });
+  const vals=rows.map(r=>r.value),med=median(vals),mad=median(vals.map(v=>Math.abs(v-med)));
+  if(rows.length>=5&&mad>0){rows.forEach(r=>{const z=.6745*(r.value-med)/mad;if(Math.abs(z)>3.5)alerts.push({year:r.year,type:'Valeur statistiquement atypique',detail:'Écart robuste à la médiane (score modifié '+z.toFixed(2)+'). À examiner avec le contexte.',severity:'À vérifier'});});}
+  else if(rows.length>=5&&mad===0){/* Une dispersion nulle ne permet pas d'appliquer le score robuste. */}
+  const report={schema:'ARSNH-OAIN-timeseries-quality-report',schema_version:'1.0.0',created_at:new Date().toISOString(),status:'exploratory_review_required',indicator:$('anIndicator').value.trim(),unit:$('anUnit').value.trim(),source:$('anSource').value.trim(),settings:{minimum_plausible:minVal,maximum_plausible:maxVal,annual_change_alert_percent:threshold,robust_outlier_method:'modified z-score; threshold 3.5; evaluated only with at least 5 observations and non-zero MAD'},observations:rows,alerts,parsing_issues:parseErrors,method_note:'Exploratory screening only. Alerts are not proof of error and no value is corrected, deleted or imputed.'};
+  lastReport=report;exportBtn.disabled=false;
+  const counts=alerts.reduce((o,a)=>(o[a.severity]=(o[a.severity]||0)+1,o),{});
+  const alertHtml=alerts.length?'<div class="tablewrap"><table><thead><tr><th>Année</th><th>Signal détecté</th><th>Détail</th><th>Priorité</th></tr></thead><tbody>'+alerts.map(a=>'<tr><td>'+a.year+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.detail)+'</td><td>'+esc(a.severity)+'</td></tr>').join('')+'</tbody></table></div>':'<p>Aucun signal détecté selon les règles activées. Cela ne garantit pas l’absence d’erreur.</p>';
+  show('Résultat du contrôle exploratoire','<p><strong>'+rows.length+'</strong> observations valides · <strong>'+alerts.length+'</strong> signal(aux) détecté(s) · période '+rows[0].year+'–'+rows[rows.length-1].year+'.</p>'+alertHtml+(parseErrors.length?'<h4>Problèmes de lecture</h4><ul>'+parseErrors.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p style="font-size:12px;color:var(--muted)">Méthodes : contrôle des doublons et années manquantes, limites saisies, variation annuelle absolue relative et score robuste modifié (seuil 3,5, si au moins cinq observations et dispersion suffisante). Les seuils sont indicatifs et doivent être adaptés à l’indicateur.</p><p><strong>Interprétation :</strong> toute alerte nécessite une vérification documentaire et contextuelle avant décision.</p>');
+ });
+ exportBtn.addEventListener('click',()=>{
+  if(!lastReport)return;
+  const blob=new Blob([JSON.stringify(lastReport,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='ARSNH-OAIN-rapport-qualite-serie.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ });
+ $('anReset').addEventListener('click',()=>{input.value='';['anIndicator','anUnit','anMin','anMax','anSource'].forEach(id=>$(id).value='');$('anChange').value='30';result.style.display='none';result.textContent='';lastReport=null;exportBtn.disabled=true;});
 })();
 </script>
 
