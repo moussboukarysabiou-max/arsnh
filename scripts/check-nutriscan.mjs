@@ -12,6 +12,14 @@ for (const file of files) {
 }
 const main = readFileSync(files[0], 'utf8');
 const passport = readFileSync(files[1], 'utf8');
+const benchmark = readFileSync('docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv', 'utf8');
+const benchmarkRows = benchmark.trim().split(/\\r?\\n/);
+assert.equal(benchmarkRows.length, 43, 'Le benchmark doit contenir un en-tête et 42 observations.');
+assert.match(benchmark, /Territoire A — série stable/);
+assert.match(benchmark, /Territoire B — anomalie isolée/);
+assert.match(benchmark, /Territoire C — donnée manquante/);
+assert.match(benchmark, /Territoire D — série courte/);
+assert.match(benchmark, /SYNTHETIQUE/);
 assert.match(main, /nutriscan\.evidence-passport\.v1/);
 assert.match(main, /evidencePassport:evidencePassport\?/);
 assert.match(main, /Les notes IRE restent à évaluer manuellement/);
@@ -26,4 +34,5 @@ assert.match(main, /exportCsv/);
 assert.match(passport, /required/);
 assert.match(passport, /new Date/);
 console.log('OK garde-fous SVN, cas MAD nul, exports CSV/JSON et champs requis du passeport.');
+console.log('OK jeu synthétique : 4 scénarios, 42 observations.');
 console.log('OK intégration passeport/IFANT, export JSON et traitement local sans requête réseau.');
