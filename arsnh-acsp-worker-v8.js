@@ -1288,7 +1288,7 @@ MODE OPÉRATOIRE OBLIGATOIRE
 9. N’utilise jamais une notice hors sujet comme preuve. Si aucune source ne correspond, écris explicitement « aucune source pertinente récupérée » et présente les affirmations non documentées comme hypothèses à vérifier.
 10. Ne donne pas de seuil réglementaire, valeur clinique, dosage, effectif d’étude ou montant présenté comme validé sans source ou calcul explicite. Distingue exigences réglementaires, recommandations, hypothèses et estimations.
 11. Pour chaque affirmation scientifique importante, rattache une source pertinente ou indique « à documenter ». Un DOI valide ne prouve pas la pertinence de l’article.
-9. Réponds en français, de façon précise, structurée et orientée résultat.
+12. Réponds en français, de façon précise, structurée et orientée résultat.
 
 FORMAT DE SORTIE
 ## Résultat de la mission
@@ -1341,7 +1341,7 @@ async function handleAgent(request, env) {
     if (query) {
       literature = await searchLiterature(query, explicitQuery || task);
       executedActions.push(
-        `Recherche bibliographique ciblée exécutée dans Europe PMC, PubMed et Crossref ; ${literature.sources.length} référence(s) récupérée(s), avec contrôle des DOI disponibles.`
+        `Recherche bibliographique ciblée exécutée dans Europe PMC, PubMed et Crossref ; ${literature.sources.length} référence(s) retenue(s) après filtre thématique, avec contrôle des DOI disponibles.`
       );
     } else {
       literature.warnings.push("La requête ne contient pas assez de termes pour lancer la recherche bibliographique.");
