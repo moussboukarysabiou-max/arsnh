@@ -21,7 +21,7 @@ Le référentiel OAIN actif contient 54 pays africains. Les fiches de repérage 
 - **The DHS Program** — catalogue des enquêtes démographiques et de santé, rapports et accès aux microdonnées selon les règles du programme : https://dhsprogram.com/data/
 - **OMS AFRO / African Health Observatory** — ressources régionales et profils de santé : https://aho.afro.who.int/
 
-Les portails sont des points d'entrée. Les données détaillées, microdonnées, rapports et fichiers associés peuvent avoir des conditions d'accès, de citation et de redistribution différentes. Les portails MICS, DHS et AHO sont enregistrés comme pistes de recherche institutionnelles ; aucune couverture pays/enquête n'est affirmée tant que le catalogue officiel n'a pas été vérifié pour la fiche correspondante.
+Les portails sont des points d'entrée. Les données détaillées, microdonnées, rapports et fichiers associés peuvent avoir des conditions d'accès, de citation et de redistribution différentes. Les portails MICS, DHS et AHO sont enregistrés comme pistes de recherche institutionnelles ; aucune couverture pays/enquête n'est affirmée tant que le catalogue officiel n'a pas été vérifié pour la fiche correspondante. Des fiches multi-pays ont également été ajoutées pour FIES, les ressources nutritionnelles OMS, l'OOAS, le PAM et l'IPC.
 
 ## Champs à renseigner avant qualification
 
@@ -51,8 +51,8 @@ Pour chaque source et chaque pays :
 ## État au 31 décembre 2026
 
 - 54 pays africains actifs dans le référentiel OAIN.
-- 334 fiches de registre recensées dans la base, dont plusieurs fiches de repérage par pays et des références multi-pays.
-- 334 fiches en revue ; 0 fiche qualifiée.
+- 339 fiches de registre recensées dans la base, dont des fiches de repérage par pays et des références multi-pays.
+- 339 fiches en revue ; 0 fiche qualifiée.
 - Les statuts de licence et de réutilisation demeurent à documenter pour les fiches inscrites.
 - Aucune observation JME n'a été intégrée dans les observations OAIN.
 
