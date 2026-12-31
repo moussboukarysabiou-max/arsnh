@@ -2,7 +2,7 @@
 "use strict";
 const ROOT="/arsnh/";
 const CACHE_PREFIX="arsnh-offline-";
-const CACHE_NAME=CACHE_PREFIX+"v34";
+const CACHE_NAME=CACHE_PREFIX+"v35";
 const CORE=[
   "/arsnh/","/arsnh/index.html","/arsnh/manifest.json","/arsnh/offline.html",
   "/arsnh/logo_EwMO.svg","/arsnh/icon-192.png","/arsnh/icon-512.png","/arsnh/notification-icon.svg",
@@ -15,7 +15,7 @@ const CORE=[
   "/arsnh/nutri-career-africa.html","/arsnh/nutri-policy-africa.html","/arsnh/nutri-country-profiles.html",
   "/arsnh/nutri-intelligence-africa.html","/arsnh/repertoire-panafricain.html","/arsnh/repertoire-afrique.json",
   "/arsnh/plateforme-attestations.html","/arsnh/analyse-descriptive.html","/arsnh/portail-arsnh.html",
-  "/arsnh/espace-pedagogique.html","/arsnh/suivi-pedagogique.html","/arsnh/atelier-decisions-apprenants.html","/arsnh/portfolio-competences-apprenant.html","/arsnh/nutriverse-africa.html","/arsnh/acsp.html",
+  "/arsnh/espace-pedagogique.html","/arsnh/suivi-pedagogique.html","/arsnh/atelier-decisions-apprenants.html","/arsnh/portfolio-competences-apprenant.html","/arsnh/parcours-adaptatif-apprenant.html","/arsnh/nutriverse-africa.html","/arsnh/acsp.html",
   "/arsnh/arsnh-services.html","/arsnh/verifier-attestation.html","/arsnh/academie-arsnh.html",
   "/arsnh/centre-connaissances.html","/arsnh/module-03.html","/arsnh/module-04.html",
   "/arsnh/module-05.html","/arsnh/module-07.html","/arsnh/bibliotheque-videos.html",
