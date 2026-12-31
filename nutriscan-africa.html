@@ -36,6 +36,12 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 <div id="fileStatus" class="status" role="status">Aucun fichier chargé.</div>
 </div>
 <div class="card span4">
+<h2>2. Passeport de preuve</h2>
+<p class="small">Créez une fiche structurée pour documenter la provenance, la définition, la période, le territoire, la méthode, les limites et la comparabilité de chaque indicateur.</p>
+<p><a href="nutriscan-passeport-preuve.html">Ouvrir le générateur de passeport de preuve →</a></p>
+<p class="small">Le passeport est généré localement au format JSON. Il ne certifie pas la source et ne remplace pas une revue scientifique.</p>
+</div>
+<div class="card span4">
 <h2>2. Format attendu</h2>
 <p class="small">Exemple d’en-têtes acceptés (accents et casse tolérés) :</p>
 <p><code>indicateur;date;valeur;territoire;source</code></p>
@@ -43,15 +49,15 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 <a href="docs/templates/NUTRISCAN-exemple-donnees-synthetiques.csv" class="small">Télécharger le CSV d’exemple</a>
 </div>
 <div class="card span12 hidden" id="mappingCard">
-<h2>3. Vérifier les colonnes reconnues</h2><div id="mapping"></div>
+<h2>4. Vérifier les colonnes reconnues</h2><div id="mapping"></div>
 </div>
 <div class="card span12 hidden" id="results">
-<h2>4. Contrôle initial du jeu de données</h2>
+<h2>5. Contrôle initial du jeu de données</h2>
 <div class="kpis" id="kpis"></div><div id="quality" style="margin-top:14px"></div>
 <h3>Aperçu des observations (maximum 30 lignes)</h3><div class="tablewrap" id="preview"></div>
 </div>
 <div class="card span6 hidden" id="ireCard">
-<h2>5. Fiabilité de la preuve — IRE</h2>
+<h2>6. Fiabilité de la preuve — IRE</h2>
 <p class="small">Évalue la documentation de la source importée. Attribuez 0 (non documenté/insuffisant), 1 (partiel) ou 2 (documenté/satisfaisant). « Non applicable » est exclu du dénominateur. Une dimension critique absente bloque l’interprétation.</p>
 <div class="scoregrid" id="scoreInputs"></div>
 <label for="sourceName">Nom / référence de la source</label><input id="sourceName" type="text" placeholder="Ex. Enquête nutritionnelle nationale, année">
@@ -59,7 +65,7 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 <div class="actions"><button id="calcIre">Calculer l’IRE</button></div><div id="ireResult" class="status">En attente de l’évaluation documentaire.</div>
 </div>
 <div class="card span6 hidden" id="signalCard">
-<h2>6. Signal temporel exploratoire — SVN</h2>
+<h2>7. Signal temporel exploratoire — SVN</h2>
 <p class="small">Recherche des valeurs atypiques au sein d’une même série indicateur-territoire, avec médiane et écart absolu médian (MAD). Minimum requis : 8 observations valides par série. Ce test ne prouve pas une urgence nutritionnelle.</p>
 <label for="indicator">Indicateur</label><select id="indicator"></select>
 <label for="territory">Territoire</label><select id="territory"></select>
@@ -67,7 +73,7 @@ footer{max-width:1180px;margin:auto;padding:20px;color:var(--muted);font-size:.8
 <div class="actions"><button id="calcSignal">Examiner la série</button></div><div id="signalResult" class="status">Aucune série examinée.</div>
 </div>
 <div class="card span12 hidden" id="reportCard">
-<h2>7. Synthèse et export</h2><div id="matrix"></div><div class="actions"><button id="exportJson" class="secondary">Exporter le rapport JSON</button><button id="exportCsv" class="secondary">Exporter les observations contrôlées (CSV)</button></div>
+<h2>8. Synthèse et export</h2><div id="matrix"></div><div class="actions"><button id="exportJson" class="secondary">Exporter le rapport JSON</button><button id="exportCsv" class="secondary">Exporter les observations contrôlées (CSV)</button></div>
 <p class="small">Le rapport conserve les paramètres, limites et résultats calculés dans le navigateur. Les données ne sont envoyées à aucun serveur par ce prototype.</p>
 </div>
 </section>
