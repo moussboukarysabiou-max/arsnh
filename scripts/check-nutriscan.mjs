@@ -14,7 +14,7 @@ const main = readFileSync(files[0], 'utf8');
 const passport = readFileSync(files[1], 'utf8');
 const traceSpec = readFileSync('docs/NUTRISCAN-TRACE-specification-fonctionnelle-v0.1.md', 'utf8');
 const benchmark = readFileSync('docs/templates/NUTRISCAN-benchmark-synthetique-v0.1.csv', 'utf8');
-const benchmarkRows = benchmark.trim().split(/\\r?\\n/);
+const benchmarkRows = benchmark.trim().split(/\r?\n/);
 assert.equal(benchmarkRows.length, 43, 'Le benchmark doit contenir un en-tête et 42 observations.');
 assert.match(benchmark, /Territoire A — série stable/);
 assert.match(benchmark, /Territoire B — anomalie isolée/);
