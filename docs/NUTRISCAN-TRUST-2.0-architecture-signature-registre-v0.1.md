@@ -1,7 +1,7 @@
 # NUTRISCAN TRUST 2.0 — Architecture de signature et de vérification
 
 **Version documentaire :** 0.1 — 31 décembre 2026  
-**Statut :** spécification de conception ; la signature numérique et le registre ne sont pas encore implémentés.  
+**Statut :** un prototype expérimental de signature et vérification Ed25519 locale v0.1 est publié (`nutriscan-trust-v2.html` et `nutriscan-trust-verifier.html`). Le registre de confiance, la révocation, l’horodatage tiers, l’interopérabilité JCS certifiée et l’audit de sécurité ne sont pas implémentés.  
 **Compatibilité :** TRUST v1 reste un dossier d'empreintes SHA-256 locales.
 
 ## 1. Objectif
