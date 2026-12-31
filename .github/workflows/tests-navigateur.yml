@@ -43,3 +43,5 @@ jobs:
         run: node tests/navigateur-laboratoire.cjs
       - name: Tester les boutons Parcourir et Analyser
         run: node tests/navigateur-parcourir-analyser.cjs
+      - name: Tester le moteur d'alertes OAIN/JME dans Chromium
+        run: node tests/navigateur-oain-alertes.cjs
