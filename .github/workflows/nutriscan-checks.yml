@@ -6,6 +6,8 @@ on:
       - 'nutriscan-passeport-preuve.html'
       - 'nutriscan-trust-verifier.html'
       - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
+      - 'nutriscan-trust-verifier.html'
+      - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
       - 'scripts/check-nutriscan.mjs'
       - 'docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-2.0-architecture-signature-registre-v0.1.md'
@@ -17,6 +19,8 @@ on:
     paths:
       - 'nutriscan-africa.html'
       - 'nutriscan-passeport-preuve.html'
+      - 'nutriscan-trust-verifier.html'
+      - 'docs/NUTRISCAN-TRUST-guide-verificateur-local-v0.1.md'
       - 'scripts/check-nutriscan.mjs'
       - 'docs/NUTRISCAN-TRUST-specification-fonctionnelle-v0.1.md'
       - 'docs/NUTRISCAN-TRUST-2.0-architecture-signature-registre-v0.1.md'
