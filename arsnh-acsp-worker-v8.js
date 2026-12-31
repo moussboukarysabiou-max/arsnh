@@ -1214,7 +1214,7 @@ async function handleAssist(request, env) {
 
 function wantsLiteratureSearch(task, explicitQuery) {
   if (explicitQuery) return true;
-  return /bibliograph|litt[eé]rature|articles? scientifique|pubmed|europe pmc|crossref|doi|revue de la litt[eé]rature|[eé]tat de l'art/i.test(task);
+  return /bibliograph|litt[eé]rature|articles? scientifique|pubmed|europe pmc|crossref|doi|revue de la litt[eé]rature|[eé]tat de l'art|document[eé]s?|sources?|r[eé]f[eé]rences?|preuves? scientifiques|donn[eé]es [eé]pid[eé]miologiques|publications?|[eé]tudes? (sur|de|concernant)|recherche documentaire/i.test(task);
 }
 
 function buildAgentPrompt({ task, context, history, sources, executedActions }) {
