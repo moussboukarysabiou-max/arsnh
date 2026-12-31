@@ -346,7 +346,7 @@
         <div><label for="oainAlertFile">Fichier CSV à analyser</label><input id="oainAlertFile" type="file" accept=".csv,.txt,text/csv"></div>
         <div><label for="oainAlertThreshold">Seuil de variation annuelle (%)</label><input id="oainAlertThreshold" type="number" min="1" max="1000" value="20"></div>
       </div>
-      <p style="font-size:12px;color:var(--muted)">Colonnes requises : <code>country</code>, <code>indicator</code>, <code>year</code>, <code>value</code>. Colonnes recommandées : <code>unit</code>, <code>source</code>. Délimiteurs acceptés : point-virgule, tabulation ou virgule. Les valeurs manquantes doivent rester vides, jamais être remplacées par zéro.</p>
+      <p style="font-size:12px;color:var(--muted)">Colonnes obligatoires acceptées : <code>country</code> ou <code>country_iso3</code>, <code>indicator</code> ou <code>indicator_code</code>, <code>year</code> ou <code>reference_year</code>, et <code>value</code>. Colonnes facultatives : <code>unit</code>, <code>source</code> ou <code>source_reference</code>, <code>value_status</code>, <code>estimate_type</code>. Les fichiers OAIN/JME précontrôlés sont compatibles. Délimiteurs acceptés : point-virgule, tabulation ou virgule. Les valeurs manquantes restent exclues sans être remplacées par zéro.</p>
       <div class="actions">
         <button class="btn btn-primary" id="oainAlertRun" type="button" style="border:0;cursor:pointer">Lancer la veille</button>
         <button class="btn" id="oainAlertExport" type="button" disabled style="background:#edf3ed;color:var(--g);border:0;cursor:pointer">Exporter le journal JSON</button>
