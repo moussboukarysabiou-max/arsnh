@@ -148,7 +148,7 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()
 async function refreshProjects(){
  const {data,error}=await db.from("arsnh_review_projects").select("id,title,research_question,protocol_version,status,created_at,updated_at").order("updated_at",{ascending:false});
  if(error)throw error;projects=data||[];$("projects").innerHTML=projects.length?projects.map(p=>'<div class="item '+(p.id===activeProject?'active':'')+'"><strong>'+esc(p.title)+'</strong><div class="small">'+esc(p.status)+' · '+new Date(p.updated_at).toLocaleDateString("fr-FR")+'</div><button class="btn light" data-open="'+p.id+'">Ouvrir</button></div>').join(""):'<p class="small">Aucun projet accessible. Créez votre premier projet.</p>';
- $("projects").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openProject(b.dataset.open)));
+ $("projects").querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",async()=>{const original=b.textContent;b.disabled=true;b.textContent="Ouverture…";try{await openProject(b.dataset.open);msg("Projet ouvert avec succès.");}catch(e){console.error("ARSNH openProject:",e);msg("Ouverture impossible : "+(e?.message||String(e))+". Vérifiez les droits d’accès au projet ou réessayez.",true);}finally{b.disabled=false;b.textContent=original;}}));
 }
 function applyRoleUI(){
  const owner=currentRole==="owner", reviewer=currentRole==="reviewer", adjudicator=currentRole==="adjudicator";
